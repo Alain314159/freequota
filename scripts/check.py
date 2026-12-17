@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weekly free-tier watcher.
+"""Daily free-tier watcher.
 
 Fetches each service's official source page, hashes the visible text, and
 compares it with the stored snapshot. When a page changes, it records an
