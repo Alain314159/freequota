@@ -86,7 +86,11 @@ def fail_threshold() -> float:
     except ValueError:
         print(f"warning: ignoring invalid FREE_TIER_FAIL_THRESHOLD={raw!r}")
         return FAIL_THRESHOLD
-    return value / 100 if value > 1 else value
+    value = value / 100 if value > 1 else value
+    if not 0 <= value <= 1:  # nan/negative/>100% would disable or force the alarm
+        print(f"warning: ignoring out-of-range FREE_TIER_FAIL_THRESHOLD={raw!r}")
+        return FAIL_THRESHOLD
+    return value
 
 
 def normalize_text(html: str) -> str:
@@ -203,11 +207,20 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
-    services = json.loads((DATA / "services.json").read_text())
+    services = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
     snap_path = DATA / "snapshots.json"
-    snapshots = json.loads(snap_path.read_text()) if snap_path.exists() else {}
     changes_path = DATA / "changes.json"
-    changes = json.loads(changes_path.read_text()) if changes_path.exists() else []
+    # Missing state must never silently reset history (curated changes!);
+    # only an explicit --baseline run may start from empty.
+    for p in (snap_path, changes_path):
+        if not p.exists() and not args.baseline:
+            print(f"error: {p} missing; refusing to reset state (use --baseline to init)", file=sys.stderr)
+            return 2
+    snapshots = json.loads(snap_path.read_text(encoding="utf-8")) if snap_path.exists() else {}
+    changes = json.loads(changes_path.read_text(encoding="utf-8")) if changes_path.exists() else []
+    if not isinstance(snapshots, dict) or not isinstance(changes, list):
+        print("error: snapshots.json must be an object, changes.json a list", file=sys.stderr)
+        return 2
     today = date.today().isoformat()
 
     selected = services
@@ -274,8 +287,12 @@ def main(argv: list[str] | None = None) -> int:
         }
 
     changes = trim_changes(changes)
-    snap_path.write_text(json.dumps(snapshots, indent=2) + "\n")
-    changes_path.write_text(json.dumps(changes, indent=2) + "\n")
+    # Atomic writes, changes first: a crash between them replays safely
+    # via new_hash dedup; the reverse order would lose the flag forever.
+    for path, payload in ((changes_path, changes), (snap_path, snapshots)):
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, path)
 
     covered = sum(1 for s in services if snapshots.get(s["id"], {}).get("hash"))
     print(

@@ -28,12 +28,16 @@ jobs:
       - name: Re-check official pricing pages
         # Fails loudly if more than 15% of fetches fail
         # (FREE_TIER_FAIL_THRESHOLD overrides the threshold).
+        id: check
         run: python3 scripts/check.py
       - name: Rebuild README and site data
         run: python3 scripts/build_readme.py
       - name: Regenerate site pages
         run: python3 scripts/gen_pages.py
       - name: Commit changes
+        # Persist partial progress even when check failed: the runner is
+        # ephemeral, skipping this would discard the day's snapshots/flags.
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "freequota-bot"
           git config user.email "actions@github.com"
@@ -45,3 +49,9 @@ jobs:
           git commit -m "chore: daily free-tier re-check"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Re-fail if the check failed
+        if: ${{ steps.check.outcome == 'failure' }}
+        run: |
+          echo "::error::Daily check failed (see Re-check step); partial progress was committed."
+          exit 1
