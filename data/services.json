@@ -184,14 +184,14 @@
     "tagline": "Command chat, Embed and Rerank APIs",
     "free_tier": "Free trial key: 1,000 API calls/month; Chat 20 req/min per model, Rerank 10 req/min, Embed 2,000 text inputs/min",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://docs.cohere.com/docs/rate-limits",
     "source_url": "https://docs.cohere.com/docs/rate-limits",
     "verified_at": "2026-12-17",
     "notes": "Trial keys are not permitted for production or commercial use. Card requirement for trial signup was not verified on the official rate-limit page.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "pay-as-you-go per token",
     "use_cases": [
       "chat",
       "write",
@@ -417,17 +417,17 @@
     "tagline": "Embedding and reranking models for retrieval",
     "free_tier": "First 200M tokens free per account on voyage-4-large, voyage-4, voyage-4-lite, voyage-context-4, voyage-code-4, rerank-3 and rerank-3-lite; 50M free on voyage-finance-2 and voyage-law-2; multimodal: 200M text tokens + 150B pixels free",
     "card_required": null,
-    "expires": null,
+    "expires": "one-time allowance; does not replenish",
     "url": "https://docs.voyageai.com/docs/pricing",
     "source_url": "https://docs.voyageai.com/docs/pricing",
     "verified_at": "2026-12-17",
     "notes": "One-time allowance, not monthly. Free tokens do not apply to Batch API or older models.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "pay-as-you-go per token, from $0.02 per 1M tokens",
     "use_cases": [
       "data",
-      "code"
+      "database"
     ],
     "specialty": "specialist",
     "ads_free_tier": false,
@@ -459,7 +459,7 @@
     "paid_from": null,
     "use_cases": [
       "data",
-      "code"
+      "research"
     ],
     "specialty": "specialist",
     "ads_free_tier": false,
@@ -512,16 +512,16 @@
     "name": "Brave Search API",
     "category": "search-api",
     "tagline": "Independent web index API with LLM Context endpoint",
-    "free_tier": "No standalone free plan. Each plan includes $5 free credit every month; Search plan is $5 per 1,000 requests at 50 req/sec, so credit covers about 1,000 searches/month",
+    "free_tier": "No standalone free plan, but each plan includes $5 free credit every month (recurring); Search plan is $5 per 1,000 requests at 50 req/sec, so credit covers about 1,000 searches/month. Card required to activate a plan; prepaid amount can be set to $0",
     "card_required": true,
     "expires": "Free monthly credit does not roll over",
     "url": "https://api-dashboard.search.brave.com/documentation/pricing",
     "source_url": "https://api-dashboard.search.brave.com/documentation/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Card required to activate a plan. Old free plan of 2,000 queries/month was removed in Feb 2026.",
-    "has_free_tier": false,
+    "notes": "Card required to activate a plan. Old free plan of 2,000 queries/month was removed in Feb 2026. Criterion applied (same as Coze): a recurring free allowance usable without paying counts as a free tier even if a card is required for activation and there is no standalone free plan; one-time/trial credit does not. The $5 credit recurs monthly, so has_free_tier=true.",
+    "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$5 per 1,000 requests Search (prepaid, beyond $5 monthly free credit)",
     "use_cases": [
       "research",
       "data"
@@ -529,7 +529,7 @@
     "specialty": "specialist",
     "ads_free_tier": false,
     "commercial_use_free": true,
-    "decision_notes": "No standalone free plan; $5 monthly credit covers about 1,000 searches and attribution/storage terms need checking.",
+    "decision_notes": "Recurring $5 monthly free credit covers about 1,000 searches (card required, no standalone free plan); attribution/storage terms need checking.",
     "free_models": "Search incl. LLM Context (via $5 monthly credit); Answers (via $5 monthly credit); Autosuggest / Spellcheck (via $5 monthly credit each)",
     "paid_models": "Search incl. LLM Context; Answers; Autosuggest; Spellcheck; Enterprise",
     "trains_on_data_free": null,
@@ -545,14 +545,14 @@
     "tagline": "AI text-to-speech, voice cloning and speech tools",
     "free_tier": "10,000 credits/month shared across products (about 10,000 TTS characters on the website); no rollover",
     "card_required": false,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://elevenlabs.io/pricing",
     "source_url": "https://elevenlabs.io/pricing",
     "verified_at": "2026-12-17",
     "notes": "No commercial license on Free; attribution required when publishing. Official page could not be fetched directly; limits corroborated by multiple Dec 2026 sources citing the official pricing page.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$5/month billed yearly",
     "use_cases": [
       "voice"
     ],
@@ -672,6 +672,7 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [
+      "storage",
       "images"
     ],
     "specialty": "specialist"
@@ -692,6 +693,7 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [
+      "storage",
       "images"
     ],
     "specialty": "specialist"
@@ -711,7 +713,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "storage"
+    ],
     "specialty": "specialist"
   },
   {
@@ -729,7 +733,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist",
     "regions": "The Starter plan supports only AWS us-east-1 (Virginia); paid plans add regions on AWS, Google Cloud and Azure, and a serverless index's cloud and region cannot be changed after creation.",
     "regions_source_url": "https://docs.pinecone.io/guides/indexes/index-configuration"
@@ -749,7 +757,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -810,16 +822,18 @@
     "category": "hosting",
     "tagline": "Serverless edge functions on Cloudflare's network",
     "free_tier": "100,000 requests/day, 10 ms CPU time per invocation, 128 MB memory, 50 subrequests/request, up to 100 Workers; static asset requests free and unlimited",
-    "card_required": null,
-    "expires": null,
+    "card_required": false,
+    "expires": "daily reset",
     "url": "https://developers.cloudflare.com/workers/platform/pricing",
     "source_url": "https://developers.cloudflare.com/workers/platform/pricing",
     "verified_at": "2026-12-17",
     "notes": "Daily cap resets at 00:00 UTC and is shared with Pages Functions. Card requirement not stated on the pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$5/month",
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist",
     "regions": "Workers run by default in the data centre closest to where the request was received; placement can target a specific backend or cloud region.",
     "regions_source_url": "https://developers.cloudflare.com/workers/configuration/placement/?cf_page=zh-tw%2Fforrester-wave-edge-development-2023%2F"
@@ -830,16 +844,18 @@
     "category": "hosting",
     "tagline": "Static site and full-stack hosting with unlimited static bandwidth",
     "free_tier": "500 builds/month, 1 concurrent build, 20-minute build timeout, 20,000 files/site, 25 MiB max file size, 100 projects/account; static requests and bandwidth unlimited; Pages Functions share Workers Free quota of 100,000 requests/day",
-    "card_required": null,
-    "expires": null,
+    "card_required": false,
+    "expires": "monthly reset",
     "url": "https://developers.cloudflare.com/pages/platform/limits",
     "source_url": "https://developers.cloudflare.com/pages/platform/limits",
     "verified_at": "2026-12-17",
     "notes": "Cloudflare now steers new full-stack projects toward Workers.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$20/month billed yearly",
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist"
   },
   {
@@ -857,7 +873,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "storage"
+    ],
     "specialty": "specialist"
   },
   {
@@ -875,7 +893,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database"
+    ],
     "specialty": "specialist"
   },
   {
@@ -885,15 +905,17 @@
     "tagline": "Frontend cloud for Next.js and modern web apps (Hobby plan)",
     "free_tier": "100 GB Fast Data Transfer/month, 1M CDN requests/month, 10 GB Fast Origin Transfer/month, 1M function invocations/month, 4 Active CPU-hours/month, 360 GB-hours provisioned memory/month, 200 projects, 100 deployments/day",
     "card_required": null,
-    "expires": null,
+    "expires": "never",
     "url": "https://vercel.com/pricing",
     "source_url": "https://vercel.com/pricing",
     "verified_at": "2026-12-17",
     "notes": "Hobby is personal/non-commercial use only, 1 seat, hard usage caps with no paid overage.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$20/month",
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist",
     "regions": "Vercel Blob stores can be created in any of 19 Vercel regions.",
     "regions_source_url": "https://vercel.com/changelog/vercel-blob-now-available-in-all-vercel-regions"
@@ -905,15 +927,17 @@
     "tagline": "Web hosting and serverless platform on a credit-based free plan",
     "free_tier": "300 credits/month hard limit; production deploy 15 credits, bandwidth 20 credits/GB, compute 10 credits/GB-hour, web requests 2 credits/10,000, preview/branch deploys free, 1 concurrent build",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/",
     "source_url": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/",
     "verified_at": "2026-12-17",
     "notes": "300 credits equals at most ~15 GB bandwidth if spent on nothing else. Projects pause when credits run out. Bandwidth/compute credit rates doubled 2026-04-14.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$9/month",
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist",
     "regions": "Functions regions: Ohio, Northern Virginia, Oregon, Northern California, Canada Central, Ireland, Frankfurt, London, São Paulo, Tokyo, Singapore and Sydney; Paris and Milan are available through support-assisted configuration.",
     "regions_source_url": "https://docs.netlify.com/build/functions/configuration/"
@@ -933,7 +957,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "database"
+    ],
     "specialty": "specialist",
     "regions": "Deployment regions: Oregon, Ohio and Virginia (US), Frankfurt (Germany) and Singapore; an existing service or database region cannot currently be changed.",
     "regions_source_url": "https://render.com/docs/regions"
@@ -953,7 +980,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "database"
+    ],
     "specialty": "specialist",
     "regions": "Four deployment regions: US West (California), US East (Virginia), Europe West (Amsterdam) and Southeast Asia (Singapore).",
     "regions_source_url": "https://docs.railway.com/deployments/regions"
@@ -973,7 +1003,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist"
   },
   {
@@ -991,7 +1023,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist",
     "regions": "Fly.io has announced consolidating from 17 regions to 6 (San Jose, Ashburn, London, Frankfurt, Singapore and Tokyo) during January–March 2027.",
     "regions_source_url": "https://fly.io/changelog/2027-region-consolidation/"
@@ -1011,7 +1045,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "database",
+      "storage"
+    ],
     "specialty": "specialist",
     "regions": "Always Free resources must be created in the tenancy's home region, which is selected during signup.",
     "regions_source_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm?Highlight=always+free"
@@ -1023,15 +1061,19 @@
     "tagline": "Reactive TypeScript backend database with serverless functions",
     "free_tier": "1M function calls/month, 0.5 GB database storage, 1 GB database I/O/month, 20 GB-hours action compute/month, 1 GB file storage, 0.5 GB search storage; query/mutation compute free",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://www.convex.dev/pricing",
     "source_url": "https://docs.convex.dev/production/state/limits",
     "verified_at": "2026-12-17",
     "notes": "Free has hard resource caps. Limits are per team, shared across projects.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "pay-as-you-go beyond free limits (Starter, $0/month base)",
+    "use_cases": [
+      "database",
+      "hosting",
+      "auth"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1041,15 +1083,20 @@
     "tagline": "Open-source backend-as-a-service: auth, databases, storage, functions, sites",
     "free_tier": "2 projects (shared resources), 5 GB bandwidth/month, 2 GB storage, 750K function executions/month, 75K monthly active users, 1 database/1 bucket/2 functions per project, 500K database reads + 250K writes/month, unlimited sites",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://appwrite.io/pricing",
     "source_url": "https://appwrite.io/pricing",
     "verified_at": "2026-12-17",
     "notes": "Free projects pause after 1 week of inactivity; hitting a limit freezes the project until next cycle or upgrade; no backups. Figures corroborated by Appwrite's official 2026-09-21 post; pricing table did not render in text fetch.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$25/month (Pro; Start $10/month in limited countries)",
+    "use_cases": [
+      "database",
+      "auth",
+      "storage",
+      "hosting"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1059,15 +1106,20 @@
     "tagline": "Postgres backend with auth, storage and edge functions",
     "free_tier": "2 active projects; 500 MB database per project (shared CPU, 500 MB RAM); 50,000 monthly active users; 5 GB egress + 5 GB cached egress; 1 GB file storage; unlimited API requests",
     "card_required": null,
-    "expires": null,
+    "expires": "never",
     "url": "https://supabase.com/pricing",
     "source_url": "https://supabase.com/llms-full.txt",
     "verified_at": "2026-12-17",
     "notes": "Free projects pause after 1 week of inactivity; no automatic backups on Free. Card requirement not stated on the pages checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$25/month",
+    "use_cases": [
+      "database",
+      "auth",
+      "storage",
+      "hosting"
+    ],
     "specialty": "specialist",
     "regions": "Project regions span Asia-Pacific, Canada, Europe, South America and the US (18 regions listed in the CLI docs).",
     "regions_source_url": "https://supabase.com/docs/reference-beta/cli/projects-create"
@@ -1079,15 +1131,17 @@
     "tagline": "Serverless Postgres with branching and scale-to-zero",
     "free_tier": "100 projects; 100 CU-hours compute per project/month (autoscaling up to 2 CU / 8 GB RAM); 1 GB Postgres storage per project, 20 GB account total; 5 GB public network transfer per project/month; 10 branches per project; auth up to 60k MAU per project; 5 GB object storage per project",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://neon.com/docs/introduction/plans",
     "source_url": "https://neon.com/docs/introduction/plans",
     "verified_at": "2026-12-17",
     "notes": "Scale-to-zero after 5 min idle cannot be disabled on Free. Free tier was raised in 2026 vs Aug 2025 limits. Card requirement not stated on the plans page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "pay-as-you-go, no minimum monthly fee (Launch)",
+    "use_cases": [
+      "database"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1105,7 +1159,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1123,7 +1179,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database",
+      "queues"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1141,7 +1200,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database"
+    ],
     "specialty": "specialist",
     "regions": "On AWS, Atlas supports all regions other than some regions in China and US GovCloud; not every region supports free or Flex clusters.",
     "regions_source_url": "https://www.mongodb.com/docs/atlas/reference/amazon-aws/"
@@ -1161,7 +1222,12 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database",
+      "auth",
+      "hosting",
+      "storage"
+    ],
     "specialty": "specialist",
     "regions": "Locations vary by product; for example, Realtime Database offers Iowa (us-central1), Belgium (europe-west1) and Singapore (asia-southeast1).",
     "regions_source_url": "https://firebase.google.com/docs/database/locations"
@@ -1173,15 +1239,18 @@
     "tagline": "Transactional and marketing email API for developers",
     "free_tier": "3,000 emails/month, max 100 emails/day; 3 domains; 3 inboxes; 30-day data retention; marketing free up to 1,000 contacts",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://resend.com/pricing",
     "source_url": "https://resend.com/pricing",
     "verified_at": "2026-12-17",
     "notes": "Described as free-forever, no trial. No overage on Free. Card requirement not stated on the pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$20/month",
+    "use_cases": [
+      "email",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1199,7 +1268,12 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "email",
+      "marketing",
+      "automation",
+      "support"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1217,7 +1291,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "analytics",
+      "data",
+      "testing"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1227,15 +1305,17 @@
     "tagline": "Error monitoring, tracing, replay and logs",
     "free_tier": "Developer (Free): 1 user; 5,000 errors; 5M spans; 50 session replays; 5 GB logs; 1 GB attachments; 1 uptime monitor; 1 cron monitor; 10 custom dashboards; unlimited projects",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://sentry.io/pricing/",
     "source_url": "https://sentry.io/pricing/",
     "verified_at": "2026-12-17",
     "notes": "No pay-as-you-go beyond included volume on Free. Pricing table does not print the period; monthly cadence per secondary sources. Card requirement not stated.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$29/month",
+    "use_cases": [
+      "monitoring"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1253,7 +1333,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "ci",
+      "automation"
+    ],
     "specialty": "specialist",
     "regions": "GitHub cloud services, free and paid, are generally available to developers in Cuba and, under an OFAC licence, in Iran; blocked parties and certain government officials may be restricted.",
     "regions_source_url": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls"
@@ -1273,7 +1356,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "ci",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1291,7 +1377,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "auth",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1309,7 +1398,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "auth",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1327,7 +1419,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "auth",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1338,14 +1433,18 @@
     "id": "amplitude",
     "name": "Amplitude",
     "notes": "Official pricing FAQ: Free plan, no credit card required, no time limit.",
-    "source_url": "http://www.amplitude.com/pricing",
+    "source_url": "https://www.amplitude.com/pricing",
     "tagline": "Product analytics with session replay and feature flags",
-    "url": "http://www.amplitude.com/pricing",
+    "url": "https://www.amplitude.com/pricing",
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "analytics",
+      "data",
+      "testing"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1363,7 +1462,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "analytics",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1381,7 +1483,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1399,7 +1503,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "realtime",
+      "support",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1417,7 +1525,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "realtime",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1435,7 +1546,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "ci",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1453,7 +1567,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "cms",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1471,7 +1588,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "cms",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1488,8 +1608,11 @@
     "notes": "Hard caps on Free (no overages); private datasets require paid plan.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$15/seat/month",
+    "use_cases": [
+      "cms",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1507,7 +1630,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "cms",
+      "design",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1525,7 +1652,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database",
+      "queues",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1542,8 +1673,11 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$3/month",
+    "use_cases": [
+      "design",
+      "productivity"
+    ],
     "specialty": "specialist",
     "regions": "Enterprise localized file hosting (data residency) is offered in the US, EU, Australia, India, Brazil, Japan and Canada; this is not a general user-country list.",
     "regions_source_url": "https://help.figma.com/hc/en-us/articles/15643274574871-Enable-localized-file-hosting"
@@ -1563,11 +1697,14 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "design",
+      "productivity"
+    ],
     "specialty": "specialist"
   },
   {
-    "card_required": null,
+    "card_required": false,
     "category": "docs",
     "expires": "never",
     "free_tier": "Unlimited bases, 1,000 records/base, 1 GB attachments/base, up to 5 editors, 100 automation runs/workspace/month, 1,000 API calls/workspace/month, 500 AI credits/editor/month",
@@ -1580,8 +1717,13 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$20/user/month billed yearly",
+    "use_cases": [
+      "docs",
+      "data",
+      "productivity",
+      "database"
+    ],
     "specialty": "specialist",
     "regions": "Enterprise Scale data residency: United States by default, Europe and Australia; an organization cannot span multiple data regions.",
     "regions_source_url": "https://support.airtable.com/articles/3345708696-data-residency-at-airtable"
@@ -1601,13 +1743,17 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "database",
+      "docs",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
     "card_required": null,
     "category": "email",
-    "expires": null,
+    "expires": "monthly reset",
     "free_tier": "250 contacts, max 500 email sends/month or 250/day",
     "id": "mailchimp",
     "name": "Mailchimp",
@@ -1618,8 +1764,12 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$13/month",
+    "use_cases": [
+      "email",
+      "marketing",
+      "automation"
+    ],
     "specialty": "specialist",
     "regions": "Users must not be based in comprehensively embargoed or sanctioned jurisdictions, including Cuba, Iran, North Korea, Syria, Russia and the Crimea, Zaporizhzhia, Kherson, Donetsk and Luhansk regions.",
     "regions_source_url": "https://mailchimp.com/legal/terms/?amp=&c6321869_page=7&c7649284_page=2"
@@ -1639,7 +1789,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "email",
+      "marketing",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1657,7 +1811,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1675,7 +1831,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "scheduling"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1693,7 +1852,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "testing",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1711,7 +1873,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "testing",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1729,7 +1894,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "forms",
+      "email"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1747,7 +1915,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "forms",
+      "email"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1765,7 +1936,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "email",
+      "database"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1783,7 +1958,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1801,7 +1980,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1819,7 +2000,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "agents",
+      "productivity"
+    ],
     "specialty": "specialist",
     "regions": "Published apps are hosted in the United States; Enterprise customers can contact sales to request European Union hosting instead.",
     "regions_source_url": "https://docs.replit.com/learn/projects-and-artifacts/replit-deployments"
@@ -1827,7 +2012,7 @@
   {
     "card_required": null,
     "category": "image",
-    "expires": "never",
+    "expires": "Daily token reset; unused tokens do not roll over",
     "free_tier": "150 fast tokens/day, reset daily with no rollover, Auto model only, public creations",
     "id": "leonardo-ai",
     "name": "Leonardo.Ai",
@@ -1838,7 +2023,7 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$12/month",
     "use_cases": [
       "images"
     ],
@@ -1868,7 +2053,7 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$10/month billed yearly",
     "use_cases": [
       "images"
     ],
@@ -1899,7 +2084,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "maps",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1917,7 +2105,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "maps",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1935,7 +2126,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "maps",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1953,7 +2147,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "data",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1971,7 +2169,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "analytics",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -1989,7 +2191,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "agents",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2007,7 +2213,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2026,8 +2236,7 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [
-      "data",
-      "images"
+      "data"
     ],
     "specialty": "specialist"
   },
@@ -2046,7 +2255,11 @@
     "has_free_tier": false,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "payments",
+      "ecommerce",
+      "finance"
+    ],
     "specialty": "specialist",
     "regions": "Paddle works with software businesses anywhere except unsupported countries (including Cuba, Iran, North Korea, Russia, Syria and Venezuela) under sanctions, banking-partner and anti-money-laundering rules; purchases from unsupported regions are also blocked.",
     "regions_source_url": "https://www.paddle.com/help/legal/sanctions/which-countries-are-supported-by-paddle"
@@ -2066,7 +2279,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "queues",
+      "automation",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2084,7 +2301,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "queues",
+      "automation",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2101,8 +2322,12 @@
     "notes": "Team features (round-robin, collective, routing forms, branding removal) require paid Teams plan. SMS/WhatsApp messaging uses paid credits.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$12/user/month billed yearly",
+    "use_cases": [
+      "scheduling",
+      "productivity",
+      "meetings"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2119,8 +2344,12 @@
     "notes": "No reminders, payments, group/round-robin events or branding removal on Free. 14-day paid trial downgrades to Free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
-    "use_cases": [],
+    "paid_from": "$10/seat/month billed yearly",
+    "use_cases": [
+      "scheduling",
+      "productivity",
+      "meetings"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2178,7 +2407,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "security",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2196,7 +2428,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "security",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2214,7 +2449,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "security",
+      "testing",
+      "ci"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2232,7 +2471,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "security",
+      "testing",
+      "ci"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2250,7 +2493,12 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "voice",
+      "realtime",
+      "automation",
+      "support"
+    ],
     "specialty": "specialist",
     "regions": "Data-processing regions: United States (US1), Ireland (IE1) and Australia (AU1); edge locations are separate from these regions.",
     "regions_source_url": "https://www.twilio.com/docs/global-infrastructure"
@@ -2269,7 +2517,7 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$5/month",
     "use_cases": [
       "voice"
     ],
@@ -2300,7 +2548,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "storage"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2318,7 +2568,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "testing",
+      "design",
+      "ci"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2336,7 +2590,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "testing",
+      "ci",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2376,7 +2634,10 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "support"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2394,7 +2655,9 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "monitoring"
+    ],
     "specialty": "specialist"
   },
   {
@@ -2413,7 +2676,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [
-      "video"
+      "meetings",
+      "video",
+      "realtime"
     ],
     "specialty": "specialist"
   },
@@ -2433,7 +2698,11 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [
-      "video"
+      "meetings",
+      "video",
+      "realtime",
+      "agents",
+      "voice"
     ],
     "specialty": "specialist"
   },
@@ -2441,18 +2710,22 @@
     "card_required": false,
     "category": "workflow-automation",
     "expires": "never",
-    "free_tier": "1,000 credits/month, 2 active scenarios, 15-minute minimum interval between scheduled runs, 3,500+ apps",
+    "free_tier": "1,000 credits/month, 2 active scenarios, 15-minute minimum interval between scheduled runs, 3,500+ apps; no access to the Make API on Free (API access starts on Core)",
     "id": "make",
     "name": "Make",
-    "notes": "Official pages say no credit card required and no time limit on free plan. Credits replaced operations in 2025; AI/complex modules can cost multiple credits.",
+    "notes": "Official pages say no credit card required and no time limit on free plan. Credits replaced operations in 2025; AI/complex modules can cost multiple credits. Make API access is not included in Free: the pricing comparison marks API endpoints 'Not included' for Free (60 calls/min on Core), so access_type is app, not api.",
     "source_url": "https://www.make.com/pricing",
     "tagline": "Visual no-code workflow automation",
     "url": "https://www.make.com/pricing",
     "verified_at": "2026-12-17",
     "has_free_tier": true,
-    "access_type": "api",
+    "access_type": "app",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "automation",
+      "productivity",
+      "agents"
+    ],
     "specialty": "specialist",
     "regions": "Make's master services agreement bars exporting or transferring services to prohibited countries, persons or entities, or permitting access or use in or from a U.S.-embargoed country or region, and allows blocking access by anyone subject to applicable sanctions or embargoes; no country list is published there.",
     "regions_source_url": "https://www.make.com/master-service-agreement.pdf"
@@ -2461,10 +2734,10 @@
     "card_required": false,
     "category": "workflow-automation",
     "expires": "never",
-    "free_tier": "100 tasks/month, 1 user, Zaps/Tables/Forms included",
+    "free_tier": "100 tasks/month, 1 user, unlimited Zaps/Tables/Forms assets (Tables up to 2,500 records, Forms up to 10 form project pages)",
     "id": "zapier",
     "name": "Zapier",
-    "notes": "Replacement for Pipedream: its Free plan is now development-only for Connect/production and Workflows/String shut down 2027-03-31. Zapier pricing says Free forever; new accounts also get a 14-day Professional trial, no card required.",
+    "notes": "Replacement for Pipedream: its Free plan is now development-only for Connect/production and Workflows/String shut down 2027-03-31. Zapier pricing says Free forever; new accounts also get a 14-day Professional trial, no card required. Forms ARE included in Free: official help lists unlimited tables and forms, 2,500 table records and 10 form pages on the Free plan.",
     "source_url": "https://zapier.com/pricing",
     "tagline": "No-code automation between web apps",
     "url": "https://zapier.com/pricing",
@@ -2472,7 +2745,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
-    "use_cases": [],
+    "use_cases": [
+      "automation",
+      "productivity",
+      "agents"
+    ],
     "specialty": "specialist",
     "regions": "Zapier states that, due to U.S. sanctions, it no longer provides services in sanctioned countries from 12 September 2024, listing Russia, Belarus, Iran, North Korea, Syria, Cuba and the Crimea region.",
     "regions_source_url": "https://zapier.com/l/us-sanctions"
@@ -2499,7 +2776,7 @@
       "research"
     ],
     "specialty": "generalist",
-    "free_models": "None",
+    "free_models": null,
     "paid_models": "GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra",
     "context_window": "1.05M tokens on current GPT-6 models",
     "trains_on_data_free": false,
@@ -2534,7 +2811,7 @@
       "research"
     ],
     "specialty": "generalist",
-    "free_models": "None",
+    "free_models": null,
     "paid_models": "Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2",
     "context_window": "1M tokens on current models",
     "trains_on_data_free": false,
@@ -2569,7 +2846,7 @@
       "research"
     ],
     "specialty": "generalist",
-    "free_models": "None",
+    "free_models": null,
     "paid_models": "grok-4.7, grok-4.6, grok-4.5, grok-4.3, grok-4.20",
     "context_window": "500K tokens (4.5-4.7); 1M (4.3/4.20)",
     "ads_free_tier": false,
@@ -2639,7 +2916,7 @@
       "research"
     ],
     "specialty": "generalist",
-    "free_models": "None",
+    "free_models": null,
     "paid_models": "deepseek-flash (V4.1-Flash-1017), deepseek-v4-pro",
     "context_window": "1M tokens",
     "ads_free_tier": false,
@@ -2690,7 +2967,7 @@
     "access_type": "api",
     "card_required": null,
     "category": "llm-api",
-    "expires": null,
+    "expires": "never",
     "free_tier": "GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash (vision) listed Free for input, cached input and output",
     "has_free_tier": true,
     "id": "zhipu-glm-zai",
@@ -2775,7 +3052,7 @@
       "research"
     ],
     "specialty": "generalist",
-    "free_models": "None",
+    "free_models": null,
     "paid_models": "MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3 (legacy)",
     "context_window": "1M tokens",
     "ads_free_tier": false,
@@ -2859,13 +3136,13 @@
     "access_type": "api",
     "card_required": null,
     "category": "llm-api",
-    "expires": null,
+    "expires": "never",
     "free_tier": "Rotating set of open-weight models priced at $0 per token; referral program gives $10 LLM API credit to both sides",
     "has_free_tier": true,
     "id": "novita-ai",
     "name": "Novita AI",
     "notes": "Free models rotate; evidence from official blog Aug-Oct 2026, December lineup unconfirmed.",
-    "paid_from": null,
+    "paid_from": "pay-as-you-go per token",
     "source_url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
     "tagline": "Serverless open-model APIs and GPU cloud",
     "url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
@@ -2929,7 +3206,7 @@
     "category": "llm-api",
     "expires": null,
     "free_tier": "No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits)",
-    "has_free_tier": false,
+    "has_free_tier": true,
     "id": "venice-ai",
     "name": "Venice AI",
     "notes": "Free plan is app-only; API calls consume purchased credits.",
@@ -2945,7 +3222,7 @@
       "research"
     ],
     "specialty": "generalist",
-    "free_models": "Base models; Z-Image Turbo and Chroma for images",
+    "free_models": "App only, no free API models: base models (10 text prompts/day); Z-Image Turbo and Chroma for images (15 image prompts/day). API access is pay-with-credits (0 monthly credits on Free)",
     "paid_models": "Premium/frontier models, Nano Banana Pro, Grok Imagine Quality via credits",
     "watermark_free": true,
     "commercial_use_free": true,
@@ -3099,7 +3376,7 @@
     "access_type": "api",
     "card_required": null,
     "category": "llm-api",
-    "expires": null,
+    "expires": "one-time allowance (3 hours indexed video)",
     "free_tier": "Vision API only: 3 hours (180 minutes) of indexed video including indexing, search and Q&A",
     "has_free_tier": true,
     "id": "reka",
@@ -3261,7 +3538,7 @@
     "has_free_tier": false,
     "id": "pika",
     "name": "Pika",
-    "notes": "Free account opens all models with no watermark, but nothing generates without purchased credits. Top-up credits expire 365 days after purchase.",
+    "notes": "Free account can open all models with no watermark, but includes 0 monthly credits (credit packs only), so no model is usable for free without purchased credits; free_models is therefore null. Top-up credits expire 365 days after purchase.",
     "paid_from": "$10/month Starter ($8 billed yearly) or $25 credit pack",
     "source_url": "https://pika.art/pricing",
     "tagline": "AI video, image and audio creation platform",
@@ -3273,7 +3550,7 @@
     "specialty": "specialist",
     "commercial_use_free": false,
     "decision_notes": "Free plan has 0 monthly credits, so generation needs purchased packs; commercial use is still barred while on Free even with bought credits.",
-    "free_models": "All models",
+    "free_models": null,
     "paid_models": "All models",
     "watermark_free": false,
     "benchmark": "Artificial Analysis text-to-video: 1095±13 Elo, rank 18 (Pika H3 Flex), snapshot 2026-12-17; free account has 0 monthly credits, generation requires purchased credits",
@@ -3287,13 +3564,13 @@
     "access_type": "app",
     "card_required": null,
     "category": "video",
-    "expires": null,
+    "expires": "never",
     "free_tier": "Basic plan $0 free forever with no monthly credits; free credits granted on registration and through monthly logins (amount not published by Kling).",
     "has_free_tier": true,
     "id": "kling-ai",
     "name": "Kling AI",
     "notes": "Consumer web/app free plan, not API. Free output watermarked, not for commercial use.",
-    "paid_from": null,
+    "paid_from": "$8.80/month",
     "source_url": "https://kling.ai/blog/kling-video-3-0-credit-cost-guide",
     "tagline": "AI video and image generator by Kuaishou",
     "url": "https://kling.ai",
@@ -3313,7 +3590,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "video",
     "expires": "Welcome credits expire 3 days after being granted",
     "free_tier": "Trial only: Free plan with 0 monthly credits; new users receive a one-time welcome package of free credits (amount not published in official terms), watermarked downloads.",
@@ -3348,7 +3625,7 @@
     "id": "suno",
     "name": "Suno",
     "notes": "Consumer web/app free plan, not API. Suno retains ownership of free-plan songs. Official pricing page blocked to fetcher; limits confirmed via official-page quotes in Dec 2026 checks.",
-    "paid_from": null,
+    "paid_from": "$8/month billed yearly",
     "source_url": "https://suno.com/pricing",
     "tagline": "AI song generator with vocals from text prompts",
     "url": "https://suno.com",
@@ -3409,7 +3686,7 @@
     "has_free_tier": false,
     "id": "ideogram",
     "name": "Ideogram",
-    "notes": "Legacy exception: accounts created before 2026-11-26 keep 30 credits/week; creator badge holders get 250/500/1,250 per week. Weekly credits cannot be used via API.",
+    "notes": "Legacy exception: accounts created before 2026-11-26 keep 30 credits/week; creator badge holders get 250/500/1,250 per week. Weekly credits cannot be used via API. New accounts start with zero free credits, so free_models is null for new users (models listed previously are paid/legacy only).",
     "paid_from": "pay-as-you-go credits from $10, or $20/month Plus ($15 billed yearly)",
     "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
     "tagline": "AI image generator known for readable text in images",
@@ -3421,7 +3698,7 @@
     "specialty": "specialist",
     "commercial_use_free": true,
     "decision_notes": "New accounts without a creator badge start with zero free credits since 2026-11-26; older eligible accounts keep 30/week. Free generations are public with limited downloads.",
-    "free_models": "Ideogram 4.6; Ideogram 4.5; Ideogram 4.0; Ideogram 3.0; Ideogram Vector; Partner models",
+    "free_models": null,
     "paid_models": "Ideogram 4.6; Ideogram Vector; Partner models",
     "trains_on_data_free": true,
     "watermark_free": null,
@@ -3432,7 +3709,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": true,
     "category": "image",
     "expires": null,
     "free_tier": "No free tier. No free trial on midjourney.com or Discord.",
@@ -3543,7 +3820,7 @@
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": false,
     "category": "speech",
     "expires": "Free credits valid for one year",
     "free_tier": "New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
@@ -3623,7 +3900,7 @@
     "id": "otter-ai",
     "name": "Otter.ai",
     "notes": "Consumer web/app free plan; API/webhooks are paid-tier features.",
-    "paid_from": null,
+    "paid_from": "$8.33/user/month billed yearly",
     "source_url": "https://otter.ai/pricing",
     "tagline": "AI meeting notetaker with live transcription",
     "url": "https://otter.ai",
@@ -3673,7 +3950,7 @@
     "access_type": "app",
     "card_required": null,
     "category": "ai-coding",
-    "expires": null,
+    "expires": "never",
     "free_tier": "Free $0: limited Grok Build agent requests and limited Chat requests; no third-party models, no Cloud Agents. Exact count unpublished.",
     "has_free_tier": true,
     "id": "cursor",
@@ -3703,7 +3980,7 @@
     "access_type": "app",
     "card_required": null,
     "category": "ai-coding",
-    "expires": null,
+    "expires": "never",
     "free_tier": "Free $0: light quota to code with agents (size unpublished), limited models, unlimited inline edits and Tab completions. No Devin Cloud sessions.",
     "has_free_tier": true,
     "id": "windsurf",
@@ -3733,7 +4010,7 @@
     "access_type": "app",
     "card_required": false,
     "category": "ai-coding",
-    "expires": null,
+    "expires": "monthly reset",
     "free_tier": "Free $0: 2,000 inline completions/month, limited chat and agent usage (allowance unpublished), entry-level models, agent mode and CLI included.",
     "has_free_tier": true,
     "id": "github-copilot-free",
@@ -3810,7 +4087,7 @@
     "access_type": "app",
     "card_required": null,
     "category": "ai-coding",
-    "expires": null,
+    "expires": "monthly reset",
     "free_tier": "AI Free $0: 3 AI credits per 30 days for cloud-model features (1 credit = $1); resets every 30 days; no extra credit purchases on Free.",
     "has_free_tier": true,
     "id": "jetbrains-ai-assistant",
@@ -3839,7 +4116,7 @@
     "access_type": "both",
     "card_required": null,
     "category": "ai-coding",
-    "expires": null,
+    "expires": "never",
     "free_tier": "Perpetual Free Tier: 50 chat/agentic interactions/month in IDE, autocomplete and CLI completions, 1,000 LOC/month code transformation, 10 agent code-generation tasks.",
     "has_free_tier": true,
     "id": "amazon-q-developer",
@@ -3870,13 +4147,13 @@
     "access_type": "app",
     "card_required": null,
     "category": "ai-coding",
-    "expires": null,
+    "expires": "daily reset",
     "free_tier": "Free Jules plan: 15 tasks/day, 3 concurrent tasks, Gemini 2.5 Pro access. Must be 18+.",
     "has_free_tier": true,
     "id": "google-jules",
     "name": "Google Jules (Gemini Code Assist)",
     "notes": "Paid access via Google AI Pro/Ultra (100/300 tasks/day). Gemini Code Assist individual reportedly discontinued 2026-06-18, unverified officially.",
-    "paid_from": null,
+    "paid_from": "$19.99/month",
     "source_url": "https://jules.google/docs/usage-limits",
     "tagline": "Google asynchronous coding agent",
     "url": "https://jules.google/docs/usage-limits",
@@ -3967,7 +4244,7 @@
     "id": "lovable",
     "name": "Lovable",
     "notes": "Cheapest paid price not verified on official docs page.",
-    "paid_from": null,
+    "paid_from": "$21/month billed yearly",
     "source_url": "https://docs.lovable.dev/introduction/subscription-plans",
     "tagline": "AI app builder that generates full-stack web apps",
     "url": "https://docs.lovable.dev/introduction/subscription-plans",
@@ -4116,13 +4393,13 @@
     "access_type": "app",
     "card_required": null,
     "category": "ai-coding",
-    "expires": null,
+    "expires": "monthly reset",
     "free_tier": "Perpetual Free $0: 50 credits/month, open-weight models and Claude Sonnet 4.5 with limits. No add-on purchases on Free.",
     "has_free_tier": true,
     "id": "kiro",
     "name": "Kiro (AWS)",
     "notes": "Unused credits do not roll over. Cheapest paid price not captured officially.",
-    "paid_from": null,
+    "paid_from": "$20/month",
     "source_url": "https://kiro.dev/pricing/",
     "tagline": "AWS spec-driven agentic IDE",
     "url": "https://kiro.dev/pricing/",
@@ -4182,7 +4459,11 @@
     "tagline": "Serverless GPU inference and model deployment",
     "url": "https://www.baseten.co/pricing/",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4200,7 +4481,11 @@
     "tagline": "Pay-per-second GPU pods and serverless endpoints",
     "url": "https://www.runpod.io/pricing",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4218,7 +4503,11 @@
     "tagline": "On-demand NVIDIA GPU cloud instances",
     "url": "https://lambda.com/pricing",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4236,7 +4525,11 @@
     "tagline": "GPU rental marketplace, per-second billing",
     "url": "https://vast.ai/launch-your-gpu",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4254,7 +4547,11 @@
     "tagline": "Marketplace of independent GPU VM hosts",
     "url": "https://tensordock.com/",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4272,7 +4569,11 @@
     "tagline": "Distributed consumer-GPU cloud",
     "url": "https://salad.com/pricing/",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4290,7 +4591,11 @@
     "tagline": "Decentralized GPU cloud and IO Intelligence API",
     "url": "https://io.net/docs/guides/payment/io-intelligence-payments",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4308,7 +4613,11 @@
     "tagline": "Decentralized cloud compute marketplace",
     "url": "https://akash.network/docs/getting-started/",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4326,7 +4635,11 @@
     "tagline": "Hosted open-model inference from Ollama team",
     "url": "https://ollama.com/pricing",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "agents",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4345,8 +4658,8 @@
     "url": "https://weaviate.io/pricing",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "data",
-      "code"
+      "database",
+      "data"
     ],
     "specialty": "specialist",
     "ads_free_tier": false,
@@ -4376,8 +4689,8 @@
     "url": "https://zilliz.com/pricing",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "data",
-      "code"
+      "database",
+      "data"
     ],
     "specialty": "specialist",
     "ads_free_tier": false,
@@ -4407,8 +4720,8 @@
     "url": "https://www.trychroma.com/cloud-wind-down",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "data",
-      "code"
+      "database",
+      "data"
     ],
     "specialty": "specialist",
     "benchmark": "Independent test 14 Dec 2026 (Metarix): recall@10 0.846, p50 4.4 ms, p95 5.7 ms on 100k nytimes-256 vectors, Chroma 1.5.9 HNSW defaults, one query at a time on 4 vCPU; slowest queries in that test, fastest load. Chroma is absent from ANN-Benchmarks; no MTEB model score (vector DB, cloud winding down)",
@@ -4527,7 +4840,7 @@
     "paid_models": "100+ search-engine APIs via monthly plans",
     "trains_on_data_free": null,
     "benchmark": "Open benchmark Nov 2026 (run by competitor cloro, harness/answers public): SimpleQA Verified 93.9% (1,000), FreshQA 86.9% (358), FRAMES multi-hop 76.8% (824), median latency 8.20 s, one search per question",
-    "benchmark_source_url": "http://dev.to/cloro/what-is-the-most-accurate-web-search-api-for-ai-agents-3l5g",
+    "benchmark_source_url": "https://dev.to/cloro/what-is-the-most-accurate-web-search-api-for-ai-agents-3l5g",
     "quality_tier": "strong",
     "best_for": "Most complete Google SERP features (AI Overview, PAA, local, shopping) across 100+ engines, if slow/expensive is acceptable."
   },
@@ -4586,7 +4899,11 @@
     "tagline": "Secure cloud sandboxes for AI-generated code",
     "url": "https://e2b.dev/pricing",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "agents",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4604,7 +4921,11 @@
     "tagline": "Elastic sandbox infrastructure for AI agents",
     "url": "https://www.daytona.io/pricing",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "agents",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4622,7 +4943,11 @@
     "tagline": "LLM observability, tracing and evaluation",
     "url": "https://www.langchain.com/pricing",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "agents",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4640,7 +4965,11 @@
     "tagline": "LLM observability and AI gateway",
     "url": "https://helicone.ai/pricing",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "agents",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4658,7 +4987,11 @@
     "tagline": "AI gateway with routing, guardrails, observability",
     "url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "agents",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -4676,19 +5009,23 @@
     "tagline": "GPU compute, sandboxes and hosted training",
     "url": "https://www.primeintellect.ai/compute",
     "verified_at": "2026-12-17",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "data",
+      "agents"
+    ],
     "specialty": "specialist"
   },
   {
     "access_type": "app",
     "card_required": null,
     "category": "ai-app",
-    "expires": null,
+    "expires": "never",
     "free_tier": "Unlimited everyday text messages (abuse safeguards) on GPT-5.6 Luna; separate unpublished limits for images, uploads, voice; 512MB Library storage; ads may appear in some countries",
     "has_free_tier": true,
     "id": "chatgpt-app",
     "name": "ChatGPT Free",
-    "notes": "API billed separately, not included.",
+    "notes": "API billed separately, not included. Official Free Tier FAQ (help.openai.com, checked 2026-12-17) states: 'Free users have access to GPT-5.6 Luna.' Pricing/marketing pages say GPT-6 Luna; free_models follows the FAQ as the source_url of record and flags the conflict.",
     "paid_from": "$8/month Go (US)",
     "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
     "tagline": "OpenAI general AI assistant",
@@ -4700,7 +5037,7 @@
       "research"
     ],
     "specialty": "generalist",
-    "free_models": "GPT-6 Luna (help FAQ still says GPT-5.6 Luna)",
+    "free_models": "GPT-5.6 Luna (official Free Tier FAQ wording; OpenAI pricing page markets GPT-6 Luna - official pages conflict)",
     "paid_models": "GPT-6 Sol/Astra tiers on Plus/Pro",
     "context_window": "27K tokens Instant on Free",
     "trains_on_data_free": true,
@@ -4717,13 +5054,13 @@
     "access_type": "app",
     "card_required": false,
     "category": "ai-app",
-    "expires": null,
+    "expires": "never",
     "free_tier": "$0 free for everyone; limited usage every 5 hours and weekly, exact count unpublished; up to 5 Projects",
     "has_free_tier": true,
     "id": "claude-app",
     "name": "Claude Free",
     "notes": "US paid entry not verified (regional pricing retrieved). API separate.",
-    "paid_from": null,
+    "paid_from": "$17/month billed yearly",
     "source_url": "https://claude.com/pricing",
     "tagline": "Anthropic AI assistant for chat and work",
     "url": "https://claude.com",
@@ -4750,7 +5087,7 @@
     "access_type": "app",
     "card_required": false,
     "category": "ai-app",
-    "expires": null,
+    "expires": "never",
     "free_tier": "$0 with Google Account; compute-based limits refreshing every 5 hours until weekly cap, exact count unpublished; 32k-token context without AI plan",
     "has_free_tier": true,
     "id": "gemini-app",
@@ -4806,13 +5143,13 @@
     "ads_free_tier": true,
     "decision_notes": "Free limits unpublished and free model unnamed; verify in app.",
     "regions": "Available globally in over 170 markets, with exceptions for regions like China (excluding Hong Kong SAR) and embargoed markets, where Copilot is either not available or not supported; the embargoed markets are not named.",
-    "regions_source_url": "http://support.microsoft.com/en-gb/microsoft-365-copilot/supported-languages-for-microsoft-365-copilot"
+    "regions_source_url": "https://support.microsoft.com/en-gb/microsoft-365-copilot/supported-languages-for-microsoft-365-copilot"
   },
   {
     "access_type": "app",
     "card_required": null,
     "category": "ai-app",
-    "expires": null,
+    "expires": "never",
     "free_tier": "Practically unlimited basic searches; 3 Pro Searches/day; 1 Research query/month; no advanced model choice or image generation",
     "has_free_tier": true,
     "id": "perplexity-app",
@@ -5044,9 +5381,9 @@
     "url": "https://gamma.app",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "chat",
-      "write",
-      "research"
+      "presentations",
+      "design",
+      "docs"
     ],
     "specialty": "generalist",
     "commercial_use_free": null,
@@ -5072,15 +5409,13 @@
     "id": "canva-ai-app",
     "name": "Canva AI free (Magic Studio)",
     "notes": "Pro has 10x Free AI allowance.",
-    "paid_from": "US$18/month Pro",
+    "paid_from": "US$18/month Pro billed monthly (US$12/month billed yearly, US$144/year)",
     "source_url": "https://www.canva.com/en_gb/pricing/",
     "tagline": "Design platform with Magic Studio AI tools",
     "url": "https://www.canva.com",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "chat",
-      "write",
-      "research"
+      "design"
     ],
     "specialty": "generalist",
     "commercial_use_free": true,
@@ -5112,9 +5447,7 @@
     "url": "https://www.capcut.com",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "chat",
-      "write",
-      "research"
+      "video"
     ],
     "specialty": "generalist",
     "commercial_use_free": null,
@@ -5144,9 +5477,9 @@
     "url": "https://www.descript.com",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "chat",
-      "write",
-      "research"
+      "video",
+      "voice",
+      "write"
     ],
     "specialty": "generalist",
     "commercial_use_free": null,
@@ -5164,13 +5497,13 @@
     "access_type": "app",
     "card_required": null,
     "category": "ai-app",
-    "expires": null,
+    "expires": "one-time trial allowance",
     "free_tier": "No free tier: Free/Plus get limited trial AI responses (amount unpublished); then Business/Enterprise required",
     "has_free_tier": false,
     "id": "notion-ai-app",
     "name": "Notion AI",
     "notes": "Trial, not free tier. Notion AI included only in Business/Enterprise.",
-    "paid_from": null,
+    "paid_from": "$20/user/month billed yearly",
     "source_url": "https://www.notion.com/en-gb/help/complimentary-ai-responses",
     "tagline": "AI inside Notion workspace",
     "url": "https://www.notion.com",
@@ -5209,9 +5542,7 @@
     "url": "https://www.grammarly.com",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "chat",
-      "write",
-      "research"
+      "write"
     ],
     "specialty": "generalist",
     "free_models": "Grammarly writing models; 100 generative AI prompts/month",
@@ -5241,9 +5572,8 @@
     "url": "https://quillbot.com",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "chat",
       "write",
-      "research"
+      "study"
     ],
     "specialty": "generalist",
     "free_models": "Paraphraser/Humanizer/Summarizer models; 125-word paraphrase cap",
@@ -5347,7 +5677,7 @@
     "id": "huggingchat-app",
     "name": "HuggingChat",
     "notes": "Exact credit not read directly on official pricing doc.",
-    "paid_from": null,
+    "paid_from": "$9/month",
     "source_url": "https://huggingface.co/spaces/huggingchat/chat-ui/discussions/764",
     "tagline": "Open-model chat by Hugging Face",
     "url": "https://huggingface.co/chat",
@@ -6102,8 +6432,8 @@
     "verified_at": "2026-12-17",
     "notes": "Standalone Premium ended 30 Aug 2026; Premium now comes with Adobe Firefly Pro at $19.99/month.",
     "use_cases": [
-      "music",
-      "voice"
+      "voice",
+      "productivity"
     ],
     "specialty": "specialist"
   },
@@ -6192,7 +6522,6 @@
     "verified_at": "2026-12-17",
     "notes": "Creator is $29/month billed monthly (24 voice hours/year on yearly billing). API from $0.01/1,000 characters.",
     "use_cases": [
-      "music",
       "voice"
     ],
     "specialty": "specialist",
@@ -6220,8 +6549,8 @@
     "verified_at": "2026-12-17",
     "notes": "Premium reader is $29/month billed monthly. API paid plans from $10/month; Simba 3.5 free allowance drops to 250K characters.",
     "use_cases": [
-      "music",
-      "voice"
+      "voice",
+      "productivity"
     ],
     "specialty": "specialist",
     "commercial_use_free": null,
@@ -6252,8 +6581,8 @@
     "verified_at": "2026-12-17",
     "notes": "Lite is $13.90/month billed monthly; personal plans are private-listening only, commercial use needs the separate Commercial plans from $198/year.",
     "use_cases": [
-      "music",
-      "voice"
+      "voice",
+      "study"
     ],
     "specialty": "specialist"
   },
@@ -6452,8 +6781,7 @@
     "url": "https://www.khroma.co",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "design",
-      "images"
+      "design"
     ],
     "specialty": "specialist"
   },
@@ -6473,8 +6801,7 @@
     "url": "https://uizard.io/pricing",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "design",
-      "images"
+      "design"
     ],
     "specialty": "specialist"
   },
@@ -6494,8 +6821,7 @@
     "url": "https://stitch.google.com",
     "verified_at": "2026-12-17",
     "use_cases": [
-      "design",
-      "images"
+      "design"
     ],
     "specialty": "specialist",
     "commercial_use_free": true,
@@ -6540,7 +6866,7 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "design",
-      "images"
+      "hosting"
     ],
     "specialty": "specialist"
   },
@@ -6561,7 +6887,7 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "design",
-      "images"
+      "hosting"
     ],
     "specialty": "specialist",
     "commercial_use_free": null,
@@ -6584,7 +6910,8 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "design",
-      "images"
+      "hosting",
+      "cms"
     ],
     "specialty": "specialist"
   },
@@ -6604,7 +6931,8 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "design",
-      "images"
+      "hosting",
+      "marketing"
     ],
     "specialty": "specialist"
   },
@@ -6625,7 +6953,8 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "design",
-      "images"
+      "hosting",
+      "cms"
     ],
     "specialty": "specialist"
   },
@@ -6972,7 +7301,8 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "marketing",
-      "write"
+      "analytics",
+      "research"
     ],
     "specialty": "specialist",
     "commercial_use_free": null,
@@ -6995,7 +7325,8 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "marketing",
-      "write"
+      "analytics",
+      "research"
     ],
     "specialty": "specialist",
     "commercial_use_free": null,
@@ -7045,7 +7376,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-marketing",
     "expires": "never",
     "free_tier": "Free forever: up to 3 channels, 10 scheduled posts/channel at a time, 100 ideas, 1 user, AI Assistant, Insights, community inbox; API access with 5 keys and 1,000 requests/channel/month up to 3,000",
@@ -7059,7 +7390,7 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "marketing",
-      "write"
+      "scheduling"
     ],
     "specialty": "specialist"
   },
@@ -7101,7 +7432,7 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "marketing",
-      "write"
+      "scheduling"
     ],
     "specialty": "specialist"
   },
@@ -7122,7 +7453,8 @@
     "verified_at": "2026-12-17",
     "use_cases": [
       "marketing",
-      "write"
+      "scheduling",
+      "analytics"
     ],
     "specialty": "specialist"
   },
@@ -7483,7 +7815,7 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$10.99/user/mo billed annually (Starter)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://asana.com/pricing",
     "source_url": "https://asana.com/pricing",
@@ -8761,7 +9093,7 @@
     "notes": "7-day trial only on quarterly plan, card required for trial.",
     "use_cases": [
       "career",
-      "write"
+      "data"
     ],
     "specialty": "specialist"
   },
@@ -9660,11 +9992,11 @@
     "card_required": null,
     "category": "video",
     "expires": "Daily credits do not roll over",
-    "free_tier": "Free with a Google account, no subscription: 50 Flow credits/day; a Veo 3.1 Lite clip (4, 6 or 8s, 720p) costs 10 credits",
+    "free_tier": "Free with a Google account, no subscription: 50 Flow credits/day; a Veo 3.1 Lite clip (4, 6 or 8s, 720p) costs 10 credits. Peak-hours restriction: during peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may not be able to generate videos (images and the Flow Agent still work)",
     "has_free_tier": true,
     "id": "google-flow",
     "name": "Google Flow",
-    "notes": "Flow has no plan of its own: Google AI Plus $4.99/mo (US) adds 200 Flow credits/month, Pro $19.99/mo adds 1,000, Ultra $99.99/mo adds 10,000. Distinct from Gemini API/app entries already listed. Card requirement for the free daily credits not stated in the official help text quoted; marked null.",
+    "notes": "Flow has no plan of its own: Google AI Plus $4.99/mo (US) adds 200 Flow credits/month, Pro $19.99/mo adds 1,000, Ultra $99.99/mo adds 10,000. Peak hours roughly 2-5 PM UTC: without a subscription video generation may be unavailable; images and the Google Flow Agent remain available. Distinct from Gemini API/app entries already listed. Card requirement for the free daily credits not stated in the official help text quoted; marked null.",
     "paid_from": "$4.99/mo",
     "source_url": "https://support.google.com/flow/answer/16526234",
     "specialty": "specialist",
@@ -9884,9 +10216,9 @@
     "has_free_tier": false,
     "id": "kaiber",
     "name": "Kaiber",
-    "notes": "Starter $10/mo or $8/mo billed annually for 500 credits/month (no Beat Sync); Creator $29/mo (1,500 credits), Pro $99/mo. Credit expiry is conflicting across sources (help center: credits do not expire/roll over; terms: expire one year after issuance), so expires is null. UNCERTAIN: source_url is a secondary page summarizing kaiber.ai pricing checked 2026-12-17 because the official pricing page could not be fetched in this run (browser rate limit); recheck kaiber.ai/pricing before merging.",
-    "paid_from": "$10/mo",
-    "source_url": "https://saaspic.com/tools/kaiber-ai/",
+    "notes": "Official Kaiber help center: $5 5-day trial (500 credits, full access) converts to Creator Monthly; Starter $10/mo or $8/mo annual (500 credits/month, standard models, no Beat Sync); Creator $29/mo or $23/mo annual (1,500 credits); Pro $99/mo or $79/mo annual (5,000 credits). Help center says credits don't expire and roll over month to month; terms previously conflicted (expire one year after issuance), so expires stays null.",
+    "paid_from": "$10/mo Starter ($8/mo billed annually)",
+    "source_url": "https://helpcenter.kaiber.ai/articles/6291249-kaiber-plans-what-you-need-to-know",
     "specialty": "specialist",
     "tagline": "AI video/animation for music visuals with Beat Sync",
     "url": "https://kaiber.ai",
@@ -10000,7 +10332,7 @@
     "access_type": "both",
     "card_required": false,
     "category": "speech",
-    "expires": "never",
+    "expires": "Monthly credits reset each month; unused credits/minutes do not roll over",
     "free_tier": "Free Tier: 8,000 credits/month (up to about 7 minutes of generation), up to 500 characters per generation, 3 public voice slots, no credit card needed",
     "has_free_tier": true,
     "id": "fish-audio",
@@ -10870,7 +11202,7 @@
     "url": "https://kilo.ai/pricing",
     "source_url": "https://kilo.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Kilo Gateway is $0/month plus model usage at provider rates with a 5% processing fee on credit purchases. Card requirement for free use not confirmed on an official page opened directly.",
+    "notes": "Kilo Gateway is $0/month plus model usage at provider rates passed through without markup. The official pricing page checked 2026-12-17 no longer states a 5% processing fee on credit purchases (removed as outdated; fee not confirmed on the current official page). Card requirement for free use not confirmed on an official page opened directly.",
     "use_cases": [
       "code"
     ],
@@ -11154,7 +11486,8 @@
     "url": "https://marketmuse.com/pricing",
     "use_cases": [
       "marketing",
-      "write"
+      "analytics",
+      "research"
     ],
     "verified_at": "2026-12-17"
   },
@@ -11424,7 +11757,7 @@
     "url": "https://publer.com/plans",
     "use_cases": [
       "marketing",
-      "write"
+      "scheduling"
     ],
     "verified_at": "2026-12-17"
   },
@@ -11465,8 +11798,9 @@
     "tagline": "Email marketing and automation platform for creators",
     "url": "https://kit.com/pricing",
     "use_cases": [
+      "email",
       "marketing",
-      "write"
+      "automation"
     ],
     "verified_at": "2026-12-17"
   },
@@ -11486,8 +11820,9 @@
     "tagline": "Newsletter platform with website, podcast and recommendation network",
     "url": "https://www.beehiiv.com/pricing",
     "use_cases": [
+      "email",
       "marketing",
-      "write"
+      "docs"
     ],
     "verified_at": "2026-12-17"
   },
@@ -11507,8 +11842,10 @@
     "tagline": "Email/SMS marketing automation with AI Composer for ecommerce",
     "url": "https://www.klaviyo.com/pricing",
     "use_cases": [
+      "email",
       "marketing",
-      "write"
+      "automation",
+      "ecommerce"
     ],
     "verified_at": "2026-12-17"
   },
@@ -12020,7 +12357,7 @@
     "name": "Adobe Express",
     "category": "ai-design",
     "tagline": "Template design, photo, video and PDF editor with Firefly AI",
-    "free_tier": "Free: $0 with Adobe account, no credit card required, essential tools, limited generative AI credits/assets and limited free daily generations, 5 GB storage",
+    "free_tier": "Free: $0 with Adobe account, no credit card required, essential tools, limited free daily generations (number unpublished; no monthly generative-credits allocation on Free), limited assets, 5 GB storage",
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$9.99/month billed monthly",
@@ -12029,7 +12366,7 @@
     "url": "https://www.adobe.com/express/pricing",
     "source_url": "https://www.adobe.com/express/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Premium adds 250 generative credits/month, premium templates/assets and brand kits; Adobe does not publish the exact number of free daily generations.",
+    "notes": "Premium adds 250 generative credits/month, premium templates/assets and brand kits. Official compare table marks 'Generative credits' as not included (-) on Free and 250/month on Premium; Free instead gets free daily generations / limited free use for specific AI features, exact number unpublished. Adobe's plan tagline phrase 'limited generative AI credits' conflicts with its own compare table; the table wording is used here.",
     "use_cases": [
       "design",
       "images"
@@ -12137,7 +12474,7 @@
     "notes": "Basic is $18/site/month billed monthly and adds custom domain and banner removal (2,000 credits/month); Pro $25/site/month billed yearly. Card requirement not stated in pricing extracts.",
     "use_cases": [
       "design",
-      "images"
+      "hosting"
     ],
     "specialty": "specialist"
   },
@@ -12158,7 +12495,8 @@
     "notes": "Business Site is $20/month billed monthly (custom domain first year, branding removed, multi-page); Premium $40/month billed monthly.",
     "use_cases": [
       "design",
-      "images"
+      "hosting",
+      "marketing"
     ],
     "specialty": "specialist"
   },
@@ -12179,7 +12517,8 @@
     "notes": "Basic is $25/month billed monthly; new sign-ups also get a 7-day Business trial with no card. Free includes Softr API/MCP for databases and workflows.",
     "use_cases": [
       "design",
-      "code"
+      "automation",
+      "productivity"
     ],
     "specialty": "specialist"
   },
@@ -12220,8 +12559,8 @@
     "verified_at": "2026-12-17",
     "notes": "Pricing changed in late 2026 to a Connect-based model: Free is development only, Startup includes 100 external users and 10,000 usage credits/mo. Earlier workflow plans (100 free credits/mo, Basic $29/mo) were replaced; confirm current terms on the pricing page.",
     "use_cases": [
-      "agents",
-      "automation"
+      "automation",
+      "agents"
     ],
     "specialty": "specialist"
   },
@@ -12241,8 +12580,8 @@
     "verified_at": "2026-12-17",
     "notes": "One credit covers a whole run regardless of steps; AI steps on included models cost extra based on model cost, each agent tool call is 1 credit. Self-hostable Community Edition also available.",
     "use_cases": [
-      "agents",
-      "automation"
+      "automation",
+      "agents"
     ],
     "specialty": "specialist"
   },
@@ -12254,7 +12593,7 @@
     "free_tier": "Sandbox free: 500 app runs/month, 200 one-time AI credits (basic models), 1 team member, up to 5 apps, 50 knowledge documents, 50 MB vector storage, 1,000 trigger events total",
     "has_free_tier": true,
     "access_type": "both",
-    "paid_from": "$59 per workspace/mo billed annually ($590/year, Professional)",
+    "paid_from": "$59/workspace/month billed monthly ($590/workspace/year billed annually, Professional)",
     "card_required": null,
     "expires": "never",
     "url": "https://dify.ai/pricing/dify-cloud",
@@ -12314,7 +12653,7 @@
     "name": "Coze",
     "category": "ai-agents",
     "tagline": "ByteDance platform for building AI agents, bots and workflows",
-    "free_tier": "Free to build; each account gets 30 free API calls and 100 free Web SDK calls, plus 10 free workflow test runs per day; model/plugin usage beyond that is billed in Coze tokens",
+    "free_tier": "Free to build with recurring daily allowance: 10 free workflow test runs per day per workflow; plus one-time quotas of 30 free API calls and 100 free Web SDK calls per account, after which model/plugin usage is billed in Coze tokens",
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": null,
@@ -12323,7 +12662,7 @@
     "url": "https://docs.coze.com/guides/token",
     "source_url": "https://docs.coze.com/guides/token",
     "verified_at": "2026-12-17",
-    "notes": "Coze Premium subscription exists but its price was not verified on an official page in this pass, so paid_from is null. Free API/SDK quotas are one-time, not monthly.",
+    "notes": "Coze Premium subscription exists but its price was not verified on an official page in this pass, so paid_from is null. Criterion applied (same as Brave Search API): recurring free allowance usable without paying = free tier; one-time credit alone would not qualify. Coze qualifies via the recurring 10 free workflow test runs/day; the 30 API / 100 Web SDK calls are one-time, not monthly.",
     "use_cases": [
       "agents",
       "automation"
@@ -12832,7 +13171,9 @@
     "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
     "verified_at": "2026-12-17",
     "notes": "Private-repository Pages need a paid GitHub plan. GitHub says Pages is not for running an online business/e-commerce/SaaS as free hosting. Card requirement not stated on the limits page.",
-    "use_cases": [],
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12847,10 +13188,12 @@
     "card_required": true,
     "expires": null,
     "url": "https://www.koyeb.com/docs/faqs/pricing",
-    "source_url": "https://www.koyeb.com/blog/koyeb-is-joining-mistral-ai-to-build-the-future-of-ai-infrastructure",
+    "source_url": "https://www.koyeb.com/docs/faqs/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Starter/free sign-up removed for new users in the Feb 17, 2026 Mistral announcement; existing organizations keep their plan. Pricing FAQ says a credit card is required (with a $29 pre-authorization hold) and still describes downgrading to Starter, which conflicts with the announcement - treat new-user free access as unavailable.",
-    "use_cases": [],
+    "notes": "Official pricing FAQ ('Is there a free tier?'): each organization has one free web Service (Frankfurt or Washington, D.C., 512MB RAM, 0.1 vCPU, 2GB SSD) and one free PostgreSQL database (5 hours active time, 1GB storage); FAQ also says a credit card is required with a $29 pre-authorization hold and that Pro is $29 with $10 compute included. The Feb 17, 2026 Mistral announcement said new sign-ups must subscribe to Pro or above and Starter/free sign-up was removed for new users, while the FAQ still describes downgrading to Starter - conflict noted; treat new-user free access as unavailable, free resources as inside a paid account.",
+    "use_cases": [
+      "hosting"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12868,7 +13211,9 @@
     "source_url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
     "verified_at": "2026-12-17",
     "notes": "Formerly TiDB Cloud Serverless (renamed Aug 12, 2025). At the free quota, new connections are denied and existing ones throttled until the monthly reset or a spending limit is set; free-plan memory per query limited to 256 MiB. A card is needed to create more than 5 instances or set a spending limit; signup card requirement not stated in the FAQ read.",
-    "use_cases": [],
+    "use_cases": [
+      "database"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12886,7 +13231,9 @@
     "source_url": "https://www.cockroachlabs.com/pricing.md",
     "verified_at": "2026-12-17",
     "notes": "Legacy Basic plan (50M RUs + 10 GiB free/month) only remains for pre-Sep 15, 2026 clusters. Standard trial needs no credit card; Mission Critical does. After trial, without a payment method the cluster pauses. Self-hosted CockroachDB is free for businesses under $10M annual revenue.",
-    "use_cases": [],
+    "use_cases": [
+      "database"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12904,7 +13251,9 @@
     "source_url": "https://redis.io/docs/latest/operate/rc/subscriptions/view-essentials-subscription/essentials-plan-details/",
     "verified_at": "2026-12-17",
     "notes": "No replication/high availability or backups on the free 30 MB plan; best-effort SLA, community support. Redis blog states no credit card required for the free plan.",
-    "use_cases": [],
+    "use_cases": [
+      "database"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12922,7 +13271,11 @@
     "source_url": "https://www.kinde.com/pricing/",
     "verified_at": "2026-12-17",
     "notes": "No credit card required. Users on paid subscriptions billed through Kinde do not count toward MAU; Kinde billing carries a 0.7% per-transaction fee.",
-    "use_cases": [],
+    "use_cases": [
+      "auth",
+      "payments",
+      "testing"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12940,7 +13293,10 @@
     "source_url": "https://stytch.com/pricing",
     "verified_at": "2026-12-17",
     "notes": "Full authn/authz feature suite included without plan gating. Per-MAU overage rate not published on the pricing page read; card requirement not stated there.",
-    "use_cases": [],
+    "use_cases": [
+      "auth",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12958,7 +13314,10 @@
     "source_url": "https://logto.io/pricing",
     "verified_at": "2026-12-17",
     "notes": "No credit card required. MFA, organizations, RBAC and enterprise SSO are paid add-ons excluded from Free. Open-source version can be self-hosted free.",
-    "use_cases": [],
+    "use_cases": [
+      "auth",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12976,7 +13335,9 @@
     "source_url": "https://www.tigrisdata.com/pricing/",
     "verified_at": "2026-12-17",
     "notes": "No card to start; allowance resets monthly and applies before metering. Free allowance covers Standard storage only; DELETE/CANCEL requests are free.",
-    "use_cases": [],
+    "use_cases": [
+      "storage"
+    ],
     "specialty": "specialist"
   },
   {
@@ -12994,7 +13355,10 @@
     "source_url": "https://www.honeycomb.io/pricing",
     "verified_at": "2026-12-17",
     "notes": "An event is one trace span or structured log (up to 1 MB, 2,000 attributes). Card requirement not stated on the pricing page read.",
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13012,7 +13376,10 @@
     "source_url": "https://newrelic.com/pricing/free-tier",
     "verified_at": "2026-12-17",
     "notes": "No credit card required. Exceeding 100 GB stops data ingest and platform access until upgrade or the first day of the next month; alert at 85% of the limit.",
-    "use_cases": [],
+    "use_cases": [
+      "monitoring",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13030,7 +13397,9 @@
     "source_url": "https://www.rollbar.com/pricing",
     "verified_at": "2026-12-17",
     "notes": "No credit card required. Processing stops at the monthly limit by default rather than billing overages. Separate 14-day Advanced trial exists but is not the free tier.",
-    "use_cases": [],
+    "use_cases": [
+      "monitoring"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13043,12 +13412,15 @@
     "access_type": "both",
     "paid_from": "$3.65/user/month Standard (2,500 build minutes/month)",
     "card_required": null,
-    "expires": null,
+    "expires": "monthly reset",
     "url": "https://www.atlassian.com/software/bitbucket/pricing?tab=",
     "source_url": "https://www.atlassian.com/software/bitbucket/pricing?tab=",
     "verified_at": "2026-12-17",
     "notes": "Extra minutes on paid plans are $10 per 1,000/month; Free cannot buy extra minutes. Build minutes are multiplied by runner size. Card requirement not stated on the pricing page read.",
-    "use_cases": [],
+    "use_cases": [
+      "ci",
+      "automation"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13066,7 +13438,10 @@
     "source_url": "https://configcat.com/blog/top-launchdarkly-alternatives/",
     "verified_at": "2026-12-17",
     "notes": "No per-seat or per-MAU fees; flag reads from the local SDK cache are not counted, only config JSON downloads. Card requirement not stated on the official pages read.",
-    "use_cases": [],
+    "use_cases": [
+      "testing",
+      "analytics"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13084,7 +13459,11 @@
     "source_url": "https://www.datocms.com/pricing",
     "verified_at": "2026-12-17",
     "notes": "Hard caps: reaching a monthly limit makes the service cease to function as expected until reset/upgrade. Free includes Professional functionality with lower limits. Seat count is inconsistent across official summaries (2 editors vs 1 collaborator) and the extracted pricing page did not state a card requirement, so card_required is null.",
-    "use_cases": [],
+    "use_cases": [
+      "cms",
+      "design",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13102,7 +13481,11 @@
     "source_url": "https://prismic.io/pricing",
     "verified_at": "2026-12-17",
     "notes": "Exceeding the free allowance automatically locks the project. Visual Page Builder, GraphQL and Migration API included on Free. Card requirement not stated on the pricing page read.",
-    "use_cases": [],
+    "use_cases": [
+      "cms",
+      "design",
+      "data"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13120,7 +13503,9 @@
     "source_url": "https://healthchecks.io/pricing/",
     "verified_at": "2026-12-17",
     "notes": "Listens for pings from jobs rather than probing websites. No SMS/WhatsApp/phone credits on Free. Business plan is free on request for open-source projects and nonprofits. Card requirement not stated on the pricing page read.",
-    "use_cases": [],
+    "use_cases": [
+      "monitoring"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13138,7 +13523,11 @@
     "source_url": "https://www.svix.com/pricing/",
     "verified_at": "2026-12-17",
     "notes": "No credit card required, no SLA on Free. Only attempted messages count (retries and filtered messages free); each 64 KiB payload chunk counts as one message; no pay-as-you-go overage on Free.",
-    "use_cases": [],
+    "use_cases": [
+      "queues",
+      "automation",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13156,7 +13545,10 @@
     "source_url": "https://ngrok.com/docs/pricing-limits",
     "verified_at": "2026-12-17",
     "notes": "Monthly quotas reset each billing cycle; no additional usage beyond credit on Free. TCP endpoints on Free need a verified credit card (not charged); HTTP endpoints do not state a card requirement, so card_required is null overall.",
-    "use_cases": [],
+    "use_cases": [
+      "hosting",
+      "security"
+    ],
     "specialty": "specialist"
   },
   {
@@ -13335,6 +13727,7 @@
     "tagline": "Location APIs: geocoding, routing, places, map tiles and IP geolocation",
     "url": "https://www.geoapify.com/pricing/",
     "use_cases": [
+      "maps",
       "data"
     ],
     "verified_at": "2026-12-17"
@@ -13355,6 +13748,7 @@
     "tagline": "Worldwide forward/reverse geocoding API based on open data",
     "url": "https://opencagedata.com/pricing",
     "use_cases": [
+      "maps",
       "data"
     ],
     "verified_at": "2026-12-17"
@@ -13375,6 +13769,7 @@
     "tagline": "Geocoding, reverse geocoding, autocomplete, routing and maps APIs",
     "url": "https://www.locationiq.com/pricing",
     "use_cases": [
+      "maps",
       "data"
     ],
     "verified_at": "2026-12-17"
@@ -13390,10 +13785,10 @@
     "name": "OpenWeather",
     "notes": "One Call is a separate subscription; default daily cap is 2,000 calls, so set it to 1,000 to stay within the free allowance. Card requirement for free access not stated on official pricing text checked.",
     "paid_from": "$40/month Startup subscription, or One Call pay-per-call $0.0015 per call after 1,000 free/day",
-    "source_url": "http://openweathermap.org/price",
+    "source_url": "https://openweathermap.org/price",
     "specialty": "specialist",
     "tagline": "Weather APIs: current conditions, forecasts, One Call, air pollution and geocoding",
-    "url": "http://openweathermap.org/",
+    "url": "https://openweathermap.org/",
     "use_cases": [
       "data"
     ],
@@ -13577,7 +13972,9 @@
     "use_cases": [
       "marketing",
       "support",
-      "productivity"
+      "productivity",
+      "forms",
+      "email"
     ],
     "specialty": "specialist"
   },
@@ -13619,7 +14016,7 @@
     "verified_at": "2026-12-17",
     "notes": "Official help article: Free plan requires no credit card. Foundation/Scale offer a first month free, which is a trial on top of the permanent Free plan.",
     "use_cases": [
-      "code",
+      "email",
       "automation"
     ],
     "specialty": "specialist"
@@ -13640,8 +14037,8 @@
     "verified_at": "2026-12-17",
     "notes": "Official pricing page does not state a credit-card requirement for Free in the text read, so card_required is null. No seat fees on any plan; pricing is by subscribed contacts only.",
     "use_cases": [
+      "email",
       "marketing",
-      "code",
       "automation"
     ],
     "specialty": "specialist"
@@ -13662,9 +14059,10 @@
     "verified_at": "2026-12-17",
     "notes": "Official pricing page lists Free at $0 'Free forever' with unlimited seats/forms and 1,000 responses/mo; it does not state a card requirement in the text read, so card_required is null. One flat fee per account on paid plans, unlimited users.",
     "use_cases": [
-      "productivity",
+      "forms",
       "data",
-      "ecommerce"
+      "payments",
+      "scheduling"
     ],
     "specialty": "specialist"
   },
@@ -13973,7 +14371,7 @@
     "notes": "Free plan covers about half the furniture catalogue and no renders; AI credits beyond the welcome grant need a plan or credit packs.",
     "use_cases": [
       "design",
-      "images"
+      "real-estate"
     ],
     "specialty": "specialist"
   },

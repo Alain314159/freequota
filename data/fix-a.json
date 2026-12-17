@@ -1,0 +1,66 @@
+{
+  "fish-audio": {
+    "expires": "Monthly credits reset each month; unused credits/minutes do not roll over"
+  },
+  "kilo-code": {
+    "notes": "Kilo Gateway is $0/month plus model usage at provider rates passed through without markup. The official pricing page checked 2026-12-17 no longer states a 5% processing fee on credit purchases (removed as outdated; fee not confirmed on the current official page). Card requirement for free use not confirmed on an official page opened directly."
+  },
+  "google-flow": {
+    "free_tier": "Free with a Google account, no subscription: 50 Flow credits/day; a Veo 3.1 Lite clip (4, 6 or 8s, 720p) costs 10 credits. Peak-hours restriction: during peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may not be able to generate videos (images and the Flow Agent still work)",
+    "notes": "Flow has no plan of its own: Google AI Plus $4.99/mo (US) adds 200 Flow credits/month, Pro $19.99/mo adds 1,000, Ultra $99.99/mo adds 10,000. Peak hours roughly 2-5 PM UTC: without a subscription video generation may be unavailable; images and the Google Flow Agent remain available. Distinct from Gemini API/app entries already listed. Card requirement for the free daily credits not stated in the official help text quoted; marked null."
+  },
+  "dify": {
+    "paid_from": "$59/workspace/month billed monthly ($590/workspace/year billed annually, Professional)"
+  },
+  "canva-ai-app": {
+    "paid_from": "US$18/month Pro billed monthly (US$12/month billed yearly, US$144/year)"
+  },
+  "make": {
+    "access_type": "app",
+    "free_tier": "1,000 credits/month, 2 active scenarios, 15-minute minimum interval between scheduled runs, 3,500+ apps; no access to the Make API on Free (API access starts on Core)",
+    "notes": "Official pages say no credit card required and no time limit on free plan. Credits replaced operations in 2025; AI/complex modules can cost multiple credits. Make API access is not included in Free: the pricing comparison marks API endpoints 'Not included' for Free (60 calls/min on Core), so access_type is app, not api."
+  },
+  "kaiber": {
+    "source_url": "https://helpcenter.kaiber.ai/articles/6291249-kaiber-plans-what-you-need-to-know",
+    "paid_from": "$10/mo Starter ($8/mo billed annually)",
+    "notes": "Official Kaiber help center: $5 5-day trial (500 credits, full access) converts to Creator Monthly; Starter $10/mo or $8/mo annual (500 credits/month, standard models, no Beat Sync); Creator $29/mo or $23/mo annual (1,500 credits); Pro $99/mo or $79/mo annual (5,000 credits). Help center says credits don't expire and roll over month to month; terms previously conflicted (expire one year after issuance), so expires stays null."
+  },
+  "koyeb": {
+    "source_url": "https://www.koyeb.com/docs/faqs/pricing",
+    "notes": "Official pricing FAQ ('Is there a free tier?'): each organization has one free web Service (Frankfurt or Washington, D.C., 512MB RAM, 0.1 vCPU, 2GB SSD) and one free PostgreSQL database (5 hours active time, 1GB storage); FAQ also says a credit card is required with a $29 pre-authorization hold and that Pro is $29 with $10 compute included. The Feb 17, 2026 Mistral announcement said new sign-ups must subscribe to Pro or above and Starter/free sign-up was removed for new users, while the FAQ still describes downgrading to Starter - conflict noted; treat new-user free access as unavailable, free resources as inside a paid account."
+  },
+  "pika": {
+    "free_models": null,
+    "notes": "Free account can open all models with no watermark, but includes 0 monthly credits (credit packs only), so no model is usable for free without purchased credits; free_models is therefore null. Top-up credits expire 365 days after purchase."
+  },
+  "ideogram": {
+    "free_models": null,
+    "notes": "Legacy exception: accounts created before 2026-11-26 keep 30 credits/week; creator badge holders get 250/500/1,250 per week. Weekly credits cannot be used via API. New accounts start with zero free credits, so free_models is null for new users (models listed previously are paid/legacy only)."
+  },
+  "venice-ai": {
+    "free_models": "App only, no free API models: base models (10 text prompts/day); Z-Image Turbo and Chroma for images (15 image prompts/day). API access is pay-with-credits (0 monthly credits on Free)"
+  },
+  "brave-search-api": {
+    "has_free_tier": true,
+    "free_tier": "No standalone free plan, but each plan includes $5 free credit every month (recurring); Search plan is $5 per 1,000 requests at 50 req/sec, so credit covers about 1,000 searches/month. Card required to activate a plan; prepaid amount can be set to $0",
+    "notes": "Card required to activate a plan. Old free plan of 2,000 queries/month was removed in Feb 2026. Criterion applied (same as Coze): a recurring free allowance usable without paying counts as a free tier even if a card is required for activation and there is no standalone free plan; one-time/trial credit does not. The $5 credit recurs monthly, so has_free_tier=true.",
+    "decision_notes": "Recurring $5 monthly free credit covers about 1,000 searches (card required, no standalone free plan); attribution/storage terms need checking.",
+    "paid_from": "$5 per 1,000 requests Search (prepaid, beyond $5 monthly free credit)"
+  },
+  "coze": {
+    "free_tier": "Free to build with recurring daily allowance: 10 free workflow test runs per day per workflow; plus one-time quotas of 30 free API calls and 100 free Web SDK calls per account, after which model/plugin usage is billed in Coze tokens",
+    "notes": "Coze Premium subscription exists but its price was not verified on an official page in this pass, so paid_from is null. Criterion applied (same as Brave Search API): recurring free allowance usable without paying = free tier; one-time credit alone would not qualify. Coze qualifies via the recurring 10 free workflow test runs/day; the 30 API / 100 Web SDK calls are one-time, not monthly."
+  },
+  "chatgpt-app": {
+    "free_models": "GPT-5.6 Luna (official Free Tier FAQ wording; OpenAI pricing page markets GPT-6 Luna - official pages conflict)",
+    "notes": "API billed separately, not included. Official Free Tier FAQ (help.openai.com, checked 2026-12-17) states: 'Free users have access to GPT-5.6 Luna.' Pricing/marketing pages say GPT-6 Luna; free_models follows the FAQ as the source_url of record and flags the conflict."
+  },
+  "adobe-express": {
+    "free_tier": "Free: $0 with Adobe account, no credit card required, essential tools, limited free daily generations (number unpublished; no monthly generative-credits allocation on Free), limited assets, 5 GB storage",
+    "notes": "Premium adds 250 generative credits/month, premium templates/assets and brand kits. Official compare table marks 'Generative credits' as not included (-) on Free and 250/month on Premium; Free instead gets free daily generations / limited free use for specific AI features, exact number unpublished. Adobe's plan tagline phrase 'limited generative AI credits' conflicts with its own compare table; the table wording is used here."
+  },
+  "zapier": {
+    "free_tier": "100 tasks/month, 1 user, unlimited Zaps/Tables/Forms assets (Tables up to 2,500 records, Forms up to 10 form project pages)",
+    "notes": "Replacement for Pipedream: its Free plan is now development-only for Connect/production and Workflows/String shut down 2027-03-31. Zapier pricing says Free forever; new accounts also get a 14-day Professional trial, no card required. Forms ARE included in Free: official help lists unlimited tables and forms, 2,500 table records and 10 form pages on the Free plan."
+  }
+}

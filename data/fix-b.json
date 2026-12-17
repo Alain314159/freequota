@@ -1,0 +1,169 @@
+{
+  "figma": {
+    "paid_from": "$3/month"
+  },
+  "vercel": {
+    "expires": "never",
+    "paid_from": "$20/month"
+  },
+  "netlify": {
+    "expires": "monthly reset",
+    "paid_from": "$9/month"
+  },
+  "supabase": {
+    "expires": "never",
+    "paid_from": "$25/month"
+  },
+  "cloudflare-workers": {
+    "card_required": false,
+    "expires": "daily reset",
+    "paid_from": "$5/month"
+  },
+  "cloudflare-pages": {
+    "card_required": false,
+    "expires": "monthly reset",
+    "paid_from": "$20/month billed yearly"
+  },
+  "airtable": {
+    "card_required": false,
+    "paid_from": "$20/user/month billed yearly"
+  },
+  "midjourney": {
+    "card_required": true
+  },
+  "chatgpt-app": {
+    "expires": "never"
+  },
+  "claude-app": {
+    "expires": "never",
+    "paid_from": "$17/month billed yearly"
+  },
+  "gemini-app": {
+    "expires": "never"
+  },
+  "cursor": {
+    "expires": "never"
+  },
+  "github-copilot-free": {
+    "expires": "monthly reset"
+  },
+  "notion-ai-app": {
+    "expires": "one-time trial allowance",
+    "paid_from": "$20/user/month billed yearly"
+  },
+  "leonardo-ai": {
+    "paid_from": "$12/month"
+  },
+  "elevenlabs": {
+    "expires": "monthly reset",
+    "paid_from": "$5/month billed yearly"
+  },
+  "suno": {
+    "paid_from": "$8/month billed yearly"
+  },
+  "cohere": {
+    "expires": "monthly reset",
+    "paid_from": "pay-as-you-go per token"
+  },
+  "voyage-ai": {
+    "expires": "one-time allowance; does not replenish",
+    "paid_from": "pay-as-you-go per token, from $0.02 per 1M tokens"
+  },
+  "recraft": {
+    "paid_from": "$10/month billed yearly"
+  },
+  "kling-ai": {
+    "expires": "never",
+    "paid_from": "$8.80/month"
+  },
+  "windsurf": {
+    "expires": "never"
+  },
+  "jetbrains-ai-assistant": {
+    "expires": "monthly reset"
+  },
+  "amazon-q-developer": {
+    "expires": "never"
+  },
+  "google-jules": {
+    "expires": "daily reset",
+    "paid_from": "$19.99/month"
+  },
+  "lovable": {
+    "paid_from": "$21/month billed yearly"
+  },
+  "kiro": {
+    "expires": "monthly reset",
+    "paid_from": "$20/month"
+  },
+  "perplexity-app": {
+    "expires": "never"
+  },
+  "huggingchat-app": {
+    "paid_from": "$9/month"
+  },
+  "otter-ai": {
+    "paid_from": "$8.33/user/month billed yearly"
+  },
+  "sentry": {
+    "expires": "monthly reset",
+    "paid_from": "$29/month"
+  },
+  "resend": {
+    "expires": "monthly reset",
+    "paid_from": "$20/month"
+  },
+  "neon": {
+    "expires": "monthly reset",
+    "paid_from": "pay-as-you-go, no minimum monthly fee (Launch)"
+  },
+  "convex": {
+    "expires": "monthly reset",
+    "paid_from": "pay-as-you-go beyond free limits (Starter, $0/month base)"
+  },
+  "appwrite-cloud": {
+    "expires": "monthly reset",
+    "paid_from": "$25/month (Pro; Start $10/month in limited countries)"
+  },
+  "asana-ai": {
+    "card_required": false
+  },
+  "bitbucket-pipelines": {
+    "expires": "monthly reset"
+  },
+  "sanity": {
+    "paid_from": "$15/seat/month"
+  },
+  "buffer": {
+    "card_required": false
+  },
+  "mailchimp": {
+    "expires": "monthly reset",
+    "paid_from": "$13/month"
+  },
+  "calendly": {
+    "paid_from": "$10/seat/month billed yearly"
+  },
+  "cal-com": {
+    "paid_from": "$12/user/month billed yearly"
+  },
+  "hailuo-minimax": {
+    "card_required": false
+  },
+  "cartesia": {
+    "paid_from": "$5/month"
+  },
+  "novita-ai": {
+    "expires": "never",
+    "paid_from": "pay-as-you-go per token"
+  },
+  "zhipu-glm-zai": {
+    "expires": "never"
+  },
+  "gladia": {
+    "card_required": false
+  },
+  "reka": {
+    "expires": "one-time allowance (3 hours indexed video)"
+  }
+}
