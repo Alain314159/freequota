@@ -27,6 +27,18 @@
       <input id="q" type="search" placeholder="Search services, limits, categories…" aria-label="Search">
       <label class="toggle"><input type="checkbox" id="nocard"> No card required</label>
       <label class="toggle"><input type="checkbox" id="noexpire"> Never expires</label>
+      <select id="freefilter" aria-label="Free tier filter">
+        <option value="all">Free tier: all</option>
+        <option value="yes">Has free tier</option>
+        <option value="no">No free tier</option>
+      </select>
+      <select id="accessfilter" aria-label="Access filter">
+        <option value="all">Access: all</option>
+        <option value="api">API</option>
+        <option value="app">App / web only</option>
+        <option value="both">API + app</option>
+      </select>
+      <button class="chip" id="viewtoggle">Compare as table</button>
     </div>
     <nav id="cats" aria-label="Categories"></nav>
   </div>
@@ -39,6 +51,10 @@
   <section>
     <h2 id="results-title">Services</h2>
     <div id="grid" class="grid"></div>
+    <div id="tablewrap" hidden><table id="compare">
+      <thead><tr><th>Service</th><th>Topic</th><th>Free tier</th><th>Access</th><th>Card?</th><th>Paid from</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
     <p id="empty" hidden>No services match. Try clearing filters.</p>
   </section>
   <section id="support">

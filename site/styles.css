@@ -30,3 +30,9 @@ h1{font-size:2.4rem;margin:0 0 8px}
 .btn{display:inline-block;background:var(--accent);color:#06280f;font-weight:700;padding:10px 20px;border-radius:12px;text-decoration:none}
 footer{color:var(--muted);font-size:.88rem;padding:24px 20px 48px}
 footer a{color:var(--accent)}
+select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.9rem}
+#tablewrap{overflow-x:auto;margin:16px 0 40px}
+#compare{border-collapse:collapse;width:100%;font-size:.92rem}
+#compare th,#compare td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+#compare th{background:var(--card)}
+#compare a{color:var(--accent);text-decoration:none}

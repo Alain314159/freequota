@@ -1,30 +1,56 @@
-const state = { services: [], cat: "all", q: "", nocard: false, noexpire: false };
+const state = { services: [], cat: "all", q: "", nocard: false, noexpire: false, free: "all", access: "all", table: false };
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const accessLabel = (s) => ({ api: "API", app: "App / web", both: "API + app" }[s.access_type] || "API");
 
 function badges(s) {
-  const b = [`<span class="badge">${esc(s.category)}</span>`];
+  const b = [`<span class="badge">${esc(s.category)}</span>`, `<span class="badge">${accessLabel(s)}</span>`];
+  b.push(s.has_free_tier === false
+    ? '<span class="badge warn">No free tier</span>'
+    : '<span class="badge good">Free tier</span>');
   if (s.card_required === false) b.push('<span class="badge good">No card</span>');
   else if (s.card_required === true) b.push('<span class="badge warn">Card required</span>');
   if (s.expires) {
     const never = /never|no expir|permanent/i.test(s.expires);
     b.push(`<span class="badge ${never ? "good" : "warn"}">${esc(s.expires)}</span>`);
   }
+  if (s.paid_from) b.push(`<span class="badge">Paid: ${esc(s.paid_from)}</span>`);
   return b.join("");
 }
 
-function render() {
+function filtered() {
   const q = state.q.toLowerCase();
-  const list = state.services.filter((s) => {
+  return state.services.filter((s) => {
     if (state.cat !== "all" && s.category !== state.cat) return false;
     if (state.nocard && s.card_required !== false) return false;
     if (state.noexpire && !/never|no expir|permanent/i.test(s.expires || "")) return false;
+    if (state.free === "yes" && s.has_free_tier === false) return false;
+    if (state.free === "no" && s.has_free_tier !== false) return false;
+    if (state.access !== "all" && (s.access_type || "api") !== state.access) return false;
     if (q && !JSON.stringify(s).toLowerCase().includes(q)) return false;
     return true;
   });
+}
+
+function render() {
+  const list = filtered();
   $("#results-title").textContent = `Services (${list.length})`;
   $("#empty").hidden = list.length > 0;
+  $("#grid").hidden = state.table;
+  $("#tablewrap").hidden = !state.table;
+  if (state.table) {
+    document.querySelector("#compare tbody").innerHTML = list.map((s) => `
+      <tr>
+        <td><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a></td>
+        <td>${esc(s.category)}</td>
+        <td>${s.has_free_tier === false ? "❌ " : "✅ "}${esc(s.free_tier)}</td>
+        <td>${accessLabel(s)}</td>
+        <td>${s.card_required === false ? "No" : s.card_required === true ? "Yes" : "?"}</td>
+        <td>${esc(s.paid_from || "—")}</td>
+      </tr>`).join("");
+    return;
+  }
   $("#grid").innerHTML = list.map((s) => `
     <article class="card">
       <h3><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a></h3>
@@ -46,14 +72,22 @@ async function init() {
     const btn = e.target.closest(".chip");
     if (!btn) return;
     state.cat = btn.dataset.cat;
-    document.querySelectorAll(".chip").forEach((el) => el.classList.toggle("active", el === btn));
+    document.querySelectorAll("#cats .chip").forEach((el) => el.classList.toggle("active", el === btn));
     render();
   });
   const latest = state.services.map((s) => s.verified_at).sort().at(-1);
-  $("#meta").textContent = `${state.services.length} services · last verified ${latest} · re-checked daily by a bot`;
+  const free = state.services.filter((s) => s.has_free_tier !== false).length;
+  $("#meta").textContent = `${state.services.length} services · ${free} with a free tier · last verified ${latest} · re-checked daily by a bot`;
   $("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("#nocard").addEventListener("change", (e) => { state.nocard = e.target.checked; render(); });
   $("#noexpire").addEventListener("change", (e) => { state.noexpire = e.target.checked; render(); });
+  $("#freefilter").addEventListener("change", (e) => { state.free = e.target.value; render(); });
+  $("#accessfilter").addEventListener("change", (e) => { state.access = e.target.value; render(); });
+  $("#viewtoggle").addEventListener("click", (e) => {
+    state.table = !state.table;
+    e.target.textContent = state.table ? "View as cards" : "Compare as table";
+    render();
+  });
   render();
 
   try {

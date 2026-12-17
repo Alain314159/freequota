@@ -10,7 +10,10 @@
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Frontier models such as Gemini 4 Carbon/Neon have no free tier. Free-tier content may be used to improve Google products. Limits apply per project, not per API key."
+    "notes": "Frontier models such as Gemini 4 Carbon/Neon have no free tier. Free-tier content may be used to improve Google products. Limits apply per project, not per API key.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "groq",
@@ -23,7 +26,10 @@
     "url": "https://console.groq.com/docs/rate-limits",
     "source_url": "https://console.groq.com/docs/rate-limits",
     "verified_at": "2026-12-17",
-    "notes": "Cut effective 2026-12-14 from 30 RPM / 1,000 RPD on main chat models. Exact org limits are shown in the console."
+    "notes": "Cut effective 2026-12-14 from 30 RPM / 1,000 RPD on main chat models. Exact org limits are shown in the console.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cerebras",
@@ -36,7 +42,10 @@
     "url": "https://www.cerebras.ai/pricing",
     "source_url": "https://inference-docs.cerebras.ai/support/rate-limits",
     "verified_at": "2026-12-17",
-    "notes": "Verified payment method required to receive credit and activate API/Playground. Access pauses when credit expires or is exhausted unless credits are purchased."
+    "notes": "Verified payment method required to receive credit and activate API/Playground. Access pauses when credit expires or is exhausted unless credits are purchased.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "openrouter-free",
@@ -49,7 +58,10 @@
     "url": "https://openrouter.ai/collections/free-models",
     "source_url": "https://openrouter.ai/collections/free-models",
     "verified_at": "2026-12-17",
-    "notes": "Daily counter resets at UTC midnight and failed attempts count. Free model lineup changes frequently."
+    "notes": "Daily counter resets at UTC midnight and failed attempts count. Free model lineup changes frequently.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "mistral-la-plateforme",
@@ -62,7 +74,10 @@
     "url": "https://mistral.ai/pricing/",
     "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
     "verified_at": "2026-12-17",
-    "notes": "Former free Experiment API tier was removed in early Nov 2026. Free mode itself needs no card; API use requires prepaid credits."
+    "notes": "Former free Experiment API tier was removed in early Nov 2026. Free mode itself needs no card; API use requires prepaid credits.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cohere",
@@ -75,7 +90,10 @@
     "url": "https://docs.cohere.com/docs/rate-limits",
     "source_url": "https://docs.cohere.com/docs/rate-limits",
     "verified_at": "2026-12-17",
-    "notes": "Trial keys are not permitted for production or commercial use. Card requirement for trial signup was not verified on the official rate-limit page."
+    "notes": "Trial keys are not permitted for production or commercial use. Card requirement for trial signup was not verified on the official rate-limit page.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "hugging-face-inference",
@@ -88,7 +106,10 @@
     "url": "https://huggingface.co/docs/inference-providers/pricing",
     "source_url": "https://huggingface.co/docs/inference-providers/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Former small free monthly credit (about $0.10) was removed by Nov 2026."
+    "notes": "Former small free monthly credit (about $0.10) was removed by Nov 2026.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "together-ai",
@@ -101,7 +122,10 @@
     "url": "https://docs.together.ai/docs/administration/billing",
     "source_url": "https://docs.together.ai/docs/administration/billing",
     "verified_at": "2026-12-17",
-    "notes": "Occasional individual models listed at $0 are not a free tier and still require the first purchase."
+    "notes": "Occasional individual models listed at $0 are not a free tier and still require the first purchase.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "fireworks-ai",
@@ -114,7 +138,10 @@
     "url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
     "source_url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain: pricing page does not state a signup credit amount; $1 is inferred from the official FAQ. Treat as unconfirmed for new accounts."
+    "notes": "Uncertain: pricing page does not state a signup credit amount; $1 is inferred from the official FAQ. Treat as unconfirmed for new accounts.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "sambanova-cloud",
@@ -127,7 +154,10 @@
     "url": "https://cloud.sambanova.ai/plans/pricing",
     "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
     "verified_at": "2026-12-17",
-    "notes": "All SambaCloud models are Preview/evaluation only, not for production, and may be removed at short notice."
+    "notes": "All SambaCloud models are Preview/evaluation only, not for production, and may be removed at short notice.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "nvidia-nim",
@@ -140,7 +170,10 @@
     "url": "https://build.nvidia.com/ibm",
     "source_url": "https://build.nvidia.com/ibm",
     "verified_at": "2026-12-17",
-    "notes": "Prototype/evaluation only, not production. Account verification/phone checks may apply."
+    "notes": "Prototype/evaluation only, not production. Account verification/phone checks may apply.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "github-models",
@@ -153,7 +186,10 @@
     "url": "https://docs.github.com/en/github-models",
     "source_url": "https://docs.github.com/en/github-models",
     "verified_at": "2026-12-17",
-    "notes": "Separate from GitHub Copilot. Kept in the directory as a removed free tier for the changes feed."
+    "notes": "Separate from GitHub Copilot. Kept in the directory as a removed free tier for the changes feed.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "voyage-ai",
@@ -166,7 +202,10 @@
     "url": "https://docs.voyageai.com/docs/pricing",
     "source_url": "https://docs.voyageai.com/docs/pricing",
     "verified_at": "2026-12-17",
-    "notes": "One-time allowance, not monthly. Free tokens do not apply to Batch API or older models."
+    "notes": "One-time allowance, not monthly. Free tokens do not apply to Batch API or older models.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "jina-ai",
@@ -179,7 +218,10 @@
     "url": "https://jina.ai/reader",
     "source_url": "https://jina.ai/reader",
     "verified_at": "2026-12-17",
-    "notes": "Official page blocked the text fetcher; figures corroborated by multiple Dec 2026 checks quoting Jina's Reader page. Free tokens do not refill monthly."
+    "notes": "Official page blocked the text fetcher; figures corroborated by multiple Dec 2026 checks quoting Jina's Reader page. Free tokens do not refill monthly.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "tavily",
@@ -192,7 +234,10 @@
     "url": "https://www.tavily.com/pricing",
     "source_url": "https://docs.tavily.com/documentation/api-credits",
     "verified_at": "2026-12-17",
-    "notes": "When monthly credits are exhausted, requests stop until reset or upgrade."
+    "notes": "When monthly credits are exhausted, requests stop until reset or upgrade.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "brave-search-api",
@@ -205,7 +250,10 @@
     "url": "https://api-dashboard.search.brave.com/documentation/pricing",
     "source_url": "https://api-dashboard.search.brave.com/documentation/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Card required to activate a plan. Old free plan of 2,000 queries/month was removed in Feb 2026."
+    "notes": "Card required to activate a plan. Old free plan of 2,000 queries/month was removed in Feb 2026.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "elevenlabs",
@@ -218,7 +266,10 @@
     "url": "https://elevenlabs.io/pricing",
     "source_url": "https://elevenlabs.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "No commercial license on Free; attribution required when publishing. Official page could not be fetched directly; limits corroborated by multiple Dec 2026 sources citing the official pricing page."
+    "notes": "No commercial license on Free; attribution required when publishing. Official page could not be fetched directly; limits corroborated by multiple Dec 2026 sources citing the official pricing page.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "deepgram",
@@ -231,7 +282,10 @@
     "url": "https://deepgram.com/pricing",
     "source_url": "https://deepgram.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "One-time credit, not a recurring monthly tier. No minimums."
+    "notes": "One-time credit, not a recurring monthly tier. No minimums.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "assemblyai",
@@ -244,7 +298,10 @@
     "url": "https://www.assemblyai.com/docs/billing-and-pricing",
     "source_url": "https://www.assemblyai.com/docs/billing-and-pricing",
     "verified_at": "2026-12-17",
-    "notes": "LLM Gateway is not covered by the free credits. API access pauses at $0 balance without auto-pay."
+    "notes": "LLM Gateway is not covered by the free credits. API access pauses at $0 balance without auto-pay.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "replicate",
@@ -257,7 +314,10 @@
     "url": "https://replicate.com/pricing",
     "source_url": "https://replicate.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Official pricing page lists paid rates only and publishes no free amount or run count. Treat as a trial sampler, not a free tier."
+    "notes": "Official pricing page lists paid rates only and publishes no free amount or run count. Treat as a trial sampler, not a free tier.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cloudinary",
@@ -270,7 +330,10 @@
     "url": "https://cloudinary.com/pricing",
     "source_url": "https://cloudinary.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Listed as free forever. Credits are pooled across transformations, storage and bandwidth."
+    "notes": "Listed as free forever. Credits are pooled across transformations, storage and bandwidth.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "imagekit",
@@ -283,7 +346,10 @@
     "url": "https://imagekit.io/plans/",
     "source_url": "https://imagekit.io/plans/",
     "verified_at": "2026-12-17",
-    "notes": "Card requirement not stated on the official plans page. Monthly limits are hard caps on Free; no custom domain."
+    "notes": "Card requirement not stated on the official plans page. Monthly limits are hard caps on Free; no custom domain.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "uploadthing",
@@ -296,7 +362,10 @@
     "url": "https://uploadthing.com/#pricing",
     "source_url": "https://uploadthing.com/",
     "verified_at": "2026-12-17",
-    "notes": "Official homepage pricing section verified for the $0 2GB plan; card requirement and bandwidth not stated there."
+    "notes": "Official homepage pricing section verified for the $0 2GB plan; card requirement and bandwidth not stated there.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "pinecone",
@@ -309,7 +378,10 @@
     "url": "https://www.pinecone.io/pricing/",
     "source_url": "https://www.pinecone.io/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "AWS us-east-1 only on Starter. Usage past monthly allowances is blocked until reset or upgrade."
+    "notes": "AWS us-east-1 only on Starter. Usage past monthly allowances is blocked until reset or upgrade.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "qdrant-cloud",
@@ -322,7 +394,10 @@
     "url": "https://qdrant.tech/pricing/",
     "source_url": "https://qdrant.tech/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Listed as free forever, for testing/prototypes, without high availability. Card requirement not stated on the official pricing page."
+    "notes": "Listed as free forever, for testing/prototypes, without high availability. Card requirement not stated on the official pricing page.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "algolia",
@@ -335,7 +410,10 @@
     "url": "https://www.algolia.com/pricing/free-plan",
     "source_url": "https://www.algolia.com/pricing/free-plan",
     "verified_at": "2026-12-17",
-    "notes": "Hard free ceiling. Records cut from 1M to 50K in Aug 2026."
+    "notes": "Hard free ceiling. Records cut from 1M to 50K in Aug 2026.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "typesense-cloud",
@@ -348,7 +426,10 @@
     "url": "https://cloud.typesense.org/pricing",
     "source_url": "https://cloud.typesense.org/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Allowance corroborated by multiple Dec 2026 sources citing Typesense pricing/help; it did not render in the fetched official pricing text. Self-hosted Typesense is separately free/open-source."
+    "notes": "Allowance corroborated by multiple Dec 2026 sources citing Typesense pricing/help; it did not render in the fetched official pricing text. Self-hosted Typesense is separately free/open-source.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cloudflare-workers",
@@ -361,7 +442,10 @@
     "url": "https://developers.cloudflare.com/workers/platform/pricing",
     "source_url": "https://developers.cloudflare.com/workers/platform/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Daily cap resets at 00:00 UTC and is shared with Pages Functions. Card requirement not stated on the pricing page checked."
+    "notes": "Daily cap resets at 00:00 UTC and is shared with Pages Functions. Card requirement not stated on the pricing page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cloudflare-pages",
@@ -374,7 +458,10 @@
     "url": "https://developers.cloudflare.com/pages/platform/limits",
     "source_url": "https://developers.cloudflare.com/pages/platform/limits",
     "verified_at": "2026-12-17",
-    "notes": "Cloudflare now steers new full-stack projects toward Workers."
+    "notes": "Cloudflare now steers new full-stack projects toward Workers.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cloudflare-r2",
@@ -387,7 +474,10 @@
     "url": "https://developers.cloudflare.com/r2/pricing",
     "source_url": "https://developers.cloudflare.com/r2/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free tier applies to Standard storage only. Enabling R2 requires adding a payment method even to use only the free tier; overage is billed, not hard-capped."
+    "notes": "Free tier applies to Standard storage only. Enabling R2 requires adding a payment method even to use only the free tier; overage is billed, not hard-capped.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cloudflare-d1",
@@ -400,7 +490,10 @@
     "url": "https://developers.cloudflare.com/d1/platform/pricing",
     "source_url": "https://developers.cloudflare.com/d1/platform/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Part of Workers Free plan; daily limits reset at 00:00 UTC."
+    "notes": "Part of Workers Free plan; daily limits reset at 00:00 UTC.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "vercel",
@@ -413,7 +506,10 @@
     "url": "https://vercel.com/pricing",
     "source_url": "https://vercel.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Hobby is personal/non-commercial use only, 1 seat, hard usage caps with no paid overage."
+    "notes": "Hobby is personal/non-commercial use only, 1 seat, hard usage caps with no paid overage.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "netlify",
@@ -426,7 +522,10 @@
     "url": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/",
     "source_url": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/",
     "verified_at": "2026-12-17",
-    "notes": "300 credits equals at most ~15 GB bandwidth if spent on nothing else. Projects pause when credits run out. Bandwidth/compute credit rates doubled 2026-04-14."
+    "notes": "300 credits equals at most ~15 GB bandwidth if spent on nothing else. Projects pause when credits run out. Bandwidth/compute credit rates doubled 2026-04-14.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "render",
@@ -439,7 +538,10 @@
     "url": "https://render.com/pricing",
     "source_url": "https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses",
     "verified_at": "2026-12-17",
-    "notes": "Free web services spin down after 15 minutes without inbound traffic, ~1 minute to wake. No payment required for free resources."
+    "notes": "Free web services spin down after 15 minutes without inbound traffic, ~1 minute to wake. No payment required for free resources.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "railway",
@@ -452,7 +554,10 @@
     "url": "https://railway.com/pricing",
     "source_url": "https://docs.railway.com/pricing/free-plan",
     "verified_at": "2026-12-17",
-    "notes": "Services sleep after 5-10 minutes without outbound traffic; when the $5 runs out services stop until next cycle. Some older Railway pages still quote $1/month and appear outdated."
+    "notes": "Services sleep after 5-10 minutes without outbound traffic; when the $5 runs out services stop until next cycle. Some older Railway pages still quote $1/month and appear outdated.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "deno-deploy",
@@ -465,7 +570,10 @@
     "url": "https://deno.com/deploy/pricing",
     "source_url": "https://deno.com/deploy/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Deno is joining Cloudflare; Deploy keeps operating about six months from the 2026-10-09 announcement before shutting down. Free limits were reduced vs the GA announcement."
+    "notes": "Deno is joining Cloudflare; Deploy keeps operating about six months from the 2026-10-09 announcement before shutting down. Free limits were reduced vs the GA announcement.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "fly-io",
@@ -478,7 +586,10 @@
     "url": "https://docs.fly.io/about/pricing",
     "source_url": "https://docs.fly.io/about/free-plan",
     "verified_at": "2026-12-17",
-    "notes": "If usage exceeds $5 in a month the org moves to Developer automatically and the whole month is billed at standard rates from the first cent."
+    "notes": "If usage exceeds $5 in a month the org moves to Developer automatically and the whole month is billed at standard rates from the first cent.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "oracle-cloud-always-free",
@@ -491,7 +602,10 @@
     "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
     "source_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
     "verified_at": "2026-12-17",
-    "notes": "Most users need a mobile number and credit card to sign up (not charged unless upgrading). Arm allowance was halved in 2026 from 4 OCPUs/24 GB. Idle instances may be reclaimed; A1 capacity is often unavailable."
+    "notes": "Most users need a mobile number and credit card to sign up (not charged unless upgrading). Arm allowance was halved in 2026 from 4 OCPUs/24 GB. Idle instances may be reclaimed; A1 capacity is often unavailable.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "convex",
@@ -504,7 +618,10 @@
     "url": "https://www.convex.dev/pricing",
     "source_url": "https://docs.convex.dev/production/state/limits",
     "verified_at": "2026-12-17",
-    "notes": "Free has hard resource caps. Limits are per team, shared across projects."
+    "notes": "Free has hard resource caps. Limits are per team, shared across projects.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "appwrite-cloud",
@@ -517,7 +634,10 @@
     "url": "https://appwrite.io/pricing",
     "source_url": "https://appwrite.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free projects pause after 1 week of inactivity; hitting a limit freezes the project until next cycle or upgrade; no backups. Figures corroborated by Appwrite's official 2026-09-21 post; pricing table did not render in text fetch."
+    "notes": "Free projects pause after 1 week of inactivity; hitting a limit freezes the project until next cycle or upgrade; no backups. Figures corroborated by Appwrite's official 2026-09-21 post; pricing table did not render in text fetch.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "supabase",
@@ -530,7 +650,10 @@
     "url": "https://supabase.com/pricing",
     "source_url": "https://supabase.com/llms-full.txt",
     "verified_at": "2026-12-17",
-    "notes": "Free projects pause after 1 week of inactivity; no automatic backups on Free. Card requirement not stated on the pages checked."
+    "notes": "Free projects pause after 1 week of inactivity; no automatic backups on Free. Card requirement not stated on the pages checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "neon",
@@ -543,7 +666,10 @@
     "url": "https://neon.com/docs/introduction/plans",
     "source_url": "https://neon.com/docs/introduction/plans",
     "verified_at": "2026-12-17",
-    "notes": "Scale-to-zero after 5 min idle cannot be disabled on Free. Free tier was raised in 2026 vs Aug 2025 limits. Card requirement not stated on the plans page checked."
+    "notes": "Scale-to-zero after 5 min idle cannot be disabled on Free. Free tier was raised in 2026 vs Aug 2025 limits. Card requirement not stated on the plans page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "turso",
@@ -556,7 +682,10 @@
     "url": "https://turso.tech/pricing",
     "source_url": "https://turso.tech/pricing?frequency=monthly",
     "verified_at": "2026-12-17",
-    "notes": "Exceeding any single Free limit blocks all databases until upgrade/next period."
+    "notes": "Exceeding any single Free limit blocks all databases until upgrade/next period.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "upstash",
@@ -569,7 +698,10 @@
     "url": "https://upstash.com/pricing/redis",
     "source_url": "https://upstash.com/pricing/redis",
     "verified_at": "2026-12-17",
-    "notes": "Pricing page compare table also shows 256 MB in one cell vs 250 MB in plan card/FAQ. Entering a card upgrades the DB to pay-as-you-go and the free allowance no longer applies."
+    "notes": "Pricing page compare table also shows 256 MB in one cell vs 250 MB in plan card/FAQ. Entering a card upgrades the DB to pay-as-you-go and the free allowance no longer applies.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "mongodb-atlas",
@@ -582,7 +714,10 @@
     "url": "https://www.mongodb.com/pricing",
     "source_url": "https://www.mongodb.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Positioned for learning/exploring; backup services not available on Free tier."
+    "notes": "Positioned for learning/exploring; backup services not available on Free tier.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "firebase",
@@ -595,7 +730,10 @@
     "url": "https://firebase.google.com/pricing",
     "source_url": "https://firebase.google.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Cloud Storage removed from Spark since 2026-02-03 (Blaze required, no-cost quota remains). Cloud Functions and phone auth also require Blaze. Exceeding a Spark quota shuts that product off for the rest of the month."
+    "notes": "Cloud Storage removed from Spark since 2026-02-03 (Blaze required, no-cost quota remains). Cloud Functions and phone auth also require Blaze. Exceeding a Spark quota shuts that product off for the rest of the month.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "resend",
@@ -608,7 +746,10 @@
     "url": "https://resend.com/pricing",
     "source_url": "https://resend.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Described as free-forever, no trial. No overage on Free. Card requirement not stated on the pricing page checked."
+    "notes": "Described as free-forever, no trial. No overage on Free. Card requirement not stated on the pricing page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "brevo",
@@ -621,7 +762,10 @@
     "url": "https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans",
     "source_url": "https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans",
     "verified_at": "2026-12-17",
-    "notes": "Officially free forever, no time limit. Daily cap is the binding constraint."
+    "notes": "Officially free forever, no time limit. Daily cap is the binding constraint.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "posthog",
@@ -634,7 +778,10 @@
     "url": "https://posthog.com/pricing",
     "source_url": "https://posthog.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free plan is not a trial and does not expire; usage stops/drops at limits so no surprise charges."
+    "notes": "Free plan is not a trial and does not expire; usage stops/drops at limits so no surprise charges.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "sentry",
@@ -647,7 +794,10 @@
     "url": "https://sentry.io/pricing/",
     "source_url": "https://sentry.io/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "No pay-as-you-go beyond included volume on Free. Pricing table does not print the period; monthly cadence per secondary sources. Card requirement not stated."
+    "notes": "No pay-as-you-go beyond included volume on Free. Pricing table does not print the period; monthly cadence per secondary sources. Card requirement not stated.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "github-actions",
@@ -660,7 +810,10 @@
     "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
     "source_url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
     "verified_at": "2026-12-17",
-    "notes": "Allowance restated from minutes to dollars in Oct 2026 (equivalent value). Larger runners are billed even in public repos."
+    "notes": "Allowance restated from minutes to dollars in Oct 2026 (equivalent value). Larger runners are billed even in public repos.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "gitlab-ci",
@@ -673,7 +826,10 @@
     "url": "https://about.gitlab.com/pricing",
     "source_url": "https://about.gitlab.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "No card to sign up, but card verification is required to use GitLab.com shared/hosted runners. Official pricing page was blocked to the fetcher; figures corroborated by multiple Dec 2026 sources citing it."
+    "notes": "No card to sign up, but card verification is required to use GitLab.com shared/hosted runners. Official pricing page was blocked to the fetcher; figures corroborated by multiple Dec 2026 sources citing it.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "clerk",
@@ -686,7 +842,10 @@
     "url": "https://clerk.com/pricing",
     "source_url": "https://clerk.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free tier raised 10,000 to 50,000 MRU on 2026-02-05. MFA/passkeys/enterprise SSO are paid features."
+    "notes": "Free tier raised 10,000 to 50,000 MRU on 2026-02-05. MFA/passkeys/enterprise SSO are paid features.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "auth0",
@@ -699,7 +858,10 @@
     "url": "https://auth0.com/pricing",
     "source_url": "https://auth0.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "No card to sign up, but credit-card verification is required for the custom domain."
+    "notes": "No card to sign up, but credit-card verification is required for the custom domain.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "workos",
@@ -712,7 +874,10 @@
     "url": "https://workos.com/pricing",
     "source_url": "https://workos.com/pricing.md",
     "verified_at": "2026-12-17",
-    "notes": "No card to start/staging, but production requires billing information even under 1M MAU. SSO and Directory Sync have no free connections ($125/connection/month)."
+    "notes": "No card to start/staging, but production requires billing information even under 1M MAU. SSO and Directory Sync have no free connections ($125/connection/month).",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -725,7 +890,10 @@
     "source_url": "http://www.amplitude.com/pricing",
     "tagline": "Product analytics with session replay and feature flags",
     "url": "http://www.amplitude.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -738,7 +906,10 @@
     "source_url": "https://mixpanel.com/m/free-plan/",
     "tagline": "Product analytics, session replay and experiments",
     "url": "https://mixpanel.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -751,7 +922,10 @@
     "source_url": "https://umami.is/pricing",
     "tagline": "Privacy-focused, cookieless web analytics",
     "url": "https://umami.is/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "ably",
@@ -764,7 +938,10 @@
     "url": "https://ably.com/pricing",
     "source_url": "https://ably.com/docs/platform/pricing/free.md",
     "verified_at": "2026-12-17",
-    "notes": "Official docs: no credit card and no time limit. Exceeding limits restricts the account until it recovers/next month."
+    "notes": "Official docs: no credit card and no time limit. Exceeding limits restricts the account until it recovers/next month.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "pusher",
@@ -777,7 +954,10 @@
     "url": "https://pusher.com/channels/pricing",
     "source_url": "https://pusher.com/channels/use-cases/chat/",
     "verified_at": "2026-12-17",
-    "notes": "Card requirement not stated on official pages checked."
+    "notes": "Card requirement not stated on official pages checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -790,7 +970,10 @@
     "source_url": "https://circleci.com/pricing/",
     "tagline": "CI/CD pipelines on credits",
     "url": "https://circleci.com/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "contentful",
@@ -803,7 +986,10 @@
     "url": "https://www.contentful.com/pricing/",
     "source_url": "https://www.contentful.com/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Positioned for learning/exploring, not commercial use; hard caps, no overages. Next tier Lite is $300/mo."
+    "notes": "Positioned for learning/exploring, not commercial use; hard caps, no overages. Next tier Lite is $300/mo.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "hygraph",
@@ -816,7 +1002,10 @@
     "url": "https://hygraph.com/pricing",
     "source_url": "https://hygraph.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Hard limits: usage blocked past limit until next billing period. Assets count toward entry limit."
+    "notes": "Hard limits: usage blocked past limit until next billing period. Assets count toward entry limit.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "sanity",
@@ -829,7 +1018,10 @@
     "url": "https://www.sanity.io/pricing",
     "source_url": "https://www.sanity.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Hard caps on Free (no overages); private datasets require paid plan."
+    "notes": "Hard caps on Free (no overages); private datasets require paid plan.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "storyblok",
@@ -842,7 +1034,10 @@
     "url": "https://www.storyblok.com/pricing",
     "source_url": "https://www.storyblok.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "For testing/personal projects. New spaces start with a 45-day Growth Plus trial, then can continue on free Starter. Replacement for Strapi Cloud (free plan sunset 2026)."
+    "notes": "For testing/personal projects. New spaces start with a 45-day Growth Plus trial, then can continue on free Starter. Replacement for Strapi Cloud (free plan sunset 2026).",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -855,7 +1050,10 @@
     "source_url": "https://aiven.io/free-tier",
     "tagline": "Managed open-source databases and streaming",
     "url": "https://aiven.io/free-tier",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -868,7 +1066,10 @@
     "source_url": "https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview",
     "tagline": "Collaborative interface design",
     "url": "https://www.figma.com/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -881,7 +1082,10 @@
     "source_url": "https://penpot.app/pricing",
     "tagline": "Open-source design and prototyping",
     "url": "https://penpot.app/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -894,7 +1098,10 @@
     "source_url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
     "tagline": "Spreadsheet-database apps for teams",
     "url": "https://airtable.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -907,7 +1114,10 @@
     "source_url": "https://baserow.io/pricing?version=hosted",
     "tagline": "Open-source no-code database",
     "url": "https://baserow.io/pricing?version=hosted",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -920,7 +1130,10 @@
     "source_url": "https://mailchimp.com/pricing/marketing/",
     "tagline": "Email marketing for small businesses",
     "url": "https://mailchimp.com/pricing/marketing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -933,7 +1146,10 @@
     "source_url": "https://www.mailerlite.com/pricing.md",
     "tagline": "Email marketing campaigns and automations",
     "url": "https://www.mailerlite.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -946,7 +1162,10 @@
     "source_url": "https://www.bugsnag.com/pricing/",
     "tagline": "Error and performance monitoring for apps",
     "url": "https://www.bugsnag.com/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -959,7 +1178,10 @@
     "source_url": "https://www.honeybadger.io/plans/",
     "tagline": "Error tracking, logging, uptime and status pages",
     "url": "https://www.honeybadger.io/plans/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "flagsmith",
@@ -972,7 +1194,10 @@
     "url": "https://www.flagsmith.com/pricing",
     "source_url": "https://www.flagsmith.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Over limit: 7 days to upgrade before action is taken. Self-hosted open-source edition also free."
+    "notes": "Over limit: 7 days to upgrade before action is taken. Self-hosted open-source edition also free.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "growthbook",
@@ -985,7 +1210,10 @@
     "url": "https://www.growthbook.io/pricing",
     "source_url": "https://www.growthbook.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Community support on Free. Self-hosted open-source edition free with unlimited users."
+    "notes": "Community support on Free. Self-hosted open-source edition free with unlimited users.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "formspree",
@@ -998,7 +1226,10 @@
     "url": "https://formspree.io/plans",
     "source_url": "https://formspree.io/plans",
     "verified_at": "2026-12-17",
-    "notes": "No API, autoresponses or custom thank-you page on Free."
+    "notes": "No API, autoresponses or custom thank-you page on Free.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "web3forms",
@@ -1011,7 +1242,10 @@
     "url": "https://web3forms.com/pricing",
     "source_url": "https://web3forms.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Submissions stop at 100% of limit until next month. No file uploads, webhooks or autoresponders on Free."
+    "notes": "Submissions stop at 100% of limit until next month. No file uploads, webhooks or autoresponders on Free.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -1024,7 +1258,10 @@
     "source_url": "https://www.alwaysdata.com/en/offers/",
     "tagline": "Managed multi-language hosting with email",
     "url": "https://www.alwaysdata.com/en/offers/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": true,
@@ -1037,7 +1274,10 @@
     "source_url": "https://modal.com/pricing",
     "tagline": "Serverless CPU/GPU compute for Python",
     "url": "https://modal.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": true,
@@ -1050,7 +1290,10 @@
     "source_url": "https://northflank.com/pricing",
     "tagline": "Container platform on managed or own cloud",
     "url": "https://northflank.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1063,7 +1306,10 @@
     "source_url": "https://replit.com/discover/lp",
     "tagline": "Build and publish apps with AI in the browser",
     "url": "https://replit.com/discover/lp",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -1076,7 +1322,10 @@
     "source_url": "https://leonardo.ai/pricing",
     "tagline": "AI image and video generation",
     "url": "https://leonardo.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -1089,7 +1338,10 @@
     "source_url": "https://recraft.ai/pricing",
     "tagline": "AI raster and vector design generation",
     "url": "https://recraft.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "mapbox",
@@ -1102,7 +1354,10 @@
     "url": "https://www.mapbox.com/pricing",
     "source_url": "https://www.mapbox.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Full free tiers need a payment method; pay-as-you-go beyond allowances. Card-free signup is a trial with much lower limits (e.g. 5,000 map loads, 10,000 Directions/mo). Permanent geocoding has no free allowance."
+    "notes": "Full free tiers need a payment method; pay-as-you-go beyond allowances. Card-free signup is a trial with much lower limits (e.g. 5,000 map loads, 10,000 Directions/mo). Permanent geocoding has no free allowance.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "maptiler",
@@ -1115,7 +1370,10 @@
     "url": "https://www.maptiler.com/cloud/pricing/",
     "source_url": "https://www.maptiler.com/cloud/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Testing/personal/non-commercial use only; MapTiler logo on map; no extra usage on Free."
+    "notes": "Testing/personal/non-commercial use only; MapTiler logo on map; no extra usage on Free.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "openrouteservice",
@@ -1128,7 +1386,10 @@
     "url": "https://account.heigit.org/info/plans",
     "source_url": "https://account.heigit.org/info/plans",
     "verified_at": "2026-12-17",
-    "notes": "Higher Collaborative quotas free for humanitarian/academic/governmental/non-profit orgs. Self-hosting also free."
+    "notes": "Higher Collaborative quotas free for humanitarian/academic/governmental/non-profit orgs. Self-hosting also free.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1141,7 +1402,10 @@
     "source_url": "https://axiom.co/pricing",
     "tagline": "Log and event data platform with APL querying",
     "url": "https://axiom.co/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1154,7 +1418,10 @@
     "source_url": "https://grafana.com/grafana/deployment-options/",
     "tagline": "Managed Grafana metrics, logs, traces and dashboards",
     "url": "https://grafana.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1167,7 +1434,10 @@
     "source_url": "https://langfuse.com/pricing",
     "tagline": "LLM tracing, evals and prompt management",
     "url": "https://langfuse.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -1180,7 +1450,10 @@
     "source_url": "https://wandb.ai/site/privately-hosted-pricing/",
     "tagline": "ML experiment tracking and LLM tracing",
     "url": "https://wandb.ai/site/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "ocr-space",
@@ -1193,7 +1466,10 @@
     "url": "https://ocr.space/ocrapi",
     "source_url": "https://ocr.space/ocrapi",
     "verified_at": "2026-12-17",
-    "notes": "Searchable PDFs on free API carry a watermark. Official page could not be fetched directly in this check (domain blocked); limits corroborated by multiple Dec/Nov 2026 reads of ocr.space/ocrapi. Card requirement not stated."
+    "notes": "Searchable PDFs on free API carry a watermark. Official page could not be fetched directly in this check (domain blocked); limits corroborated by multiple Dec/Nov 2026 reads of ocr.space/ocrapi. Card requirement not stated.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "paddle",
@@ -1206,7 +1482,10 @@
     "url": "https://www.paddle.com/pricing",
     "source_url": "https://www.paddle.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Not free per sale: percentage fee applies from first transaction. Products under $10 routed to bespoke pricing."
+    "notes": "Not free per sale: percentage fee applies from first transaction. Products under $10 routed to bespoke pricing.",
+    "has_free_tier": false,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1219,7 +1498,10 @@
     "source_url": "https://www.inngest.com/pricing",
     "tagline": "Durable background jobs and workflow orchestration",
     "url": "https://www.inngest.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -1232,7 +1514,10 @@
     "source_url": "https://trigger.dev/pricing",
     "tagline": "Durable TypeScript background tasks and AI agents",
     "url": "https://trigger.dev/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "cal-com",
@@ -1245,7 +1530,10 @@
     "url": "https://cal.com/pricing",
     "source_url": "https://cal.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Team features (round-robin, collective, routing forms, branding removal) require paid Teams plan. SMS/WhatsApp messaging uses paid credits."
+    "notes": "Team features (round-robin, collective, routing forms, branding removal) require paid Teams plan. SMS/WhatsApp messaging uses paid credits.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "calendly",
@@ -1258,7 +1546,10 @@
     "url": "https://calendly.com/pricing",
     "source_url": "https://calendly.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "No reminders, payments, group/round-robin events or branding removal on Free. 14-day paid trial downgrades to Free."
+    "notes": "No reminders, payments, group/round-robin events or branding removal on Free. 14-day paid trial downgrades to Free.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "apify",
@@ -1271,7 +1562,10 @@
     "url": "https://apify.com/pricing",
     "source_url": "https://apify.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Unused $5 does not roll over; runs pause/block when exhausted until next cycle, no pay-as-you-go on Free. Card requirement not confirmed on fetched official text, so null."
+    "notes": "Unused $5 does not roll over; runs pause/block when exhausted until next cycle, no pay-as-you-go on Free. Card requirement not confirmed on fetched official text, so null.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "browserless",
@@ -1284,7 +1578,10 @@
     "url": "https://www.browserless.io/pricing",
     "source_url": "https://www.browserless.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Requests pause until next month when units run out; proxies/CAPTCHA consume units."
+    "notes": "Requests pause until next month when units run out; proxies/CAPTCHA consume units.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "doppler",
@@ -1297,7 +1594,10 @@
     "url": "https://www.doppler.com/pricing",
     "source_url": "https://www.doppler.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Card requirement not stated on pricing page checked."
+    "notes": "Card requirement not stated on pricing page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "infisical",
@@ -1310,7 +1610,10 @@
     "url": "https://infisical.com/pricing",
     "source_url": "https://infisical.com/ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "No RBAC, SAML SSO, secret versioning/rotation or audit log retention on Free. MIT core is free to self-host. Card requirement for Free not stated on pricing page checked."
+    "notes": "No RBAC, SAML SSO, secret versioning/rotation or audit log retention on Free. MIT core is free to self-host. Card requirement for Free not stated on pricing page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "snyk",
@@ -1323,7 +1626,10 @@
     "url": "https://snyk.io/plans/",
     "source_url": "https://snyk.io/plans/",
     "verified_at": "2026-12-17",
-    "notes": "Card requirement not stated on pages checked. Limits corroborated by multiple Nov/Dec 2026 reads of snyk.io/plans."
+    "notes": "Card requirement not stated on pages checked. Limits corroborated by multiple Nov/Dec 2026 reads of snyk.io/plans.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "sonarqube-cloud",
@@ -1336,7 +1642,10 @@
     "url": "https://www.sonarsource.com/plans-and-pricing/",
     "source_url": "https://www.sonarsource.com/products/sonarqube/cloud/new-pricing-plans-old/",
     "verified_at": "2026-12-17",
-    "notes": "Formerly SonarCloud. Separate SonarQube for OSS plan for open-source projects."
+    "notes": "Formerly SonarCloud. Separate SonarQube for OSS plan for open-source projects.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1349,7 +1658,10 @@
     "source_url": "https://www.twilio.com/docs/usage/trials",
     "tagline": "SMS, voice and messaging APIs (trial only)",
     "url": "https://www.twilio.com/docs/usage/trials",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -1362,7 +1674,10 @@
     "source_url": "https://www.cartesia.ai/pricing",
     "tagline": "Real-time text-to-speech and speech-to-text",
     "url": "https://www.cartesia.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "backblaze-b2",
@@ -1375,7 +1690,10 @@
     "url": "https://www.backblaze.com/cloud-storage/pricing",
     "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
     "verified_at": "2026-12-17",
-    "notes": "Storage beyond 10 GB is $6.95/TB/month (raised from $6 on 2026-05-01); egress beyond 3x is $0.01/GB. Card requirement not stated on pricing page checked."
+    "notes": "Storage beyond 10 GB is $6.95/TB/month (raised from $6 on 2026-05-01); egress beyond 3x is $0.01/GB. Card requirement not stated on pricing page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "chromatic",
@@ -1388,7 +1706,10 @@
     "url": "https://www.chromatic.com/pricing",
     "source_url": "https://hpe.chromatic.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Review/testing pause when monthly snapshot allowance is used, until reset or upgrade."
+    "notes": "Review/testing pause when monthly snapshot allowance is used, until reset or upgrade.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "codecov",
@@ -1401,7 +1722,10 @@
     "url": "https://about.codecov.io/pricing/",
     "source_url": "https://about.codecov.io/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Best for open source (unlimited uploads) or single-user private repos. Card requirement not stated on pricing page checked."
+    "notes": "Best for open source (unlimited uploads) or single-user private repos. Card requirement not stated on pricing page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "deepl-api-developer",
@@ -1414,7 +1738,10 @@
     "url": "https://www.deepl.com/pricing",
     "source_url": "https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans",
     "verified_at": "2026-12-17",
-    "notes": "Replaces DeepL API Free: official help centre says API Free (500,000 chars/month) can no longer be purchased; existing subscribers keep it. No speech-to-text on Developer. Card requirement not stated on page checked."
+    "notes": "Replaces DeepL API Free: official help centre says API Free (500,000 chars/month) can no longer be purchased; existing subscribers keep it. No speech-to-text on Developer. Card requirement not stated on page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": null,
@@ -1427,7 +1754,10 @@
     "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/",
     "tagline": "Uptime, heartbeats, status pages and incident management",
     "url": "https://betterstack.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1440,7 +1770,10 @@
     "source_url": "https://uptimerobot.com/pricing/",
     "tagline": "Uptime monitoring and status pages",
     "url": "https://uptimerobot.com/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "daily",
@@ -1453,7 +1786,10 @@
     "url": "https://www.daily.co/pricing/video-sdk/",
     "source_url": "https://www.daily.co/pricing/video-sdk/",
     "verified_at": "2026-12-17",
-    "notes": "Recording, streaming and transcription billed separately. Card requirement not stated on pricing page checked."
+    "notes": "Recording, streaming and transcription billed separately. Card requirement not stated on pricing page checked.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "id": "livekit",
@@ -1466,7 +1802,10 @@
     "url": "https://livekit.com/pricing",
     "source_url": "https://livekit.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Hard cap on Build (no overage billing). Card requirement not confirmed on fetched official pricing text, so null. Server is open source (Apache 2.0) to self-host."
+    "notes": "Hard cap on Build (no overage billing). Card requirement not confirmed on fetched official pricing text, so null. Server is open source (Apache 2.0) to self-host.",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1479,7 +1818,10 @@
     "source_url": "https://www.make.com/pricing",
     "tagline": "Visual no-code workflow automation",
     "url": "https://www.make.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   },
   {
     "card_required": false,
@@ -1492,6 +1834,9 @@
     "source_url": "https://zapier.com/pricing",
     "tagline": "No-code automation between web apps",
     "url": "https://zapier.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": null
   }
 ]
