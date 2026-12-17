@@ -9,7 +9,7 @@ and flags pages that changed (see `data/changes.json`).
 
 🌐 **Browse & filter:** https://free-tier-radar-9n5.pages.dev/  
 📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 627 services: 465 with a free tier, 162 tracked with no free tier; last verified 2026-12-17)  
-🤖 **Bot coverage:** snapshots for 558/627 source pages so far. A flagged change means the official page changed and the entry needs human
+🤖 **Bot coverage:** snapshots for 575/627 source pages so far. A flagged change means the official page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed. Entries
 without a snapshot have not been bot-checked yet.
 
