@@ -58,7 +58,7 @@ function edit1(a, b) { // typo tolerance: distance <=1 for words 4+ chars
 }
 function matchesQuery(s, q) {
   if (!q) return true;
-  const hay = norm([s.name, s.tagline, s.category, (s.use_cases||[]).join(" "), s.specialty, s.free_tier, s.free_models||"", s.paid_models||"", s.best_for||""].join(" "));
+  const hay = norm([s.name, s.tagline, s.category, (s.use_cases||[]).join(" "), s.specialty, s.free_tier, s.free_models||"", s.paid_models||"", s.best_for||"", s.regions||""].join(" "));
   const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
   const tokens = norm(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !["crear","hacer","make","create","para","con","the","for","una","uno","que","como","quiero","necesito","mejor","best"].includes(t));
   if (!tokens.length) return true;
@@ -111,6 +111,7 @@ function render() {
       ${s.free_models ? `<p class="notes">🆓 Models: ${esc(s.free_models)}</p>` : ""}
       ${s.paid_models ? `<p class="notes">💳 Paid unlocks: ${esc(s.paid_models)}</p>` : ""}
       ${s.benchmark ? `<p class="notes">📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}</p>` : ""}
+      ${s.regions ? `<p class="notes">🌍 ${esc(s.regions)}</p>` : ""}
       <div class="badges">${badges(s)}</div>
       ${s.notes ? `<p class="notes">${esc(s.notes)}</p>` : ""}
       <p class="verified">Verified ${esc(s.verified_at)} · <a href="${esc(s.source_url || s.url)}" rel="noopener">official source</a></p>
