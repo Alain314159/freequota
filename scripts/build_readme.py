@@ -17,7 +17,7 @@ lines = [
     "",
     "**Verified free tiers for AI APIs and developer services** — real limits,",
     "whether a card is required, and when they expire. Every entry is checked",
-    "against the official pricing page, and a bot re-checks every source weekly",
+    "against the official pricing page, and a bot re-checks every source daily",
     "and flags pages that changed (see `data/changes.json`).",
     "",
     f"🌐 **Browse & filter:** https://free-tier-radar-9n5.pages.dev/  ",

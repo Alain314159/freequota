@@ -50,7 +50,7 @@ async function init() {
     render();
   });
   const latest = state.services.map((s) => s.verified_at).sort().at(-1);
-  $("#meta").textContent = `${state.services.length} services · last verified ${latest} · re-checked weekly by a bot`;
+  $("#meta").textContent = `${state.services.length} services · last verified ${latest} · re-checked daily by a bot`;
   $("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("#nocard").addEventListener("change", (e) => { state.nocard = e.target.checked; render(); });
   $("#noexpire").addEventListener("change", (e) => { state.noexpire = e.target.checked; render(); });
