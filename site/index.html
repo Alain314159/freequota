@@ -41,7 +41,7 @@
       <button class="chip" id="viewtoggle">Compare as table</button>
     </div>
   </div>
-<nav style="text-align:center;margin:12px 0"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="#support">Support</a></nav></header>
+<nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a class="support-link" href="#support">♥ Support</a></nav></header>
 <main class="wrap">
   <section id="changes" hidden>
     <h2>Recent changes</h2>
@@ -49,25 +49,78 @@
   </section>
   <section>
     <h2 id="results-title">Services</h2>
+    <p id="unknown-count" class="unknown-count" hidden></p>
     <div id="grid" class="grid"></div>
     <div id="tablewrap" hidden><table id="compare">
       <thead><tr><th>Service</th><th>Topic</th><th>Free tier</th><th>Access</th><th>Card?</th><th>Paid from</th><th>Free models</th><th>Benchmark</th></tr></thead>
       <tbody></tbody>
     </table></div>
-    <p id="empty" hidden>No services match. Try clearing filters.</p>
+    <p id="empty" class="empty-state" hidden>No services match. Try a shorter search, or clear the filters above.</p>
   </section>
-  <section id="support">
-    <h2>Support the radar</h2>
-    <p>Free Tier Radar is open source and free. If it saved you from a surprise bill or a dead free tier, consider supporting its maintenance with USDT on <strong>BNB Smart Chain (BEP-20) only</strong>:</p>
-    <p><code id="addr">0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372</code>
-    <button class="chip" onclick="navigator.clipboard.writeText(document.getElementById('addr').textContent);this.textContent='Copied'">Copy</button></p>
-    <p class="notes">⚠️ Send only BNB Smart Chain assets to this address; other networks will be lost.</p>
-    <p><a class="btn" href="https://github.com/Alain314159/free-tier-radar">⭐ Star on GitHub</a></p>
+  <section id="support" class="support" aria-labelledby="support-title">
+    <h2 id="support-title">Support the radar</h2>
+    <p class="support-lede">Free Tier Radar is open source and free. If it saved you from a surprise bill or a dead free tier, you can chip in toward keeping the dataset verified and the daily change checks running.</p>
+    <p class="support-goal">No live total or progress bar is shown here, so we won't claim a goal is partly funded — every contribution simply helps cover maintenance. Donations are voluntary and irreversible.</p>
+    <div class="presets" role="group" aria-label="Donation amount in USDT">
+      <button type="button" class="preset" data-amount="3" aria-pressed="false">$3</button>
+      <button type="button" class="preset" data-amount="5" aria-pressed="true">$5</button>
+      <button type="button" class="preset" data-amount="10" aria-pressed="false">$10</button>
+      <button type="button" class="preset" data-amount="25" aria-pressed="false">$25</button>
+    </div>
+    <p class="support-send">Send <output id="support-amount">5 USDT</output> to:</p>
+    <p class="support-address"><code id="addr">0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372</code></p>
+    <p class="support-actions">
+      <button type="button" class="btn" data-copy="address">Copy address</button>
+      <button type="button" class="btn btn-secondary" data-copy="amount">Copy amount</button>
+      <a class="btn btn-secondary" href="https://github.com/Alain314159/free-tier-radar">⭐ Star on GitHub</a>
+    </p>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    <p class="support-warning">⚠️ Only USDT on BNB Smart Chain (BEP-20); other networks/assets will be lost.</p>
   </section>
 </main>
 <footer class="wrap">
   <p>Dataset: <a href="data/services.json">services.json</a> (MIT) · Limits verified against official pages; always confirm before depending on a free tier in production.</p>
 </footer>
 <script src="app.js"></script>
+<script>
+(function () {
+  var presets = Array.prototype.slice.call(document.querySelectorAll(".preset[data-amount]"));
+  var amountOut = document.getElementById("support-amount");
+  var addr = document.getElementById("addr");
+  var status = document.getElementById("copy-status");
+  var selected = "5";
+  function say(msg) { if (status) status.textContent = msg; }
+  presets.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selected = btn.getAttribute("data-amount");
+      presets.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      if (amountOut) amountOut.textContent = selected + " USDT";
+      say("");
+    });
+  });
+  function fallbackSelect(text, label) {
+    if (label === "address" && addr && window.getSelection && document.createRange) {
+      var range = document.createRange();
+      range.selectNodeContents(addr);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    say("Copy failed — " + (label === "address" ? "the address is selected; copy it manually." : "type " + text + " manually."));
+  }
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kind = btn.getAttribute("data-copy");
+      var text = kind === "amount" ? selected : (addr ? addr.textContent.trim() : "");
+      var label = kind === "amount" ? "amount" : "address";
+      if (!text) { say("Nothing to copy."); return; }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { fallbackSelect(text, label); return; }
+      navigator.clipboard.writeText(text).then(function () {
+        say(label === "amount" ? "Amount copied: " + text + " USDT." : "Address copied.");
+      }, function () { fallbackSelect(text, label); });
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology | Free Tier Radar</title>
+<meta name="description" content="How Free Tier Radar verifies free tiers against official pages, what the daily bot flags, and how ranking works.">
+<link rel="canonical" href="https://free-tier-radar-9n5.pages.dev/methodology/">
+<meta property="og:title" content="Methodology">
+<meta property="og:description" content="How Free Tier Radar verifies free tiers against official pages, what the daily bot flags, and how ranking works.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://free-tier-radar-9n5.pages.dev/methodology/">
+<meta property="og:site_name" content="Free Tier Radar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Methodology">
+<meta name="twitter:description" content="How Free Tier Radar verifies free tiers against official pages, what the daily bot flags, and how ranking works.">
+<link rel="alternate" type="application/rss+xml" title="Free Tier Radar — free tier changes" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap"><header style="padding:24px 0"><a href="/">← Free Tier Radar</a></header>
+<h1>Methodology</h1>
+<p class="sub">How every entry on Free Tier Radar is verified, and what the
+daily bot does and does not do.</p>
+<h2>Verification</h2>
+<ul>
+<li>Every service is checked against its <strong>official pricing or
+documentation page</strong> — that page is linked as the source on each
+service page, with the date it was last verified.</li>
+<li>Free-tier limits are recorded as concrete numbers (requests, credits,
+storage, seats), not marketing words like "generous".</li>
+<li>Whether a card is required, and when a free tier expires, is recorded
+only when an official page states it. If the official page does not say,
+the entry says "not stated" rather than guessing.</li>
+<li>Services with <strong>no free tier</strong> are listed as such, with any
+trial or one-time credit described separately — a trial is never presented
+as a free tier.</li>
+<li>Benchmark and model information is shown only where it was recorded
+from a source, and the benchmark source is linked on the service page.</li>
+</ul>
+<h2>The daily bot</h2>
+<p>A bot re-checks every official source page daily and hashes its visible
+text. When a page changes, the bot <strong>flags the service for human
+re-verification</strong> in the <a href="/changes/">changes log</a>. The bot
+never edits limits by itself: a flagged change is only published after the
+new limit has been read on the official page.</p>
+<h2>Ranking</h2>
+<p>Category pages list services with a real free tier first, then by
+recorded quality tier (frontier, then strong, then good). Alternatives on
+each service page prefer services with a free tier in the same category or
+use case. <strong>Paid placement never affects ranking</strong>, inclusion,
+limits or verification — see <a href="/sponsor/">sponsorship</a>.</p>
+<h2>Corrections</h2>
+<p>Free tiers change constantly. If an entry is wrong or out of date, open
+an issue or pull request on <a href="https://github.com/Alain314159/free-tier-radar">GitHub</a> with the official
+page proving the current limit. No official source, no merge. Always
+confirm on the official page before depending on a free tier in
+production.</p>
+<footer>Verified against official pages · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> · <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/Alain314159/free-tier-radar">Dataset on GitHub (MIT)</a></footer>
+</div></body></html>

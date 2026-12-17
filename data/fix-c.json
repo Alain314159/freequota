@@ -1,0 +1,1062 @@
+{
+ "10web": {
+  "use_cases": [
+   "design",
+   "hosting",
+   "cms"
+  ]
+ },
+ "ably": {
+  "use_cases": [
+   "realtime",
+   "support",
+   "automation"
+  ]
+ },
+ "activepieces": {
+  "use_cases": [
+   "automation",
+   "agents"
+  ]
+ },
+ "adobe-podcast": {
+  "use_cases": [
+   "voice",
+   "productivity"
+  ]
+ },
+ "ahrefs": {
+  "use_cases": [
+   "marketing",
+   "analytics",
+   "research"
+  ]
+ },
+ "airtable": {
+  "use_cases": [
+   "docs",
+   "data",
+   "productivity",
+   "database"
+  ]
+ },
+ "aiven": {
+  "use_cases": [
+   "database",
+   "queues",
+   "analytics"
+  ]
+ },
+ "akash-network": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "alwaysdata": {
+  "use_cases": [
+   "hosting",
+   "email",
+   "database"
+  ]
+ },
+ "amplitude": {
+  "use_cases": [
+   "analytics",
+   "data",
+   "testing"
+  ]
+ },
+ "appwrite-cloud": {
+  "use_cases": [
+   "database",
+   "auth",
+   "storage",
+   "hosting"
+  ]
+ },
+ "auth0": {
+  "use_cases": [
+   "auth",
+   "security"
+  ]
+ },
+ "axiom": {
+  "use_cases": [
+   "monitoring",
+   "data",
+   "analytics"
+  ]
+ },
+ "backblaze-b2": {
+  "use_cases": [
+   "storage"
+  ]
+ },
+ "baserow-cloud": {
+  "use_cases": [
+   "database",
+   "docs",
+   "data"
+  ]
+ },
+ "baseten": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "beehiiv": {
+  "use_cases": [
+   "email",
+   "marketing",
+   "docs"
+  ]
+ },
+ "better-stack": {
+  "use_cases": [
+   "monitoring",
+   "support"
+  ]
+ },
+ "bitbucket-pipelines": {
+  "use_cases": [
+   "ci",
+   "automation"
+  ]
+ },
+ "brevo": {
+  "use_cases": [
+   "email",
+   "marketing",
+   "automation",
+   "support"
+  ]
+ },
+ "buffer": {
+  "use_cases": [
+   "marketing",
+   "scheduling"
+  ]
+ },
+ "bugsnag": {
+  "use_cases": [
+   "monitoring"
+  ]
+ },
+ "cal-com": {
+  "use_cases": [
+   "scheduling",
+   "productivity",
+   "meetings"
+  ]
+ },
+ "calendly": {
+  "use_cases": [
+   "scheduling",
+   "productivity",
+   "meetings"
+  ]
+ },
+ "canva-ai-app": {
+  "use_cases": [
+   "design"
+  ]
+ },
+ "capcut-app": {
+  "use_cases": [
+   "video"
+  ]
+ },
+ "chroma-cloud": {
+  "use_cases": [
+   "database",
+   "data"
+  ]
+ },
+ "chromatic": {
+  "use_cases": [
+   "testing",
+   "design",
+   "ci"
+  ]
+ },
+ "circleci": {
+  "use_cases": [
+   "ci",
+   "automation"
+  ]
+ },
+ "clerk": {
+  "use_cases": [
+   "auth",
+   "security"
+  ]
+ },
+ "cloudflare-d1": {
+  "use_cases": [
+   "database"
+  ]
+ },
+ "cloudflare-pages": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "cloudflare-r2": {
+  "use_cases": [
+   "storage"
+  ]
+ },
+ "cloudflare-workers": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "cloudinary": {
+  "use_cases": [
+   "storage",
+   "images"
+  ]
+ },
+ "cockroachdb-cloud": {
+  "use_cases": [
+   "database"
+  ]
+ },
+ "codecov": {
+  "use_cases": [
+   "testing",
+   "ci",
+   "analytics"
+  ]
+ },
+ "configcat": {
+  "use_cases": [
+   "testing",
+   "analytics"
+  ]
+ },
+ "contentful": {
+  "use_cases": [
+   "cms",
+   "data"
+  ]
+ },
+ "convex": {
+  "use_cases": [
+   "database",
+   "hosting",
+   "auth"
+  ]
+ },
+ "daily": {
+  "use_cases": [
+   "meetings",
+   "video",
+   "realtime"
+  ]
+ },
+ "datocms": {
+  "use_cases": [
+   "cms",
+   "design",
+   "data"
+  ]
+ },
+ "daytona": {
+  "use_cases": [
+   "hosting",
+   "agents",
+   "security"
+  ]
+ },
+ "deno-deploy": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "descript-app": {
+  "use_cases": [
+   "video",
+   "voice",
+   "write"
+  ]
+ },
+ "doppler": {
+  "use_cases": [
+   "security",
+   "automation"
+  ]
+ },
+ "dora-ai": {
+  "use_cases": [
+   "design",
+   "hosting"
+  ]
+ },
+ "durable": {
+  "use_cases": [
+   "design",
+   "hosting",
+   "marketing"
+  ]
+ },
+ "e2b": {
+  "use_cases": [
+   "hosting",
+   "agents",
+   "security"
+  ]
+ },
+ "figma": {
+  "use_cases": [
+   "design",
+   "productivity"
+  ]
+ },
+ "fillout": {
+  "use_cases": [
+   "forms",
+   "data",
+   "payments",
+   "scheduling"
+  ]
+ },
+ "firebase": {
+  "use_cases": [
+   "database",
+   "auth",
+   "hosting",
+   "storage"
+  ]
+ },
+ "flagsmith": {
+  "use_cases": [
+   "testing",
+   "analytics"
+  ]
+ },
+ "fly-io": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "formspree": {
+  "use_cases": [
+   "forms",
+   "email"
+  ]
+ },
+ "framer": {
+  "use_cases": [
+   "design",
+   "hosting"
+  ]
+ },
+ "gamma-app": {
+  "use_cases": [
+   "presentations",
+   "design",
+   "docs"
+  ]
+ },
+ "geoapify": {
+  "use_cases": [
+   "maps",
+   "data"
+  ]
+ },
+ "github-actions": {
+  "use_cases": [
+   "ci",
+   "automation"
+  ]
+ },
+ "github-pages": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "gitlab-ci": {
+  "use_cases": [
+   "ci",
+   "automation"
+  ]
+ },
+ "google-stitch": {
+  "use_cases": [
+   "design"
+  ]
+ },
+ "grafana-cloud": {
+  "use_cases": [
+   "monitoring",
+   "analytics",
+   "data"
+  ]
+ },
+ "grammarly-app": {
+  "use_cases": [
+   "write"
+  ]
+ },
+ "growthbook": {
+  "use_cases": [
+   "testing",
+   "analytics"
+  ]
+ },
+ "healthchecks-io": {
+  "use_cases": [
+   "monitoring"
+  ]
+ },
+ "helicone": {
+  "use_cases": [
+   "monitoring",
+   "agents",
+   "analytics"
+  ]
+ },
+ "honeybadger": {
+  "use_cases": [
+   "monitoring",
+   "scheduling"
+  ]
+ },
+ "honeycomb": {
+  "use_cases": [
+   "monitoring",
+   "data"
+  ]
+ },
+ "hubspot-crm": {
+  "use_cases": [
+   "marketing",
+   "support",
+   "productivity",
+   "forms",
+   "email"
+  ]
+ },
+ "hygraph": {
+  "use_cases": [
+   "cms",
+   "data"
+  ]
+ },
+ "imagekit": {
+  "use_cases": [
+   "storage",
+   "images"
+  ]
+ },
+ "infisical": {
+  "use_cases": [
+   "security",
+   "automation"
+  ]
+ },
+ "inngest": {
+  "use_cases": [
+   "queues",
+   "automation",
+   "agents"
+  ]
+ },
+ "io-net": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "jina-ai": {
+  "use_cases": [
+   "data",
+   "research"
+  ]
+ },
+ "jobscan": {
+  "use_cases": [
+   "career",
+   "data"
+  ]
+ },
+ "khroma": {
+  "use_cases": [
+   "design"
+  ]
+ },
+ "kinde": {
+  "use_cases": [
+   "auth",
+   "payments",
+   "testing"
+  ]
+ },
+ "kit": {
+  "use_cases": [
+   "email",
+   "marketing",
+   "automation"
+  ]
+ },
+ "klaviyo": {
+  "use_cases": [
+   "email",
+   "marketing",
+   "automation",
+   "ecommerce"
+  ]
+ },
+ "koyeb": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "lambda": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "langfuse-cloud": {
+  "use_cases": [
+   "monitoring",
+   "agents",
+   "analytics"
+  ]
+ },
+ "langsmith": {
+  "use_cases": [
+   "monitoring",
+   "agents",
+   "analytics"
+  ]
+ },
+ "later": {
+  "use_cases": [
+   "marketing",
+   "scheduling"
+  ]
+ },
+ "livekit": {
+  "use_cases": [
+   "meetings",
+   "video",
+   "realtime",
+   "agents",
+   "voice"
+  ]
+ },
+ "locationiq": {
+  "use_cases": [
+   "maps",
+   "data"
+  ]
+ },
+ "logto-cloud": {
+  "use_cases": [
+   "auth",
+   "security"
+  ]
+ },
+ "loops": {
+  "use_cases": [
+   "email",
+   "marketing",
+   "automation"
+  ]
+ },
+ "mailchimp": {
+  "use_cases": [
+   "email",
+   "marketing",
+   "automation"
+  ]
+ },
+ "mailerlite": {
+  "use_cases": [
+   "email",
+   "marketing",
+   "automation"
+  ]
+ },
+ "mailgun": {
+  "use_cases": [
+   "email",
+   "automation"
+  ]
+ },
+ "make": {
+  "use_cases": [
+   "automation",
+   "productivity",
+   "agents"
+  ]
+ },
+ "mapbox": {
+  "use_cases": [
+   "maps",
+   "data"
+  ]
+ },
+ "maptiler": {
+  "use_cases": [
+   "maps",
+   "data"
+  ]
+ },
+ "marketmuse": {
+  "use_cases": [
+   "marketing",
+   "analytics",
+   "research"
+  ]
+ },
+ "metricool": {
+  "use_cases": [
+   "marketing",
+   "scheduling",
+   "analytics"
+  ]
+ },
+ "mixo": {
+  "use_cases": [
+   "design",
+   "hosting",
+   "marketing"
+  ]
+ },
+ "mixpanel": {
+  "use_cases": [
+   "analytics",
+   "data"
+  ]
+ },
+ "modal": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "mongodb-atlas": {
+  "use_cases": [
+   "database"
+  ]
+ },
+ "murf": {
+  "use_cases": [
+   "voice"
+  ]
+ },
+ "naturalreader": {
+  "use_cases": [
+   "voice",
+   "study"
+  ]
+ },
+ "neon": {
+  "use_cases": [
+   "database"
+  ]
+ },
+ "netlify": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "new-relic": {
+  "use_cases": [
+   "monitoring",
+   "analytics"
+  ]
+ },
+ "ngrok": {
+  "use_cases": [
+   "hosting",
+   "security"
+  ]
+ },
+ "northflank": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "ocr-space": {
+  "use_cases": [
+   "data"
+  ]
+ },
+ "ollama-cloud": {
+  "use_cases": [
+   "hosting",
+   "agents",
+   "data"
+  ]
+ },
+ "opencage": {
+  "use_cases": [
+   "maps",
+   "data"
+  ]
+ },
+ "openrouteservice": {
+  "use_cases": [
+   "maps",
+   "data"
+  ]
+ },
+ "oracle-cloud-always-free": {
+  "use_cases": [
+   "hosting",
+   "database",
+   "storage"
+  ]
+ },
+ "paddle": {
+  "use_cases": [
+   "payments",
+   "ecommerce",
+   "finance"
+  ]
+ },
+ "penpot-cloud": {
+  "use_cases": [
+   "design",
+   "productivity"
+  ]
+ },
+ "pinecone": {
+  "use_cases": [
+   "database",
+   "data",
+   "agents"
+  ]
+ },
+ "pipedream": {
+  "use_cases": [
+   "automation",
+   "agents"
+  ]
+ },
+ "planner-5d": {
+  "use_cases": [
+   "design",
+   "real-estate"
+  ]
+ },
+ "portkey": {
+  "use_cases": [
+   "monitoring",
+   "agents",
+   "security"
+  ]
+ },
+ "posthog": {
+  "use_cases": [
+   "analytics",
+   "data",
+   "testing"
+  ]
+ },
+ "prime-intellect": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "prismic": {
+  "use_cases": [
+   "cms",
+   "design",
+   "data"
+  ]
+ },
+ "publer": {
+  "use_cases": [
+   "marketing",
+   "scheduling"
+  ]
+ },
+ "pusher": {
+  "use_cases": [
+   "realtime",
+   "automation"
+  ]
+ },
+ "qdrant-cloud": {
+  "use_cases": [
+   "database",
+   "data",
+   "agents"
+  ]
+ },
+ "quillbot-app": {
+  "use_cases": [
+   "write",
+   "study"
+  ]
+ },
+ "railway": {
+  "use_cases": [
+   "hosting",
+   "database"
+  ]
+ },
+ "redis-cloud": {
+  "use_cases": [
+   "database"
+  ]
+ },
+ "relume": {
+  "use_cases": [
+   "design",
+   "hosting"
+  ]
+ },
+ "render": {
+  "use_cases": [
+   "hosting",
+   "database"
+  ]
+ },
+ "replit": {
+  "use_cases": [
+   "hosting",
+   "agents",
+   "productivity"
+  ]
+ },
+ "resend": {
+  "use_cases": [
+   "email",
+   "automation"
+  ]
+ },
+ "rollbar": {
+  "use_cases": [
+   "monitoring"
+  ]
+ },
+ "runpod": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "saladcloud": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "sanity": {
+  "use_cases": [
+   "cms",
+   "data"
+  ]
+ },
+ "semrush": {
+  "use_cases": [
+   "marketing",
+   "analytics",
+   "research"
+  ]
+ },
+ "sentry": {
+  "use_cases": [
+   "monitoring"
+  ]
+ },
+ "snyk": {
+  "use_cases": [
+   "security",
+   "testing",
+   "ci"
+  ]
+ },
+ "softr": {
+  "use_cases": [
+   "design",
+   "automation",
+   "productivity"
+  ]
+ },
+ "sonarqube-cloud": {
+  "use_cases": [
+   "security",
+   "testing",
+   "ci"
+  ]
+ },
+ "speechify": {
+  "use_cases": [
+   "voice",
+   "productivity"
+  ]
+ },
+ "storyblok": {
+  "use_cases": [
+   "cms",
+   "design",
+   "data"
+  ]
+ },
+ "stytch": {
+  "use_cases": [
+   "auth",
+   "security"
+  ]
+ },
+ "supabase": {
+  "use_cases": [
+   "database",
+   "auth",
+   "storage",
+   "hosting"
+  ]
+ },
+ "svix": {
+  "use_cases": [
+   "queues",
+   "automation",
+   "security"
+  ]
+ },
+ "tensordock": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "tidb-cloud": {
+  "use_cases": [
+   "database"
+  ]
+ },
+ "tigris": {
+  "use_cases": [
+   "storage"
+  ]
+ },
+ "trigger-dev": {
+  "use_cases": [
+   "queues",
+   "automation",
+   "agents"
+  ]
+ },
+ "turso": {
+  "use_cases": [
+   "database"
+  ]
+ },
+ "twilio": {
+  "use_cases": [
+   "voice",
+   "realtime",
+   "automation",
+   "support"
+  ]
+ },
+ "uizard": {
+  "use_cases": [
+   "design"
+  ]
+ },
+ "umami-cloud": {
+  "use_cases": [
+   "analytics"
+  ]
+ },
+ "uploadthing": {
+  "use_cases": [
+   "storage"
+  ]
+ },
+ "upstash": {
+  "use_cases": [
+   "database",
+   "queues"
+  ]
+ },
+ "uptimerobot": {
+  "use_cases": [
+   "monitoring"
+  ]
+ },
+ "vast-ai": {
+  "use_cases": [
+   "hosting",
+   "data",
+   "agents"
+  ]
+ },
+ "vercel": {
+  "use_cases": [
+   "hosting"
+  ]
+ },
+ "voyage-ai": {
+  "use_cases": [
+   "data",
+   "database"
+  ]
+ },
+ "weaviate-cloud": {
+  "use_cases": [
+   "database",
+   "data"
+  ]
+ },
+ "web3forms": {
+  "use_cases": [
+   "forms",
+   "email"
+  ]
+ },
+ "webflow": {
+  "use_cases": [
+   "design",
+   "hosting",
+   "cms"
+  ]
+ },
+ "weights-and-biases": {
+  "use_cases": [
+   "monitoring",
+   "data",
+   "agents"
+  ]
+ },
+ "workos": {
+  "use_cases": [
+   "auth",
+   "security"
+  ]
+ },
+ "zapier": {
+  "use_cases": [
+   "automation",
+   "productivity",
+   "agents"
+  ]
+ },
+ "zilliz-cloud": {
+  "use_cases": [
+   "database",
+   "data"
+  ]
+ }
+}
