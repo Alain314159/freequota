@@ -1,0 +1,337 @@
+[
+  {
+    "id": "read-ai",
+    "name": "Read AI",
+    "category": "ai-productivity",
+    "tagline": "AI meeting reports, transcripts and search across meetings, email and chat",
+    "free_tier": "Free: 5 meeting reports/transcripts per month, meetings up to 1 hour, summaries, transcription, personalized meeting coach, unlimited Ask Read search and basic integrations; no audio/video uploads",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$15/user/mo billed annually (Pro; $19.75 monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://www.read.ai/plans-pricing",
+    "source_url": "https://support.read.ai/hc/en-us/articles/57202000020115-How-much-do-Read-s-plans-cost-and-what-does-each-include",
+    "verified_at": "2026-12-17",
+    "notes": "Official help center is silent on whether a card is required for Free, so card_required is null. Playback of recordings requires Enterprise.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "meetgeek",
+    "name": "MeetGeek",
+    "category": "ai-productivity",
+    "tagline": "AI meeting recorder and notetaker with summaries, AI chat, API and MCP",
+    "free_tier": "Basic free forever: 3 hours of transcription/month, recordings up to 2 hours, 3 months transcript storage, 1 month audio storage, AI summary per meeting, AI Chat/search, bot or bot-free recording, uploads, API and MCP access",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$9.99/user/mo billed yearly (Pro; $15.99 monthly)",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://meetgeek.ai/pricing",
+    "source_url": "https://meetgeek.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "No-card statement is on MeetGeek's official AI-agent instructions page; downloads/exports require a paid plan.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "tactiq",
+    "name": "Tactiq",
+    "category": "ai-productivity",
+    "tagline": "Bot-free live meeting transcription and AI insights via browser extension",
+    "free_tier": "Free forever for 1 user: 10 transcripts/month, 5 AI credits/month, AI-generated insights, in-meeting AI, share and export transcripts",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$8/user/mo billed annually (Pro; $12 monthly per help center)",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://tactiq.io/buy",
+    "source_url": "https://tactiq.io/buy",
+    "verified_at": "2026-12-17",
+    "notes": "Pricing page states 'Free forever. No credit card.' One AI credit covers one AI action such as a summary or question.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "circleback",
+    "name": "Circleback",
+    "category": "ai-productivity",
+    "tagline": "AI meeting notes and action items with bot or bot-free capture, API, MCP and CLI",
+    "free_tier": "Free: unlimited online and in-person meetings and members, AI notes/action items, speaker-labeled transcripts, Ask Circleback, limited automations, API/MCP/CLI access, 2 teams, 30-day meeting and recording history",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$15/user/mo billed annually (Pro; $18 monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://circleback.ai/pricing",
+    "source_url": "https://circleback.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Official pricing page extraction did not state a card requirement, so card_required is null. Older meetings are locked by the 30-day history limit on Free.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "avoma",
+    "name": "Avoma",
+    "category": "ai-productivity",
+    "tagline": "AI meeting assistant and revenue intelligence for sales and customer teams",
+    "free_tier": "No free recording plan. 14-day unrestricted trial of Organization with all add-ons, no credit card; viewer/collaborator seats are always free but cannot record",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$19/recorder seat/mo billed annually (Startup; $29 monthly)",
+    "card_required": false,
+    "expires": "trial 14 days",
+    "url": "https://www.avoma.com/pricing",
+    "source_url": "https://www.avoma.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "After the trial the account switches to a free Viewer role; recording requires a paid recorder seat. Conversation/Revenue Intelligence are paid add-ons.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "sembly-ai",
+    "name": "Sembly AI",
+    "category": "ai-productivity",
+    "tagline": "AI meeting agent turning calls into notes, tasks and client deliverables",
+    "free_tier": "Free for 1 user: 5 meeting hours, transcription in 45+ languages, meeting notes/summaries, tasks, basic AI chat, 1 month meeting history, 2 clients, one-time 1,500 Studio credit bonus (0 monthly credits)",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$10/mo billed annually (Basic, 1 user; $14 monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://www.sembly.ai/pricing/",
+    "source_url": "https://www.sembly.ai/pricing/",
+    "verified_at": "2026-12-17",
+    "notes": "Official pricing page is silent on a card for Free, so card_required is null. Paid plans start with a 7-day trial; MCP requires Pro.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "notta",
+    "name": "Notta",
+    "category": "ai-productivity",
+    "tagline": "AI transcription and meeting notes for web meetings, recordings and uploads",
+    "free_tier": "Free for 1 seat: 120 transcription minutes/month but only up to 3 minutes per conversation, 50 file uploads/month, 10 AI summaries/month, 1,000 Notta Brain credits/month, speaker identification",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$8.17/mo billed annually (Pro, $97.99/year)",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.notta.ai/en/pricing",
+    "source_url": "https://www.notta.ai/en/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "The 3-minute per-conversation cap makes Free a sampler for real meetings; transcript/recording downloads require Pro.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "grain",
+    "name": "Grain",
+    "category": "ai-productivity",
+    "tagline": "AI meeting recorder and notes with clips, recaps and bot-free desktop capture",
+    "free_tier": "Free forever for individuals: unlimited meetings up to 45 minutes each, AI notes/action items and recaps, live transcripts, clips, bot or bot-free desktop recording, basic MCP, 30-day meeting history, 5 manual uploads in total",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$15/mo billed annually (Pro, 1 person; $19 monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://grain.com/pricing",
+    "source_url": "https://grain.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Official pricing page confirms Free forever for individuals but its plan cards extract poorly; the 45-minute/30-day limits and Pro price are as published on that page. Card requirement not stated, so null. Free/Pro are single-person; shared workspace requires Business.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "fellow",
+    "name": "Fellow",
+    "category": "ai-productivity",
+    "tagline": "AI meeting notes, agendas and action items for teams",
+    "free_tier": "Free for up to 5 seats: 5 AI notes and 5 AI recordings per user for the lifetime of the account (not per month), 5 audio/video uploads per user lifetime, AI summary/transcription/action items, Ask Fellow, Meet/Zoom/Teams/Slack integrations, limited note history",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$7/user/mo billed annually (Team; $11 monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://fellow.ai/pricing",
+    "source_url": "https://fellow.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Free AI allowance is a lifetime sampler that does not refill. Official pricing page is silent on a card for Free, so card_required is null. Unlimited AI notes start on Business ($15/user/mo billed annually).",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "supernormal",
+    "name": "Supernormal",
+    "category": "ai-productivity",
+    "tagline": "AI meeting notetaker and shared rooms that turn meetings into docs, slides and databases",
+    "free_tier": "Free forever: meeting notetaker, 5 daily credits and 15 monthly credits, unlimited rooms, generate presentations/images/databases, connect your own agents (Claude, ChatGPT)",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$20/mo (Team, unlimited seats sharing credits)",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://supernormal.com/pricing",
+    "source_url": "https://supernormal.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Credit-based, not per-seat: credits cover meeting notes and follow-up generation. Official page shows $20/mo for Team with an annual-billing label; exact monthly-vs-annual split was ambiguous in extraction.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "claap",
+    "name": "Claap",
+    "category": "ai-productivity",
+    "tagline": "AI meeting recorder and async video for revenue teams, with CRM follow-up",
+    "free_tier": "Basic $0/license: 10 videos per user and 300 recording minutes in total (not per month), 3 uploads total, 3 months storage, basic AI summary, calendar/conference sync, Chrome recorder, Claap MCP; free workspace up to 20 members, max 5 Basic licenses",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$32/license/mo billed annually (Pro; $40 monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://www.claap.io/pricing",
+    "source_url": "https://www.claap.io/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Free recording allowance is a lifetime total that stops at 10 videos/300 minutes. Official page is silent on a card for Basic, so card_required is null. Paid-plan trials are arranged via sales.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "gong",
+    "name": "Gong",
+    "category": "ai-productivity",
+    "tagline": "Revenue AI platform recording and analyzing sales calls, emails and deals",
+    "free_tier": "No free plan and no self-serve free trial; pricing is by quote (per-user licenses plus a platform fee based on users supported). Free collaborator access exists only inside a paid account",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": null,
+    "card_required": null,
+    "expires": null,
+    "url": "https://www.gong.io/pricing",
+    "source_url": "https://www.gong.io/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Major no-free tool included for completeness. Gong does not publish prices, so paid_from is null rather than a third-party estimate; any pilot is sales-managed.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "tana",
+    "name": "Tana",
+    "category": "ai-productivity",
+    "tagline": "Agentic meeting platform with botless meeting agent and shared team context",
+    "free_tier": "Free forever: botless meeting agent for Zoom, Teams and Google Meet, unlimited meetings (fair use), 30 days of searchable meeting history (older meetings archived, never deleted), share anything from a meeting, 1 external agent per person, basic AI for search/usage",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$15/member/mo (Pro)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://tana.inc/pricing",
+    "source_url": "https://tana.inc/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "This is the Tana meeting platform, not the separate Tana Outliner notes product. Official snippet states a 14-day trial with no credit card; card requirement for the Free plan itself was not stated, so null. Billing period for the $15 Pro price was not explicit in the extracted pricing text.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "akiflow",
+    "name": "Akiflow",
+    "category": "ai-productivity",
+    "tagline": "Time-blocking planner unifying calendar, tasks, inbox and AI assistant",
+    "free_tier": "No free plan. 7-day full-access trial of Pro, card required; subscription starts after the trial unless cancelled",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$19/mo billed yearly (Pro, $228/year; $34 monthly)",
+    "card_required": true,
+    "expires": "trial 7 days",
+    "url": "https://akiflow.com/pricing",
+    "source_url": "https://akiflow.com/llms.txt",
+    "verified_at": "2026-12-17",
+    "notes": "Major no-free productivity tool. Official Akiflow pages state plainly there is no free plan and the trial requires a card. Regional purchasing-parity pricing may apply.",
+    "use_cases": [
+      "productivity"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "recall",
+    "name": "Recall",
+    "category": "ai-productivity",
+    "tagline": "Personal AI knowledge base that saves, summarizes and connects articles, videos, PDFs and notes",
+    "free_tier": "Free forever: 10 AI summaries/month, unlimited saved articles/videos/PDFs, unlimited block notes with tables and to-do lists, visual knowledge graph linking, API and MCP access",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$10/mo billed yearly (Plus)",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.recall.it/pricing",
+    "source_url": "https://www.recall.it/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Not Recall.ai (meeting-bot API) and not Microsoft Recall. In-app AI chat, smart tags and quizzes require Plus; Free still exposes API/MCP to your own AI tools.",
+    "use_cases": [
+      "productivity",
+      "research"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "saner-ai",
+    "name": "Saner.AI",
+    "category": "ai-productivity",
+    "tagline": "AI assistant across notes, tasks, email and calendar, built for ADHD workflows",
+    "free_tier": "Free: limited basic AI usage, storage for about 100 tasks and notes, with the full feature set (task system, note system, Smart Search, OCR, connectors, calendar, inbox, mobile apps, Chrome extension, external AI access)",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$8/mo billed yearly (Starter; $12 monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://saner.ai/pricing",
+    "source_url": "https://saner.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Plans differ by AI usage/storage rather than features. Official pricing page extraction did not state a card requirement for Free, so card_required is null.",
+    "use_cases": [
+      "productivity",
+      "research"
+    ],
+    "specialty": "specialist"
+  }
+]

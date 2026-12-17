@@ -1,0 +1,359 @@
+[
+  {
+    "id": "plus-ai",
+    "name": "Plus AI",
+    "category": "ai-presentations",
+    "tagline": "AI presentations inside Google Slides and PowerPoint",
+    "free_tier": "No free tier; 7-day free trial of a paid plan with 1,000 AI credits, credit card required and charged automatically when the trial ends",
+    "has_free_tier": false,
+    "access_type": "both",
+    "paid_from": "$10/user/month billed yearly",
+    "card_required": true,
+    "expires": "trial 7 days",
+    "url": "https://plusai.com/pricing",
+    "source_url": "https://plusai.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Basic is $15/user/month billed monthly; Pro $20 yearly / $25 monthly adds uploads, AI images, MCP server and API. Trial for new customers only.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "decktopus",
+    "name": "Decktopus",
+    "category": "ai-presentations",
+    "tagline": "AI presentation and carousel generator",
+    "free_tier": "No free plan; new users get signup credits for a first deck (about a 3-slide presentation) that cannot be exported and carries a Decktopus watermark",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$9.99/month billed yearly",
+    "card_required": null,
+    "expires": "signup credits only",
+    "url": "https://decktopus.com/pricing",
+    "source_url": "https://decktopus.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Pro is $24.99/month billed monthly (750 AI credits/month); official FAQ says no free plan. Card requirement for signup credits not stated on pricing page.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "presentations-ai",
+    "name": "Presentations.AI",
+    "category": "ai-presentations",
+    "tagline": "AI slide decks from prompts, documents and URLs with Brand Sync",
+    "free_tier": "Free Starter: up to 400 credits (200 on sign-up, 400 with a work email), about 40 slides at 10 credits/slide, no card needed",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$7/month billed yearly",
+    "card_required": false,
+    "expires": null,
+    "url": "https://presentations.ai",
+    "source_url": "https://presentations.ai",
+    "verified_at": "2026-12-17",
+    "notes": "Basic $84/year (4,000 credits/year); Pro $20/month billed yearly. Uncertain: pricing table vs FAQ conflict on whether free Starter can export to PowerPoint, and whether free credits renew.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "slidebean",
+    "name": "Slidebean",
+    "category": "ai-presentations",
+    "tagline": "AI pitch deck builder for startups",
+    "free_tier": "Free account with no card and no time limit: unlimited presentations from scratch or selected templates, but no sharing, downloading or brand customization",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$7/month billed yearly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://slidebean.com/pricing",
+    "source_url": "https://slidebean.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Starter is $12/month billed monthly and adds sharing/downloads and unlimited AI pitch deck builder; vendor calls the free account a free trial despite no time limit.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "alai",
+    "name": "Alai",
+    "category": "ai-presentations",
+    "tagline": "AI presentation maker with editable layouts",
+    "free_tier": "Free forever: unlimited presentations, 300 AI credits with no renewals, up to 10 AI slides per prompt, PDF/PPT export, watermarks cannot be removed",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$20/month billed monthly",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://getalai.com/pricing",
+    "source_url": "https://getalai.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Uncertain: official pricing page shows two Free blocks, one with 300 credits and one with 200; annual billing advertised at 20% off. API/MCP access reported on higher tiers.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "storydoc",
+    "name": "Storydoc",
+    "category": "ai-presentations",
+    "tagline": "Interactive AI presentations and business documents as trackable links",
+    "free_tier": "No free tier; 14-day free trial with full editor, templates and 750 AI credits, no credit card required",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$22/seat/month billed yearly",
+    "card_required": false,
+    "expires": "trial 14 days",
+    "url": "https://www.storydoc.com/pricing",
+    "source_url": "https://www.storydoc.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Starter is $33/seat/month billed monthly (1,500 AI credits/month, Storydoc badge); Pro $40 yearly / $60 monthly removes badge. Verified .edu education accounts reported free.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "visme",
+    "name": "Visme",
+    "category": "ai-design",
+    "tagline": "Visual content platform for presentations, infographics and documents",
+    "free_tier": "Free Basic: unlimited projects, drag-and-drop editor, most templates, 500 MB storage, 10 AI credits/month, up to 5 collaborators; no downloads or public sharing, Made with Visme watermark",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$12.25/user/month billed yearly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.visme.co/pricing/",
+    "source_url": "https://www.visme.co/pricing/",
+    "verified_at": "2026-12-17",
+    "notes": "Starter $147/year adds 200 AI credits/month and JPG/PNG/PDF downloads; PPTX export is on Business ($24.75/user/month billed yearly).",
+    "use_cases": [
+      "design",
+      "presentations"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "adobe-express",
+    "name": "Adobe Express",
+    "category": "ai-design",
+    "tagline": "Template design, photo, video and PDF editor with Firefly AI",
+    "free_tier": "Free: $0 with Adobe account, no credit card required, essential tools, limited generative AI credits/assets and limited free daily generations, 5 GB storage",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$9.99/month billed monthly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.adobe.com/express/pricing",
+    "source_url": "https://www.adobe.com/express/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Premium adds 250 generative credits/month, premium templates/assets and brand kits; Adobe does not publish the exact number of free daily generations.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "piktochart",
+    "name": "Piktochart",
+    "category": "ai-design",
+    "tagline": "Infographics, presentations and visual reports with AI",
+    "free_tier": "Free forever: 60 AI credits, 2 PNG downloads, 1 GB uploads, 1 visual folder, up to 4 members",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$10/member/month billed yearly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://piktochart.com/pricing/",
+    "source_url": "https://piktochart.com/pricing/",
+    "verified_at": "2026-12-17",
+    "notes": "Pro is $15/member/month billed monthly (unlimited PNG downloads, 500 AI credits); PDF/PowerPoint export starts on Business ($17/member/month billed yearly).",
+    "use_cases": [
+      "design",
+      "presentations"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "venngage",
+    "name": "Venngage",
+    "category": "ai-design",
+    "tagline": "AI infographic, report and presentation maker",
+    "free_tier": "Free: 5 designs, 80 daily AI credits (up to 2,400/month), 6 image uploads, public link sharing only, no downloads",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$10/month billed yearly",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://venngage.com/pricing",
+    "source_url": "https://venngage.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Premium is $19/month billed monthly (unlimited designs, PNG export, 160 daily AI credits); brand kits and PDF/PowerPoint export are on Business ($24/user/month billed yearly). Card requirement not stated on official pricing page.",
+    "use_cases": [
+      "design",
+      "presentations"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "vistacreate",
+    "name": "VistaCreate",
+    "category": "ai-design",
+    "tagline": "Template design editor for social and marketing graphics",
+    "free_tier": "Free Starter with no time limit: 1 seat, 100K+ templates, 1M+ photos/videos/vectors, 1 brand kit, 10 GB project storage",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$10/month billed yearly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://create.vista.com/plans/",
+    "source_url": "https://support.create.vista.com/hc/en-us/articles/6347917526940-Compare-VistaCreate-plans-Starter-vs-Pro",
+    "verified_at": "2026-12-17",
+    "notes": "Pro is $13/month billed monthly, covers up to 10 seats and is where AI-powered tools, background removal and HD downloads sit; 14-day Pro trial needs payment details.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "tailor-brands",
+    "name": "Tailor Brands",
+    "category": "ai-design",
+    "tagline": "AI logo maker and small-business branding platform",
+    "free_tier": "Free: design a logo with AI and download a low-resolution version; high-resolution and vector files require a paid branding subscription",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": null,
+    "card_required": null,
+    "expires": null,
+    "url": "https://www.tailorbrands.com/products/logo-maker",
+    "source_url": "https://www.tailorbrands.com/products/logo-maker",
+    "verified_at": "2026-12-17",
+    "notes": "Uncertain pricing: standalone logo/branding subscription price is not published publicly (shown after sign-in); published LLC plans are Lite $0 plus state fees, Essential $199/year, Elite $249/year with branding tools.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "dora-ai",
+    "name": "Dora AI",
+    "category": "ai-design",
+    "tagline": "AI website builder for 3D animated sites",
+    "free_tier": "Free Starter: 120 AI credits at signup, full editor access, dora.run subdomain with Dora banner, SSL, about 1,000 visitors/month",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$14/site/month billed yearly",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://www.dora.run",
+    "source_url": "https://www.dora.run",
+    "verified_at": "2026-12-17",
+    "notes": "Basic is $18/site/month billed monthly and adds custom domain and banner removal (2,000 credits/month); Pro $25/site/month billed yearly. Card requirement not stated in pricing extracts.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "mixo",
+    "name": "Mixo",
+    "category": "ai-design",
+    "tagline": "AI website builder for small businesses",
+    "free_tier": "Free forever, no credit card: publish a one-page site on a Mixo-branded subdomain with hosting, SSL and contact form; Mixo badge shown",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$16/month billed yearly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.mixo.io/pricing",
+    "source_url": "https://www.mixo.io/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Business Site is $20/month billed monthly (custom domain first year, branding removed, multi-page); Premium $40/month billed monthly.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "base44",
+    "name": "Base44",
+    "category": "ai-design",
+    "tagline": "AI app builder with built-in backend and database",
+    "free_tier": "Free: 25 message credits/month (max 5/day), 100 integration credits/month, up to 5 apps, authentication, database and analytics",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$16/month billed yearly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://base44.com/pricing",
+    "source_url": "https://base44.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Starter is $20/month billed monthly (100 message / 2,000 integration credits); credits do not roll over. Owned by Wix.",
+    "use_cases": [
+      "design",
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "softr",
+    "name": "Softr",
+    "category": "ai-design",
+    "tagline": "No-code app and client-portal builder with AI credits",
+    "free_tier": "Free forever: unlimited apps, up to 3 builders, 5 app users, 5,000 database records, 500 workflow actions/month, 5 AI credits/month, Softr badge, no custom domain",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$19/month billed yearly",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.softr.io/pricing",
+    "source_url": "https://www.softr.io/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Basic is $25/month billed monthly; new sign-ups also get a 7-day Business trial with no card. Free includes Softr API/MCP for databases and workflows.",
+    "use_cases": [
+      "design",
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "dorik",
+    "name": "Dorik",
+    "category": "ai-design",
+    "tagline": "No-code AI website builder with CMS",
+    "free_tier": "No free plan; 7-day free trial with full access, then a paid plan is required to keep the site online",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$20.75/month billed yearly",
+    "card_required": null,
+    "expires": "trial 7 days",
+    "url": "https://dorik.com/pricing",
+    "source_url": "https://dorik.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Essential is $29/month billed monthly; lifetime Personal $249 one-time. Uncertain: older pages still describe a free plan / start for free, but current pricing page shows only the trial; card requirement for trial conflicting in reports.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  }
+]

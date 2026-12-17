@@ -1,0 +1,382 @@
+[
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "category": "ai-coding",
+    "tagline": "Anthropic's agentic coding tool for terminal, IDE, desktop and web",
+    "free_tier": "No free tier: the Claude Free plan does not include Claude Code; it requires a paid Claude plan, a Claude Console (API) account, or a supported cloud provider",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "Pro $20/month",
+    "card_required": null,
+    "expires": null,
+    "url": "https://claude.com/product/claude-code",
+    "source_url": "https://claude.com/pricing?currency=USD",
+    "verified_at": "2026-12-17",
+    "notes": "Usage is shared with the plan allowance. Guest passes can give a 7-day Pro trial, but there is no standing free tier. US pricing; card requirement for signup not stated on the pricing page.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "openai-codex",
+    "name": "OpenAI Codex",
+    "category": "ai-coding",
+    "tagline": "OpenAI's coding agent across desktop app, web, CLI and IDE",
+    "free_tier": "Limited free access in the desktop app for quick coding tasks (GPT-6 Luna at Standard speed, subject to rollout); no cloud tasks or image generation, and no published allowance",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "Go $8/month; Plus $20/month for full Codex",
+    "card_required": null,
+    "expires": null,
+    "url": "https://openai.com/codex",
+    "source_url": "https://learn.chatgpt.com/docs/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Full Codex (web, CLI, IDE extension, cloud integrations and code review) starts at Plus. API-key use is pay-as-you-go separately. Card requirement for the free plan not stated on the pricing page.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "google-antigravity",
+    "name": "Google Antigravity",
+    "category": "ai-coding",
+    "tagline": "Google's agent-first development platform: desktop app, IDE, CLI and extensions",
+    "free_tier": "Free individual plan ($0) with a baseline agent quota refreshed weekly, Gemini 4 Hydrogen and unlimited Tab completions; exact request/token numbers are not published",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "Google AI Pro $19.99/month",
+    "card_required": null,
+    "expires": null,
+    "url": "https://antigravity.google/pricing/",
+    "source_url": "https://antigravity.google/pricing/",
+    "verified_at": "2026-12-17",
+    "notes": "Google AI Plus ($4.99/month) keeps the same Antigravity quota/model as Free; Pro raises quota (refreshed every five hours until the weekly limit) and adds models. Gemini CLI free individual access moved to Antigravity CLI on 2026-06-18. Card requirement not stated.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "cline",
+    "name": "Cline",
+    "category": "ai-coding",
+    "tagline": "Open-source coding agent for VS Code/JetBrains and CLI with rotating free models",
+    "free_tier": "Rotating free models with a limited, unpublished usage quota for users with a Cline account (IDE extension/CLI, not the Cline API); also bring your own API key or local models via Ollama/LM Studio",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "ClinePass $9.99/month",
+    "card_required": null,
+    "expires": null,
+    "url": "https://docs.cline.bot/getting-started/free-models",
+    "source_url": "https://docs.cline.bot/getting-started/free-models",
+    "verified_at": "2026-12-17",
+    "notes": "Free models are periodic promotions and the roster changes. After the free quota: ClinePass, usage-based billing, or BYOK. Card requirement for the free account not stated.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "aider",
+    "name": "Aider",
+    "category": "ai-coding",
+    "tagline": "Open-source AI pair programmer in the terminal",
+    "free_tier": "Free and open source (Apache-2.0) with no account or hosted service; bring your own API key for cloud models or run local models",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": null,
+    "card_required": false,
+    "expires": null,
+    "url": "https://aider.chat/",
+    "source_url": "https://aider.chat/docs/llms.html",
+    "verified_at": "2026-12-17",
+    "notes": "No paid tier found; model costs are paid to the provider, and local-model use can cost $0 beyond hardware.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "category": "ai-coding",
+    "tagline": "Open-source terminal coding agent with built-in free models",
+    "free_tier": "100% free to use with a set of free models and no account needed; the free model roster rotates and no official quota is published",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "OpenCode Go $10/month",
+    "card_required": false,
+    "expires": null,
+    "url": "https://opencode.ai",
+    "source_url": "https://opencode.ai/docs/console/models",
+    "verified_at": "2026-12-17",
+    "notes": "Free models require the OpenCode client. Go Plus is $40/month; Console pay-as-you-go credits also exist.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "kilo-code",
+    "name": "Kilo Code",
+    "category": "ai-coding",
+    "tagline": "Open-source coding agent for VS Code, JetBrains and CLI",
+    "free_tier": "Free individual platform (extensions and CLI); use Auto Free models, bring your own API keys, or local models via Ollama/LM Studio; no included paid credits and no published free-model quota",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "Teams $15/user/month; Kilo Pass from $19/month",
+    "card_required": null,
+    "expires": null,
+    "url": "https://kilo.ai/pricing",
+    "source_url": "https://kilo.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Kilo Gateway is $0/month plus model usage at provider rates with a 5% processing fee on credit purchases. Card requirement for free use not confirmed on an official page opened directly.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "roomote",
+    "name": "Roomote (formerly Roo Code)",
+    "category": "ai-coding",
+    "tagline": "Self-hostable cloud coding agent from the Roo Code team",
+    "free_tier": "Self-hosted Roomote is free and open source (Apache-2.0), model-agnostic/BYOK; you supply infrastructure and model access. Roomote Cloud offers a 7-day free trial for the first workspace with no payment method required",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "Roomote Cloud $49/month (up to 10 users)",
+    "card_required": false,
+    "expires": null,
+    "url": "https://roomote.dev/",
+    "source_url": "https://roomote.dev/legal/cloud-terms",
+    "verified_at": "2026-12-17",
+    "notes": "The Roo Code editor extension was shut down on 2026-05-15; Roomote is the successor. Cloud plans: $49/month up to 10 users, $249 for 11-50, $499 for 51-100.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "coderabbit",
+    "name": "CodeRabbit",
+    "category": "ai-coding",
+    "tagline": "AI code review for pull requests, IDE and CLI",
+    "free_tier": "Free plan: unlimited public/private repositories, PR summaries, and reviews in the VS Code extension and CLI, limited to 3 IDE reviews and 3 CLI reviews per developer per hour, up to 150 files per review",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "Essentials pay-per-review from $1/review (1 Carrot, up to 25 files)",
+    "card_required": false,
+    "expires": null,
+    "url": "https://www.coderabbit.ai/pricing",
+    "source_url": "https://docs.coderabbit.ai/management/plans",
+    "verified_at": "2026-12-17",
+    "notes": "No credit card required for Free or the 14-day Advanced trial for eligible new cloud organizations. Open-source projects get former Team features on unlimited public repositories without a paid subscription or credit card.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "greptile",
+    "name": "Greptile",
+    "category": "ai-coding",
+    "tagline": "AI code review agent that learns your codebase",
+    "free_tier": "Starter plan is free: 1 active developer, 50 free credits/month and unlimited repositories",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "Pro $1/credit",
+    "card_required": null,
+    "expires": null,
+    "url": "https://www.greptile.com/pricing",
+    "source_url": "https://www.greptile.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Review costs: Base 1 credit, Plus 3, Apex 10. Free for qualified non-commercial OSI-licensed projects. Card requirement not stated on the pricing page.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "qodo",
+    "name": "Qodo",
+    "category": "ai-coding",
+    "tagline": "AI code review and testing platform",
+    "free_tier": "No permanent free tier; 14-day free trial with unlimited reviews/credits and no credit card required. Qualified open-source projects can apply for free access",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "Pro Team $30/month",
+    "card_required": false,
+    "expires": null,
+    "url": "https://www.qodo.ai/pricing/",
+    "source_url": "https://www.qodo.ai/pricing/",
+    "verified_at": "2026-12-17",
+    "notes": "Pro Team includes 2,000 pooled credits (about 19 PR reviews); credits are $0.015 each and pooled across the team.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "factory-droid",
+    "name": "Factory (Droid)",
+    "category": "ai-coding",
+    "tagline": "Autonomous coding agents (Droids) for terminal, IDE and CI",
+    "free_tier": "Free plan ($0/month per individual) with bring-your-own inference: sign in with ChatGPT, GitHub Copilot, OpenRouter or Vercel AI Gateway, or connect your own API keys/custom endpoint",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "Pro $20/month",
+    "card_required": null,
+    "expires": null,
+    "url": "https://docs.factory.com/pricing/individuals",
+    "source_url": "https://docs.factory.com/pricing/individuals",
+    "verified_at": "2026-12-17",
+    "notes": "Pro adds Factory-managed inference; Plus $100/month, Max $200/month. Card requirement for the free plan not stated.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "warp",
+    "name": "Warp",
+    "category": "ai-coding",
+    "tagline": "AI-native terminal and agent shell",
+    "free_tier": "Free plan ($0/month) with core terminal features but no included agent usage; agent use requires purchased usage or your own inference (OpenAI/Anthropic/Google API key, SuperGrok, or custom OpenAI-compatible endpoint)",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "Build $20/month ($18/month billed annually)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://www.warp.dev/pricing",
+    "source_url": "https://www.warp.dev/pricing?product=warp",
+    "verified_at": "2026-12-17",
+    "notes": "Build includes $20 of agent usage/month. Free-tier BYO-inference is subject to individual/org-size limits. Card requirement for free signup not stated.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "base44",
+    "name": "Base44",
+    "category": "ai-coding",
+    "tagline": "AI app builder with built-in backend, auth and database",
+    "free_tier": "Free plan ($0): 25 message credits/month (capped at 5/day), 100 integration credits/month, up to 5 apps, with authentication, database and analytics",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "Starter $16/month billed annually ($20/month monthly)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://base44.com/pricing",
+    "source_url": "https://base44.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Starter includes 100 message credits/month and 2,000 integration credits/month. Card requirement for Free not stated on the pricing page.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "emergent",
+    "name": "Emergent",
+    "category": "ai-coding",
+    "tagline": "AI builder for web and native iOS/Android apps",
+    "free_tier": "Free plan ($0/month): 10 free monthly credits, core platform features, web and mobile building; no credit card required. Deploying/publishing an app requires a paid plan",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "Standard $20/month",
+    "card_required": false,
+    "expires": null,
+    "url": "https://emergent.sh/ai-app-builder",
+    "source_url": "https://emergent.sh/ai-app-builder",
+    "verified_at": "2026-12-17",
+    "notes": "Standard includes 100 credits/month; Pro is $200/month with 750 credits. Note: some help-center summaries describe the 10 free credits as first-day only, while the official pricing section says monthly.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "openhands",
+    "name": "OpenHands",
+    "category": "ai-coding",
+    "tagline": "Open-source autonomous coding agent, self-hosted or cloud",
+    "free_tier": "Free open-source Agent Canvas (MIT) to self-host with your own LLM key, plus a small set of free OpenHands-provided models (DeepSeek V4 Flash variants) when run through OpenHands Cloud",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "Model usage at provider rates (pay-as-you-go)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://app.all-hands.dev/",
+    "source_url": "https://docs.openhands.dev/openhands/usage/llms/openhands-llms",
+    "verified_at": "2026-12-17",
+    "notes": "Free models apply only when served from OpenHands Cloud, not self-hosted or other endpoints. Card requirement not stated in the docs page checked.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "goose",
+    "name": "Goose",
+    "category": "ai-coding",
+    "tagline": "Local open-source AI agent for desktop and CLI (Agentic AI Foundation)",
+    "free_tier": "Free and open source with no account; bring your own LLM provider, or run local models inside Goose with no API key or account",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": null,
+    "card_required": false,
+    "expires": null,
+    "url": "https://goose-docs.ai/",
+    "source_url": "https://goose-docs.ai/docs/getting-started/providers/",
+    "verified_at": "2026-12-17",
+    "notes": "Goose itself is free; cloud LLM provider usage may cost money. Originally created by Block, now part of the Agentic AI Foundation at the Linux Foundation. No paid tier found.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "dyad",
+    "name": "Dyad",
+    "category": "ai-coding",
+    "tagline": "Local open-source AI app builder for macOS and Windows",
+    "free_tier": "Free local app builder with no sign-up required and bring-your-own API key; Basic Agent mode is free for 20 messages/day",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "Dyad Pro $20/month",
+    "card_required": false,
+    "expires": null,
+    "url": "https://www.dyad.sh/plans",
+    "source_url": "https://www.dyad.sh/plans",
+    "verified_at": "2026-12-17",
+    "notes": "Build mode with your own key has no Dyad message limit. Pro includes 200 AI credits/month; Max is $79/month with 900 credits.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "gitlab-duo",
+    "name": "GitLab Duo",
+    "category": "ai-coding",
+    "tagline": "GitLab's AI coding assistant and Duo Agent Platform",
+    "free_tier": "No free AI tier: the GitLab Free plan includes no Duo AI credits; Duo requires purchased GitLab Credits or a paid plan",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "GitLab Credits $1/credit; Premium $29/user/month billed annually",
+    "card_required": null,
+    "expires": null,
+    "url": "https://about.gitlab.com/pricing",
+    "source_url": "https://about.gitlab.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Duo Agent Platform is billed in GitLab Credits at $1/credit on demand; paid plans include a limited promotional amount of credits. Trial length and card requirement were not confirmed on an official page opened directly.",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
+  }
+]
