@@ -1,0 +1,1044 @@
+{
+  "chatgpt-app": {
+    "free_models": "GPT-6 Luna (help FAQ still says GPT-5.6 Luna)",
+    "paid_models": "GPT-6 Sol/Astra tiers on Plus/Pro",
+    "context_window": "27K tokens Instant on Free",
+    "trains_on_data_free": true,
+    "ads_free_tier": true,
+    "decision_notes": "Unlimited text, but ads and training default; official pages conflict on Luna version."
+  },
+  "claude-app": {
+    "free_models": "Sonnet 5.5, Haiku 5.5",
+    "paid_models": "Opus 5.5, Fable 5.2 on higher plans",
+    "trains_on_data_free": true,
+    "ads_free_tier": false,
+    "decision_notes": "Strong free models, capped every 5 hours and weekly; no Opus/Fable."
+  },
+  "gemini-app": {
+    "free_models": "Auto / Gemini 4 Hydrogen",
+    "paid_models": "Gemini 4 Neon (Pro), Carbon (Ultra)",
+    "context_window": "32K tokens free; 128K Plus; 1M Pro/Ultra",
+    "trains_on_data_free": true,
+    "ads_free_tier": false,
+    "decision_notes": "Generous free app, but small 32K context and training on by default."
+  },
+  "microsoft-copilot-app": {
+    "free_models": "Model not named on consumer page; model menu reported",
+    "paid_models": "GPT and Claude Opus options in Microsoft 365 plans",
+    "ads_free_tier": true,
+    "decision_notes": "Free limits unpublished and free model unnamed; verify in app."
+  },
+  "perplexity-app": {
+    "free_models": "Basic models, automatic selection",
+    "paid_models": "GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon, Grok 4.7, Kimi K3, GLM 5.3",
+    "commercial_use_free": false,
+    "trains_on_data_free": true,
+    "decision_notes": "Best free cited search; only 3 Pro Searches/day and no model choice."
+  },
+  "grok-app": {
+    "free_models": "Limited Grok chat; exact model not published",
+    "paid_models": "Latest Grok models on Premium and above",
+    "trains_on_data_free": true,
+    "decision_notes": "Free is a limited allowance; counts and exact free model unpublished."
+  },
+  "deepseek-chat-app": {
+    "free_models": "DeepSeek-V4.1-Flash-1017; V4-Pro in Expert Mode",
+    "context_window": "1M tokens",
+    "trains_on_data_free": true,
+    "ads_free_tier": false,
+    "decision_notes": "Fully free chat with flagship Expert Mode; data stored in China."
+  },
+  "kimi-app": {
+    "free_models": "Kimi K3 with usage limits",
+    "paid_models": "Kimi K3 with higher limits on paid plans",
+    "context_window": "1M tokens (K3 line)",
+    "decision_notes": "Free K3 access, but agent/task/project caps are tight."
+  },
+  "qwen-chat-app": {
+    "free_models": "Qwen3.7-Plus default; Qwen3.8-Max in picker",
+    "trains_on_data_free": true,
+    "decision_notes": "Free flagship-class chat; Qwen4-Max free access not confirmed officially."
+  },
+  "poe-app": {
+    "free_models": "Assistant routed to GPT-6-Luna; other bots within daily points",
+    "paid_models": "GPT-6.2 Astra, Claude Opus 5.5, Gemini 4 Neon and more via points",
+    "context_window": "Full per-bot context (up to 2M) is subscriber-only",
+    "trains_on_data_free": null,
+    "decision_notes": "Many models in one place, but free daily points are unpublished and small."
+  },
+  "character-ai-app": {
+    "free_models": "PipSqueak 3, ShortSqueak",
+    "paid_models": "DeepSqueak, LongSqueak premium styles",
+    "ads_free_tier": true,
+    "decision_notes": "Unlimited free messaging with ads; company in Chapter 11 sale process."
+  },
+  "meta-ai-app": {
+    "free_models": "Muse Spark",
+    "trains_on_data_free": true,
+    "ads_free_tier": null,
+    "decision_notes": "Free everywhere in Meta apps; weakest privacy defaults."
+  },
+  "pi-app": {
+    "free_models": "Inflection custom fine-tuned models; no selector",
+    "trains_on_data_free": true,
+    "decision_notes": "Completely free companion chat/voice; no images, uploads or model choice."
+  },
+  "you-com-app": {
+    "free_models": "None; free chat ended 2026-08-04",
+    "paid_models": "Grandfathered Pro/Max/Teams chat only; no new subscriptions",
+    "decision_notes": "Not a consumer option anymore; now developer APIs."
+  },
+  "huggingchat-app": {
+    "free_models": "165 listed open models via Omni routing, billed in inference credits",
+    "paid_models": "Same models with PRO $2/month included credits",
+    "decision_notes": "Credit allowance for free accounts is conflicting in docs; check balance first."
+  },
+  "openai-api": {
+    "free_models": "None",
+    "paid_models": "GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra",
+    "context_window": "1.05M tokens on current GPT-6 models",
+    "trains_on_data_free": false,
+    "ads_free_tier": false,
+    "decision_notes": "No free tier; GPT-6 Luna is the cheap high-volume entry."
+  },
+  "anthropic-api": {
+    "free_models": "None",
+    "paid_models": "Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2",
+    "context_window": "1M tokens on current models",
+    "trains_on_data_free": false,
+    "ads_free_tier": false,
+    "decision_notes": "No free tier; Haiku price jumps 5x above 100K prompt tokens."
+  },
+  "xai-grok-api": {
+    "free_models": "None",
+    "paid_models": "grok-4.7, grok-4.6, grok-4.5, grok-4.3, grok-4.20",
+    "context_window": "500K tokens (4.5-4.7); 1M (4.3/4.20)",
+    "ads_free_tier": false,
+    "decision_notes": "No free tier; prompts at 200K+ tokens bill double on whole request."
+  },
+  "deepseek-api": {
+    "free_models": "None",
+    "paid_models": "deepseek-flash (V4.1-Flash-1017), deepseek-v4-pro",
+    "context_window": "1M tokens",
+    "ads_free_tier": false,
+    "decision_notes": "No free tier; off-peak rates are half of peak."
+  },
+  "moonshot-kimi-api": {
+    "free_models": "None; $1 minimum recharge",
+    "paid_models": "kimi-k3.1-pro, kimi-k3.1-pro-highspeed, kimi-k3",
+    "context_window": "1,048,576 tokens",
+    "trains_on_data_free": true,
+    "ads_free_tier": false,
+    "decision_notes": "No free API tier; K2 models retire end of Dec 2026."
+  },
+  "minimax-api": {
+    "free_models": "None",
+    "paid_models": "MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3 (legacy)",
+    "context_window": "1M tokens",
+    "ads_free_tier": false,
+    "decision_notes": "No free tier; M3.1-Flash is the cheap flat-rate option."
+  },
+  "alibaba-qwen-model-studio": {
+    "free_models": "1M free tokens per eligible model (Singapore, 90 days), incl. qwen4-max, qwen3.8-max",
+    "paid_models": "qwen4-max, qwen3.8-max, qwen3.7-plus, qwen3.8-flash",
+    "context_window": "1M tokens on qwen4-max",
+    "trains_on_data_free": null,
+    "ads_free_tier": false,
+    "decision_notes": "Real free quota, but Singapore region and 90-day expiry only."
+  },
+  "zhipu-glm-zai": {
+    "free_models": "GLM-4.7-Flash, GLM-4.5-Flash, GLM-4.6V-Flash at $0",
+    "paid_models": "GLM-5.3, GLM-5.3-Flash, GLM-5.3-FlashX",
+    "context_window": "200K tokens free Flash; 1M on GLM-5.3 line",
+    "ads_free_tier": false,
+    "decision_notes": "Genuinely free API models, rate-limited; best free prototyping here."
+  },
+  "google-gemini-api": {
+    "free_models": "Gemini 4 Hydrogen, Gemini 3.8 Flash, Flash-Lite models within rate limits",
+    "paid_models": "Gemini 4 Neon, Carbon, Argon (paid only)",
+    "context_window": "1M tokens on Gemini 4 models",
+    "trains_on_data_free": true,
+    "ads_free_tier": false,
+    "decision_notes": "Best free API quota, but free-tier content may train Google models."
+  },
+  "mistral-la-plateforme": {
+    "free_models": "None for API; Free mode is Vibe/Studio trial only, API returns 402",
+    "paid_models": "Mistral Large 4, Mistral Small 4, Ministral 3 family",
+    "context_window": "1M tokens Large 4; 256K Small 4/Ministral",
+    "trains_on_data_free": null,
+    "ads_free_tier": false,
+    "decision_notes": "Do not count on free API calls; prepaid credits or paid plan required."
+  },
+  "cohere": {
+    "free_models": "Trial key: all models/APIs, 1,000 calls/month; Command A+ and North Mini Code free",
+    "paid_models": "Command R, Command R7B, Embed 5, Rerank 5, Parse 5",
+    "context_window": "128K tokens Command A+/R/R7B",
+    "commercial_use_free": false,
+    "trains_on_data_free": true,
+    "ads_free_tier": false,
+    "decision_notes": "Free trial is for prototyping only, not production."
+  },
+  "ai21": {
+    "free_models": "$10 trial credit, no card (7 days per pricing page; docs say 3 months)",
+    "paid_models": "Jamba Mini, Jamba Large",
+    "context_window": "256K tokens",
+    "ads_free_tier": false,
+    "decision_notes": "Trial expiry conflicts between pricing page and docs; assume 7 days."
+  },
+  "reka": {
+    "free_models": "Vision API only: 3 hours indexed video",
+    "paid_models": "Reka Flash 3, Reka Edge 2603, hosted open models via Gateway",
+    "context_window": "64K tokens Flash 3; 16K Edge",
+    "ads_free_tier": false,
+    "decision_notes": "Free allowance is video indexing, not chat tokens."
+  },
+  "venice-ai": {
+    "free_models": "Base models; Z-Image Turbo and Chroma for images",
+    "paid_models": "Premium/frontier models, Nano Banana Pro, Grok Imagine Quality via credits",
+    "watermark_free": true,
+    "commercial_use_free": true,
+    "trains_on_data_free": null,
+    "ads_free_tier": false,
+    "decision_notes": "Private and no training, but only 10 text + 15 image prompts/day free."
+  },
+  "notion-ai-app": {
+    "free_models": "Limited one-time trial responses on Free/Plus; amount unpublished",
+    "paid_models": "Auto routing plus selectable models incl. Opus 5.5, GPT-6.1 Sol on Business",
+    "trains_on_data_free": false,
+    "ads_free_tier": false,
+    "decision_notes": "Not a real free tier; full AI requires Business plan credits."
+  },
+  "grammarly-app": {
+    "free_models": "Grammarly writing models; 100 generative AI prompts/month",
+    "paid_models": "Pro: 2,000 prompts/member/month, rewrites, plagiarism/AI detection",
+    "trains_on_data_free": true,
+    "decision_notes": "Useful free checker; turn off training before confidential writing."
+  },
+  "quillbot-app": {
+    "free_models": "Paraphraser/Humanizer/Summarizer models; 125-word paraphrase cap",
+    "paid_models": "Premium: 9+ paraphrase modes, 6,000-word summaries, plagiarism checker",
+    "trains_on_data_free": true,
+    "decision_notes": "Free cap is per-input words, so long texts need many chunks."
+  },
+  "black-forest-labs-flux": {
+    "ads_free_tier": null,
+    "commercial_use_free": null,
+    "decision_notes": "API is pay-as-you-go from $0.008/image with commercial rights; free use means self-hosting open Klein/Schnell weights.",
+    "free_models": "None (no free tier)",
+    "paid_models": "FLUX 3.1 Image Fast / Quality; FLUX 3 Image / Image Klein; FLUX 3 Video; FLUX.2 [pro] / [max] / [klein]",
+    "trains_on_data_free": null,
+    "watermark_free": null
+  },
+  "brave-search-api": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "decision_notes": "No standalone free plan; $5 monthly credit covers about 1,000 searches and attribution/storage terms need checking.",
+    "free_models": "Search incl. LLM Context (via $5 monthly credit); Answers (via $5 monthly credit); Autosuggest / Spellcheck (via $5 monthly credit each)",
+    "paid_models": "Search incl. LLM Context; Answers; Autosuggest; Spellcheck; Enterprise",
+    "trains_on_data_free": null
+  },
+  "cerebras": {
+    "ads_free_tier": false,
+    "commercial_use_free": false,
+    "context_window": "Free trial 64K-65K tokens; paid 128K-131K tokens",
+    "decision_notes": "Trial only, card required and credit expires in 30 days; choose for extreme speed, not a standing free tier.",
+    "free_models": "gpt-oss-120b (via $5 trial credit); qwen-3.8-27b (via $5 trial credit)",
+    "paid_models": "gpt-oss-120b; qwen-3.8-27b; Dedicated-endpoint models (e.g. Kimi, GLM, DeepSeek)",
+    "trains_on_data_free": false
+  },
+  "chutes": {
+    "ads_free_tier": null,
+    "commercial_use_free": null,
+    "context_window": "Varies by model, up to about 1M tokens",
+    "decision_notes": "Pay-as-you-go only since the free tier ended; TEE-labelled models, but prices and catalog churn often.",
+    "free_models": "None (no free tier)",
+    "paid_models": "GLM-5.2 / 5.3; Kimi K3 / K2.6; Qwen3.8-27B; Gemma 4 family; DeepSeek V4.1 Flash; Inkling-2-Mini",
+    "trains_on_data_free": null
+  },
+  "exa": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "decision_notes": "$10 free credits monthly (about 2,500 Lite searches), but queries may train models unless on Growth/Enterprise ZDR.",
+    "free_models": "Search (lite/auto/deep); Contents; Answer; Agent; Websets",
+    "paid_models": "Search (lite/auto/deep); Contents; Answer; Agent; Websets; Growth plan with Zero Data Retention",
+    "trains_on_data_free": true
+  },
+  "fal-ai": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "decision_notes": "Free browser tools are watermark-free and commercial-use OK; the API itself has no standing free tier.",
+    "free_models": "Browser image tools (background remover, upscaler, extender, resizer); FLUX 3 Klein generator; Trial daily images/videos for new fal Agent signups (first 7 days)",
+    "paid_models": "FLUX 3 Image / Klein; Nano Banana family; Seedream; GPT Image; Kling / Veo video; 1,000+ image, video and audio models",
+    "trains_on_data_free": null,
+    "watermark_free": false
+  },
+  "fireworks-ai": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "Varies by model, up to 1,048,576 tokens on highlighted models",
+    "decision_notes": "Effectively paid after a token starter credit; cheap fast serverless rates and no training without opt-in.",
+    "free_models": "Serverless catalog via implied $1 starter credit",
+    "paid_models": "Kimi K3 / K3.1 Pro; GLM 5.3 / 5.3 Flash; DeepSeek V4.1 Flash; Qwen 3.8 Max; gpt-oss-120b; Nemotron 3.5 Lightning",
+    "trains_on_data_free": false
+  },
+  "gmi-cloud": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "Varies by model",
+    "decision_notes": "Free endpoints are claimed in an older official blog with no published quota; verify in-console before relying on them.",
+    "free_models": "DeepSeek R1 Distill Llama 70B (per official blog); Llama 3.3 70B Instruct Turbo (per official blog)",
+    "paid_models": "DeepSeek V3/R1 family; GLM family; Kimi K3 / K3.1 Pro; Qwen3 Coder 480B; Llama 3.3 70B",
+    "trains_on_data_free": null
+  },
+  "groq": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "context_window": "131,072 tokens on self-serve chat models",
+    "decision_notes": "Fastest simple free start, but Dec 2026 free limits are tiny (100 req/day) and the catalog is narrow.",
+    "free_models": "openai/gpt-oss-120b; openai/gpt-oss-20b; qwen/qwen3.8-27b (preview); openai/gpt-oss-safeguard-20b (preview); Whisper speech-to-text",
+    "paid_models": "openai/gpt-oss-120b; openai/gpt-oss-20b; qwen/qwen3.8-27b (preview); Whisper speech-to-text",
+    "trains_on_data_free": false
+  },
+  "hugging-face-inference": {
+    "ads_free_tier": null,
+    "commercial_use_free": null,
+    "context_window": "Varies by model and provider",
+    "decision_notes": "No free inference credits for free accounts; PRO includes only $2/month, so go direct to providers for free tiers.",
+    "free_models": "None (no free tier)",
+    "paid_models": "200+ models via partner providers (e.g. gpt-oss, DeepSeek, GLM, Kimi, FLUX)",
+    "trains_on_data_free": null
+  },
+  "hyperbolic": {
+    "ads_free_tier": null,
+    "commercial_use_free": null,
+    "context_window": "Mostly 1M tokens; Nemotron 3 Ultra 262K tokens",
+    "decision_notes": "No free tier and a $5 minimum balance; a small, cheap 1M-context catalog once funded.",
+    "free_models": "None (no free tier)",
+    "paid_models": "DeepSeek V4 Flash 0731 / V4.1 Flash; GLM 5.3 / 5.3 Flash; Kimi K3; MiniMax M3; MiMo-V2.6-Flash; Nemotron 3 Ultra; Step 5 Preview",
+    "trains_on_data_free": null
+  },
+  "inception-labs-mercury": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "1M tokens on Mercury 3; 260K on Mercury 2.5; 128K on Mercury 2",
+    "decision_notes": "Do not build on it: the Mercury API closes after 2026-12-28 with no successor named.",
+    "free_models": "Mercury family via 100M free tokens per new account",
+    "paid_models": "Mercury 3; Mercury 2.5; Mercury 2 / Edit 2; Mercury Voice (enterprise); Mercury Decide",
+    "trains_on_data_free": null
+  },
+  "jina-ai": {
+    "ads_free_tier": false,
+    "commercial_use_free": false,
+    "context_window": "131K tokens on jina-reranker-v3.5",
+    "decision_notes": "10M free tokens and keyless Reader are non-commercial only; buy a token pack for production.",
+    "free_models": "Reader (r.jina.ai); Search (s.jina.ai); jina-embeddings-v5; jina-reranker-v3.5",
+    "paid_models": "Reader; Search; jina-embeddings-v5; jina-reranker-v3.5; Classifier / Segmenter",
+    "trains_on_data_free": null
+  },
+  "nebius-ai-studio": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "Varies by model, up to about 1.05M tokens",
+    "decision_notes": "$25 promotional credit (90 days) for prototyping; public endpoints are described as suitable for testing, not production.",
+    "free_models": "Token Factory catalog via $25 Builder Program credit",
+    "paid_models": "Kimi K3 / K3.1 Pro; GLM-5.3 / 5.3 Flash; DeepSeek V4.1 Flash / V4 Pro; Qwen3.8-27B; gpt-oss-120b; Nemotron 3 family",
+    "trains_on_data_free": null
+  },
+  "novita-ai": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "Varies by model, up to 1,048,576 tokens",
+    "decision_notes": "Free models rotate and the December lineup is unconfirmed; treat free access as a bonus on a prepaid API.",
+    "free_models": "Apodex 1.1 Mini (listed free, Nov 2026); Rotating $0 open-weight models",
+    "paid_models": "DeepSeek V4.1 Flash / V4 Pro; GLM 5.3 / 5.3 Flash; Kimi K3 / K3.1 Pro; Qwen3.8 Max; Ling 3.0 Flash",
+    "trains_on_data_free": null
+  },
+  "nvidia-nim": {
+    "ads_free_tier": false,
+    "commercial_use_free": false,
+    "context_window": "Varies by model; listed on each model page",
+    "decision_notes": "Generous free prototyping up to 40 RPM, but trial terms bar production and prompts are recorded to improve products.",
+    "free_models": "Nemotron 3.5 Super / Lightning; Kimi K3.1 Pro; Mistral Large 4; MiniMax M3.1 Flash; GLM 5.3 Flash; StepFun Step 5 Preview; Embedding, reranking and vision models",
+    "paid_models": "Partner endpoints (per-token, partner pricing); Self-hosted NIM under NVIDIA AI Enterprise",
+    "trains_on_data_free": true
+  },
+  "openrouter-free": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "Varies by model, up to about 1,048,576 tokens on some free models",
+    "decision_notes": "Best free variety in one key, but some free hosts may train on prompts; check privacy toggles per model.",
+    "free_models": "openrouter/free router; google/gemma-4-31b-it:free; nvidia/nemotron-3-ultra-550b-a55b:free; Rotating :free variants (list changes often)",
+    "paid_models": "400+ routed models from OpenAI, Anthropic, Google, Meta, DeepSeek, Qwen and others",
+    "trains_on_data_free": null
+  },
+  "perplexity-api": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "128K tokens on Sonar",
+    "decision_notes": "Sonar Chat Completions retired 2026-09-27; budget tokens plus per-tool search fees on the Agent API.",
+    "free_models": "Agent/Search APIs via one-time sign-up credit (some new accounts, amount unpublished)",
+    "paid_models": "perplexity/sonar; GPT-6 Luna / Sol (Agent API); Claude Opus 5.5 (Agent API); Search API",
+    "trains_on_data_free": null
+  },
+  "replicate": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "decision_notes": "Only a few free runs before billing; output rights and training depend on each model's terms.",
+    "free_models": "Select Try-for-Free models (e.g. Imagen 4, FLUX 1.1 Pro), limited runs",
+    "paid_models": "FLUX Schnell / Dev / 1.1 Pro / FLUX.2 Pro; Ideogram v3; Recraft v3; Wan video; Nano Banana / GPT Image; Community models",
+    "trains_on_data_free": null,
+    "watermark_free": null
+  },
+  "runware": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "decision_notes": "$2 trial credit only with a business email; very cheap per-image rates, commercial rights depend on the model.",
+    "free_models": "Model catalog via $2 credit (business-email signups)",
+    "paid_models": "Ideogram 4.6; Seedream 5.5; Kling Image 4.0; FLUX family; Seedance video; 300+ priced models",
+    "trains_on_data_free": null,
+    "watermark_free": null
+  },
+  "sambanova-cloud": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "131K tokens on gpt-oss/Gemma; 1M tokens on GLM-5.3 and MiniMax-M3.1-Flash",
+    "decision_notes": "Real no-card free tier but only 20 req/day per model and models are Preview, so prototype only.",
+    "free_models": "gpt-oss-120b; GLM-5.3; MiniMax-M3.1-Flash; gemma-4-31B-it",
+    "paid_models": "gpt-oss-120b; GLM-5.3; MiniMax-M3.1-Flash; gemma-4-31B-it",
+    "trains_on_data_free": false
+  },
+  "segmind": {
+    "ads_free_tier": null,
+    "commercial_use_free": null,
+    "decision_notes": "No free tier; pay-as-you-go top-ups from $10 or Pro at $39/month with $50 credits.",
+    "free_models": "None (no free tier)",
+    "paid_models": "FLUX 3.1 image/video; Nano Banana; Veo; Seedance; Kling; 595 listed models",
+    "trains_on_data_free": null,
+    "watermark_free": null
+  },
+  "serpapi": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "decision_notes": "250 free searches/month renewing, but paid plans are pricey and Legal Shield starts at Production ($150/month).",
+    "free_models": "100+ search-engine APIs (Google, Bing, YouTube, Amazon, etc.)",
+    "paid_models": "100+ search-engine APIs via monthly plans",
+    "trains_on_data_free": null
+  },
+  "serper": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "decision_notes": "2,500 one-time free queries, then cheap packs from $50; paid credits expire after 6 months.",
+    "free_models": "Google Search and verticals (Images, News, Maps, Shopping, Scholar, etc.)",
+    "paid_models": "Google Search and verticals via prepaid credit packs",
+    "trains_on_data_free": null
+  },
+  "siliconflow": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "context_window": "Varies by model, up to 1,048,576 tokens",
+    "decision_notes": "Only $1 to start; value is cheap pay-as-you-go access to Chinese open models, not the free credit.",
+    "free_models": "Catalog models via $1 starter credit",
+    "paid_models": "DeepSeek V4 Flash / V4 Pro; Qwen3.8 family; GLM-5.3 / 5.3 Flash; Kimi K3; FLUX 1.1 Pro",
+    "trains_on_data_free": null
+  },
+  "stepfun": {
+    "ads_free_tier": null,
+    "commercial_use_free": null,
+    "context_window": "1M tokens on Step 5; 256K tokens on Step 3.7/3.5 Flash",
+    "decision_notes": "No free tier; Step 5 is a cheap 1M-context flagship at $1/$2.70 per 1M tokens if you pay.",
+    "free_models": "None (no free tier)",
+    "paid_models": "Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3",
+    "trains_on_data_free": null
+  },
+  "tavily": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "decision_notes": "1,000 free credits/month with no card; terms allow training use of inputs/outputs, and Research can burn 250 credits.",
+    "free_models": "Search; Extract; Crawl / Map; Research (mini/pro)",
+    "paid_models": "Search; Extract; Crawl / Map; Research (mini/pro)",
+    "trains_on_data_free": true
+  },
+  "together-ai": {
+    "ads_free_tier": null,
+    "commercial_use_free": null,
+    "context_window": "Varies by model, up to 1,048,576 tokens",
+    "decision_notes": "No trial and a $15 first purchase; strong paid open-model catalog, training opt-in is off by default.",
+    "free_models": "None (no free tier)",
+    "paid_models": "DeepSeek V4.1 Flash; GLM-5.3; Kimi K3 / K3.1 Pro; Qwen3.8 family; StepFun Step 5",
+    "trains_on_data_free": false
+  },
+  "voyage-ai": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "context_window": "32,000 tokens on voyage-4 and rerank-3; 16,000 on voyage-law-2",
+    "decision_notes": "Huge 200M free tokens per current model, but training use is on by default and opting out needs a payment method.",
+    "free_models": "voyage-4-large; voyage-4; voyage-4-lite; voyage-context-4; voyage-code-4; voyage-finance-2; voyage-law-2; rerank-3 / rerank-3-lite; voyage-multimodal-3.5",
+    "paid_models": "voyage-4-large; voyage-4; voyage-4-lite; voyage-context-4; voyage-code-4; rerank-3 / rerank-3-lite; Older models (no free tokens)",
+    "trains_on_data_free": true
+  },
+  "weaviate-cloud": {
+    "ads_free_tier": false,
+    "commercial_use_free": true,
+    "decision_notes": "Free-forever cluster (100K objects, 1 collection) suits a real prototype; paid plans bill stored vector dimensions.",
+    "free_models": "Weaviate Embeddings (2,000 requests/day); Query Agent (1,000 requests/month)",
+    "paid_models": "Weaviate Embeddings (Snowflake Arctic-Embed, ModernVBERT); Query Agent; Flex / Premium database plans",
+    "trains_on_data_free": null
+  },
+  "zilliz-cloud": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "decision_notes": "Free 5GB / 2.5M vCUs per month is pitched at learning and personal projects; serverless paid use is $4 per 1M vCUs.",
+    "free_models": "Managed Milvus cluster (bring your own embeddings)",
+    "paid_models": "Standard Serverless / Dedicated; Enterprise Dedicated; Business Critical",
+    "trains_on_data_free": null
+  },
+  "amazon-q-developer": {
+    "context_window": "200k for Claude Sonnet 3.7/4 in the IDE",
+    "decision_notes": "Free content may be used for service improvement including training unless you opt out; Pro is opted out. New sign-ups reportedly closed in May 2026 and IDE support ends 2027-04-30, so treat Free as existing-users-only.",
+    "free_models": "Claude Sonnet models via Amazon Bedrock",
+    "paid_models": "Claude models, including Opus 4.5 on Pro; newest models are Kiro-only",
+    "trains_on_data_free": true
+  },
+  "amp": {
+    "ads_free_tier": false,
+    "decision_notes": "Hobby makes the agent free, not the tokens or cloud compute. The old ad-supported Amp Free tier was discontinued in 2026.",
+    "free_models": "None included; use your own ChatGPT, Claude or Grok subscription or API keys with no Amp token fees",
+    "paid_models": "Model selector across 100+ models paid from Amp credits at provider API prices"
+  },
+  "augment-code": {
+    "context_window": "100k to 1M tokens depending on model",
+    "decision_notes": "Flat $20/$100 plans cover up to 50 seats but include only that much usage, with model tokens at list price plus a 40% fee. No autocomplete outside Enterprise.",
+    "free_models": "None; no free tier",
+    "paid_models": "Claude Fable/Opus/Sonnet/Haiku, GPT, Gemini, Grok, Kimi and others, or Prism routing"
+  },
+  "bolt-new": {
+    "commercial_use_free": true,
+    "decision_notes": "Published free sites carry a Made in Bolt badge. You own the code for commercial use, but model training is on by default outside EEA/UK/Switzerland; turn it off in settings.",
+    "free_models": "Standard agent only",
+    "paid_models": "Standard and Max agents, newest models on Pro",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "botpress": {
+    "decision_notes": "Free is hard-capped at 100 conversations with Botpress branding and no top-ups; emulator chats count. Official pages conflict on whether the 100 reset monthly.",
+    "free_models": "Models chosen in bot settings via OpenAI, Anthropic, Google and Groq integrations; AI usage included, amount not stated",
+    "paid_models": "Same model integrations with stated AI-usage allowances",
+    "watermark_free": true
+  },
+  "chatbase": {
+    "decision_notes": "No free plan. Budget by credits per reply, not conversations: frontier models cost up to 5x the lightweight ones, and Actions double the cost.",
+    "free_models": "None; 7-day trial only, card required",
+    "paid_models": "Auto, GPT-6 Luna/Sol/Terra, Claude 5.5 Haiku/Sonnet/Opus, Gemini, DeepSeek, Mistral, Kimi, GLM, Grok and others at 1-5 credits per request"
+  },
+  "clickup-ai": {
+    "decision_notes": "Free is a workspace plan, not an AI plan. Paid AI credits are pooled per workspace and extra credits cost $10 per 10,000.",
+    "free_models": "None; Free Forever includes no AI Credits or Brain AI",
+    "paid_models": "ClickUp Brain routing/choice across GPT, Claude and Gemini models; premium models from Business, trial on Core"
+  },
+  "continue": {
+    "commercial_use_free": true,
+    "decision_notes": "Apache-2.0 open-source assistant, now read-only after acquisition by Cursor. Model cost and data policy are your provider's, or nobody's with local models.",
+    "free_models": "None included; bring your own API key or run local models (e.g. via Ollama)",
+    "paid_models": "No hosted paid tier; hosted Hub discontinued"
+  },
+  "crewai": {
+    "commercial_use_free": true,
+    "decision_notes": "MIT open-source framework is free to self-host; hosted Basic caps at 50 executions/month. Your model provider still bills every LLM call.",
+    "free_models": "None included; bring your own LLM API keys or local models such as Ollama",
+    "paid_models": "Same bring-your-own-model setup on Enterprise"
+  },
+  "cursor": {
+    "context_window": "256k for Grok 4.7 on Plus; Free limit unpublished",
+    "decision_notes": "Free is limited first-party use with no Cloud Agents. Plus still excludes third-party models; Premium is the first tier that unlocks them.",
+    "free_models": "First-party Grok and Composer models only; no Claude, GPT or Gemini",
+    "paid_models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 included; Claude, GPT and Gemini pay-as-you-go from Premium"
+  },
+  "fathom": {
+    "commercial_use_free": true,
+    "decision_notes": "Unlimited recording/transcription/storage, but advanced summaries cover only the first 5 calls/month and the bot keeps its default banner/name. De-identified data may train in-house models unless you opt out; third-party providers are barred from training.",
+    "trains_on_data_free": true
+  },
+  "genspark": {
+    "commercial_use_free": false,
+    "decision_notes": "Free images carry a watermark, files cannot be downloaded or exported, and commercial use is a paid-plan feature. Daily credits stop after an unpublished lifetime allowance.",
+    "free_models": "Limited models and agents; flagship models locked on Free",
+    "paid_models": "Every agent; core chat/image models at no credit cost within limits, flagship models on credits",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "github-copilot-free": {
+    "decision_notes": "Good no-card trial of completions, chat and agent mode. Interaction data may train models by default; opt out in Copilot settings.",
+    "free_models": "Entry-level models with automatic model selection only",
+    "paid_models": "Wider model choice on paid plans, metered with AI credits for chat and agents",
+    "trains_on_data_free": true
+  },
+  "google-jules": {
+    "decision_notes": "Official pages conflict on the free model, and the changelog announces a wind-down on 2026-12-31. Verify availability before relying on it.",
+    "free_models": "Gemini 2.5 Pro on the pricing page; changelog says Gemini 3 Flash became the base model for all tiers",
+    "paid_models": "Higher or priority access to the latest Gemini Pro models via Google AI Pro/Ultra"
+  },
+  "granola": {
+    "decision_notes": "Unlimited notes but only the last 30 days are visible in-app on Basic; full history can be exported by CSV. Granola trains on anonymized data unless each user opts out.",
+    "free_models": "Auto model only in AI chat; model not named",
+    "paid_models": "Model selection across OpenAI, Anthropic and Google models on Business and above",
+    "trains_on_data_free": true
+  },
+  "hex": {
+    "decision_notes": "5 credits is a taste: a simple question is about 1 credit and building a data app about 10. Hex says its AI providers do not train on customer data.",
+    "free_models": "Hex agent trial on 5 AI credits/editor/month; plan-level model access not published",
+    "paid_models": "Hex agent with 30-40 AI credits/editor/month on Professional/Team",
+    "trains_on_data_free": false
+  },
+  "intercom-fin": {
+    "decision_notes": "Billed per outcome ($0.99 text, $1.99 voice, $9.99 qualified lead) plus seats or a monthly minimum. Anonymized conversation data may train Fin models, opted in by default for US workspaces.",
+    "free_models": "None; 14-day trial only",
+    "paid_models": "Intercom Apex 2.0 for answers, Apex Flash 2.0 for voice, Apex for Procedures"
+  },
+  "jetbrains-ai-assistant": {
+    "decision_notes": "The real free value is unlimited completion; 3 credits is only about $3 of cloud-model use. AI Free needs a commercial IDE 2025.1+ and is absent from some editions.",
+    "free_models": "JetBrains Mellum for unlimited code completion, plus 3 AI credits per 30 days for cloud models; BYOK and local models also supported",
+    "paid_models": "Cloud models from OpenAI, Anthropic, Google, xAI and others, billed from AI credits at API rates"
+  },
+  "julius-ai": {
+    "commercial_use_free": true,
+    "decision_notes": "25 daily credits plus 75 one-time welcome credits; free files are deleted after 1 hour idle. Content may be shared with AI providers to improve their models unless you opt out by email.",
+    "free_models": "Julius Lite models only (Julius 1.2 Lite)",
+    "paid_models": "Frontier models such as GPT-6.1 Sol and Claude Opus 5.5 on paid plans",
+    "trains_on_data_free": true
+  },
+  "kiro": {
+    "decision_notes": "50 credits/month with no free top-ups. Free and individual content may be used for service improvement including training unless you opt out in settings.",
+    "free_models": "Auto, Claude Sonnet 4.5 and open-weight models such as Qwen3 Coder Next, DeepSeek 3.2, MiniMax and GLM-5, rate-limited",
+    "paid_models": "Premium models including Claude Opus/Sonnet/Haiku, GPT-5.6 family, Kimi K3 and open-weight models",
+    "trains_on_data_free": true
+  },
+  "lindy": {
+    "decision_notes": "Trial only, no standing free plan. Entry price differed between official page versions in Dec 2026, so confirm before budgeting.",
+    "free_models": "None permanent; $50 trial credits for 7 days",
+    "paid_models": "Model choice per task across major OpenAI, Claude, Gemini and DeepSeek models"
+  },
+  "lovable": {
+    "commercial_use_free": true,
+    "decision_notes": "Free cannot edit/download code in Lovable, use custom domains or remove the Edit with Lovable badge, but Git sync works. Lovable may use project data for training; Business excludes it by default.",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "manus": {
+    "commercial_use_free": true,
+    "decision_notes": "300 daily credits are capped at 1,500/month on Free, about five full days. Manus says de-identified data may be used to improve its models.",
+    "free_models": "Manus 2.0 Lite only for daily refresh credits",
+    "paid_models": "Manus 2.0 and Manus 2.0 Max on Pro and above",
+    "trains_on_data_free": true
+  },
+  "n8n-ai": {
+    "commercial_use_free": true,
+    "decision_notes": "Self-hosted Community Edition is free for internal business use and client workflows you build, but not for hosting n8n as a service, white-labelling, or letting outsiders build workflows. n8n Cloud has no free plan.",
+    "free_models": "None included; connect your own model providers or local models such as Ollama"
+  },
+  "relevance-ai": {
+    "decision_notes": "No free trial. Self-serve Pro/Team prices are in the docs while the public pricing page shows Enterprise only.",
+    "free_models": "None; Free plan retired for new and existing accounts",
+    "paid_models": "OpenAI, Anthropic, Google, Azure, OpenRouter and more via Vendor Credits or your own API keys"
+  },
+  "rows": {
+    "decision_notes": "Unlimited spreadsheets but only 5 AI tasks/month and branded embeds on Free; unbranded embeds need Pro. Rows joined Superhuman, so long-term direction is uncertain despite live pricing.",
+    "free_models": "AI Analyst (underlying model not named), 5 AI tasks/month",
+    "paid_models": "AI Analyst with more tasks; custom AI models on Enterprise",
+    "trains_on_data_free": false,
+    "watermark_free": true
+  },
+  "tabnine": {
+    "decision_notes": "Enterprise/sales-led after the Tricentis acquisition. Tabnine says its own models never train on customer code; third-party model protections may differ.",
+    "free_models": "None; no free tier",
+    "paid_models": "Tabnine Universal for completions; Claude, GPT, Gemini, Mistral Devstral, MiniMax, GLM and Qwen for chat/agents"
+  },
+  "tidio-lyro": {
+    "decision_notes": "The 50 free Lyro conversations are a lifetime allowance that never renews, and Tidio branding stays on the widget on Free.",
+    "free_models": "Lyro AI agent (underlying model not named), 50 conversations one-time",
+    "paid_models": "Lyro AI agent on With Lyro AI plans",
+    "watermark_free": true
+  },
+  "tldv": {
+    "decision_notes": "Unlimited recording/transcription, but full AI notes stop after 10 lifetime meetings and recordings are deleted after 3 months. tl;dv says recordings are never used to train AI.",
+    "trains_on_data_free": false
+  },
+  "trae": {
+    "decision_notes": "No SOLO mode on Free and the free allowance amount is unpublished; model lists differ by country, so check your region before planning around a model.",
+    "free_models": "Auto mode only; no manual model choice",
+    "paid_models": "GPT, Gemini, Grok, Kimi, GLM, DeepSeek, MiniMax and ByteDance Seed families, varying by region"
+  },
+  "v0-by-vercel": {
+    "decision_notes": "New-user $5 credit is one-time and Free cannot buy more credits. Prompts/content may be used for training unless opted out; Business opts out by default.",
+    "free_models": "v0 models, subset not published; 7 messages/day",
+    "paid_models": "All v0 models: v0 Mini, v0 Pro, v0 Max and v0 Max Fast, billed per token from credits",
+    "trains_on_data_free": true
+  },
+  "windsurf": {
+    "decision_notes": "Unlimited Tab completions and inline edits, but only a light unpublished agent quota and no Devin Cloud sessions on Free.",
+    "free_models": "Limited models; Devin docs name SWE-1.6 for the free tier",
+    "paid_models": "Frontier models from OpenAI, Anthropic, Google and SpaceXAI, plus Cognition SWE models",
+    "trains_on_data_free": true
+  },
+  "zed-ai": {
+    "commercial_use_free": true,
+    "context_window": "Up to 1M tokens on hosted models (paid)",
+    "decision_notes": "The editor is free forever; Pro mainly buys hosted models and edit predictions, with only $5/month of tokens included.",
+    "free_models": "No Zed-hosted models; unlimited use of your own API keys, subscriptions, local models or external agents",
+    "paid_models": "All Zed-hosted models (Claude, GPT, Gemini and others) at API list price plus 10%"
+  },
+  "zendesk-ai": {
+    "decision_notes": "AI agents need Suite plans and resolutions are metered beyond a small allowance. Zendesk runs two resolution-pricing models by account vintage; get your per-resolution rate in writing.",
+    "free_models": "None; 14-day trial only",
+    "paid_models": "Third-party LLMs; Zendesk does not name its model providers"
+  },
+  "adobe-firefly": {
+    "commercial_use_free": true,
+    "decision_notes": "No visible watermark, but Content Credentials metadata is attached and must not be removed; commercial use covers non-beta Firefly-model output, partner-model suitability is on you.",
+    "free_models": "Curated Firefly models; Curated partner models",
+    "watermark_free": false
+  },
+  "ahrefs": {
+    "commercial_use_free": null,
+    "decision_notes": "Ahrefs Free covers verified own sites only (Site Audit credits, limited Site Explorer, Web Analytics, 1 AI Content Helper doc/month); commercial/ads terms not verified."
+  },
+  "assemblyai": {
+    "commercial_use_free": null,
+    "decision_notes": "$50 free credits exclude the LLM Gateway; some files may train models after PII redaction and free users cannot opt out. Commercial use of free-credit output not explicitly established.",
+    "free_models": "AssemblyAI-STT-3.7; Universal-2; STT-3.7-Realtime; STT-3.7-Realtime-Agent; AssemblyAI-TTS-1",
+    "trains_on_data_free": true
+  },
+  "beautiful-ai": {
+    "commercial_use_free": null,
+    "decision_notes": "No free plan; 14-day Pro/Team trial requires a card, students with .edu email may get a free year. Maker states data will not train public LLM models.",
+    "trains_on_data_free": null,
+    "watermark_free": null
+  },
+  "bing-image-creator": {
+    "commercial_use_free": null,
+    "decision_notes": "Visible watermark is on by default; signed-in users can switch it off for new images but C2PA credentials remain. Terms do not clearly grant unrestricted commercial rights.",
+    "free_models": "Microsoft MAI image models",
+    "watermark_free": true
+  },
+  "canva-ai-app": {
+    "commercial_use_free": true,
+    "decision_notes": "Free elements/AI output export without watermark; premium elements stay watermarked until licensed. Commercial use subject to content-licence limits; training default reports conflict.",
+    "free_models": "Canva AI/Cora and Magic tools (limited shared monthly allowance)",
+    "paid_models": "Ultra AI tier",
+    "trains_on_data_free": null,
+    "watermark_free": false
+  },
+  "capcut-app": {
+    "commercial_use_free": null,
+    "decision_notes": "Ordinary free exports usually have no watermark, but Pro items, some AI/template/outro/stock cases can add one or block export; only materials labelled Commercial Use are cleared.",
+    "paid_models": "Seedance 2.0; Seedance 2.0 Mini; Seedance 2.5; Sora 2; HappyWan",
+    "watermark_free": null
+  },
+  "captions": {
+    "commercial_use_free": null,
+    "decision_notes": "Projects using only free features export without watermark; paid-feature projects need an upgrade or may watermark on lower paid tiers. No clear free commercial licence found; data licence is broad.",
+    "watermark_free": false
+  },
+  "cartesia": {
+    "commercial_use_free": false,
+    "decision_notes": "Commercial licence and voice cloning start on Pro; the model family stays Sonic/Ink.",
+    "free_models": "Sonic 3.6 (TTS); Ink 2 (STT)",
+    "paid_models": "Sonic family; Ink family; Voice cloning"
+  },
+  "clipdrop": {
+    "commercial_use_free": null,
+    "decision_notes": "Sources conflict on watermarking outside free quotas and on commercial rights; FAQ reports no commercial limit, terms describe non-professional use.",
+    "free_models": "Background removal; Cleanup; Relight; x2 upscaler; Text remover",
+    "paid_models": "Stable Diffusion text-to-image; Uncrop; Replace Background",
+    "watermark_free": null
+  },
+  "consensus": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "decision_notes": "Free has unlimited basic search with limited Pro/Deep usage; queries/content are never used to train models and there are no advertiser partnerships, but commercial rights to AI answers are not stated.",
+    "trains_on_data_free": false
+  },
+  "copy-ai": {
+    "commercial_use_free": null,
+    "decision_notes": "Free plan was sunset; cheapest Chat plan has unlimited Chat words but no Workflow credits. Help center says no LLM training, but 2023 terms are outdated.",
+    "paid_models": "OpenAI GPT models; Anthropic Claude incl. Opus variants; Google Gemini (exact versions unpublished)",
+    "trains_on_data_free": null
+  },
+  "craiyon": {
+    "ads_free_tier": true,
+    "commercial_use_free": true,
+    "decision_notes": "Free images are public, lower priority/quality and watermarked; commercial use allowed only with credit to craiyon.com.",
+    "watermark_free": true
+  },
+  "d-id": {
+    "commercial_use_free": null,
+    "decision_notes": "No free plan; the 14-day trial has a full-screen watermark and personal-use licence. Even paid Lite is personal-use; commercial licence starts at Pro, which still has an AI watermark.",
+    "watermark_free": null
+  },
+  "deepgram": {
+    "commercial_use_free": true,
+    "decision_notes": "$200 free credit covers pay-as-you-go models; commercial integration into your own product is allowed, standalone resale is not. Model Improvement Program trains by default; opt out per request with mip_opt_out=true.",
+    "free_models": "Nova-3; Flux STT; Aura-2 TTS",
+    "trains_on_data_free": true
+  },
+  "descript-app": {
+    "commercial_use_free": null,
+    "decision_notes": "Free export is 720p and watermarked; you own input/output but no page expressly grants per-plan commercial use. Training on unless opted out.",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "duolingo": {
+    "ads_free_tier": true,
+    "commercial_use_free": null,
+    "decision_notes": "All courses free with ads and an Energy lesson limit; Max was sunset in Nov 2026 with Video Call moving into Super."
+  },
+  "elevenlabs": {
+    "commercial_use_free": false,
+    "decision_notes": "Free use is non-commercial and publishing free content requires attribution to elevenlabs.io/11.ai; commercial licence starts on Starter.",
+    "free_models": "Eleven v4/v3 family; Multilingual v2; Flash/Turbo variants"
+  },
+  "elicit": {
+    "commercial_use_free": null,
+    "decision_notes": "Basic free has unlimited paper search/summaries/chat and limited Research Agent/Reports; no explicit commercial permission in terms, and no-training is listed only for Enterprise.",
+    "trains_on_data_free": null
+  },
+  "fireflies-ai": {
+    "commercial_use_free": null,
+    "decision_notes": "User content is not used to train generative AI and vendors are barred from training on it; licence is personal/internal-business, no resale or integration as your own product. Free downloads unavailable.",
+    "trains_on_data_free": false
+  },
+  "fliki": {
+    "commercial_use_free": false,
+    "decision_notes": "Free output is watermarked; commercial rights start on the Standard plan.",
+    "watermark_free": true
+  },
+  "framer": {
+    "commercial_use_free": null,
+    "decision_notes": "Free sites publish on a Framer subdomain with a Made in Framer badge and 500 AI credits; Framer calls Free ideal for non-commercial use but no clause clearly bans commercial use.",
+    "watermark_free": true
+  },
+  "gamma-app": {
+    "commercial_use_free": null,
+    "decision_notes": "Free exports carry a Made with Gamma badge; commercial-use sources conflict. Training is on by default on individual plans, with a Data Controls opt-out.",
+    "free_models": "Basic image models",
+    "paid_models": "Premium/Ultra image models",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "google-stitch": {
+    "commercial_use_free": true,
+    "decision_notes": "Free Labs beta with unpublished daily credits and no paid plan; Google does not claim ownership of generated content. Training statements conflict between the Stitch privacy notice and general Labs/Gemini unpaid terms.",
+    "trains_on_data_free": null
+  },
+  "hailuo-minimax": {
+    "commercial_use_free": null,
+    "decision_notes": "Free is one-time welcome credits, no monthly refill; commercial rights are stated for watermark-free paid downloads, not for watermarked free output.",
+    "free_models": "Hailuo-series models",
+    "paid_models": "MiniMax H3; Veo 3.1; Sora 2",
+    "watermark_free": true
+  },
+  "heygen": {
+    "commercial_use_free": false,
+    "decision_notes": "Free output is watermarked and limited to personal, non-commercial, internal evaluation use.",
+    "free_models": "Avatar 6 / Video Agent (limited trial access)",
+    "watermark_free": true
+  },
+  "ideogram": {
+    "commercial_use_free": true,
+    "decision_notes": "New accounts without a creator badge start with zero free credits since 2026-11-26; older eligible accounts keep 30/week. Free generations are public with limited downloads.",
+    "free_models": "Ideogram 4.6; Ideogram 4.5; Ideogram 4.0; Ideogram 3.0; Ideogram Vector; Partner models",
+    "paid_models": "Ideogram 4.6; Ideogram Vector; Partner models",
+    "trains_on_data_free": true,
+    "watermark_free": null
+  },
+  "invideo": {
+    "commercial_use_free": null,
+    "decision_notes": "Dec 2026 sources conflict on whether a standing free plan exists; terms grant a general licence to commercialise outputs but unpaid output may carry a watermark or other restrictions.",
+    "watermark_free": null
+  },
+  "jasper": {
+    "commercial_use_free": null,
+    "decision_notes": "No free plan, only a 7-day Pro trial with card; outputs are customer property, but the pricing FAQ (no training) conflicts with terms licensing content to improve AI models.",
+    "paid_models": "GPT-6 Sol and GPT-6 Luna (Agent Studio); Claude Opus 5.5 (Agent Studio); Unnamed routed models in Chat",
+    "trains_on_data_free": null
+  },
+  "kapwing": {
+    "commercial_use_free": true,
+    "decision_notes": "Free exports are watermarked; product FAQs state full commercial rights, and the security FAQ says no training on customer content.",
+    "trains_on_data_free": false,
+    "watermark_free": true
+  },
+  "khanmigo": {
+    "ads_free_tier": false,
+    "commercial_use_free": null,
+    "decision_notes": "Free for teachers only; no free learner/parent tier or trial. Khan Academy states LLMs do not train on student data and allows no third-party advertising.",
+    "trains_on_data_free": false
+  },
+  "kittl": {
+    "commercial_use_free": false,
+    "decision_notes": "Free is personal/non-commercial with 800px exports and 100 one-time AI tokens (a pricing-card line conflicts with terms/help); published designs and AI images may train models, no opt-out found.",
+    "trains_on_data_free": true,
+    "watermark_free": null
+  },
+  "kling-ai": {
+    "commercial_use_free": false,
+    "decision_notes": "Paid plans add commercial use and watermark removal; training use is permitted, with revocation only via support email per Dec 2026 check.",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "leonardo-ai": {
+    "commercial_use_free": true,
+    "decision_notes": "Free videos are watermarked (free images appear not to be); Leonardo owns free outputs but grants a royalty-free commercial licence, and creations are public/remixable.",
+    "free_models": "Auto only",
+    "paid_models": "80+ models incl. Lucid, Phoenix, GPT Image 2.5, Nano Banana 2.1, Veo, Kling, Seedance",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "luma-dream-machine": {
+    "commercial_use_free": null,
+    "decision_notes": "No standing free plan on current pricing; only a watermarked free trial generation was reported, and commercial rights need a paid subscription.",
+    "paid_models": "Ray3.2",
+    "watermark_free": null
+  },
+  "midjourney": {
+    "commercial_use_free": null,
+    "decision_notes": "No free plan or trial on web/Discord (limited trial only in the separate niji journey app); paid commercial use allowed, but firms over $1M revenue need Pro/Mega.",
+    "paid_models": "V9 (default, reported from 2026-12-09)",
+    "watermark_free": null
+  },
+  "murf": {
+    "commercial_use_free": false,
+    "decision_notes": "Free Studio has no downloads or commercial rights (preview/share/embed only); separate Murf Dub free output was reported watermarked.",
+    "watermark_free": null
+  },
+  "nightcafe": {
+    "ads_free_tier": true,
+    "commercial_use_free": true,
+    "decision_notes": "Ad-supported free tier; commercial use allowed provided you did not use copyrighted input images.",
+    "free_models": "Base Stable Diffusion/DreamShaper-type models; Non-PRO models via earned credits",
+    "paid_models": "GPT Image 2.5; Nano Banana Pro; Seedream 5.0; Flux 3",
+    "watermark_free": false
+  },
+  "opus-clip": {
+    "commercial_use_free": false,
+    "decision_notes": "Free output is watermarked and limited to internal, personal, non-commercial use.",
+    "watermark_free": true
+  },
+  "otter-ai": {
+    "commercial_use_free": false,
+    "decision_notes": "Terms license the service for personal/non-commercial use; privacy policy allows training on de-identified audio/transcripts.",
+    "trains_on_data_free": true
+  },
+  "photoroom": {
+    "commercial_use_free": false,
+    "decision_notes": "Consumer free app is watermark-free but personal/non-commercial; training is on by default with an account data-control opt-out. Separate API sandbox output is watermarked.",
+    "trains_on_data_free": true,
+    "watermark_free": false
+  },
+  "picsart": {
+    "ads_free_tier": true,
+    "commercial_use_free": true,
+    "decision_notes": "Generative-AI output has no plan restriction on commercial use, but library content is commercial only where marked and the music library is personal-use only; free tier is ad-supported.",
+    "watermark_free": null
+  },
+  "pika": {
+    "commercial_use_free": false,
+    "decision_notes": "Free plan has 0 monthly credits, so generation needs purchased packs; commercial use is still barred while on Free even with bought credits.",
+    "free_models": "All models",
+    "paid_models": "All models",
+    "watermark_free": false
+  },
+  "pixelcut": {
+    "commercial_use_free": false,
+    "decision_notes": "No watermark, but the commercial licence is listed only on Pro/Business; free downloads are personal/non-commercial.",
+    "paid_models": "Nano Banana; Flux; ChatGPT Image; Veo; Kling; Seedance",
+    "watermark_free": false
+  },
+  "playht": {
+    "commercial_use_free": false,
+    "decision_notes": "Free tier is non-commercial only and requires attribution to PlayHT; commercial licence starts on Creator."
+  },
+  "prezi": {
+    "commercial_use_free": null,
+    "decision_notes": "Free Basic decks are public, carry a Made with Prezi badge, and include 500 one-time AI credits with no PDF/offline; no commercial-use limit was found on the plan page.",
+    "watermark_free": true
+  },
+  "quizlet": {
+    "ads_free_tier": true,
+    "commercial_use_free": null,
+    "decision_notes": "Free flashcards/games carry ads, with limited Learn rounds and practice tests; Plus removes ads."
+  },
+  "recraft": {
+    "commercial_use_free": false,
+    "decision_notes": "No visible watermark, but an invisible AI marker may be embedded; free images are public, owned by Recraft, personal use only, with no free training opt-out found.",
+    "free_models": "Recraft models only",
+    "paid_models": "Nano Banana; Seedream; GPT Image; Flux; Video models on Pro",
+    "trains_on_data_free": true,
+    "watermark_free": false
+  },
+  "runway": {
+    "commercial_use_free": true,
+    "decision_notes": "Free allowance is one-time, not recurring, and exports are watermarked; terms do not restrict commercial use, but inputs/outputs may train models with no opt-out found.",
+    "free_models": "Limited unnamed model selection",
+    "paid_models": "Gen-4.5; Seedance; Kling; Veo; All video/image models",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "rytr": {
+    "commercial_use_free": true,
+    "decision_notes": "Commercial rights are included even on Free with no watermark; Dec 2026 pricing no longer publishes a writing allowance, and the privacy policy lists targeted advertising as a purpose.",
+    "trains_on_data_free": null,
+    "watermark_free": false
+  },
+  "semrush": {
+    "commercial_use_free": null,
+    "decision_notes": "Free plan has 1 demo project and 10 reports/day with limited results and AI Visibility; commercial/ads terms for free output not verified."
+  },
+  "speechify": {
+    "commercial_use_free": null,
+    "decision_notes": "Split rights: free Studio/reader output has no commercial rights or downloads, but the free API allowance reportedly allows commercial use. Model audio carries an inaudible watermark.",
+    "free_models": "Basic reader voices; Simba 3.5 via free API allowance",
+    "paid_models": "Premium reader voices; Studio voices",
+    "watermark_free": true
+  },
+  "sudowrite": {
+    "commercial_use_free": null,
+    "decision_notes": "No free plan; trial without card, length/credits unstated. FAQ says writing is not used to train models and generated text is yours to own, use and distribute.",
+    "paid_models": "Muse 1.5; Ballad; Claude 4.5 Opus/Sonnet; GPT-5; Gemini 3 Pro; DeepSeek; Grok 4; Kimi K2",
+    "trains_on_data_free": null
+  },
+  "suno": {
+    "commercial_use_free": false,
+    "decision_notes": "Free songs are personal/non-commercial with no recurring downloads; paid commercial rights require downloading within the paid allowance.",
+    "free_models": "v6-mini",
+    "paid_models": "v6; v6-wild",
+    "watermark_free": null
+  },
+  "surfer": {
+    "commercial_use_free": null,
+    "decision_notes": "No free plan; 7-day Pro trial requires a card and auto-converts. Standalone free tools are not a plan."
+  },
+  "synthesia": {
+    "commercial_use_free": true,
+    "decision_notes": "Free Basic videos are watermarked and cannot be downloaded, only shared by link; stock/synthetic avatars cannot be used in paid promotion or broadcast TV. No training on inputs/outputs.",
+    "trains_on_data_free": false,
+    "watermark_free": true
+  },
+  "udio": {
+    "commercial_use_free": false,
+    "decision_notes": "Transition terms make output personal/non-commercial on every plan and disable downloads; inputs/outputs may train or improve the service.",
+    "free_models": "v1; v1.5; v1.5 Allegro",
+    "paid_models": "v1; v1.5; v1.5 Allegro",
+    "trains_on_data_free": true
+  },
+  "veed": {
+    "commercial_use_free": null,
+    "decision_notes": "Free exports are 720p, up to 10 minutes, watermarked; no express per-plan commercial grant found. Free content may train AI under an irrevocable-while-free licence.",
+    "trains_on_data_free": true,
+    "watermark_free": true
+  },
+  "writesonic": {
+    "commercial_use_free": null,
+    "decision_notes": "No free plan; 7-day trial requires a card with a temporary $1 hold. Product has pivoted to AI search visibility tracking.",
+    "watermark_free": null
+  }
+}
