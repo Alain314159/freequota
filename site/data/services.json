@@ -13,7 +13,14 @@
     "notes": "Frontier models such as Gemini 4 Carbon/Neon have no free tier. Free-tier content may be used to improve Google products. Limits apply per project, not per API key.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "groq",
@@ -29,7 +36,14 @@
     "notes": "Cut effective 2026-12-14 from 30 RPM / 1,000 RPD on main chat models. Exact org limits are shown in the console.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "cerebras",
@@ -45,7 +59,14 @@
     "notes": "Verified payment method required to receive credit and activate API/Playground. Access pauses when credit expires or is exhausted unless credits are purchased.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "openrouter-free",
@@ -61,7 +82,14 @@
     "notes": "Daily counter resets at UTC midnight and failed attempts count. Free model lineup changes frequently.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "mistral-la-plateforme",
@@ -77,7 +105,14 @@
     "notes": "Former free Experiment API tier was removed in early Nov 2026. Free mode itself needs no card; API use requires prepaid credits.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "cohere",
@@ -93,7 +128,14 @@
     "notes": "Trial keys are not permitted for production or commercial use. Card requirement for trial signup was not verified on the official rate-limit page.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "hugging-face-inference",
@@ -109,7 +151,14 @@
     "notes": "Former small free monthly credit (about $0.10) was removed by Nov 2026.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "together-ai",
@@ -125,7 +174,14 @@
     "notes": "Occasional individual models listed at $0 are not a free tier and still require the first purchase.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "fireworks-ai",
@@ -141,7 +197,14 @@
     "notes": "Uncertain: pricing page does not state a signup credit amount; $1 is inferred from the official FAQ. Treat as unconfirmed for new accounts.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "sambanova-cloud",
@@ -157,7 +220,14 @@
     "notes": "All SambaCloud models are Preview/evaluation only, not for production, and may be removed at short notice.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "nvidia-nim",
@@ -173,7 +243,14 @@
     "notes": "Prototype/evaluation only, not production. Account verification/phone checks may apply.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "github-models",
@@ -189,7 +266,14 @@
     "notes": "Separate from GitHub Copilot. Kept in the directory as a removed free tier for the changes feed.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "voyage-ai",
@@ -205,7 +289,12 @@
     "notes": "One-time allowance, not monthly. Free tokens do not apply to Batch API or older models.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "data",
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "jina-ai",
@@ -221,7 +310,12 @@
     "notes": "Official page blocked the text fetcher; figures corroborated by multiple Dec 2026 checks quoting Jina's Reader page. Free tokens do not refill monthly.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "data",
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "tavily",
@@ -237,7 +331,12 @@
     "notes": "When monthly credits are exhausted, requests stop until reset or upgrade.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "research",
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "brave-search-api",
@@ -253,7 +352,12 @@
     "notes": "Card required to activate a plan. Old free plan of 2,000 queries/month was removed in Feb 2026.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "research",
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "elevenlabs",
@@ -269,7 +373,11 @@
     "notes": "No commercial license on Free; attribution required when publishing. Official page could not be fetched directly; limits corroborated by multiple Dec 2026 sources citing the official pricing page.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "deepgram",
@@ -285,7 +393,11 @@
     "notes": "One-time credit, not a recurring monthly tier. No minimums.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "assemblyai",
@@ -301,7 +413,11 @@
     "notes": "LLM Gateway is not covered by the free credits. API access pauses at $0 balance without auto-pay.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "replicate",
@@ -317,7 +433,11 @@
     "notes": "Official pricing page lists paid rates only and publishes no free amount or run count. Treat as a trial sampler, not a free tier.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "cloudinary",
@@ -333,7 +453,11 @@
     "notes": "Listed as free forever. Credits are pooled across transformations, storage and bandwidth.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "imagekit",
@@ -349,7 +473,11 @@
     "notes": "Card requirement not stated on the official plans page. Monthly limits are hard caps on Free; no custom domain.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "uploadthing",
@@ -365,7 +493,9 @@
     "notes": "Official homepage pricing section verified for the $0 2GB plan; card requirement and bandwidth not stated there.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "pinecone",
@@ -381,7 +511,9 @@
     "notes": "AWS us-east-1 only on Starter. Usage past monthly allowances is blocked until reset or upgrade.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "qdrant-cloud",
@@ -397,7 +529,9 @@
     "notes": "Listed as free forever, for testing/prototypes, without high availability. Card requirement not stated on the official pricing page.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "algolia",
@@ -413,7 +547,12 @@
     "notes": "Hard free ceiling. Records cut from 1M to 50K in Aug 2026.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "research",
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "typesense-cloud",
@@ -429,7 +568,12 @@
     "notes": "Allowance corroborated by multiple Dec 2026 sources citing Typesense pricing/help; it did not render in the fetched official pricing text. Self-hosted Typesense is separately free/open-source.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "research",
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "cloudflare-workers",
@@ -445,7 +589,9 @@
     "notes": "Daily cap resets at 00:00 UTC and is shared with Pages Functions. Card requirement not stated on the pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "cloudflare-pages",
@@ -461,7 +607,9 @@
     "notes": "Cloudflare now steers new full-stack projects toward Workers.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "cloudflare-r2",
@@ -477,7 +625,9 @@
     "notes": "Free tier applies to Standard storage only. Enabling R2 requires adding a payment method even to use only the free tier; overage is billed, not hard-capped.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "cloudflare-d1",
@@ -493,7 +643,9 @@
     "notes": "Part of Workers Free plan; daily limits reset at 00:00 UTC.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "vercel",
@@ -509,7 +661,9 @@
     "notes": "Hobby is personal/non-commercial use only, 1 seat, hard usage caps with no paid overage.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "netlify",
@@ -525,7 +679,9 @@
     "notes": "300 credits equals at most ~15 GB bandwidth if spent on nothing else. Projects pause when credits run out. Bandwidth/compute credit rates doubled 2026-04-14.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "render",
@@ -541,7 +697,9 @@
     "notes": "Free web services spin down after 15 minutes without inbound traffic, ~1 minute to wake. No payment required for free resources.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "railway",
@@ -557,7 +715,9 @@
     "notes": "Services sleep after 5-10 minutes without outbound traffic; when the $5 runs out services stop until next cycle. Some older Railway pages still quote $1/month and appear outdated.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "deno-deploy",
@@ -573,7 +733,9 @@
     "notes": "Deno is joining Cloudflare; Deploy keeps operating about six months from the 2026-10-09 announcement before shutting down. Free limits were reduced vs the GA announcement.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "fly-io",
@@ -589,7 +751,9 @@
     "notes": "If usage exceeds $5 in a month the org moves to Developer automatically and the whole month is billed at standard rates from the first cent.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "oracle-cloud-always-free",
@@ -605,7 +769,9 @@
     "notes": "Most users need a mobile number and credit card to sign up (not charged unless upgrading). Arm allowance was halved in 2026 from 4 OCPUs/24 GB. Idle instances may be reclaimed; A1 capacity is often unavailable.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "convex",
@@ -621,7 +787,9 @@
     "notes": "Free has hard resource caps. Limits are per team, shared across projects.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "appwrite-cloud",
@@ -637,7 +805,9 @@
     "notes": "Free projects pause after 1 week of inactivity; hitting a limit freezes the project until next cycle or upgrade; no backups. Figures corroborated by Appwrite's official 2026-09-21 post; pricing table did not render in text fetch.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "supabase",
@@ -653,7 +823,9 @@
     "notes": "Free projects pause after 1 week of inactivity; no automatic backups on Free. Card requirement not stated on the pages checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "neon",
@@ -669,7 +841,9 @@
     "notes": "Scale-to-zero after 5 min idle cannot be disabled on Free. Free tier was raised in 2026 vs Aug 2025 limits. Card requirement not stated on the plans page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "turso",
@@ -685,7 +859,9 @@
     "notes": "Exceeding any single Free limit blocks all databases until upgrade/next period.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "upstash",
@@ -701,7 +877,9 @@
     "notes": "Pricing page compare table also shows 256 MB in one cell vs 250 MB in plan card/FAQ. Entering a card upgrades the DB to pay-as-you-go and the free allowance no longer applies.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "mongodb-atlas",
@@ -717,7 +895,9 @@
     "notes": "Positioned for learning/exploring; backup services not available on Free tier.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "firebase",
@@ -733,7 +913,9 @@
     "notes": "Cloud Storage removed from Spark since 2026-02-03 (Blaze required, no-cost quota remains). Cloud Functions and phone auth also require Blaze. Exceeding a Spark quota shuts that product off for the rest of the month.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "resend",
@@ -749,7 +931,9 @@
     "notes": "Described as free-forever, no trial. No overage on Free. Card requirement not stated on the pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "brevo",
@@ -765,7 +949,9 @@
     "notes": "Officially free forever, no time limit. Daily cap is the binding constraint.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "posthog",
@@ -781,7 +967,9 @@
     "notes": "Free plan is not a trial and does not expire; usage stops/drops at limits so no surprise charges.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "sentry",
@@ -797,7 +985,9 @@
     "notes": "No pay-as-you-go beyond included volume on Free. Pricing table does not print the period; monthly cadence per secondary sources. Card requirement not stated.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "github-actions",
@@ -813,7 +1003,9 @@
     "notes": "Allowance restated from minutes to dollars in Oct 2026 (equivalent value). Larger runners are billed even in public repos.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "gitlab-ci",
@@ -829,7 +1021,9 @@
     "notes": "No card to sign up, but card verification is required to use GitLab.com shared/hosted runners. Official pricing page was blocked to the fetcher; figures corroborated by multiple Dec 2026 sources citing it.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "clerk",
@@ -845,7 +1039,9 @@
     "notes": "Free tier raised 10,000 to 50,000 MRU on 2026-02-05. MFA/passkeys/enterprise SSO are paid features.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "auth0",
@@ -861,7 +1057,9 @@
     "notes": "No card to sign up, but credit-card verification is required for the custom domain.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "workos",
@@ -877,7 +1075,9 @@
     "notes": "No card to start/staging, but production requires billing information even under 1M MAU. SSO and Directory Sync have no free connections ($125/connection/month).",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -893,7 +1093,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -909,7 +1111,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -925,7 +1129,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "ably",
@@ -941,7 +1147,9 @@
     "notes": "Official docs: no credit card and no time limit. Exceeding limits restricts the account until it recovers/next month.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "pusher",
@@ -957,7 +1165,9 @@
     "notes": "Card requirement not stated on official pages checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -973,7 +1183,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "contentful",
@@ -989,7 +1201,9 @@
     "notes": "Positioned for learning/exploring, not commercial use; hard caps, no overages. Next tier Lite is $300/mo.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "hygraph",
@@ -1005,7 +1219,9 @@
     "notes": "Hard limits: usage blocked past limit until next billing period. Assets count toward entry limit.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "sanity",
@@ -1021,7 +1237,9 @@
     "notes": "Hard caps on Free (no overages); private datasets require paid plan.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "storyblok",
@@ -1037,7 +1255,9 @@
     "notes": "For testing/personal projects. New spaces start with a 45-day Growth Plus trial, then can continue on free Starter. Replacement for Strapi Cloud (free plan sunset 2026).",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1053,7 +1273,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1069,7 +1291,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1085,7 +1309,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1101,7 +1327,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1117,7 +1345,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1133,7 +1363,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1149,7 +1381,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1165,7 +1399,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1181,7 +1417,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "flagsmith",
@@ -1197,7 +1435,9 @@
     "notes": "Over limit: 7 days to upgrade before action is taken. Self-hosted open-source edition also free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "growthbook",
@@ -1213,7 +1453,9 @@
     "notes": "Community support on Free. Self-hosted open-source edition free with unlimited users.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "formspree",
@@ -1229,7 +1471,9 @@
     "notes": "No API, autoresponses or custom thank-you page on Free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "web3forms",
@@ -1245,7 +1489,9 @@
     "notes": "Submissions stop at 100% of limit until next month. No file uploads, webhooks or autoresponders on Free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1261,7 +1507,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": true,
@@ -1277,7 +1525,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": true,
@@ -1293,7 +1543,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1309,7 +1561,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1325,7 +1579,11 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1341,7 +1599,11 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "mapbox",
@@ -1357,7 +1619,9 @@
     "notes": "Full free tiers need a payment method; pay-as-you-go beyond allowances. Card-free signup is a trial with much lower limits (e.g. 5,000 map loads, 10,000 Directions/mo). Permanent geocoding has no free allowance.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "maptiler",
@@ -1373,7 +1637,9 @@
     "notes": "Testing/personal/non-commercial use only; MapTiler logo on map; no extra usage on Free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "openrouteservice",
@@ -1389,7 +1655,9 @@
     "notes": "Higher Collaborative quotas free for humanitarian/academic/governmental/non-profit orgs. Self-hosting also free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1405,7 +1673,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1421,7 +1691,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1437,7 +1709,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1453,7 +1727,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "ocr-space",
@@ -1469,7 +1745,12 @@
     "notes": "Searchable PDFs on free API carry a watermark. Official page could not be fetched directly in this check (domain blocked); limits corroborated by multiple Dec/Nov 2026 reads of ocr.space/ocrapi. Card requirement not stated.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "data",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "paddle",
@@ -1485,7 +1766,9 @@
     "notes": "Not free per sale: percentage fee applies from first transaction. Products under $10 routed to bespoke pricing.",
     "has_free_tier": false,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1501,7 +1784,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1517,7 +1802,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "cal-com",
@@ -1533,7 +1820,9 @@
     "notes": "Team features (round-robin, collective, routing forms, branding removal) require paid Teams plan. SMS/WhatsApp messaging uses paid credits.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "calendly",
@@ -1549,7 +1838,9 @@
     "notes": "No reminders, payments, group/round-robin events or branding removal on Free. 14-day paid trial downgrades to Free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "apify",
@@ -1565,7 +1856,11 @@
     "notes": "Unused $5 does not roll over; runs pause/block when exhausted until next cycle, no pay-as-you-go on Free. Card requirement not confirmed on fetched official text, so null.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "browserless",
@@ -1581,7 +1876,11 @@
     "notes": "Requests pause until next month when units run out; proxies/CAPTCHA consume units.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "doppler",
@@ -1597,7 +1896,9 @@
     "notes": "Card requirement not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "infisical",
@@ -1613,7 +1914,9 @@
     "notes": "No RBAC, SAML SSO, secret versioning/rotation or audit log retention on Free. MIT core is free to self-host. Card requirement for Free not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "snyk",
@@ -1629,7 +1932,9 @@
     "notes": "Card requirement not stated on pages checked. Limits corroborated by multiple Nov/Dec 2026 reads of snyk.io/plans.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "sonarqube-cloud",
@@ -1645,7 +1950,9 @@
     "notes": "Formerly SonarCloud. Separate SonarQube for OSS plan for open-source projects.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1661,7 +1968,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1677,7 +1986,11 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "backblaze-b2",
@@ -1693,7 +2006,9 @@
     "notes": "Storage beyond 10 GB is $6.95/TB/month (raised from $6 on 2026-05-01); egress beyond 3x is $0.01/GB. Card requirement not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "chromatic",
@@ -1709,7 +2024,9 @@
     "notes": "Review/testing pause when monthly snapshot allowance is used, until reset or upgrade.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "codecov",
@@ -1725,7 +2042,9 @@
     "notes": "Best for open source (unlimited uploads) or single-user private repos. Card requirement not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "deepl-api-developer",
@@ -1741,7 +2060,11 @@
     "notes": "Replaces DeepL API Free: official help centre says API Free (500,000 chars/month) can no longer be purchased; existing subscribers keep it. No speech-to-text on Developer. Card requirement not stated on page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "translate"
+    ],
+    "specialty": "specialist"
   },
   {
     "card_required": null,
@@ -1757,7 +2080,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1773,7 +2098,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "id": "daily",
@@ -1789,7 +2116,11 @@
     "notes": "Recording, streaming and transcription billed separately. Card requirement not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "livekit",
@@ -1805,7 +2136,11 @@
     "notes": "Hard cap on Build (no overage billing). Card requirement not confirmed on fetched official pricing text, so null. Server is open source (Apache 2.0) to self-host.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1821,7 +2156,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "card_required": false,
@@ -1837,7 +2174,9 @@
     "verified_at": "2026-12-17",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null
+    "paid_from": null,
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -1853,7 +2192,14 @@
     "source_url": "https://platform.openai.com/pricing",
     "tagline": "GPT models via API",
     "url": "https://platform.openai.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1869,7 +2215,14 @@
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "tagline": "Claude models via API",
     "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1885,7 +2238,14 @@
     "source_url": "https://docs.grok.com/developers/pricing",
     "tagline": "Grok models via API",
     "url": "https://docs.grok.com/developers/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "both",
@@ -1901,7 +2261,14 @@
     "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
     "tagline": "Search-grounded Sonar and Agent APIs",
     "url": "https://docs.perplexity.ai/docs/getting-started/projects",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1917,7 +2284,14 @@
     "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
     "tagline": "DeepSeek models, OpenAI/Anthropic-compatible",
     "url": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1933,7 +2307,14 @@
     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
     "tagline": "Qwen models via Alibaba Cloud Model Studio",
     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1949,7 +2330,14 @@
     "source_url": "https://docs.z.ai/guides/overview/pricing",
     "tagline": "GLM models via Z.ai API",
     "url": "https://docs.z.ai/guides/overview/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1965,7 +2353,14 @@
     "source_url": "https://platform.kimi.ai/docs/pricing/limits",
     "tagline": "Kimi long-context models via API",
     "url": "https://platform.kimi.ai/docs/pricing/limits",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1981,7 +2376,14 @@
     "source_url": "https://platform.minimax.io/docs/pricing/overview",
     "tagline": "MiniMax text, video, image and audio models",
     "url": "https://platform.minimax.io/docs/pricing/overview",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -1997,7 +2399,14 @@
     "source_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
     "tagline": "Step multimodal/reasoning models via API",
     "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2013,7 +2422,14 @@
     "source_url": "https://www.siliconflow.com/pricing",
     "tagline": "Open-model inference API, pay-as-you-go",
     "url": "https://www.siliconflow.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2029,7 +2445,14 @@
     "source_url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
     "tagline": "Serverless open-model APIs and GPU cloud",
     "url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2045,7 +2468,14 @@
     "source_url": "https://www.hyperbolic.ai/docs/faq/account-billing",
     "tagline": "GPU rental and open-model inference",
     "url": "https://www.hyperbolic.ai/docs/faq/account-billing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "both",
@@ -2061,7 +2491,14 @@
     "source_url": "https://venice.ai/pricing",
     "tagline": "Private/uncensored AI app and API",
     "url": "https://venice.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2077,7 +2514,14 @@
     "source_url": "https://chutes.ai/pricing/",
     "tagline": "Decentralized open-model inference",
     "url": "https://chutes.ai/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2093,7 +2537,14 @@
     "source_url": "https://www.gmicloud.ai/en/blog/best-gpu-cloud-free-trials-for-llm-inference-in-2026",
     "tagline": "GPU cloud and open-model inference engine",
     "url": "https://www.gmicloud.ai/en/blog/best-gpu-cloud-free-trials-for-llm-inference-in-2026",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2109,7 +2560,14 @@
     "source_url": "https://nebius.com/builders-terms-and-conditions",
     "tagline": "Open-model inference via Nebius Token Factory",
     "url": "https://dev.nebius.com/builders",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2125,7 +2583,14 @@
     "source_url": "https://docs.ai21.com/docs/usage-cost",
     "tagline": "Jamba and other AI21 models via API",
     "url": "https://docs.ai21.com/docs/usage-cost",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2141,7 +2606,14 @@
     "source_url": "https://docs.reka.ai/vision/pricing",
     "tagline": "Reka chat and Vision APIs",
     "url": "https://docs.reka.ai/vision/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "api",
@@ -2157,7 +2629,14 @@
     "source_url": "https://docs.inceptionlabs.ai/get-started",
     "tagline": "Mercury diffusion LLM API",
     "url": "https://docs.inceptionlabs.ai/get-started",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "code",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -2173,7 +2652,11 @@
     "source_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free",
     "tagline": "Pay-per-use API for 1,000+ image, video and audio models",
     "url": "https://fal.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2189,7 +2672,11 @@
     "source_url": "https://runway.com/pricing",
     "tagline": "AI video and image generation studio",
     "url": "https://runway.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2205,7 +2692,11 @@
     "source_url": "https://lumalabs.ai/pricing",
     "tagline": "AI video generation with Ray models and creative agents",
     "url": "https://lumalabs.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2221,7 +2712,11 @@
     "source_url": "https://pika.art/pricing",
     "tagline": "AI video, image and audio creation platform",
     "url": "https://pika.art",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2237,7 +2732,11 @@
     "source_url": "https://kling.ai/blog/kling-video-3-0-credit-cost-guide",
     "tagline": "AI video and image generator by Kuaishou",
     "url": "https://kling.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2253,7 +2752,11 @@
     "source_url": "https://hailuoai.video/doc/payment-policy.html",
     "tagline": "MiniMax consumer AI video generator",
     "url": "https://hailuoai.video",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2269,7 +2772,11 @@
     "source_url": "https://suno.com/pricing",
     "tagline": "AI song generator with vocals from text prompts",
     "url": "https://suno.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "music"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2285,7 +2792,11 @@
     "source_url": "https://www.udio.com/pricing",
     "tagline": "AI music generator for full songs with vocals",
     "url": "https://www.udio.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "music"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2301,7 +2812,11 @@
     "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
     "tagline": "AI image generator known for readable text in images",
     "url": "https://ideogram.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2317,7 +2832,11 @@
     "source_url": "https://docs.Midjourney.com/hc/en-us/articles/27870399340173-Free-Trials",
     "tagline": "AI image (and short video) generator",
     "url": "https://www.midjourney.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2333,7 +2852,11 @@
     "source_url": "https://bfl.ai/pricing",
     "tagline": "FLUX image/video models via pay-as-you-go API",
     "url": "https://bfl.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2349,7 +2872,11 @@
     "source_url": "https://runware.ai/pricing",
     "tagline": "Pay-per-generation API for image, video, audio and text models",
     "url": "https://runware.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2365,7 +2892,11 @@
     "source_url": "https://www.segmind.com/pricing",
     "tagline": "Serverless API for generative image, video and audio models",
     "url": "https://www.segmind.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2381,7 +2912,11 @@
     "source_url": "https://www.gladia.io/pricing",
     "tagline": "Speech-to-text API for async and real-time transcription",
     "url": "https://www.gladia.io",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2397,7 +2932,11 @@
     "source_url": "https://www.speechmatics.com/pricing",
     "tagline": "Speech-to-text and text-to-speech APIs in 55+ languages",
     "url": "https://www.speechmatics.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2413,7 +2952,11 @@
     "source_url": "https://www.rev.ai/pricing",
     "tagline": "Speech-to-text API (Reverb ASR) by Rev",
     "url": "https://www.rev.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2429,7 +2972,11 @@
     "source_url": "https://otter.ai/pricing",
     "tagline": "AI meeting notetaker with live transcription",
     "url": "https://otter.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2445,7 +2992,11 @@
     "source_url": "https://fireflies.ai/pricing",
     "tagline": "AI meeting assistant for transcription and summaries",
     "url": "https://fireflies.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2461,7 +3012,11 @@
     "source_url": "https://docs.grok.com/x-subscription/pricing",
     "tagline": "AI code editor, now sold as Grok Build under The X Subscription",
     "url": "https://grok.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2477,7 +3032,11 @@
     "source_url": "https://devin.ai/pricing",
     "tagline": "Agentic IDE, renamed Devin Desktop in June 2026",
     "url": "https://devin.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2493,7 +3052,11 @@
     "source_url": "https://github.com/features/copilot/plans",
     "tagline": "GitHub AI pair programmer with a free individual plan",
     "url": "https://github.com/features/copilot/plans",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2509,7 +3072,11 @@
     "source_url": "https://www.tabnine.com/contact",
     "tagline": "Enterprise AI code assistant, now part of Tricentis",
     "url": "https://www.tabnine.com/contact",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2525,7 +3092,11 @@
     "source_url": "https://continue.dev/",
     "tagline": "Open-source AI code assistant (BYOK/local models)",
     "url": "https://continue.dev/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2541,7 +3112,11 @@
     "source_url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
     "tagline": "AI assistant built into JetBrains IDEs",
     "url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2557,7 +3132,11 @@
     "source_url": "https://aws.amazon.com/q/developer/pricing",
     "tagline": "AWS AI coding assistant for IDE and CLI",
     "url": "https://aws.amazon.com/q/developer/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2573,7 +3152,11 @@
     "source_url": "https://jules.google/docs/usage-limits",
     "tagline": "Google asynchronous coding agent",
     "url": "https://jules.google/docs/usage-limits",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2589,7 +3172,11 @@
     "source_url": "https://v0.app/docs/pricing",
     "tagline": "Prompt-to-app builder for React/Next.js UIs",
     "url": "https://v0.app/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2605,7 +3192,11 @@
     "source_url": "https://bolt.new/~/pricing",
     "tagline": "Browser-based AI app builder by StackBlitz",
     "url": "https://bolt.new/~/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2621,7 +3212,11 @@
     "source_url": "https://docs.lovable.dev/introduction/subscription-plans",
     "tagline": "AI app builder that generates full-stack web apps",
     "url": "https://docs.lovable.dev/introduction/subscription-plans",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2637,7 +3232,11 @@
     "source_url": "https://poolside.ai/blog/introducing-laguna-xs-2-1",
     "tagline": "Agentic coding models (Laguna) and enterprise platform",
     "url": "https://www.poolside.ai/models",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2653,7 +3252,11 @@
     "source_url": "https://www.augmentcode.com/pricing",
     "tagline": "AI coding agent with deep codebase context",
     "url": "https://www.augmentcode.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2669,7 +3272,11 @@
     "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
     "tagline": "Sourcegraph AI coding assistant (enterprise only)",
     "url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2685,7 +3292,11 @@
     "source_url": "https://ampcode.com/docs/pricing",
     "tagline": "Agentic coding tool spun out of Sourcegraph",
     "url": "https://ampcode.com/docs/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2701,7 +3312,11 @@
     "source_url": "https://www.trae.ai/pricing",
     "tagline": "ByteDance AI IDE with SOLO agent mode",
     "url": "https://www.trae.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2717,7 +3332,11 @@
     "source_url": "https://kiro.dev/pricing/",
     "tagline": "AWS spec-driven agentic IDE",
     "url": "https://kiro.dev/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -2733,7 +3352,11 @@
     "source_url": "https://zed.dev/docs/account/plans-and-pricing.md",
     "tagline": "High-performance editor with optional AI features",
     "url": "https://zed.dev/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2749,7 +3372,9 @@
     "source_url": "https://docs.baseten.co/organization/billing",
     "tagline": "Serverless GPU inference and model deployment",
     "url": "https://www.baseten.co/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2765,7 +3390,9 @@
     "source_url": "https://docs.runpod.io/accounts-billing/billing",
     "tagline": "Pay-per-second GPU pods and serverless endpoints",
     "url": "https://www.runpod.io/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2781,7 +3408,9 @@
     "source_url": "https://lambda.com/pricing",
     "tagline": "On-demand NVIDIA GPU cloud instances",
     "url": "https://lambda.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2797,7 +3426,9 @@
     "source_url": "https://vast.ai/launch-your-gpu",
     "tagline": "GPU rental marketplace, per-second billing",
     "url": "https://vast.ai/launch-your-gpu",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2813,7 +3444,9 @@
     "source_url": "https://tensordock.com/",
     "tagline": "Marketplace of independent GPU VM hosts",
     "url": "https://tensordock.com/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2829,7 +3462,9 @@
     "source_url": "https://salad.com/pricing/",
     "tagline": "Distributed consumer-GPU cloud",
     "url": "https://salad.com/pricing/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2845,7 +3480,9 @@
     "source_url": "https://io.net/docs/guides/payment/io-intelligence-payments",
     "tagline": "Decentralized GPU cloud and IO Intelligence API",
     "url": "https://io.net/docs/guides/payment/io-intelligence-payments",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2861,7 +3498,9 @@
     "source_url": "https://akash.network/docs/getting-started/",
     "tagline": "Decentralized cloud compute marketplace",
     "url": "https://akash.network/docs/getting-started/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -2877,7 +3516,9 @@
     "source_url": "https://ollama.com/pricing",
     "tagline": "Hosted open-model inference from Ollama team",
     "url": "https://ollama.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2893,7 +3534,12 @@
     "source_url": "https://weaviate.io/pricing",
     "tagline": "Managed Weaviate vector database",
     "url": "https://weaviate.io/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "data",
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2909,7 +3555,12 @@
     "source_url": "https://zilliz.com/pricing",
     "tagline": "Managed Milvus vector database",
     "url": "https://zilliz.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "data",
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2925,7 +3576,12 @@
     "source_url": "https://www.trychroma.com/cloud-wind-down",
     "tagline": "Managed Chroma vector database — winding down",
     "url": "https://www.trychroma.com/cloud-wind-down",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "data",
+      "code"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2941,7 +3597,12 @@
     "source_url": "https://exa.ai/pricing",
     "tagline": "Neural web search and contents API for AI agents",
     "url": "https://exa.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "research",
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2957,7 +3618,11 @@
     "source_url": "https://www.firecrawl.dev/pricing",
     "tagline": "Web scraping, crawling and search API for LLMs",
     "url": "https://www.firecrawl.dev/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2973,7 +3638,12 @@
     "source_url": "https://serper.dev",
     "tagline": "Fast, cheap Google SERP API",
     "url": "https://serper.dev",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "research",
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -2989,7 +3659,12 @@
     "source_url": "https://serpapi.com/pricing",
     "tagline": "Search-engine results API, 100+ engines",
     "url": "https://serpapi.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "research",
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -3005,7 +3680,11 @@
     "source_url": "https://docs.browserbase.com/account/billing/plans",
     "tagline": "Headless browser infrastructure for AI agents",
     "url": "https://www.browserbase.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -3021,7 +3700,11 @@
     "source_url": "https://steel.dev/docs/platform/pricing",
     "tagline": "Open-source browser API for AI agents",
     "url": "https://steel.dev/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -3037,7 +3720,9 @@
     "source_url": "https://docs.e2b.dev/billing",
     "tagline": "Secure cloud sandboxes for AI-generated code",
     "url": "https://e2b.dev/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "api",
@@ -3053,7 +3738,9 @@
     "source_url": "https://www.daytona.io/pricing",
     "tagline": "Elastic sandbox infrastructure for AI agents",
     "url": "https://www.daytona.io/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -3069,7 +3756,9 @@
     "source_url": "https://www.langchain.com/pricing",
     "tagline": "LLM observability, tracing and evaluation",
     "url": "https://www.langchain.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -3085,7 +3774,9 @@
     "source_url": "https://helicone.ai/pricing",
     "tagline": "LLM observability and AI gateway",
     "url": "https://helicone.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -3101,7 +3792,9 @@
     "source_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
     "tagline": "AI gateway with routing, guardrails, observability",
     "url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -3117,7 +3810,9 @@
     "source_url": "https://docs.primeintellect.ai/sandboxes/overview",
     "tagline": "GPU compute, sandboxes and hosted training",
     "url": "https://www.primeintellect.ai/compute",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -3133,7 +3828,13 @@
     "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
     "tagline": "OpenAI general AI assistant",
     "url": "https://chatgpt.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3149,7 +3850,13 @@
     "source_url": "https://claude.com/pricing",
     "tagline": "Anthropic AI assistant for chat and work",
     "url": "https://claude.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3165,7 +3872,13 @@
     "source_url": "https://support.google.com/gemini/answer/16275805?hl=en",
     "tagline": "Google AI assistant",
     "url": "https://gemini.google.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3181,7 +3894,13 @@
     "source_url": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365",
     "tagline": "Microsoft AI companion in web, Windows and Edge",
     "url": "https://copilot.cloud.microsoft",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3197,7 +3916,13 @@
     "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416",
     "tagline": "AI answer engine with cited sources",
     "url": "https://www.perplexity.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3213,7 +3938,13 @@
     "source_url": "https://grok.com/help/account-and-billing/pricing",
     "tagline": "xAI assistant, bundled with X",
     "url": "https://grok.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3229,7 +3960,13 @@
     "source_url": "https://www.deepseek.com/en/news/deepseek-app/",
     "tagline": "DeepSeek free AI chat app",
     "url": "https://chat.deepseek.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3245,7 +3982,13 @@
     "source_url": "https://www.kimi.ai/membership/pricing",
     "tagline": "Moonshot AI long-context assistant and agent",
     "url": "https://www.kimi.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3261,7 +4004,13 @@
     "source_url": "https://qwen.ai/news/2025/04/29/qwen3.html",
     "tagline": "Alibaba Qwen AI assistant",
     "url": "https://chat.qwen.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3277,7 +4026,13 @@
     "source_url": "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs",
     "tagline": "Many AI bots and models in one app (Quora)",
     "url": "https://poe.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3293,7 +4048,13 @@
     "source_url": "https://support.character.ai/hc/en-us/articles/55388952900379--c-ai-lite-FAQ",
     "tagline": "Chat with AI characters",
     "url": "https://character.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3309,7 +4070,13 @@
     "source_url": "https://gamma.app/pricing",
     "tagline": "AI presentations, docs and websites",
     "url": "https://gamma.app",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3325,7 +4092,13 @@
     "source_url": "https://www.canva.com/en_gb/pricing/",
     "tagline": "Design platform with Magic Studio AI tools",
     "url": "https://www.canva.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3341,7 +4114,13 @@
     "source_url": "https://www.capcut.com/pricing",
     "tagline": "Video editor with AI creation tools",
     "url": "https://www.capcut.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3357,7 +4136,13 @@
     "source_url": "https://www.descript.com/pricing",
     "tagline": "Edit audio/video by editing text",
     "url": "https://www.descript.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3373,7 +4158,13 @@
     "source_url": "https://www.notion.com/en-gb/help/complimentary-ai-responses",
     "tagline": "AI inside Notion workspace",
     "url": "https://www.notion.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3389,7 +4180,13 @@
     "source_url": "https://www.grammarly.com/plans",
     "tagline": "AI writing assistant",
     "url": "https://www.grammarly.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3405,7 +4202,13 @@
     "source_url": "https://quillbot.com/upgrade/mastercard",
     "tagline": "Paraphrasing and writing tools",
     "url": "https://quillbot.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3421,7 +4224,13 @@
     "source_url": "https://ai.meta.com/meta-ai/assistant/",
     "tagline": "Meta assistant in app and social apps",
     "url": "https://meta.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3437,7 +4246,13 @@
     "source_url": "https://hey.pi.ai/",
     "tagline": "Inflection personal conversational AI",
     "url": "https://hey.pi.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "app",
@@ -3453,7 +4268,13 @@
     "source_url": "https://support.you.com/kb/s/article/Changes-to-You-Chat-Subscriptions",
     "tagline": "AI search and agents (consumer chat)",
     "url": "https://you.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "access_type": "both",
@@ -3469,7 +4290,13 @@
     "source_url": "https://huggingface.co/spaces/huggingchat/chat-ui/discussions/764",
     "tagline": "Open-model chat by Hugging Face",
     "url": "https://huggingface.co/chat",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "chat",
+      "write",
+      "research"
+    ],
+    "specialty": "generalist"
   },
   {
     "id": "jasper",
@@ -3485,7 +4312,11 @@
     "url": "https://www.jasper.ai/pricing",
     "source_url": "https://www.jasper.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Trial requires a card and auto-charges unless cancelled. API is Business-only (custom)."
+    "notes": "Trial requires a card and auto-charges unless cancelled. API is Business-only (custom).",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "copy-ai",
@@ -3501,7 +4332,11 @@
     "url": "https://www.copy.ai/pricing",
     "source_url": "https://www.copy.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Workflow credits start on Growth at $1,000/month billed yearly. No advertised trial."
+    "notes": "Workflow credits start on Growth at $1,000/month billed yearly. No advertised trial.",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "writesonic",
@@ -3517,7 +4352,11 @@
     "url": "https://writesonic.com/pricing",
     "source_url": "https://writesonic.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Pivoted from copywriting to AI search tracking in 2026; a few free standalone tools need no login but are not the platform."
+    "notes": "Pivoted from copywriting to AI search tracking in 2026; a few free standalone tools need no login but are not the platform.",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "rytr",
@@ -3533,7 +4372,11 @@
     "url": "https://rytr.me/pricing",
     "source_url": "https://rytr.me/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain: Dec 2026 page dropped the $9 Lite plan and all character limits; cheapest paid shown is Personal $19/month or $15 billed yearly. No card required for Free per pricing page."
+    "notes": "Uncertain: Dec 2026 page dropped the $9 Lite plan and all character limits; cheapest paid shown is Personal $19/month or $15 billed yearly. No card required for Free per pricing page.",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "sudowrite",
@@ -3548,7 +4391,11 @@
     "expires": "trial (length unpublished)",
     "url": "https://www.sudowrite.com/pricing",
     "source_url": "https://www.sudowrite.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "lex",
@@ -3564,7 +4411,11 @@
     "url": "https://lex.page/pricing",
     "source_url": "https://www.aiignitions.com/lex-page-review",
     "verified_at": "2026-12-17",
-    "notes": "Last published Pro price was $24.99/month or $179.88/year, but nothing is buyable now."
+    "notes": "Last published Pro price was $24.99/month or $179.88/year, but nothing is buyable now.",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "textcortex",
@@ -3580,7 +4431,11 @@
     "url": "https://textcortex.com/pricing",
     "source_url": "https://textcortex.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Prices exclude VAT; included AI usage is capped at about half the monthly fee."
+    "notes": "Prices exclude VAT; included AI usage is capped at about half the monthly fee.",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "hyperwrite",
@@ -3596,7 +4451,11 @@
     "url": "https://www.hyperwriteai.com/pricing",
     "source_url": "https://www.hyperwriteai.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Premium ($19.99/month or $16 billed yearly) gives 250 AI messages/month."
+    "notes": "Premium ($19.99/month or $16 billed yearly) gives 250 AI messages/month.",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "anyword",
@@ -3611,7 +4470,11 @@
     "expires": "trial 7 days",
     "url": "https://anyword.com/pricing",
     "source_url": "https://anyword.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "wordtune",
@@ -3627,7 +4490,11 @@
     "url": "https://www.wordtune.com/pricing",
     "source_url": "https://www.wordtune.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Advanced is $13.99/month billed monthly; paid plans have a 3-day trial requiring payment details."
+    "notes": "Advanced is $13.99/month billed monthly; paid plans have a 3-day trial requiring payment details.",
+    "use_cases": [
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "pictory",
@@ -3643,7 +4510,11 @@
     "url": "https://pictory.ai/pricing/",
     "source_url": "https://pictory.ai/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Trial needs no credit card per Dec 2026 reads of the official page."
+    "notes": "Trial needs no credit card per Dec 2026 reads of the official page.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "invideo",
@@ -3659,7 +4530,11 @@
     "url": "https://invideo.io/pricing/",
     "source_url": "https://invideo.io/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain: Free is not listed on the pricing page (only in help/billing docs); Starter is $20/seat/month, shown at $10 billed yearly under a 50% promo. Plans differ by region."
+    "notes": "Uncertain: Free is not listed on the pricing page (only in help/billing docs); Starter is $20/seat/month, shown at $10 billed yearly under a 50% promo. Plans differ by region.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "fliki",
@@ -3675,7 +4550,11 @@
     "url": "https://fliki.ai/pricing",
     "source_url": "https://fliki.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Standard is $28/month billed monthly (180 credits/month); API access is Premium-only."
+    "notes": "Standard is $28/month billed monthly (180 credits/month); API access is Premium-only.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "heygen",
@@ -3691,7 +4570,11 @@
     "url": "https://www.heygen.com/pricing",
     "source_url": "https://www.heygen.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Creator is $29/month billed monthly (600 credits). Free monthly API credits ended in Feb 2026."
+    "notes": "Creator is $29/month billed monthly (600 credits). Free monthly API credits ended in Feb 2026.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "synthesia",
@@ -3707,7 +4590,11 @@
     "url": "https://www.synthesia.io/pricing",
     "source_url": "https://www.synthesia.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Starter is $19/month billed monthly (1,250 credits/month)."
+    "notes": "Starter is $19/month billed monthly (1,250 credits/month).",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "d-id",
@@ -3723,7 +4610,11 @@
     "url": "https://www.d-id.com/pricing",
     "source_url": "https://www.d-id.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Lite is personal-use only; commercial licence starts on Pro at $29/month."
+    "notes": "Lite is personal-use only; commercial licence starts on Pro at $29/month.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "colossyan",
@@ -3739,7 +4630,11 @@
     "url": "https://www.colossyan.com/pricing",
     "source_url": "https://www.colossyan.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Professional is $89/month billed monthly."
+    "notes": "Professional is $89/month billed monthly.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "steve-ai",
@@ -3755,7 +4650,11 @@
     "url": "https://app.steve.ai/pricing",
     "source_url": "https://app.steve.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain: official pages conflict on free credits (5 video + 5 image vs 200-500 credits) and on paid prices ($10-$40 vs $19-$99 ladders); verify at checkout."
+    "notes": "Uncertain: official pages conflict on free credits (5 video + 5 image vs 200-500 credits) and on paid prices ($10-$40 vs $19-$99 ladders); verify at checkout.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "veed",
@@ -3771,7 +4670,11 @@
     "url": "https://www.veed.io/pricing",
     "source_url": "https://www.veed.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Creator is $25/editor/month billed monthly ($147/year). Prices vary by region/currency."
+    "notes": "Creator is $25/editor/month billed monthly ($147/year). Prices vary by region/currency.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "kapwing",
@@ -3787,7 +4690,11 @@
     "url": "https://www.kapwing.com/pricing",
     "source_url": "https://www.kapwing.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Pro is $24/member/month billed monthly (1,000 credits/month)."
+    "notes": "Pro is $24/member/month billed monthly (1,000 credits/month).",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "opus-clip",
@@ -3803,7 +4710,11 @@
     "url": "https://www.opus.pro/pricing",
     "source_url": "https://www.opus.pro/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Starter $15/month is monthly-billing only; Pro is $29/month or $14.50 billed yearly."
+    "notes": "Starter $15/month is monthly-billing only; Pro is $29/month or $14.50 billed yearly.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "wisecut",
@@ -3819,7 +4730,11 @@
     "url": "https://www.wisecut.ai/pricing",
     "source_url": "https://www.wisecut.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free allowance halved in 2026 (was 60 min/month). Editing-only Starter is $19/month; Starter+ with Autopilot is $29/month. One hands-on test saw a watermark despite the pricing page."
+    "notes": "Free allowance halved in 2026 (was 60 min/month). Editing-only Starter is $19/month; Starter+ with Autopilot is $29/month. One hands-on test saw a watermark despite the pricing page.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "submagic",
@@ -3835,7 +4750,11 @@
     "url": "https://www.submagic.co/pricing",
     "source_url": "https://www.submagic.co/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Starter is $19/member/month billed monthly (45 credits/month). Treat free as a trial until the credit cycle is confirmed in-product."
+    "notes": "Starter is $19/member/month billed monthly (45 credits/month). Treat free as a trial until the credit cycle is confirmed in-product.",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "captions",
@@ -3851,7 +4770,11 @@
     "url": "https://captions.ai/pricing",
     "source_url": "https://captions.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Basic ($9.99/month, 200 credits/month) is sold in-app only; pricing page shows Max from $29.99/month (iOS prices)."
+    "notes": "Basic ($9.99/month, 200 credits/month) is sold in-app only; pricing page shows Max from $29.99/month (iOS prices).",
+    "use_cases": [
+      "video"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "mubert",
@@ -3867,7 +4790,12 @@
     "url": "https://mubert.com/render/pricing",
     "source_url": "https://mubert.com/render/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Creator is non-commercial; commercial use starts on Pro at $39/month. API is priced separately."
+    "notes": "Creator is non-commercial; commercial use starts on Pro at $39/month. API is priced separately.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "soundraw",
@@ -3883,7 +4811,12 @@
     "url": "https://soundraw.io/pricing",
     "source_url": "https://soundraw.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain pricing: Dec 2026 reads conflict (Creator $9.99/month vs $16.99/month, $11.04 on annual plan) by region/promo; downloads need a paid plan."
+    "notes": "Uncertain pricing: Dec 2026 reads conflict (Creator $9.99/month vs $16.99/month, $11.04 on annual plan) by region/promo; downloads need a paid plan.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "aiva",
@@ -3899,7 +4832,12 @@
     "url": "https://www.aiva.ai/pricing",
     "source_url": "https://www.aiva.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Prices in euros plus VAT; Standard €15/month billed monthly, Pro €49/month (full copyright)."
+    "notes": "Prices in euros plus VAT; Standard €15/month billed monthly, Pro €49/month (full copyright).",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "beatoven",
@@ -3915,7 +4853,12 @@
     "url": "https://beatoven.ai/pricing",
     "source_url": "https://beatoven.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Creator $10/month or $100/year includes 30 download minutes/month; pay-as-you-go minutes from $3/min."
+    "notes": "Creator $10/month or $100/year includes 30 download minutes/month; pay-as-you-go minutes from $3/min.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "lalal-ai",
@@ -3931,7 +4874,12 @@
     "url": "https://www.lalal.ai/pricing",
     "source_url": "https://www.lalal.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Lite is $9.99/month billed monthly (90 Fast Queue minutes/month plus unlimited Relaxed Queue); API access is Pro-only."
+    "notes": "Lite is $9.99/month billed monthly (90 Fast Queue minutes/month plus unlimited Relaxed Queue); API access is Pro-only.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "krisp",
@@ -3947,7 +4895,12 @@
     "url": "https://krisp.ai/pricing",
     "source_url": "https://krisp.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Developer API Starter has no monthly fee and $30 free credits valid 12 months."
+    "notes": "Developer API Starter has no monthly fee and $30 free credits valid 12 months.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "adobe-podcast",
@@ -3963,7 +4916,12 @@
     "url": "https://podcast.adobe.com/en/plans",
     "source_url": "https://podcast.adobe.com/en/plans",
     "verified_at": "2026-12-17",
-    "notes": "Standalone Premium ended 30 Aug 2026; Premium now comes with Adobe Firefly Pro at $19.99/month."
+    "notes": "Standalone Premium ended 30 Aug 2026; Premium now comes with Adobe Firefly Pro at $19.99/month.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "riverside",
@@ -3979,7 +4937,12 @@
     "url": "https://riverside.com/pricing",
     "source_url": "https://riverside.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain/conflicting: legacy riverside.fm page and hidden pricing-page code still mention a $0 tier, and monthly Pro reads conflict ($29 vs $35); current pricing page lists no free plan."
+    "notes": "Uncertain/conflicting: legacy riverside.fm page and hidden pricing-page code still mention a $0 tier, and monthly Pro reads conflict ($29 vs $35); current pricing page lists no free plan.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "playht",
@@ -3995,7 +4958,12 @@
     "url": "https://play.ht/pricing",
     "source_url": "https://play.ht/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Creator is $39/month billed monthly (250,000 characters/month, commercial licence, API access)."
+    "notes": "Creator is $39/month billed monthly (250,000 characters/month, commercial licence, API access).",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "resemble-ai",
@@ -4011,7 +4979,12 @@
     "url": "https://www.resemble.ai/pricing",
     "source_url": "https://www.resemble.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Cheapest subscription is Team at $350/month or $280 billed yearly. Prepaid Flex credits never expire."
+    "notes": "Cheapest subscription is Team at $350/month or $280 billed yearly. Prepaid Flex credits never expire.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "murf",
@@ -4027,7 +5000,12 @@
     "url": "https://murf.ai/pricing",
     "source_url": "https://murf.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Creator is $29/month billed monthly (24 voice hours/year on yearly billing). API from $0.01/1,000 characters."
+    "notes": "Creator is $29/month billed monthly (24 voice hours/year on yearly billing). API from $0.01/1,000 characters.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "speechify",
@@ -4043,7 +5021,12 @@
     "url": "https://speechify.com/pricing",
     "source_url": "https://speechify.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Premium reader is $29/month billed monthly. API paid plans from $10/month; Simba 3.5 free allowance drops to 250K characters."
+    "notes": "Premium reader is $29/month billed monthly. API paid plans from $10/month; Simba 3.5 free allowance drops to 250K characters.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "naturalreader",
@@ -4059,7 +5042,12 @@
     "url": "https://www.naturalreaders.com/webapp.html",
     "source_url": "https://www.naturalreaders.com/webapp.html",
     "verified_at": "2026-12-17",
-    "notes": "Lite is $13.90/month billed monthly; personal plans are private-listening only, commercial use needs the separate Commercial plans from $198/year."
+    "notes": "Lite is $13.90/month billed monthly; personal plans are private-listening only, commercial use needs the separate Commercial plans from $198/year.",
+    "use_cases": [
+      "music",
+      "voice"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "tome",
@@ -4075,7 +5063,12 @@
     "url": "https://tome.app/pricing",
     "source_url": "https://theproofdesk.com/tome-app-review",
     "verified_at": "2026-12-17",
-    "notes": "Founders moved to Lightfield (AI CRM). Beware unrelated tomeapp.ai using the name."
+    "notes": "Founders moved to Lightfield (AI CRM). Beware unrelated tomeapp.ai using the name.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "beautiful-ai",
@@ -4091,7 +5084,12 @@
     "url": "https://www.beautiful.ai/pricing",
     "source_url": "https://www.beautiful.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "One-off month of Pro is $45."
+    "notes": "One-off month of Pro is $45.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "slidesai",
@@ -4107,7 +5105,12 @@
     "url": "https://www.slidesai.io/pricing",
     "source_url": "https://www.slidesai.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Pro is $12/user/month billed monthly (2,500 credits/month). Moved from presentation counts to credits in late 2026."
+    "notes": "Pro is $12/user/month billed monthly (2,500 credits/month). Moved from presentation counts to credits in late 2026.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "pitch",
@@ -4123,7 +5126,12 @@
     "url": "https://pitch.com/pricing",
     "source_url": "https://pitch.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Plus is $15/seat/month billed monthly and single-member only; API starts on Business. Free AI credits were raised from 100 to 500 in Nov 2026."
+    "notes": "Plus is $15/seat/month billed monthly and single-member only; API starts on Business. Free AI credits were raised from 100 to 500 in Nov 2026.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "prezi",
@@ -4139,7 +5147,12 @@
     "url": "https://prezi.com/pricing",
     "source_url": "https://prezi.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Standard $9/month billed annually (500 AI credits/month); unlimited AI from Plus at $24/month billed annually. Prices rose in Nov 2026."
+    "notes": "Standard $9/month billed annually (500 AI credits/month); unlimited AI from Plus at $24/month billed annually. Prices rose in Nov 2026.",
+    "use_cases": [
+      "presentations",
+      "design"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4155,7 +5168,12 @@
     "source_url": "https://www.kittl.com/pricing",
     "tagline": "AI design tool for logos, merch and social graphics",
     "url": "https://www.kittl.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4171,7 +5189,12 @@
     "source_url": "https://looka.com/pricing",
     "tagline": "AI logo maker and brand kit generator",
     "url": "https://looka.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4187,7 +5210,12 @@
     "source_url": "https://designs.ai/en/pricing?annual=true",
     "tagline": "AI logo, video, copy and design suite",
     "url": "https://designs.ai/en/pricing?annual=true",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4203,7 +5231,12 @@
     "source_url": "https://www.khroma.co",
     "tagline": "AI color palette generator trained on your picks",
     "url": "https://www.khroma.co",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4219,7 +5252,12 @@
     "source_url": "https://uizard.io/pricing",
     "tagline": "AI UI design and wireframing tool",
     "url": "https://uizard.io/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4235,7 +5273,12 @@
     "source_url": "https://stitch.google.com",
     "tagline": "Google Labs AI UI design generator",
     "url": "https://stitch.google.com",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4251,7 +5294,12 @@
     "source_url": "https://www.visily.ai/pricing",
     "tagline": "AI wireframing and UI design tool (shut down)",
     "url": "https://www.visily.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4267,7 +5315,12 @@
     "source_url": "https://www.relume.ai/pricing",
     "tagline": "AI sitemap, wireframe and website builder",
     "url": "https://www.relume.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4283,7 +5336,12 @@
     "source_url": "https://www.framer.com/pricing",
     "tagline": "AI website builder and publishing platform",
     "url": "https://www.framer.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4298,7 +5356,12 @@
     "source_url": "https://webflow.com/pricing",
     "tagline": "Visual website builder with Webflow AI",
     "url": "https://webflow.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4313,7 +5376,12 @@
     "source_url": "https://durable.com/pricing",
     "tagline": "AI website builder for small businesses",
     "url": "https://durable.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4329,7 +5397,12 @@
     "source_url": "https://10web.io/pricing",
     "tagline": "AI WordPress website builder and hosting",
     "url": "https://10web.io/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4345,7 +5418,12 @@
     "source_url": "https://www.hostinger.com/horizons-ai",
     "tagline": "Hostinger Horizons AI website/app builder",
     "url": "https://www.hostinger.com/horizons-ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -4361,7 +5439,11 @@
     "source_url": "https://www.photoroom.com/pricing",
     "tagline": "AI product photo editor and background remover",
     "url": "https://www.photoroom.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -4377,7 +5459,11 @@
     "source_url": "https://www.pixelcut.ai/pricing",
     "tagline": "AI photo editor for product images",
     "url": "https://www.pixelcut.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -4393,7 +5479,11 @@
     "source_url": "https://clipdrop.co/pricing",
     "tagline": "AI image editing tools by Jasper",
     "url": "https://clipdrop.co/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4409,7 +5499,11 @@
     "source_url": "https://www.fotor.com/pricing",
     "tagline": "AI photo editor and design tool",
     "url": "https://www.fotor.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4425,7 +5519,11 @@
     "source_url": "https://picsart.com/pricing",
     "tagline": "Photo/video editor with AI tools",
     "url": "https://picsart.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4441,7 +5539,11 @@
     "source_url": "https://www.adobe.com/products/firefly/plans.html",
     "tagline": "Adobe generative AI for image, video and audio",
     "url": "https://www.adobe.com/products/firefly/plans.html",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4457,7 +5559,11 @@
     "source_url": "https://www.bing.com/create",
     "tagline": "Microsoft free AI image generator",
     "url": "https://www.bing.com/create",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4473,7 +5579,11 @@
     "source_url": "https://creator.nightcafe.studio/pricing",
     "tagline": "AI art generator with daily free credits",
     "url": "https://creator.nightcafe.studio/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4489,7 +5599,11 @@
     "source_url": "https://www.craiyon.com/pricing",
     "tagline": "Free AI image generator (formerly DALL-E mini)",
     "url": "https://www.craiyon.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4505,7 +5619,11 @@
     "source_url": "https://remini.ai",
     "tagline": "AI photo enhancer app",
     "url": "https://remini.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4521,7 +5639,11 @@
     "source_url": "https://lensa.app",
     "tagline": "AI photo editor and Magic Avatars app",
     "url": "https://lensa.app",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4536,7 +5658,11 @@
     "source_url": "https://www.artbreeder.com/pricing",
     "tagline": "Collaborative AI image mixing and breeding",
     "url": "https://www.artbreeder.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4552,7 +5678,12 @@
     "source_url": "https://surfer.ai/pricing",
     "tagline": "SEO content optimization platform",
     "url": "https://surfer.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4568,7 +5699,12 @@
     "source_url": "https://www.semrush.com/prices",
     "tagline": "SEO and AI visibility marketing platform",
     "url": "https://www.semrush.com/prices",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4584,7 +5720,12 @@
     "source_url": "https://ahrefs.com/free",
     "tagline": "SEO toolset with free Webmaster Tools",
     "url": "https://ahrefs.com/free",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4600,7 +5741,12 @@
     "source_url": "https://www.adcreative.ai",
     "tagline": "AI ad creative generator",
     "url": "https://www.adcreative.ai",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4616,7 +5762,12 @@
     "source_url": "https://predis.ai/pricing",
     "tagline": "AI social media post generator",
     "url": "https://predis.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -4631,7 +5782,12 @@
     "source_url": "https://buffer.com/pricing",
     "tagline": "Social media scheduling with AI Assistant",
     "url": "https://buffer.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4647,7 +5803,12 @@
     "source_url": "https://www.hootsuite.com/plans",
     "tagline": "Social media management platform",
     "url": "https://www.hootsuite.com/plans",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4663,7 +5824,12 @@
     "source_url": "https://later.com/pricing",
     "tagline": "Social media scheduling and link-in-bio tool",
     "url": "https://later.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4679,7 +5845,12 @@
     "source_url": "https://metricool.com/pricing",
     "tagline": "Social media scheduling and analytics by brand",
     "url": "https://metricool.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -4695,7 +5866,12 @@
     "source_url": "https://www.frase.io/pricing",
     "tagline": "SEO and AI-search content platform",
     "url": "https://www.frase.io/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4711,7 +5887,12 @@
     "source_url": "https://www.shopify.com/pricing",
     "tagline": "Commerce platform with Sidekick AI assistant",
     "url": "https://www.shopify.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "ecommerce",
+      "marketing"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4726,7 +5907,12 @@
     "source_url": "https://www.wix.com/website-builder",
     "tagline": "AI website builder with ecommerce plans",
     "url": "https://www.wix.com/website-builder",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "ecommerce",
+      "marketing"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4741,7 +5927,12 @@
     "source_url": "https://www.squarespace.com/pricing",
     "tagline": "Website and store builder with built-in AI tools",
     "url": "https://www.squarespace.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "ecommerce",
+      "marketing"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4757,7 +5948,12 @@
     "source_url": "https://copymonkey.ai/pricing",
     "tagline": "AI Amazon listing and product description generator",
     "url": "https://copymonkey.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "ecommerce",
+      "marketing"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "both",
@@ -4773,7 +5969,12 @@
     "source_url": "https://describely.com/pricing",
     "tagline": "AI product descriptions and catalog content",
     "url": "https://describely.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "ecommerce",
+      "marketing"
+    ],
+    "specialty": "specialist"
   },
   {
     "access_type": "app",
@@ -4789,7 +5990,12 @@
     "source_url": "https://hypotenuse.ai/pricing",
     "tagline": "AI product content and PIM platform",
     "url": "https://hypotenuse.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "ecommerce",
+      "marketing"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "fathom",
@@ -4804,7 +6010,12 @@
     "expires": "never",
     "url": "https://www.fathom.ai/pricing",
     "source_url": "https://www.fathom.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "tldv",
@@ -4820,7 +6031,12 @@
     "url": "https://tldv.io/pricing",
     "source_url": "https://tldv.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Lifetime caps on AI notes/queries are the main catch."
+    "notes": "Lifetime caps on AI notes/queries are the main catch.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "granola",
@@ -4836,7 +6052,12 @@
     "url": "https://www.granola.ai/pricing",
     "source_url": "https://www.granola.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "API access is Business and above."
+    "notes": "API access is Business and above.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "mem",
@@ -4852,7 +6073,12 @@
     "url": "https://get.mem.ai/pricing",
     "source_url": "https://get.mem.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Existing users can read/export notes until shutdown."
+    "notes": "Existing users can read/export notes until shutdown.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "motion",
@@ -4868,7 +6094,12 @@
     "url": "https://www.usemotion.com/pricing",
     "source_url": "https://www.usemotion.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Current Dec 2026 pricing/trial card terms could not be confirmed on a live official pricing page; treat price as uncertain."
+    "notes": "Current Dec 2026 pricing/trial card terms could not be confirmed on a live official pricing page; treat price as uncertain.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "reclaim-ai",
@@ -4883,7 +6114,12 @@
     "expires": "never",
     "url": "https://reclaim.ai/pricing",
     "source_url": "https://reclaim.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "sunsama",
@@ -4898,7 +6134,12 @@
     "expires": "trial 14 days",
     "url": "https://www.sunsama.com/pricing",
     "source_url": "https://www.sunsama.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "todoist-ai",
@@ -4913,7 +6154,12 @@
     "expires": "never",
     "url": "https://todoist.com/pricing",
     "source_url": "https://todoist.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "clickup-ai",
@@ -4929,7 +6175,12 @@
     "url": "https://clickup.com/pricing",
     "source_url": "https://clickup.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free plan exists but AI is paid-only."
+    "notes": "Free plan exists but AI is paid-only.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "asana-ai",
@@ -4945,7 +6196,12 @@
     "url": "https://asana.com/pricing",
     "source_url": "https://asana.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "AI Teammates/Studio credits start on paid plans."
+    "notes": "AI Teammates/Studio credits start on paid plans.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "monday-ai",
@@ -4961,7 +6217,12 @@
     "url": "https://monday.com/pricing",
     "source_url": "https://monday.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Since 2026-05-06 new paid customers must also buy a minimum monthly AI credit bucket."
+    "notes": "Since 2026-05-06 new paid customers must also buy a minimum monthly AI credit bucket.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "rows",
@@ -4977,7 +6238,12 @@
     "url": "https://rows.com/pricing",
     "source_url": "https://rows.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Status uncertain: Rows joined Superhuman in 2026 with a reported possible sunset, yet pricing remained live in Dec 2026."
+    "notes": "Status uncertain: Rows joined Superhuman in 2026 with a reported possible sunset, yet pricing remained live in Dec 2026.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "julius-ai",
@@ -4992,7 +6258,12 @@
     "expires": "never",
     "url": "https://julius.ai/pricing",
     "source_url": "https://julius.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "hex",
@@ -5008,7 +6279,12 @@
     "url": "https://hex.tech/pricing",
     "source_url": "https://hex.tech/pricing",
     "verified_at": "2026-12-17",
-    "notes": "14-day Team trial needs no card and drops to Community."
+    "notes": "14-day Team trial needs no card and drops to Community.",
+    "use_cases": [
+      "productivity",
+      "meetings"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "lindy",
@@ -5024,7 +6300,12 @@
     "url": "https://www.lindy.ai/pricing",
     "source_url": "https://www.lindy.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Paid entry changed during Dec 2026 ($29.99-$49.99/active user/mo reported); one tested review said signup asked for a card despite pricing page saying none."
+    "notes": "Paid entry changed during Dec 2026 ($29.99-$49.99/active user/mo reported); one tested review said signup asked for a card despite pricing page saying none.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "relevance-ai",
@@ -5040,7 +6321,12 @@
     "url": "https://relevanceai.com/docs/get-started/pricing",
     "source_url": "https://relevanceai.com/docs/get-started/pricing",
     "verified_at": "2026-12-17",
-    "notes": "2026 cut: free plan removed entirely."
+    "notes": "2026 cut: free plan removed entirely.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "manus",
@@ -5056,7 +6342,12 @@
     "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
     "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
     "verified_at": "2026-12-17",
-    "notes": "Daily refresh credits may be limited to Manus 2.0 Lite."
+    "notes": "Daily refresh credits may be limited to Manus 2.0 Lite.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "genspark",
@@ -5072,7 +6363,12 @@
     "url": "https://jpw.genspark.ai/helpcenter/membership-plans",
     "source_url": "https://jpw.genspark.ai/helpcenter/membership-plans",
     "verified_at": "2026-12-17",
-    "notes": "'100/day' is not indefinite; lifetime cap amount is unpublished."
+    "notes": "'100/day' is not indefinite; lifetime cap amount is unpublished.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "crewai",
@@ -5087,7 +6383,12 @@
     "expires": "never",
     "url": "https://crewai.com/pricing",
     "source_url": "https://crewai.com/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "autogpt",
@@ -5103,7 +6404,12 @@
     "url": "https://agpt.co/pricing",
     "source_url": "https://agpt.co/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Marked no-free for the hosted product; self-hosting is the free route."
+    "notes": "Marked no-free for the hosted product; self-hosting is the free route.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "agentgpt",
@@ -5119,7 +6425,12 @@
     "url": "https://agentgpt.reworkd.ai/plan",
     "source_url": "https://agentgpt.reworkd.ai/plan",
     "verified_at": "2026-12-17",
-    "notes": "Frozen/legacy: GitHub repo archived 2026-01-28, development stopped in 2025; hosted plans still listed in late 2026."
+    "notes": "Frozen/legacy: GitHub repo archived 2026-01-28, development stopped in 2025; hosted plans still listed in late 2026.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "bardeen",
@@ -5135,7 +6446,12 @@
     "url": "https://www.bardeen.ai/pricing",
     "source_url": "https://www.bardeen.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Paid entry conflicting in Dec 2026 sources ($10/mo vs $99/mo Starter); verify before relying."
+    "notes": "Paid entry conflicting in Dec 2026 sources ($10/mo vs $99/mo Starter); verify before relying.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "axiom-ai-browser",
@@ -5151,7 +6467,12 @@
     "url": "https://axiom.ai/pricing/",
     "source_url": "https://axiom.ai/docs/faq/subscriptions-and-accounts/",
     "verified_at": "2026-12-17",
-    "notes": "Some official pages still say 90 minutes free runtime and pricing metadata implied $15 entry; 2h/$29 are the FAQ/infra figures."
+    "notes": "Some official pages still say 90 minutes free runtime and pricing metadata implied $15 entry; 2h/$29 are the FAQ/infra figures.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "gumloop",
@@ -5167,7 +6488,12 @@
     "url": "https://www.gumloop.com/pricing",
     "source_url": "https://www.gumloop.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "2026 cut: 5,000-credit/month free plan removed in late July 2026."
+    "notes": "2026 cut: 5,000-credit/month free plan removed in late July 2026.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "relay-app",
@@ -5183,7 +6509,12 @@
     "url": "https://relay.app",
     "source_url": "https://relay.app",
     "verified_at": "2026-12-17",
-    "notes": "Former free plan was 200 steps + 500 AI credits/month; many Dec 2026 listings still wrongly show it active."
+    "notes": "Former free plan was 200 steps + 500 AI credits/month; many Dec 2026 listings still wrongly show it active.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "n8n-ai",
@@ -5198,7 +6529,12 @@
     "expires": "never (self-hosted)",
     "url": "https://n8n.io/pricing",
     "source_url": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "ifttt-ai",
@@ -5214,7 +6550,12 @@
     "url": "https://ifttt.ai/plans",
     "source_url": "https://ifttt.ai/plans",
     "verified_at": "2026-12-17",
-    "notes": "Oct 2026 change: Applet caps removed on all plans, replaced by monthly credits; Starter was $2.99 in Nov listings."
+    "notes": "Oct 2026 change: Applet caps removed on all plans, replaced by monthly credits; Starter was $2.99 in Nov listings.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "intercom-fin",
@@ -5230,7 +6571,12 @@
     "url": "https://www.intercom.com/pricing",
     "source_url": "https://www.intercom.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Fin can run on external helpdesks at $0.99/outcome with a minimum monthly commitment."
+    "notes": "Fin can run on external helpdesks at $0.99/outcome with a minimum monthly commitment.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "zendesk-ai",
@@ -5246,7 +6592,12 @@
     "url": "https://www.zendesk.com/pricing",
     "source_url": "https://www.zendesk.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Cheapest entry with included AI resolutions is Suite Team ($55/agent/mo annually per Dec 2026 comparison); verify exact bundle."
+    "notes": "Cheapest entry with included AI resolutions is Suite Team ($55/agent/mo annually per Dec 2026 comparison); verify exact bundle.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "tidio-lyro",
@@ -5262,7 +6613,12 @@
     "url": "https://www.tidio.com/pricing/",
     "source_url": "https://www.tidio.com/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Free Lyro quota is one-time, not monthly."
+    "notes": "Free Lyro quota is one-time, not monthly.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "crisp-ai",
@@ -5278,7 +6634,12 @@
     "url": "https://help.crisp.chat/en/article/how-does-hugo-ai-pricing-and-billing-works-h78hkv/",
     "source_url": "https://help.crisp.chat/en/article/how-does-hugo-ai-pricing-and-billing-works-h78hkv/",
     "verified_at": "2026-12-17",
-    "notes": "14-day all-features trial, no card. AI agent credits start on Mini."
+    "notes": "14-day all-features trial, no card. AI agent credits start on Mini.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "drift-salesloft",
@@ -5294,7 +6655,12 @@
     "url": "https://www.drift.com",
     "source_url": "https://www.drift.com",
     "verified_at": "2026-12-17",
-    "notes": "Gradual sunset announced Mar 2026; a 2027-01-31 retirement date is reported but not fully verified. Historical $2,500/mo pricing is not current."
+    "notes": "Gradual sunset announced Mar 2026; a 2027-01-31 retirement date is reported but not fully verified. Historical $2,500/mo pricing is not current.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "chatbase",
@@ -5310,7 +6676,12 @@
     "url": "https://www.chatbase.com/pricing",
     "source_url": "https://www.chatbase.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "2026 cut: former free plan (50 message credits/mo) removed."
+    "notes": "2026 cut: former free plan (50 message credits/mo) removed.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "sitegpt",
@@ -5325,7 +6696,12 @@
     "expires": "trial 7 days",
     "url": "https://sitegpt.ai/pricing",
     "source_url": "https://b-cdn.sitegpt.ai/pricing",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "customgpt",
@@ -5340,7 +6716,12 @@
     "expires": "trial 7 days",
     "url": "https://customgpt.ai/customgpt-pricing-explained/",
     "source_url": "https://customgpt.ai/faq/",
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-17",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "voiceflow",
@@ -5356,7 +6737,12 @@
     "url": "https://www.voiceflow.com/pricing",
     "source_url": "https://www.voiceflow.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Public page: agencies trial / businesses request pricing. Free grant size conflicts across Dec 2026 checks."
+    "notes": "Public page: agencies trial / businesses request pricing. Free grant size conflicts across Dec 2026 checks.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "botpress",
@@ -5372,7 +6758,12 @@
     "url": "https://botpress.com/pricing",
     "source_url": "https://botpress.com/blog/pricing-update-may-2026",
     "verified_at": "2026-12-17",
-    "notes": "May 2026 pricing bundles AI spend into plans for new workspaces."
+    "notes": "May 2026 pricing bundles AI spend into plans for new workspaces.",
+    "use_cases": [
+      "support",
+      "chat"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "polymer-search",
@@ -5388,7 +6779,11 @@
     "url": "https://polymersearch.com/pricing",
     "source_url": "https://polymersearch.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Conflicting Nov 2026 listing claims a new per-user free plan; most Dec 2026 checks of the pricing page show trial-only."
+    "notes": "Conflicting Nov 2026 listing claims a new per-user free plan; most Dec 2026 checks of the pricing page show trial-only.",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "akkio",
@@ -5404,7 +6799,11 @@
     "url": "https://www.akkio.com/app-terms",
     "source_url": "https://www.akkio.com/app-terms",
     "verified_at": "2026-12-17",
-    "notes": "Free-tier limits are qualitative only in official terms; verify in-app."
+    "notes": "Free-tier limits are qualitative only in official terms; verify in-app.",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "obviously-ai",
@@ -5420,7 +6819,11 @@
     "url": "https://zams.com/pricing",
     "source_url": "https://zams.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "obviously.ai is an archive of the pre-2026 product; old free/ML plans are no longer sold."
+    "notes": "obviously.ai is an archive of the pre-2026 product; old free/ML plans are no longer sold.",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "monkeylearn",
@@ -5436,7 +6839,11 @@
     "url": "https://monkeylearn.com/pricing",
     "source_url": "https://monkeylearn.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain: some Nov-Dec 2026 sources say trial-only and one reported the website redirecting on 2026-12-13; free quota also reported as 500-1,000 elsewhere."
+    "notes": "Uncertain: some Nov-Dec 2026 sources say trial-only and one reported the website redirecting on 2026-12-13; free quota also reported as 500-1,000 elsewhere.",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "levity",
@@ -5452,7 +6859,11 @@
     "url": "https://levity.ai/en/faq",
     "source_url": "https://levity.ai/en/faq",
     "verified_at": "2026-12-17",
-    "notes": "No public self-serve pricing (official llms.txt, updated 2026-12-14)."
+    "notes": "No public self-serve pricing (official llms.txt, updated 2026-12-14).",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "datarobot",
@@ -5468,7 +6879,11 @@
     "url": "https://www.datarobot.com/trial/",
     "source_url": "https://docs.datarobot.com/11.1/en/get-started/troubleshooting/trial-faq",
     "verified_at": "2026-12-17",
-    "notes": "Marketing pages still say 30-day trial; official trial FAQ updated 2026-12-14 says 14 days."
+    "notes": "Marketing pages still say 30-day trial; official trial FAQ updated 2026-12-14 says 14 days.",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "h2o-ai",
@@ -5484,7 +6899,11 @@
     "url": "https://h2o.ai/pricing",
     "source_url": "https://h2o.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Late 2026: MOJO runtime, Hadoop, Kubernetes and Sparkling Water moved from open source to paid H2O-3 Secure."
+    "notes": "Late 2026: MOJO runtime, Hadoop, Kubernetes and Sparkling Water moved from open source to paid H2O-3 Secure.",
+    "use_cases": [
+      "data"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "khanmigo",
@@ -5500,7 +6919,11 @@
     "url": "https://www.khanmigo.ai/pricing",
     "source_url": "https://www.khanmigo.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Khan Academy lessons themselves remain free; paid Khanmigo US-only."
+    "notes": "Khan Academy lessons themselves remain free; paid Khanmigo US-only.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "duolingo",
@@ -5516,7 +6939,11 @@
     "url": "https://www.duolingo.com/",
     "source_url": "https://www.duolingo.com/",
     "verified_at": "2026-12-17",
-    "notes": "Duolingo Max sunset: new Max sales stopped Nov 2026, Video Call moving into Super."
+    "notes": "Duolingo Max sunset: new Max sales stopped Nov 2026, Video Call moving into Super.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "quizlet",
@@ -5532,7 +6959,11 @@
     "url": "https://quizlet.com/upgrade",
     "source_url": "https://quizlet.com/upgrade",
     "verified_at": "2026-12-17",
-    "notes": "7-day trial on annual Plus plans; app-store prices differ."
+    "notes": "7-day trial on annual Plus plans; app-store prices differ.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "photomath",
@@ -5548,7 +6979,11 @@
     "url": "https://photomath.com/",
     "source_url": "https://photomath.com/",
     "verified_at": "2026-12-17",
-    "notes": "Plus adds animated tutorials and deeper explanations."
+    "notes": "Plus adds animated tutorials and deeper explanations.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "wolfram-alpha",
@@ -5564,7 +6999,11 @@
     "url": "https://www.wolframalpha.com/pro/pricing",
     "source_url": "https://www.wolframalpha.com/pro/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Step-by-step, uploads and downloads are Pro."
+    "notes": "Step-by-step, uploads and downloads are Pro.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "symbolab",
@@ -5580,7 +7019,11 @@
     "url": "https://www.symbolab.com/",
     "source_url": "https://www.symbolab.com/",
     "verified_at": "2026-12-17",
-    "notes": "No public pricing page found; app-store weekly plans cost far more. Uncertain exact entry price."
+    "notes": "No public pricing page found; app-store weekly plans cost far more. Uncertain exact entry price.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "elicit",
@@ -5596,7 +7039,11 @@
     "url": "https://elicit.com/pricing",
     "source_url": "https://elicit.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Academic vs Industry pricing toggle."
+    "notes": "Academic vs Industry pricing toggle.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "consensus",
@@ -5612,7 +7059,11 @@
     "url": "https://consensus.app/pricing",
     "source_url": "https://consensus.app/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free includes limited API/MCP usage to try."
+    "notes": "Free includes limited API/MCP usage to try.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "semantic-scholar",
@@ -5628,7 +7079,11 @@
     "url": "https://www.semanticscholar.org/",
     "source_url": "https://www.semanticscholar.org/",
     "verified_at": "2026-12-17",
-    "notes": "No paid tier published."
+    "notes": "No paid tier published.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "researchrabbit",
@@ -5644,7 +7099,11 @@
     "url": "https://www.researchrabbit.ai/",
     "source_url": "https://www.researchrabbit.ai/",
     "verified_at": "2026-12-17",
-    "notes": "Acquired by Litmaps in 2025; some features moved behind RR+."
+    "notes": "Acquired by Litmaps in 2025; some features moved behind RR+.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "brainly",
@@ -5660,7 +7119,11 @@
     "url": "https://brainly.com/",
     "source_url": "https://brainly.com/",
     "verified_at": "2026-12-17",
-    "notes": "No public pricing page; prices from app stores."
+    "notes": "No public pricing page; prices from app stores.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "chegg",
@@ -5676,7 +7139,11 @@
     "url": "https://www.chegg.com/",
     "source_url": "https://www.chegg.com/",
     "verified_at": "2026-12-17",
-    "notes": "Expert Q&A service ended 18 Mar 2026; now solution library + AI help."
+    "notes": "Expert Q&A service ended 18 Mar 2026; now solution library + AI help.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "anki",
@@ -5692,7 +7159,11 @@
     "url": "https://apps.ankiweb.net/",
     "source_url": "https://apps.ankiweb.net/",
     "verified_at": "2026-12-17",
-    "notes": "Only paid piece is official iOS app."
+    "notes": "Only paid piece is official iOS app.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "brilliant",
@@ -5708,7 +7179,11 @@
     "url": "https://brilliant.org/subscribe/",
     "source_url": "https://brilliant.org/subscribe/",
     "verified_at": "2026-12-17",
-    "notes": "Holiday/regional pricing varies; trials occasional, annual-only."
+    "notes": "Holiday/regional pricing varies; trials occasional, annual-only.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "google-translate",
@@ -5724,7 +7199,11 @@
     "url": "https://translate.google.com/",
     "source_url": "https://translate.google.com/",
     "verified_at": "2026-12-17",
-    "notes": "Consumer app free; Cloud Translation API is a separate paid product."
+    "notes": "Consumer app free; Cloud Translation API is a separate paid product.",
+    "use_cases": [
+      "translate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "microsoft-translator",
@@ -5740,7 +7219,11 @@
     "url": "https://www.microsoft.com/en-us/translator",
     "source_url": "https://www.microsoft.com/en-us/translator",
     "verified_at": "2026-12-17",
-    "notes": "Azure AI Translator API is separate paid usage."
+    "notes": "Azure AI Translator API is separate paid usage.",
+    "use_cases": [
+      "translate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "lingvanex",
@@ -5756,7 +7239,11 @@
     "url": "https://lingvanex.com/",
     "source_url": "https://lingvanex.com/",
     "verified_at": "2026-12-17",
-    "notes": "Paid price reports vary by platform ($5.99-$6.99/month); uncertain, confirm in app."
+    "notes": "Paid price reports vary by platform ($5.99-$6.99/month); uncertain, confirm in app.",
+    "use_cases": [
+      "translate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "yandex-translate",
@@ -5772,7 +7259,11 @@
     "url": "https://translate.yandex.com/",
     "source_url": "https://translate.yandex.com/",
     "verified_at": "2026-12-17",
-    "notes": "Paid API access for developers is separate."
+    "notes": "Paid API access for developers is separate.",
+    "use_cases": [
+      "translate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "papago",
@@ -5788,7 +7279,11 @@
     "url": "https://papago.naver.com/",
     "source_url": "https://papago.naver.com/",
     "verified_at": "2026-12-17",
-    "notes": "App listed free with no in-app purchases in reports."
+    "notes": "App listed free with no in-app purchases in reports.",
+    "use_cases": [
+      "translate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "teal",
@@ -5804,7 +7299,12 @@
     "url": "https://www.tealhq.com/pricing",
     "source_url": "https://www.tealhq.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "AI credits on free are a one-time set, not monthly."
+    "notes": "AI credits on free are a one-time set, not monthly.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "kickresume",
@@ -5820,7 +7320,12 @@
     "url": "https://www.kickresume.com/en/pricing/",
     "source_url": "https://www.kickresume.com/en/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "Students/teachers may claim free Premium via verification programs."
+    "notes": "Students/teachers may claim free Premium via verification programs.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "rezi",
@@ -5836,7 +7341,12 @@
     "url": "https://www.rezi.ai/pricing",
     "source_url": "https://www.rezi.ai/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Lifetime plan is one-time."
+    "notes": "Lifetime plan is one-time.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "jobscan",
@@ -5852,7 +7362,12 @@
     "url": "https://www.jobscan.co/pricing",
     "source_url": "https://www.jobscan.co/pricing",
     "verified_at": "2026-12-17",
-    "notes": "7-day trial only on quarterly plan, card required for trial."
+    "notes": "7-day trial only on quarterly plan, card required for trial.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "resume-io",
@@ -5868,7 +7383,12 @@
     "url": "https://resume.io/pricing",
     "source_url": "https://resume.io/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Trial requires card and auto-renews every 4 weeks."
+    "notes": "Trial requires card and auto-renews every 4 weeks.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "enhancv",
@@ -5884,7 +7404,12 @@
     "url": "https://enhancv.com/pricing/",
     "source_url": "https://enhancv.com/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "No card required for 7-day free plan per reports."
+    "notes": "No card required for 7-day free plan per reports.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "ramp",
@@ -5900,7 +7425,11 @@
     "url": "https://ramp.com/pricing",
     "source_url": "https://ramp.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Plus has 30-day trial; business eligibility applies."
+    "notes": "Plus has 30-day trial; business eligibility applies.",
+    "use_cases": [
+      "finance"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "quickbooks-online",
@@ -5916,7 +7445,11 @@
     "url": "https://quickbooks.intuit.com/pricing/",
     "source_url": "https://quickbooks.intuit.com/pricing/",
     "verified_at": "2026-12-17",
-    "notes": "30-day trial of paid plans also offered; promos vary."
+    "notes": "30-day trial of paid plans also offered; promos vary.",
+    "use_cases": [
+      "finance"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "xero",
@@ -5932,7 +7465,11 @@
     "url": "https://www.xero.com/us/pricing-plans/",
     "source_url": "https://www.xero.com/us/pricing-plans/",
     "verified_at": "2026-12-17",
-    "notes": "Unlimited users per organisation; Early caps 20 invoices/5 bills monthly."
+    "notes": "Unlimited users per organisation; Early caps 20 invoices/5 bills monthly.",
+    "use_cases": [
+      "finance"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "digits",
@@ -5948,7 +7485,11 @@
     "url": "https://digits.com/pricing",
     "source_url": "https://digits.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Free Firm Books for partner firms reported; not a general free tier. Uncertain."
+    "notes": "Free Firm Books for partner firms reported; not a general free tier. Uncertain.",
+    "use_cases": [
+      "finance"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "pilot",
@@ -5964,7 +7505,11 @@
     "url": "https://pilot.com/pricing",
     "source_url": "https://pilot.com/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Price rises with monthly expenses."
+    "notes": "Price rises with monthly expenses.",
+    "use_cases": [
+      "finance"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "fitbod",
@@ -5980,7 +7525,11 @@
     "url": "https://fitbod.me/",
     "source_url": "https://fitbod.me/",
     "verified_at": "2026-12-17",
-    "notes": "Older/app-store prices $12.99/$79.99 still listed in places; price rose in 2026."
+    "notes": "Older/app-store prices $12.99/$79.99 still listed in places; price rose in 2026.",
+    "use_cases": [
+      "health"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "freeletics",
@@ -5996,7 +7545,11 @@
     "url": "https://www.freeletics.com/",
     "source_url": "https://www.freeletics.com/",
     "verified_at": "2026-12-17",
-    "notes": "Coach sold in 3/6/12-month terms; price varies by region, not confirmed."
+    "notes": "Coach sold in 3/6/12-month terms; price varies by region, not confirmed.",
+    "use_cases": [
+      "health"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "wysa",
@@ -6012,7 +7565,11 @@
     "url": "https://www.wysa.com/",
     "source_url": "https://www.wysa.com/",
     "verified_at": "2026-12-17",
-    "notes": "Free-tier facts only; human coaching sold separately."
+    "notes": "Free-tier facts only; human coaching sold separately.",
+    "use_cases": [
+      "health"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "flo",
@@ -6028,7 +7585,11 @@
     "url": "https://flo.health/flo-premium",
     "source_url": "https://flo.health/flo-premium",
     "verified_at": "2026-12-17",
-    "notes": "Official site does not publish a fixed Premium price."
+    "notes": "Official site does not publish a fixed Premium price.",
+    "use_cases": [
+      "health"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "myfitnesspal",
@@ -6044,7 +7605,11 @@
     "url": "https://www.myfitnesspal.com/premium",
     "source_url": "https://www.myfitnesspal.com/premium",
     "verified_at": "2026-12-17",
-    "notes": "Web checkout offers may show lower prices."
+    "notes": "Web checkout offers may show lower prices.",
+    "use_cases": [
+      "health"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "donotpay",
@@ -6060,7 +7625,11 @@
     "url": "https://donotpay.com/",
     "source_url": "https://donotpay.com/",
     "verified_at": "2026-12-17",
-    "notes": "Price reports conflict ($36/2 months etc.); uncertain. Not a law firm."
+    "notes": "Price reports conflict ($36/2 months etc.); uncertain. Not a law firm.",
+    "use_cases": [
+      "legal"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "harvey",
@@ -6076,7 +7645,11 @@
     "url": "https://www.harvey.ai/",
     "source_url": "https://www.harvey.ai/",
     "verified_at": "2026-12-17",
-    "notes": "Enterprise/firm sales only."
+    "notes": "Enterprise/firm sales only.",
+    "use_cases": [
+      "legal"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "spellbook",
@@ -6092,7 +7665,11 @@
     "url": "https://www.spellbook.legal/",
     "source_url": "https://www.spellbook.legal/",
     "verified_at": "2026-12-17",
-    "notes": "Published price removed in 2026; quote by seat count."
+    "notes": "Published price removed in 2026; quote by seat count.",
+    "use_cases": [
+      "legal"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "cocounsel",
@@ -6108,7 +7685,11 @@
     "url": "https://legal.thomsonreuters.com/en/products/cocounsel",
     "source_url": "https://legal.thomsonreuters.com/en/products/cocounsel",
     "verified_at": "2026-12-17",
-    "notes": "Built on Casetext technology; reports of per-seat prices conflict widely."
+    "notes": "Built on Casetext technology; reports of per-seat prices conflict widely.",
+    "use_cases": [
+      "legal"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "lexis-plus-ai",
@@ -6124,7 +7705,11 @@
     "url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
     "source_url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
     "verified_at": "2026-12-17",
-    "notes": "Renamed from Lexis+ AI in 2026."
+    "notes": "Renamed from Lexis+ AI in 2026.",
+    "use_cases": [
+      "legal"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "zillow",
@@ -6140,7 +7725,11 @@
     "url": "https://www.zillow.com/",
     "source_url": "https://www.zillow.com/",
     "verified_at": "2026-12-17",
-    "notes": "Agents pay quote-based Premier Agent advertising; not charged to searchers."
+    "notes": "Agents pay quote-based Premier Agent advertising; not charged to searchers.",
+    "use_cases": [
+      "real-estate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "redfin",
@@ -6156,7 +7745,11 @@
     "url": "https://www.redfin.com/",
     "source_url": "https://www.redfin.com/",
     "verified_at": "2026-12-17",
-    "notes": "Sellers pay listing fee (2%, or 1% if also buying with Redfin within 365 days)."
+    "notes": "Sellers pay listing fee (2%, or 1% if also buying with Redfin within 365 days).",
+    "use_cases": [
+      "real-estate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "realtor-com",
@@ -6172,7 +7765,11 @@
     "url": "https://www.realtor.com/",
     "source_url": "https://www.realtor.com/",
     "verified_at": "2026-12-17",
-    "notes": "Agents pay for advertising/lead products."
+    "notes": "Agents pay for advertising/lead products.",
+    "use_cases": [
+      "real-estate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "eliseai",
@@ -6188,7 +7785,11 @@
     "url": "https://www.eliseai.com/",
     "source_url": "https://www.eliseai.com/",
     "verified_at": "2026-12-17",
-    "notes": "For housing operators/property managers."
+    "notes": "For housing operators/property managers.",
+    "use_cases": [
+      "real-estate"
+    ],
+    "specialty": "specialist"
   },
   {
     "id": "lofty",
@@ -6204,6 +7805,10 @@
     "url": "https://www.lofty.com/",
     "source_url": "https://www.lofty.com/",
     "verified_at": "2026-12-17",
-    "notes": "Uncertain: free tier requires Lofty platform; treat as add-on freemium, not standalone."
+    "notes": "Uncertain: free tier requires Lofty platform; treat as add-on freemium, not standalone.",
+    "use_cases": [
+      "real-estate"
+    ],
+    "specialty": "specialist"
   }
 ]

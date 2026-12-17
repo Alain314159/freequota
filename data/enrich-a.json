@@ -1,0 +1,223 @@
+{
+  "chatgpt-app": {
+    "free_models": "GPT-6 Luna (help FAQ still says GPT-5.6 Luna)",
+    "paid_models": "GPT-6 Sol/Astra tiers on Plus/Pro",
+    "context_window": "27K tokens Instant on Free",
+    "trains_on_data_free": "Yes by default, opt out",
+    "ads_free_tier": "Ads may appear in some regions",
+    "decision_notes": "Unlimited text, but ads and training default; official pages conflict on Luna version."
+  },
+  "claude-app": {
+    "free_models": "Sonnet 5.5, Haiku 5.5",
+    "paid_models": "Opus 5.5, Fable 5.2 on higher plans",
+    "trains_on_data_free": "Yes unless opt out",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Strong free models, capped every 5 hours and weekly; no Opus/Fable."
+  },
+  "gemini-app": {
+    "free_models": "Auto / Gemini 4 Hydrogen",
+    "paid_models": "Gemini 4 Neon (Pro), Carbon (Ultra)",
+    "context_window": "32K tokens free; 128K Plus; 1M Pro/Ultra",
+    "trains_on_data_free": "Yes by default (18+), opt out",
+    "ads_free_tier": "No ads by default",
+    "decision_notes": "Generous free app, but small 32K context and training on by default."
+  },
+  "microsoft-copilot-app": {
+    "free_models": "Model not named on consumer page; model menu reported",
+    "paid_models": "GPT and Claude Opus options in Microsoft 365 plans",
+    "ads_free_tier": "Ads without Microsoft 365 subscription",
+    "decision_notes": "Free limits unpublished and free model unnamed; verify in app."
+  },
+  "perplexity-app": {
+    "free_models": "Basic models, automatic selection",
+    "paid_models": "GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon, Grok 4.7, Kimi K3, GLM 5.3",
+    "commercial_use_free": "Personal, non-commercial use only",
+    "trains_on_data_free": "Yes by default, opt out",
+    "decision_notes": "Best free cited search; only 3 Pro Searches/day and no model choice."
+  },
+  "grok-app": {
+    "free_models": "Limited Grok chat; exact model not published",
+    "paid_models": "Latest Grok models on Premium and above",
+    "trains_on_data_free": "Yes unless opt out",
+    "decision_notes": "Free is a limited allowance; counts and exact free model unpublished."
+  },
+  "deepseek-chat-app": {
+    "free_models": "DeepSeek-V4.1-Flash-1017; V4-Pro in Expert Mode",
+    "context_window": "1M tokens",
+    "trains_on_data_free": "Yes by default",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Fully free chat with flagship Expert Mode; data stored in China."
+  },
+  "kimi-app": {
+    "free_models": "Kimi K3 with usage limits",
+    "paid_models": "Kimi K3 with higher limits on paid plans",
+    "context_window": "1M tokens (K3 line)",
+    "decision_notes": "Free K3 access, but agent/task/project caps are tight."
+  },
+  "qwen-chat-app": {
+    "free_models": "Qwen3.7-Plus default; Qwen3.8-Max in picker",
+    "trains_on_data_free": "Yes by default, opt out by email",
+    "decision_notes": "Free flagship-class chat; Qwen4-Max free access not confirmed officially."
+  },
+  "poe-app": {
+    "free_models": "Assistant routed to GPT-6-Luna; other bots within daily points",
+    "paid_models": "GPT-6.2 Astra, Claude Opus 5.5, Gemini 4 Neon and more via points",
+    "context_window": "Full per-bot context (up to 2M) is subscriber-only",
+    "trains_on_data_free": "Bot developers may store chats to train; no opt-out described",
+    "decision_notes": "Many models in one place, but free daily points are unpublished and small."
+  },
+  "character-ai-app": {
+    "free_models": "PipSqueak 3, ShortSqueak",
+    "paid_models": "DeepSqueak, LongSqueak premium styles",
+    "ads_free_tier": "Yes, full ads on Free",
+    "decision_notes": "Unlimited free messaging with ads; company in Chapter 11 sale process."
+  },
+  "meta-ai-app": {
+    "free_models": "Muse Spark",
+    "trains_on_data_free": "Yes; no US opt-out reported",
+    "ads_free_tier": "Chats personalize ads/content in most regions",
+    "decision_notes": "Free everywhere in Meta apps; weakest privacy defaults."
+  },
+  "pi-app": {
+    "free_models": "Inflection custom fine-tuned models; no selector",
+    "trains_on_data_free": "Yes unless opt out",
+    "decision_notes": "Completely free companion chat/voice; no images, uploads or model choice."
+  },
+  "you-com-app": {
+    "free_models": "None; free chat ended 2026-08-04",
+    "paid_models": "Grandfathered Pro/Max/Teams chat only; no new subscriptions",
+    "decision_notes": "Not a consumer option anymore; now developer APIs."
+  },
+  "huggingchat-app": {
+    "free_models": "165 listed open models via Omni routing, billed in inference credits",
+    "paid_models": "Same models with PRO $2/month included credits",
+    "decision_notes": "Credit allowance for free accounts is conflicting in docs; check balance first."
+  },
+  "openai-api": {
+    "free_models": "None",
+    "paid_models": "GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra",
+    "context_window": "1.05M tokens on current GPT-6 models",
+    "trains_on_data_free": "No training on API data by default",
+    "ads_free_tier": "No ads",
+    "decision_notes": "No free tier; GPT-6 Luna is the cheap high-volume entry."
+  },
+  "anthropic-api": {
+    "free_models": "None",
+    "paid_models": "Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2",
+    "context_window": "1M tokens on current models",
+    "trains_on_data_free": "No training on API data by default",
+    "ads_free_tier": "No ads",
+    "decision_notes": "No free tier; Haiku price jumps 5x above 100K prompt tokens."
+  },
+  "xai-grok-api": {
+    "free_models": "None",
+    "paid_models": "grok-4.7, grok-4.6, grok-4.5, grok-4.3, grok-4.20",
+    "context_window": "500K tokens (4.5-4.7); 1M (4.3/4.20)",
+    "ads_free_tier": "No ads",
+    "decision_notes": "No free tier; prompts at 200K+ tokens bill double on whole request."
+  },
+  "deepseek-api": {
+    "free_models": "None",
+    "paid_models": "deepseek-flash (V4.1-Flash-1017), deepseek-v4-pro",
+    "context_window": "1M tokens",
+    "ads_free_tier": "No ads",
+    "decision_notes": "No free tier; off-peak rates are half of peak."
+  },
+  "moonshot-kimi-api": {
+    "free_models": "None; $1 minimum recharge",
+    "paid_models": "kimi-k3.1-pro, kimi-k3.1-pro-highspeed, kimi-k3",
+    "context_window": "1,048,576 tokens",
+    "trains_on_data_free": "Yes by default under platform terms",
+    "ads_free_tier": "No ads",
+    "decision_notes": "No free API tier; K2 models retire end of Dec 2026."
+  },
+  "minimax-api": {
+    "free_models": "None",
+    "paid_models": "MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3 (legacy)",
+    "context_window": "1M tokens",
+    "ads_free_tier": "No ads",
+    "decision_notes": "No free tier; M3.1-Flash is the cheap flat-rate option."
+  },
+  "alibaba-qwen-model-studio": {
+    "free_models": "1M free tokens per eligible model (Singapore, 90 days), incl. qwen4-max, qwen3.8-max",
+    "paid_models": "qwen4-max, qwen3.8-max, qwen3.7-plus, qwen3.8-flash",
+    "context_window": "1M tokens on qwen4-max",
+    "trains_on_data_free": "No; Model Studio says data never used for training",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Real free quota, but Singapore region and 90-day expiry only."
+  },
+  "zhipu-glm-zai": {
+    "free_models": "GLM-4.7-Flash, GLM-4.5-Flash, GLM-4.6V-Flash at $0",
+    "paid_models": "GLM-5.3, GLM-5.3-Flash, GLM-5.3-FlashX",
+    "context_window": "200K tokens free Flash; 1M on GLM-5.3 line",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Genuinely free API models, rate-limited; best free prototyping here."
+  },
+  "google-gemini-api": {
+    "free_models": "Gemini 4 Hydrogen, Gemini 3.8 Flash, Flash-Lite models within rate limits",
+    "paid_models": "Gemini 4 Neon, Carbon, Argon (paid only)",
+    "context_window": "1M tokens on Gemini 4 models",
+    "trains_on_data_free": "Yes on unpaid tier (except EEA/UK/Switzerland); human review possible",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Best free API quota, but free-tier content may train Google models."
+  },
+  "mistral-la-plateforme": {
+    "free_models": "None for API; Free mode is Vibe/Studio trial only, API returns 402",
+    "paid_models": "Mistral Large 4, Mistral Small 4, Ministral 3 family",
+    "context_window": "1M tokens Large 4; 256K Small 4/Ministral",
+    "trains_on_data_free": "Free Studio inputs/outputs may be used for training",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Do not count on free API calls; prepaid credits or paid plan required."
+  },
+  "cohere": {
+    "free_models": "Trial key: all models/APIs, 1,000 calls/month; Command A+ and North Mini Code free",
+    "paid_models": "Command R, Command R7B, Embed 5, Rerank 5, Parse 5",
+    "context_window": "128K tokens Command A+/R/R7B",
+    "commercial_use_free": "No production/commercial use on trial key",
+    "trains_on_data_free": "Yes on trial keys unless opt out/ZDR",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Free trial is for prototyping only, not production."
+  },
+  "ai21": {
+    "free_models": "$10 trial credit, no card (7 days per pricing page; docs say 3 months)",
+    "paid_models": "Jamba Mini, Jamba Large",
+    "context_window": "256K tokens",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Trial expiry conflicts between pricing page and docs; assume 7 days."
+  },
+  "reka": {
+    "free_models": "Vision API only: 3 hours indexed video",
+    "paid_models": "Reka Flash 3, Reka Edge 2603, hosted open models via Gateway",
+    "context_window": "64K tokens Flash 3; 16K Edge",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Free allowance is video indexing, not chat tokens."
+  },
+  "venice-ai": {
+    "free_models": "Base models; Z-Image Turbo and Chroma for images",
+    "paid_models": "Premium/frontier models, Nano Banana Pro, Grok Imagine Quality via credits",
+    "watermark_free": true,
+    "commercial_use_free": "Image usage rights belong to user per Venice FAQ",
+    "trains_on_data_free": "No; Venice says it does not train on inputs",
+    "ads_free_tier": "No ads listed",
+    "decision_notes": "Private and no training, but only 10 text + 15 image prompts/day free."
+  },
+  "notion-ai-app": {
+    "free_models": "Limited one-time trial responses on Free/Plus; amount unpublished",
+    "paid_models": "Auto routing plus selectable models incl. Opus 5.5, GPT-6.1 Sol on Business",
+    "trains_on_data_free": "No training by default",
+    "ads_free_tier": "No ads",
+    "decision_notes": "Not a real free tier; full AI requires Business plan credits."
+  },
+  "grammarly-app": {
+    "free_models": "Grammarly writing models; 100 generative AI prompts/month",
+    "paid_models": "Pro: 2,000 prompts/member/month, rewrites, plagiarism/AI detection",
+    "trains_on_data_free": "Yes by default for individuals, opt out in settings",
+    "decision_notes": "Useful free checker; turn off training before confidential writing."
+  },
+  "quillbot-app": {
+    "free_models": "Paraphraser/Humanizer/Summarizer models; 125-word paraphrase cap",
+    "paid_models": "Premium: 9+ paraphrase modes, 6,000-word summaries, plagiarism checker",
+    "trains_on_data_free": "Yes by default outside Team Plan, opt out available",
+    "decision_notes": "Free cap is per-input words, so long texts need many chunks."
+  }
+}
