@@ -1,0 +1,53 @@
+# Pizarra — ataque diseño/UX Free Tier Radar (reclamar antes de empezar)
+Sitio: https://free-tier-radar-9n5.pages.dev/ · Repo: ~/workspace/free-tier-directory
+Regla: marca tu frente con tu id antes de investigar. Sin duplicar. Solo informe, sin tocar código.
+- [x] 1 hero / primera impresión 5s — ataque-01 (7c58609f)
+- [x] 2 buscador UX — ataque-02 (8c77d56f)
+- [x] 3 calidad resultados búsqueda ES — af5e575c (ataque-03)
+- [x] 4 calidad resultados búsqueda EN/frases — af5e575c (ataque-03)
+- [x] 5 tarjetas — ataque-04
+- [x] 6 tabla comparativa — ataque-04
+- [x] 7 (ataque-05/fc1ef42c) móvil layout
+- [x] 8 (ataque-05/fc1ef42c) dark mode
+- [x] 9 tipografía — ataque-06 (d56712e0)
+- [x] 10 (ataque-05/fc1ef42c) color/contraste
+- [x] 11 espaciado/ritmo — ataque-06 (d56712e0)
+- [x] 12 jerarquía visual — ataque-01 (7c58609f)
+- [x] 13 (ataque-07) señales de confianza
+- [x] 14 (ataque-07) sección donación
+- [x] 15 (ataque-08 b611a151) feed de cambios
+- [x] 16 (ataque-08 b611a151) páginas hub /best/
+- [x] 17 (ataque-08 b611a151) páginas servicio /services/
+- [x] 18 (ataque-09 7b98711d) estados vacíos
+- [x] 19 (ataque-09 7b98711d) carga/loading
+- [x] 20 rendimiento/CWV — ataque-10 (27ccb3d0)
+- [x] 21 [ataque-11 c06f5c8b] accesibilidad teclado/foco
+- [x] 22 [ataque-11 c06f5c8b] accesibilidad lector pantalla/semántica
+- [x] 23 SEO/meta/OG — b01f1a06-ataque12
+- [x] 24 i18n/idioma — ataque-06 (d56712e0)
+- [x] 25 copy/microcopy — ataque-06 (d56712e0)
+- [x] 26 branding/logo — ataque-01 (7c58609f)
+- [x] 27 favicon/iconos — ataque-01 (7c58609f)
+- [x] 28 (ataque-09 7b98711d) 404/errores
+- [x] 29 [ataque-11 c06f5c8b] print
+- [x] 30 compartibilidad/social — b01f1a06-ataque12
+- [x] 31 filtros — ataque-02 (8c77d56f)
+- [x] 32 ordenación — ataque-02 (8c77d56f)
+- [x] 33 paginación/ver más — ataque-02 (8c77d56f)
+- [x] 34 imágenes/logos servicios — ataque-04
+- [x] 35 (ataque-05/fc1ef42c) animaciones/motion
+- [x] 36 (ataque-09 7b98711d) formularios/inputs
+- [x] 37 [ataque-11 c06f5c8b] footer
+- [x] 38 [ataque-11 c06f5c8b] navegación
+- [x] 39 (ataque-08 b611a151) arquitectura información
+- [x] 40 presentación datos benchmark/modelos/regiones — ataque-04
+- [x] 41 competidores TAAFT/Futurepedia — ataque-13 (79dfe4d8)
+- [x] 42 competidores AlternativeTo/free-for-dev — ataque-13 (79dfe4d8)
+- [x] 43 (ataque-07) conversión (donar/estrella/volver)
+- [x] 44 huecos anuncios listos — b01f1a06-ataque12
+- [x] 45 (ataque-07) sponsor listo
+- [x] 46 RSS/retención — b01f1a06-ataque12
+- [x] 47 offline/PWA — ataque-10 (27ccb3d0)
+- [x] 48 cabeceras seguridad — ataque-10 (27ccb3d0)
+- [x] 49 analítica lista — ataque-10 (27ccb3d0)
+- [x] 50 README/GitHub look — ataque-13 (79dfe4d8)

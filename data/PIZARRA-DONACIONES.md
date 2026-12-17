@@ -1,0 +1,22 @@
+# Pizarra — donaciones automáticas (reclamar frente antes de investigar)
+Regla: escribe tu frente + estado aquí ANTES de empezar. Si otro lo tiene, elige otro o profundiza sin duplicar. Libertad total de seguir pistas nuevas si nadie las tiene.
+- [x] RECLAMADO RPC BSC directo / logs Transfer
+- [x] RECLAMADO Indexers/APIs (Alchemy, Ankr, NodeReal, QuickNode, Moralis...)
+- [x] RECLAMADO Procesadores webhook (NOWPayments, Plisio, CoinGate, BTCPay...)
+- [x] RECLAMADO Sufijo de importe único: riesgos y variantes
+- [x] RECLAMADO Firma de mensaje / prueba de propiedad
+- [x] RECLAMADO QR dinámico / EIP-681 / enlaces de pago
+- [x] RECLAMADO Multi-red USDT (TRON, Ethereum, Polygon, Solana...) coste/seguridad
+- [x] RECLAMADO Otras cripto (BTC, ETH, USDC, TON, Lightning)
+- [x] RECLAMADO Tarjetas de regalo: vías reales
+- [x] RECLAMADO Anti-spam/anti-suplantación/moderación de nombres
+- [x] RECLAMADO Cloudflare: Worker+D1+KV+cron límites free
+- [x] RECLAMADO Turnstile y abuso de pledges
+- [x] RECLAMADO UX del muro de donantes / niveles / termómetro
+- [x] RECLAMADO Seguridad: claves, dirección, errores de red, reembolsos
+- [x] RECLAMADO Legal/fiscal/ToS procesadores y países excluidos
+- [x] RECLAMADO Alternativas sin cripto (Ko-fi, BuyMeACoffee, Liberapay, OpenCollective...)
+- [x] RECLAMADO Patrocinio de proveedores con pago cripto automático
+- [x] RECLAMADO Pruebas: testnet, simulación, verificación E2E
+- [x] RECLAMADO Observabilidad/alertas si el cron falla
+- [x] RECLAMADO Ideas libres / lluvia de ideas

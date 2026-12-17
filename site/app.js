@@ -127,8 +127,8 @@ async function init() {
   state.services = await res.json();
   const latest = state.services.map((s) => s.verified_at).sort().at(-1);
   const free = state.services.filter((s) => s.has_free_tier !== false).length;
-  $("#meta").textContent = `${state.services.length} services · ${free} with a free tier · last verified ${latest} · re-checked daily by a bot`;
-  $("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  $("#meta").textContent = `${state.services.length} services · ${free} with a free tier · last verified ${latest} · pricing pages checked daily for changes`;
+  let _t; $("#q").addEventListener("input", (e) => { clearTimeout(_t); _t=setTimeout(()=>{state.q=e.target.value;render();},120); });
   $("#nocard").addEventListener("change", (e) => { state.nocard = e.target.checked; render(); });
   $("#noexpire").addEventListener("change", (e) => { state.noexpire = e.target.checked; render(); });
   $("#freefilter").addEventListener("change", (e) => { state.free = e.target.value; render(); });
