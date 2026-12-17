@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-18",
+    "service": "Mem",
+    "summary": "Going read-only; shutting down 2027-01-15.",
+    "source_url": "https://get.mem.ai/"
+  },
+  {
+    "date": "2026-10-31",
+    "service": "Visily",
+    "summary": "Shut down.",
+    "source_url": "https://www.visily.ai/"
+  },
+  {
+    "date": "2026-09-30",
+    "service": "Youper",
+    "summary": "Shut down.",
+    "source_url": "https://www.youper.ai/"
+  },
+  {
+    "date": "2026-09-01",
+    "service": "Relay.app",
+    "summary": "Shut down.",
+    "source_url": "https://www.relay.app/"
+  },
+  {
+    "date": "2026-07-01",
+    "service": "Gumloop",
+    "summary": "Free 5,000 credits/month removed.",
+    "source_url": "https://www.gumloop.com/pricing"
+  },
+  {
     "date": "2026-12-28",
     "service": "Inception Mercury API",
     "summary": "API shutting down after 2026-12-28.",
