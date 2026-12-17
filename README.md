@@ -72,7 +72,7 @@ changes surface instead of silently breaking your project.
 | [Mubert](https://mubert.com/render/pricing) | Free Ambassador: 25 tracks/month, 5 MP3 downloads/month, audible watermark, attribution required, non-commercial only | ❔ | never |
 | [Murf](https://murf.ai/pricing) | Free Studio: 10 minutes of voice generation, 10 projects, no downloads, no commercial rights; API trial includes $10 free credit, no card | ✅ no | never |
 | [NaturalReader](https://www.naturalreaders.com/webapp.html) | Free: unlimited listening with free device voices, 20,000 Lite AI-voice characters/day and 4,000 Plus characters/day, no MP3 download or OCR, no card | ✅ no | never |
-| [PlayHT](https://play.ht/pricing) | Free: 12,500 characters/month, 1 instant voice clone, all voices, attribution required, non-commercial only | ❔ | never |
+| [PlayHT](https://play.ht/pricing) | PlayHT shut down on 2025-12-31. No free tier; service closed. | ❔ | never |
 | [Resemble AI](https://www.resemble.ai/pricing) | No free tier for voice generation: TTS/voice cloning withdrawn for new customers in 2026; Flex plan is $0/month pay-as-you-go for detection (audio $0.035/sec), 4 free extension scans/day | ✅ no | — |
 | [Riverside](https://riverside.com/pricing) | No free tier (free plan replaced by trial in 2026); 14-day free trial with card required, then Pro from $24/month billed yearly | ⚠️ yes | trial 14 days |
 | [Soundraw](https://soundraw.io/pricing) | Free account: generate, edit and save tracks, but no downloads and no licence | ❔ | never |

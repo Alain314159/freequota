@@ -1,0 +1,248 @@
+{
+  "google-gemini-api": {
+    "benchmark": "Paid flagship Gemini 4 Neon (xhigh): Artificial Analysis Intelligence Index v5 61.5 (result 2026-11-18; board read 2026-12-17); free-tier models are weaker (Gemini 4 Hydrogen 54.1 xhigh, Flash-Lite much lower)",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "frontier",
+    "best_for": "Frontier multimodal reasoning and long-context work; free tier still reaches a strong mid model (Hydrogen)"
+  },
+  "mistral-la-plateforme": {
+    "benchmark": "Paid flagship Mistral Large 4: AA Intelligence Index v5 26 (read 2026-12-14/17); no free API tier, so this is not a free-model score",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "good",
+    "best_for": "Open-weight European models and EU-language work at low token prices, not frontier reasoning"
+  },
+  "cohere": {
+    "benchmark": "Command A+ (command-a-plus-05-2026, May 2026): AA Intelligence Index 37 at launch (pre-v5 index, NOT comparable with Dec 2026 v5 scores); vendor-reported tau2-Bench Telecom 85%, MMMU-Pro 63%",
+    "benchmark_source_url": "https://cohere.com/blog/command-a-plus",
+    "quality_tier": "good",
+    "best_for": "Enterprise RAG/agents, retrieval and 48-language work deployable privately; trial key is for testing"
+  },
+  "openai-api": {
+    "benchmark": "Paid flagship GPT-6.3 Astra (max): AA Intelligence Index v5 64.0 (2026-12-11) and LMArena Text 1549 (2026-12-15); no free API tier (cheapest GPT-6 Luna scores 28)",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "frontier",
+    "best_for": "Hardest coding/agent tasks and general frontier work via API"
+  },
+  "anthropic-api": {
+    "benchmark": "Paid flagship Claude Fable 5.2 (max): AA Intelligence Index v5 64.8, #1 (result 2026-11-09, board 2026-12-17); Claude Opus 5.5 59.1, Sonnet 5.5 54.7; no free API tier",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "frontier",
+    "best_for": "Long-horizon agents and coding; Fable leads AA Agent Arena, Opus leads WebDev boards"
+  },
+  "xai-grok-api": {
+    "benchmark": "Paid Grok 4.7 (high/xhigh): AA Intelligence Index v5 35.0-35.4 (2026-12-12), LMArena Text 1442 (#101, 2026-12-15); no free API tier",
+    "benchmark_source_url": "https://modelcap.ai/model/x-ai-grok-4-7",
+    "quality_tier": "good",
+    "best_for": "X-integrated chat and web-dev generation; well behind GPT/Claude/Gemini flagships on AA/LMArena despite flagship pricing"
+  },
+  "perplexity-api": {
+    "benchmark": "Sonar Pro (paid, search-grounded): AA GPQA Diamond 57.8% and HLE 6.6% (AA run, data 2026-12-16), LMArena Search 1130 Elo; vendor-reported SimpleQA F-score 0.858 vs Sonar 0.773. Intelligence scores do not measure search groundedness",
+    "benchmark_source_url": "https://llmbenchmark.ai/models/perplexity-sonar-pro",
+    "quality_tier": "basic",
+    "best_for": "Cited, search-grounded answers via API, not standalone reasoning or coding"
+  },
+  "deepseek-api": {
+    "benchmark": "Paid API DeepSeek V4.1 Flash 1214 (max): AA Intelligence Index v5 41 (Dec 2026); V4 Pro 0813 only 23 on same index; no free API tier",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/artificial-analysis-intelligence-index/",
+    "quality_tier": "strong",
+    "best_for": "Cheap high-volume coding/agents; most-used model family on OpenRouter in Dec 2026 (popularity, not quality)"
+  },
+  "alibaba-qwen-model-studio": {
+    "benchmark": "Flagship Qwen4 Max: AA Intelligence Index v5 42.8-43 (2026-11-16); free quota is per eligible model (1M tokens, Singapore), so check whether Max itself is quota-eligible before assuming free access to this score",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Strong multilingual/coding model with per-model free token quotas on Model Studio"
+  },
+  "zhipu-glm-zai": {
+    "benchmark": "Paid flagship GLM-5.4 (max): AA Intelligence Index v5 42 (Nov 2026); free models are older Flash variants (GLM-4.7-Flash etc.), far below this score; GLM-5.3-Flash scores 28",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "strong",
+    "best_for": "Agentic coding at low prices; free Flash models suit light tasks only"
+  },
+  "moonshot-kimi-api": {
+    "benchmark": "Paid Kimi K3.1 Pro: AA Intelligence Index v5 46.5-47 (2026-10-23), highest-scoring open-weight model in Dec 2026 tables; LMArena Text ~1484 (max); no free API tier",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "strong",
+    "best_for": "Best open-weight quality for coding agents and 1M-context work"
+  },
+  "minimax-api": {
+    "benchmark": "Paid MiniMax M4 (max): AA Intelligence Index v5 46.7 (2026-12-12), LMArena Text 1458 (#74, 2026-12-15); no free text tier (cheaper M3.1-Flash is a different, weaker model)",
+    "benchmark_source_url": "https://modelcap.ai/model/minimax-minimax-m4",
+    "quality_tier": "strong",
+    "best_for": "Near-Kimi quality at lower token prices for agents/coding"
+  },
+  "stepfun": {
+    "benchmark": "Step 5 (released 2026-11-30): AA Intelligence Index 40.0 (data 2026-12-16); cheaper Step 3.5 Flash vendor-reported SWE-bench Verified 74.4%, GPQA Diamond 83.5% (Feb 2026 card); no free tier",
+    "benchmark_source_url": "https://llmbenchmark.ai/compare/stepfun-step-3-5-flash-vs-stepfun-step-5",
+    "quality_tier": "strong",
+    "best_for": "Fast, cheap reasoning/tool-calling; Step 5 for quality, 3.5 Flash for speed"
+  },
+  "ai21": {
+    "benchmark": "Jamba Large 1.6/1.7: AA GPQA Diamond 38.7-39%, HLE 3.6%, MMLU-Pro 49.8% (Vals AI; AA data read Dec 2026); vendor Jamba 1.5 Large MMLU 81.2/MMLU-Pro 53.5 (2024). $10 trial credit only",
+    "benchmark_source_url": "https://artificialanalysis.ai/models/jamba-1-6-large",
+    "quality_tier": "basic",
+    "best_for": "Long-context (256K) document work on trial credit; far behind 2026 frontier on reasoning/coding"
+  },
+  "reka": {
+    "benchmark": "Reka Flash 3 (2025-03): AA Intelligence Index ~5.6-9.5 depending on index version (pre-v5, not comparable), GPQA 52.9%, MMLU-Pro 66.9% (AA data via aggregator, crawled Nov-Dec 2026); free tier is Vision-only, not chat",
+    "benchmark_source_url": "https://graysoft.dev/benchmarks/reka-ai-reka-flash-3.html",
+    "quality_tier": "basic",
+    "best_for": "Video indexing/search/Q&A (the actual free tier), not general chat quality"
+  },
+  "inception-labs-mercury": {
+    "benchmark": "Mercury 3 (2026-10-19, vendor-reported): 1,068 tok/s claimed on NVIDIA GPUs, GPQA 89.23, SWE-Bench Atlas 51.1, wins 8/12 vs GPT-6 Luna/Claude Haiku 5.5 at medium effort; no AA listing at launch (AA measured Mercury 2.5 at 668 tok/s vs 1,107 claimed). Free tokens apply, but API winds down 2026-12-28",
+    "benchmark_source_url": "https://siliconangle.com/2026/10/20/inception-says-mercury-3-beats-gpt-6-luna-and-claude-haiku-5-5-at-up-to-8x-the-speed/",
+    "quality_tier": "good",
+    "best_for": "Latency-critical generation where diffusion speed matters more than frontier depth"
+  },
+  "chatgpt-app": {
+    "benchmark": "FREE model GPT-6 Luna: AA Intelligence Index v5 28 (read 2026-12-14); paid flagship GPT-6.3 Astra scores 64.0 — free chat is a small model, not the flagship (some help pages still name GPT-5.6 Luna)",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "good",
+    "best_for": "Unlimited everyday free chat; upgrade needed for frontier reasoning/coding"
+  },
+  "claude-app": {
+    "benchmark": "FREE models Sonnet/Haiku: Claude Sonnet 5.5 (max) AA Intelligence Index v5 54.7 (2026-09-28), Haiku 5.5 37; paid Fable 5.2 (64.8) and Opus 5.5 (59.1) are not in free plan; tight 5-hour/weekly caps",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Best free writing/coding quality of the big three, within tight usage caps"
+  },
+  "gemini-app": {
+    "benchmark": "FREE app auto-routes (Flash-Lite for most prompts, Gemini 4 Hydrogen for deeper reasoning): Hydrogen (xhigh) AA Intelligence Index v5 54.1 (2026-11-12); paid Neon 61.5/Carbon 60.1; free context 32K",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Generous free toolbox (Deep Research, images, voice) with strong-but-routed model quality"
+  },
+  "perplexity-app": {
+    "benchmark": "FREE basic search (3 Pro Searches/day): underlying Sonar Pro AA GPQA Diamond 57.8%, HLE 6.6% (2026-12-16); score measures reasoning, not cited-search quality",
+    "benchmark_source_url": "https://llmbenchmark.ai/models/perplexity-sonar-pro",
+    "quality_tier": "basic",
+    "best_for": "Quick cited answers and source checking, not deep reasoning"
+  },
+  "grok-app": {
+    "benchmark": "FREE limited Grok chat (flagship Grok 4.7): AA Intelligence Index v5 35, LMArena Text 1442 (2026-12-15); free request counts unpublished, so effort/limits may be below the scored configuration",
+    "benchmark_source_url": "https://modelcap.ai/model/x-ai-grok-4-7",
+    "quality_tier": "good",
+    "best_for": "X-native, real-time-flavoured chat; mid-tier benchmark quality"
+  },
+  "deepseek-chat-app": {
+    "benchmark": "FREE chat DeepSeek V4.1 Flash 1214: AA Intelligence Index v5 41 (Dec 2026); no consumer paid plan found, so free app is close to the API model (effort settings may differ)",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/artificial-analysis-intelligence-index/",
+    "quality_tier": "strong",
+    "best_for": "Strong free coding/reasoning chat with no published message cap"
+  },
+  "kimi-app": {
+    "benchmark": "FREE Kimi (limited agent credits): Kimi K3.1 Pro AA Intelligence Index v5 46.5-47 (2026-10-23), LMArena Text ~1484; free caps mean sustained max-effort use needs paid plan",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "strong",
+    "best_for": "Strongest free-app model quality for long documents and coding, within free limits"
+  },
+  "qwen-chat-app": {
+    "benchmark": "Flagship Qwen4 Max AA Intelligence Index v5 42.8-43 (2026-11-16); Qwen Chat is free with no published cap, but the exact free model/effort is not officially specified, so treat 43 as an upper bound",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Free multilingual chat and coding; verify which Qwen model answers before relying on flagship quality"
+  },
+  "meta-ai-app": {
+    "benchmark": "FREE Meta AI runs Muse Spark (Spark 1.3 LMArena Text ~1496-1498, Nov 2026); newer Muse Wonder (AA 44, LMArena 1511-1513) is a developer/paid model and does not yet power Meta AI",
+    "benchmark_source_url": "https://botgrades.com/best-ai-chatbots-graded/",
+    "quality_tier": "strong",
+    "best_for": "Free assistant inside WhatsApp/Instagram/Facebook; strong chat preference, weaker AA agent scores"
+  },
+  "poe-app": {
+    "benchmark": "Multi-model app (not own model): catalogue includes GPT-6 Astra (AA v5 56.9 max), Claude Opus 5.5 (59.1), Grok 4.7 (35) as of Nov-Dec 2026; free daily points limit how much frontier-model use you actually get",
+    "benchmark_source_url": "https://ai.vi.ki/pages",
+    "quality_tier": "frontier",
+    "best_for": "Sampling many frontier bots in one app on daily points; heavy use needs subscription"
+  },
+  "huggingchat-app": {
+    "benchmark": "Open-model chat (not own model): Kimi K3.1 Pro (AA v5 47) and GLM-5.3 (32) available via HuggingChat (checked 2026-12-01); free use draws on small Inference Providers credits",
+    "benchmark_source_url": "https://aibirdview.com/blog/best-open-source-ai-models",
+    "quality_tier": "strong",
+    "best_for": "Trying top open-weight models in a browser before self-hosting or paying an API"
+  },
+  "groq": {
+    "benchmark": "Inference platform (not own model): best free chat model qwen3.8-27b AA Intelligence Index v5 20 (xhigh); AA speed on gpt-oss-120b 455.0 tok/s (AA snapshot 2026-12-02)",
+    "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
+    "quality_tier": "good",
+    "best_for": "Very fast free inference for small open models; quality ceiling is the small catalogue"
+  },
+  "cerebras": {
+    "benchmark": "Inference platform (not own model): gpt-oss-120b AA v5 4 / Qwen3.8-27B 20; AA speed 1,746.8 tok/s on gpt-oss-120b (2026-12-02), fastest measured; $5 trial credit only",
+    "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
+    "quality_tier": "good",
+    "best_for": "Fastest token generation available; tiny model catalogue"
+  },
+  "openrouter-free": {
+    "benchmark": "Router (not own model): Muse Ember 1.1 AA v5 41 was free until 2026-12-15 and drew 22.4T tokens in week ending 2026-12-16 (OpenRouter usage = popularity, not quality); current top free listings (Nemotron 3 Ultra etc.) are unrated on AA",
+    "benchmark_source_url": "https://www.ultragamerz.com/data/openrouter-usage/",
+    "quality_tier": "strong",
+    "best_for": "One API for rotating free models; lineup and quality change without notice"
+  },
+  "together-ai": {
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47); AA speed 284.4 tok/s on DeepSeek V4.1 Flash 1017 and 117.6 tok/s on gpt-oss-120b (AA data Nov-Dec 2026); no free tier",
+    "benchmark_source_url": "https://www.together.ai/models/kimi-k3-1-pro",
+    "quality_tier": "strong",
+    "best_for": "Broad open-model catalogue plus fine-tuning; pay from first credit purchase"
+  },
+  "fireworks-ai": {
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47, incl. half-price Spot tier); AA speed 242.6 tok/s on DeepSeek V4.1 Flash 1017 (2026-11-18); ~$1 starter credit only",
+    "benchmark_source_url": "https://novita.ai/compare/best-fastest-llm-api",
+    "quality_tier": "strong",
+    "best_for": "Fast serverless open models with Spot discounts for retry-tolerant workloads"
+  },
+  "sambanova-cloud": {
+    "benchmark": "Inference platform (not own model): AA speed 552.9 tok/s on gpt-oss-120b (AA v5 4; snapshot 2026-12-02); free tier covers its small preview catalogue, all evaluation-only",
+    "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
+    "quality_tier": "good",
+    "best_for": "Fast free preview inference; small, unstable catalogue"
+  },
+  "nvidia-nim": {
+    "benchmark": "Inference platform (not own model): free prototyping catalogue incl. Kimi K3.1 Pro (AA v5 47), GLM-5.3-Flash (28), Step 5 Preview (Step 5 AA 40) as checked 2026-12-10; no AA speed figure found for NIM endpoints",
+    "benchmark_source_url": "https://github.com/peter123023/awesome-free-llm-api/blob/HEAD/README.en.md",
+    "quality_tier": "strong",
+    "best_for": "Free prototyping of top open models at 40 RPM; evaluation-only, catalogue rotates"
+  },
+  "siliconflow": {
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47, host checked 2026-12-07); OpenRouter-observed speed 22 tok/s on DeepSeek V4.1 Flash 1017 (2026-12-17, not AA); $1 starter credit",
+    "benchmark_source_url": "https://apipriceindex.com/model/deepseek-v4.1-flash-1017/#streamlake",
+    "quality_tier": "strong",
+    "best_for": "Cheap access to Chinese open models; observed throughput can be slow"
+  },
+  "novita-ai": {
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47); AA speed 92.5 tok/s on GLM-5.3 (AA v5 32; checked 2026-11-18); rotating $0 models",
+    "benchmark_source_url": "https://novita.ai/compare/best-fastest-llm-api",
+    "quality_tier": "strong",
+    "best_for": "Rotating free open models plus full paid catalogue"
+  },
+  "hyperbolic": {
+    "benchmark": "Inference platform (not own model): DeepSeek V4.1 Flash 1017 (AA v5 32) at OpenRouter-observed 150 tok/s (2026-12-17, not AA); no free tier ($5 minimum balance)",
+    "benchmark_source_url": "https://apipriceindex.com/model/deepseek-v4.1-flash-1017/#streamlake",
+    "quality_tier": "good",
+    "best_for": "Pay-as-you-go open-model inference and GPU rental"
+  },
+  "venice-ai": {
+    "benchmark": "Inference/app platform (not own model): catalogue lists GPT-6.3 Astra (AA v5 64, anonymized routing) and Kimi K3.1 Pro (47) plus uncensored builds (checked 2026-12-17); OpenRouter speed 160 tok/s on DeepSeek V4.1 Flash 1017; API has no free tier",
+    "benchmark_source_url": "https://docs.venice.ai/models/text",
+    "quality_tier": "frontier",
+    "best_for": "Private/uncensored model access incl. frontier models via credits"
+  },
+  "chutes": {
+    "benchmark": "Inference platform (not own model): best listed Qwen3.8 Max (0902) AA v5 34 / GLM-5.3 32 (catalogue checked 2026-12-06); no AA speed figure found; no free tier",
+    "benchmark_source_url": "https://broadrouter.com/llm-api-pricing/providers/compare/chutes-vs-venice/",
+    "quality_tier": "good",
+    "best_for": "Low-cost decentralized hosting of open models below Kimi-tier quality"
+  },
+  "gmi-cloud": {
+    "benchmark": "Inference platform (not own model): DeepSeek V4.1 Flash 1017 (AA v5 32) at 363.7 tok/s (OpenRouter-observed, Dec 2026); AA fastest time-per-task on DeepSeek V4 Pro 0813 (8.0 min); free inference on select models, quota unpublished",
+    "benchmark_source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro/providers",
+    "quality_tier": "good",
+    "best_for": "Fast, cheap DeepSeek hosting; free-model lineup unconfirmed"
+  },
+  "nebius-ai-studio": {
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47) at OpenRouter-observed 177 tok/s (2026-12-14); $25 promotional credit",
+    "benchmark_source_url": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/",
+    "quality_tier": "strong",
+    "best_for": "Top open models on promotional credit; watch AA error rates on agent tasks"
+  }
+}

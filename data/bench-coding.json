@@ -1,0 +1,105 @@
+{
+  "cursor": {
+    "benchmark": "DeepSWE v1.1 71.0% (high effort) and Terminal-Bench 4.0 37.6% (xHigh), Grok 4.7, vendor-reported by Cursor/SpaceXAI, 2026-09-21; product renamed Grok Build 2026-11-30, free tier is limited Grok Build agent requests with no third-party models, so paid/frontier-model scores do not describe the free quota",
+    "benchmark_source_url": "https://cursor.com/grok",
+    "quality_tier": "strong",
+    "best_for": "Daily multi-model editor agent work in the former Cursor IDE, now Grok Build."
+  },
+  "windsurf": {
+    "benchmark": "Terminal-Bench 4.1 50.0% and FrontierCode 2.0 41.3%, SWE-2.1 in Devin, vendor-reported by Cognition, 2026-11-24; Windsurf was renamed Devin Desktop 2026-06-02 and the free tier has only a light agent quota with limited models, so this paid-model score may not apply free",
+    "benchmark_source_url": "https://aicoreupdates.com/article/swe-2-1-cognition-doubles-its-coding-scores-free-until-dec-8",
+    "quality_tier": "strong",
+    "best_for": "Agentic IDE work with Devin Local/Desktop and session-wide context."
+  },
+  "github-copilot-free": {
+    "benchmark": "Terminal-Bench 4.1 71.2% resolution, Copilot Fusion Max (multi-model router), public Terminal-Bench leaderboard reported by GitHub, 2026-11-17; Fusion Max is paid-tier only and Free gets Fusion Standard with no public score, so the free tier is weaker/unmeasured",
+    "benchmark_source_url": "https://blog.github.com/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/",
+    "quality_tier": "frontier",
+    "best_for": "IDE pair-programming and agent mode inside GitHub/VS Code, with the strongest measured paid configuration."
+  },
+  "tabnine": {
+    "benchmark": null,
+    "benchmark_source_url": "https://outlier.host/vs/outlier-vs-tabnine/",
+    "best_for": "Regulated/enterprise teams needing self-hosted or air-gapped deployment under Tricentis; no public Tabnine benchmark score found, quality depends on admin-selected Claude/GPT/Gemini/open models."
+  },
+  "continue": {
+    "benchmark": null,
+    "benchmark_source_url": "https://theworldofai.org/ai-ecosystem/technology-and-core-infrastructure/8a366d55/",
+    "best_for": "Open-source BYOK/local-model assistant in VS Code/JetBrains/CLI; 36,691 GitHub stars at 2026-12-17 is popularity, not quality, and there is no included model to benchmark."
+  },
+  "jetbrains-ai-assistant": {
+    "benchmark": "SWE-Rebench 61.6% resolved (72.7% pass@5), Junie agent, independent Nebius benchmark quoted by JetBrains, 2026-06-17; model version for the run was not stated and free AI credits are only 3 per 30 days",
+    "benchmark_source_url": "https://blog.jetbrains.com/junie/2026/06/junie-coding-agent-out-of-beta",
+    "quality_tier": "strong",
+    "best_for": "JetBrains IDE users who want an agent using the IDE debugger, inspections and semantic index."
+  },
+  "amazon-q-developer": {
+    "benchmark": "SWE-bench Verified 66% and SWT-bench Verified 49%, Amazon Q Developer software-development agent (model undisclosed), vendor-reported by AWS, 2025-04-21; no newer public score found and IDE-plugin support ends 2027-04-30",
+    "benchmark_source_url": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-q-developer-releases-state-art-agent-feature-development/",
+    "quality_tier": "good",
+    "best_for": "AWS-centric feature development, code transformation and test generation in the IDE/CLI."
+  },
+  "google-jules": {
+    "benchmark": "SWE-bench Verified 63.8% with a custom agent setup, Gemini 2.5 Pro Experimental, vendor-reported by Google, 2025-03-25; the free Jules plan is listed with Gemini 2.5 Pro while paid Google AI plans unlock later model variants",
+    "benchmark_source_url": "https://9to5google.com/2025/03/25/gemini-2-5-pro-experimental/",
+    "quality_tier": "good",
+    "best_for": "Asynchronous GitHub issue-to-PR tasks on a generous free daily quota."
+  },
+  "v0-by-vercel": {
+    "benchmark": "93.87% error-free generation on Vercel's internal web-development evaluation, v0-1.5-md, vendor-reported, 2025-06-01; that model family has since been replaced by v0 Mini/Pro/Max with no public correctness benchmark, and this is not SWE-bench",
+    "benchmark_source_url": "https://vercel.com/blog/v0-composite-model-family",
+    "quality_tier": "good",
+    "best_for": "React/Next.js UI and full-stack prototypes that deploy to Vercel or sync to GitHub."
+  },
+  "bolt-new": {
+    "benchmark": "DesignArena Builder 1,182 Elo, #13 of 15 hosted builders, model undisclosed, official leaderboard as read 2026-12-16; this measures hosted app-builder design output, not SWE-bench issue resolution",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/designarena-builder/",
+    "quality_tier": "basic",
+    "best_for": "Browser-based full-stack app building with a large free token allowance and code export."
+  },
+  "lovable": {
+    "benchmark": "DesignArena Builder 1,243 Elo, #3 of 15 hosted builders, model undisclosed, official leaderboard as read 2026-12-16; this measures hosted app-builder design output, not SWE-bench issue resolution",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/designarena-builder/",
+    "quality_tier": "strong",
+    "best_for": "Non-coders building full-stack web apps from prompts with Supabase-style backend provisioning."
+  },
+  "poolside": {
+    "benchmark": "SWE-bench Multilingual 78.5%, SWE-Bench Pro (public) 59.4% and Terminal-Bench 2.1 70.2%, Laguna S 2.1 (118B/8B active), vendor-reported by Poolside, 2026-07-21; no SWE-bench Verified score published for S 2.1 and no free tier",
+    "benchmark_source_url": "https://poolside.ai/blog/introducing-laguna-s-2-1",
+    "quality_tier": "strong",
+    "best_for": "Open-weight, long-horizon agentic coding models for enterprise/self-hosted deployment."
+  },
+  "augment-code": {
+    "benchmark": "SWE-bench Pro (public, 731 tasks) 51.80%, Auggie CLI with Claude Opus 4.5, vendor-reported by Augment, 2026-02-04; not on Scale AI's public leaderboard and no free tier",
+    "benchmark_source_url": "https://www.augmentcode.com/blog/auggie-tops-swe-bench-pro",
+    "quality_tier": "strong",
+    "best_for": "Large, complex multi-repo codebases where deep semantic context retrieval matters."
+  },
+  "sourcegraph-cody": {
+    "benchmark": null,
+    "benchmark_source_url": "https://outlier.host/vs/outlier-vs-sourcegraph-cody/",
+    "best_for": "Enterprise monorepo code intelligence with admin-selected frontier models; Sourcegraph publishes no Cody resolve-rate benchmark and Free/Pro were discontinued."
+  },
+  "amp": {
+    "benchmark": null,
+    "benchmark_source_url": "https://aitoolsforest.com/ai-tools/sourcegraph-amp/",
+    "best_for": "Frontier-model agentic coding with BYOK/subscription on the free Hobby tier; Amp publishes no disclosed-methodology SWE-bench/Terminal-Bench score for the shipped product."
+  },
+  "trae": {
+    "benchmark": "SWE-bench Verified 78.8%, TRAE agent with Doubao-Seed-Code, official SWE-bench Verified leaderboard submission, 2025-09-28; the current free tier is Auto-mode only with a one-time allowance and SOLO excluded, so this ensemble/model score does not describe free use",
+    "benchmark_source_url": "https://www.codesota.com/browse/agentic/swe-bench",
+    "quality_tier": "strong",
+    "best_for": "Low-cost agentic IDE work, especially where ByteDance/Seed models are available."
+  },
+  "kiro": {
+    "benchmark": "SWE-bench Verified 77.2%, Claude Sonnet 4.5 (the strongest named model on Kiro Free), vendor-reported by Anthropic, 2025-09-29; this is the underlying model score, not a Kiro-harness score, and paid Kiro unlocks newer premium models",
+    "benchmark_source_url": "https://decrypt.co/342055/anthropic-claims-best-coding-model-world-claude-sonnet-4-5-tested",
+    "quality_tier": "good",
+    "best_for": "Spec-driven development with requirements/design/tasks before code, including Claude Sonnet 4.5 on the free tier."
+  },
+  "zed-ai": {
+    "benchmark": null,
+    "benchmark_source_url": "https://benchgecko.ai/agent/zed",
+    "best_for": "Fast native editor with BYOK/external agents; Zed has published no SWE-bench/GAIA/OSWorld benchmark score and free AI requires your own keys."
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "replicate": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.modellix.ai/blog/replicate-alternatives",
+    "quality_tier": null,
+    "best_for": "Broadest community model catalog for prototyping via API; quality depends entirely on the hosted model chosen, and there is no recurring free tier."
+  },
+  "leonardo-ai": {
+    "benchmark": "LMArena text-to-image 1013 Elo, rank 94 (Lucid Origin), snapshot 2026-12-17; free plan is Auto-model only, so this own-model score may not be the free model",
+    "benchmark_source_url": "https://genmagic.co/benchmarks/lmarena-text-to-image",
+    "quality_tier": "basic",
+    "best_for": "Daily free tokens (150/day, public outputs) and many models in one app for casual image generation."
+  },
+  "recraft": {
+    "benchmark": "Artificial Analysis AA-Image-T2I v2.1: 1026±10 Elo, rank 40 (Recraft V4.1 Utility), Dec 2026 snapshot; paid API model, free plan is credit-limited Recraft models only",
+    "benchmark_source_url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image",
+    "quality_tier": "strong",
+    "best_for": "Native editable SVG/vector and brand-design assets, which general image models do not produce."
+  },
+  "fal-ai": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.modellix.ai/blog/replicate-alternatives",
+    "quality_tier": null,
+    "best_for": "Low-latency media API (FLUX, video, audio) with warm pools; quality is the hosted model's, API is pay-as-you-go with only a short fal Agent trial free."
+  },
+  "ideogram": {
+    "benchmark": "Artificial Analysis AA-Image-T2I v2.1: 1024±10 Elo, rank 44 (Ideogram 4.0 Quality), Dec 2026 snapshot; also LMArena 1196, rank 26, 2026-12-16; no free tier for new accounts, so this is a paid model",
+    "benchmark_source_url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image",
+    "quality_tier": "strong",
+    "best_for": "Posters, logos and images where embedded text must be spelled correctly."
+  },
+  "midjourney": {
+    "benchmark": null,
+    "benchmark_source_url": "https://blog.nestifylab.com/best-ai-image-generator-december-2026/",
+    "quality_tier": null,
+    "best_for": "Cinematic concept art and a distinctive aesthetic look; not ranked on LMArena/Artificial Analysis in Dec 2026 and paid-only (no free tier)."
+  },
+  "black-forest-labs-flux": {
+    "benchmark": "Artificial Analysis AA-Image-T2I v2.1: 1186±12 Elo, rank 8 (FLUX 3.1 Image Fast, Dec 2026) and 1183±12 rank 9 (Quality); paid API, some older FLUX weights are self-hostable free",
+    "benchmark_source_url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image",
+    "quality_tier": "frontier",
+    "best_for": "Photorealistic commercial images via API, with open-weight FLUX variants as a self-hosting fallback."
+  },
+  "runware": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.modellix.ai/blog/replicate-alternatives",
+    "quality_tier": null,
+    "best_for": "High-volume image generation where per-image unit cost dominates (cheap FLUX routes); $2 trial credit for business-email signups, then pay-as-you-go."
+  },
+  "segmind": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.modellix.ai/blog/replicate-alternatives",
+    "quality_tier": null,
+    "best_for": "Multi-step visual workflows chained behind one API endpoint; quality is the hosted model's and there is no free tier."
+  },
+  "adobe-firefly": {
+    "benchmark": null,
+    "benchmark_source_url": "https://mindgrow.io/blog/best-ai-image-generator",
+    "quality_tier": null,
+    "best_for": "Client/commercial work inside Adobe apps where licensed-training-data and indemnity matter; Firefly's own models are not on the Dec 2026 blind-vote leaderboards, free plan has limited daily generations."
+  },
+  "bing-image-creator": {
+    "benchmark": "LMArena text-to-image 1377, top-5 area (Microsoft MAI-Image-2.7), 2026-12-08 snapshot; Bing's help page names an earlier MAI-Image-2.6-Flash, so the free Bing model may trail this benchmarked one",
+    "benchmark_source_url": "https://blog.nestifylab.com/best-ai-image-generator-december-2026/",
+    "quality_tier": "frontier",
+    "best_for": "Free photorealistic images with a Microsoft account (15 fast creations/day, then slower)."
+  },
+  "nightcafe": {
+    "benchmark": null,
+    "benchmark_source_url": "https://browsing.ai/best/ai-image-generators",
+    "quality_tier": null,
+    "best_for": "Artistic/painterly styles and community challenges across many models; quality varies by model chosen, free credits are small daily amounts."
+  },
+  "craiyon": {
+    "benchmark": null,
+    "benchmark_source_url": "http://pocketsquare.io/blog/best-free-ai-art-software/",
+    "quality_tier": null,
+    "best_for": "Instant no-signup fun drafts and memes; lowest image quality in comparative free-generator tests, free images are watermarked/public."
+  },
+  "clipdrop": {
+    "benchmark": null,
+    "benchmark_source_url": "https://aifans.fan/categories/image-generation/",
+    "quality_tier": null,
+    "best_for": "Product-photo editing steps other generators skip — background removal, cleanup, relight and upscaling — with limited free daily uses per tool."
+  },
+  "photoroom": {
+    "benchmark": null,
+    "benchmark_source_url": "https://browsing.ai/best/ai-image-generators",
+    "quality_tier": null,
+    "best_for": "Clean white-background and lifestyle product photos for Shopify/Amazon/Etsy sellers; free plan caps exports and is non-commercial."
+  },
+  "elevenlabs": {
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1345±14 Elo, rank 2 (Eleven v4 Turbo, Sep 2026 model), data 2026-12-17; also AA-WER v2.2 STT 1.95% (Scribe v3, Dec 2026, independent); free plan is 10k credits/month, benchmark models are paid-API priced",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "frontier",
+    "best_for": "Most natural voiceover/voice cloning plus top-ranked transcription in one platform."
+  },
+  "deepgram": {
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 5.18% WER (Nova-3), Dec 2026; $200 one-time free credit covers this model",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "good",
+    "best_for": "Lowest-latency streaming transcription for voice agents, trading some accuracy for speed."
+  },
+  "assemblyai": {
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 2.51% WER, rank 7 (AssemblyAI-STT-3.7), Dec 2026; $50 one-time free credits",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "strong",
+    "best_for": "All-round transcription API with diarization and speech-understanding extras in one call."
+  },
+  "cartesia": {
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1296±12 Elo, rank 7 (Sonic 3.6, Aug 2026 model), data 2026-12-17; free plan 20k credits/month, no commercial licence",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "strong",
+    "best_for": "Real-time voice agents needing very low time-to-first-audio with near-frontier voice quality."
+  },
+  "gladia": {
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 3.23% WER, rank 8 (Solaria-3), Dec 2026 — not Gladia's own vendor benchmark; 50 EUR one-time free credits",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "strong",
+    "best_for": "Cheap multilingual batch and real-time transcription (100+ languages on Solaria-1)."
+  },
+  "speechmatics": {
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 4.05% WER, rank 10 (Speechmatics Enhanced; Melia 4.87%), Dec 2026; $100 one-time free credit",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "good",
+    "best_for": "55+ language transcription with an on-premises option and cheap batch rates."
+  },
+  "rev-ai": {
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 5.92% WER (Rev AI / Reverb), Dec 2026; free credits equal about 5 hours",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "good",
+    "best_for": "Captions/transcription where a human-transcription fallback (Rev) matters more than raw WER."
+  },
+  "otter-ai": {
+    "benchmark": "Independent meeting test (Sep 2026, 200 utterances/tool, clean US English): 96% word accuracy, highest of 10 tools — small-sample test, not AA-WER; free Basic plan 300 min/month",
+    "benchmark_source_url": "https://nesyona.com/articles/best-ai-meeting-assistants?utm_source=deskdeploy&utm_medium=cross-link&utm_campaign=ai-productivity-tools&utm_content=read-next",
+    "quality_tier": "good",
+    "best_for": "Live meeting transcripts you can watch and search during the call, on a usable free plan."
+  },
+  "fireflies-ai": {
+    "benchmark": "Independent meeting test (Sep 2026, 200 utterances/tool): 94% word accuracy and 92% action-item recall — small-sample test, not AA-WER; free plan transcription is conditional on shared/auto-join meetings",
+    "benchmark_source_url": "https://nesyona.com/articles/best-ai-meeting-assistants?utm_source=deskdeploy&utm_medium=cross-link&utm_campaign=ai-productivity-tools&utm_content=read-next",
+    "quality_tier": "good",
+    "best_for": "Meeting notes with deep CRM/calendar integrations and strong action-item extraction."
+  },
+  "playht": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.aiinsiders.net/tools/reviews/playht",
+    "quality_tier": null,
+    "best_for": "Nothing current: PlayHT/PlayAI shut down 2025-12-31 after Meta acquired the team — migrate voice work to ElevenLabs, Cartesia or Murf."
+  },
+  "murf": {
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1157±11 Elo, rank 34 (Falcon 2, Jul 2026 model), data 2026-12-17; free Studio is 10 minutes with no downloads/commercial rights",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "good",
+    "best_for": "E-learning and explainer voiceover in a studio editor, plus a cheap TTS API."
+  },
+  "speechify": {
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1297±14 Elo, rank 6 (Simba 3.5, Nov 2026 model), data 2026-12-17; API free allowance is smaller for Simba 3.5 (250k chars/month) than the headline 500k",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "strong",
+    "best_for": "Cheap high-quality TTS API and reading documents aloud; free reader voices are basic/robotic."
+  },
+  "resemble-ai": {
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1109±11 Elo, rank 47 (Chatterbox HD, May 2025 model), data 2026-12-17; voice generation/cloning is withdrawn for new customers in 2026 per dataset, leaving deepfake detection",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "good",
+    "best_for": "Audio deepfake detection for new customers; its ranked cloning model is legacy access only."
+  },
+  "mubert": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.firmcritics.com/blog/best-ai-music-generators-for-background-tracks/",
+    "quality_tier": null,
+    "best_for": "Long ambient/streaming background loops that run for hours; free Ambassador plan is non-commercial and tracks cannot go to Content ID/streaming."
+  },
+  "soundraw": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.firmcritics.com/blog/best-ai-music-generators-for-background-tracks/",
+    "quality_tier": null,
+    "best_for": "Licence-clear, controllable background music for monetised video (trained on in-house music); free account is preview-only with no downloads."
+  },
+  "aiva": {
+    "benchmark": null,
+    "benchmark_source_url": "https://www.firmcritics.com/blog/best-ai-music-generators-for-background-tracks/",
+    "quality_tier": null,
+    "best_for": "Cinematic/orchestral and game scores with MIDI export; free downloads are non-commercial and AIVA owns copyright until Pro."
+  },
+  "lalal-ai": {
+    "benchmark": "Independent stem-separation test (Nov-Dec 2026, competitor-run): SDR vocals 14.36 dB, drums 15.13 dB, bass 15.21 dB (Andromeda-era cloud model); free Starter is preview-only, no downloads",
+    "benchmark_source_url": "https://stemsplitteronline.com/guides/stem-splitter-online-vs-lalal-ai",
+    "quality_tier": "strong",
+    "best_for": "Extracting vocals/instruments (10 stem types) for remixes and acapellas without a DAW."
+  },
+  "krisp": {
+    "benchmark": "Independent review test (2026): average 97% background-noise removal across 8 noise sources, 8.3/10; no free tier, 7-day trial then paid",
+    "benchmark_source_url": "https://toolsdepth.com/reviews/krisp-ai-review-2026",
+    "quality_tier": "strong",
+    "best_for": "Real-time noise/echo removal on both mic and incoming call audio in any calling app."
+  },
+  "heygen": {
+    "benchmark": "Artificial Analysis text-to-video: 1150 Elo, rank 9 (HeyGen's own video model), read 2026-11-26; free plan is 3 watermarked avatar videos/month, generative video uses paid credits",
+    "benchmark_source_url": "https://trialsheet.com/best/ai-video-generators",
+    "quality_tier": "strong",
+    "best_for": "Avatar presenters plus video translation with lip-sync across 175+ languages."
+  },
+  "synthesia": {
+    "benchmark": "Independent avatar benchmark (2026-09-22, blind 5-person panel): 43/60 overall, avatar realism/lip-sync 9/10 (best tested); free Basic is watermarked, share-by-link only",
+    "benchmark_source_url": "https://thebenchmarklab.com/best-ai-video-ugc-tools",
+    "quality_tier": "strong",
+    "best_for": "Corporate training/compliance presenter videos where realism and SCORM matter."
+  },
+  "d-id": {
+    "benchmark": "Independent avatar benchmark (2026-09-22, blind panel): avatar realism/lip-sync 5/10, lowest of 8 tools; no free tier, 14-day watermarked trial",
+    "benchmark_source_url": "https://thebenchmarklab.com/best-ai-video-ugc-tools",
+    "quality_tier": "basic",
+    "best_for": "Cheap photo-to-talking-head clips and developer API use, not polished customer-facing presenters."
+  },
+  "pictory": {
+    "benchmark": null,
+    "benchmark_source_url": "https://thetechcortex.blogspot.com/2026/11/invideo-vs-pictory-vs-fliki.html",
+    "quality_tier": null,
+    "best_for": "Repurposing existing scripts/blog posts into captioned stock-footage videos fast; trial only, weakest at generating from nothing."
+  },
+  "invideo": {
+    "benchmark": null,
+    "benchmark_source_url": "https://thetechcortex.blogspot.com/2026/11/invideo-vs-pictory-vs-fliki.html",
+    "quality_tier": null,
+    "best_for": "Faceless videos from a bare prompt with stock footage, voiceover and captions in one pipeline; free plan is watermarked with unpublished credit allowance."
+  },
+  "fliki": {
+    "benchmark": null,
+    "benchmark_source_url": "https://thetechcortex.blogspot.com/2026/11/invideo-vs-pictory-vs-fliki.html",
+    "quality_tier": null,
+    "best_for": "Voice-led script-to-video where narration quality matters more than visuals; free plan is 3 credits/month, watermarked."
+  },
+  "veed": {
+    "benchmark": "Independent single-clip test (2026-11-14, free plans): caption WER 3.4% on one 2-minute talking-head clip — small-sample test; free exports watermarked 720p",
+    "benchmark_source_url": "https://instantstudio.in/best-ai-video-editor/",
+    "quality_tier": "good",
+    "best_for": "Browser video editing with animated/karaoke captions and subtitle styling."
+  },
+  "opus-clip": {
+    "benchmark": "Independent subtitle test (Sep 2026, same 3-minute video per tool): 94-96% caption accuracy; free plan 60 credits/month, watermarked, clips expire after 3 days",
+    "benchmark_source_url": "https://zekaiwork.com/best-ai-subtitle-generators/",
+    "quality_tier": "good",
+    "best_for": "Turning long podcasts/webinars into captioned short clips automatically."
+  },
+  "captions": {
+    "benchmark": "Independent subtitle test (Sep 2026, same 3-minute video per tool): 96-98% caption accuracy; free credits are one-time, not monthly",
+    "benchmark_source_url": "https://zekaiwork.com/best-ai-subtitle-generators/",
+    "quality_tier": "good",
+    "best_for": "Mobile-first captioned social video with a large caption-template library."
+  },
+  "submagic": {
+    "benchmark": "Independent single-clip test (2026-11-14): caption WER 0.9% (3 errors/327 words) and best-looking captions, but free export hit a paywall in that test",
+    "benchmark_source_url": "https://instantstudio.in/best-ai-video-editor/",
+    "quality_tier": "good",
+    "best_for": "Trendy styled captions (35+ animated templates) for vertical talking-head shorts."
+  },
+  "kapwing": {
+    "benchmark": "Independent subtitle test (Sep 2026, same 3-minute video per tool): 90-93% caption accuracy; free plan has only 10 lifetime AI credits and watermarked 720p exports",
+    "benchmark_source_url": "https://zekaiwork.com/best-ai-subtitle-generators/",
+    "quality_tier": "good",
+    "best_for": "Collaborative browser editing with 100+ caption presets and editable transcripts."
+  },
+  "suno": {
+    "benchmark": "Artificial Analysis AA-Music v1.1 (blind panel): vocals 1144 Elo and instrumental 1148 Elo, rank 1 instrumental (Suno v6), read 2026-11-06; free plan uses free models only, so v6 quality is effectively paid-plan",
+    "benchmark_source_url": "https://ai.vi.ki/best-ai-music-generator/history/3",
+    "quality_tier": "frontier",
+    "best_for": "Full songs with vocals/lyrics from a prompt, with paid downloads and commercial rights."
+  },
+  "udio": {
+    "benchmark": "Artificial Analysis Music Arena snapshot 2026-09-02: vocals 967 Elo rank 14/15 and instrumental 954 rank 16/18 (Udio v1.5 Allegro); absent from the current v1.1 boards and downloads are disabled on all tiers",
+    "benchmark_source_url": "https://gengrades.com/suno-vs-udio",
+    "quality_tier": "basic",
+    "best_for": "Song drafting inside Udio only — no downloads under its licensed-platform transition, well behind Suno in blind tests."
+  },
+  "runway": {
+    "benchmark": "Artificial Analysis text-to-video: 911±14 Elo, rank 39 (Runway Gen-4.5 720p, silent board), snapshot 2026-12-17; LMArena 1224 rank 31 (2026-12-16); free plan is 125 one-time credits",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "good",
+    "best_for": "Editing/controlling real footage and pro video workflows rather than top blind-vote generation quality."
+  },
+  "kling-ai": {
+    "benchmark": "Artificial Analysis text-to-video: 1117±14 Elo, rank 12 (Kling 4.0), snapshot 2026-12-17; LMArena text-to-video 1507, rank 5 (Kling 4.0, 2026-12-16); free credits are login/registration grants, watermarked, non-commercial",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "frontier",
+    "best_for": "Long single-take generated clips (up to 30s) with strong motion quality."
+  },
+  "luma-dream-machine": {
+    "benchmark": "Artificial Analysis image-to-video: 815±16 Elo, rank 50 (Ray 3.2), snapshot 2026-12-17; LMArena text-to-video Ray3 1207 rank 35; no free tier",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "basic",
+    "best_for": "HDR/EXR-oriented generated video for post-production pipelines, at paid-plan prices."
+  },
+  "pika": {
+    "benchmark": "Artificial Analysis text-to-video: 1095±13 Elo, rank 18 (Pika H3 Flex), snapshot 2026-12-17; free account has 0 monthly credits, generation requires purchased credits",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "strong",
+    "best_for": "Cheap, playful social clips and creative effects (Pikaffects-style transformations)."
+  }
+}

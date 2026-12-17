@@ -26,7 +26,11 @@
     "context_window": "1M tokens on Gemini 4 models",
     "trains_on_data_free": true,
     "ads_free_tier": false,
-    "decision_notes": "Best free API quota, but free-tier content may train Google models."
+    "decision_notes": "Best free API quota, but free-tier content may train Google models.",
+    "benchmark": "Paid flagship Gemini 4 Neon (xhigh): Artificial Analysis Intelligence Index v5 61.5 (result 2026-11-18; board read 2026-12-17); free-tier models are weaker (Gemini 4 Hydrogen 54.1 xhigh, Flash-Lite much lower)",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "frontier",
+    "best_for": "Frontier multimodal reasoning and long-context work; free tier still reaches a strong mid model (Hydrogen)"
   },
   {
     "id": "groq",
@@ -56,7 +60,11 @@
     "decision_notes": "Fastest simple free start, but Dec 2026 free limits are tiny (100 req/day) and the catalog is narrow.",
     "free_models": "openai/gpt-oss-120b; openai/gpt-oss-20b; qwen/qwen3.8-27b (preview); openai/gpt-oss-safeguard-20b (preview); Whisper speech-to-text",
     "paid_models": "openai/gpt-oss-120b; openai/gpt-oss-20b; qwen/qwen3.8-27b (preview); Whisper speech-to-text",
-    "trains_on_data_free": false
+    "trains_on_data_free": false,
+    "benchmark": "Inference platform (not own model): best free chat model qwen3.8-27b AA Intelligence Index v5 20 (xhigh); AA speed on gpt-oss-120b 455.0 tok/s (AA snapshot 2026-12-02)",
+    "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
+    "quality_tier": "good",
+    "best_for": "Very fast free inference for small open models; quality ceiling is the small catalogue"
   },
   {
     "id": "cerebras",
@@ -86,7 +94,11 @@
     "decision_notes": "Trial only, card required and credit expires in 30 days; choose for extreme speed, not a standing free tier.",
     "free_models": "gpt-oss-120b (via $5 trial credit); qwen-3.8-27b (via $5 trial credit)",
     "paid_models": "gpt-oss-120b; qwen-3.8-27b; Dedicated-endpoint models (e.g. Kimi, GLM, DeepSeek)",
-    "trains_on_data_free": false
+    "trains_on_data_free": false,
+    "benchmark": "Inference platform (not own model): gpt-oss-120b AA v5 4 / Qwen3.8-27B 20; AA speed 1,746.8 tok/s on gpt-oss-120b (2026-12-02), fastest measured; $5 trial credit only",
+    "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
+    "quality_tier": "good",
+    "best_for": "Fastest token generation available; tiny model catalogue"
   },
   {
     "id": "openrouter-free",
@@ -116,7 +128,11 @@
     "decision_notes": "Best free variety in one key, but some free hosts may train on prompts; check privacy toggles per model.",
     "free_models": "openrouter/free router; google/gemma-4-31b-it:free; nvidia/nemotron-3-ultra-550b-a55b:free; Rotating :free variants (list changes often)",
     "paid_models": "400+ routed models from OpenAI, Anthropic, Google, Meta, DeepSeek, Qwen and others",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Router (not own model): Muse Ember 1.1 AA v5 41 was free until 2026-12-15 and drew 22.4T tokens in week ending 2026-12-16 (OpenRouter usage = popularity, not quality); current top free listings (Nemotron 3 Ultra etc.) are unrated on AA",
+    "benchmark_source_url": "https://www.ultragamerz.com/data/openrouter-usage/",
+    "quality_tier": "strong",
+    "best_for": "One API for rotating free models; lineup and quality change without notice"
   },
   {
     "id": "mistral-la-plateforme",
@@ -145,7 +161,11 @@
     "context_window": "1M tokens Large 4; 256K Small 4/Ministral",
     "trains_on_data_free": null,
     "ads_free_tier": false,
-    "decision_notes": "Do not count on free API calls; prepaid credits or paid plan required."
+    "decision_notes": "Do not count on free API calls; prepaid credits or paid plan required.",
+    "benchmark": "Paid flagship Mistral Large 4: AA Intelligence Index v5 26 (read 2026-12-14/17); no free API tier, so this is not a free-model score",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "good",
+    "best_for": "Open-weight European models and EU-language work at low token prices, not frontier reasoning"
   },
   {
     "id": "cohere",
@@ -175,7 +195,11 @@
     "commercial_use_free": false,
     "trains_on_data_free": true,
     "ads_free_tier": false,
-    "decision_notes": "Free trial is for prototyping only, not production."
+    "decision_notes": "Free trial is for prototyping only, not production.",
+    "benchmark": "Command A+ (command-a-plus-05-2026, May 2026): AA Intelligence Index 37 at launch (pre-v5 index, NOT comparable with Dec 2026 v5 scores); vendor-reported tau2-Bench Telecom 85%, MMMU-Pro 63%",
+    "benchmark_source_url": "https://cohere.com/blog/command-a-plus",
+    "quality_tier": "good",
+    "best_for": "Enterprise RAG/agents, retrieval and 48-language work deployable privately; trial key is for testing"
   },
   {
     "id": "hugging-face-inference",
@@ -235,7 +259,11 @@
     "decision_notes": "No trial and a $15 first purchase; strong paid open-model catalog, training opt-in is off by default.",
     "free_models": "None (no free tier)",
     "paid_models": "DeepSeek V4.1 Flash; GLM-5.3; Kimi K3 / K3.1 Pro; Qwen3.8 family; StepFun Step 5",
-    "trains_on_data_free": false
+    "trains_on_data_free": false,
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47); AA speed 284.4 tok/s on DeepSeek V4.1 Flash 1017 and 117.6 tok/s on gpt-oss-120b (AA data Nov-Dec 2026); no free tier",
+    "benchmark_source_url": "https://www.together.ai/models/kimi-k3-1-pro",
+    "quality_tier": "strong",
+    "best_for": "Broad open-model catalogue plus fine-tuning; pay from first credit purchase"
   },
   {
     "id": "fireworks-ai",
@@ -265,7 +293,11 @@
     "decision_notes": "Effectively paid after a token starter credit; cheap fast serverless rates and no training without opt-in.",
     "free_models": "Serverless catalog via implied $1 starter credit",
     "paid_models": "Kimi K3 / K3.1 Pro; GLM 5.3 / 5.3 Flash; DeepSeek V4.1 Flash; Qwen 3.8 Max; gpt-oss-120b; Nemotron 3.5 Lightning",
-    "trains_on_data_free": false
+    "trains_on_data_free": false,
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47, incl. half-price Spot tier); AA speed 242.6 tok/s on DeepSeek V4.1 Flash 1017 (2026-11-18); ~$1 starter credit only",
+    "benchmark_source_url": "https://novita.ai/compare/best-fastest-llm-api",
+    "quality_tier": "strong",
+    "best_for": "Fast serverless open models with Spot discounts for retry-tolerant workloads"
   },
   {
     "id": "sambanova-cloud",
@@ -295,7 +327,11 @@
     "decision_notes": "Real no-card free tier but only 20 req/day per model and models are Preview, so prototype only.",
     "free_models": "gpt-oss-120b; GLM-5.3; MiniMax-M3.1-Flash; gemma-4-31B-it",
     "paid_models": "gpt-oss-120b; GLM-5.3; MiniMax-M3.1-Flash; gemma-4-31B-it",
-    "trains_on_data_free": false
+    "trains_on_data_free": false,
+    "benchmark": "Inference platform (not own model): AA speed 552.9 tok/s on gpt-oss-120b (AA v5 4; snapshot 2026-12-02); free tier covers its small preview catalogue, all evaluation-only",
+    "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
+    "quality_tier": "good",
+    "best_for": "Fast free preview inference; small, unstable catalogue"
   },
   {
     "id": "nvidia-nim",
@@ -325,7 +361,11 @@
     "decision_notes": "Generous free prototyping up to 40 RPM, but trial terms bar production and prompts are recorded to improve products.",
     "free_models": "Nemotron 3.5 Super / Lightning; Kimi K3.1 Pro; Mistral Large 4; MiniMax M3.1 Flash; GLM 5.3 Flash; StepFun Step 5 Preview; Embedding, reranking and vision models",
     "paid_models": "Partner endpoints (per-token, partner pricing); Self-hosted NIM under NVIDIA AI Enterprise",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Inference platform (not own model): free prototyping catalogue incl. Kimi K3.1 Pro (AA v5 47), GLM-5.3-Flash (28), Step 5 Preview (Step 5 AA 40) as checked 2026-12-10; no AA speed figure found for NIM endpoints",
+    "benchmark_source_url": "https://github.com/peter123023/awesome-free-llm-api/blob/HEAD/README.en.md",
+    "quality_tier": "strong",
+    "best_for": "Free prototyping of top open models at 40 RPM; evaluation-only, catalogue rotates"
   },
   {
     "id": "github-models",
@@ -376,7 +416,11 @@
     "decision_notes": "Huge 200M free tokens per current model, but training use is on by default and opting out needs a payment method.",
     "free_models": "voyage-4-large; voyage-4; voyage-4-lite; voyage-context-4; voyage-code-4; voyage-finance-2; voyage-law-2; rerank-3 / rerank-3-lite; voyage-multimodal-3.5",
     "paid_models": "voyage-4-large; voyage-4; voyage-4-lite; voyage-context-4; voyage-code-4; rerank-3 / rerank-3-lite; Older models (no free tokens)",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "MTEB English average 65.1, led the public leaderboard at launch — voyage-3-large, Jan 2025 (MTEB snapshot reported by Voyage AI; family since succeeded by voyage-4)",
+    "benchmark_source_url": "https://aiwiki.ai/wiki/voyage_3",
+    "quality_tier": "frontier",
+    "best_for": "Top-quality retrieval embeddings for RAG, incl. long documents (32K context)."
   },
   {
     "id": "jina-ai",
@@ -404,7 +448,11 @@
     "decision_notes": "10M free tokens and keyless Reader are non-commercial only; buy a token pack for production.",
     "free_models": "Reader (r.jina.ai); Search (s.jina.ai); jina-embeddings-v5; jina-reranker-v3.5",
     "paid_models": "Reader; Search; jina-embeddings-v5; jina-reranker-v3.5; Classifier / Segmenter",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "MTEB English v2 average 71.7 and MMTEB 67.7 — jina-embeddings-v5-text-small (677M), released 18 Feb 2026, vendor model card on Hugging Face; claimed best multilingual model under 1B params",
+    "benchmark_source_url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-small",
+    "quality_tier": "strong",
+    "best_for": "Multilingual embeddings plus reader/search/reranker on one token balance, incl. self-hostable open weights."
   },
   {
     "id": "tavily",
@@ -431,7 +479,11 @@
     "decision_notes": "1,000 free credits/month with no card; terms allow training use of inputs/outputs, and Research can burn 250 credits.",
     "free_models": "Search; Extract; Crawl / Map; Research (mini/pro)",
     "paid_models": "Search; Extract; Crawl / Map; Research (mini/pro)",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Independent OpenBenchmarks web-search board, last measured 2 Dec 2026: 99.0% factual-lookup accuracy (300 questions) at 3.07 s median in advanced mode; 91.7% at 1.60 s in basic mode",
+    "benchmark_source_url": "https://openbenchmarks.com/web-search",
+    "quality_tier": "good",
+    "best_for": "Agents that want extracted page text and a written answer in one request; weaker on multi-hop questions in other open tests."
   },
   {
     "id": "brave-search-api",
@@ -458,7 +510,11 @@
     "decision_notes": "No standalone free plan; $5 monthly credit covers about 1,000 searches and attribution/storage terms need checking.",
     "free_models": "Search incl. LLM Context (via $5 monthly credit); Answers (via $5 monthly credit); Autosuggest / Spellcheck (via $5 monthly credit each)",
     "paid_models": "Search incl. LLM Context; Answers; Autosuggest; Spellcheck; Enterprise",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Independent OpenBenchmarks board, 2 Dec 2026: 98.7% factual-lookup accuracy (300 questions) at 626 ms median via LLM Context endpoint; 96.7% at 540 ms via web search",
+    "benchmark_source_url": "https://openbenchmarks.com/web-search",
+    "quality_tier": "strong",
+    "best_for": "Independent (non-Google/Bing) web index with steady low latency for LLM grounding."
   },
   {
     "id": "elevenlabs",
@@ -481,7 +537,11 @@
     "specialty": "specialist",
     "commercial_use_free": false,
     "decision_notes": "Free use is non-commercial and publishing free content requires attribution to elevenlabs.io/11.ai; commercial licence starts on Starter.",
-    "free_models": "Eleven v4/v3 family; Multilingual v2; Flash/Turbo variants"
+    "free_models": "Eleven v4/v3 family; Multilingual v2; Flash/Turbo variants",
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1345±14 Elo, rank 2 (Eleven v4 Turbo, Sep 2026 model), data 2026-12-17; also AA-WER v2.2 STT 1.95% (Scribe v3, Dec 2026, independent); free plan is 10k credits/month, benchmark models are paid-API priced",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "frontier",
+    "best_for": "Most natural voiceover/voice cloning plus top-ranked transcription in one platform."
   },
   {
     "id": "deepgram",
@@ -505,7 +565,11 @@
     "commercial_use_free": true,
     "decision_notes": "$200 free credit covers pay-as-you-go models; commercial integration into your own product is allowed, standalone resale is not. Model Improvement Program trains by default; opt out per request with mip_opt_out=true.",
     "free_models": "Nova-3; Flux STT; Aura-2 TTS",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 5.18% WER (Nova-3), Dec 2026; $200 one-time free credit covers this model",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "good",
+    "best_for": "Lowest-latency streaming transcription for voice agents, trading some accuracy for speed."
   },
   {
     "id": "assemblyai",
@@ -529,7 +593,11 @@
     "commercial_use_free": null,
     "decision_notes": "$50 free credits exclude the LLM Gateway; some files may train models after PII redaction and free users cannot opt out. Commercial use of free-credit output not explicitly established.",
     "free_models": "AssemblyAI-STT-3.7; Universal-2; STT-3.7-Realtime; STT-3.7-Realtime-Agent; AssemblyAI-TTS-1",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 2.51% WER, rank 7 (AssemblyAI-STT-3.7), Dec 2026; $50 one-time free credits",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "strong",
+    "best_for": "All-round transcription API with diarization and speech-understanding extras in one call."
   },
   {
     "id": "replicate",
@@ -671,7 +739,11 @@
       "research",
       "data"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Vendor-reported: most search queries take 1-20 ms; platform cited at 50,000 searches/sec (Algolia official blog, no run date/method published)",
+    "benchmark_source_url": "https://www.algolia.com/blog/algolia/10-stats-that-show-why-algolia-is-the-leader-in-search",
+    "quality_tier": "strong",
+    "best_for": "Instant search-as-you-type over your own catalog/content, typo-tolerant out of the box."
   },
   {
     "id": "typesense-cloud",
@@ -692,7 +764,11 @@
       "research",
       "data"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Independent 2026 commerce test (self-hosted engine, not Cloud): p50 9 ms / p99 24 ms query latency at 200 QPS on a 2M-SKU catalog, Typesense 27.1, 3-node cluster; fastest of Meilisearch/Typesense/Algolia in that test",
+    "benchmark_source_url": "https://contracollective.com/blog/meilisearch-vs-typesense-vs-algolia-headless-commerce-2026",
+    "quality_tier": "strong",
+    "best_for": "Algolia-style instant typo-tolerant search with resource-based (not per-query) cloud billing."
   },
   {
     "id": "cloudflare-workers",
@@ -1708,7 +1784,11 @@
     "free_models": "Auto only",
     "paid_models": "80+ models incl. Lucid, Phoenix, GPT Image 2.5, Nano Banana 2.1, Veo, Kling, Seedance",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "LMArena text-to-image 1013 Elo, rank 94 (Lucid Origin), snapshot 2026-12-17; free plan is Auto-model only, so this own-model score may not be the free model",
+    "benchmark_source_url": "https://genmagic.co/benchmarks/lmarena-text-to-image",
+    "quality_tier": "basic",
+    "best_for": "Daily free tokens (150/day, public outputs) and many models in one app for casual image generation."
   },
   {
     "card_required": null,
@@ -1734,7 +1814,11 @@
     "free_models": "Recraft models only",
     "paid_models": "Nano Banana; Seedream; GPT Image; Flux; Video models on Pro",
     "trains_on_data_free": true,
-    "watermark_free": false
+    "watermark_free": false,
+    "benchmark": "Artificial Analysis AA-Image-T2I v2.1: 1026±10 Elo, rank 40 (Recraft V4.1 Utility), Dec 2026 snapshot; paid API model, free plan is credit-limited Recraft models only",
+    "benchmark_source_url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image",
+    "quality_tier": "strong",
+    "best_for": "Native editable SVG/vector and brand-design assets, which general image models do not produce."
   },
   {
     "id": "mapbox",
@@ -2125,7 +2209,11 @@
     "commercial_use_free": false,
     "decision_notes": "Commercial licence and voice cloning start on Pro; the model family stays Sonic/Ink.",
     "free_models": "Sonic 3.6 (TTS); Ink 2 (STT)",
-    "paid_models": "Sonic family; Ink family; Voice cloning"
+    "paid_models": "Sonic family; Ink family; Voice cloning",
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1296±12 Elo, rank 7 (Sonic 3.6, Aug 2026 model), data 2026-12-17; free plan 20k credits/month, no commercial licence",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "strong",
+    "best_for": "Real-time voice agents needing very low time-to-first-audio with near-frontier voice quality."
   },
   {
     "id": "backblaze-b2",
@@ -2340,7 +2428,11 @@
     "context_window": "1.05M tokens on current GPT-6 models",
     "trains_on_data_free": false,
     "ads_free_tier": false,
-    "decision_notes": "No free tier; GPT-6 Luna is the cheap high-volume entry."
+    "decision_notes": "No free tier; GPT-6 Luna is the cheap high-volume entry.",
+    "benchmark": "Paid flagship GPT-6.3 Astra (max): AA Intelligence Index v5 64.0 (2026-12-11) and LMArena Text 1549 (2026-12-15); no free API tier (cheapest GPT-6 Luna scores 28)",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "frontier",
+    "best_for": "Hardest coding/agent tasks and general frontier work via API"
   },
   {
     "access_type": "api",
@@ -2369,7 +2461,11 @@
     "context_window": "1M tokens on current models",
     "trains_on_data_free": false,
     "ads_free_tier": false,
-    "decision_notes": "No free tier; Haiku price jumps 5x above 100K prompt tokens."
+    "decision_notes": "No free tier; Haiku price jumps 5x above 100K prompt tokens.",
+    "benchmark": "Paid flagship Claude Fable 5.2 (max): AA Intelligence Index v5 64.8, #1 (result 2026-11-09, board 2026-12-17); Claude Opus 5.5 59.1, Sonnet 5.5 54.7; no free API tier",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "frontier",
+    "best_for": "Long-horizon agents and coding; Fable leads AA Agent Arena, Opus leads WebDev boards"
   },
   {
     "access_type": "api",
@@ -2397,7 +2493,11 @@
     "paid_models": "grok-4.7, grok-4.6, grok-4.5, grok-4.3, grok-4.20",
     "context_window": "500K tokens (4.5-4.7); 1M (4.3/4.20)",
     "ads_free_tier": false,
-    "decision_notes": "No free tier; prompts at 200K+ tokens bill double on whole request."
+    "decision_notes": "No free tier; prompts at 200K+ tokens bill double on whole request.",
+    "benchmark": "Paid Grok 4.7 (high/xhigh): AA Intelligence Index v5 35.0-35.4 (2026-12-12), LMArena Text 1442 (#101, 2026-12-15); no free API tier",
+    "benchmark_source_url": "https://modelcap.ai/model/x-ai-grok-4-7",
+    "quality_tier": "good",
+    "best_for": "X-integrated chat and web-dev generation; well behind GPT/Claude/Gemini flagships on AA/LMArena despite flagship pricing"
   },
   {
     "access_type": "both",
@@ -2427,7 +2527,11 @@
     "decision_notes": "Sonar Chat Completions retired 2026-09-27; budget tokens plus per-tool search fees on the Agent API.",
     "free_models": "Agent/Search APIs via one-time sign-up credit (some new accounts, amount unpublished)",
     "paid_models": "perplexity/sonar; GPT-6 Luna / Sol (Agent API); Claude Opus 5.5 (Agent API); Search API",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Sonar Pro (paid, search-grounded): AA GPQA Diamond 57.8% and HLE 6.6% (AA run, data 2026-12-16), LMArena Search 1130 Elo; vendor-reported SimpleQA F-score 0.858 vs Sonar 0.773. Intelligence scores do not measure search groundedness",
+    "benchmark_source_url": "https://llmbenchmark.ai/models/perplexity-sonar-pro",
+    "quality_tier": "basic",
+    "best_for": "Cited, search-grounded answers via API, not standalone reasoning or coding"
   },
   {
     "access_type": "api",
@@ -2455,7 +2559,11 @@
     "paid_models": "deepseek-flash (V4.1-Flash-1017), deepseek-v4-pro",
     "context_window": "1M tokens",
     "ads_free_tier": false,
-    "decision_notes": "No free tier; off-peak rates are half of peak."
+    "decision_notes": "No free tier; off-peak rates are half of peak.",
+    "benchmark": "Paid API DeepSeek V4.1 Flash 1214 (max): AA Intelligence Index v5 41 (Dec 2026); V4 Pro 0813 only 23 on same index; no free API tier",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/artificial-analysis-intelligence-index/",
+    "quality_tier": "strong",
+    "best_for": "Cheap high-volume coding/agents; most-used model family on OpenRouter in Dec 2026 (popularity, not quality)"
   },
   {
     "access_type": "api",
@@ -2484,7 +2592,11 @@
     "context_window": "1M tokens on qwen4-max",
     "trains_on_data_free": null,
     "ads_free_tier": false,
-    "decision_notes": "Real free quota, but Singapore region and 90-day expiry only."
+    "decision_notes": "Real free quota, but Singapore region and 90-day expiry only.",
+    "benchmark": "Flagship Qwen4 Max: AA Intelligence Index v5 42.8-43 (2026-11-16); free quota is per eligible model (1M tokens, Singapore), so check whether Max itself is quota-eligible before assuming free access to this score",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Strong multilingual/coding model with per-model free token quotas on Model Studio"
   },
   {
     "access_type": "api",
@@ -2512,7 +2624,11 @@
     "paid_models": "GLM-5.3, GLM-5.3-Flash, GLM-5.3-FlashX",
     "context_window": "200K tokens free Flash; 1M on GLM-5.3 line",
     "ads_free_tier": false,
-    "decision_notes": "Genuinely free API models, rate-limited; best free prototyping here."
+    "decision_notes": "Genuinely free API models, rate-limited; best free prototyping here.",
+    "benchmark": "Paid flagship GLM-5.4 (max): AA Intelligence Index v5 42 (Nov 2026); free models are older Flash variants (GLM-4.7-Flash etc.), far below this score; GLM-5.3-Flash scores 28",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "strong",
+    "best_for": "Agentic coding at low prices; free Flash models suit light tasks only"
   },
   {
     "access_type": "api",
@@ -2541,7 +2657,11 @@
     "context_window": "1,048,576 tokens",
     "trains_on_data_free": true,
     "ads_free_tier": false,
-    "decision_notes": "No free API tier; K2 models retire end of Dec 2026."
+    "decision_notes": "No free API tier; K2 models retire end of Dec 2026.",
+    "benchmark": "Paid Kimi K3.1 Pro: AA Intelligence Index v5 46.5-47 (2026-10-23), highest-scoring open-weight model in Dec 2026 tables; LMArena Text ~1484 (max); no free API tier",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "strong",
+    "best_for": "Best open-weight quality for coding agents and 1M-context work"
   },
   {
     "access_type": "api",
@@ -2569,7 +2689,11 @@
     "paid_models": "MiniMax-M4, MiniMax-M3.1-Flash, MiniMax-M3 (legacy)",
     "context_window": "1M tokens",
     "ads_free_tier": false,
-    "decision_notes": "No free tier; M3.1-Flash is the cheap flat-rate option."
+    "decision_notes": "No free tier; M3.1-Flash is the cheap flat-rate option.",
+    "benchmark": "Paid MiniMax M4 (max): AA Intelligence Index v5 46.7 (2026-12-12), LMArena Text 1458 (#74, 2026-12-15); no free text tier (cheaper M3.1-Flash is a different, weaker model)",
+    "benchmark_source_url": "https://modelcap.ai/model/minimax-minimax-m4",
+    "quality_tier": "strong",
+    "best_for": "Near-Kimi quality at lower token prices for agents/coding"
   },
   {
     "access_type": "api",
@@ -2599,7 +2723,11 @@
     "decision_notes": "No free tier; Step 5 is a cheap 1M-context flagship at $1/$2.70 per 1M tokens if you pay.",
     "free_models": "None (no free tier)",
     "paid_models": "Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Step 5 (released 2026-11-30): AA Intelligence Index 40.0 (data 2026-12-16); cheaper Step 3.5 Flash vendor-reported SWE-bench Verified 74.4%, GPQA Diamond 83.5% (Feb 2026 card); no free tier",
+    "benchmark_source_url": "https://llmbenchmark.ai/compare/stepfun-step-3-5-flash-vs-stepfun-step-5",
+    "quality_tier": "strong",
+    "best_for": "Fast, cheap reasoning/tool-calling; Step 5 for quality, 3.5 Flash for speed"
   },
   {
     "access_type": "api",
@@ -2629,7 +2757,11 @@
     "decision_notes": "Only $1 to start; value is cheap pay-as-you-go access to Chinese open models, not the free credit.",
     "free_models": "Catalog models via $1 starter credit",
     "paid_models": "DeepSeek V4 Flash / V4 Pro; Qwen3.8 family; GLM-5.3 / 5.3 Flash; Kimi K3; FLUX 1.1 Pro",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47, host checked 2026-12-07); OpenRouter-observed speed 22 tok/s on DeepSeek V4.1 Flash 1017 (2026-12-17, not AA); $1 starter credit",
+    "benchmark_source_url": "https://apipriceindex.com/model/deepseek-v4.1-flash-1017/#streamlake",
+    "quality_tier": "strong",
+    "best_for": "Cheap access to Chinese open models; observed throughput can be slow"
   },
   {
     "access_type": "api",
@@ -2659,7 +2791,11 @@
     "decision_notes": "Free models rotate and the December lineup is unconfirmed; treat free access as a bonus on a prepaid API.",
     "free_models": "Apodex 1.1 Mini (listed free, Nov 2026); Rotating $0 open-weight models",
     "paid_models": "DeepSeek V4.1 Flash / V4 Pro; GLM 5.3 / 5.3 Flash; Kimi K3 / K3.1 Pro; Qwen3.8 Max; Ling 3.0 Flash",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47); AA speed 92.5 tok/s on GLM-5.3 (AA v5 32; checked 2026-11-18); rotating $0 models",
+    "benchmark_source_url": "https://novita.ai/compare/best-fastest-llm-api",
+    "quality_tier": "strong",
+    "best_for": "Rotating free open models plus full paid catalogue"
   },
   {
     "access_type": "api",
@@ -2689,7 +2825,11 @@
     "decision_notes": "No free tier and a $5 minimum balance; a small, cheap 1M-context catalog once funded.",
     "free_models": "None (no free tier)",
     "paid_models": "DeepSeek V4 Flash 0731 / V4.1 Flash; GLM 5.3 / 5.3 Flash; Kimi K3; MiniMax M3; MiMo-V2.6-Flash; Nemotron 3 Ultra; Step 5 Preview",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Inference platform (not own model): DeepSeek V4.1 Flash 1017 (AA v5 32) at OpenRouter-observed 150 tok/s (2026-12-17, not AA); no free tier ($5 minimum balance)",
+    "benchmark_source_url": "https://apipriceindex.com/model/deepseek-v4.1-flash-1017/#streamlake",
+    "quality_tier": "good",
+    "best_for": "Pay-as-you-go open-model inference and GPU rental"
   },
   {
     "access_type": "both",
@@ -2719,7 +2859,11 @@
     "commercial_use_free": true,
     "trains_on_data_free": null,
     "ads_free_tier": false,
-    "decision_notes": "Private and no training, but only 10 text + 15 image prompts/day free."
+    "decision_notes": "Private and no training, but only 10 text + 15 image prompts/day free.",
+    "benchmark": "Inference/app platform (not own model): catalogue lists GPT-6.3 Astra (AA v5 64, anonymized routing) and Kimi K3.1 Pro (47) plus uncensored builds (checked 2026-12-17); OpenRouter speed 160 tok/s on DeepSeek V4.1 Flash 1017; API has no free tier",
+    "benchmark_source_url": "https://docs.venice.ai/models/text",
+    "quality_tier": "frontier",
+    "best_for": "Private/uncensored model access incl. frontier models via credits"
   },
   {
     "access_type": "api",
@@ -2749,7 +2893,11 @@
     "decision_notes": "Pay-as-you-go only since the free tier ended; TEE-labelled models, but prices and catalog churn often.",
     "free_models": "None (no free tier)",
     "paid_models": "GLM-5.2 / 5.3; Kimi K3 / K2.6; Qwen3.8-27B; Gemma 4 family; DeepSeek V4.1 Flash; Inkling-2-Mini",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Inference platform (not own model): best listed Qwen3.8 Max (0902) AA v5 34 / GLM-5.3 32 (catalogue checked 2026-12-06); no AA speed figure found; no free tier",
+    "benchmark_source_url": "https://broadrouter.com/llm-api-pricing/providers/compare/chutes-vs-venice/",
+    "quality_tier": "good",
+    "best_for": "Low-cost decentralized hosting of open models below Kimi-tier quality"
   },
   {
     "access_type": "api",
@@ -2779,7 +2927,11 @@
     "decision_notes": "Free endpoints are claimed in an older official blog with no published quota; verify in-console before relying on them.",
     "free_models": "DeepSeek R1 Distill Llama 70B (per official blog); Llama 3.3 70B Instruct Turbo (per official blog)",
     "paid_models": "DeepSeek V3/R1 family; GLM family; Kimi K3 / K3.1 Pro; Qwen3 Coder 480B; Llama 3.3 70B",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Inference platform (not own model): DeepSeek V4.1 Flash 1017 (AA v5 32) at 363.7 tok/s (OpenRouter-observed, Dec 2026); AA fastest time-per-task on DeepSeek V4 Pro 0813 (8.0 min); free inference on select models, quota unpublished",
+    "benchmark_source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro/providers",
+    "quality_tier": "good",
+    "best_for": "Fast, cheap DeepSeek hosting; free-model lineup unconfirmed"
   },
   {
     "access_type": "api",
@@ -2809,7 +2961,11 @@
     "decision_notes": "$25 promotional credit (90 days) for prototyping; public endpoints are described as suitable for testing, not production.",
     "free_models": "Token Factory catalog via $25 Builder Program credit",
     "paid_models": "Kimi K3 / K3.1 Pro; GLM-5.3 / 5.3 Flash; DeepSeek V4.1 Flash / V4 Pro; Qwen3.8-27B; gpt-oss-120b; Nemotron 3 family",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47) at OpenRouter-observed 177 tok/s (2026-12-14); $25 promotional credit",
+    "benchmark_source_url": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/",
+    "quality_tier": "strong",
+    "best_for": "Top open models on promotional credit; watch AA error rates on agent tasks"
   },
   {
     "access_type": "api",
@@ -2837,7 +2993,11 @@
     "paid_models": "Jamba Mini, Jamba Large",
     "context_window": "256K tokens",
     "ads_free_tier": false,
-    "decision_notes": "Trial expiry conflicts between pricing page and docs; assume 7 days."
+    "decision_notes": "Trial expiry conflicts between pricing page and docs; assume 7 days.",
+    "benchmark": "Jamba Large 1.6/1.7: AA GPQA Diamond 38.7-39%, HLE 3.6%, MMLU-Pro 49.8% (Vals AI; AA data read Dec 2026); vendor Jamba 1.5 Large MMLU 81.2/MMLU-Pro 53.5 (2024). $10 trial credit only",
+    "benchmark_source_url": "https://artificialanalysis.ai/models/jamba-1-6-large",
+    "quality_tier": "basic",
+    "best_for": "Long-context (256K) document work on trial credit; far behind 2026 frontier on reasoning/coding"
   },
   {
     "access_type": "api",
@@ -2865,7 +3025,11 @@
     "paid_models": "Reka Flash 3, Reka Edge 2603, hosted open models via Gateway",
     "context_window": "64K tokens Flash 3; 16K Edge",
     "ads_free_tier": false,
-    "decision_notes": "Free allowance is video indexing, not chat tokens."
+    "decision_notes": "Free allowance is video indexing, not chat tokens.",
+    "benchmark": "Reka Flash 3 (2025-03): AA Intelligence Index ~5.6-9.5 depending on index version (pre-v5, not comparable), GPQA 52.9%, MMLU-Pro 66.9% (AA data via aggregator, crawled Nov-Dec 2026); free tier is Vision-only, not chat",
+    "benchmark_source_url": "https://graysoft.dev/benchmarks/reka-ai-reka-flash-3.html",
+    "quality_tier": "basic",
+    "best_for": "Video indexing/search/Q&A (the actual free tier), not general chat quality"
   },
   {
     "access_type": "api",
@@ -2895,7 +3059,11 @@
     "decision_notes": "Do not build on it: the Mercury API closes after 2026-12-28 with no successor named.",
     "free_models": "Mercury family via 100M free tokens per new account",
     "paid_models": "Mercury 3; Mercury 2.5; Mercury 2 / Edit 2; Mercury Voice (enterprise); Mercury Decide",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Mercury 3 (2026-10-19, vendor-reported): 1,068 tok/s claimed on NVIDIA GPUs, GPQA 89.23, SWE-Bench Atlas 51.1, wins 8/12 vs GPT-6 Luna/Claude Haiku 5.5 at medium effort; no AA listing at launch (AA measured Mercury 2.5 at 668 tok/s vs 1,107 claimed). Free tokens apply, but API winds down 2026-12-28",
+    "benchmark_source_url": "https://siliconangle.com/2026/10/20/inception-says-mercury-3-beats-gpt-6-luna-and-claude-haiku-5-5-at-up-to-8x-the-speed/",
+    "quality_tier": "good",
+    "best_for": "Latency-critical generation where diffusion speed matters more than frontier depth"
   },
   {
     "access_type": "app",
@@ -2948,7 +3116,11 @@
     "free_models": "Limited unnamed model selection",
     "paid_models": "Gen-4.5; Seedance; Kling; Veo; All video/image models",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Artificial Analysis text-to-video: 911±14 Elo, rank 39 (Runway Gen-4.5 720p, silent board), snapshot 2026-12-17; LMArena 1224 rank 31 (2026-12-16); free plan is 125 one-time credits",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "good",
+    "best_for": "Editing/controlling real footage and pro video workflows rather than top blind-vote generation quality."
   },
   {
     "access_type": "app",
@@ -2972,7 +3144,11 @@
     "commercial_use_free": null,
     "decision_notes": "No standing free plan on current pricing; only a watermarked free trial generation was reported, and commercial rights need a paid subscription.",
     "paid_models": "Ray3.2",
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "Artificial Analysis image-to-video: 815±16 Elo, rank 50 (Ray 3.2), snapshot 2026-12-17; LMArena text-to-video Ray3 1207 rank 35; no free tier",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "basic",
+    "best_for": "HDR/EXR-oriented generated video for post-production pipelines, at paid-plan prices."
   },
   {
     "access_type": "app",
@@ -2997,7 +3173,11 @@
     "decision_notes": "Free plan has 0 monthly credits, so generation needs purchased packs; commercial use is still barred while on Free even with bought credits.",
     "free_models": "All models",
     "paid_models": "All models",
-    "watermark_free": false
+    "watermark_free": false,
+    "benchmark": "Artificial Analysis text-to-video: 1095±13 Elo, rank 18 (Pika H3 Flex), snapshot 2026-12-17; free account has 0 monthly credits, generation requires purchased credits",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "strong",
+    "best_for": "Cheap, playful social clips and creative effects (Pikaffects-style transformations)."
   },
   {
     "access_type": "app",
@@ -3021,7 +3201,11 @@
     "commercial_use_free": false,
     "decision_notes": "Paid plans add commercial use and watermark removal; training use is permitted, with revocation only via support email per Dec 2026 check.",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Artificial Analysis text-to-video: 1117±14 Elo, rank 12 (Kling 4.0), snapshot 2026-12-17; LMArena text-to-video 1507, rank 5 (Kling 4.0, 2026-12-16); free credits are login/registration grants, watermarked, non-commercial",
+    "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
+    "quality_tier": "frontier",
+    "best_for": "Long single-take generated clips (up to 30s) with strong motion quality."
   },
   {
     "access_type": "app",
@@ -3071,7 +3255,11 @@
     "decision_notes": "Free songs are personal/non-commercial with no recurring downloads; paid commercial rights require downloading within the paid allowance.",
     "free_models": "v6-mini",
     "paid_models": "v6; v6-wild",
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "Artificial Analysis AA-Music v1.1 (blind panel): vocals 1144 Elo and instrumental 1148 Elo, rank 1 instrumental (Suno v6), read 2026-11-06; free plan uses free models only, so v6 quality is effectively paid-plan",
+    "benchmark_source_url": "https://ai.vi.ki/best-ai-music-generator/history/3",
+    "quality_tier": "frontier",
+    "best_for": "Full songs with vocals/lyrics from a prompt, with paid downloads and commercial rights."
   },
   {
     "access_type": "app",
@@ -3096,7 +3284,11 @@
     "decision_notes": "Transition terms make output personal/non-commercial on every plan and disable downloads; inputs/outputs may train or improve the service.",
     "free_models": "v1; v1.5; v1.5 Allegro",
     "paid_models": "v1; v1.5; v1.5 Allegro",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Artificial Analysis Music Arena snapshot 2026-09-02: vocals 967 Elo rank 14/15 and instrumental 954 rank 16/18 (Udio v1.5 Allegro); absent from the current v1.1 boards and downloads are disabled on all tiers",
+    "benchmark_source_url": "https://gengrades.com/suno-vs-udio",
+    "quality_tier": "basic",
+    "best_for": "Song drafting inside Udio only — no downloads under its licensed-platform transition, well behind Suno in blind tests."
   },
   {
     "access_type": "both",
@@ -3122,7 +3314,11 @@
     "free_models": "Ideogram 4.6; Ideogram 4.5; Ideogram 4.0; Ideogram 3.0; Ideogram Vector; Partner models",
     "paid_models": "Ideogram 4.6; Ideogram Vector; Partner models",
     "trains_on_data_free": true,
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "Artificial Analysis AA-Image-T2I v2.1: 1024±10 Elo, rank 44 (Ideogram 4.0 Quality), Dec 2026 snapshot; also LMArena 1196, rank 26, 2026-12-16; no free tier for new accounts, so this is a paid model",
+    "benchmark_source_url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image",
+    "quality_tier": "strong",
+    "best_for": "Posters, logos and images where embedded text must be spelled correctly."
   },
   {
     "access_type": "app",
@@ -3173,7 +3369,11 @@
     "free_models": "None (no free tier)",
     "paid_models": "FLUX 3.1 Image Fast / Quality; FLUX 3 Image / Image Klein; FLUX 3 Video; FLUX.2 [pro] / [max] / [klein]",
     "trains_on_data_free": null,
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "Artificial Analysis AA-Image-T2I v2.1: 1186±12 Elo, rank 8 (FLUX 3.1 Image Fast, Dec 2026) and 1183±12 rank 9 (Quality); paid API, some older FLUX weights are self-hostable free",
+    "benchmark_source_url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image",
+    "quality_tier": "frontier",
+    "best_for": "Photorealistic commercial images via API, with open-weight FLUX variants as a self-hosting fallback."
   },
   {
     "access_type": "api",
@@ -3247,7 +3447,11 @@
     "use_cases": [
       "voice"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 3.23% WER, rank 8 (Solaria-3), Dec 2026 — not Gladia's own vendor benchmark; 50 EUR one-time free credits",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "strong",
+    "best_for": "Cheap multilingual batch and real-time transcription (100+ languages on Solaria-1)."
   },
   {
     "access_type": "api",
@@ -3267,7 +3471,11 @@
     "use_cases": [
       "voice"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 4.05% WER, rank 10 (Speechmatics Enhanced; Melia 4.87%), Dec 2026; $100 one-time free credit",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "good",
+    "best_for": "55+ language transcription with an on-premises option and cheap batch rates."
   },
   {
     "access_type": "api",
@@ -3287,7 +3495,11 @@
     "use_cases": [
       "voice"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 5.92% WER (Rev AI / Reverb), Dec 2026; free credits equal about 5 hours",
+    "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
+    "quality_tier": "good",
+    "best_for": "Captions/transcription where a human-transcription fallback (Rev) matters more than raw WER."
   },
   {
     "access_type": "app",
@@ -3310,7 +3522,11 @@
     "specialty": "specialist",
     "commercial_use_free": false,
     "decision_notes": "Terms license the service for personal/non-commercial use; privacy policy allows training on de-identified audio/transcripts.",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Independent meeting test (Sep 2026, 200 utterances/tool, clean US English): 96% word accuracy, highest of 10 tools — small-sample test, not AA-WER; free Basic plan 300 min/month",
+    "benchmark_source_url": "https://nesyona.com/articles/best-ai-meeting-assistants?utm_source=deskdeploy&utm_medium=cross-link&utm_campaign=ai-productivity-tools&utm_content=read-next",
+    "quality_tier": "good",
+    "best_for": "Live meeting transcripts you can watch and search during the call, on a usable free plan."
   },
   {
     "access_type": "app",
@@ -3333,7 +3549,11 @@
     "specialty": "specialist",
     "commercial_use_free": null,
     "decision_notes": "User content is not used to train generative AI and vendors are barred from training on it; licence is personal/internal-business, no resale or integration as your own product. Free downloads unavailable.",
-    "trains_on_data_free": false
+    "trains_on_data_free": false,
+    "benchmark": "Independent meeting test (Sep 2026, 200 utterances/tool): 94% word accuracy and 92% action-item recall — small-sample test, not AA-WER; free plan transcription is conditional on shared/auto-join meetings",
+    "benchmark_source_url": "https://nesyona.com/articles/best-ai-meeting-assistants?utm_source=deskdeploy&utm_medium=cross-link&utm_campaign=ai-productivity-tools&utm_content=read-next",
+    "quality_tier": "good",
+    "best_for": "Meeting notes with deep CRM/calendar integrations and strong action-item extraction."
   },
   {
     "access_type": "app",
@@ -3357,7 +3577,11 @@
     "context_window": "256k for Grok 4.7 on Plus; Free limit unpublished",
     "decision_notes": "Free is limited first-party use with no Cloud Agents. Plus still excludes third-party models; Premium is the first tier that unlocks them.",
     "free_models": "First-party Grok and Composer models only; no Claude, GPT or Gemini",
-    "paid_models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 included; Claude, GPT and Gemini pay-as-you-go from Premium"
+    "paid_models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 included; Claude, GPT and Gemini pay-as-you-go from Premium",
+    "benchmark": "DeepSWE v1.1 71.0% (high effort) and Terminal-Bench 4.0 37.6% (xHigh), Grok 4.7, vendor-reported by Cursor/SpaceXAI, 2026-09-21; product renamed Grok Build 2026-11-30, free tier is limited Grok Build agent requests with no third-party models, so paid/frontier-model scores do not describe the free quota",
+    "benchmark_source_url": "https://cursor.com/grok",
+    "quality_tier": "strong",
+    "best_for": "Daily multi-model editor agent work in the former Cursor IDE, now Grok Build."
   },
   {
     "access_type": "app",
@@ -3381,7 +3605,11 @@
     "decision_notes": "Unlimited Tab completions and inline edits, but only a light unpublished agent quota and no Devin Cloud sessions on Free.",
     "free_models": "Limited models; Devin docs name SWE-1.6 for the free tier",
     "paid_models": "Frontier models from OpenAI, Anthropic, Google and SpaceXAI, plus Cognition SWE models",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Terminal-Bench 4.1 50.0% and FrontierCode 2.0 41.3%, SWE-2.1 in Devin, vendor-reported by Cognition, 2026-11-24; Windsurf was renamed Devin Desktop 2026-06-02 and the free tier has only a light agent quota with limited models, so this paid-model score may not apply free",
+    "benchmark_source_url": "https://aicoreupdates.com/article/swe-2-1-cognition-doubles-its-coding-scores-free-until-dec-8",
+    "quality_tier": "strong",
+    "best_for": "Agentic IDE work with Devin Local/Desktop and session-wide context."
   },
   {
     "access_type": "app",
@@ -3405,7 +3633,11 @@
     "decision_notes": "Good no-card trial of completions, chat and agent mode. Interaction data may train models by default; opt out in Copilot settings.",
     "free_models": "Entry-level models with automatic model selection only",
     "paid_models": "Wider model choice on paid plans, metered with AI credits for chat and agents",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Terminal-Bench 4.1 71.2% resolution, Copilot Fusion Max (multi-model router), public Terminal-Bench leaderboard reported by GitHub, 2026-11-17; Fusion Max is paid-tier only and Free gets Fusion Standard with no public score, so the free tier is weaker/unmeasured",
+    "benchmark_source_url": "https://blog.github.com/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/",
+    "quality_tier": "frontier",
+    "best_for": "IDE pair-programming and agent mode inside GitHub/VS Code, with the strongest measured paid configuration."
   },
   {
     "access_type": "app",
@@ -3475,7 +3707,11 @@
     "specialty": "specialist",
     "decision_notes": "The real free value is unlimited completion; 3 credits is only about $3 of cloud-model use. AI Free needs a commercial IDE 2025.1+ and is absent from some editions.",
     "free_models": "JetBrains Mellum for unlimited code completion, plus 3 AI credits per 30 days for cloud models; BYOK and local models also supported",
-    "paid_models": "Cloud models from OpenAI, Anthropic, Google, xAI and others, billed from AI credits at API rates"
+    "paid_models": "Cloud models from OpenAI, Anthropic, Google, xAI and others, billed from AI credits at API rates",
+    "benchmark": "SWE-Rebench 61.6% resolved (72.7% pass@5), Junie agent, independent Nebius benchmark quoted by JetBrains, 2026-06-17; model version for the run was not stated and free AI credits are only 3 per 30 days",
+    "benchmark_source_url": "https://blog.jetbrains.com/junie/2026/06/junie-coding-agent-out-of-beta",
+    "quality_tier": "strong",
+    "best_for": "JetBrains IDE users who want an agent using the IDE debugger, inspections and semantic index."
   },
   {
     "access_type": "both",
@@ -3500,7 +3736,11 @@
     "decision_notes": "Free content may be used for service improvement including training unless you opt out; Pro is opted out. New sign-ups reportedly closed in May 2026 and IDE support ends 2027-04-30, so treat Free as existing-users-only.",
     "free_models": "Claude Sonnet models via Amazon Bedrock",
     "paid_models": "Claude models, including Opus 4.5 on Pro; newest models are Kiro-only",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "SWE-bench Verified 66% and SWT-bench Verified 49%, Amazon Q Developer software-development agent (model undisclosed), vendor-reported by AWS, 2025-04-21; no newer public score found and IDE-plugin support ends 2027-04-30",
+    "benchmark_source_url": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-q-developer-releases-state-art-agent-feature-development/",
+    "quality_tier": "good",
+    "best_for": "AWS-centric feature development, code transformation and test generation in the IDE/CLI."
   },
   {
     "access_type": "app",
@@ -3523,7 +3763,11 @@
     "specialty": "specialist",
     "decision_notes": "Official pages conflict on the free model, and the changelog announces a wind-down on 2026-12-31. Verify availability before relying on it.",
     "free_models": "Gemini 2.5 Pro on the pricing page; changelog says Gemini 3 Flash became the base model for all tiers",
-    "paid_models": "Higher or priority access to the latest Gemini Pro models via Google AI Pro/Ultra"
+    "paid_models": "Higher or priority access to the latest Gemini Pro models via Google AI Pro/Ultra",
+    "benchmark": "SWE-bench Verified 63.8% with a custom agent setup, Gemini 2.5 Pro Experimental, vendor-reported by Google, 2025-03-25; the free Jules plan is listed with Gemini 2.5 Pro while paid Google AI plans unlock later model variants",
+    "benchmark_source_url": "https://9to5google.com/2025/03/25/gemini-2-5-pro-experimental/",
+    "quality_tier": "good",
+    "best_for": "Asynchronous GitHub issue-to-PR tasks on a generous free daily quota."
   },
   {
     "access_type": "app",
@@ -3547,7 +3791,11 @@
     "decision_notes": "New-user $5 credit is one-time and Free cannot buy more credits. Prompts/content may be used for training unless opted out; Business opts out by default.",
     "free_models": "v0 models, subset not published; 7 messages/day",
     "paid_models": "All v0 models: v0 Mini, v0 Pro, v0 Max and v0 Max Fast, billed per token from credits",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "93.87% error-free generation on Vercel's internal web-development evaluation, v0-1.5-md, vendor-reported, 2025-06-01; that model family has since been replaced by v0 Mini/Pro/Max with no public correctness benchmark, and this is not SWE-bench",
+    "benchmark_source_url": "https://vercel.com/blog/v0-composite-model-family",
+    "quality_tier": "good",
+    "best_for": "React/Next.js UI and full-stack prototypes that deploy to Vercel or sync to GitHub."
   },
   {
     "access_type": "app",
@@ -3573,7 +3821,11 @@
     "free_models": "Standard agent only",
     "paid_models": "Standard and Max agents, newest models on Pro",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "DesignArena Builder 1,182 Elo, #13 of 15 hosted builders, model undisclosed, official leaderboard as read 2026-12-16; this measures hosted app-builder design output, not SWE-bench issue resolution",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/designarena-builder/",
+    "quality_tier": "basic",
+    "best_for": "Browser-based full-stack app building with a large free token allowance and code export."
   },
   {
     "access_type": "app",
@@ -3597,7 +3849,11 @@
     "commercial_use_free": true,
     "decision_notes": "Free cannot edit/download code in Lovable, use custom domains or remove the Edit with Lovable badge, but Git sync works. Lovable may use project data for training; Business excludes it by default.",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "DesignArena Builder 1,243 Elo, #3 of 15 hosted builders, model undisclosed, official leaderboard as read 2026-12-16; this measures hosted app-builder design output, not SWE-bench issue resolution",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/designarena-builder/",
+    "quality_tier": "strong",
+    "best_for": "Non-coders building full-stack web apps from prompts with Supabase-style backend provisioning."
   },
   {
     "access_type": "both",
@@ -3617,7 +3873,11 @@
     "use_cases": [
       "code"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "SWE-bench Multilingual 78.5%, SWE-Bench Pro (public) 59.4% and Terminal-Bench 2.1 70.2%, Laguna S 2.1 (118B/8B active), vendor-reported by Poolside, 2026-07-21; no SWE-bench Verified score published for S 2.1 and no free tier",
+    "benchmark_source_url": "https://poolside.ai/blog/introducing-laguna-s-2-1",
+    "quality_tier": "strong",
+    "best_for": "Open-weight, long-horizon agentic coding models for enterprise/self-hosted deployment."
   },
   {
     "access_type": "app",
@@ -3641,7 +3901,11 @@
     "context_window": "100k to 1M tokens depending on model",
     "decision_notes": "Flat $20/$100 plans cover up to 50 seats but include only that much usage, with model tokens at list price plus a 40% fee. No autocomplete outside Enterprise.",
     "free_models": "None; no free tier",
-    "paid_models": "Claude Fable/Opus/Sonnet/Haiku, GPT, Gemini, Grok, Kimi and others, or Prism routing"
+    "paid_models": "Claude Fable/Opus/Sonnet/Haiku, GPT, Gemini, Grok, Kimi and others, or Prism routing",
+    "benchmark": "SWE-bench Pro (public, 731 tasks) 51.80%, Auggie CLI with Claude Opus 4.5, vendor-reported by Augment, 2026-02-04; not on Scale AI's public leaderboard and no free tier",
+    "benchmark_source_url": "https://www.augmentcode.com/blog/auggie-tops-swe-bench-pro",
+    "quality_tier": "strong",
+    "best_for": "Large, complex multi-repo codebases where deep semantic context retrieval matters."
   },
   {
     "access_type": "app",
@@ -3708,7 +3972,11 @@
     "specialty": "specialist",
     "decision_notes": "No SOLO mode on Free and the free allowance amount is unpublished; model lists differ by country, so check your region before planning around a model.",
     "free_models": "Auto mode only; no manual model choice",
-    "paid_models": "GPT, Gemini, Grok, Kimi, GLM, DeepSeek, MiniMax and ByteDance Seed families, varying by region"
+    "paid_models": "GPT, Gemini, Grok, Kimi, GLM, DeepSeek, MiniMax and ByteDance Seed families, varying by region",
+    "benchmark": "SWE-bench Verified 78.8%, TRAE agent with Doubao-Seed-Code, official SWE-bench Verified leaderboard submission, 2025-09-28; the current free tier is Auto-mode only with a one-time allowance and SOLO excluded, so this ensemble/model score does not describe free use",
+    "benchmark_source_url": "https://www.codesota.com/browse/agentic/swe-bench",
+    "quality_tier": "strong",
+    "best_for": "Low-cost agentic IDE work, especially where ByteDance/Seed models are available."
   },
   {
     "access_type": "app",
@@ -3732,7 +4000,11 @@
     "decision_notes": "50 credits/month with no free top-ups. Free and individual content may be used for service improvement including training unless you opt out in settings.",
     "free_models": "Auto, Claude Sonnet 4.5 and open-weight models such as Qwen3 Coder Next, DeepSeek 3.2, MiniMax and GLM-5, rate-limited",
     "paid_models": "Premium models including Claude Opus/Sonnet/Haiku, GPT-5.6 family, Kimi K3 and open-weight models",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "SWE-bench Verified 77.2%, Claude Sonnet 4.5 (the strongest named model on Kiro Free), vendor-reported by Anthropic, 2025-09-29; this is the underlying model score, not a Kiro-harness score, and paid Kiro unlocks newer premium models",
+    "benchmark_source_url": "https://decrypt.co/342055/anthropic-claims-best-coding-model-world-claude-sonnet-4-5-tested",
+    "quality_tier": "good",
+    "best_for": "Spec-driven development with requirements/design/tasks before code, including Claude Sonnet 4.5 on the free tier."
   },
   {
     "access_type": "app",
@@ -3946,7 +4218,11 @@
     "decision_notes": "Free-forever cluster (100K objects, 1 collection) suits a real prototype; paid plans bill stored vector dimensions.",
     "free_models": "Weaviate Embeddings (2,000 requests/day); Query Agent (1,000 requests/month)",
     "paid_models": "Weaviate Embeddings (Snowflake Arctic-Embed, ModernVBERT); Query Agent; Flex / Premium database plans",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Vendor ANN benchmark: recall@10 97.24%, 5,639 QPS, p99 4.43 ms on 1M vectors x 1,536 dims, recommended config, GCP n4-highmem-16 (16 vCPU/128 GB); vendor-reported, unfiltered, version/run date not stated (read Oct 2026). Not an MTEB embedding-model score — Weaviate is a vector DB",
+    "benchmark_source_url": "https://acceleratech.ca/blog/vector-db-shootout-pgvector-pinecone-qdrant-weaviate/",
+    "quality_tier": "strong",
+    "best_for": "Managed hybrid (vector + BM25) search where filtered recall matters."
   },
   {
     "access_type": "api",
@@ -3973,7 +4249,11 @@
     "decision_notes": "Free 5GB / 2.5M vCUs per month is pitched at learning and personal projects; serverless paid use is $4 per 1M vCUs.",
     "free_models": "Managed Milvus cluster (bring your own embeddings)",
     "paid_models": "Standard Serverless / Dedicated; Enterprise Dedicated; Business Critical",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "VDBBench (open-source, maintained by Zilliz): 13,316 QPS at 2 ms p99, recall 0.938, Cohere 1M x 768-dim, 8 CU performance cluster in the ~$1,000/mo cost table; vendor-maintained benchmark, figures checked Nov 2026. Not an MTEB embedding-model score — Zilliz is managed Milvus",
+    "benchmark_source_url": "https://zilliz.com/vdbbench-leaderboard",
+    "quality_tier": "strong",
+    "best_for": "High-QPS managed Milvus for large vector workloads on a fixed budget."
   },
   {
     "access_type": "api",
@@ -3994,7 +4274,11 @@
       "data",
       "code"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Independent test 14 Dec 2026 (Metarix): recall@10 0.846, p50 4.4 ms, p95 5.7 ms on 100k nytimes-256 vectors, Chroma 1.5.9 HNSW defaults, one query at a time on 4 vCPU; slowest queries in that test, fastest load. Chroma is absent from ANN-Benchmarks; no MTEB model score (vector DB, cloud winding down)",
+    "benchmark_source_url": "https://metarix.io/open-source-vector-databases",
+    "quality_tier": "basic",
+    "best_for": "Zero-config embedded vector DB for prototypes and small collections, not tuned production scale."
   },
   {
     "access_type": "api",
@@ -4021,7 +4305,11 @@
     "decision_notes": "$10 free credits monthly (about 2,500 Lite searches), but queries may train models unless on Growth/Enterprise ZDR.",
     "free_models": "Search (lite/auto/deep); Contents; Answer; Agent; Websets",
     "paid_models": "Search (lite/auto/deep); Contents; Answer; Agent; Websets; Growth plan with Zero Data Retention",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "Independent OpenBenchmarks board, 2 Dec 2026: 100.0% factual-lookup accuracy (300 questions) at 280 ms median (type=fast); hard-retrieval task completion tied for top at 77.7-83.0% (type=deep/auto)",
+    "benchmark_source_url": "https://openbenchmarks.com/web-search",
+    "quality_tier": "frontier",
+    "best_for": "Semantic/neural web search for agents needing fast, accurate retrieval with page contents."
   },
   {
     "access_type": "api",
@@ -4068,7 +4356,11 @@
     "decision_notes": "2,500 one-time free queries, then cheap packs from $50; paid credits expire after 6 months.",
     "free_models": "Google Search and verticals (Images, News, Maps, Shopping, Scholar, etc.)",
     "paid_models": "Google Search and verticals via prepaid credit packs",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Independent test 12 Dec 2026 (Marquee Data, 200 searches): answer in first result 82%, in top 5 100%, median response 1.2 s, 100% calls succeeded first try",
+    "benchmark_source_url": "https://marqueedata.com/guide/serper-review-2027.html",
+    "quality_tier": "strong",
+    "best_for": "Cheapest fast Google SERP as JSON when organic results are enough (no AI Overview field)."
   },
   {
     "access_type": "api",
@@ -4095,7 +4387,11 @@
     "decision_notes": "250 free searches/month renewing, but paid plans are pricey and Legal Shield starts at Production ($150/month).",
     "free_models": "100+ search-engine APIs (Google, Bing, YouTube, Amazon, etc.)",
     "paid_models": "100+ search-engine APIs via monthly plans",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Open benchmark Nov 2026 (run by competitor cloro, harness/answers public): SimpleQA Verified 93.9% (1,000), FreshQA 86.9% (358), FRAMES multi-hop 76.8% (824), median latency 8.20 s, one search per question",
+    "benchmark_source_url": "http://dev.to/cloro/what-is-the-most-accurate-web-search-api-for-ai-agents-3l5g",
+    "quality_tier": "strong",
+    "best_for": "Most complete Google SERP features (AI Overview, PAA, local, shopping) across 100+ engines, if slow/expensive is acceptable."
   },
   {
     "access_type": "api",
@@ -4271,7 +4567,11 @@
     "context_window": "27K tokens Instant on Free",
     "trains_on_data_free": true,
     "ads_free_tier": true,
-    "decision_notes": "Unlimited text, but ads and training default; official pages conflict on Luna version."
+    "decision_notes": "Unlimited text, but ads and training default; official pages conflict on Luna version.",
+    "benchmark": "FREE model GPT-6 Luna: AA Intelligence Index v5 28 (read 2026-12-14); paid flagship GPT-6.3 Astra scores 64.0 — free chat is a small model, not the flagship (some help pages still name GPT-5.6 Luna)",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "good",
+    "best_for": "Unlimited everyday free chat; upgrade needed for frontier reasoning/coding"
   },
   {
     "access_type": "app",
@@ -4298,7 +4598,11 @@
     "paid_models": "Opus 5.5, Fable 5.2 on higher plans",
     "trains_on_data_free": true,
     "ads_free_tier": false,
-    "decision_notes": "Strong free models, capped every 5 hours and weekly; no Opus/Fable."
+    "decision_notes": "Strong free models, capped every 5 hours and weekly; no Opus/Fable.",
+    "benchmark": "FREE models Sonnet/Haiku: Claude Sonnet 5.5 (max) AA Intelligence Index v5 54.7 (2026-09-28), Haiku 5.5 37; paid Fable 5.2 (64.8) and Opus 5.5 (59.1) are not in free plan; tight 5-hour/weekly caps",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Best free writing/coding quality of the big three, within tight usage caps"
   },
   {
     "access_type": "app",
@@ -4326,7 +4630,11 @@
     "context_window": "32K tokens free; 128K Plus; 1M Pro/Ultra",
     "trains_on_data_free": true,
     "ads_free_tier": false,
-    "decision_notes": "Generous free app, but small 32K context and training on by default."
+    "decision_notes": "Generous free app, but small 32K context and training on by default.",
+    "benchmark": "FREE app auto-routes (Flash-Lite for most prompts, Gemini 4 Hydrogen for deeper reasoning): Hydrogen (xhigh) AA Intelligence Index v5 54.1 (2026-11-12); paid Neon 61.5/Carbon 60.1; free context 32K",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Generous free toolbox (Deep Research, images, voice) with strong-but-routed model quality"
   },
   {
     "access_type": "app",
@@ -4379,7 +4687,11 @@
     "paid_models": "GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon, Grok 4.7, Kimi K3, GLM 5.3",
     "commercial_use_free": false,
     "trains_on_data_free": true,
-    "decision_notes": "Best free cited search; only 3 Pro Searches/day and no model choice."
+    "decision_notes": "Best free cited search; only 3 Pro Searches/day and no model choice.",
+    "benchmark": "FREE basic search (3 Pro Searches/day): underlying Sonar Pro AA GPQA Diamond 57.8%, HLE 6.6% (2026-12-16); score measures reasoning, not cited-search quality",
+    "benchmark_source_url": "https://llmbenchmark.ai/models/perplexity-sonar-pro",
+    "quality_tier": "basic",
+    "best_for": "Quick cited answers and source checking, not deep reasoning"
   },
   {
     "access_type": "app",
@@ -4405,7 +4717,11 @@
     "free_models": "Limited Grok chat; exact model not published",
     "paid_models": "Latest Grok models on Premium and above",
     "trains_on_data_free": true,
-    "decision_notes": "Free is a limited allowance; counts and exact free model unpublished."
+    "decision_notes": "Free is a limited allowance; counts and exact free model unpublished.",
+    "benchmark": "FREE limited Grok chat (flagship Grok 4.7): AA Intelligence Index v5 35, LMArena Text 1442 (2026-12-15); free request counts unpublished, so effort/limits may be below the scored configuration",
+    "benchmark_source_url": "https://modelcap.ai/model/x-ai-grok-4-7",
+    "quality_tier": "good",
+    "best_for": "X-native, real-time-flavoured chat; mid-tier benchmark quality"
   },
   {
     "access_type": "app",
@@ -4432,7 +4748,11 @@
     "context_window": "1M tokens",
     "trains_on_data_free": true,
     "ads_free_tier": false,
-    "decision_notes": "Fully free chat with flagship Expert Mode; data stored in China."
+    "decision_notes": "Fully free chat with flagship Expert Mode; data stored in China.",
+    "benchmark": "FREE chat DeepSeek V4.1 Flash 1214: AA Intelligence Index v5 41 (Dec 2026); no consumer paid plan found, so free app is close to the API model (effort settings may differ)",
+    "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/artificial-analysis-intelligence-index/",
+    "quality_tier": "strong",
+    "best_for": "Strong free coding/reasoning chat with no published message cap"
   },
   {
     "access_type": "app",
@@ -4458,7 +4778,11 @@
     "free_models": "Kimi K3 with usage limits",
     "paid_models": "Kimi K3 with higher limits on paid plans",
     "context_window": "1M tokens (K3 line)",
-    "decision_notes": "Free K3 access, but agent/task/project caps are tight."
+    "decision_notes": "Free K3 access, but agent/task/project caps are tight.",
+    "benchmark": "FREE Kimi (limited agent credits): Kimi K3.1 Pro AA Intelligence Index v5 46.5-47 (2026-10-23), LMArena Text ~1484; free caps mean sustained max-effort use needs paid plan",
+    "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
+    "quality_tier": "strong",
+    "best_for": "Strongest free-app model quality for long documents and coding, within free limits"
   },
   {
     "access_type": "app",
@@ -4483,7 +4807,11 @@
     "specialty": "generalist",
     "free_models": "Qwen3.7-Plus default; Qwen3.8-Max in picker",
     "trains_on_data_free": true,
-    "decision_notes": "Free flagship-class chat; Qwen4-Max free access not confirmed officially."
+    "decision_notes": "Free flagship-class chat; Qwen4-Max free access not confirmed officially.",
+    "benchmark": "Flagship Qwen4 Max AA Intelligence Index v5 42.8-43 (2026-11-16); Qwen Chat is free with no published cap, but the exact free model/effort is not officially specified, so treat 43 as an upper bound",
+    "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
+    "quality_tier": "strong",
+    "best_for": "Free multilingual chat and coding; verify which Qwen model answers before relying on flagship quality"
   },
   {
     "access_type": "app",
@@ -4510,7 +4838,11 @@
     "paid_models": "GPT-6.2 Astra, Claude Opus 5.5, Gemini 4 Neon and more via points",
     "context_window": "Full per-bot context (up to 2M) is subscriber-only",
     "trains_on_data_free": null,
-    "decision_notes": "Many models in one place, but free daily points are unpublished and small."
+    "decision_notes": "Many models in one place, but free daily points are unpublished and small.",
+    "benchmark": "Multi-model app (not own model): catalogue includes GPT-6 Astra (AA v5 56.9 max), Claude Opus 5.5 (59.1), Grok 4.7 (35) as of Nov-Dec 2026; free daily points limit how much frontier-model use you actually get",
+    "benchmark_source_url": "https://ai.vi.ki/pages",
+    "quality_tier": "frontier",
+    "best_for": "Sampling many frontier bots in one app on daily points; heavy use needs subscription"
   },
   {
     "access_type": "app",
@@ -4564,7 +4896,11 @@
     "free_models": "Basic image models",
     "paid_models": "Premium/Ultra image models",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Independent same-prompt test 2026 (24Slides, 8-slide pitch deck): 8.2/10 evaluation score; G2 4.2/5 and Capterra 4.6/5 cited in same review; PowerPoint export layouts often break",
+    "benchmark_source_url": "https://24slides.com/presentbetter/best-ai-presentation-tools",
+    "quality_tier": "good",
+    "best_for": "Rapid web-first presentation/doc drafts from a prompt; expect PPTX cleanup."
   },
   {
     "access_type": "app",
@@ -4592,7 +4928,11 @@
     "free_models": "Canva AI/Cora and Magic tools (limited shared monthly allowance)",
     "paid_models": "Ultra AI tier",
     "trains_on_data_free": null,
-    "watermark_free": false
+    "watermark_free": false,
+    "benchmark": "User rating, not a benchmark: G2 4.7/5 from 7,762 reviews, checked Dec 2026 (rating covers Canva overall, incl. Magic Studio AI)",
+    "benchmark_source_url": "https://www.wplegible.com/blog/slide-preparation-app/",
+    "quality_tier": "strong",
+    "best_for": "Template-heavy design and marketing decks with AI tools in one editor."
   },
   {
     "access_type": "app",
@@ -4618,7 +4958,11 @@
     "commercial_use_free": null,
     "decision_notes": "Ordinary free exports usually have no watermark, but Pro items, some AI/template/outro/stock cases can add one or block export; only materials labelled Commercial Use are cleared.",
     "paid_models": "Seedance 2.0; Seedance 2.0 Mini; Seedance 2.5; Sora 2; HappyWan",
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "User rating, not a benchmark: G2 4.6/5 from 419 reviews, checked Nov 2026; same source notes Trustpilot 1.2/5 from 1,414 reviews over Pro paywalls/billing",
+    "benchmark_source_url": "https://www.wplegible.com/blog/video-editing-software-for-instagram-reels/",
+    "quality_tier": "good",
+    "best_for": "Fast short-form/Reels editing with auto-captions and trend templates."
   },
   {
     "access_type": "app",
@@ -4644,7 +4988,11 @@
     "commercial_use_free": null,
     "decision_notes": "Free export is 720p and watermarked; you own input/output but no page expressly grants per-plan commercial use. Training on unless opted out.",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Independent test Nov 2026 (AI Tool Court): 1 genuine transcription error in 115 words (0.9%) on one clean 47-second clip with figures/brand names; verdict 8.3/10. Small single-clip test, not a WER benchmark",
+    "benchmark_source_url": "https://aitoolcourt.com/reviews/descript-review",
+    "quality_tier": "good",
+    "best_for": "Editing podcasts/video by editing the transcript text."
   },
   {
     "access_type": "app",
@@ -4671,7 +5019,11 @@
     "paid_models": "Auto routing plus selectable models incl. Opus 5.5, GPT-6.1 Sol on Business",
     "trains_on_data_free": false,
     "ads_free_tier": false,
-    "decision_notes": "Not a real free tier; full AI requires Business plan credits."
+    "decision_notes": "Not a real free tier; full AI requires Business plan credits.",
+    "benchmark": "Official vendor eval (Notion Knowledge Board, live production traffic, updated Aug 2026): models inside Notion resolved 93.67-98.37% of real knowledge-work tasks by LLM-judge ensemble; Notion explicitly does not publish a leaderboard and many gaps are within confidence intervals",
+    "benchmark_source_url": "https://labs.notion.com/knowledge-board",
+    "quality_tier": "strong",
+    "best_for": "AI Q&A/agents over your own Notion workspace and docs."
   },
   {
     "access_type": "app",
@@ -4697,7 +5049,11 @@
     "free_models": "Grammarly writing models; 100 generative AI prompts/month",
     "paid_models": "Pro: 2,000 prompts/member/month, rewrites, plagiarism/AI detection",
     "trains_on_data_free": true,
-    "decision_notes": "Useful free checker; turn off training before confidential writing."
+    "decision_notes": "Useful free checker; turn off training before confidential writing.",
+    "benchmark": "Independent test 31 Oct 2026 (paid Grammarly Pro, not free tier): grammar checker caught 25 of 26 planted errors in 365 words; its AI detector scored only 8 of 16 AI texts at >=50% in the same test",
+    "benchmark_source_url": "https://mpgone.com/is-grammarly-accurate/",
+    "quality_tier": "good",
+    "best_for": "Grammar/style correction of your own writing; not reliable as an AI-text detector."
   },
   {
     "access_type": "app",
@@ -4723,7 +5079,11 @@
     "free_models": "Paraphraser/Humanizer/Summarizer models; 125-word paraphrase cap",
     "paid_models": "Premium: 9+ paraphrase modes, 6,000-word summaries, plagiarism checker",
     "trains_on_data_free": true,
-    "decision_notes": "Free cap is per-input words, so long texts need many chunks."
+    "decision_notes": "Free cap is per-input words, so long texts need many chunks.",
+    "benchmark": "Peer-reviewed comparison 2025 (50 academic excerpts, 5 tools): highest lexical diversity 42.3% and structural modification 65.8%, semantic accuracy 4.6/5; 2.1 grammar errors per 100 words",
+    "benchmark_source_url": "https://dergipark.org.tr/en/pub/ctc/article/1653566",
+    "quality_tier": "good",
+    "best_for": "Deep academic paraphrasing/rewording while preserving meaning."
   },
   {
     "access_type": "app",
@@ -4749,7 +5109,11 @@
     "free_models": "Muse Spark",
     "trains_on_data_free": true,
     "ads_free_tier": null,
-    "decision_notes": "Free everywhere in Meta apps; weakest privacy defaults."
+    "decision_notes": "Free everywhere in Meta apps; weakest privacy defaults.",
+    "benchmark": "FREE Meta AI runs Muse Spark (Spark 1.3 LMArena Text ~1496-1498, Nov 2026); newer Muse Wonder (AA 44, LMArena 1511-1513) is a developer/paid model and does not yet power Meta AI",
+    "benchmark_source_url": "https://botgrades.com/best-ai-chatbots-graded/",
+    "quality_tier": "strong",
+    "best_for": "Free assistant inside WhatsApp/Instagram/Facebook; strong chat preference, weaker AA agent scores"
   },
   {
     "access_type": "app",
@@ -4824,7 +5188,11 @@
     "specialty": "generalist",
     "free_models": "165 listed open models via Omni routing, billed in inference credits",
     "paid_models": "Same models with PRO $2/month included credits",
-    "decision_notes": "Credit allowance for free accounts is conflicting in docs; check balance first."
+    "decision_notes": "Credit allowance for free accounts is conflicting in docs; check balance first.",
+    "benchmark": "Open-model chat (not own model): Kimi K3.1 Pro (AA v5 47) and GLM-5.3 (32) available via HuggingChat (checked 2026-12-01); free use draws on small Inference Providers credits",
+    "benchmark_source_url": "https://aibirdview.com/blog/best-open-source-ai-models",
+    "quality_tier": "strong",
+    "best_for": "Trying top open-weight models in a browser before self-hosting or paying an API"
   },
   {
     "id": "jasper",
@@ -4848,7 +5216,11 @@
     "commercial_use_free": null,
     "decision_notes": "No free plan, only a 7-day Pro trial with card; outputs are customer property, but the pricing FAQ (no training) conflicts with terms licensing content to improve AI models.",
     "paid_models": "GPT-6 Sol and GPT-6 Luna (Agent Studio); Claude Opus 5.5 (Agent Studio); Unnamed routed models in Chat",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Independent benchmark 22 Sep 2026 (Benchmark Lab, 11 writing tools, tester ratings): 45/60 (75%), ranked #1; brand-voice consistency 9/10, team workflow 10/10",
+    "benchmark_source_url": "https://thebenchmarklab.com/best-ai-writing-tools",
+    "quality_tier": "strong",
+    "best_for": "Marketing teams needing consistent brand voice across long-form content."
   },
   {
     "id": "copy-ai",
@@ -4895,7 +5267,11 @@
     "specialty": "specialist",
     "commercial_use_free": null,
     "decision_notes": "No free plan; 7-day trial requires a card with a temporary $1 hold. Product has pivoted to AI search visibility tracking.",
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "User rating, not a benchmark: G2 4.7/5 from ~2,150 reviews, updated 27 Nov 2026; reviewers cite high cost/credit limits",
+    "benchmark_source_url": "https://www.g2.com/products/writesonic/reviews",
+    "quality_tier": "strong",
+    "best_for": "SEO article generation plus AI-search visibility tracking."
   },
   {
     "id": "rytr",
@@ -4942,7 +5318,11 @@
     "commercial_use_free": null,
     "decision_notes": "No free plan; trial without card, length/credits unstated. FAQ says writing is not used to train models and generated text is yours to own, use and distribute.",
     "paid_models": "Muse 1.5; Ballad; Claude 4.5 Opus/Sonnet; GPT-5; Gemini 3 Pro; DeepSeek; Grok 4; Kimi K2",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "benchmark": "Independent benchmark 22 Sep 2026 (Benchmark Lab, 11 tools): long-form/creative writing support 10/10, only tool that introduced no contradicting details in a 3,000-word continuation test",
+    "benchmark_source_url": "https://thebenchmarklab.com/best-ai-writing-tools",
+    "quality_tier": "good",
+    "best_for": "Fiction writing with story continuity (Story Bible) over long chapters."
   },
   {
     "id": "lex",
@@ -5131,7 +5511,11 @@
     "commercial_use_free": false,
     "decision_notes": "Free output is watermarked and limited to personal, non-commercial, internal evaluation use.",
     "free_models": "Avatar 6 / Video Agent (limited trial access)",
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Artificial Analysis text-to-video: 1150 Elo, rank 9 (HeyGen's own video model), read 2026-11-26; free plan is 3 watermarked avatar videos/month, generative video uses paid credits",
+    "benchmark_source_url": "https://trialsheet.com/best/ai-video-generators",
+    "quality_tier": "strong",
+    "best_for": "Avatar presenters plus video translation with lip-sync across 175+ languages."
   },
   {
     "id": "synthesia",
@@ -5155,7 +5539,11 @@
     "commercial_use_free": true,
     "decision_notes": "Free Basic videos are watermarked and cannot be downloaded, only shared by link; stock/synthetic avatars cannot be used in paid promotion or broadcast TV. No training on inputs/outputs.",
     "trains_on_data_free": false,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Independent avatar benchmark (2026-09-22, blind 5-person panel): 43/60 overall, avatar realism/lip-sync 9/10 (best tested); free Basic is watermarked, share-by-link only",
+    "benchmark_source_url": "https://thebenchmarklab.com/best-ai-video-ugc-tools",
+    "quality_tier": "strong",
+    "best_for": "Corporate training/compliance presenter videos where realism and SCORM matter."
   },
   {
     "id": "d-id",
@@ -5178,7 +5566,11 @@
     "specialty": "specialist",
     "commercial_use_free": null,
     "decision_notes": "No free plan; the 14-day trial has a full-screen watermark and personal-use licence. Even paid Lite is personal-use; commercial licence starts at Pro, which still has an AI watermark.",
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "Independent avatar benchmark (2026-09-22, blind panel): avatar realism/lip-sync 5/10, lowest of 8 tools; no free tier, 14-day watermarked trial",
+    "benchmark_source_url": "https://thebenchmarklab.com/best-ai-video-ugc-tools",
+    "quality_tier": "basic",
+    "best_for": "Cheap photo-to-talking-head clips and developer API use, not polished customer-facing presenters."
   },
   {
     "id": "colossyan",
@@ -5242,7 +5634,11 @@
     "commercial_use_free": null,
     "decision_notes": "Free exports are 720p, up to 10 minutes, watermarked; no express per-plan commercial grant found. Free content may train AI under an irrevocable-while-free licence.",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Independent single-clip test (2026-11-14, free plans): caption WER 3.4% on one 2-minute talking-head clip — small-sample test; free exports watermarked 720p",
+    "benchmark_source_url": "https://instantstudio.in/best-ai-video-editor/",
+    "quality_tier": "good",
+    "best_for": "Browser video editing with animated/karaoke captions and subtitle styling."
   },
   {
     "id": "kapwing",
@@ -5266,7 +5662,11 @@
     "commercial_use_free": true,
     "decision_notes": "Free exports are watermarked; product FAQs state full commercial rights, and the security FAQ says no training on customer content.",
     "trains_on_data_free": false,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Independent subtitle test (Sep 2026, same 3-minute video per tool): 90-93% caption accuracy; free plan has only 10 lifetime AI credits and watermarked 720p exports",
+    "benchmark_source_url": "https://zekaiwork.com/best-ai-subtitle-generators/",
+    "quality_tier": "good",
+    "best_for": "Collaborative browser editing with 100+ caption presets and editable transcripts."
   },
   {
     "id": "opus-clip",
@@ -5289,7 +5689,11 @@
     "specialty": "specialist",
     "commercial_use_free": false,
     "decision_notes": "Free output is watermarked and limited to internal, personal, non-commercial use.",
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Independent subtitle test (Sep 2026, same 3-minute video per tool): 94-96% caption accuracy; free plan 60 credits/month, watermarked, clips expire after 3 days",
+    "benchmark_source_url": "https://zekaiwork.com/best-ai-subtitle-generators/",
+    "quality_tier": "good",
+    "best_for": "Turning long podcasts/webinars into captioned short clips automatically."
   },
   {
     "id": "wisecut",
@@ -5329,7 +5733,11 @@
     "use_cases": [
       "video"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Independent single-clip test (2026-11-14): caption WER 0.9% (3 errors/327 words) and best-looking captions, but free export hit a paywall in that test",
+    "benchmark_source_url": "https://instantstudio.in/best-ai-video-editor/",
+    "quality_tier": "good",
+    "best_for": "Trendy styled captions (35+ animated templates) for vertical talking-head shorts."
   },
   {
     "id": "captions",
@@ -5352,7 +5760,11 @@
     "specialty": "specialist",
     "commercial_use_free": null,
     "decision_notes": "Projects using only free features export without watermark; paid-feature projects need an upgrade or may watermark on lower paid tiers. No clear free commercial licence found; data licence is broad.",
-    "watermark_free": false
+    "watermark_free": false,
+    "benchmark": "Independent subtitle test (Sep 2026, same 3-minute video per tool): 96-98% caption accuracy; free credits are one-time, not monthly",
+    "benchmark_source_url": "https://zekaiwork.com/best-ai-subtitle-generators/",
+    "quality_tier": "good",
+    "best_for": "Mobile-first captioned social video with a large caption-template library."
   },
   {
     "id": "mubert",
@@ -5457,7 +5869,11 @@
       "music",
       "voice"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Independent stem-separation test (Nov-Dec 2026, competitor-run): SDR vocals 14.36 dB, drums 15.13 dB, bass 15.21 dB (Andromeda-era cloud model); free Starter is preview-only, no downloads",
+    "benchmark_source_url": "https://stemsplitteronline.com/guides/stem-splitter-online-vs-lalal-ai",
+    "quality_tier": "strong",
+    "best_for": "Extracting vocals/instruments (10 stem types) for remixes and acapellas without a DAW."
   },
   {
     "id": "krisp",
@@ -5478,7 +5894,11 @@
       "music",
       "voice"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Independent review test (2026): average 97% background-noise removal across 8 noise sources, 8.3/10; no free tier, 7-day trial then paid",
+    "benchmark_source_url": "https://toolsdepth.com/reviews/krisp-ai-review-2026",
+    "quality_tier": "strong",
+    "best_for": "Real-time noise/echo removal on both mic and incoming call audio in any calling app."
   },
   {
     "id": "adobe-podcast",
@@ -5527,8 +5947,8 @@
     "name": "PlayHT",
     "category": "ai-audio",
     "tagline": "AI text-to-speech and voice cloning (PlayAI)",
-    "free_tier": "Free: 12,500 characters/month, 1 instant voice clone, all voices, attribution required, non-commercial only",
-    "has_free_tier": true,
+    "free_tier": "PlayHT shut down on 2025-12-31. No free tier; service closed.",
+    "has_free_tier": false,
     "access_type": "both",
     "paid_from": "$31.20/month billed yearly",
     "card_required": null,
@@ -5536,7 +5956,7 @@
     "url": "https://play.ht/pricing",
     "source_url": "https://play.ht/pricing",
     "verified_at": "2026-12-17",
-    "notes": "Creator is $39/month billed monthly (250,000 characters/month, commercial licence, API access).",
+    "notes": "Creator is $39/month billed monthly (250,000 characters/month, commercial licence, API access). Closed 2025-12-31 (benchmark research 2026-12-17).",
     "use_cases": [
       "music",
       "voice"
@@ -5564,7 +5984,11 @@
       "music",
       "voice"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1109±11 Elo, rank 47 (Chatterbox HD, May 2025 model), data 2026-12-17; voice generation/cloning is withdrawn for new customers in 2026 per dataset, leaving deepfake detection",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "good",
+    "best_for": "Audio deepfake detection for new customers; its ranked cloning model is legacy access only."
   },
   {
     "id": "murf",
@@ -5588,7 +6012,11 @@
     "specialty": "specialist",
     "commercial_use_free": false,
     "decision_notes": "Free Studio has no downloads or commercial rights (preview/share/embed only); separate Murf Dub free output was reported watermarked.",
-    "watermark_free": null
+    "watermark_free": null,
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1157±11 Elo, rank 34 (Falcon 2, Jul 2026 model), data 2026-12-17; free Studio is 10 minutes with no downloads/commercial rights",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "good",
+    "best_for": "E-learning and explainer voiceover in a studio editor, plus a cheap TTS API."
   },
   {
     "id": "speechify",
@@ -5614,7 +6042,11 @@
     "decision_notes": "Split rights: free Studio/reader output has no commercial rights or downloads, but the free API allowance reportedly allows commercial use. Model audio carries an inaudible watermark.",
     "free_models": "Basic reader voices; Simba 3.5 via free API allowance",
     "paid_models": "Premium reader voices; Studio voices",
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "Artificial Analysis Speech Arena (TTS): 1297±14 Elo, rank 6 (Simba 3.5, Nov 2026 model), data 2026-12-17; API free allowance is smaller for Simba 3.5 (250k chars/month) than the headline 500k",
+    "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
+    "quality_tier": "strong",
+    "best_for": "Cheap high-quality TTS API and reading documents aloud; free reader voices are basic/robotic."
   },
   {
     "id": "naturalreader",
@@ -6193,7 +6625,11 @@
     "commercial_use_free": null,
     "decision_notes": "Visible watermark is on by default; signed-in users can switch it off for new images but C2PA credentials remain. Terms do not clearly grant unrestricted commercial rights.",
     "free_models": "Microsoft MAI image models",
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "LMArena text-to-image 1377, top-5 area (Microsoft MAI-Image-2.7), 2026-12-08 snapshot; Bing's help page names an earlier MAI-Image-2.6-Flash, so the free Bing model may trail this benchmarked one",
+    "benchmark_source_url": "https://blog.nestifylab.com/best-ai-image-generator-december-2026/",
+    "quality_tier": "frontier",
+    "best_for": "Free photorealistic images with a Microsoft account (15 fast creations/day, then slower)."
   },
   {
     "access_type": "app",
@@ -6980,7 +7416,11 @@
     "specialty": "specialist",
     "decision_notes": "Trial only, no standing free plan. Entry price differed between official page versions in Dec 2026, so confirm before budgeting.",
     "free_models": "None permanent; $50 trial credits for 7 days",
-    "paid_models": "Model choice per task across major OpenAI, Claude, Gemini and DeepSeek models"
+    "paid_models": "Model choice per task across major OpenAI, Claude, Gemini and DeepSeek models",
+    "benchmark": "User rating, not a benchmark: G2 4.9/5 across 171 reviews (cited in 2026 review); no independent agent benchmark found, voice-agent latency claims self-reported",
+    "benchmark_source_url": "https://www.cloudtalk.io/blog/lindy-ai-review/",
+    "quality_tier": "good",
+    "best_for": "No-code email/calendar/workflow agents described in plain English."
   },
   {
     "id": "relevance-ai",
@@ -7030,7 +7470,11 @@
     "decision_notes": "300 daily credits are capped at 1,500/month on Free, about five full days. Manus says de-identified data may be used to improve its models.",
     "free_models": "Manus 2.0 Lite only for daily refresh credits",
     "paid_models": "Manus 2.0 and Manus 2.0 Max on Pro and above",
-    "trains_on_data_free": true
+    "trains_on_data_free": true,
+    "benchmark": "GAIA vendor self-reported at launch, Mar 2025: Level 1 86.5%, Level 2 70.1%, Level 3 57.7% (validation set); not independently replicated and no official GAIA leaderboard record at launch",
+    "benchmark_source_url": "https://aiwiki.ai/wiki/manus_ai",
+    "quality_tier": "strong",
+    "best_for": "General multi-step agent tasks ending in a finished report/deck/site, with self-reported benchmark caveat."
   },
   {
     "id": "genspark",
@@ -7057,7 +7501,11 @@
     "free_models": "Limited models and agents; flagship models locked on Free",
     "paid_models": "Every agent; core chat/image models at no credit cost within limits, flagship models on credits",
     "trains_on_data_free": true,
-    "watermark_free": true
+    "watermark_free": true,
+    "benchmark": "GAIA vendor self-reported at Super Agent launch, Apr 2025: 87.8% Level 1, ~72.7% Level 2, ~58.8% Level 3; absent from official GAIA leaderboard (checked Jul 2026 in cited source)",
+    "benchmark_source_url": "https://aiwiki.ai/wiki/genspark",
+    "quality_tier": "strong",
+    "best_for": "Deep-research/search-synthesis agent workspace, with self-reported benchmark caveat."
   },
   {
     "id": "crewai",
