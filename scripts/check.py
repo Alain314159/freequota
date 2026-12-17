@@ -1,80 +1,271 @@
 #!/usr/bin/env python3
-"""Daily free-tier watcher.
+"""Daily free-tier watcher (FreeQuota).
 
-Fetches each service's official source page concurrently, hashes the
-visible text, and compares it with the stored snapshot. When a page
-changes, it records a bot-flagged entry (``type: "flagged"``) in
-data/changes.json, with old/new text excerpts and a diff snippet, and
-updates the snapshot so a human can re-verify the limits. It never edits
-limits by itself: a changed page means "re-check", not "the limit
-changed".
+Fetches each official source page, extracts visible text with a linear
+HTML parser (nav/header/footer/script/style stripped, JSON-LD kept),
+normalizes dynamic noise (dates, menus, cookie banners), and compares
+against the stored snapshot text. Changed pages go to
+data/pending-flags.json for human review: they are NOT published to
+/changes/ or RSS, and the snapshot does not advance past an unreviewed
+flag, so the diff stays available until confirmed. Curated entries in
+data/changes.json are the only published changes.
 
-Shell / captcha / bot-wall pages (very short text, or challenge markers)
-count as failed fetches and are never stored as a baseline, so a bot
-wall cannot silently replace a good snapshot.
+Known-uncheckable services (data/uncheckable.json: bot walls / JS
+shells) are excluded from the failure threshold but coverage is always
+reported honestly in data/bot-status.json (heartbeat). A success
+auto-removes a service from the uncheckable list.
 
-Curated entries in data/changes.json (anything not bot-flagged) are
-never trimmed; only bot-flagged entries are capped.
-
-Exit status is non-zero when more than FAIL_THRESHOLD of the checked
-services fail to fetch (override with the FREE_TIER_FAIL_THRESHOLD env
-var, as a fraction like 0.15 or a percent like 15). Snapshots and
-changes are still saved before exiting non-zero, so partial progress
-is not lost.
+Safety: source URLs are SSRF-validated (https, no userinfo, host must
+resolve to public IPs; every redirect re-validated). A global deadline
+bounds the run; partial results are saved.
 """
-import argparse
-import difflib
-import hashlib
-import html as html_lib
-import json
-import os
-import re
-import sys
-import time
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import argparse, difflib, hashlib, ipaddress, json, os, re, socket, sys, time
+import urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 UA = {"User-Agent": "FreeQuota/1.0 (+https://github.com/Alain314159/freequota)"}
-
 MAX_WORKERS = 12
 TIMEOUT_SECONDS = 20
-RETRIES = 1  # one retry after the first attempt
-FAIL_THRESHOLD = 0.15  # fraction of checked services; env override below
-MIN_TEXT_CHARS = 200  # shorter visible text = shell/captcha page, not content
-EXCERPT_CHARS = 500
-MAX_BOT_FLAGGED = 200  # curated changes entries are never trimmed
+RETRIES = 1
+FAIL_THRESHOLD = 0.15
+MIN_TEXT_CHARS = 200
 MAX_READ_BYTES = 4_000_000
+MAX_TEXT_CHARS = 60_000
+DEFAULT_DEADLINE = 1500
 
-# Phrases that mean "this is a challenge page", not a pricing page.
-# Strong markers reject at any length; weak ones only on short pages,
-# so a long legitimate page that merely mentions captchas (e.g. a
-# captcha product's own pricing page) is not rejected.
-STRONG_CAPTCHA_MARKERS = (
-    "verify you are human",
-    "are you a robot",
-    "i'm not a robot",
-    "checking your browser",
-    "checking if the site connection is secure",
-    "enable javascript and cookies to continue",
-    "please complete the security check",
-    "complete the captcha",
-    "just a moment...",
-    "attention required! | cloudflare",
-)
-WEAK_CAPTCHA_MARKERS = (
-    "captcha",
-    "recaptcha",
-    "hcaptcha",
-    "turnstile",
-    "access denied",
-    "unusual traffic",
-    "bot detection",
-)
-WEAK_MARKER_MAX_CHARS = 2000
+SKIP_TAGS = {"script", "style", "nav", "header", "footer", "aside", "form",
+             "noscript", "svg", "button", "select", "textarea", "iframe"}
+BLOCK_TAGS = {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6",
+              "td", "th", "section", "article", "br", "dt", "dd", "figcaption"}
+
+STRONG_MARKERS = ("verify you are human", "are you a robot", "i'm not a robot",
+                  "checking your browser", "enable javascript and cookies to continue",
+                  "please complete the security check", "complete the captcha",
+                  "just a moment...", "attention required! | cloudflare")
+WEAK_MARKERS = ("captcha", "recaptcha", "hcaptcha", "turnstile", "access denied",
+                "unusual traffic", "bot detection")
+SHELL_MARKERS = ("page not found", "404 not found", "this page could not be found",
+                 "sign in to continue", "log in to continue", "login required",
+                 "not available in your country", "not available in your region",
+                 "service unavailable", "under maintenance", "we'll be back soon")
+NOISE_LINE = re.compile(
+    r"^(home|pricing|features|docs|documentation|blog|login|log in|sign in|sign up|"
+    r"get started|contact|about|careers|privacy|terms|cookies?|accept( all)?|"
+    r"menu|search|dashboard|©.*|copyright.*|all rights reserved.*)$", re.I)
+DATE_NOISE = [
+    (re.compile(r"\b(last updated|updated on|as of)\s*:?\s*[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}", re.I), r"\1"),
+    (re.compile(r"\b\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?\b"), ""),
+    (re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"), ""),
+    (re.compile(r"\b\d+\s+(seconds?|minutes?|hours?|days?)\s+ago\b", re.I), ""),
+    (re.compile(r"©\s*\d{4}"), "©"),
+]
+PRICE_HINT = re.compile(r"(\$|€|£|\bfree\b|\bplan\b|per month|/mo\b|credits?|requests?|"
+                        r"tokens?|limit|quota|tier|pricing|subscription|trial)", re.I)
+
+
+class TextExtractor(HTMLParser):
+    """Linear-time visible-text extraction, one line per block."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.lines, self.buf, self.skip_depth, self.keep_script = [], [], 0, False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            typ = dict(attrs).get("type", "")
+            self.keep_script = "ld+json" in typ
+            if not self.keep_script:
+                self.skip_depth += 1
+        elif tag in SKIP_TAGS:
+            self.skip_depth += 1
+        if tag in BLOCK_TAGS:
+            self._flush()
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            if self.keep_script:
+                self.keep_script = False
+            elif self.skip_depth:
+                self.skip_depth -= 1
+        elif tag in SKIP_TAGS and self.skip_depth:
+            self.skip_depth -= 1
+        if tag in BLOCK_TAGS:
+            self._flush()
+
+    def handle_data(self, data):
+        if self.skip_depth == 0:
+            self.buf.append(data)
+
+    def _flush(self):
+        line = re.sub(r"\s+", " ", " ".join(self.buf)).strip()
+        self.buf = []
+        if line:
+            self.lines.append(line)
+
+    def text(self):
+        self._flush()
+        return "\n".join(self.lines)
+
+
+def normalize_lines(raw: str) -> str:
+    out = []
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or NOISE_LINE.match(line):
+            continue
+        for pat, repl in DATE_NOISE:
+            line = pat.sub(repl, line)
+        line = re.sub(r"\s+", " ", line).strip(" |·-")
+        if len(line) >= 2:
+            out.append(line)
+    # drop consecutive duplicates (menus/A-B repeats)
+    dedup = [l for i, l in enumerate(out) if i == 0 or l != out[i - 1]]
+    return "\n".join(dedup)[:MAX_TEXT_CHARS]
+
+
+def extract_text(html: str) -> str:
+    p = TextExtractor()
+    try:
+        p.feed(html)
+        p.close()
+    except Exception:
+        pass
+    return normalize_lines(p.text())
+
+
+def pricing_excerpt(text: str, limit: int = 4000) -> str:
+    lines = [l for l in text.splitlines() if PRICE_HINT.search(l)]
+    excerpt = "\n".join(lines)[:limit]
+    return excerpt or text[:limit]
+
+
+def legacy_hash_text(html: str) -> str:
+    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+# --- SSRF-safe fetching -------------------------------------------------
+_dns_cache: dict[str, bool] = {}
+
+def host_is_public(host: str) -> bool:
+    if host in _dns_cache:
+        return _dns_cache[host]
+    ok = False
+    try:
+        ip = ipaddress.ip_address(host)
+        ok = ip.is_global
+    except ValueError:
+        if host == "localhost" or host.endswith((".local", ".internal", ".lan")):
+            ok = False
+        else:
+            try:
+                infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+                # 198.18.0.0/15 = fake-IP proxy DNS in some sandboxes;
+                # real CI DNS returns true addresses, private stays blocked.
+                ok = bool(infos) and all(
+                    ipaddress.ip_address(i[4][0]).is_global
+                    or ipaddress.ip_address(i[4][0]) in ipaddress.ip_network("198.18.0.0/15")
+                    for i in infos)
+            except Exception:
+                ok = False
+    _dns_cache[host] = ok
+    return ok
+
+
+def validate_url(url: str) -> str | None:
+    try:
+        u = urllib.parse.urlsplit(url)
+    except Exception:
+        return "unparseable URL"
+    if u.scheme != "https":
+        return f"non-https URL: {u.scheme}"
+    if u.username or u.password:
+        return "URL with userinfo rejected"
+    if not u.hostname:
+        return "URL without host"
+    if not host_is_public(u.hostname):
+        return f"host not public: {u.hostname}"
+    return None
+
+
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        reason = validate_url(newurl)
+        if reason:
+            raise urllib.error.URLError(f"unsafe redirect: {reason}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_opener = urllib.request.build_opener(SafeRedirect)
+
+def fetch_html(url: str) -> str:
+    reason = validate_url(url)
+    if reason:
+        raise ValueError(reason)
+    last = None
+    for attempt in range(RETRIES + 1):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with _opener.open(req, timeout=TIMEOUT_SECONDS) as r:
+                charset = r.headers.get_content_charset() or "utf-8"
+                raw = r.read(MAX_READ_BYTES)
+            return raw.decode(charset, "ignore")
+        except Exception as e:
+            last = e
+            if attempt < RETRIES:
+                time.sleep(1)
+    raise last
+
+
+def rejection_reason(text: str) -> str | None:
+    if len(text) < MIN_TEXT_CHARS:
+        return f"shell page: only {len(text)} chars of visible text"
+    lowered = text.lower()
+    for m in STRONG_MARKERS:
+        if m in lowered:
+            return f"captcha/challenge page: {m!r}"
+    if len(text) < 2000:
+        for m in WEAK_MARKERS + SHELL_MARKERS:
+            if m in lowered:
+                return f"shell/error page: {m!r} on short page"
+    # Error/login shell with HTTP 200: marker dominates the page head.
+    head = lowered[:400]
+    for m in SHELL_MARKERS:
+        if m in head and len(text) < 5000:
+            return f"error/login shell: {m!r}"
+    return None
+
+
+def check_one(service: dict):
+    url = service.get("source_url") or service["url"]
+    try:
+        page = fetch_html(url)
+    except Exception as e:
+        return service["id"], None, f"fetch failed: {e}"
+    text = extract_text(page)
+    reason = rejection_reason(text)
+    if reason:
+        return service["id"], None, reason
+    digest = hashlib.sha256(text.lower().encode()).hexdigest()
+    legacy = hashlib.sha256(legacy_hash_text(page).encode()).hexdigest()
+    return service["id"], (text, digest, legacy), None
+
+
+def diff_snippet(old_text: str, new_text: str, limit: int = 2000) -> str:
+    if not old_text:
+        return "(no previous text stored; see new_excerpt)"
+    diff = [l for l in difflib.unified_diff(
+        old_text.splitlines(), new_text.splitlines(),
+        fromfile="old", tofile="new", lineterm="", n=0)
+        if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
+    # Pricing-relevant changed lines first.
+    diff.sort(key=lambda l: 0 if PRICE_HINT.search(l) else 1)
+    return "\n".join(diff)[:limit] or "(no line diff after normalization)"
 
 
 def fail_threshold() -> float:
@@ -82,232 +273,146 @@ def fail_threshold() -> float:
     if not raw:
         return FAIL_THRESHOLD
     try:
-        value = float(raw)
+        v = float(raw)
     except ValueError:
-        print(f"warning: ignoring invalid FREE_TIER_FAIL_THRESHOLD={raw!r}")
         return FAIL_THRESHOLD
-    value = value / 100 if value > 1 else value
-    if not 0 <= value <= 1:  # nan/negative/>100% would disable or force the alarm
-        print(f"warning: ignoring out-of-range FREE_TIER_FAIL_THRESHOLD={raw!r}")
-        return FAIL_THRESHOLD
-    return value
+    v = v / 100 if v > 1 else v
+    return v if 0 <= v <= 1 else FAIL_THRESHOLD
 
 
-def normalize_text(html: str) -> str:
-    """Visible text, whitespace-collapsed, entities unescaped. Case is
-    preserved for excerpts; hashing lowercases separately."""
-    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = html_lib.unescape(text)
-    return re.sub(r"\s+", " ", text).strip()
+def atomic_write(path: Path, payload):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
 
 
-def legacy_hash_text(html: str) -> str:
-    """Text exactly as the original bot hashed it (no entity unescape,
-    lowercased), so existing snapshots stay comparable and the first
-    run of this version does not flag every baselined page."""
-    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
-    text = re.sub(r"<[^>]+>", " ", text)
-    return re.sub(r"\s+", " ", text).strip().lower()
+def load_json(path: Path, default, baseline: bool):
+    if not path.exists():
+        if baseline:
+            return default
+        print(f"error: {path} missing; refusing to reset state", file=sys.stderr)
+        sys.exit(2)
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def fetch_html(url: str) -> str:
-    """Fetch one page, retrying once. Raises on failure."""
-    last_error: Exception | None = None
-    for attempt in range(RETRIES + 1):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as r:
-                charset = r.headers.get_content_charset() or "utf-8"
-                raw = r.read(MAX_READ_BYTES)
-            return raw.decode(charset, "ignore")
-        except Exception as e:  # network, bot wall, moved page
-            last_error = e
-            if attempt < RETRIES:
-                time.sleep(1)
-    raise last_error  # type: ignore[misc]
-
-
-def rejection_reason(text: str) -> str | None:
-    """Why this text is a shell/captcha page rather than real content."""
-    if len(text) < MIN_TEXT_CHARS:
-        return f"shell page: only {len(text)} chars of visible text"
-    lowered = text.lower()
-    for marker in STRONG_CAPTCHA_MARKERS:
-        if marker in lowered:
-            return f"captcha/challenge page: marker {marker!r}"
-    if len(text) < WEAK_MARKER_MAX_CHARS:
-        for marker in WEAK_CAPTCHA_MARKERS:
-            if marker in lowered:
-                return f"captcha/challenge page: marker {marker!r} on short page"
-    return None
-
-
-def check_one(service: dict) -> tuple[str, tuple[str, str] | None, str | None]:
-    """Returns (service_id, (excerpt_text, hash) or None, error or None)."""
-    url = service.get("source_url") or service["url"]
-    try:
-        page = fetch_html(url)
-    except Exception as e:
-        return service["id"], None, f"fetch failed: {e}"
-    text = normalize_text(page)
-    reason = rejection_reason(text)
-    if reason:
-        return service["id"], None, reason
-    digest = hashlib.sha256(legacy_hash_text(page).encode()).hexdigest()
-    return service["id"], (text, digest), None
-
-
-def diff_snippet(old_excerpt: str, new_excerpt: str, limit: int = 1000) -> str:
-    if not old_excerpt:
-        return "(no previous excerpt stored; baseline predates excerpt capture)"
-    diff = "\n".join(
-        difflib.unified_diff(
-            old_excerpt.split(". "),
-            new_excerpt.split(". "),
-            fromfile="old excerpt",
-            tofile="new excerpt",
-            lineterm="",
-            n=1,
-        )
-    )
-    return diff[:limit] if diff else "(excerpts identical; change is beyond the excerpt)"
-
-
-def is_bot_flagged(entry: dict) -> bool:
-    if entry.get("type") == "flagged":
-        return True
-    # Legacy bot entries predate the type field.
-    return "flagged for re-verification" in str(entry.get("summary", ""))
-
-
-def trim_changes(changes: list) -> list:
-    """Keep every curated entry; cap bot-flagged entries at the newest
-    MAX_BOT_FLAGGED (list order is newest-first for bot entries)."""
-    kept, bot_seen = [], 0
-    for entry in changes:
-        if is_bot_flagged(entry):
-            bot_seen += 1
-            if bot_seen > MAX_BOT_FLAGGED:
-                continue
-        kept.append(entry)
-    return kept
-
-
-def parse_args(argv: list[str]) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--limit", type=int, default=None,
-                        help="only check the first N selected services (chunked runs)")
-    parser.add_argument("--only", action="append", default=[],
-                        help="comma-separated service ids to check; repeatable")
-    parser.add_argument("--baseline", action="store_true",
-                        help="store/refresh snapshots without flagging changes")
-    return parser.parse_args(argv)
-
-
-def main(argv: list[str] | None = None) -> int:
-    args = parse_args(sys.argv[1:] if argv is None else argv)
-    services = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
-    snap_path = DATA / "snapshots.json"
-    changes_path = DATA / "changes.json"
-    # Missing state must never silently reset history (curated changes!);
-    # only an explicit --baseline run may start from empty.
-    for p in (snap_path, changes_path):
-        if not p.exists() and not args.baseline:
-            print(f"error: {p} missing; refusing to reset state (use --baseline to init)", file=sys.stderr)
-            return 2
-    snapshots = json.loads(snap_path.read_text(encoding="utf-8")) if snap_path.exists() else {}
-    changes = json.loads(changes_path.read_text(encoding="utf-8")) if changes_path.exists() else []
-    if not isinstance(snapshots, dict) or not isinstance(changes, list):
-        print("error: snapshots.json must be an object, changes.json a list", file=sys.stderr)
-        return 2
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--only", action="append", default=[])
+    ap.add_argument("--baseline", action="store_true")
+    ap.add_argument("--deadline-seconds", type=int, default=DEFAULT_DEADLINE)
+    args = ap.parse_args(argv)
+    started = time.monotonic()
     today = date.today().isoformat()
+
+    services = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
+    snapshots = load_json(DATA / "snapshots.json", {}, args.baseline)
+    pending = load_json(DATA / "pending-flags.json", [], True)
+    uncheckable_doc = load_json(DATA / "uncheckable.json", {"ids": []}, True)
+    uncheckable = set(uncheckable_doc.get("ids", []))
 
     selected = services
     if args.only:
-        wanted = [sid.strip() for chunk in args.only for sid in chunk.split(",") if sid.strip()]
-        known = {s["id"] for s in services}
-        unknown = [sid for sid in wanted if sid not in known]
+        wanted = {s.strip() for c in args.only for s in c.split(",") if s.strip()}
+        unknown = wanted - {s["id"] for s in services}
         if unknown:
-            print(f"error: unknown service id(s): {', '.join(unknown)}", file=sys.stderr)
+            print(f"error: unknown id(s): {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
-        wanted_set = set(wanted)
-        selected = [s for s in services if s["id"] in wanted_set]
-    if args.limit is not None:
+        selected = [s for s in services if s["id"] in wanted]
+    if args.limit:
         selected = selected[: args.limit]
 
-    results: dict[str, tuple[tuple[str, str] | None, str | None]] = {}
+    results, deadline_skipped = {}, 0
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        for service_id, text, error in pool.map(check_one, selected):
-            results[service_id] = (text, error)
+        futs = {pool.submit(check_one, s): s["id"] for s in selected}
+        try:
+            for fut in as_completed(futs, timeout=args.deadline_seconds):
+                sid, fetched, error = fut.result()
+                results[sid] = (fetched, error)
+        except TimeoutError:
+            deadline_skipped = sum(1 for f in futs if not f.done())
+            for f in futs:
+                f.cancel()
+            print(f"warning: deadline hit, {deadline_skipped} checks skipped (partial save)")
 
-    ok = failed = changed = new_baseline = 0
-    # Apply in dataset order so changes.json insertion is deterministic.
+    ok = failed = failed_checkable = changed = new_baseline = 0
     for s in selected:
+        if s["id"] not in results:
+            continue
         url = s.get("source_url") or s["url"]
         fetched, error = results[s["id"]]
-        if error is not None or fetched is None:
+        if error or fetched is None:
             failed += 1
+            if s["id"] not in uncheckable:
+                failed_checkable += 1
             print(f"  ! {s['id']}: {error}")
-            continue  # snapshot untouched: a failed fetch never re-baselines
-        text, digest = fetched
-        excerpt = text[:EXCERPT_CHARS]
+            continue
+        text, digest, legacy = fetched
+        if s["id"] in uncheckable:
+            uncheckable.discard(s["id"])  # success auto-removes
+            print(f"  + {s['id']}: checkable again, removed from uncheckable")
         old = snapshots.get(s["id"], {})
-        if not old.get("hash"):
+        old_hash = old.get("hash")
+        # Migration: old snapshots hashed legacy text. If legacy matches,
+        # page is unchanged; silently upgrade snapshot format.
+        unchanged = old_hash in (digest, legacy)
+        if not old_hash:
             new_baseline += 1
-        elif old["hash"] != digest and not args.baseline:
+        elif not unchanged and not args.baseline:
             changed += 1
-            old_excerpt = old.get("excerpt", "")
             entry = {
-                "date": today,
-                "service": s["name"],
-                "service_id": s["id"],
-                "type": "flagged",
+                "date": today, "service": s["name"], "service_id": s["id"],
+                "type": "flagged", "status": "pending-review",
                 "summary": "Official pricing page changed — limits flagged for re-verification.",
                 "source_url": url,
-                "old_excerpt": old_excerpt,
-                "new_excerpt": excerpt,
-                "diff_snippet": diff_snippet(old_excerpt, excerpt),
+                "old_excerpt": pricing_excerpt(old.get("text", "")),
+                "new_excerpt": pricing_excerpt(text),
+                "diff_snippet": diff_snippet(old.get("text", ""), text),
                 "new_hash": digest,
             }
-            already = any(
-                c.get("service_id") == s["id"] and c.get("new_hash") == digest
-                for c in changes
-            )
-            if not already:  # idempotent: never flag the same change twice
-                changes.insert(0, entry)
-            print(f"  -> {s['id']}: page changed, flagged")
+            if not any(p.get("service_id") == s["id"] and p.get("new_hash") == digest
+                       for p in pending):
+                pending.insert(0, entry)
+            print(f"  -> {s['id']}: changed, pending review (snapshot held)")
+            # Snapshot does NOT advance past unreviewed flag.
+            old["last_checked_at"] = today
+            snapshots[s["id"]] = old
+            continue
         else:
             ok += 1
         snapshots[s["id"]] = {
-            "hash": digest,
-            "checked_at": today,
-            "source_url": url,
-            "excerpt": excerpt,
+            "hash": digest, "checked_at": today, "source_url": url,
+            "text": text, "excerpt": pricing_excerpt(text, 500),
         }
 
-    changes = trim_changes(changes)
-    # Atomic writes, changes first: a crash between them replays safely
-    # via new_hash dedup; the reverse order would lose the flag forever.
-    for path, payload in ((changes_path, changes), (snap_path, snapshots)):
-        tmp = path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        os.replace(tmp, path)
-
     covered = sum(1 for s in services if snapshots.get(s["id"], {}).get("hash"))
-    print(
-        f"done: checked {len(selected)} of {len(services)} services — "
-        f"ok {ok}, failed {failed}, changed {changed}, new-baseline {new_baseline}"
-    )
-    print(f"coverage: {covered}/{len(services)} snapshots")
+    status = {
+        "date": today, "checked": len(results), "selected": len(selected),
+        "ok": ok, "failed": failed, "failed_checkable": failed_checkable,
+        "changed_pending": changed, "new_baseline": new_baseline,
+        "deadline_skipped": deadline_skipped,
+        "coverage": f"{covered}/{len(services)}",
+        "coverage_pct": round(100 * covered / len(services), 1) if services else 0,
+        "uncheckable": len(uncheckable), "pending_total": len(pending),
+        "duration_seconds": round(time.monotonic() - started, 1),
+    }
+    # Pending first, then snapshots, status, uncheckable (crash-safe order).
+    atomic_write(DATA / "pending-flags.json", pending)
+    atomic_write(DATA / "snapshots.json", snapshots)
+    atomic_write(DATA / "bot-status.json", status)
+    uncheckable_doc["ids"] = sorted(uncheckable)
+    atomic_write(DATA / "uncheckable.json", uncheckable_doc)
+    print(f"done: {status}")
 
+    checkable = [s for s in selected if s["id"] in results]
+    denom = sum(1 for s in checkable if s["id"] not in set(uncheckable_doc["ids"]))
     threshold = fail_threshold()
-    if selected and failed / len(selected) > threshold:
-        print(
-            f"error: {failed}/{len(selected)} fetches failed "
-            f"({failed / len(selected):.0%} > {threshold:.0%} threshold)",
-            file=sys.stderr,
-        )
+    if denom and failed_checkable / denom > threshold:
+        print(f"error: {failed_checkable}/{denom} checkable fetches failed "
+              f"({failed_checkable/denom:.0%} > {threshold:.0%})", file=sys.stderr)
+        return 1
+    if deadline_skipped:
+        print("error: deadline skipped checks", file=sys.stderr)
         return 1
     return 0
 

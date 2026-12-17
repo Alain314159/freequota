@@ -9,7 +9,7 @@ and flags pages that changed (see `data/changes.json`).
 
 🌐 **Browse & filter:** https://free-tier-radar-9n5.pages.dev/  
 📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 627 services: 465 with a free tier, 162 tracked with no free tier; last verified 2026-12-17)  
-🤖 **Bot coverage:** snapshots for 557/627 source pages so far. A flagged change means the official page changed and the entry needs human
+🤖 **Bot coverage:** snapshots for 558/627 source pages so far. A flagged change means the official page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed. Entries
 without a snapshot have not been bot-checked yet.
 
@@ -76,7 +76,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Microsoft Copilot free](https://copilot.cloud.microsoft) | No cost; chat, real-time web answers, Edge page summaries; sign-in adds history, image creation, longer conversations, voice; no published daily number | ✅ no | — | [official](https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365) |
 | [Nomi AI](https://nomi.ai) | Free: about 50 messages/day (up to 400 characters each), 2 selfie/art images/day, no credit card required | ✅ no | never | [official](https://nomi.ai) |
 | [Notion AI](https://www.notion.com) 🚫 no free tier | No free tier: Free/Plus get limited trial AI responses (amount unpublished); then Business/Enterprise required | ❔ | one-time trial allowance | [official](https://www.notion.com/en-gb/help/complimentary-ai-responses) |
-| [Perplexity free](https://www.perplexity.ai) | Practically unlimited basic searches; 3 Pro Searches/day; 1 Research query/month; no advanced model choice or image generation | ❔ | never | [official](https://www.perplexity.ai/help-center/en/articles/11187416) |
+| [Perplexity free](https://www.perplexity.ai) | Practically unlimited basic searches; 3 Pro Searches/day; 1 Research query/month; no advanced model choice or image generation | ❔ | never | [official](https://www.perplexity.ai/pro) |
 | [Pi](https://hey.pi.ai) | Free chat/voice on web and mobile; no paid tier or pricing page found officially; exact cap unpublished | ❔ | — | [official](https://hey.pi.ai/) |
 | [Poe](https://poe.com) | Daily compute points resetting every 24h, no rollover; exact daily amount unpublished; bots charge variable points per message | ✅ no | — | [official](https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs) |
 | [QuillBot free](https://quillbot.com) | Paraphrase up to 125 words in 2 modes, Summarizer up to 1,200 words, Humanize up to 125 words limited; unlimited paraphrases | ✅ no | — | [official](https://quillbot.com/upgrade/mastercard) |
@@ -91,7 +91,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Adobe Podcast](https://podcast.adobe.com/en/plans) | Free: Enhance Speech for audio up to 30 min/500 MB per file, 1 hour/day; Studio projects up to 30 minutes, 2 downloads/day, branded audiograms | ❔ | never | [official](https://podcast.adobe.com/en/plans) |
 | [AIVA](https://www.aiva.ai/pricing) | Free Forever: 3 downloads/month, tracks up to 3 minutes, MP3 & MIDI, non-commercial, credit required, copyright owned by AIVA | ✅ no | never | [official](https://www.aiva.ai/pricing) |
 | [Auphonic](https://auphonic.com/pricing) | Auphonic Free: 2 hours of processed audio per month; free productions include a short Auphonic jingle | ✅ no | never | [official](https://auphonic.com/pricing) |
-| [Beatoven.ai](https://beatoven.ai/pricing) | Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence | ❔ | never | [official](https://beatoven.ai/pricing) |
+| [Beatoven.ai](https://beatoven.ai/pricing) | Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence | ❔ | never | [official](https://www.beatoven.ai/) |
 | [Cleanvoice AI](https://cleanvoice.ai/pricing) 🚫 no free tier | No ongoing free plan; free trial of 30 minutes of processed audio with all features, no credit card required | ✅ no | One-time trial minutes; expiry not stated on pricing page | [official](https://cleanvoice.ai/pricing) |
 | [Kits AI](https://www.kits.ai/pricing) | Free: 15 conversion minutes/month, voice designer/blender and generative vocals, 0 voice slots, 0 download minutes | ❔ | never | [official](https://www.kits.ai/pricing) |
 | [Krisp](https://krisp.ai/pricing) 🚫 no free tier | No free tier (permanent free plan removed in 2026); 7-day free trial with no card, then Core from $8/user/month billed yearly | ✅ no | trial 7 days | [official](https://krisp.ai/pricing) |

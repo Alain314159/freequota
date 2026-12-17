@@ -5156,7 +5156,7 @@
     "name": "Perplexity free",
     "notes": "Help table updated 2026-12-14.",
     "paid_from": "$17/month billed annually Pro",
-    "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416",
+    "source_url": "https://www.perplexity.ai/pro",
     "tagline": "AI answer engine with cited sources",
     "url": "https://www.perplexity.ai",
     "verified_at": "2026-12-17",
@@ -6357,9 +6357,9 @@
     "card_required": null,
     "expires": "never",
     "url": "https://beatoven.ai/pricing",
-    "source_url": "https://beatoven.ai/pricing",
+    "source_url": "https://www.beatoven.ai/",
     "verified_at": "2026-12-17",
-    "notes": "Creator $10/month or $100/year includes 30 download minutes/month; pay-as-you-go minutes from $3/min.",
+    "notes": "Creator $10/month or $100/year includes 30 download minutes/month; pay-as-you-go minutes from $3/min. Pricing page returned 404 on 2026-12-17; homepage is the official source until pricing returns.",
     "use_cases": [
       "music",
       "voice"

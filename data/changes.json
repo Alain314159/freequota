@@ -1,161 +1,5 @@
 [
   {
-    "date": "2026-12-17",
-    "service": "Zapier",
-    "service_id": "zapier",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://zapier.com/pricing",
-    "old_excerpt": "",
-    "new_excerpt": "Plans & Pricing | Zapier Skip to content Platform Zapier automation platform AI-powered automation across 10,000+ apps. On Zapier, or in your AI agent. On every plan Zaps Automated workflows Zapier MCP Zapier in any AI tool Integrations 10,000+ app connections Tables Built-in data storage What you can do Build with your agent Your agent reaches your whole stack, 10,000+ apps Run it on Zapier Zaps start on an app event or a schedule and run on their own Maintain your workflows Zapier finds what b",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "3c1022f2f9a72d29d25256829ea6dffe1d123c49009a98d2652df86dd3da856a"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Apify",
-    "service_id": "apify",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://apify.com/pricing",
-    "old_excerpt": "",
-    "new_excerpt": "Apify pricing - value from the web, priced for any volume \u00b7 Apify Skip to content Start for free Log in Solutions Back MCP server configuration Pick the Actors and tools you want, then use them in Claude, ChatGPT, or any other MCP client. Start building Apify for Enterprise Startups Universities Nonprofits Use cases Data for generative AI Data for AI agents Lead generation Market research View more \u2192 Consulting Professional services Apify Partners Product Back Start here! Ready-to-run tools for ",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "553a7ebaeafb0a578c9839252fb996f0580b339e25ee0fe97318be98775d422e"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Mailchimp",
-    "service_id": "mailchimp",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://mailchimp.com/pricing/marketing/",
-    "old_excerpt": "",
-    "new_excerpt": "Mailchimp Pricing Plans | Get Started Today | Mailchimp Skip to main content Industries and Solutions Industries and Solutions See what\u2019s new Industry Restaurants Entertainment + Leisure Non-profit Ecommerce Small Business Professional Services Mid Market Solutions Email marketing SMS marketing AI marketing tools Marketing automations Content creation tools Social media marketing Reporting and analytics Lead generation platform Templates All audience tools See all features and solutions Help Cen",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "9f27ae25636de949763e1edcaeadc0ffdc8babe5e421ce943b410951023a0864"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Baserow Cloud",
-    "service_id": "baserow-cloud",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://baserow.io/pricing?version=hosted",
-    "old_excerpt": "",
-    "new_excerpt": "Pricing Database Builder Integrations Application Builder Security Automations Dashboards Agent builder Roadmap Solutions by department Human Resources Product Marketing Operations Information Technology Finance Sales GRC Solutions by industry Manufacturing Real Estate and Construction Education Financial Services Technology Life Sciences Pricing Community Get started Find answers Tips and tricksssssss #MadeWithBaserow Developers Getting started Creating a plugin API Install with Docker OpenAPI ",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "0d3be02ef0fc3552ff950d0e75b68442251590a010cc02a9981a87ff7f3b20b3"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Supabase",
-    "service_id": "supabase",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://supabase.com/llms-full.txt",
-    "old_excerpt": "",
-    "new_excerpt": "# Supabase ## Pricing # Supabase Pricing > Start for free, scale as you grow. Pay only for what you use. Supabase offers four plans: Free, Pro, Team, and Enterprise. All plans include unlimited API requests. Projects on paid plans aren't paused for inactivity. ## How billing works Supabase uses organization-based billing. You choose a plan (Pro, Team, or Enterprise) for your organization, then each project within it runs on its own compute instance. The plan subscription covers platform features",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "713d620f8603f44a6408873b58adf51e1e148730d892b8f011506dc049e218e9"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Fly.io",
-    "service_id": "fly-io",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.fly.io/about/free-plan",
-    "old_excerpt": "",
-    "new_excerpt": "Fly.io Free Plan - Fly.io Documentation Index Fetch the complete documentation index at: /llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. Fly.io home page Search... \u2318 K Fly docs Getting Started Guides (Blueprints) Model Context Protocol (MCP) App Guides Apps on Fly.io Language & Framework Guides Fly Machines Managed Postgres Databases & Storage Fly Volumes Networking Monitor",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "f943f0f4c5b470cf6c780661461c4f35fa9f5f60bb60054020a0be6f6ae55b41"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "ElevenLabs",
-    "service_id": "elevenlabs",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://elevenlabs.io/pricing",
-    "old_excerpt": "",
-    "new_excerpt": "ElevenLabs Pricing For Creators & Businesses Of All Sizes &)]:tw-overflow-x-hidden\"> First month for $1 Get your first month for only $1 Subscribe First month for $1 Get your first month for only $1 Ends December 29 Subscribe strong]:tw-font-normal tw-text-gray-600\"> Introducing Eleven v4 Meet Eleven v4, our most emotive model yet. Discover Skip to content Products Solutions Customers Resources Enterprise Pricing Products Solutions Developers Research Company Enterprise Pricing Log in Sign up Co",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "444e62db5b5269576df7b023f44bb322fafc521c7abe769830f6a785040c8563"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Tavily",
-    "service_id": "tavily",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.tavily.com/documentation/api-credits",
-    "old_excerpt": "",
-    "new_excerpt": "Credits & Pricing - Tavily Docs Documentation Index Fetch the complete documentation index at: /llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. Tavily Docs home page Search... \u2318 K Ask Assistant \u2318 I Support Get an API key Get an API key Search... Navigation API keys & credits Credits & Pricing Documentation API Reference Integrations Examples Changelog API Playground Get star",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "39e0813aad836bba941e62cc4eff749bf6c9af400e6deb1e2a8ad5974c0cccd2"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "SambaNova Cloud (SambaCloud)",
-    "service_id": "sambanova-cloud",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
-    "old_excerpt": "",
-    "new_excerpt": "Rate Limits Policy - SambaNova Documentation Documentation Index Fetch the complete documentation index at: /docs/llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. SambaNova Documentation home page v3.0.1 English Search... \u2318 K Ask Assistant \u2318 I Community Try It Now Try It Now Search... Navigation Models SambaNova model rate limits Developer guide API reference Integrations Sam",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "0fd8672091ec334566419f6f723f9efda5aa37e52e222281404c4ce7a5a1a452"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Fireworks AI",
-    "service_id": "fireworks-ai",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
-    "old_excerpt": "",
-    "new_excerpt": "How do credits work? - Fireworks AI Docs Documentation Index Fetch the complete documentation index at: /llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. Fireworks AI Docs home page Get started References Community Status Sign up Sign up Search... Navigation Billing & pricing How do credits work? Search... \u2318 K Resources FAQ Models & inference Billing & pricing Pricing structu",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "4bcfc26dc5fadc2399885362c020d51ce36c2dff6e9dca170c191f0fe9c656a2"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Together AI",
-    "service_id": "together-ai",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.together.ai/docs/administration/billing",
-    "old_excerpt": "",
-    "new_excerpt": "How billing works - Together AI docs Documentation Index Fetch the complete documentation index at: /llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. Together AI docs home page Documentation Guides Learn Demos API reference CLI Changelog Sign in Search... Navigation Billing and payments How billing works Search... \u2318 K GET STARTED Overview Quickstart Build with coding agents T",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "00d4a36411680bf08594ef0761e3f44f213d08978dcd8ba1acd1b2534e02b4b6"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "OpenRouter (free models)",
-    "service_id": "openrouter-free",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://openrouter.ai/collections/free-models",
-    "old_excerpt": "",
-    "new_excerpt": "Free AI Models on OpenRouter | OpenRouter Skip to content Alpha Search \u2318 K Models Rankings Ori Docs Chat Chat Pricing Dashboard Talk to sales Sign in Sign up Sign Up Collections / Free Models Free AI Models on OpenRouter Model rankings updated December 2026 based on real usage data. Models are ranked by total prompt and completion tokens processed through the OpenRouter API over the trailing 7 days. Showing the top 16 models. Rankings measure usage on OpenRouter and reflect adoption, not model q",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "a842cf0334ed277aed6d1d59dba8656aaa9734689f8457a7e79c7ccda9399e19"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Cerebras Inference",
-    "service_id": "cerebras",
-    "type": "flagged",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://inference-docs.cerebras.ai/support/rate-limits",
-    "old_excerpt": "",
-    "new_excerpt": "Rate Limits - Cerebras Inference Documentation Index Fetch the complete documentation index at: /llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. Cerebras Inference home page Docs API Reference Integrations Cookbook Community Blog Cloud Console Cloud Console Search... Navigation Get Started Rate Limits Search... \u2318 K Python SDK Node.js SDK Get Started Quickstart Pricing Rate L",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "294e58bc296f70531737aa04a2d82485eac0b1c3b734bf50ef1ca3fd1108c0cc"
-  },
-  {
     "date": "2026-12-18",
     "service": "Mem",
     "summary": "Going read-only; shutting down 2027-01-15.",
@@ -210,30 +54,6 @@
     "source_url": "https://you.com/pricing"
   },
   {
-    "date": "2026-12-17",
-    "service": "Fly.io",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.fly.io/about/free-plan"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Tavily",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.tavily.com/documentation/api-credits"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "SambaNova Cloud (SambaCloud)",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "OpenRouter (free models)",
-    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
-    "source_url": "https://openrouter.ai/collections/free-models"
-  },
-  {
     "date": "2026-12-10",
     "service": "Stability AI",
     "summary": "Image APIs retired.",
@@ -278,7 +98,7 @@
   {
     "date": "2026-12-14",
     "service": "Groq",
-    "summary": "Free tier cut: main chat models 1,000 \u2192 100 requests/day (30 \u2192 10 RPM).",
+    "summary": "Free tier cut: main chat models 1,000 → 100 requests/day (30 → 10 RPM).",
     "source_url": "https://console.groq.com/docs/rate-limits"
   },
   {
@@ -296,7 +116,7 @@
   {
     "date": "2026-08-01",
     "service": "Algolia",
-    "summary": "Free plan included records cut 1,000,000 \u2192 50,000.",
+    "summary": "Free plan included records cut 1,000,000 → 50,000.",
     "source_url": "https://www.algolia.com/pricing/free-plan"
   },
   {
@@ -326,7 +146,7 @@
   {
     "date": "2026-02-05",
     "service": "Clerk",
-    "summary": "Free tier raised: 10,000 \u2192 50,000 monthly retained users.",
+    "summary": "Free tier raised: 10,000 → 50,000 monthly retained users.",
     "source_url": "https://clerk.com/pricing"
   }
 ]

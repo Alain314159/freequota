@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-17",
+  "checked": 30,
+  "selected": 30,
+  "ok": 23,
+  "failed": 2,
+  "failed_checkable": 2,
+  "changed_pending": 5,
+  "new_baseline": 0,
+  "deadline_skipped": 0,
+  "coverage": "558/627",
+  "coverage_pct": 89.0,
+  "uncheckable": 69,
+  "pending_total": 22,
+  "duration_seconds": 15.0
+}
