@@ -5,7 +5,7 @@ whether a card is required, and when they expire. Every entry is checked
 against the official pricing page, and a bot re-checks every source weekly
 and flags pages that changed (see `data/changes.json`).
 
-🌐 **Browse & filter:** https://free-tier-radar.pages.dev/  
+🌐 **Browse & filter:** https://free-tier-radar-9n5.pages.dev/  
 📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 55 services, last verified 2026-12-17)
 
 ## Why

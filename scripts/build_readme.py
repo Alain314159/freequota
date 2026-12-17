@@ -20,7 +20,7 @@ lines = [
     "against the official pricing page, and a bot re-checks every source weekly",
     "and flags pages that changed (see `data/changes.json`).",
     "",
-    f"🌐 **Browse & filter:** https://free-tier-radar.pages.dev/  ",
+    f"🌐 **Browse & filter:** https://free-tier-radar-9n5.pages.dev/  ",
     f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services, last verified {latest})",
     "",
     "## Why",
