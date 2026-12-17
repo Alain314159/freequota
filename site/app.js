@@ -1,53 +1,280 @@
-const state = { services: [], cat: "all", q: "", nocard: false, noexpire: false, free: "all", access: "all", table: false, use: "all" };
+"use strict";
+/* Free Tier Radar — search-first directory UI.
+   No category buttons (product rule): one search box understands ES/EN task
+   phrases ("quitar fondo", "transcribir audio", "learn english", ...),
+   weighted ranking, AND->OR rescue, 60-card cap with show-more. */
+
+const PAGE_SIZE = 60;
+const state = {
+  services: [], loaded: false, loadError: false,
+  cat: "all", q: "", nocard: false, noexpire: false,
+  free: "all", access: "all", table: false, use: "all",
+  shown: PAGE_SIZE,
+};
 
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* Only http/https URLs from the dataset may become links. */
+function safeUrl(u) {
+  if (!u || typeof u !== "string") return null;
+  try {
+    const url = new URL(u.trim());
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch { return null; }
+}
+function servicePath(s) {
+  const id = String(s.id || "");
+  return /^[a-z0-9][a-z0-9-]*$/i.test(id) ? `/services/${encodeURIComponent(id)}/` : "#";
+}
+function faviconUrl(s) {
+  const u = safeUrl(s.url) || safeUrl(s.source_url);
+  if (!u) return null;
+  try {
+    const host = new URL(u).hostname;
+    return host ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64` : null;
+  } catch { return null; }
+}
+function reportErrorUrl(s) {
+  const title = `[data] Wrong info: ${s.name || s.id || "service"}`;
+  const body = [
+    `Service: ${s.name || ""} (${s.id || ""})`,
+    `Page: https://free-tier-radar-9n5.pages.dev${servicePath(s)}`,
+    "",
+    "What is wrong? (free limit / card required / expiry / models / other)",
+    "",
+    "What should it say, and where did you see it? (link to the official page helps a lot)",
+  ].join("\n");
+  return `https://github.com/Alain314159/free-tier-radar/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
 const accessLabel = (s) => ({ api: "API", app: "App / web", both: "API + app" }[s.access_type] || "API");
 
-function badges(s) {
-  const b = [`<span class="badge">${esc(s.category)}</span>`, `<span class="badge">${accessLabel(s)}</span>`,
-    `<span class="badge">${s.specialty === "generalist" ? "Generalist" : "Specialist"}</span>`];
-  if (s.quality_tier) b.push(`<span class="badge good">${esc(s.quality_tier)}</span>`);
-  b.push(s.has_free_tier === false
-    ? '<span class="badge warn">No free tier</span>'
-    : '<span class="badge good">Free tier</span>');
-  if (s.card_required === false) b.push('<span class="badge good">No card</span>');
-  else if (s.card_required === true) b.push('<span class="badge warn">Card required</span>');
-  if (s.expires) {
-    const never = /never|no expir|permanent/i.test(s.expires);
-    b.push(`<span class="badge ${never ? "good" : "warn"}">${esc(s.expires)}</span>`);
+/* ---------- text normalization + stemming-lite (ES/EN) ---------- */
+const norm = (t) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const tokenize = (t) => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
+
+function stem(w) {
+  if (w.length <= 3) return w;
+  let s = w;
+  s = s.replace(/(aciones|acion|amiento|amientos)$/, "");
+  s = s.replace(/(ando|iendo|ados|adas|ado|ada|idos|idas|ido|ida)$/, "");
+  s = s.replace(/mente$/, "");
+  if (/ies$/.test(s) && s.length > 4) s = s.slice(0, -3) + "y";
+  s = s.replace(/(ingly|edly|ing|ed)$/, "");
+  if (s.length > 5) s = s.replace(/(ar|er|ir)$/, ""); // resumir->resum, transcribir->transcrib, estudiar->estudi
+  if (s.length > 4) s = s.replace(/es$/, "");
+  if (s.length > 3) s = s.replace(/s$/, "");
+  if (s.length > 4) s = s.replace(/[aeo]$/, ""); // resume->resum, image->imag, musica->music, fondo->fond
+  return s.length >= 3 ? s : w;
+}
+const stemTokens = (t) => tokenize(t).map(stem);
+
+/* Task synonyms: query token -> alternatives matched against
+   use_cases / category / tagline / keywords, best (first) alternative first. */
+const SYN = {
+  foto: ["images", "image", "photo", "photos", "picture"], fotos: ["images", "image", "photo", "photos"],
+  imagen: ["images", "image", "photo"], imagenes: ["images", "image", "photo"],
+  picture: ["images", "image"], pictures: ["images", "image"], photo: ["images", "image", "photo"], photos: ["images", "image", "photo"],
+  dibujar: ["images", "image", "art", "illustration"], dibujo: ["images", "art", "illustration"], ilustracion: ["images", "illustration", "art"],
+  arte: ["art", "images"], art: ["art", "images"],
+  video: ["video", "videos"], videos: ["video", "videos"],
+  musica: ["music", "song", "songs"], music: ["music", "song", "songs"],
+  cancion: ["music", "song", "songs"], canciones: ["music", "song", "songs"], song: ["music", "song"], songs: ["music", "song"],
+  voz: ["voice", "speech", "tts"], voice: ["voice", "speech"], hablar: ["voice", "speech", "chat"], speak: ["voice", "speech"],
+  audio: ["audio", "voice", "speech", "music"],
+  codigo: ["code", "coding", "programming"], code: ["code", "coding"], programar: ["code", "coding", "programming"],
+  programming: ["code", "coding"], desarrollar: ["code", "developer"], developer: ["code", "developer"],
+  escribir: ["write", "writing", "text"], write: ["write", "writing"], writing: ["write", "writing"],
+  redactar: ["write", "writing"], texto: ["write", "text", "writing"], text: ["text", "write"],
+  ensayo: ["write", "essay", "writing"], essay: ["write", "essay"],
+  chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chat", "chatbot"],
+  asistente: ["assistant", "chat", "agents"], assistant: ["assistant", "chat"],
+  investigar: ["research", "search"], research: ["research", "search"], buscar: ["search", "research"], search: ["search", "research"],
+  estudiar: ["study", "education", "learning", "tutor"], study: ["study", "education", "learning"],
+  aprender: ["study", "learning", "education"], learn: ["study", "learning", "education"], learning: ["study", "learning"],
+  escuela: ["study", "education"], colegio: ["study", "education"], universidad: ["study", "education", "research"],
+  ingles: ["language learning", "english"], english: ["language learning", "english"],
+  idioma: ["language", "translation", "translate"], idiomas: ["language", "translation", "translate"],
+  language: ["language", "translation"], languages: ["language", "translation"],
+  traducir: ["translate", "translation", "translator"], translate: ["translate", "translation"],
+  traduccion: ["translation", "translate"], translation: ["translation", "translate"],
+  diseno: ["design", "images"], design: ["design", "images"], disenador: ["design"],
+  logo: ["logo", "logos", "branding"], logos: ["logo", "logos", "branding"],
+  marca: ["brand", "branding", "logo"], branding: ["branding", "brand", "logo"],
+  agente: ["agents", "agent", "automation"], agentes: ["agents", "agent"], agent: ["agents", "agent"], agents: ["agents", "agent"],
+  automatizar: ["automation", "agents", "workflow"], automation: ["automation", "workflow", "agents"],
+  marketing: ["marketing", "ads"], anuncios: ["marketing", "ads", "advertising"], publicidad: ["marketing", "ads", "advertising"],
+  ads: ["ads", "marketing", "advertising"],
+  presentacion: ["presentations", "presentation", "slides"], presentaciones: ["presentations", "slides"],
+  slides: ["presentations", "slides"], diapositivas: ["presentations", "slides"],
+  reunion: ["meetings", "meeting", "transcription", "notes"], reuniones: ["meetings", "meeting", "transcription"],
+  meeting: ["meetings", "meeting"], meetings: ["meetings", "meeting"],
+  notas: ["notes", "notetaker", "meetings"], notes: ["notes", "notetaker"],
+  curriculum: ["resume", "career"], empleo: ["career", "resume", "job"], trabajo: ["career", "job", "resume"],
+  job: ["career", "job", "resume"], resume: ["resume", "career"], cv: ["resume", "career"],
+  tienda: ["ecommerce", "store", "shop"], vender: ["ecommerce", "marketing", "store"], shop: ["ecommerce", "shop", "store"],
+  store: ["ecommerce", "store"], ecommerce: ["ecommerce", "store"],
+  datos: ["data", "database", "analytics"], data: ["data", "database"],
+  database: ["database", "postgres", "sql"], sql: ["database", "sql", "postgres"],
+  alojar: ["hosting", "deploy"], hosting: ["hosting", "deploy"], desplegar: ["hosting", "deploy", "deployment"],
+  deploy: ["hosting", "deploy", "deployment"],
+  web: ["website", "web", "hosting", "builder"], website: ["website", "web", "builder", "hosting"],
+  pagina: ["website", "web", "builder", "hosting"], sitio: ["website", "web", "hosting"],
+  correo: ["email", "mail", "inbox"], email: ["email", "mail"], mail: ["email", "mail"],
+  mensajes: ["chat", "email", "messaging"], messages: ["chat", "email", "messaging"],
+  salud: ["health", "medical"], health: ["health", "medical"],
+  legal: ["legal", "law"], abogado: ["legal", "law"], lawyer: ["legal", "law"],
+  finanzas: ["finance", "payments", "money"], finance: ["finance", "payments"],
+  dinero: ["finance", "payments", "money"], pagos: ["payments", "finance"], payments: ["payments", "finance"],
+  transcribir: ["transcription", "transcribe", "speech-to-text", "stt", "whisper", "transcript"],
+  transcribe: ["transcription", "transcribe", "speech-to-text", "stt"],
+  transcripcion: ["transcription", "transcript", "speech-to-text"], transcription: ["transcription", "transcript"],
+  subtitulos: ["subtitles", "captions", "transcription"], subtitles: ["subtitles", "captions"],
+  captions: ["captions", "subtitles", "transcription"],
+  resumir: ["summarize", "summary", "summaries", "summarizer"], resumen: ["summary", "summarize", "summaries"],
+  summarize: ["summarize", "summary", "summaries"], summary: ["summary", "summarize", "summaries"],
+  clonar: ["cloning", "clone", "voice cloning"], clone: ["cloning", "clone"], cloning: ["cloning", "clone"],
+  fondo: ["background", "backgrounds", "background remover"], background: ["background", "backgrounds"],
+  quitar: ["remove", "remover", "removal", "erase"], remover: ["remove", "remover", "removal"],
+  borrar: ["remove", "erase", "delete"], eliminar: ["remove", "erase", "delete"],
+  remove: ["remove", "remover", "removal"], erase: ["erase", "remove"],
+  mejorar: ["enhancer", "enhance", "upscaler", "restoration", "editor"], enhance: ["enhancer", "enhance", "upscaler"],
+  upscale: ["upscaler", "upscale", "enhancer"], escalar: ["upscaler", "upscale"],
+  editar: ["editor", "editing", "edit"], edit: ["editor", "editing"], editor: ["editor", "editing"],
+  pdf: ["pdf", "pdfs", "document", "documents"],
+  documento: ["document", "documents", "pdf", "docs"], documentos: ["documents", "document", "pdf"],
+  document: ["document", "documents", "pdf"], documents: ["documents", "document"],
+  flashcards: ["flashcards", "spaced repetition", "study"], tarjetas: ["flashcards", "study"],
+  matematicas: ["math", "mathematics", "study"], math: ["math", "mathematics"],
+  tareas: ["homework", "study", "tutor"], homework: ["homework", "study"],
+  api: ["api", "llm-api"], apis: ["api", "llm-api"],
+  ia: ["ai", "llm"], ai: ["ai", "llm"], llm: ["llm", "ai", "chat"],
+  modelo: ["model", "models", "llm"], modelos: ["models", "model"], model: ["model", "models"], models: ["models", "model"],
+  contexto: ["context", "context window"], context: ["context"],
+  comercial: ["commercial use", "commercial"], commercial: ["commercial use", "commercial"],
+  privacidad: ["privacy", "training", "no training"], privacy: ["privacy", "training"],
+  entrenan: ["training", "trains on data"], entrenamiento: ["training", "trains on data"], training: ["training", "trains on data"],
+  barato: ["free", "cheap"], cheap: ["free", "cheap"],
+  soporte: ["support", "customer"], support: ["support", "customer"],
+  cliente: ["customer", "support", "ecommerce"], clientes: ["customer", "support"],
+  redes: ["social", "marketing"], social: ["social", "marketing"],
+  ruido: ["noise cancellation", "noise", "cleanup"], noise: ["noise cancellation", "noise"],
+  retrato: ["portrait", "headshot", "photo"], headshot: ["headshot", "headshots", "portrait"],
+  cara: ["face", "portrait", "photo"], face: ["face", "portrait"],
+  doblar: ["dubbing", "voice cloning", "translation"], dubbing: ["dubbing", "lip-sync"],
+  podcast: ["podcast", "audio", "voice"],
+  ocr: ["ocr", "document", "pdf"],
+  mapas: ["maps", "map"], maps: ["maps", "map"], map: ["maps", "map"],
+  autenticacion: ["auth", "authentication"], auth: ["auth", "authentication"],
+  almacenamiento: ["storage", "database"], storage: ["storage", "database"],
+  analitica: ["analytics", "data"], analytics: ["analytics", "data"],
+};
+
+/* Whole task phrases (ES/EN). A matched phrase becomes ONE AND-group whose
+   alternatives may match, so "quitar fondo" does not require both words. */
+const PHRASES = [
+  { re: /\b(quitar|eliminar|borrar|remover|sacar) (el |la )?fondo\b|\b(remove|erase|delete) (the )?background\b|\bbackground (remover|removal)\b/,
+    alts: ["background remover", "background removal", "remove background", "background", "erase bg"] },
+  { re: /\b(clonar|clonacion de|clona) (mi |la )?voz\b|\bvoice (clone|cloning)\b|\bclone (my |a )?voice\b/,
+    alts: ["voice cloning", "voice clone", "cloning", "clone"] },
+  { re: /\b(transcribir|transcribe|transcripcion de) (un |una |el |la )?(audio|video|reunion|grabacion)\b|\b(pasar|convertir) (audio|voz) a texto\b|\bspeech to text\b|\bvoz a texto\b/,
+    alts: ["transcription", "transcribe", "speech-to-text", "stt", "whisper", "transcript"] },
+  { re: /\b(texto a voz|convertir texto en voz|leer (en )?voz alta)\b|\btext to speech\b/,
+    alts: ["text-to-speech", "tts", "voiceover", "speech", "voice"] },
+  { re: /\b(resumir|resumen de|summarize|summary of) (un |una |el |la )?(pdf|documento|texto|video|articulo)\b/,
+    alts: ["summarize", "summary", "summaries", "summarizer"] },
+  { re: /\b(estudiar|aprender|practicar|study|learn|practice) (el |the )?ingles\b|\benglish (learning|lessons|practice)\b|\blearn english\b/,
+    alts: ["language learning", "english lessons", "learn english", "language lessons"] },
+  { re: /\b(crear|hacer|disenar|generar|make|create|design|generate) (un |una |a )?logos?\b|\blogo (maker|generator|creator)\b/,
+    alts: ["logo maker", "logo generator", "logo", "logos", "branding"] },
+  { re: /\b(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)\b|\bimage (generator|generation)\b|\bgenerador de imagenes\b/,
+    alts: ["image generator", "images", "image", "photo", "art"] },
+  { re: /\bmarca de agua\b|\bwatermark(ed|s)?\b/, alts: ["no watermark", "watermark", "watermarked"] },
+  { re: /\bsin anuncios\b|\bno ads\b|\bad free\b/, alts: ["no ads", "ads", "advertising"] },
+  { re: /\buso comercial\b|\bcommercial use\b/, alts: ["commercial use", "commercial"] },
+  { re: /\bbase de datos\b/, alts: ["database", "postgres", "sql"] },
+  { re: /\binteligencia artificial\b|\bartificial intelligence\b/, alts: ["ai", "llm", "chat"] },
+  { re: /\bredes sociales\b|\bsocial media\b/, alts: ["social", "marketing", "ads"] },
+  { re: /\batencion al cliente\b|\bcustomer (support|service)\b/, alts: ["support", "customer", "chat"] },
+  { re: /\bbuscar en (internet|la web)\b|\bweb search\b/, alts: ["search", "research"] },
+  { re: /\b(quitar|eliminar) (el )?ruido\b|\bnoise (cancellation|removal)\b/, alts: ["noise cancellation", "noise", "cleanup", "audio"] },
+  { re: /\bseparar (voces|instrumentos|pistas)\b|\bstem separation\b|\bvocal removal\b/,
+    alts: ["stem separation", "vocal removal", "stems", "music"] },
+  { re: /\b(mejorar|enhance|upscale) (una |la |a )?(foto|imagen|photo|image)\b|\bphoto (enhancer|upscaler)\b/,
+    alts: ["enhancer", "upscaler", "enhance", "restoration", "photo editor", "images"] },
+  { re: /\bfoto de perfil\b|\bheadshots?\b/, alts: ["headshot", "headshots", "portrait", "photo"] },
+  { re: /\b(cambiar|intercambiar) (la )?cara\b|\bface swap\b/, alts: ["face swap", "face", "photo"] },
+  { re: /\b(doblar|traducir) (un |el )?video\b|\bvideo (dubbing|translation)\b/,
+    alts: ["dubbing", "lip-sync", "voice cloning", "translation", "video"] },
+  { re: /\bsubtitulos automaticos\b|\bauto(matic)? (captions|subtitles)\b/,
+    alts: ["captions", "subtitles", "transcription", "video"] },
+  { re: /\bhablar con (una |la )?ia\b|\bchat with ai\b/, alts: ["chat", "assistant", "llm"] },
+];
+
+const STOP = new Set(("crear crea hacer haz generar genera disenar disena make create generate para con de del la el los las una uno unos unas que como quiero necesito buscar busca busco " +
+  "the for with and herramienta herramientas tool tools app aplicacion servicio online gratis gratuito gratuita free sin no " +
+  "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about").split(" "));
+const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|build|construir)\b/;
+
+/* Parse a raw query into AND-groups + intent filters. */
+function parseQuery(q) {
+  const raw = norm(q || "").trim();
+  const parsed = { groups: [], freeOnly: false, noCard: false, creation: CREATION.test(raw), raw };
+  if (!raw) return parsed;
+  if (/\b(gratis|gratuito|gratuita|gratuits|free)\b/.test(raw)) parsed.freeOnly = true;
+  if (/\b(sin tarjeta|no card|no credit card|sin tarjeta de credito)\b/.test(raw)) parsed.noCard = true;
+  let rest = ` ${raw} `;
+  for (const p of PHRASES) {
+    if (p.re.test(rest)) {
+      if (p.alts) parsed.groups.push({ alts: p.alts, phrase: true });
+      rest = rest.replace(p.re, " ");
+    }
   }
-  if (s.paid_from) b.push(`<span class="badge">Paid: ${esc(s.paid_from)}</span>`);
-  return b.join("");
+  rest = rest.replace(/\b(sin tarjeta( de credito)?|no (credit )?card)\b/g, " ");
+  for (const tok of tokenize(rest)) {
+    if (tok.length < 2 || STOP.has(tok)) continue;
+    const alts = SYN[tok] || SYN[stem(tok)] || [tok];
+    parsed.groups.push({ alts: [...new Set([tok, ...alts])], phrase: false });
+  }
+  return parsed;
 }
 
+/* ---------- per-service search index (precomputed once) ---------- */
+function decisionKeywords(s) {
+  const kw = [];
+  if (s.commercial_use_free === true) kw.push("commercial use allowed free");
+  if (s.commercial_use_free === false) kw.push("noncommercial only free");
+  if (s.trains_on_data_free === true) kw.push("trains on data training free");
+  if (s.trains_on_data_free === false) kw.push("no training does not train on data privacy");
+  if (s.ads_free_tier === true) kw.push("ads on free tier advertising");
+  if (s.ads_free_tier === false) kw.push("no ads ad free");
+  if (s.watermark_free === true) kw.push("watermark watermarked free exports");
+  if (s.watermark_free === false) kw.push("no watermark watermark free exports");
+  if (s.card_required === false) kw.push("no card required");
+  if (s.card_required === true) kw.push("card required credit card");
+  if (s.has_free_tier === false) kw.push("no free tier paid only");
+  else kw.push("free tier");
+  return kw.join(" ");
+}
+function fieldIndex(text) {
+  const stems = stemTokens(text);
+  return { str: norm(text), stemStr: ` ${stems.join(" ")} `, set: new Set(stems), list: [...new Set(stems)] };
+}
+function indexService(s) {
+  if (s._idx) return s._idx;
+  s._idx = {
+    name: fieldIndex(`${s.name || ""} ${String(s.id || "").replace(/-/g, " ")}`),
+    use: fieldIndex([...(s.use_cases || []), s.category || "", s.access_type || "", s.specialty || ""].join(" ")),
+    tagline: fieldIndex(s.tagline || ""),
+    decision: fieldIndex(decisionKeywords(s)),
+    text: fieldIndex([s.free_tier, s.notes, s.decision_notes, s.free_models, s.paid_models,
+      s.best_for, s.benchmark, s.regions, s.paid_from, s.expires, s.context_window,
+      s.quality_tier].filter(Boolean).join(" ")),
+  };
+  return s._idx;
+}
 
-const SYN = {
-  foto:["images","image"], fotos:["images","image"], imagen:["images","image"], imagenes:["images","image"],
-  picture:["images"], pictures:["images"], photo:["images"], photos:["images"], draw:["images"], dibujar:["images"],
-  video:["video"], videos:["video"], musica:["music"], music:["music"], song:["music"], cancion:["music"], canciones:["music"],
-  voz:["voice","speech"], voice:["voice","speech"], audio:["voice","music"], hablar:["voice","chat"],
-  codigo:["code","coding"], code:["code","coding"], programar:["code"], programming:["code"],
-  escribir:["write","writing"], write:["write","writing"], texto:["write"], essay:["write"], redaccion:["write"],
-  chat:["chat"], conversar:["chat"], chatbot:["chat"],
-  investigar:["research","search"], research:["research"], buscar:["search","research"], search:["search"],
-  estudiar:["study","education"], study:["study"], aprender:["study"], learn:["study"], escuela:["study"],
-  diseno:["design"], design:["design"], logo:["design","images"],
-  agente:["agents"], agentes:["agents"], agent:["agents"], automatizar:["automation","agents"],
-  marketing:["marketing"], anuncios:["marketing"], publicidad:["marketing"],
-  gratis:["free"], free:["free"], barato:["free"], cheap:["free"],
-  traducir:["translate","translation"], translate:["translate"],
-  presentacion:["presentations"], presentaciones:["presentations"], slides:["presentations"],
-  reunion:["meetings","productivity"], reuniones:["meetings"], meeting:["meetings"],
-  curriculum:["resume","career"], empleo:["career","resume"], trabajo:["career"],
-  tienda:["ecommerce"], vender:["ecommerce","marketing"], shop:["ecommerce"],
-  datos:["data"], data:["data"], base:["database"], database:["database"],
-  alojar:["hosting"], hosting:["hosting"], web:["hosting","app"], pagina:["hosting","design"],
-  correo:["email"], email:["email"], mensajes:["chat","email"],
-  salud:["health"], legal:["legal"], abogado:["legal"], finanzas:["finance"], dinero:["finance","payments"],
-};
-const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-function edit1(a, b) { // typo tolerance: distance <=1 for words 4+ chars
+function edit1(a, b) { // typo tolerance: edit distance <= 1
   if (Math.abs(a.length - b.length) > 1) return false;
   let i = 0, j = 0, diff = 0;
   while (i < a.length && j < b.length) {
@@ -56,98 +283,463 @@ function edit1(a, b) { // typo tolerance: distance <=1 for words 4+ chars
   }
   return diff + (a.length - i) + (b.length - j) <= 1;
 }
-function matchesQuery(s, q) {
-  const qn = norm(q || "");
-  if (/(^|\s)(gratis|free)(\s|$)/.test(qn) && !s.has_free_tier) return false;
-  if (/sin tarjeta|no card|no credit/.test(qn) && s.card_required !== false) return false;
-  if (!q) return true;
-  const hay = norm([s.name, s.tagline, s.category, (s.use_cases||[]).join(" "), s.specialty, s.free_tier, s.free_models||"", s.paid_models||"", s.best_for||"", s.regions||""].join(" "));
-  const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
-  const tokens = norm(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !["crear","hacer","make","create","para","con","the","for","una","uno","que","como","quiero","necesito","mejor","best","gratis","free","sin","tarjeta","card","credit","no"].includes(t));
-  if (!tokens.length) return true;
-  return tokens.every((t) => {
-    const alts = [t, ...(SYN[t] || [])];
-    return alts.some((a) => hay.includes(a) || (a.length >= 4 && words.some((w) => edit1(a, w))));
-  });
-}
 
-function filtered() {
-  const q = state.q;
-  return state.services.filter((s) => {
-    if (state.cat !== "all" && s.category !== state.cat) return false;
-    if (state.nocard && s.card_required !== false) return false;
-    if (state.noexpire && !/never|no expir|permanent/i.test(s.expires || "")) return false;
-    if (state.free === "yes" && s.has_free_tier === false) return false;
-    if (state.free === "no" && s.has_free_tier !== false) return false;
-    if (state.access !== "all" && (s.access_type || "api") !== state.access) return false;
-    if (state.use !== "all" && !(s.use_cases || []).includes(state.use)) return false;
-    if (!matchesQuery(s, q)) return false;
-    return true;
-  });
-}
+/* Field weights: exact name > use_case/category > tagline > body text. */
+const FIELD_W = [["name", 120], ["use", 75], ["decision", 60], ["tagline", 50], ["text", 14]];
+const PHRASE_W = [["name", 170], ["tagline", 95], ["use", 80], ["decision", 70], ["text", 26]];
 
-function score(s){const q=norm(state.q||"");if(!q)return s.has_free_tier?1:0;const n=norm(s.name);let v=0;if(n===q)v+=100;else if(n.startsWith(q))v+=50;else if(n.includes(q))v+=30;if((s.use_cases||[]).some(u=>q.includes(u)))v+=10;if(s.has_free_tier)v+=5;if(s.quality_tier==="frontier")v+=3;return v;}
-function render() {
-  const list = filtered().sort((a,b)=>score(b)-score(a));
-  $("#results-title").textContent = `Services (${list.length})`;
-  $("#empty").hidden = list.length > 0;
-  $("#grid").hidden = state.table;
-  $("#tablewrap").hidden = !state.table;
-  if (state.table) {
-    document.querySelector("#compare tbody").innerHTML = list.map((s) => `
-      <tr>
-        <td><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a></td>
-        <td>${esc(s.category)}</td>
-        <td>${s.has_free_tier === false ? "❌ " : "✅ "}${esc(s.free_tier)}</td>
-        <td>${accessLabel(s)}</td>
-        <td>${s.card_required === false ? "No" : s.card_required === true ? "Yes" : "?"}</td>
-        <td>${esc(s.paid_from || "—")}</td>
-        <td>${esc(s.free_models || "—")}</td>
-        <td>${esc(s.benchmark || "—")}</td>
-      </tr>`).join("");
-    return;
+function altScore(idx, alt) {
+  const altStems = stemTokens(alt);
+  if (!altStems.length) return 0;
+  let best = 0;
+  if (altStems.length > 1) { // phrase alternative
+    const needle = ` ${altStems.join(" ")} `;
+    for (const [field, w] of PHRASE_W) if (idx[field].stemStr.includes(needle)) best = Math.max(best, w);
+    // partial: every stem present somewhere in tagline/name still counts, lower
+    if (!best && altStems.every((t) => idx.tagline.set.has(t) || idx.name.set.has(t))) best = 40;
+    return best;
   }
-  $("#grid").innerHTML = list.map((s) => `
+  const a = altStems[0];
+  for (const [field, w] of FIELD_W) {
+    const f = idx[field];
+    if (f.set.has(a)) { best = Math.max(best, w); continue; }
+    if (a.length >= 4 && f.list.some((t) => t.length >= 4 && t.startsWith(a))) { best = Math.max(best, w * 0.75); continue; }
+    if (field === "name" && a.length >= 3 && f.str.includes(a)) { best = Math.max(best, w * 0.7); continue; }
+    if (a.length >= 5 && (field === "name" || field === "tagline" || field === "use") &&
+        f.list.some((t) => edit1(a, t))) best = Math.max(best, w * 0.5);
+  }
+  return best;
+}
+function groupScore(idx, group) {
+  let best = 0;
+  group.alts.forEach((alt, i) => {
+    const decay = 1 - Math.min(i, 6) * 0.06; // earlier alternatives are the intended meaning
+    best = Math.max(best, altScore(idx, alt) * decay);
+  });
+  return best;
+}
+
+/* Score one service against a parsed query; matched = AND-groups satisfied. */
+function scoreService(s, parsed) {
+  const idx = indexService(s);
+  let score = 0, matched = 0;
+  for (const g of parsed.groups) {
+    const gs = groupScore(idx, g);
+    if (gs > 0) matched++;
+    score += gs;
+  }
+  if (parsed.raw) {
+    const nameNorm = norm(s.name || "");
+    const qNorm = parsed.raw.replace(/\b(gratis|free)\b/g, "").trim();
+    if (qNorm && nameNorm === qNorm) score += 1000;
+    else if (qNorm.length >= 3 && nameNorm.startsWith(qNorm)) score += 500;
+    else if (qNorm.length >= 3 && nameNorm.includes(qNorm)) score += 300;
+    if (parsed.creation && /\b(generat|maker|creator|builder|generador)/.test(idx.tagline.str + " " + idx.name.str)) score += 18;
+  }
+  if (s.has_free_tier !== false) score += 6;          // small: free first, never beats relevance
+  if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
+  return { score, matched };
+}
+
+/* ---------- filtering ---------- */
+const NEVER_RE = /\bnever\b|does not expire|do not expire|no expiry|permanent/i;
+function passesFilters(s, parsed, { ignoreNocard = false } = {}) {
+  if (state.cat !== "all" && s.category !== state.cat) return false;
+  if (!ignoreNocard && (state.nocard || parsed.noCard) && s.card_required !== false) return false;
+  if (state.noexpire && !NEVER_RE.test(s.expires || "")) return false;
+  if (state.free === "yes" && s.has_free_tier === false) return false;
+  if (state.free === "no" && s.has_free_tier !== false) return false;
+  if (parsed.freeOnly && s.has_free_tier !== true) return false;
+  const access = s.access_type || "api";
+  if (state.access === "api" && !(access === "api" || access === "both")) return false; // API = api ∪ both
+  if (state.access === "app" && access !== "app") return false;
+  if (state.access === "both" && access !== "both") return false;
+  if (state.use !== "all" && !(s.use_cases || []).includes(state.use)) return false;
+  return true;
+}
+
+/* Returns { list, rescued, base } — base ignores the no-card filter so the
+   hidden unknown-card count can be reported honestly. */
+function searchServices() {
+  const parsed = parseQuery(state.q);
+  const scored = [];
+  for (const s of state.services) {
+    const { score, matched } = scoreService(s, parsed);
+    scored.push({ s, score, matched });
+  }
+  const total = parsed.groups.length;
+  const andMatch = (r) => total === 0 || r.matched === total;
+  let rescued = false;
+  let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed));
+  if (!pool.length && total > 1) { // zero-result rescue: relax AND -> OR
+    pool = scored.filter((r) => r.matched > 0 && passesFilters(r.s, parsed));
+    rescued = pool.length > 0;
+  }
+  const basePool = scored.filter((r) =>
+    (rescued ? r.matched > 0 : andMatch(r)) && passesFilters(r.s, parsed, { ignoreNocard: true }));
+  const rank = (a, b) => (rescued ? (b.matched - a.matched) * 1000 : 0) + b.score - a.score;
+  pool.sort(rank);
+  return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed };
+}
+
+/* ---------- cards ---------- */
+function qualityBadge(s) {
+  if (!s.quality_tier) return "";
+  const bench = norm(s.benchmark || "");
+  if (/\b(flagship|paid|premium|subscription)\b/.test(bench)) {
+    return `<span class="badge warn quality" title="The benchmark describes a paid/flagship model, not necessarily the free tier">Quality: ${esc(s.quality_tier)} · flagship/paid benchmark</span>`;
+  }
+  if (/no free (api )?tier|may not be the free|not necessarily[^.]*free|free model unnamed|not a free-model/.test(bench)) {
+    return `<span class="badge warn quality" title="The benchmark may not describe the free tier">Quality: ${esc(s.quality_tier)} · benchmark may not be free</span>`;
+  }
+  return `<span class="badge quality">Quality: ${esc(s.quality_tier)}</span>`;
+}
+function badges(s) {
+  const b = [`<span class="badge">${esc(s.category)}</span>`, `<span class="badge">${accessLabel(s)}</span>`];
+  // Specialty only when it says something: generalists anywhere, specialists
+  // only among LLM/app general-purpose tools (elsewhere it is the routine case).
+  if (s.specialty === "generalist") b.push('<span class="badge">Generalist</span>');
+  else if (s.specialty === "specialist" && (s.category === "llm-api" || s.category === "ai-app")) {
+    b.push('<span class="badge">Specialist</span>');
+  }
+  const q = qualityBadge(s);
+  if (q) b.push(q);
+  b.push(s.has_free_tier === false
+    ? '<span class="badge warn">No free tier</span>'
+    : '<span class="badge good">Free tier</span>');
+  if (s.card_required === false) b.push('<span class="badge good">No card</span>');
+  else if (s.card_required === true) b.push('<span class="badge warn">Card required</span>');
+  else b.push('<span class="badge unknown">Card: unknown</span>');
+  if (s.expires) {
+    const never = NEVER_RE.test(s.expires);
+    b.push(`<span class="badge ${never ? "good" : "warn"}">${esc(s.expires)}</span>`);
+  }
+  if (s.paid_from) b.push(`<span class="badge">Paid: ${esc(s.paid_from)}</span>`);
+  return b.join("");
+}
+
+/* Decision fields: rendered where the dataset captured them. true/false are
+   stated plainly; a captured-but-null value is "unknown", never hidden or
+   guessed. Fields absent from the record are not shown at all. */
+const DECISION_FIELDS = [
+  ["commercial_use_free", "Commercial use on free", true],
+  ["trains_on_data_free", "Trains on your free data", false],
+  ["ads_free_tier", "Ads on free tier", false],
+  ["watermark_free", "Watermark on free exports", false],
+];
+function decisionLines(s) {
+  const lines = [];
+  for (const [key, label, goodWhenTrue] of DECISION_FIELDS) {
+    if (!(key in s)) continue;
+    const v = s[key];
+    const value = v === true ? "yes" : v === false ? "no" : "unknown";
+    const cls = v === null || v === undefined ? "unknown" : (v === goodWhenTrue ? "good" : "warn");
+    lines.push(`<p class="decision-line"><strong>${esc(label)}:</strong> <span class="badge ${cls}">${value}</span></p>`);
+  }
+  if (s.context_window) {
+    lines.push(`<p class="decision-line"><strong>Context window:</strong> ${esc(s.context_window)}</p>`);
+  }
+  return lines.length ? `<div class="decision">${lines.join("")}</div>` : "";
+}
+
+function cardHtml(s) {
+  const fav = faviconUrl(s);
+  const source = safeUrl(s.source_url) || safeUrl(s.url);
+  const benchSource = safeUrl(s.benchmark_source_url);
+  const regionsSource = safeUrl(s.regions_source_url);
+  return `
     <article class="card">
-      <h3><a href="/services/${esc(s.id)}/" rel="noopener">${esc(s.name)}</a></h3>
+      <div class="card-head">
+        ${fav ? `<img class="card-favicon favicon" src="${esc(fav)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : ""}
+        <h3><a href="${esc(servicePath(s))}">${esc(s.name)}</a></h3>
+      </div>
       <p class="tagline">${esc(s.tagline)}</p>
       <p class="limit">${esc(s.free_tier)}</p>
       ${s.free_models ? `<p class="notes">🆓 Models: ${esc(s.free_models)}</p>` : ""}
       ${s.paid_models ? `<p class="notes">💳 Paid unlocks: ${esc(s.paid_models)}</p>` : ""}
-      ${s.benchmark ? `<p class="notes">📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}</p>` : ""}
-      ${s.regions ? `<p class="notes">🌍 ${esc(s.regions)}</p>` : ""}
+      ${decisionLines(s)}
+      ${s.decision_notes ? `<p class="notes decision-notes">${esc(s.decision_notes)}</p>` : ""}
+      ${s.benchmark ? `<p class="benchmark notes">📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : ""}
+      ${s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">regions source</a>)</span>` : ""}</p>` : ""}
       <div class="badges">${badges(s)}</div>
       ${s.notes ? `<p class="notes">${esc(s.notes)}</p>` : ""}
-      <p class="verified">Verified ${esc(s.verified_at)} · <a href="${esc(s.source_url || s.url)}" rel="noopener">official source</a></p>
-    </article>`).join("");
+      <p class="verified">Verified ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
+    </article>`;
 }
 
-async function init() {
-  const res = await fetch("data/services.json");
-  state.services = await res.json();
-  const latest = state.services.map((s) => s.verified_at).sort().at(-1);
-  const free = state.services.filter((s) => s.has_free_tier !== false).length;
-  $("#meta").textContent = `${state.services.length} services · ${free} with a free tier · last verified ${latest} · pricing pages checked daily for changes`;
-  let _t; $("#q").addEventListener("input", (e) => { clearTimeout(_t); _t=setTimeout(()=>{state.q=e.target.value;render();},120); });
-  $("#nocard").addEventListener("change", (e) => { state.nocard = e.target.checked; render(); });
-  $("#noexpire").addEventListener("change", (e) => { state.noexpire = e.target.checked; render(); });
-  $("#freefilter").addEventListener("change", (e) => { state.free = e.target.value; render(); });
-  $("#accessfilter").addEventListener("change", (e) => { state.access = e.target.value; render(); });
-  $("#viewtoggle").addEventListener("click", (e) => {
+function tableRowHtml(s) {
+  const url = safeUrl(s.url);
+  const benchSource = safeUrl(s.benchmark_source_url);
+  return `
+      <tr>
+        <td>${url ? `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(s.name)}</a>` : esc(s.name)}</td>
+        <td>${esc(s.category)}</td>
+        <td>${s.has_free_tier === false ? "❌ " : "✅ "}${esc(s.free_tier)}</td>
+        <td>${accessLabel(s)}</td>
+        <td>${s.card_required === false ? "No" : s.card_required === true ? "Yes" : "unknown"}</td>
+        <td>${esc(s.paid_from || "—")}</td>
+        <td>${esc(s.free_models || "—")}</td>
+        <td>${esc(s.benchmark || "—")}${benchSource ? ` (<a href="${esc(benchSource)}" rel="noopener" target="_blank">source</a>)` : ""}</td>
+      </tr>`;
+}
+
+const EXAMPLES = ["quitar fondo", "transcribir audio", "resumir PDF", "clonar voz",
+  "estudiar inglés", "crear logo", "make music", "code for free"];
+function emptyHtml() {
+  return `<div class="rescue">
+    <h3>No services match</h3>
+    <p>Try a shorter search, one of these examples, or clear the search and filters.</p>
+    <div class="rescue-actions">
+      ${EXAMPLES.map((e) => `<button type="button" class="chip" data-query="${esc(e)}">${esc(e)}</button>`).join("")}
+      <button type="button" class="chip" data-clear="1">Clear search &amp; filters</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- rendering ---------- */
+function ensureAux() {
+  // Unknown-card count line (present in index.html; create if missing).
+  let unknown = $("#unknown-count");
+  if (!unknown && $("#results-title")) {
+    unknown = document.createElement("p");
+    unknown.id = "unknown-count";
+    unknown.className = "unknown-count";
+    $("#results-title").insertAdjacentElement("afterend", unknown);
+  }
+  let note = $("#search-note");
+  if (!note && unknown) {
+    note = document.createElement("p");
+    note.id = "search-note";
+    note.className = "unknown-count";
+    note.setAttribute("role", "status");
+    unknown.insertAdjacentElement("afterend", note);
+  }
+  // #empty ships as a <p>; the rescue panel needs block content.
+  let empty = $("#empty");
+  if (empty && empty.tagName !== "DIV") {
+    const div = document.createElement("div");
+    div.id = "empty";
+    div.className = empty.className || "empty-state";
+    div.hidden = empty.hidden;
+    empty.replaceWith(div);
+    empty = div;
+  }
+  let more = $("#show-more");
+  if (!more && $("#grid")) {
+    const wrap = document.createElement("div");
+    wrap.className = "rescue-actions show-more-wrap";
+    wrap.innerHTML = '<button type="button" class="btn btn-secondary" id="show-more" hidden>Show more</button>';
+    ($("#tablewrap") || $("#grid")).insertAdjacentElement("afterend", wrap);
+    more = $("#show-more");
+  }
+  return { unknown, note, empty, more };
+}
+
+function render() {
+  const grid = $("#grid");
+  if (!grid) return;
+  const { unknown, note, empty, more } = ensureAux();
+  if (!state.loaded) {
+    if ($("#results-title")) $("#results-title").textContent = state.loadError ? "Services" : "Loading services…";
+    if (empty) {
+      empty.hidden = !state.loadError;
+      if (state.loadError) {
+        empty.innerHTML = `<div class="rescue"><h3>Could not load the dataset</h3>
+          <p>Check your connection and try again. Anything you typed in the search box is kept.</p>
+          <div class="rescue-actions"><button type="button" class="chip" data-retry="1">Retry</button></div></div>`;
+      }
+    }
+    if (more) more.hidden = true;
+    return;
+  }
+  const { list, rescued, base, parsed } = searchServices();
+  const visible = list.slice(0, state.shown);
+  if ($("#results-title")) $("#results-title").textContent = `Services (${list.length})`;
+
+  // Unknown-card count, always visible once loaded.
+  if (unknown) {
+    const unknownCount = base.filter((s) => s.card_required !== true && s.card_required !== false).length;
+    if ((state.nocard || parsed.noCard) && base.length) {
+      unknown.textContent = `“No card required” is on: ${unknownCount} matching service${unknownCount === 1 ? "" : "s"} with unknown card status ${unknownCount === 1 ? "is" : "are"} hidden — only confirmed no-card services are shown.`;
+      unknown.hidden = false;
+    } else if (base.length) {
+      unknown.textContent = `Card requirement is unknown for ${unknownCount} of the ${base.length} matching services.`;
+      unknown.hidden = false;
+    } else unknown.hidden = true;
+  }
+  if (note) {
+    if (rescued) {
+      note.innerHTML = `No service matches every word of “${esc(state.q)}”, so these are the closest matches (any word). <button type="button" class="chip" data-clear="1">Clear search &amp; filters</button>`;
+      note.hidden = false;
+    } else if (list.length > visible.length) {
+      note.textContent = `Showing ${visible.length} of ${list.length} services.`;
+      note.hidden = false;
+    } else note.hidden = true;
+  }
+
+  if (empty) {
+    empty.hidden = list.length > 0;
+    if (!list.length) empty.innerHTML = emptyHtml();
+  }
+  grid.hidden = state.table;
+  const tablewrap = $("#tablewrap");
+  if (tablewrap) tablewrap.hidden = !state.table;
+  if (state.table) {
+    const tbody = document.querySelector("#compare tbody");
+    if (tbody) tbody.innerHTML = visible.map(tableRowHtml).join("");
+  } else {
+    grid.innerHTML = visible.map(cardHtml).join("");
+  }
+  if (more) {
+    const remaining = list.length - visible.length;
+    more.hidden = remaining <= 0;
+    if (remaining > 0) more.textContent = `Show more services (${remaining} remaining)`;
+  }
+}
+
+function clearAll() {
+  state.q = ""; state.nocard = false; state.noexpire = false;
+  state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all";
+  state.shown = PAGE_SIZE;
+  const q = $("#q"); if (q) q.value = "";
+  const nocard = $("#nocard"); if (nocard) nocard.checked = false;
+  const noexpire = $("#noexpire"); if (noexpire) noexpire.checked = false;
+  const free = $("#freefilter"); if (free) free.value = "all";
+  const access = $("#accessfilter"); if (access) access.value = "all";
+  render();
+}
+function setQuery(value) {
+  state.q = value;
+  state.shown = PAGE_SIZE;
+  const q = $("#q"); if (q) q.value = value;
+  render();
+}
+
+/* ---------- wiring: listeners first, fetch second ---------- */
+let bound = false;
+function bindControls() {
+  if (bound) return;
+  bound = true;
+  ensureAux();
+  const accessSel = $("#accessfilter");
+  if (accessSel) { // make the api∪both semantics visible in the label
+    const opt = accessSel.querySelector('option[value="api"]');
+    if (opt) opt.textContent = "API (incl. API + app)";
+  }
+  let timer = null;
+  const q = $("#q");
+  if (q) {
+    state.q = q.value || ""; // keep anything typed before/without JS data
+    q.addEventListener("input", (e) => {
+      state.q = e.target.value; // recorded immediately, even while loading
+      state.shown = PAGE_SIZE;
+      clearTimeout(timer);
+      timer = setTimeout(render, 150); // debounce re-render
+    });
+  }
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
+  on("#nocard", "change", (e) => { state.nocard = e.target.checked; state.shown = PAGE_SIZE; render(); });
+  on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; state.shown = PAGE_SIZE; render(); });
+  on("#freefilter", "change", (e) => { state.free = e.target.value; state.shown = PAGE_SIZE; render(); });
+  on("#accessfilter", "change", (e) => { state.access = e.target.value; state.shown = PAGE_SIZE; render(); });
+  on("#viewtoggle", "click", (e) => {
     state.table = !state.table;
     e.target.textContent = state.table ? "View as cards" : "Compare as table";
     render();
   });
-  render();
+  on("#show-more", "click", () => { state.shown += PAGE_SIZE; render(); });
+  // Rescue / empty / note actions (event delegation; elements are re-rendered).
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest ? e.target.closest("[data-query],[data-clear],[data-retry]") : null;
+    if (!t) return;
+    if (t.dataset.query) setQuery(t.dataset.query);
+    else if (t.dataset.clear) clearAll();
+    else if (t.dataset.retry) load();
+  });
+  // Favicon fallback: hide broken logos (capture phase; error does not bubble).
+  document.addEventListener("error", (e) => {
+    const t = e.target;
+    if (t && t.classList && t.classList.contains("favicon")) t.remove();
+  }, true);
+  bindSupport();
+}
 
+/* Support block wiring (presets + honest copy) when present in the page. */
+function bindSupport() {
+  const addr = $("#addr");
+  const amountOut = $("#support-amount");
+  const status = $("#copy-status");
+  let amount = "5";
+  document.querySelectorAll(".preset[data-amount]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      amount = btn.dataset.amount;
+      document.querySelectorAll(".preset[data-amount]").forEach((b) =>
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      if (amountOut) amountOut.textContent = `${amount} USDT`;
+      if (status) status.textContent = "";
+    });
+  });
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy === "amount" ? amount : (addr ? addr.textContent.trim() : "");
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.textContent = btn.dataset.copy === "amount"
+          ? `Copied ${amount} — now paste it as the amount in your wallet.`
+          : "Address copied. Send only USDT on BNB Smart Chain (BEP-20).";
+      } catch {
+        if (status) status.textContent = "Copy failed in this browser — select the text and copy it manually.";
+      }
+    });
+  });
+}
+
+async function load() {
+  state.loadError = false;
+  render();
   try {
-    const ch = await (await fetch("data/changes.json")).json();
-    if (Array.isArray(ch) && ch.length) {
+    const res = await fetch("data/services.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error("dataset is not a list");
+    state.services = data;
+    state.services.forEach(indexService);
+    state.loaded = true;
+    // Re-read controls: typing/filtering during the load is preserved.
+    const q = $("#q"); if (q && q.value !== state.q) state.q = q.value;
+    const latest = state.services.map((s) => s.verified_at).filter(Boolean).sort().at(-1);
+    const free = state.services.filter((s) => s.has_free_tier !== false).length;
+    const meta = $("#meta");
+    if (meta) meta.textContent = `${state.services.length} services · ${free} with a free tier · last verified ${latest || "—"}`;
+    render();
+  } catch (err) {
+    state.loaded = false;
+    state.loadError = true;
+    const meta = $("#meta");
+    if (meta) meta.textContent = "Could not load the dataset. Check your connection and retry below.";
+    render();
+    return;
+  }
+  try {
+    const res = await fetch("data/changes.json");
+    if (!res.ok) return;
+    const ch = await res.json();
+    if (Array.isArray(ch) && ch.length && $("#changes") && $("#changes-list")) {
       $("#changes").hidden = false;
       $("#changes-list").innerHTML = ch.slice(0, 10).map((c) =>
         `<li><strong>${esc(c.date)}</strong> — ${esc(c.service)}: ${esc(c.summary)}</li>`).join("");
     }
-  } catch { /* no changes yet */ }
+  } catch { /* changes feed is optional */ }
 }
 
-init();
+function init() {
+  bindControls(); // listeners before fetch: typing during load is kept
+  load();
+}
+
+if (typeof document !== "undefined") init();
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
+    cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE };
+}
