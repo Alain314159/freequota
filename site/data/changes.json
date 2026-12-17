@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-28",
+    "service": "Inception Mercury API",
+    "summary": "API shutting down after 2026-12-28.",
+    "source_url": "https://www.inceptionlabs.ai/"
+  },
+  {
+    "date": "2026-12-22",
+    "service": "Chroma Cloud",
+    "summary": "Cloud service closing; reads until 2026-12-22.",
+    "source_url": "https://www.trychroma.com/pricing"
+  },
+  {
+    "date": "2026-11-23",
+    "service": "StepFun",
+    "summary": "Free offer ended.",
+    "source_url": "https://platform.stepfun.com/"
+  },
+  {
+    "date": "2026-08-04",
+    "service": "You.com",
+    "summary": "Free chat removed.",
+    "source_url": "https://you.com/pricing"
+  },
+  {
     "date": "2026-12-17",
     "service": "Fly.io",
     "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",

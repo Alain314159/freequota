@@ -6,7 +6,7 @@ against the official pricing page, and a bot re-checks every source daily
 and flags pages that changed (see `data/changes.json`).
 
 🌐 **Browse & filter:** https://free-tier-radar-9n5.pages.dev/  
-📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 115 services, last verified 2026-12-17)
+📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 217 services, last verified 2026-12-17)
 
 ## Why
 
@@ -14,6 +14,73 @@ Free-tier lists rot fast: limits get cut, cards become mandatory, credits
 expire. This directory records the limit, the card requirement, the expiry
 and the official source for every entry — and watches those sources so
 changes surface instead of silently breaking your project.
+
+## ai-app
+
+| Service | Free tier | Card? | Expires |
+|---|---|---|---|
+| [Canva AI free (Magic Studio)](https://www.canva.com) | Canva Free $0 with limited shared monthly AI allowance (exact generations unpublished); no Ultra AI tools | ✅ no | — |
+| [CapCut free](https://www.capcut.com) | Free $0: basic editing and free templates; no recurring AI credits listed for Free; 7-day Pro trial for new users, no card to begin | ✅ no | — |
+| [Character.AI](https://character.ai) | Free unlimited messaging with ads, basic memory (15 pins), slow mode/feature limits | ✅ no | — |
+| [ChatGPT Free](https://chatgpt.com) | Unlimited everyday text messages (abuse safeguards) on GPT-5.6 Luna; separate unpublished limits for images, uploads, voice; 512MB Library storage; ads may appear in some countries | ❔ | — |
+| [Claude Free](https://claude.com) | $0 free for everyone; limited usage every 5 hours and weekly, exact count unpublished; up to 5 Projects | ✅ no | — |
+| [DeepSeek Chat](https://chat.deepseek.com) | Chat for free; official app page: 100% free, no ads, no in-app purchases; no published message cap | ✅ no | — |
+| [Descript free](https://www.descript.com) | Free $0: 1 media hour/month, 100 AI credits one-time, 720p export with watermark, limited AI tools | ✅ no | — |
+| [Gamma](https://gamma.app) | Free: 400 credits at signup (one-time, no refresh; more via referrals), up to 10 slides per prompt, PDF/PPTX import and export | ✅ no | — |
+| [Gemini app](https://gemini.google.com) | $0 with Google Account; compute-based limits refreshing every 5 hours until weekly cap, exact count unpublished; 32k-token context without AI plan | ✅ no | — |
+| [Grammarly free](https://www.grammarly.com) | Free $0: spelling/grammar/punctuation, tone detection, 100 generative AI prompts/month | ✅ no | — |
+| [Grok free](https://grok.com) | Free $0 on The X Subscription: limited chat and Grok Build agent requests, exact counts unpublished | ✅ no | — |
+| [HuggingChat](https://huggingface.co/chat) | Uses Inference Providers credits; free accounts small monthly credit ($0.10/month per HF docs as cited in forums), PRO 20x | ❔ | — |
+| [Kimi](https://www.kimi.ai) | Free $0: 1 agent concurrent task, 2 scheduled tasks, 2 projects, 500MB project storage; basic agent credits, chat cap unpublished | ✅ no | — |
+| [Meta AI](https://meta.ai) | Free at meta.ai, Meta AI app and WhatsApp/Instagram/Messenger/Facebook; limits being tested on compute-intensive features, cap unpublished | ✅ no | — |
+| [Microsoft Copilot free](https://copilot.cloud.microsoft) | No cost; chat, real-time web answers, Edge page summaries; sign-in adds history, image creation, longer conversations, voice; no published daily number | ✅ no | — |
+| [Notion AI](https://www.notion.com) | No free tier: Free/Plus get limited trial AI responses (amount unpublished); then Business/Enterprise required | ❔ | — |
+| [Perplexity free](https://www.perplexity.ai) | Practically unlimited basic searches; 3 Pro Searches/day; 1 Research query/month; no advanced model choice or image generation | ❔ | — |
+| [Pi](https://hey.pi.ai) | Free chat/voice on web and mobile; no paid tier or pricing page found officially; exact cap unpublished | ❔ | — |
+| [Poe](https://poe.com) | Daily compute points resetting every 24h, no rollover; exact daily amount unpublished; bots charge variable points per message | ✅ no | — |
+| [QuillBot free](https://quillbot.com) | Paraphrase up to 125 words in 2 modes, Summarizer up to 1,200 words, Humanize up to 125 words limited; unlimited paraphrases | ✅ no | — |
+| [Qwen Chat (Qwen Studio)](https://chat.qwen.ai) | Free to use, open to all per official Qwen page; no published message cap or consumer pricing page | ✅ no | — |
+| [You.com](https://you.com) | No free consumer tier: from 2026-08-04 chat is paid-subscribers only; free/trial users lost access | ❔ | — |
+
+## ai-coding
+
+| Service | Free tier | Card? | Expires |
+|---|---|---|---|
+| [Amazon Q Developer](https://aws.amazon.com/q/developer/pricing) | Perpetual Free Tier: 50 chat/agentic interactions/month in IDE, autocomplete and CLI completions, 1,000 LOC/month code transformation, 10 agent code-generation tasks. | ❔ | — |
+| [Amp](https://ampcode.com/docs/pricing) | Hobby $0: all features, bring your own ChatGPT/Claude subscription or API keys with no Amp token fees. No included credits. | ❔ | — |
+| [Augment Code](https://www.augmentcode.com/pricing) | No free tier | ❔ | — |
+| [Bolt.new](https://bolt.new/~/pricing) | Free forever: 300K tokens/day, 1M tokens/month, public/private projects, Bolt branding on published sites. | ✅ no | — |
+| [Continue](https://continue.dev/) | Free open-source software: bring your own model API key or local models; no included model usage. Hosted Continue Hub discontinued. | ❔ | — |
+| [Cursor (Grok Build)](https://grok.com/pricing) | Free $0: limited Grok Build agent requests and limited Chat requests; no third-party models, no Cloud Agents. Exact count unpublished. | ❔ | — |
+| [Google Jules (Gemini Code Assist)](https://jules.google/docs/usage-limits) | Free Jules plan: 15 tasks/day, 3 concurrent tasks, Gemini 2.5 Pro access. Must be 18+. | ❔ | — |
+| [JetBrains AI Assistant](https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html) | AI Free $0: 3 AI credits per 30 days for cloud-model features (1 credit = $1); resets every 30 days; no extra credit purchases on Free. | ❔ | — |
+| [Kiro (AWS)](https://kiro.dev/pricing/) | Perpetual Free $0: 50 credits/month, open-weight models and Claude Sonnet 4.5 with limits. No add-on purchases on Free. | ❔ | — |
+| [Lovable](https://docs.lovable.dev/introduction/subscription-plans) | Free: 5 build credits/day capped at 30/month, 20 Cloud credits/month, 4 AI credits/month. No rollovers, code download or custom domains on Free. | ❔ | Daily build credits expire end of day |
+| [Muse Free](https://github.com/features/copilot/plans) | Free $0: 2,000 inline completions/month, limited chat and agent usage (allowance unpublished), entry-level models, agent mode and CLI included. | ✅ no | — |
+| [Poolside](https://www.poolside.ai/models) | No free tier | ❔ | — |
+| [Sourcegraph Cody](https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans) | No free tier | ❔ | — |
+| [Tabnine](https://www.tabnine.com/contact) | No free tier | ❔ | — |
+| [Trae](https://www.trae.ai/pricing) | Free $0: Auto mode only, limited AI usage allowance (one-time, does not reset monthly), limited autocomplete, 2 concurrent cloud tasks. SOLO not included. | ❔ | Free AI allowance one-time/non-resetting per official FAQ |
+| [v0 by Vercel](https://v0.app/pricing) | Free $0: 7 messages/day; new users get $5 credits once (non-renewing). Deploys, Design Mode, GitHub sync included. | ❔ | $5 new-user credit is one-time |
+| [Windsurf (Devin Desktop)](https://devin.ai/pricing) | Free $0: light quota to code with agents (size unpublished), limited models, unlimited inline edits and Tab completions. No Devin Cloud sessions. | ❔ | — |
+| [Zed AI](https://zed.dev/pricing) | Zed Free $0: full editor, AI via your own API keys, external agents. No Zed-hosted models or Edit Predictions on Free. | ✅ no | — |
+
+## ai-infra
+
+| Service | Free tier | Card? | Expires |
+|---|---|---|---|
+| [Akash Network](https://akash.network/docs/getting-started/) | One-time trial: $1 free credits for 30 days; trial deployments auto-close after 24 hours; top GPUs excluded | ❔ | 30 days |
+| [Baseten](https://www.baseten.co/pricing/) | One-time starting credits for new workspaces (amount not stated in current billing docs; blog said $30); no perpetual free plan | ✅ no | — |
+| [Daytona](https://www.daytona.io/pricing) | Advertised $200 free compute included, no card for trial; free credits not usable for GPU sandboxes | ✅ no | — |
+| [E2B](https://e2b.dev/pricing) | Hobby $0 with one-time $100 usage credit; sessions up to 1 hour, 10 concurrent sandboxes | ✅ no | — |
+| [io.net](https://io.net/docs/guides/payment/io-intelligence-payments) | IO Intelligence Standard: free light daily access then pay-as-you-go; daily amount unpublished. No free GPU credits. | ❔ | Daily allowance |
+| [Lambda](https://lambda.com/pricing) | No free tier — paid on-demand instances only | ❔ | — |
+| [Ollama Cloud](https://ollama.com/pricing) | No free tier for cloud models — $0 subscription but every cloud request paid per token from purchased credits | ❔ | — |
+| [Prime Intellect](https://www.primeintellect.ai/compute) | No free tier — prepaid wallet, no signup credits found | ❔ | — |
+| [RunPod](https://www.runpod.io/pricing) | No free tier — prepaid credits only; start with as little as $10 | ✅ no | — |
+| [SaladCloud](https://salad.com/pricing/) | No free tier — official FAQ: no free trial; pay-as-you-go per second | ❔ | — |
+| [TensorDock](https://tensordock.com/) | No free tier — pay-as-you-go from prepaid balance; deposit from $5 | ⚠️ yes | — |
+| [Vast.ai](https://vast.ai/launch-your-gpu) | No free tier — official page: no free trial currently; start with $5 credits | ✅ no | — |
 
 ## analytics
 
@@ -99,8 +166,11 @@ changes surface instead of silently breaking your project.
 
 | Service | Free tier | Card? | Expires |
 |---|---|---|---|
+| [Chroma Cloud](https://www.trychroma.com/cloud-wind-down) | No free tier — Chroma Cloud winding down: writes disabled 2026-12-07, reads end 2026-12-22 | ❔ | 2026-12-22 (service end) |
 | [Jina AI](https://jina.ai/reader) | 10M free tokens with each new API key (non-commercial use); Reader 20 req/min without a key, 500 req/min with free key; Search 100 req/min; Embeddings/Reranker free key 100 req/min and 100K tokens/min | ✅ no | — |
 | [Voyage AI](https://docs.voyageai.com/docs/pricing) | First 200M tokens free per account on voyage-4-large, voyage-4, voyage-4-lite, voyage-context-4, voyage-code-4, rerank-3 and rerank-3-lite; 50M free on voyage-finance-2 and voyage-law-2; multimodal: 200M text tokens + 150B pixels free | ❔ | — |
+| [Weaviate Cloud](https://weaviate.io/pricing) | Free Forever $0: 1 database, 100,000 objects, 1GB memory, 10GB disk, embeddings up to 2,000 requests/day, Query Agent 1,000 requests/month | ✅ no | Never (suspended after 7 days inactivity, data preserved) |
+| [Zilliz Cloud](https://zilliz.com/pricing) | Free $0: 5GB storage, 2.5M vCUs/month, up to 5 collections | ✅ no | Never (monthly vCU allowance) |
 
 ## error-tracking
 
@@ -145,28 +215,54 @@ changes surface instead of silently breaking your project.
 
 | Service | Free tier | Card? | Expires |
 |---|---|---|---|
+| [Black Forest Labs FLUX API](https://bfl.ai) | No free tier. Pay as you go only, no subscriptions; e.g. FLUX 3 Image Klein from $0.008/image. | ❔ | — |
 | [Cloudinary](https://cloudinary.com/pricing) | 25 monthly credits, 3 users / 1 account; 1 credit = 1,000 transformations OR 1 GB managed storage OR 1 GB image bandwidth | ✅ no | — |
+| [fal.ai](https://fal.ai) | Trial only: new fal Agent signups get 3 free images/day and 3 free H3 Max videos/day for the first 7 days, no subscription needed. No standing free tier for the API (pay-as-you-go credits). | ❔ | 7 days after signup (daily generations during first 7 days) |
+| [Ideogram](https://ideogram.ai) | No free tier for new accounts: new accounts without a creator badge start with zero free credits (browsing only). | ❔ | — |
 | [ImageKit](https://imagekit.io/plans/) | Forever Free: 20 GB bandwidth/month, 3 GB DAM storage (fixed), 2 users, 500 video processing units/month, 650 extension units/month, 500 purge requests/month | ❔ | — |
 | [Leonardo.Ai](https://leonardo.ai/pricing) | 150 fast tokens/day, reset daily with no rollover, Auto model only, public creations | ❔ | never |
+| [Midjourney](https://www.midjourney.com) | No free tier. No free trial on midjourney.com or Discord. | ❔ | — |
 | [Recraft](https://recraft.ai/pricing) | Limited free credits resetting daily, 3 generations per style/day, 3 image uploads/day, up to 2 images per generation, Recraft models only | ❔ | never |
 | [Replicate](https://replicate.com/pricing) | No published recurring free tier or free-credit amount; select models can be run free for a limited time before billing setup is required | ✅ no | One-time limited free runs; no monthly reset published |
+| [Runware](https://runware.ai) | $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation. | ❔ | — |
+| [Segmind](https://www.segmind.com) | No free tier. Cheapest entry: pay-as-you-go credit top-ups from $10; subscriptions from Pro $39/month. | ❔ | — |
 
 ## llm-api
 
 | Service | Free tier | Card? | Expires |
 |---|---|---|---|
+| [AI21](https://docs.ai21.com/docs/usage-cost) | $10 free trial credit for new accounts, usable for APIs, SDK and playground | ❔ | $10 credit, three months (official docs) |
+| [Alibaba Qwen / DashScope (Model Studio)](https://www.alibabacloud.com/help/en/model-studio/model-pricing) | 1 million free tokens per eligible model, Singapore region only | ❔ | free quota valid 90 days from activation |
+| [Anthropic API](https://platform.claude.com/docs/en/about-claude/pricing) | No free tier | ❔ | — |
 | [Cerebras Inference](https://www.cerebras.ai/pricing) | No permanent free tier. One-time $5 Free Trial credit; gpt-oss-120b trial limits 5 RPM, 30K uncached TPM, 90K total TPM, 1M tokens/hour and 1M tokens/day | ⚠️ yes | 30 days after credit is granted/activated |
+| [Chutes](https://chutes.ai/pricing/) | No free tier | ❔ | — |
 | [Cohere](https://docs.cohere.com/docs/rate-limits) | Free trial key: 1,000 API calls/month; Chat 20 req/min per model, Rerank 10 req/min, Embed 2,000 text inputs/min | ❔ | — |
+| [DeepSeek API](https://api-docs.deepseek.com/quick_start/pricing/) | No free tier | ❔ | — |
 | [Fireworks AI](https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit) | No advertised standing free tier; official billing FAQ implies a $1 starter credit, after which accounts without a payment method are suspended. Accounts with no payment method or no credits are capped at 10 RPM | ✅ no | — |
 | [GitHub Models](https://docs.github.com/en/github-models) | None: fully retired as of 2026-07-30; playground, model catalog, inference API and BYOK are no longer available | ❔ | Retired 2026-07-30 |
+| [GMI Cloud](https://www.gmicloud.ai/en/blog/best-gpu-cloud-free-trials-for-llm-inference-in-2026) | Free inference on select open-source models, account required (quota unpublished) | ✅ no | — |
 | [Google AI Studio / Gemini API](https://ai.google.dev/gemini-api/docs/pricing) | Free input/output tokens on limited models (e.g. Gemini 4 Hydrogen, Gemini 3.8 Flash, Flash-Lite models); per-project RPM/TPM/RPD limits are shown in AI Studio, not published as one public table | ✅ no | — |
 | [Groq](https://console.groq.com/docs/rate-limits) | Main chat models (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b): 10 requests/min, 100 requests/day, 8K tokens/min, 200K tokens/day per organization; Whisper: 10 req/min, 100 req/day, 1,800 audio sec/hour, 7,200/day | ✅ no | — |
 | [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers/pricing) | No free inference credits for free accounts: monthly credits = None, purchase required. PRO ($9/month) includes $2.00/month compute credits | ⚠️ yes | — |
+| [Hyperbolic](https://www.hyperbolic.ai/docs/faq/account-billing) | No free tier | ⚠️ yes | — |
+| [Inception Labs Mercury](https://docs.inceptionlabs.ai/get-started) | 100 million free tokens per new account, shared across models | ✅ no | Mercury API winding down, fully available only through 2026-12-28 |
+| [MiniMax API](https://platform.minimax.io/docs/pricing/overview) | No free tier | ❔ | — |
 | [Mistral La Plateforme / Studio](https://mistral.ai/pricing/) | No free API usage: Free mode includes a monthly allowance for trying Vibe/Studio only; API model requests fail with HTTP 402 until pay-as-you-go prepaid credits or a Pro/Team plan is enabled | ⚠️ yes | — |
+| [Moonshot Kimi API](https://platform.kimi.ai/docs/pricing/limits) | No free tier | ❔ | — |
+| [Nebius AI Studio (Token Factory)](https://dev.nebius.com/builders) | Free Builder Program membership with $25 Token Factory credit (plus $25 AI Cloud and partner credits) | ✅ no | $25 credit, 90 days from issuance |
+| [Novita AI](https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/) | Rotating set of open-weight models priced at $0 per token; referral program gives $10 LLM API credit to both sides | ❔ | — |
 | [NVIDIA NIM / build.nvidia.com](https://build.nvidia.com/ibm) | All models free to prototype with; free tier up to 40 requests/min for most models, no per-token billing; personal limit shown in dashboard | ✅ no | — |
+| [OpenAI API](https://platform.openai.com/pricing) | No free tier | ❔ | — |
 | [OpenRouter (free models)](https://openrouter.ai/collections/free-models) | :free models: 20 requests/min and 50 requests/day; 1,000 requests/day after buying at least $10 of credits in total | ✅ no | — |
+| [Perplexity API / Sonar](https://docs.perplexity.ai/docs/getting-started/projects) | Some new accounts receive a one-time sign-up credit (amount unpublished) | ⚠️ yes | sign-up credit, 60 days |
+| [Reka](https://docs.reka.ai/vision/pricing) | Vision API only: 3 hours (180 minutes) of indexed video including indexing, search and Q&A | ❔ | — |
 | [SambaNova Cloud (SambaCloud)](https://cloud.sambanova.ai/plans/pricing) | Free tier (no payment method linked): 20 requests/min, 20 requests/day and 200,000 tokens/day per model | ✅ no | — |
+| [SiliconFlow](https://www.siliconflow.com/pricing) | $1 in free credits to start | ❔ | — |
+| [StepFun](https://platform.stepfun.ai/docs/en/guides/pricing/details) | No free tier | ❔ | — |
 | [Together AI](https://docs.together.ai/docs/administration/billing) | No free trial or standing free tier. First credit purchase minimum $15 per organization before API key creation; prepaid credits do not expire | ⚠️ yes | — |
+| [Venice AI](https://venice.ai/pricing) | No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits) | ❔ | — |
+| [xAI Grok API](https://docs.grok.com/developers/pricing) | No free tier | ❔ | — |
+| [Zhipu GLM / Z.ai](https://docs.z.ai/guides/overview/pricing) | GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash (vision) listed Free for input, cached input and output | ❔ | — |
 
 ## maps
 
@@ -181,6 +277,13 @@ changes surface instead of silently breaking your project.
 | Service | Free tier | Card? | Expires |
 |---|---|---|---|
 | [Sentry](https://sentry.io/pricing/) | Developer (Free): 1 user; 5,000 errors; 5M spans; 50 session replays; 5 GB logs; 1 GB attachments; 1 uptime monitor; 1 cron monitor; 10 custom dashboards; unlimited projects | ❔ | — |
+
+## music-audio
+
+| Service | Free tier | Card? | Expires |
+|---|---|---|---|
+| [Suno](https://suno.com) | Free plan: 50 song credits per day (about 10 songs), renewed daily, access to free models only, no monthly downloads, non-commercial use only. | ❔ | Daily credits do not carry over |
+| [Udio](https://www.udio.com) | Free plan: 10 credits per day and 100 credits per month (no rollovers), up to 4 songs at once, max 3 full-length (2:10) songs per day. | ✅ no | Credits do not roll over |
 
 ## observability
 
@@ -202,6 +305,9 @@ changes surface instead of silently breaking your project.
 | Service | Free tier | Card? | Expires |
 |---|---|---|---|
 | [Appwrite Cloud](https://appwrite.io/pricing) | 2 projects (shared resources), 5 GB bandwidth/month, 2 GB storage, 750K function executions/month, 75K monthly active users, 1 database/1 bucket/2 functions per project, 500K database reads + 250K writes/month, unlimited sites | ❔ | — |
+| [Helicone](https://helicone.ai/pricing) | Hobby free: 10,000 requests/month, 1GB storage, 1 seat, 7-day retention | ❔ | Monthly request allowance |
+| [LangSmith](https://www.langchain.com/pricing) | Developer $0/seat: 1 seat, up to 5,000 base traces/month included | ✅ no | Monthly trace allowance |
+| [Portkey](https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison) | Dev plan free forever per official docs: 10,000 requests/month, no overage | ❔ | Monthly request allowance |
 
 ## payments
 
@@ -228,7 +334,10 @@ changes surface instead of silently breaking your project.
 | Service | Free tier | Card? | Expires |
 |---|---|---|---|
 | [Apify](https://apify.com/pricing) | Free plan: $5 of prepaid platform usage/month, $0.20/compute unit, 16 GB Actor RAM, 5 concurrent runs, community support | ❔ | never |
+| [Browserbase](https://www.browserbase.com/pricing) | Free $0: 1 browser hour/month, 3 concurrent browsers/sessions | ✅ no | Monthly reset |
 | [Browserless](https://www.browserless.io/pricing) | Free: 1,000 units/month (~8 browser hours, 1 unit = up to 30s), 2 concurrent browsers, 2-minute max session, CAPTCHA solving included | ✅ no | never |
+| [Firecrawl](https://www.firecrawl.dev/pricing) | Free $0: 1,000 credits/month (about 1,000 pages or 500 searches), 2 concurrent requests | ✅ no | Monthly refresh, no rollover |
+| [Steel.dev](https://steel.dev/pricing) | Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes | ✅ no | Credits expire 90 days after receipt |
 
 ## search-api
 
@@ -236,6 +345,9 @@ changes surface instead of silently breaking your project.
 |---|---|---|---|
 | [Algolia](https://www.algolia.com/pricing/free-plan) | Free plan: 10K search requests/month, 50K records included, 5K recommendation requests/month, 5K crawls/month | ✅ no | — |
 | [Brave Search API](https://api-dashboard.search.brave.com/documentation/pricing) | No standalone free plan. Each plan includes $5 free credit every month; Search plan is $5 per 1,000 requests at 50 req/sec, so credit covers about 1,000 searches/month | ⚠️ yes | Free monthly credit does not roll over |
+| [Exa](https://exa.ai/pricing) | Starter Free: $10 credits every month (resets 1st, no carryover), 10 Search QPS; plus one-time $10 onboarding bonus that never expires | ✅ no | Monthly reset; onboarding bonus never expires |
+| [SerpApi](https://serpapi.com/pricing) | Free $0: 250 searches/month, up to 50 searches/hour; only successful searches count | ❔ | Monthly reset |
+| [Serper](https://serper.dev) | One-time 2,500 free queries on signup; no recurring free plan | ✅ no | — |
 | [Tavily](https://www.tavily.com/pricing) | Researcher plan: 1,000 API credits/month free, no credit card; basic search = 1 credit, advanced search = 2 credits; 100 req/min on free plan | ✅ no | Credits reset on the 1st of each month; no rollover |
 | [Typesense Cloud](https://cloud.typesense.org/pricing) | One-time free allowance reported as first 720 cluster hours + 10 GB bandwidth for eligible configurations; no recurring monthly free tier | ✅ no | One-time allowance; does not replenish monthly |
 
@@ -267,6 +379,11 @@ changes surface instead of silently breaking your project.
 | [Cartesia](https://www.cartesia.ai/pricing) | 20,000 credits/month for TTS/STT plus $1/month prepaid voice-agent usage (about 33 agent minutes), 2 concurrent TTS requests, 1 phone number | ❔ | never |
 | [Deepgram](https://deepgram.com/pricing) | $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go | ✅ no | Free credit does not expire |
 | [ElevenLabs](https://elevenlabs.io/pricing) | 10,000 credits/month shared across products (about 10,000 TTS characters on the website); no rollover | ✅ no | — |
+| [Fireflies.ai](https://fireflies.ai) | Free forever plan: unlimited transcription for shared bot meetings/Chrome extension/mobile app, limited AI summaries, 400 minutes storage/team, 20 AI credits one-time at signup. | ✅ no | 20 AI credits are a one-time signup allocation |
+| [Gladia](https://www.gladia.io) | New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests. | ❔ | Free credits valid for one year |
+| [Otter.ai](https://otter.ai) | Basic plan free: 300 transcription minutes/user/month, 30 minutes max per conversation, 3 lifetime file imports, 20 AI Chat queries/month. | ❔ | Monthly minutes do not roll over |
+| [Rev AI](https://www.rev.ai) | New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour). | ❔ | — |
+| [Speechmatics](https://www.speechmatics.com) | New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free. | ✅ no | Sign-up bonus credits last 12 months |
 
 ## storage
 
@@ -301,7 +418,12 @@ changes surface instead of silently breaking your project.
 | Service | Free tier | Card? | Expires |
 |---|---|---|---|
 | [Daily](https://www.daily.co/pricing/video-sdk/) | First 10,000 participant-minutes/month free; then $0.004/participant-minute video+audio, $0.00099 audio-only | ❔ | never |
+| [Hailuo AI (MiniMax)](https://hailuoai.video) | Trial only: Free plan with 0 monthly credits; new users receive a one-time welcome package of free credits (amount not published in official terms), watermarked downloads. | ❔ | Welcome credits expire 3 days after being granted |
+| [Kling AI](https://kling.ai) | Basic plan $0 free forever with no monthly credits; free credits granted on registration and through monthly logins (amount not published by Kling). | ❔ | — |
 | [LiveKit Cloud](https://livekit.com/pricing) | Build free: 5,000 WebRTC participant-minutes/month, 1,000 agent session minutes/month, 50 GB downstream data, 100 concurrent connections, 5 concurrent agent sessions, $2.50 inference credits | ❔ | never |
+| [Luma Dream Machine (Luma)](https://lumalabs.ai) | No free tier. Cheapest entry: Plus $30/month ($25/month billed yearly) with 10,000 credits/month. Free trial credits are included on paid plans, amount not published. | ❔ | — |
+| [Pika](https://pika.art) | No free tier. Free plan ($0) includes 0 monthly credits (credit packs only); generation requires buying credits. | ❔ | — |
+| [Runway](https://runway.com) | Free plan: 125 one-time credits, selection of generative models, 5GB asset storage. Credits do not refill monthly. | ✅ no | Never (one-time credits do not expire) |
 
 ## workflow-automation
 
