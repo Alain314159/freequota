@@ -1,5 +1,5 @@
 "use strict";
-/* Free Tier Radar — search-first directory UI.
+/* FreeQuota — search-first directory UI.
    No category buttons (product rule): one search box understands ES/EN task
    phrases ("quitar fondo", "transcribir audio", "learn english", ...),
    weighted ranking, AND->OR rescue, 60-card cap with show-more. */
@@ -45,7 +45,7 @@ function reportErrorUrl(s) {
     "",
     "What should it say, and where did you see it? (link to the official page helps a lot)",
   ].join("\n");
-  return `https://github.com/Alain314159/free-tier-radar/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  return `https://github.com/Alain314159/freequota/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 const accessLabel = (s) => ({ api: "API", app: "App / web", both: "API + app" }[s.access_type] || "API");
 

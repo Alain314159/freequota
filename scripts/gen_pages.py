@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the static service/hub/change/info pages, RSS, sitemap,
-_headers and 404.html for Free Tier Radar from data/*.json.
+_headers and 404.html for FreeQuota from data/*.json.
 
 Run from anywhere:  python3 scripts/gen_pages.py
 Only writes under site/ (generated pages + feed.xml + sitemap.xml +
@@ -16,8 +16,9 @@ from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
+# TODO(domain): buy freequota.dev and point BASE/canonical/sitemap there; pages.dev stays until then.
 BASE = "https://free-tier-radar-9n5.pages.dev"
-GITHUB = "https://github.com/Alain314159/free-tier-radar"
+GITHUB = "https://github.com/Alain314159/freequota"
 # Donation address: must match site/index.html exactly (checked below).
 DONATION_ADDRESS = "0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372"
 
@@ -60,20 +61,20 @@ def page(title, desc, body, path):
     url = BASE + path
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} | Free Tier Radar</title>
+<title>{esc(title)} | FreeQuota</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{esc(url)}">
-<meta property="og:site_name" content="Free Tier Radar">
+<meta property="og:site_name" content="FreeQuota">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<link rel="alternate" type="application/rss+xml" title="Free Tier Radar — free tier changes" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
 <link rel="stylesheet" href="/styles.css"></head>
-<body><div class="wrap"><header style="padding:24px 0"><a href="/">← Free Tier Radar</a></header>
+<body><div class="wrap"><header style="padding:24px 0"><a href="/">← FreeQuota</a></header>
 {body}
 <footer>Verified against official pages · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> · <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> · <a href="{GITHUB}">Dataset on GitHub (MIT)</a></footer>
 </div></body></html>
@@ -428,7 +429,7 @@ last_build = rfc822(sorted_changes[0].get("date")) if sorted_changes else rfc822
 feed = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
-    "<title>Free Tier Radar — free tier changes</title>"
+    "<title>FreeQuota — free tier changes</title>"
     f"<link>{BASE}/changes/</link>"
     f'<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>'
     "<description>Tracked free-tier cuts and changes, verified against official pages.</description>"
@@ -448,7 +449,7 @@ donation_block = (
 )
 
 methodology_body = f"""<h1>Methodology</h1>
-<p class="sub">How every entry on Free Tier Radar is verified, and what the
+<p class="sub">How every entry on FreeQuota is verified, and what the
 daily bot does and does not do.</p>
 <h2>Verification</h2>
 <ul>
@@ -485,7 +486,7 @@ page proving the current limit. No official source, no merge. Always
 confirm on the official page before depending on a free tier in
 production.</p>"""
 
-about_body = f"""<h1>About Free Tier Radar</h1>
+about_body = f"""<h1>About FreeQuota</h1>
 <p class="sub">A verified directory of free tiers for AI APIs and developer
 services — with the real limits, whether a card is required, and when they
 expire.</p>
@@ -500,14 +501,14 @@ it. Recent free-tier cuts and changes are tracked on the
 <a href="/changes/">changes page</a> and in the
 <a href="/feed.xml">RSS feed</a>.</p>
 <h2>Support</h2>
-<p>Free Tier Radar is free and carries no paywall. If it saved you from a
+<p>FreeQuota is free and carries no paywall. If it saved you from a
 surprise bill or a dead free tier, you can support its maintenance:</p>
 {donation_block}
 <p>Businesses can also <a href="/sponsor/">sponsor the radar</a>.</p>"""
 
-sponsor_body = f"""<h1>Sponsor Free Tier Radar</h1>
+sponsor_body = f"""<h1>Sponsor FreeQuota</h1>
 <p class="sub">Founding sponsorship: <strong>29 USDT for 30 days</strong>.</p>
-<p>Free Tier Radar is a verified directory of {len(services)} AI and
+<p>FreeQuota is a verified directory of {len(services)} AI and
 developer services, checked against official pages and re-checked daily.
 Sponsorship keeps that verification work going.</p>
 <h2>What sponsorship is — and is not</h2>
@@ -532,13 +533,13 @@ amount.</p>"""
 
 for slug, title, desc, body in [
     ("methodology", "Methodology",
-     "How Free Tier Radar verifies free tiers against official pages, what the daily bot flags, and how ranking works.",
+     "How FreeQuota verifies free tiers against official pages, what the daily bot flags, and how ranking works.",
      methodology_body),
     ("about", "About",
-     f"Free Tier Radar tracks {len(services)} services, {free_count} with a real free tier, verified against official pages.",
+     f"FreeQuota tracks {len(services)} services, {free_count} with a real free tier, verified against official pages.",
      about_body),
     ("sponsor", "Sponsor",
-     "Founding sponsorship of Free Tier Radar: 29 USDT for 30 days. Paid placement never affects ranking.",
+     "Founding sponsorship of FreeQuota: 29 USDT for 30 days. Paid placement never affects ranking.",
      sponsor_body),
 ]:
     written += write_if_changed(
@@ -548,12 +549,12 @@ for slug, title, desc, body in [
 # ---------------------------------------------------------------- 404 + headers
 not_found = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Not found | Free Tier Radar</title>
+<title>Not found | FreeQuota</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/styles.css"></head>
 <body><div class="wrap" style="text-align:center;padding:64px 16px">
 <h1>404</h1><p class="sub">That page does not exist.</p>
-<p><a href="/">← Back to Free Tier Radar</a> · <a href="/changes/">Recent free-tier changes</a></p>
+<p><a href="/">← Back to FreeQuota</a> · <a href="/changes/">Recent free-tier changes</a></p>
 </div></body></html>
 """
 written += write_if_changed(SITE / "404.html", not_found)

@@ -8,22 +8,40 @@ on:
 permissions:
   contents: write
 
+# Never run two checks at once (they would race on snapshots/changes);
+# queue instead of cancelling so a manual run cannot kill the daily one.
+concurrency:
+  group: free-tier-check
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate dataset schema
+        run: python3 scripts/validate.py
       - name: Re-check official pricing pages
+        # Fails loudly if more than 15% of fetches fail
+        # (FREE_TIER_FAIL_THRESHOLD overrides the threshold).
         run: python3 scripts/check.py
       - name: Rebuild README and site data
         run: python3 scripts/build_readme.py
+      - name: Regenerate site pages
+        run: python3 scripts/gen_pages.py
       - name: Commit changes
         run: |
-          git config user.name "free-tier-radar-bot"
+          git config user.name "freequota-bot"
           git config user.email "actions@github.com"
-          git add data README.md site/data
-          git diff --cached --quiet || git commit -m "chore: daily free-tier re-check"
-          git push
+          git add data README.md site
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: daily free-tier re-check"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

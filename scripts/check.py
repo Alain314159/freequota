@@ -38,7 +38,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-UA = {"User-Agent": "FreeTierRadar/1.0 (+https://github.com/Alain314159/free-tier-radar)"}
+UA = {"User-Agent": "FreeQuota/1.0 (+https://github.com/Alain314159/freequota)"}
 
 MAX_WORKERS = 12
 TIMEOUT_SECONDS = 20
@@ -90,16 +90,25 @@ def fail_threshold() -> float:
 
 
 def normalize_text(html: str) -> str:
-    """Visible text, whitespace-collapsed. Case is preserved for excerpts;
-    hashing lowercases separately (same semantics as the original bot)."""
+    """Visible text, whitespace-collapsed, entities unescaped. Case is
+    preserved for excerpts; hashing lowercases separately."""
     text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html_lib.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
 
 
-def fetch_text(url: str) -> str:
-    """Fetch and normalize one page, retrying once. Raises on failure."""
+def legacy_hash_text(html: str) -> str:
+    """Text exactly as the original bot hashed it (no entity unescape,
+    lowercased), so existing snapshots stay comparable and the first
+    run of this version does not flag every baselined page."""
+    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def fetch_html(url: str) -> str:
+    """Fetch one page, retrying once. Raises on failure."""
     last_error: Exception | None = None
     for attempt in range(RETRIES + 1):
         try:
@@ -107,7 +116,7 @@ def fetch_text(url: str) -> str:
             with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as r:
                 charset = r.headers.get_content_charset() or "utf-8"
                 raw = r.read(MAX_READ_BYTES)
-            return normalize_text(raw.decode(charset, "ignore"))
+            return raw.decode(charset, "ignore")
         except Exception as e:  # network, bot wall, moved page
             last_error = e
             if attempt < RETRIES:
@@ -130,17 +139,19 @@ def rejection_reason(text: str) -> str | None:
     return None
 
 
-def check_one(service: dict) -> tuple[str, str | None, str | None]:
-    """Returns (service_id, normalized_text_or_None, error_or_None)."""
+def check_one(service: dict) -> tuple[str, tuple[str, str] | None, str | None]:
+    """Returns (service_id, (excerpt_text, hash) or None, error or None)."""
     url = service.get("source_url") or service["url"]
     try:
-        text = fetch_text(url)
+        page = fetch_html(url)
     except Exception as e:
         return service["id"], None, f"fetch failed: {e}"
+    text = normalize_text(page)
     reason = rejection_reason(text)
     if reason:
         return service["id"], None, reason
-    return service["id"], text, None
+    digest = hashlib.sha256(legacy_hash_text(page).encode()).hexdigest()
+    return service["id"], (text, digest), None
 
 
 def diff_snippet(old_excerpt: str, new_excerpt: str, limit: int = 1000) -> str:
@@ -212,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit is not None:
         selected = selected[: args.limit]
 
-    results: dict[str, tuple[str | None, str | None]] = {}
+    results: dict[str, tuple[tuple[str, str] | None, str | None]] = {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         for service_id, text, error in pool.map(check_one, selected):
             results[service_id] = (text, error)
@@ -221,12 +232,12 @@ def main(argv: list[str] | None = None) -> int:
     # Apply in dataset order so changes.json insertion is deterministic.
     for s in selected:
         url = s.get("source_url") or s["url"]
-        text, error = results[s["id"]]
-        if error is not None or text is None:
+        fetched, error = results[s["id"]]
+        if error is not None or fetched is None:
             failed += 1
             print(f"  ! {s['id']}: {error}")
             continue  # snapshot untouched: a failed fetch never re-baselines
-        digest = hashlib.sha256(text.lower().encode()).hexdigest()
+        text, digest = fetched
         excerpt = text[:EXCERPT_CHARS]
         old = snapshots.get(s["id"], {})
         if not old.get("hash"):
@@ -263,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
         }
 
     changes = trim_changes(changes)
-    snap_path.write_text(json.dumps(snapshots, indent=2, sort_keys=True) + "\n")
+    snap_path.write_text(json.dumps(snapshots, indent=2) + "\n")
     changes_path.write_text(json.dumps(changes, indent=2) + "\n")
 
     covered = sum(1 for s in services if snapshots.get(s["id"], {}).get("hash"))
