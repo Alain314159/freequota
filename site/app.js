@@ -21,8 +21,55 @@ function badges(s) {
   return b.join("");
 }
 
+
+const SYN = {
+  foto:["images","image"], fotos:["images","image"], imagen:["images","image"], imagenes:["images","image"],
+  picture:["images"], pictures:["images"], photo:["images"], photos:["images"], draw:["images"], dibujar:["images"],
+  video:["video"], videos:["video"], musica:["music"], music:["music"], song:["music"], cancion:["music"], canciones:["music"],
+  voz:["voice","speech"], voice:["voice","speech"], audio:["voice","music"], hablar:["voice","chat"],
+  codigo:["code","coding"], code:["code","coding"], programar:["code"], programming:["code"],
+  escribir:["write","writing"], write:["write","writing"], texto:["write"], essay:["write"], redaccion:["write"],
+  chat:["chat"], conversar:["chat"], chatbot:["chat"],
+  investigar:["research","search"], research:["research"], buscar:["search","research"], search:["search"],
+  estudiar:["study","education"], study:["study"], aprender:["study"], learn:["study"], escuela:["study"],
+  diseno:["design"], design:["design"], logo:["design","images"],
+  agente:["agents"], agentes:["agents"], agent:["agents"], automatizar:["automation","agents"],
+  marketing:["marketing"], anuncios:["marketing"], publicidad:["marketing"],
+  gratis:["free"], free:["free"], barato:["free"], cheap:["free"],
+  traducir:["translate","translation"], translate:["translate"],
+  presentacion:["presentations"], presentaciones:["presentations"], slides:["presentations"],
+  reunion:["meetings","productivity"], reuniones:["meetings"], meeting:["meetings"],
+  curriculum:["resume","career"], empleo:["career","resume"], trabajo:["career"],
+  tienda:["ecommerce"], vender:["ecommerce","marketing"], shop:["ecommerce"],
+  datos:["data"], data:["data"], base:["database"], database:["database"],
+  alojar:["hosting"], hosting:["hosting"], web:["hosting","app"], pagina:["hosting","design"],
+  correo:["email"], email:["email"], mensajes:["chat","email"],
+  salud:["health"], legal:["legal"], abogado:["legal"], finanzas:["finance"], dinero:["finance","payments"],
+};
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function edit1(a, b) { // typo tolerance: distance <=1 for words 4+ chars
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, diff = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; }
+    else { diff++; if (diff > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+  }
+  return diff + (a.length - i) + (b.length - j) <= 1;
+}
+function matchesQuery(s, q) {
+  if (!q) return true;
+  const hay = norm([s.name, s.tagline, s.category, (s.use_cases||[]).join(" "), s.specialty, s.free_tier, s.free_models||"", s.paid_models||"", s.best_for||""].join(" "));
+  const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
+  const tokens = norm(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !["crear","hacer","make","create","para","con","the","for","una","uno","que","como","quiero","necesito","mejor","best"].includes(t));
+  if (!tokens.length) return true;
+  return tokens.every((t) => {
+    const alts = [t, ...(SYN[t] || [])];
+    return alts.some((a) => hay.includes(a) || (a.length >= 4 && words.some((w) => edit1(a, w))));
+  });
+}
+
 function filtered() {
-  const q = state.q.toLowerCase();
+  const q = state.q;
   return state.services.filter((s) => {
     if (state.cat !== "all" && s.category !== state.cat) return false;
     if (state.nocard && s.card_required !== false) return false;
@@ -31,7 +78,7 @@ function filtered() {
     if (state.free === "no" && s.has_free_tier !== false) return false;
     if (state.access !== "all" && (s.access_type || "api") !== state.access) return false;
     if (state.use !== "all" && !(s.use_cases || []).includes(state.use)) return false;
-    if (q && !JSON.stringify(s).toLowerCase().includes(q)) return false;
+    if (!matchesQuery(s, q)) return false;
     return true;
   });
 }
@@ -73,27 +120,9 @@ function render() {
 async function init() {
   const res = await fetch("data/services.json");
   state.services = await res.json();
-  const cats = ["all", ...new Set(state.services.map((s) => s.category))].sort();
-  $("#cats").innerHTML = cats.map((c) =>
-    `<button class="chip ${c === "all" ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  $("#cats").addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    state.cat = btn.dataset.cat;
-    document.querySelectorAll("#cats .chip").forEach((el) => el.classList.toggle("active", el === btn));
-    render();
-  });
   const latest = state.services.map((s) => s.verified_at).sort().at(-1);
   const free = state.services.filter((s) => s.has_free_tier !== false).length;
   $("#meta").textContent = `${state.services.length} services · ${free} with a free tier · last verified ${latest} · re-checked daily by a bot`;
-  const uses = [["all","All uses"],["images","🖼 Create images"],["video","🎬 Video"],["music","🎵 Music"],["voice","🎙 Voice"],["code","💻 Code"],["write","✍️ Write"],["chat","💬 Chat"],["research","🔎 Research"],["study","🎓 Study"],["design","🎨 Design"],["agents","🤖 Agents"],["marketing","📣 Marketing"],["productivity","🗂 Productivity"]];
-  $("#uses").innerHTML = uses.map(([v,l]) => `<button class="chip ${v==="all"?"active":""}" data-use="${v}">${l}</button>`).join("");
-  $("#uses").addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip"); if (!btn) return;
-    state.use = btn.dataset.use;
-    document.querySelectorAll("#uses .chip").forEach((el) => el.classList.toggle("active", el === btn));
-    render();
-  });
   $("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("#nocard").addEventListener("change", (e) => { state.nocard = e.target.checked; render(); });
   $("#noexpire").addEventListener("change", (e) => { state.noexpire = e.target.checked; render(); });
