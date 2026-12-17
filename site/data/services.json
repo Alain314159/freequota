@@ -30,7 +30,9 @@
     "benchmark": "Paid flagship Gemini 4 Neon (xhigh): Artificial Analysis Intelligence Index v5 61.5 (result 2026-11-18; board read 2026-12-17); free-tier models are weaker (Gemini 4 Hydrogen 54.1 xhigh, Flash-Lite much lower)",
     "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
     "quality_tier": "frontier",
-    "best_for": "Frontier multimodal reasoning and long-context work; free tier still reaches a strong mid model (Hydrogen)"
+    "best_for": "Frontier multimodal reasoning and long-context work; free tier still reaches a strong mid model (Hydrogen)",
+    "regions": "Available in the 231 countries/territories on Google's official available-regions list, which includes Syria and Venezuela. Cuba, China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea and Myanmar are not on the list.",
+    "regions_source_url": "https://ai.google.dev/gemini-api/docs/available-regions/"
   },
   {
     "id": "groq",
@@ -64,7 +66,9 @@
     "benchmark": "Inference platform (not own model): best free chat model qwen3.8-27b AA Intelligence Index v5 20 (xhigh); AA speed on gpt-oss-120b 455.0 tok/s (AA snapshot 2026-12-02)",
     "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
     "quality_tier": "good",
-    "best_for": "Very fast free inference for small open models; quality ceiling is the small catalogue"
+    "best_for": "Very fast free inference for small open models; quality ceiling is the small catalogue",
+    "regions": "No supported-country list published; services agreement prohibits use in a manner that breaches Export Control Laws, defined to include U.S. Export Administration Regulations, OFAC trade/economic sanctions and ITAR; countries are not named.",
+    "regions_source_url": "https://console.groq.com/docs/legal/services-agreement"
   },
   {
     "id": "cerebras",
@@ -98,7 +102,9 @@
     "benchmark": "Inference platform (not own model): gpt-oss-120b AA v5 4 / Qwen3.8-27B 20; AA speed 1,746.8 tok/s on gpt-oss-120b (2026-12-02), fastest measured; $5 trial credit only",
     "benchmark_source_url": "https://apitokenrouter.com/compare/groq-alternatives",
     "quality_tier": "good",
-    "best_for": "Fastest token generation available; tiny model catalogue"
+    "best_for": "Fastest token generation available; tiny model catalogue",
+    "regions": "No supported-country list published; terms state the service is subject to applicable export-control and trade-sanctions laws including U.S. OFAC sanctions and the EAR, users agree to abide by them, and users confirm they are not a restricted or sanctioned party; countries are not named.",
+    "regions_source_url": "https://cloud.cerebras.ai/terms"
   },
   {
     "id": "openrouter-free",
@@ -132,7 +138,9 @@
     "benchmark": "Router (not own model): Muse Ember 1.1 AA v5 41 was free until 2026-12-15 and drew 22.4T tokens in week ending 2026-12-16 (OpenRouter usage = popularity, not quality); current top free listings (Nemotron 3 Ultra etc.) are unrated on AA",
     "benchmark_source_url": "https://www.ultragamerz.com/data/openrouter-usage/",
     "quality_tier": "strong",
-    "best_for": "One API for rotating free models; lineup and quality change without notice"
+    "best_for": "One API for rotating free models; lineup and quality change without notice",
+    "regions": "No supported-country list published; terms state certain model providers do not authorize users located in certain countries or regions to access their models (Restricted Models), such models may not be accessed through OpenRouter, and using VPNs/proxies or circumventing safeguards to reach them is prohibited; countries are not named.",
+    "regions_source_url": "https://openrouter.ai/terms"
   },
   {
     "id": "mistral-la-plateforme",
@@ -165,7 +173,9 @@
     "benchmark": "Paid flagship Mistral Large 4: AA Intelligence Index v5 26 (read 2026-12-14/17); no free API tier, so this is not a free-model score",
     "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
     "quality_tier": "good",
-    "best_for": "Open-weight European models and EU-language work at low token prices, not frontier reasoning"
+    "best_for": "Open-weight European models and EU-language work at low token prices, not frontier reasoning",
+    "regions": "No supported-country list published; commercial terms require that neither the customer nor its personnel be located in or organized under the laws of any country/region subject to comprehensive sanctions or embargoes by the EU, United States or Singapore, naming Cuba, Iran, North Korea, Syria, and the Crimea, Donetsk and Luhansk regions of Ukraine.",
+    "regions_source_url": "https://legal.mistral.ai/terms/commercial-terms-of-service"
   },
   {
     "id": "cohere",
@@ -199,7 +209,9 @@
     "benchmark": "Command A+ (command-a-plus-05-2026, May 2026): AA Intelligence Index 37 at launch (pre-v5 index, NOT comparable with Dec 2026 v5 scores); vendor-reported tau2-Bench Telecom 85%, MMMU-Pro 63%",
     "benchmark_source_url": "https://cohere.com/blog/command-a-plus",
     "quality_tier": "good",
-    "best_for": "Enterprise RAG/agents, retrieval and 48-language work deployable privately; trial key is for testing"
+    "best_for": "Enterprise RAG/agents, retrieval and 48-language work deployable privately; trial key is for testing",
+    "regions": "API SaaS terms bar accessing or using the services from Restricted Locations: Belarus, China (including Hong Kong and Macau), Cuba, Iran, North Korea, Russia and Syria, or other locations Cohere advises are Restricted Locations; no supported-country list is published.",
+    "regions_source_url": "https://cohere.com/saas-agreement"
   },
   {
     "id": "hugging-face-inference",
@@ -229,7 +241,9 @@
     "decision_notes": "No free inference credits for free accounts; PRO includes only $2/month, so go direct to providers for free tiers.",
     "free_models": "None (no free tier)",
     "paid_models": "200+ models via partner providers (e.g. gpt-oss, DeepSeek, GLM, Kimi, FLUX)",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "regions": "No supported-country list published; Hugging Face terms (which cover Inference Providers) state services may be subject to U.S. and other applicable export-control and sanctions laws and may only be accessed/used in compliance with them; countries are not named.",
+    "regions_source_url": "https://huggingface.co/terms-of-service"
   },
   {
     "id": "together-ai",
@@ -263,7 +277,9 @@
     "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47); AA speed 284.4 tok/s on DeepSeek V4.1 Flash 1017 and 117.6 tok/s on gpt-oss-120b (AA data Nov-Dec 2026); no free tier",
     "benchmark_source_url": "https://www.together.ai/models/kimi-k3-1-pro",
     "quality_tier": "strong",
-    "best_for": "Broad open-model catalogue plus fine-tuning; pay from first credit purchase"
+    "best_for": "Broad open-model catalogue plus fine-tuning; pay from first credit purchase",
+    "regions": "No supported-country list published; terms prohibit using the services in violation of applicable law, including any export law; countries are not named.",
+    "regions_source_url": "https://www.together.ai/terms-of-service"
   },
   {
     "id": "fireworks-ai",
@@ -297,7 +313,9 @@
     "benchmark": "Inference platform (not own model): serves Kimi K3.1 Pro (AA v5 47, incl. half-price Spot tier); AA speed 242.6 tok/s on DeepSeek V4.1 Flash 1017 (2026-11-18); ~$1 starter credit only",
     "benchmark_source_url": "https://novita.ai/compare/best-fastest-llm-api",
     "quality_tier": "strong",
-    "best_for": "Fast serverless open models with Spot discounts for retry-tolerant workloads"
+    "best_for": "Fast serverless open models with Spot discounts for retry-tolerant workloads",
+    "regions": "No supported-country list published; terms require users not to be located in, a national or resident of, or a segment of the government of any country/territory under U.S. trade or economic sanctions or embargoes, or designated by the U.S. Government as terrorist-supporting; countries are not named.",
+    "regions_source_url": "https://fireworks.ai/terms-of-service"
   },
   {
     "id": "sambanova-cloud",
@@ -365,7 +383,9 @@
     "benchmark": "Inference platform (not own model): free prototyping catalogue incl. Kimi K3.1 Pro (AA v5 47), GLM-5.3-Flash (28), Step 5 Preview (Step 5 AA 40) as checked 2026-12-10; no AA speed figure found for NIM endpoints",
     "benchmark_source_url": "https://github.com/peter123023/awesome-free-llm-api/blob/HEAD/README.en.md",
     "quality_tier": "strong",
-    "best_for": "Free prototyping of top open models at 40 RPM; evaluation-only, catalogue rotates"
+    "best_for": "Free prototyping of top open models at 40 RPM; evaluation-only, catalogue rotates",
+    "regions": "No general supported-country list verified; NVIDIA's official phone-OTP unsupported-countries config lists Afghanistan, Bangladesh, Belarus, Cuba, Iran, Kazakhstan, Kyrgyzstan, North Korea, Pakistan, Russia, Syria, Tajikistan, Tanzania and Uzbekistan, which affects OTP verification rather than stating a general NIM country ban.",
+    "regions_source_url": "https://build.nvidia.com/api/runtime/config/otp-unsupported-countries.yaml"
   },
   {
     "id": "github-models",
@@ -483,7 +503,9 @@
     "benchmark": "Independent OpenBenchmarks web-search board, last measured 2 Dec 2026: 99.0% factual-lookup accuracy (300 questions) at 3.07 s median in advanced mode; 91.7% at 1.60 s in basic mode",
     "benchmark_source_url": "https://openbenchmarks.com/web-search",
     "quality_tier": "good",
-    "best_for": "Agents that want extracted page text and a written answer in one request; weaker on multi-hop questions in other open tests."
+    "best_for": "Agents that want extracted page text and a written answer in one request; weaker on multi-hop questions in other open tests.",
+    "regions": "Access must not be provided to users in embargoed nations, including Cuba, Iran, North Korea, Syria, Crimea, Luhansk, Donetsk, Russia and Lebanon.",
+    "regions_source_url": "https://www.tavily.com/terms"
   },
   {
     "id": "brave-search-api",
@@ -541,7 +563,9 @@
     "benchmark": "Artificial Analysis Speech Arena (TTS): 1345±14 Elo, rank 2 (Eleven v4 Turbo, Sep 2026 model), data 2026-12-17; also AA-WER v2.2 STT 1.95% (Scribe v3, Dec 2026, independent); free plan is 10k credits/month, benchmark models are paid-API priced",
     "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
     "quality_tier": "frontier",
-    "best_for": "Most natural voiceover/voice cloning plus top-ranked transcription in one platform."
+    "best_for": "Most natural voiceover/voice cloning plus top-ranked transcription in one platform.",
+    "regions": "Access is restricted from Belarus, Cuba, Iran, North Korea, Russia, Syria, Crimea and the Donetsk and Luhansk oblasts of Ukraine, and may also be unavailable in other unsupported regions.",
+    "regions_source_url": "https://elevenlabs.docs.buildwithfern.com/docs/help-center/legal/do-you-restrict-access-to-the-service-and-platform-for-any-specific-countries"
   },
   {
     "id": "deepgram",
@@ -569,7 +593,9 @@
     "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 5.18% WER (Nova-3), Dec 2026; $200 one-time free credit covers this model",
     "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
     "quality_tier": "good",
-    "best_for": "Lowest-latency streaming transcription for voice agents, trading some accuracy for speed."
+    "best_for": "Lowest-latency streaming transcription for voice agents, trading some accuracy for speed.",
+    "regions": "No supported-country list published; terms require compliance with export and sanctions laws and state users must not be nationals or residents of a country or territory under U.S. trade and economic sanctions or embargoes.",
+    "regions_source_url": "https://deepgram.com/terms"
   },
   {
     "id": "assemblyai",
@@ -597,7 +623,9 @@
     "benchmark": "Artificial Analysis AA-WER v2.2 (independent STT): 2.51% WER, rank 7 (AssemblyAI-STT-3.7), Dec 2026; $50 one-time free credits",
     "benchmark_source_url": "https://theairankings.com/best-ai-for-transcription/",
     "quality_tier": "strong",
-    "best_for": "All-round transcription API with diarization and speech-understanding extras in one call."
+    "best_for": "All-round transcription API with diarization and speech-understanding extras in one call.",
+    "regions": "No supported-country list published; terms bar exporting, re-exporting, releasing or making the services accessible from any jurisdiction or country where that is prohibited by law, rule or regulation.",
+    "regions_source_url": "https://www.assemblyai.com/legal/terms-of-service"
   },
   {
     "id": "replicate",
@@ -624,7 +652,9 @@
     "free_models": "Select Try-for-Free models (e.g. Imagen 4, FLUX 1.1 Pro), limited runs",
     "paid_models": "FLUX Schnell / Dev / 1.1 Pro / FLUX.2 Pro; Ideogram v3; Recraft v3; Wan video; Nano Banana / GPT Image; Community models",
     "trains_on_data_free": null,
-    "watermark_free": null
+    "watermark_free": null,
+    "regions": "No supported-country list published; terms bar exporting/re-exporting the services to any country under a U.S. embargo or designated by the U.S. Government as terrorist-supporting, and users confirm they are not located in such a country; countries are not named.",
+    "regions_source_url": "https://replicate.com/terms"
   },
   {
     "id": "cloudinary",
@@ -700,7 +730,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "The Starter plan supports only AWS us-east-1 (Virginia); paid plans add regions on AWS, Google Cloud and Azure, and a serverless index's cloud and region cannot be changed after creation.",
+    "regions_source_url": "https://docs.pinecone.io/guides/indexes/index-configuration"
   },
   {
     "id": "qdrant-cloud",
@@ -743,7 +775,9 @@
     "benchmark": "Vendor-reported: most search queries take 1-20 ms; platform cited at 50,000 searches/sec (Algolia official blog, no run date/method published)",
     "benchmark_source_url": "https://www.algolia.com/blog/algolia/10-stats-that-show-why-algolia-is-the-leader-in-search",
     "quality_tier": "strong",
-    "best_for": "Instant search-as-you-type over your own catalog/content, typo-tolerant out of the box."
+    "best_for": "Instant search-as-you-type over your own catalog/content, typo-tolerant out of the box.",
+    "regions": "Classic infrastructure clusters are listed in 16 regions across North and South America, Europe, the Middle East, Asia-Pacific and South Africa; free and pay-as-you-go plans have greater hosting-region restrictions.",
+    "regions_source_url": "https://support.algolia.com/hc/en-us/articles/4406981912977-Where-are-classic-clusters-and-servers-located"
   },
   {
     "id": "typesense-cloud",
@@ -786,7 +820,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Workers run by default in the data centre closest to where the request was received; placement can target a specific backend or cloud region.",
+    "regions_source_url": "https://developers.cloudflare.com/workers/configuration/placement/?cf_page=zh-tw%2Fforrester-wave-edge-development-2023%2F"
   },
   {
     "id": "cloudflare-pages",
@@ -858,7 +894,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Vercel Blob stores can be created in any of 19 Vercel regions.",
+    "regions_source_url": "https://vercel.com/changelog/vercel-blob-now-available-in-all-vercel-regions"
   },
   {
     "id": "netlify",
@@ -876,7 +914,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Functions regions: Ohio, Northern Virginia, Oregon, Northern California, Canada Central, Ireland, Frankfurt, London, São Paulo, Tokyo, Singapore and Sydney; Paris and Milan are available through support-assisted configuration.",
+    "regions_source_url": "https://docs.netlify.com/build/functions/configuration/"
   },
   {
     "id": "render",
@@ -894,7 +934,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Deployment regions: Oregon, Ohio and Virginia (US), Frankfurt (Germany) and Singapore; an existing service or database region cannot currently be changed.",
+    "regions_source_url": "https://render.com/docs/regions"
   },
   {
     "id": "railway",
@@ -912,7 +954,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Four deployment regions: US West (California), US East (Virginia), Europe West (Amsterdam) and Southeast Asia (Singapore).",
+    "regions_source_url": "https://docs.railway.com/deployments/regions"
   },
   {
     "id": "deno-deploy",
@@ -948,7 +992,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Fly.io has announced consolidating from 17 regions to 6 (San Jose, Ashburn, London, Frankfurt, Singapore and Tokyo) during January–March 2027.",
+    "regions_source_url": "https://fly.io/changelog/2027-region-consolidation/"
   },
   {
     "id": "oracle-cloud-always-free",
@@ -966,7 +1012,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Always Free resources must be created in the tenancy's home region, which is selected during signup.",
+    "regions_source_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm?Highlight=always+free"
   },
   {
     "id": "convex",
@@ -1020,7 +1068,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Project regions span Asia-Pacific, Canada, Europe, South America and the US (18 regions listed in the CLI docs).",
+    "regions_source_url": "https://supabase.com/docs/reference-beta/cli/projects-create"
   },
   {
     "id": "neon",
@@ -1092,7 +1142,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "On AWS, Atlas supports all regions other than some regions in China and US GovCloud; not every region supports free or Flex clusters.",
+    "regions_source_url": "https://www.mongodb.com/docs/atlas/reference/amazon-aws/"
   },
   {
     "id": "firebase",
@@ -1110,7 +1162,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Locations vary by product; for example, Realtime Database offers Iowa (us-central1), Belgium (europe-west1) and Singapore (asia-southeast1).",
+    "regions_source_url": "https://firebase.google.com/docs/database/locations"
   },
   {
     "id": "resend",
@@ -1200,7 +1254,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "GitHub cloud services, free and paid, are generally available to developers in Cuba and, under an OFAC licence, in Iran; blocked parties and certain government officials may be restricted.",
+    "regions_source_url": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls"
   },
   {
     "id": "gitlab-ci",
@@ -1488,7 +1544,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Enterprise localized file hosting (data residency) is offered in the US, EU, Australia, India, Brazil, Japan and Canada; this is not a general user-country list.",
+    "regions_source_url": "https://help.figma.com/hc/en-us/articles/15643274574871-Enable-localized-file-hosting"
   },
   {
     "card_required": false,
@@ -1524,7 +1582,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Enterprise Scale data residency: United States by default, Europe and Australia; an organization cannot span multiple data regions.",
+    "regions_source_url": "https://support.airtable.com/articles/3345708696-data-residency-at-airtable"
   },
   {
     "card_required": null,
@@ -1560,7 +1620,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Users must not be based in comprehensively embargoed or sanctioned jurisdictions, including Cuba, Iran, North Korea, Syria, Russia and the Crimea, Zaporizhzhia, Kherson, Donetsk and Luhansk regions.",
+    "regions_source_url": "https://mailchimp.com/legal/terms/?amp=&c6321869_page=7&c7649284_page=2"
   },
   {
     "card_required": false,
@@ -1758,7 +1820,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Published apps are hosted in the United States; Enterprise customers can contact sales to request European Union hosting instead.",
+    "regions_source_url": "https://docs.replit.com/learn/projects-and-artifacts/replit-deployments"
   },
   {
     "card_required": null,
@@ -1983,7 +2047,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Paddle works with software businesses anywhere except unsupported countries (including Cuba, Iran, North Korea, Russia, Syria and Venezuela) under sanctions, banking-partner and anti-money-laundering rules; purchases from unsupported regions are also blocked.",
+    "regions_source_url": "https://www.paddle.com/help/legal/sanctions/which-countries-are-supported-by-paddle"
   },
   {
     "card_required": false,
@@ -2185,7 +2251,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Data-processing regions: United States (US1), Ireland (IE1) and Australia (AU1); edge locations are separate from these regions.",
+    "regions_source_url": "https://www.twilio.com/docs/global-infrastructure"
   },
   {
     "card_required": null,
@@ -2213,7 +2281,9 @@
     "benchmark": "Artificial Analysis Speech Arena (TTS): 1296±12 Elo, rank 7 (Sonic 3.6, Aug 2026 model), data 2026-12-17; free plan 20k credits/month, no commercial licence",
     "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
     "quality_tier": "strong",
-    "best_for": "Real-time voice agents needing very low time-to-first-audio with near-frontier voice quality."
+    "best_for": "Real-time voice agents needing very low time-to-first-audio with near-frontier voice quality.",
+    "regions": "Terms state users must be 18 or older and reside in the United States or any of its territories, or meet the legal-age requirement of their place of residence; no other country list is published there.",
+    "regions_source_url": "https://www.cartesia.ai/legal/terms"
   },
   {
     "id": "backblaze-b2",
@@ -2287,7 +2357,9 @@
     "use_cases": [
       "translate"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "DeepL publishes a list of locations where paid plans are available for purchase and reserves the right to restrict services in territories where activity may violate sanctions, export controls or other regulatory requirements; regional API endpoints (EU default, US and Japan) concern data processing, not user-country availability.",
+    "regions_source_url": "https://www.deepl.com/it/blog/20190801"
   },
   {
     "card_required": null,
@@ -2381,7 +2453,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Make's master services agreement bars exporting or transferring services to prohibited countries, persons or entities, or permitting access or use in or from a U.S.-embargoed country or region, and allows blocking access by anyone subject to applicable sanctions or embargoes; no country list is published there.",
+    "regions_source_url": "https://www.make.com/master-service-agreement.pdf"
   },
   {
     "card_required": false,
@@ -2399,7 +2473,9 @@
     "access_type": "api",
     "paid_from": null,
     "use_cases": [],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Zapier states that, due to U.S. sanctions, it no longer provides services in sanctioned countries from 12 September 2024, listing Russia, Belarus, Iran, North Korea, Syria, Cuba and the Crimea region.",
+    "regions_source_url": "https://zapier.com/l/us-sanctions"
   },
   {
     "access_type": "api",
@@ -2432,7 +2508,9 @@
     "benchmark": "Paid flagship GPT-6.3 Astra (max): AA Intelligence Index v5 64.0 (2026-12-11) and LMArena Text 1549 (2026-12-15); no free API tier (cheapest GPT-6 Luna scores 28)",
     "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
     "quality_tier": "frontier",
-    "best_for": "Hardest coding/agent tasks and general frontier work via API"
+    "best_for": "Hardest coding/agent tasks and general frontier work via API",
+    "regions": "Available only in the countries and territories on OpenAI's official supported list (shared with ChatGPT); if a country is not listed, the API is not available there and access may result in the account being blocked or suspended. Cuba, mainland China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria and Venezuela are not on the list; Ukraine is listed with certain exceptions.",
+    "regions_source_url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
   },
   {
     "access_type": "api",
@@ -2465,7 +2543,9 @@
     "benchmark": "Paid flagship Claude Fable 5.2 (max): AA Intelligence Index v5 64.8, #1 (result 2026-11-09, board 2026-12-17); Claude Opus 5.5 59.1, Sonnet 5.5 54.7; no free API tier",
     "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
     "quality_tier": "frontier",
-    "best_for": "Long-horizon agents and coding; Fable leads AA Agent Arena, Opus leads WebDev boards"
+    "best_for": "Long-horizon agents and coding; Fable leads AA Agent Arena, Opus leads WebDev boards",
+    "regions": "Available only in the 185 countries/regions on Anthropic's Supported Regions list, which also covers the API/developer platform and Claude via cloud platforms/resellers; any unlisted country/region is unsupported, including for people physically there and entities incorporated, headquartered or majority-owned/controlled there. Cuba, China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria, Venezuela, Afghanistan, Yemen and Myanmar are not listed; Ukraine is listed except Crimea, Donetsk, Kherson, Luhansk and Zaporizhzhia.",
+    "regions_source_url": "https://www.anthropic.com/legal/archive/ec08a1e7-a194-462d-9159-4ee41c553a28"
   },
   {
     "access_type": "api",
@@ -2497,7 +2577,9 @@
     "benchmark": "Paid Grok 4.7 (high/xhigh): AA Intelligence Index v5 35.0-35.4 (2026-12-12), LMArena Text 1442 (#101, 2026-12-15); no free API tier",
     "benchmark_source_url": "https://modelcap.ai/model/x-ai-grok-4-7",
     "quality_tier": "good",
-    "best_for": "X-integrated chat and web-dev generation; well behind GPT/Claude/Gemini flagships on AA/LMArena despite flagship pricing"
+    "best_for": "X-integrated chat and web-dev generation; well behind GPT/Claude/Gemini flagships on AA/LMArena despite flagship pricing",
+    "regions": "No supported-country list published; enterprise/API terms require customers not to be organized, resident or located in, or an agency/instrumentality of the government of, any country/territory that is the target of comprehensive U.S. sanctions or embargoes; countries are not named.",
+    "regions_source_url": "https://spacexsi.com/legal/terms-of-service-enterprise"
   },
   {
     "access_type": "both",
@@ -2531,7 +2613,9 @@
     "benchmark": "Sonar Pro (paid, search-grounded): AA GPQA Diamond 57.8% and HLE 6.6% (AA run, data 2026-12-16), LMArena Search 1130 Elo; vendor-reported SimpleQA F-score 0.858 vs Sonar 0.773. Intelligence scores do not measure search groundedness",
     "benchmark_source_url": "https://llmbenchmark.ai/models/perplexity-sonar-pro",
     "quality_tier": "basic",
-    "best_for": "Cited, search-grounded answers via API, not standalone reasoning or coding"
+    "best_for": "Cited, search-grounded answers via API, not standalone reasoning or coding",
+    "regions": "No supported-country list published; API terms bar exporting/re-exporting the services into any U.S. embargoed country or U.S.-designated terrorist-supporting country, and users represent they are not located in such a country; countries are not named.",
+    "regions_source_url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service"
   },
   {
     "access_type": "api",
@@ -2563,7 +2647,9 @@
     "benchmark": "Paid API DeepSeek V4.1 Flash 1214 (max): AA Intelligence Index v5 41 (Dec 2026); V4 Pro 0813 only 23 on same index; no free API tier",
     "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/artificial-analysis-intelligence-index/",
     "quality_tier": "strong",
-    "best_for": "Cheap high-volume coding/agents; most-used model family on OpenRouter in Dec 2026 (popularity, not quality)"
+    "best_for": "Cheap high-volume coding/agents; most-used model family on OpenRouter in Dec 2026 (popularity, not quality)",
+    "regions": "No supported-country list published; Open Platform terms state there is no warranty the services are or will remain available in certain jurisdictions and features may vary by jurisdiction, and the services may not be used in or for the benefit of, or exported/re-exported/transferred to or within, any country subject to comprehensive sanctions; countries are not named.",
+    "regions_source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html"
   },
   {
     "access_type": "api",
@@ -2596,7 +2682,9 @@
     "benchmark": "Flagship Qwen4 Max: AA Intelligence Index v5 42.8-43 (2026-11-16); free quota is per eligible model (1M tokens, Singapore), so check whether Max itself is quota-eligible before assuming free access to this score",
     "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
     "quality_tier": "strong",
-    "best_for": "Strong multilingual/coding model with per-model free token quotas on Model Studio"
+    "best_for": "Strong multilingual/coding model with per-model free token quotas on Model Studio",
+    "regions": "Free quota is a service-region limit, not a user-country list: only models in the Singapore service region are entitled to free quotas (other service regions have no free quota), valid for 90 days from activation/model release/approval, whichever is later.",
+    "regions_source_url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota"
   },
   {
     "access_type": "api",
@@ -2661,7 +2749,9 @@
     "benchmark": "Paid Kimi K3.1 Pro: AA Intelligence Index v5 46.5-47 (2026-10-23), highest-scoring open-weight model in Dec 2026 tables; LMArena Text ~1484 (max); no free API tier",
     "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
     "quality_tier": "strong",
-    "best_for": "Best open-weight quality for coding agents and 1M-context work"
+    "best_for": "Best open-weight quality for coding agents and 1M-context work",
+    "regions": "No supported-country list published; API terms state users should not be the subject of trade restrictions, sanctions, or other legal or regulatory restrictions imposed by any country, international organization or region; countries are not named.",
+    "regions_source_url": "https://platform.kimi.ai/docs/agreement/modeluse"
   },
   {
     "access_type": "api",
@@ -2693,7 +2783,9 @@
     "benchmark": "Paid MiniMax M4 (max): AA Intelligence Index v5 46.7 (2026-12-12), LMArena Text 1458 (#74, 2026-12-15); no free text tier (cheaper M3.1-Flash is a different, weaker model)",
     "benchmark_source_url": "https://modelcap.ai/model/minimax-minimax-m4",
     "quality_tier": "strong",
-    "best_for": "Near-Kimi quality at lower token prices for agents/coding"
+    "best_for": "Near-Kimi quality at lower token prices for agents/coding",
+    "regions": "No supported-country list published; the Open Platform terms require compliance with applicable export-control and economic-sanctions laws, including UN, Singapore, U.S. and EU sanctions.",
+    "regions_source_url": "https://platform.minimax.io/protocol/terms-of-service"
   },
   {
     "access_type": "api",
@@ -2863,7 +2955,9 @@
     "benchmark": "Inference/app platform (not own model): catalogue lists GPT-6.3 Astra (AA v5 64, anonymized routing) and Kimi K3.1 Pro (47) plus uncensored builds (checked 2026-12-17); OpenRouter speed 160 tok/s on DeepSeek V4.1 Flash 1017; API has no free tier",
     "benchmark_source_url": "https://docs.venice.ai/models/text",
     "quality_tier": "frontier",
-    "best_for": "Private/uncensored model access incl. frontier models via credits"
+    "best_for": "Private/uncensored model access incl. frontier models via credits",
+    "regions": "No supported-country list published; terms state access to the service from countries or territories, or by individuals, where such access is illegal is prohibited; countries are not named.",
+    "regions_source_url": "https://venice.ai/legal/tos"
   },
   {
     "access_type": "api",
@@ -2997,7 +3091,9 @@
     "benchmark": "Jamba Large 1.6/1.7: AA GPQA Diamond 38.7-39%, HLE 3.6%, MMLU-Pro 49.8% (Vals AI; AA data read Dec 2026); vendor Jamba 1.5 Large MMLU 81.2/MMLU-Pro 53.5 (2024). $10 trial credit only",
     "benchmark_source_url": "https://artificialanalysis.ai/models/jamba-1-6-large",
     "quality_tier": "basic",
-    "best_for": "Long-context (256K) document work on trial credit; far behind 2026 frontier on reasoning/coding"
+    "best_for": "Long-context (256K) document work on trial credit; far behind 2026 frontier on reasoning/coding",
+    "regions": "No supported-country list published; terms require users to represent they are not located in, and will not use the services in or for the benefit of, any embargoed or sanctioned country or restricted party, and to comply with applicable export-control and sanctions laws; countries are not named.",
+    "regions_source_url": "https://www.ai21.com/terms-policies/terms-of-use/"
   },
   {
     "access_type": "api",
@@ -3090,7 +3186,9 @@
     "free_models": "Browser image tools (background remover, upscaler, extender, resizer); FLUX 3 Klein generator; Trial daily images/videos for new fal Agent signups (first 7 days)",
     "paid_models": "FLUX 3 Image / Klein; Nano Banana family; Seedream; GPT Image; Kling / Veo video; 1,000+ image, video and audio models",
     "trains_on_data_free": null,
-    "watermark_free": false
+    "watermark_free": false,
+    "regions": "No supported-country list published; the acceptable use policy bars use by anyone located in a country, territory or region targeted by comprehensive sanctions administered by U.S., EU, UK or other applicable authorities.",
+    "regions_source_url": "https://fal.ai/legal/acceptable-use-policy"
   },
   {
     "access_type": "app",
@@ -3120,7 +3218,9 @@
     "benchmark": "Artificial Analysis text-to-video: 911±14 Elo, rank 39 (Runway Gen-4.5 720p, silent board), snapshot 2026-12-17; LMArena 1224 rank 31 (2026-12-16); free plan is 125 one-time credits",
     "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
     "quality_tier": "good",
-    "best_for": "Editing/controlling real footage and pro video workflows rather than top blind-vote generation quality."
+    "best_for": "Editing/controlling real footage and pro video workflows rather than top blind-vote generation quality.",
+    "regions": "No supported-country list published; terms bar exporting or re-exporting the services into U.S.-embargoed countries and require users not to be located in a country subject to a U.S. government embargo.",
+    "regions_source_url": "https://runway.com/terms-of-use"
   },
   {
     "access_type": "app",
@@ -3148,7 +3248,9 @@
     "benchmark": "Artificial Analysis image-to-video: 815±16 Elo, rank 50 (Ray 3.2), snapshot 2026-12-17; LMArena text-to-video Ray3 1207 rank 35; no free tier",
     "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
     "quality_tier": "basic",
-    "best_for": "HDR/EXR-oriented generated video for post-production pipelines, at paid-plan prices."
+    "best_for": "HDR/EXR-oriented generated video for post-production pipelines, at paid-plan prices.",
+    "regions": "No supported-country list published; terms prohibit access where illegal and require users not to be located in, or a national of, a country subject to a U.S. government embargo.",
+    "regions_source_url": "https://lumalabs.ai/legal/terms-of-service"
   },
   {
     "access_type": "app",
@@ -3177,7 +3279,9 @@
     "benchmark": "Artificial Analysis text-to-video: 1095±13 Elo, rank 18 (Pika H3 Flex), snapshot 2026-12-17; free account has 0 monthly credits, generation requires purchased credits",
     "benchmark_source_url": "https://videotoshortsconverter.com/leaderboard",
     "quality_tier": "strong",
-    "best_for": "Cheap, playful social clips and creative effects (Pikaffects-style transformations)."
+    "best_for": "Cheap, playful social clips and creative effects (Pikaffects-style transformations).",
+    "regions": "No supported-country list published; terms bar access or use by anyone located in a country subject to U.S. sanctions.",
+    "regions_source_url": "https://pika.art/terms-of-service"
   },
   {
     "access_type": "app",
@@ -3230,7 +3334,9 @@
     "decision_notes": "Free is one-time welcome credits, no monthly refill; commercial rights are stated for watermark-free paid downloads, not for watermarked free output.",
     "free_models": "Hailuo-series models",
     "paid_models": "MiniMax H3; Veo 3.1; Sora 2",
-    "watermark_free": true
+    "watermark_free": true,
+    "regions": "Terms make no representation that the services are accessible or appropriate in all jurisdictions, note access may be unlawful in specific countries, and place local-law compliance on users outside Singapore; no country list is published there.",
+    "regions_source_url": "https://hailuoai.video/doc/terms-of-service.html"
   },
   {
     "access_type": "app",
@@ -3259,7 +3365,9 @@
     "benchmark": "Artificial Analysis AA-Music v1.1 (blind panel): vocals 1144 Elo and instrumental 1148 Elo, rank 1 instrumental (Suno v6), read 2026-11-06; free plan uses free models only, so v6 quality is effectively paid-plan",
     "benchmark_source_url": "https://ai.vi.ki/best-ai-music-generator/history/3",
     "quality_tier": "frontier",
-    "best_for": "Full songs with vocals/lyrics from a prompt, with paid downloads and commercial rights."
+    "best_for": "Full songs with vocals/lyrics from a prompt, with paid downloads and commercial rights.",
+    "regions": "No supported-country list published; terms prohibit circumventing geographic restrictions, including through a VPN, and do not guarantee the mobile app is available in any particular location.",
+    "regions_source_url": "https://suno.com/terms-of-service"
   },
   {
     "access_type": "app",
@@ -3288,7 +3396,9 @@
     "benchmark": "Artificial Analysis Music Arena snapshot 2026-09-02: vocals 967 Elo rank 14/15 and instrumental 954 rank 16/18 (Udio v1.5 Allegro); absent from the current v1.1 boards and downloads are disabled on all tiers",
     "benchmark_source_url": "https://gengrades.com/suno-vs-udio",
     "quality_tier": "basic",
-    "best_for": "Song drafting inside Udio only — no downloads under its licensed-platform transition, well behind Suno in blind tests."
+    "best_for": "Song drafting inside Udio only — no downloads under its licensed-platform transition, well behind Suno in blind tests.",
+    "regions": "No supported-country list published; terms bar exporting or re-exporting the services into U.S.-embargoed countries.",
+    "regions_source_url": "https://www.udio.com/terms-of-service"
   },
   {
     "access_type": "both",
@@ -3373,7 +3483,9 @@
     "benchmark": "Artificial Analysis AA-Image-T2I v2.1: 1186±12 Elo, rank 8 (FLUX 3.1 Image Fast, Dec 2026) and 1183±12 rank 9 (Quality); paid API, some older FLUX weights are self-hostable free",
     "benchmark_source_url": "https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image",
     "quality_tier": "frontier",
-    "best_for": "Photorealistic commercial images via API, with open-weight FLUX variants as a self-hosting fallback."
+    "best_for": "Photorealistic commercial images via API, with open-weight FLUX variants as a self-hosting fallback.",
+    "regions": "No supported-country list published; developer terms require users not to be barred under applicable law, giving as examples appearing on the U.S. Treasury SDN list or being located or organized in a U.S.-sanctioned jurisdiction.",
+    "regions_source_url": "https://bfl.ai/legal/developer-terms-of-service"
   },
   {
     "access_type": "api",
@@ -3553,7 +3665,9 @@
     "benchmark": "Independent meeting test (Sep 2026, 200 utterances/tool): 94% word accuracy and 92% action-item recall — small-sample test, not AA-WER; free plan transcription is conditional on shared/auto-join meetings",
     "benchmark_source_url": "https://nesyona.com/articles/best-ai-meeting-assistants?utm_source=deskdeploy&utm_medium=cross-link&utm_campaign=ai-productivity-tools&utm_content=read-next",
     "quality_tier": "good",
-    "best_for": "Meeting notes with deep CRM/calendar integrations and strong action-item extraction."
+    "best_for": "Meeting notes with deep CRM/calendar integrations and strong action-item extraction.",
+    "regions": "No supported-country list published; terms require users not to be located in, or a resident or national of, any country subject to a U.S. government embargo or other restriction.",
+    "regions_source_url": "https://fireflies.ai/terms-of-service"
   },
   {
     "access_type": "app",
@@ -3581,7 +3695,9 @@
     "benchmark": "DeepSWE v1.1 71.0% (high effort) and Terminal-Bench 4.0 37.6% (xHigh), Grok 4.7, vendor-reported by Cursor/SpaceXAI, 2026-09-21; product renamed Grok Build 2026-11-30, free tier is limited Grok Build agent requests with no third-party models, so paid/frontier-model scores do not describe the free quota",
     "benchmark_source_url": "https://cursor.com/grok",
     "quality_tier": "strong",
-    "best_for": "Daily multi-model editor agent work in the former Cursor IDE, now Grok Build."
+    "best_for": "Daily multi-model editor agent work in the former Cursor IDE, now Grok Build.",
+    "regions": "Terms bar use in or for the benefit of, or export/re-export to, any U.S.-embargoed country or territory; no country list is published there.",
+    "regions_source_url": "https://cursor.com/terms-of-service"
   },
   {
     "access_type": "app",
@@ -3609,7 +3725,9 @@
     "benchmark": "Terminal-Bench 4.1 50.0% and FrontierCode 2.0 41.3%, SWE-2.1 in Devin, vendor-reported by Cognition, 2026-11-24; Windsurf was renamed Devin Desktop 2026-06-02 and the free tier has only a light agent quota with limited models, so this paid-model score may not apply free",
     "benchmark_source_url": "https://aicoreupdates.com/article/swe-2-1-cognition-doubles-its-coding-scores-free-until-dec-8",
     "quality_tier": "strong",
-    "best_for": "Agentic IDE work with Devin Local/Desktop and session-wide context."
+    "best_for": "Agentic IDE work with Devin Local/Desktop and session-wide context.",
+    "regions": "Cognition's acceptable use policy prohibits use where restricted by applicable export control laws, economic sanctions or other trade compliance regulations; no country list is published there.",
+    "regions_source_url": "https://cognition.com/legal/acceptable-use-policy"
   },
   {
     "access_type": "app",
@@ -3637,7 +3755,9 @@
     "benchmark": "Terminal-Bench 4.1 71.2% resolution, Copilot Fusion Max (multi-model router), public Terminal-Bench leaderboard reported by GitHub, 2026-11-17; Fusion Max is paid-tier only and Free gets Fusion Standard with no public score, so the free tier is weaker/unmeasured",
     "benchmark_source_url": "https://blog.github.com/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/",
     "quality_tier": "frontier",
-    "best_for": "IDE pair-programming and agent mode inside GitHub/VS Code, with the strongest measured paid configuration."
+    "best_for": "IDE pair-programming and agent mode inside GitHub/VS Code, with the strongest measured paid configuration.",
+    "regions": "GitHub says Copilot may not be sold, exported or re-exported without authorisation to embargoed/Country Group E:1 destinations, listing Cuba, Iran, North Korea, Russia, Belarus, Crimea/Sevastopol and the separatist Donetsk/Luhansk regions; this differs from GitHub cloud services generally, which GitHub says are generally available to developers in Cuba.",
+    "regions_source_url": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls"
   },
   {
     "access_type": "app",
@@ -3711,7 +3831,9 @@
     "benchmark": "SWE-Rebench 61.6% resolved (72.7% pass@5), Junie agent, independent Nebius benchmark quoted by JetBrains, 2026-06-17; model version for the run was not stated and free AI credits are only 3 per 30 days",
     "benchmark_source_url": "https://blog.jetbrains.com/junie/2026/06/junie-coding-agent-out-of-beta",
     "quality_tier": "strong",
-    "best_for": "JetBrains IDE users who want an agent using the IDE debugger, inspections and semantic index."
+    "best_for": "JetBrains IDE users who want an agent using the IDE debugger, inspections and semantic index.",
+    "regions": "JetBrains AI may be used only in locations on its official territory list (which includes the US, UK, EU states, India, Japan, Canada, Australia, Brazil and Mexico); Cuba is not listed.",
+    "regions_source_url": "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/1.0/1.0.pdf"
   },
   {
     "access_type": "both",
@@ -3740,7 +3862,9 @@
     "benchmark": "SWE-bench Verified 66% and SWT-bench Verified 49%, Amazon Q Developer software-development agent (model undisclosed), vendor-reported by AWS, 2025-04-21; no newer public score found and IDE-plugin support ends 2027-04-30",
     "benchmark_source_url": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-q-developer-releases-state-art-agent-feature-development/",
     "quality_tier": "good",
-    "best_for": "AWS-centric feature development, code transformation and test generation in the IDE/CLI."
+    "best_for": "AWS-centric feature development, code transformation and test generation in the IDE/CLI.",
+    "regions": "Availability is stated by AWS Region, not user country: default Regions include US, Asia Pacific, Canada, Europe and South America (São Paulo) Regions, and opt-in Regions such as Cape Town, Hong Kong, Hyderabad, Jakarta, Calgary, Milan, Spain, Zurich, Mexico Central, Bahrain, UAE and Tel Aviv are supported only in the Free tier.",
+    "regions_source_url": "https://docs.aws.eu/amazonq/latest/qdeveloper-ug/regions.html"
   },
   {
     "access_type": "app",
@@ -3767,7 +3891,9 @@
     "benchmark": "SWE-bench Verified 63.8% with a custom agent setup, Gemini 2.5 Pro Experimental, vendor-reported by Google, 2025-03-25; the free Jules plan is listed with Gemini 2.5 Pro while paid Google AI plans unlock later model variants",
     "benchmark_source_url": "https://9to5google.com/2025/03/25/gemini-2-5-pro-experimental/",
     "quality_tier": "good",
-    "best_for": "Asynchronous GitHub issue-to-PR tasks on a generous free daily quota."
+    "best_for": "Asynchronous GitHub issue-to-PR tasks on a generous free daily quota.",
+    "regions": "Google announced Jules as available worldwide everywhere the Gemini model is available; no separate Jules country list was found on official pages.",
+    "regions_source_url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/"
   },
   {
     "access_type": "app",
@@ -3795,7 +3921,9 @@
     "benchmark": "93.87% error-free generation on Vercel's internal web-development evaluation, v0-1.5-md, vendor-reported, 2025-06-01; that model family has since been replaced by v0 Mini/Pro/Max with no public correctness benchmark, and this is not SWE-bench",
     "benchmark_source_url": "https://vercel.com/blog/v0-composite-model-family",
     "quality_tier": "good",
-    "best_for": "React/Next.js UI and full-stack prototypes that deploy to Vercel or sync to GitHub."
+    "best_for": "React/Next.js UI and full-stack prototypes that deploy to Vercel or sync to GitHub.",
+    "regions": "Vercel's terms require customers to confirm they are not subject to applicable OFAC sanctions; no country list is published in that statement.",
+    "regions_source_url": "https://vercel.com/changelog/updates-to-legal-terms-june-2026"
   },
   {
     "access_type": "app",
@@ -3825,7 +3953,9 @@
     "benchmark": "DesignArena Builder 1,182 Elo, #13 of 15 hosted builders, model undisclosed, official leaderboard as read 2026-12-16; this measures hosted app-builder design output, not SWE-bench issue resolution",
     "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/designarena-builder/",
     "quality_tier": "basic",
-    "best_for": "Browser-based full-stack app building with a large free token allowance and code export."
+    "best_for": "Browser-based full-stack app building with a large free token allowance and code export.",
+    "regions": "StackBlitz/Bolt terms bar access or use in violation of export control or economic sanctions laws and require users not to be located in, organised under the laws of, or ordinarily resident in a country or region subject to comprehensive sanctions; no country list is published there.",
+    "regions_source_url": "https://stackblitz.com/terms-of-service"
   },
   {
     "access_type": "app",
@@ -3853,7 +3983,9 @@
     "benchmark": "DesignArena Builder 1,243 Elo, #3 of 15 hosted builders, model undisclosed, official leaderboard as read 2026-12-16; this measures hosted app-builder design output, not SWE-bench issue resolution",
     "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/designarena-builder/",
     "quality_tier": "strong",
-    "best_for": "Non-coders building full-stack web apps from prompts with Supabase-style backend provisioning."
+    "best_for": "Non-coders building full-stack web apps from prompts with Supabase-style backend provisioning.",
+    "regions": "Terms bar use by people located or ordinarily resident in, or acting for someone in, a country or territory subject to comprehensive embargoes or sanctions; no general-service country list is published there.",
+    "regions_source_url": "https://lovable.dev/terms"
   },
   {
     "access_type": "both",
@@ -3976,7 +4108,9 @@
     "benchmark": "SWE-bench Verified 78.8%, TRAE agent with Doubao-Seed-Code, official SWE-bench Verified leaderboard submission, 2025-09-28; the current free tier is Auto-mode only with a one-time allowance and SOLO excluded, so this ensemble/model score does not describe free use",
     "benchmark_source_url": "https://www.codesota.com/browse/agentic/swe-bench",
     "quality_tier": "strong",
-    "best_for": "Low-cost agentic IDE work, especially where ByteDance/Seed models are available."
+    "best_for": "Low-cost agentic IDE work, especially where ByteDance/Seed models are available.",
+    "regions": "TRAE says it is currently available only in the countries and regions on its official supported list, which includes parts of Asia, Europe, Oceania, Africa and South America and, in North America, the USA and Mexico.",
+    "regions_source_url": "https://docs.trae.ai/ide/supported-countries-and-regions"
   },
   {
     "access_type": "app",
@@ -4004,7 +4138,9 @@
     "benchmark": "SWE-bench Verified 77.2%, Claude Sonnet 4.5 (the strongest named model on Kiro Free), vendor-reported by Anthropic, 2025-09-29; this is the underlying model score, not a Kiro-harness score, and paid Kiro unlocks newer premium models",
     "benchmark_source_url": "https://decrypt.co/342055/anthropic-claims-best-coding-model-world-claude-sonnet-4-5-tested",
     "quality_tier": "good",
-    "best_for": "Spec-driven development with requirements/design/tasks before code, including Claude Sonnet 4.5 on the free tier."
+    "best_for": "Spec-driven development with requirements/design/tasks before code, including Claude Sonnet 4.5 on the free tier.",
+    "regions": "Model availability can vary by country or region, the free tier is not available in Kiro Enterprise or AWS GovCloud (US), and paid individual plans use an official supported billing-address country/region list.",
+    "regions_source_url": "https://kiro.dev/faq/"
   },
   {
     "access_type": "app",
@@ -4309,7 +4445,9 @@
     "benchmark": "Independent OpenBenchmarks board, 2 Dec 2026: 100.0% factual-lookup accuracy (300 questions) at 280 ms median (type=fast); hard-retrieval task completion tied for top at 77.7-83.0% (type=deep/auto)",
     "benchmark_source_url": "https://openbenchmarks.com/web-search",
     "quality_tier": "frontier",
-    "best_for": "Semantic/neural web search for agents needing fast, accurate retrieval with page contents."
+    "best_for": "Semantic/neural web search for agents needing fast, accurate retrieval with page contents.",
+    "regions": "Exa blocks API access from sanctioned or otherwise restricted countries and regions, including Crimea, Cuba, Iran, North Korea, Russia, Syria, Ukraine and Venezuela.",
+    "regions_source_url": "https://exa.ai/docs/admin/security/overview"
   },
   {
     "access_type": "api",
@@ -4571,7 +4709,9 @@
     "benchmark": "FREE model GPT-6 Luna: AA Intelligence Index v5 28 (read 2026-12-14); paid flagship GPT-6.3 Astra scores 64.0 — free chat is a small model, not the flagship (some help pages still name GPT-5.6 Luna)",
     "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
     "quality_tier": "good",
-    "best_for": "Unlimited everyday free chat; upgrade needed for frontier reasoning/coding"
+    "best_for": "Unlimited everyday free chat; upgrade needed for frontier reasoning/coding",
+    "regions": "Available only in the countries and territories on OpenAI's official supported list (shared with the OpenAI API); access from outside the list may result in the account being blocked or suspended. Cuba, mainland China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria and Venezuela are not on the list; Ukraine is listed with certain exceptions.",
+    "regions_source_url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
   },
   {
     "access_type": "app",
@@ -4602,7 +4742,9 @@
     "benchmark": "FREE models Sonnet/Haiku: Claude Sonnet 5.5 (max) AA Intelligence Index v5 54.7 (2026-09-28), Haiku 5.5 37; paid Fable 5.2 (64.8) and Opus 5.5 (59.1) are not in free plan; tight 5-hour/weekly caps",
     "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
     "quality_tier": "strong",
-    "best_for": "Best free writing/coding quality of the big three, within tight usage caps"
+    "best_for": "Best free writing/coding quality of the big three, within tight usage caps",
+    "regions": "Available only in the 185 countries/regions on Anthropic's Supported Regions list (territories/dependencies of a listed country are also supported); any unlisted country/region is unsupported, including for people physically there and entities incorporated, headquartered or majority-owned/controlled there. Cuba, China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria, Venezuela, Afghanistan, Yemen and Myanmar are not listed; Ukraine is listed except Crimea, Donetsk, Kherson, Luhansk and Zaporizhzhia.",
+    "regions_source_url": "https://www.anthropic.com/legal/archive/ec08a1e7-a194-462d-9159-4ee41c553a28"
   },
   {
     "access_type": "app",
@@ -4634,7 +4776,9 @@
     "benchmark": "FREE app auto-routes (Flash-Lite for most prompts, Gemini 4 Hydrogen for deeper reasoning): Hydrogen (xhigh) AA Intelligence Index v5 54.1 (2026-11-12); paid Neon 61.5/Carbon 60.1; free context 32K",
     "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
     "quality_tier": "strong",
-    "best_for": "Generous free toolbox (Deep Research, images, voice) with strong-but-routed model quality"
+    "best_for": "Generous free toolbox (Deep Research, images, voice) with strong-but-routed model quality",
+    "regions": "Gemini web app is available in over 230 countries and territories (mobile app availability may differ). The official list includes Hong Kong, Macau and Venezuela, and lists mainland China as Workspace only; Cuba, Russia, Belarus, Iran, North Korea and Syria are not on the list.",
+    "regions_source_url": "https://support.google.com/gemini/answer/13575153"
   },
   {
     "access_type": "app",
@@ -4660,7 +4804,9 @@
     "free_models": "Model not named on consumer page; model menu reported",
     "paid_models": "GPT and Claude Opus options in Microsoft 365 plans",
     "ads_free_tier": true,
-    "decision_notes": "Free limits unpublished and free model unnamed; verify in app."
+    "decision_notes": "Free limits unpublished and free model unnamed; verify in app.",
+    "regions": "Available globally in over 170 markets, with exceptions for regions like China (excluding Hong Kong SAR) and embargoed markets, where Copilot is either not available or not supported; the embargoed markets are not named.",
+    "regions_source_url": "http://support.microsoft.com/en-gb/microsoft-365-copilot/supported-languages-for-microsoft-365-copilot"
   },
   {
     "access_type": "app",
@@ -4691,7 +4837,9 @@
     "benchmark": "FREE basic search (3 Pro Searches/day): underlying Sonar Pro AA GPQA Diamond 57.8%, HLE 6.6% (2026-12-16); score measures reasoning, not cited-search quality",
     "benchmark_source_url": "https://llmbenchmark.ai/models/perplexity-sonar-pro",
     "quality_tier": "basic",
-    "best_for": "Quick cited answers and source checking, not deep reasoning"
+    "best_for": "Quick cited answers and source checking, not deep reasoning",
+    "regions": "No supported-country list published; current terms bar exporting/re-exporting the services into any U.S. embargoed country or U.S.-designated terrorist-supporting country (unnamed). Terms effective January 1, 2027 name the sanctioned jurisdictions as Cuba, Iran, North Korea, and the Crimea, Donetsk and Luhansk regions of Ukraine.",
+    "regions_source_url": "https://www.perplexity.ai/hub/legal/terms-of-service"
   },
   {
     "access_type": "app",
@@ -4721,7 +4869,9 @@
     "benchmark": "FREE limited Grok chat (flagship Grok 4.7): AA Intelligence Index v5 35, LMArena Text 1442 (2026-12-15); free request counts unpublished, so effort/limits may be below the scored configuration",
     "benchmark_source_url": "https://modelcap.ai/model/x-ai-grok-4-7",
     "quality_tier": "good",
-    "best_for": "X-native, real-time-flavoured chat; mid-tier benchmark quality"
+    "best_for": "X-native, real-time-flavoured chat; mid-tier benchmark quality",
+    "regions": "No supported-country list published; consumer terms require users not to be located in, a national or resident of, or a segment of the government of any country/territory under U.S. trade or economic sanctions or embargoes, or designated by the U.S. Government as terrorist-supporting; countries are not named.",
+    "regions_source_url": "https://spacexsi.com/legal/terms-of-service"
   },
   {
     "access_type": "app",
@@ -4752,7 +4902,9 @@
     "benchmark": "FREE chat DeepSeek V4.1 Flash 1214: AA Intelligence Index v5 41 (Dec 2026); no consumer paid plan found, so free app is close to the API model (effort settings may differ)",
     "benchmark_source_url": "https://www.benchmarkalmanac.com/benchmarks/artificial-analysis-intelligence-index/",
     "quality_tier": "strong",
-    "best_for": "Strong free coding/reasoning chat with no published message cap"
+    "best_for": "Strong free coding/reasoning chat with no published message cap",
+    "regions": "No supported-country list published; terms state there is no warranty the services are or will remain available in certain jurisdictions and features may vary by jurisdiction, and the services may not be used in or for the benefit of, or exported/re-exported/transferred to or within, any country subject to comprehensive sanctions; countries are not named.",
+    "regions_source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
   },
   {
     "access_type": "app",
@@ -4782,7 +4934,9 @@
     "benchmark": "FREE Kimi (limited agent credits): Kimi K3.1 Pro AA Intelligence Index v5 46.5-47 (2026-10-23), LMArena Text ~1484; free caps mean sustained max-effort use needs paid plan",
     "benchmark_source_url": "https://www.masterthemesh.com/solo/blog/ai-models-december-2026/",
     "quality_tier": "strong",
-    "best_for": "Strongest free-app model quality for long documents and coding, within free limits"
+    "best_for": "Strongest free-app model quality for long documents and coding, within free limits",
+    "regions": "Split service by region: the kimi.com terms apply to users located within mainland China, and users located outside mainland China are directed to kimi.ai under separate terms; no supported-country list is published in the mainland terms.",
+    "regions_source_url": "https://www.kimi.com/user/agreement/modeluse?version=v2"
   },
   {
     "access_type": "app",
@@ -4811,7 +4965,9 @@
     "benchmark": "Flagship Qwen4 Max AA Intelligence Index v5 42.8-43 (2026-11-16); Qwen Chat is free with no published cap, but the exact free model/effort is not officially specified, so treat 43 as an upper bound",
     "benchmark_source_url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5",
     "quality_tier": "strong",
-    "best_for": "Free multilingual chat and coding; verify which Qwen model answers before relying on flagship quality"
+    "best_for": "Free multilingual chat and coding; verify which Qwen model answers before relying on flagship quality",
+    "regions": "No supported-country list published; terms state availability is not guaranteed in any particular jurisdiction and functions/features may vary among jurisdictions, and bar using the service, or providing benefits from it, in any country/region subject to comprehensive sanctions or embargoes under applicable trade control laws; countries are not named.",
+    "regions_source_url": "https://qwen.ai/termsservice"
   },
   {
     "access_type": "app",
@@ -4842,7 +4998,9 @@
     "benchmark": "Multi-model app (not own model): catalogue includes GPT-6 Astra (AA v5 56.9 max), Claude Opus 5.5 (59.1), Grok 4.7 (35) as of Nov-Dec 2026; free daily points limit how much frontier-model use you actually get",
     "benchmark_source_url": "https://ai.vi.ki/pages",
     "quality_tier": "frontier",
-    "best_for": "Sampling many frontier bots in one app on daily points; heavy use needs subscription"
+    "best_for": "Sampling many frontier bots in one app on daily points; heavy use needs subscription",
+    "regions": "No supported-country list published; terms state Poe is controlled/operated from the United States and subject to U.S. export-control/trade-sanctions laws, may not be used in violation of them including in/for sanctioned countries, and users represent they are not located in a comprehensively sanctioned jurisdiction; countries are not named.",
+    "regions_source_url": "https://poe.com/pages/tos"
   },
   {
     "access_type": "app",
@@ -4900,7 +5058,9 @@
     "benchmark": "Independent same-prompt test 2026 (24Slides, 8-slide pitch deck): 8.2/10 evaluation score; G2 4.2/5 and Capterra 4.6/5 cited in same review; PowerPoint export layouts often break",
     "benchmark_source_url": "https://24slides.com/presentbetter/best-ai-presentation-tools",
     "quality_tier": "good",
-    "best_for": "Rapid web-first presentation/doc drafts from a prompt; expect PPTX cleanup."
+    "best_for": "Rapid web-first presentation/doc drafts from a prompt; expect PPTX cleanup.",
+    "regions": "No supported-country list published; terms bar exporting or re-exporting the services into U.S.-embargoed countries and require users not to be located in a country subject to a U.S. government embargo.",
+    "regions_source_url": "https://gamma.app/terms"
   },
   {
     "access_type": "app",
@@ -4932,7 +5092,9 @@
     "benchmark": "User rating, not a benchmark: G2 4.7/5 from 7,762 reviews, checked Dec 2026 (rating covers Canva overall, incl. Magic Studio AI)",
     "benchmark_source_url": "https://www.wplegible.com/blog/slide-preparation-app/",
     "quality_tier": "strong",
-    "best_for": "Template-heavy design and marketing decks with AI tools in one editor."
+    "best_for": "Template-heavy design and marketing decks with AI tools in one editor.",
+    "regions": "Canva's AI Product Terms state some AI products may not be available in all countries or languages; no country list is published there.",
+    "regions_source_url": "https://www.canva.com/policies/ai-product-terms/"
   },
   {
     "access_type": "app",
@@ -4962,7 +5124,9 @@
     "benchmark": "User rating, not a benchmark: G2 4.6/5 from 419 reviews, checked Nov 2026; same source notes Trustpilot 1.2/5 from 1,414 reviews over Pro paywalls/billing",
     "benchmark_source_url": "https://www.wplegible.com/blog/video-editing-software-for-instagram-reels/",
     "quality_tier": "good",
-    "best_for": "Fast short-form/Reels editing with auto-captions and trend templates."
+    "best_for": "Fast short-form/Reels editing with auto-captions and trend templates.",
+    "regions": "Terms state the platform version may differ by jurisdiction and the services, in full or in part, may not be available in all jurisdictions, devices or languages; no country list is published there.",
+    "regions_source_url": "https://www.capcut.com/clause/terms-of-service"
   },
   {
     "access_type": "app",
@@ -4992,7 +5156,9 @@
     "benchmark": "Independent test Nov 2026 (AI Tool Court): 1 genuine transcription error in 115 words (0.9%) on one clean 47-second clip with figures/brand names; verdict 8.3/10. Small single-clip test, not a WER benchmark",
     "benchmark_source_url": "https://aitoolcourt.com/reviews/descript-review",
     "quality_tier": "good",
-    "best_for": "Editing podcasts/video by editing the transcript text."
+    "best_for": "Editing podcasts/video by editing the transcript text.",
+    "regions": "Descript help says the service may be unavailable or have limited functionality in countries or regions subject to U.S. sanctions or trade restrictions, including China, Cuba, Iran, North Korea, Russia, Sudan, Syria, Crimea, Donetsk, Luhansk, Sevastopol and the United Arab Emirates, and that the list may not be exhaustive.",
+    "regions_source_url": "https://help.descript.com/app-troubleshooting/how-to-resolve-network-connection-issues"
   },
   {
     "access_type": "app",
@@ -5023,7 +5189,9 @@
     "benchmark": "Official vendor eval (Notion Knowledge Board, live production traffic, updated Aug 2026): models inside Notion resolved 93.67-98.37% of real knowledge-work tasks by LLM-judge ensemble; Notion explicitly does not publish a leaderboard and many gaps are within confidence intervals",
     "benchmark_source_url": "https://labs.notion.com/knowledge-board",
     "quality_tier": "strong",
-    "best_for": "AI Q&A/agents over your own Notion workspace and docs."
+    "best_for": "AI Q&A/agents over your own Notion workspace and docs.",
+    "regions": "Notion help states Notion is no longer available to people located in Russia because of U.S. government sanctions, effective September 9, 2024.",
+    "regions_source_url": "https://www.notion.com/help/restrictions-for-customers-based-in-russia"
   },
   {
     "access_type": "app",
@@ -5053,7 +5221,9 @@
     "benchmark": "Independent test 31 Oct 2026 (paid Grammarly Pro, not free tier): grammar checker caught 25 of 26 planted errors in 365 words; its AI detector scored only 8 of 16 AI texts at >=50% in the same test",
     "benchmark_source_url": "https://mpgone.com/is-grammarly-accurate/",
     "quality_tier": "good",
-    "best_for": "Grammar/style correction of your own writing; not reliable as an AI-text detector."
+    "best_for": "Grammar/style correction of your own writing; not reliable as an AI-text detector.",
+    "regions": "No supported-country list published; terms require users not to be located in, or a national of, a country subject to a U.S. government embargo.",
+    "regions_source_url": "https://www.grammarly.com/terms"
   },
   {
     "access_type": "app",
@@ -5163,7 +5333,9 @@
     "specialty": "generalist",
     "free_models": "None; free chat ended 2026-08-04",
     "paid_models": "Grandfathered Pro/Max/Teams chat only; no new subscriptions",
-    "decision_notes": "Not a consumer option anymore; now developer APIs."
+    "decision_notes": "Not a consumer option anymore; now developer APIs.",
+    "regions": "No supported-country list published; terms state the service is based in/provided from the United States with no representation that it is appropriate or available in other locations, and bar exporting or providing access into any U.S. embargoed countries; countries are not named.",
+    "regions_source_url": "https://about.you.com/legal/terms"
   },
   {
     "access_type": "both",
@@ -5192,7 +5364,9 @@
     "benchmark": "Open-model chat (not own model): Kimi K3.1 Pro (AA v5 47) and GLM-5.3 (32) available via HuggingChat (checked 2026-12-01); free use draws on small Inference Providers credits",
     "benchmark_source_url": "https://aibirdview.com/blog/best-open-source-ai-models",
     "quality_tier": "strong",
-    "best_for": "Trying top open-weight models in a browser before self-hosting or paying an API"
+    "best_for": "Trying top open-weight models in a browser before self-hosting or paying an API",
+    "regions": "No supported-country list published; Hugging Face terms state services may be subject to U.S. and other applicable export-control and sanctions laws and may only be accessed/used in compliance with them; countries are not named.",
+    "regions_source_url": "https://huggingface.co/terms-of-service"
   },
   {
     "id": "jasper",
@@ -5220,7 +5394,9 @@
     "benchmark": "Independent benchmark 22 Sep 2026 (Benchmark Lab, 11 writing tools, tester ratings): 45/60 (75%), ranked #1; brand-voice consistency 9/10, team workflow 10/10",
     "benchmark_source_url": "https://thebenchmarklab.com/best-ai-writing-tools",
     "quality_tier": "strong",
-    "best_for": "Marketing teams needing consistent brand voice across long-form content."
+    "best_for": "Marketing teams needing consistent brand voice across long-form content.",
+    "regions": "Terms bar exporting, re-exporting or releasing the services or included software/technology to, or making them accessible from, any jurisdiction or country where that is prohibited by law, regulation or rule; no country list is published there.",
+    "regions_source_url": "https://www.jasper.ai/legal/terms"
   },
   {
     "id": "copy-ai",
@@ -5244,7 +5420,9 @@
     "commercial_use_free": null,
     "decision_notes": "Free plan was sunset; cheapest Chat plan has unlimited Chat words but no Workflow credits. Help center says no LLM training, but 2023 terms are outdated.",
     "paid_models": "OpenAI GPT models; Anthropic Claude incl. Opus variants; Google Gemini (exact versions unpublished)",
-    "trains_on_data_free": null
+    "trains_on_data_free": null,
+    "regions": "Terms/AUP bar accessing or authorising access from an embargoed country as prohibited by the U.S. government; no country list is published there.",
+    "regions_source_url": "https://www.copy.ai/terms-of-service"
   },
   {
     "id": "writesonic",
@@ -5271,7 +5449,9 @@
     "benchmark": "User rating, not a benchmark: G2 4.7/5 from ~2,150 reviews, updated 27 Nov 2026; reviewers cite high cost/credit limits",
     "benchmark_source_url": "https://www.g2.com/products/writesonic/reviews",
     "quality_tier": "strong",
-    "best_for": "SEO article generation plus AI-search visibility tracking."
+    "best_for": "SEO article generation plus AI-search visibility tracking.",
+    "regions": "Terms state the service must not be used in violation of applicable law or regulation, including export, sanctions and data-protection laws; no country list is published there.",
+    "regions_source_url": "https://writesonic.com/legal/terms"
   },
   {
     "id": "rytr",
@@ -5464,7 +5644,9 @@
     "specialty": "specialist",
     "commercial_use_free": null,
     "decision_notes": "Dec 2026 sources conflict on whether a standing free plan exists; terms grant a general licence to commercialise outputs but unpaid output may carry a watermark or other restrictions.",
-    "watermark_free": null
+    "watermark_free": null,
+    "regions": "No supported-country list published; the usage policy bars use in or for the benefit of any country, organization or individual subject to embargoes, sanctions or trade-control restrictions, including anyone located in a country or territory subject to comprehensive sanctions.",
+    "regions_source_url": "https://invideo.io/usage-policy/"
   },
   {
     "id": "fliki",
@@ -5543,7 +5725,9 @@
     "benchmark": "Independent avatar benchmark (2026-09-22, blind 5-person panel): 43/60 overall, avatar realism/lip-sync 9/10 (best tested); free Basic is watermarked, share-by-link only",
     "benchmark_source_url": "https://thebenchmarklab.com/best-ai-video-ugc-tools",
     "quality_tier": "strong",
-    "best_for": "Corporate training/compliance presenter videos where realism and SCORM matter."
+    "best_for": "Corporate training/compliance presenter videos where realism and SCORM matter.",
+    "regions": "No supported-country list published; the acceptable use policy requires compliance with applicable laws, including export-control laws.",
+    "regions_source_url": "https://www.synthesia.io/legal/acceptable-use-policy"
   },
   {
     "id": "d-id",
@@ -5666,7 +5850,9 @@
     "benchmark": "Independent subtitle test (Sep 2026, same 3-minute video per tool): 90-93% caption accuracy; free plan has only 10 lifetime AI credits and watermarked 720p exports",
     "benchmark_source_url": "https://zekaiwork.com/best-ai-subtitle-generators/",
     "quality_tier": "good",
-    "best_for": "Collaborative browser editing with 100+ caption presets and editable transcripts."
+    "best_for": "Collaborative browser editing with 100+ caption presets and editable transcripts.",
+    "regions": "Terms state pricing and plan availability may vary by location; no country list is published there.",
+    "regions_source_url": "https://www.kapwing.com/policies/terms-of-service"
   },
   {
     "id": "opus-clip",
@@ -6046,7 +6232,9 @@
     "benchmark": "Artificial Analysis Speech Arena (TTS): 1297±14 Elo, rank 6 (Simba 3.5, Nov 2026 model), data 2026-12-17; API free allowance is smaller for Simba 3.5 (250k chars/month) than the headline 500k",
     "benchmark_source_url": "https://17nas.com/tts-leaderboard.php?lang=en-US",
     "quality_tier": "strong",
-    "best_for": "Cheap high-quality TTS API and reading documents aloud; free reader voices are basic/robotic."
+    "best_for": "Cheap high-quality TTS API and reading documents aloud; free reader voices are basic/robotic.",
+    "regions": "Speechify Studio terms state not all services mentioned may be available in the user's country and that voice-cloning and original-voice-dubbing availability may change by location; no country list is published there.",
+    "regions_source_url": "https://speechify.com/studio-terms/"
   },
   {
     "id": "naturalreader",
@@ -6577,7 +6765,9 @@
     "ads_free_tier": true,
     "commercial_use_free": true,
     "decision_notes": "Generative-AI output has no plan restriction on commercial use, but library content is commercial only where marked and the music library is personal-use only; free tier is ad-supported.",
-    "watermark_free": null
+    "watermark_free": null,
+    "regions": "No supported-country list published; the platform acceptable use policy bars use by anyone located in a country or region subject to comprehensive sanctions.",
+    "regions_source_url": "https://picsart.com/acceptable-use-policy/"
   },
   {
     "access_type": "app",
@@ -6601,7 +6791,9 @@
     "commercial_use_free": true,
     "decision_notes": "No visible watermark, but Content Credentials metadata is attached and must not be removed; commercial use covers non-beta Firefly-model output, partner-model suitability is on you.",
     "free_models": "Curated Firefly models; Curated partner models",
-    "watermark_free": false
+    "watermark_free": false,
+    "regions": "Firefly is not available in Russia, Belarus and China; Adobe also states its services and products cannot be used in Cuba, Iran, North Korea, Syria, Crimea, and the so-called Donetsk and Luhansk People's Republics.",
+    "regions_source_url": "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html"
   },
   {
     "access_type": "app",
@@ -6974,7 +7166,9 @@
       "ecommerce",
       "marketing"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Shopify Payments is available only if the business is located in a supported country; businesses elsewhere must use a third-party payment provider. This limit applies to Shopify Payments, not to Sidekick itself.",
+    "regions_source_url": "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries"
   },
   {
     "access_type": "app",
@@ -6994,7 +7188,9 @@
       "ecommerce",
       "marketing"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Wix serves users in over 190 countries, but users in OFAC-restricted places (Iran, North Korea, Syria, Cuba, Crimea, Donetsk and Luhansk) cannot register or use Wix services.",
+    "regions_source_url": "https://support.wix.com/en/article/wix-account-country-limitations"
   },
   {
     "access_type": "app",
@@ -7014,7 +7210,9 @@
       "ecommerce",
       "marketing"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Squarespace Payments is limited to the United States, Canada, the United Kingdom, parts of Europe, Australia and New Zealand; Stripe and PayPal availability depends on their own country coverage.",
+    "regions_source_url": "https://support.squarespace.com/hc/en-us/articles/205811248-Supported-countries-and-currencies-for-Squarespace-Commerce?kuid=a9265c6d-7b53-47fc-a725-748d75403758&kref=https%3A%2F%2Fwww.bigcatcreative.com%2Fblog%2Fsquarespace-vs-shopify"
   },
   {
     "access_type": "app",
@@ -7420,7 +7618,9 @@
     "benchmark": "User rating, not a benchmark: G2 4.9/5 across 171 reviews (cited in 2026 review); no independent agent benchmark found, voice-agent latency claims self-reported",
     "benchmark_source_url": "https://www.cloudtalk.io/blog/lindy-ai-review/",
     "quality_tier": "good",
-    "best_for": "No-code email/calendar/workflow agents described in plain English."
+    "best_for": "No-code email/calendar/workflow agents described in plain English.",
+    "regions": "Terms require users to represent they are not located in a country subject to a U.S. government embargo or designated 'terrorist supporting', and not on a U.S. restricted list; no country list is published there.",
+    "regions_source_url": "https://wf.lindy.ai/terms-of-service"
   },
   {
     "id": "relevance-ai",
@@ -7678,7 +7878,9 @@
     "specialty": "specialist",
     "commercial_use_free": true,
     "decision_notes": "Self-hosted Community Edition is free for internal business use and client workflows you build, but not for hosting n8n as a service, white-labelling, or letting outsiders build workflows. n8n Cloud has no free plan.",
-    "free_models": "None included; connect your own model providers or local models such as Ollama"
+    "free_models": "None included; connect your own model providers or local models such as Ollama",
+    "regions": "n8n's enterprise terms bar exporting or transferring the software/cloud services to prohibited countries, persons or entities, or permitting authorised users to access or use them in or from an applicable embargoed country or region; no country list is published there.",
+    "regions_source_url": "https://n8n.io/legal/master-enterprise-terms/"
   },
   {
     "id": "ifttt-ai",
@@ -7723,7 +7925,9 @@
     "specialty": "specialist",
     "decision_notes": "Billed per outcome ($0.99 text, $1.99 voice, $9.99 qualified lead) plus seats or a monthly minimum. Anonymized conversation data may train Fin models, opted in by default for US workspaces.",
     "free_models": "None; 14-day trial only",
-    "paid_models": "Intercom Apex 2.0 for answers, Apex Flash 2.0 for voice, Apex for Procedures"
+    "paid_models": "Intercom Apex 2.0 for answers, Apex Flash 2.0 for voice, Apex for Procedures",
+    "regions": "Intercom says customers and teammates located in Russia, Belarus, mainland China, Hong Kong or Macau cannot use Intercom due to US/UK/EU export controls and sanctions, and the same applies to other U.S.-sanctioned countries or regions and restricted parties.",
+    "regions_source_url": "https://www.intercom.com/help/en/articles/8771110-getting-started-faqs"
   },
   {
     "id": "zendesk-ai",
@@ -7747,7 +7951,9 @@
     "specialty": "specialist",
     "decision_notes": "AI agents need Suite plans and resolutions are metered beyond a small allowance. Zendesk runs two resolution-pricing models by account vintage; get your per-resolution rate in writing.",
     "free_models": "None; 14-day trial only",
-    "paid_models": "Third-party LLMs; Zendesk does not name its model providers"
+    "paid_models": "Third-party LLMs; Zendesk does not name its model providers",
+    "regions": "Zendesk's customer agreement requires customers and authorised personnel not to be located in countries or territories subject to U.S. government embargo or trade sanctions, and bars export or transfer of services to a U.S.-embargoed jurisdiction; no country list is published there.",
+    "regions_source_url": "https://www.zendesk.com/sg/company/agreements-and-terms/zendesk-customer-agreement/"
   },
   {
     "id": "tidio-lyro",
@@ -7899,7 +8105,9 @@
       "support",
       "chat"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Terms state users may not use the service if they are a resident of a country embargoed by Canada, or a foreign person or entity blocked or denied by the Canadian government; no country list is published there.",
+    "regions_source_url": "https://www.voiceflow.com/legal/terms"
   },
   {
     "id": "botpress",
@@ -7924,7 +8132,9 @@
     "decision_notes": "Free is hard-capped at 100 conversations with Botpress branding and no top-ups; emulator chats count. Official pages conflict on whether the 100 reset monthly.",
     "free_models": "Models chosen in bot settings via OpenAI, Anthropic, Google and Groq integrations; AI usage included, amount not stated",
     "paid_models": "Same model integrations with stated AI-usage allowances",
-    "watermark_free": true
+    "watermark_free": true,
+    "regions": "Terms bar exporting, re-exporting or releasing the software to, or making it accessible from, any jurisdiction or country where export, re-export or release is prohibited by law, rule or regulation; no country list is published there.",
+    "regions_source_url": "https://botpress.com/legal/terms-of-service"
   },
   {
     "id": "polymer-search",
@@ -8088,7 +8298,9 @@
     "ads_free_tier": false,
     "commercial_use_free": null,
     "decision_notes": "Free for teachers only; no free learner/parent tier or trial. Khan Academy states LLMs do not train on student data and allows no third-party advertising.",
-    "trains_on_data_free": false
+    "trains_on_data_free": false,
+    "regions": "Free Teacher Tools are available to educators in nearly every country or region except Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions of Ukraine; paid Khanmigo subscriptions and the free Writing Coach are only available in the United States.",
+    "regions_source_url": "https://support.khanacademy.org/hc/en-us/articles/28467553186317-What-locales-are-Khanmigo-s-Free-Teacher-Tools-available-in"
   },
   {
     "id": "duolingo",
@@ -8111,7 +8323,9 @@
     "specialty": "specialist",
     "ads_free_tier": true,
     "commercial_use_free": null,
-    "decision_notes": "All courses free with ads and an Energy lesson limit; Max was sunset in Nov 2026 with Video Call moving into Super."
+    "decision_notes": "All courses free with ads and an Energy lesson limit; Max was sunset in Nov 2026 with Video Call moving into Super.",
+    "regions": "Terms require users to represent they are not organised under the laws of, operating from, or ordinarily resident in a country or territory targeted by comprehensive U.S. economic or trade sanctions or embargo, and not on prohibited or restricted lists; no country list is published there.",
+    "regions_source_url": "https://en.duolingo.com/terms"
   },
   {
     "id": "quizlet",
@@ -8174,7 +8388,9 @@
     "use_cases": [
       "study"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Wolfram states its intention is to make Wolfram|Alpha available to everyone indefinitely, while reserving the right to cut off or limit access for any reason; no country list is published there.",
+    "regions_source_url": "https://m.wolframalpha.com/termsofuse"
   },
   {
     "id": "symbolab",
@@ -8381,7 +8597,9 @@
     "use_cases": [
       "translate"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Google says the website translation feature isn't supported in all regions; no country list is published on that help page.",
+    "regions_source_url": "https://support.google.com/translate/answer/2534559?hl=en&ref_topic=7011659"
   },
   {
     "id": "microsoft-translator",
@@ -8607,7 +8825,9 @@
     "use_cases": [
       "finance"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "US-based application requires a US-registered corporation, LLC or LP, most operations and corporate spending in the US, a physical US address and an EIN; individuals, sole proprietors and unregistered businesses are not accepted.",
+    "regions_source_url": "https://support.ramp.com/applying-and-signing-up-for-ramp-us-based/"
   },
   {
     "id": "quickbooks-online",
@@ -8627,7 +8847,9 @@
     "use_cases": [
       "finance"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Users must not be based in Cuba, Iran, North Korea, Syria, Russia, Crimea, Donetsk, Luhansk, Kherson, Zaporizhzhia or another embargoed or comprehensively sanctioned territory.",
+    "regions_source_url": "https://link.intuit.com/common/static/tos.html"
   },
   {
     "id": "xero",
@@ -8647,7 +8869,9 @@
     "use_cases": [
       "finance"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Xero serves customers in more than 180 countries.",
+    "regions_source_url": "https://www.xero.com/media/factsheet/"
   },
   {
     "id": "digits",
@@ -8827,7 +9051,9 @@
     "use_cases": [
       "legal"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "regions": "Data-processing locations: Standard Region (US, EU and Switzerland), EU Region (EU and Switzerland) and Australian Region (Australia); this is not a complete supported-country list.",
+    "regions_source_url": "https://www.harvey.ai/blog/debunking-myths-data-sovereignty-and-us-based-service-providers"
   },
   {
     "id": "spellbook",
