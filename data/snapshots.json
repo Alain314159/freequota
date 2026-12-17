@@ -15,7 +15,7 @@
     "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
   },
   "openrouter-free": {
-    "hash": "1a4a2efa2ffa4a47ec3ac4640bc28a48af2f0ab76d099800c0b4c5ba6497e06d",
+    "hash": "1a5f8c8f3c161b0651c79a19985a9001dd17c97acf2c640405b72c8c5cd698f7",
     "checked_at": "2026-12-17",
     "source_url": "https://openrouter.ai/collections/free-models"
   },
@@ -45,7 +45,7 @@
     "source_url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit"
   },
   "sambanova-cloud": {
-    "hash": "c3342b20a58cff102e4ccb7f6f7a07347dda092e70590654fbd1b0c9d5ef8989",
+    "hash": "6c90797cbda53011ac6a9e0510d376b1de61628c354248222fa6cd93ddd42a30",
     "checked_at": "2026-12-17",
     "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits"
   },
@@ -70,7 +70,7 @@
     "source_url": "https://jina.ai/reader"
   },
   "tavily": {
-    "hash": "8006df2b3062f7e14c33bd298ddfbaf092afb5d9a7fcefc4e405bc0edb2d5fd6",
+    "hash": "30a3b935c920bce82fe71187dabb029a727ba49487518f1bb109b971d3fd7296",
     "checked_at": "2026-12-17",
     "source_url": "https://docs.tavily.com/documentation/api-credits"
   },
@@ -180,7 +180,7 @@
     "source_url": "https://deno.com/deploy/pricing"
   },
   "fly-io": {
-    "hash": "79924122d5a54629a989503033647f06b22e065bb558528b513ac1d0e1feaca7",
+    "hash": "64680bce2eea01590db814e9250a005abc5dab0dd33b9d4e790c4fab53fbfb1b",
     "checked_at": "2026-12-17",
     "source_url": "https://docs.fly.io/about/free-plan"
   },
@@ -268,5 +268,285 @@
     "hash": "fa8afdbe83682d92d4de8a026a6867f663415e60d8e018b8b732ba5d9686e775",
     "checked_at": "2026-12-17",
     "source_url": "https://workos.com/pricing.md"
+  },
+  "amplitude": {
+    "hash": "faec1129bd9b4a46c130dbd6405dbeee11fa68eded3380d8eb9b86620fde5068",
+    "checked_at": "2026-12-17",
+    "source_url": "http://www.amplitude.com/pricing"
+  },
+  "mixpanel": {
+    "hash": "412ea0778f13f7d5b5ade73a05c3e91cfa04b1eca3a657d93841604e9f24cc57",
+    "checked_at": "2026-12-17",
+    "source_url": "https://mixpanel.com/m/free-plan/"
+  },
+  "umami-cloud": {
+    "hash": "a104b6038bb406c440e2a9206f7273ad8bc8772e4f50d0511c98c53599f79977",
+    "checked_at": "2026-12-17",
+    "source_url": "https://umami.is/pricing"
+  },
+  "ably": {
+    "hash": "af189fa803268e5a65d1c307030d2f0c5a8d1effc8bb253310469ad2163f1f24",
+    "checked_at": "2026-12-17",
+    "source_url": "https://ably.com/docs/platform/pricing/free.md"
+  },
+  "pusher": {
+    "hash": "fe62a767282ae3a89495e0a97fde73190dd41259116d40b020e22bad95a5de8a",
+    "checked_at": "2026-12-17",
+    "source_url": "https://pusher.com/channels/use-cases/chat/"
+  },
+  "circleci": {
+    "hash": "9533e26dd4742986821937cf12d6854b5ec09525c108b2af082a9969fd4c64cb",
+    "checked_at": "2026-12-17",
+    "source_url": "https://circleci.com/pricing/"
+  },
+  "hygraph": {
+    "hash": "487266857f06a5b629573a0a8dfdc7c346018d484ee7c695376cf777a6c74f4c",
+    "checked_at": "2026-12-17",
+    "source_url": "https://hygraph.com/pricing"
+  },
+  "sanity": {
+    "hash": "14514dd09c3fd02397fbe100370aaeaae355382dcf157b06fbcf987646593aaf",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.sanity.io/pricing"
+  },
+  "storyblok": {
+    "hash": "cce5653f730b2490ceb96753a41106e55f5b58a53304423f819d6ecb3e6dee5a",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.storyblok.com/pricing"
+  },
+  "aiven": {
+    "hash": "ad368948cb03cba74889f5951476e68e86924c728f2bc19ae21c2a4690f07d7b",
+    "checked_at": "2026-12-17",
+    "source_url": "https://aiven.io/free-tier"
+  },
+  "figma": {
+    "hash": "eff3e2373cad5191b013a61a8a04794c4e98a99d4e5bc49ed4adc6ad381d50f9",
+    "checked_at": "2026-12-17",
+    "source_url": "https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview"
+  },
+  "penpot-cloud": {
+    "hash": "8babee7539aaaf9f7d4993787690ba8e1b5c62d3de87d0b2442e4e9ccaf5baa6",
+    "checked_at": "2026-12-17",
+    "source_url": "https://penpot.app/pricing"
+  },
+  "airtable": {
+    "hash": "5c2f277531d1909707158af449df626687d6fcd875c16236d2760736490f43e2",
+    "checked_at": "2026-12-17",
+    "source_url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview"
+  },
+  "baserow-cloud": {
+    "hash": "243deb8ad64751843341ad291e0c92c34edb2013388413c7fdf730102e310442",
+    "checked_at": "2026-12-17",
+    "source_url": "https://baserow.io/pricing?version=hosted"
+  },
+  "mailchimp": {
+    "hash": "40cefdc23af26d5ee01ab24e28d0097398b7c312c9f679a037bf6d1f7e2abf23",
+    "checked_at": "2026-12-17",
+    "source_url": "https://mailchimp.com/pricing/marketing/"
+  },
+  "mailerlite": {
+    "hash": "88d93bd62c1cdb1c880059bb349fd8b48ab3fac666e01f3ef5fb50b2e7735ac9",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.mailerlite.com/pricing.md"
+  },
+  "bugsnag": {
+    "hash": "919024cc44a023ff155ac7fa7d93dec5ffd81a695f8eb992c0c9b8fd80004ddb",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.bugsnag.com/pricing/"
+  },
+  "honeybadger": {
+    "hash": "0d9d4180f0976a2a32f7c9292ff1fdab4e75fa795945a320a0875358354f902c",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.honeybadger.io/plans/"
+  },
+  "flagsmith": {
+    "hash": "7f99c7e7d2fd1b0115946e4c0ff37da61a78c80ca36ac7e20cb0161924d72dbc",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.flagsmith.com/pricing"
+  },
+  "growthbook": {
+    "hash": "ce6b4351331477387cfac1e2aa26b73137295e729546e33b5b24d6454fab21da",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.growthbook.io/pricing"
+  },
+  "formspree": {
+    "hash": "820a44764fac45a483c268d69bd90591d78fd30e74263538a297e9a72cab2558",
+    "checked_at": "2026-12-17",
+    "source_url": "https://formspree.io/plans"
+  },
+  "web3forms": {
+    "hash": "e878e9b024470dd7e98fb65f9d29be21999dadde1f9bc90c6034be44ce87c42e",
+    "checked_at": "2026-12-17",
+    "source_url": "https://web3forms.com/pricing"
+  },
+  "alwaysdata": {
+    "hash": "1266f9c55557c2e4f98d207b62de6cde13266165616e548d73caf5abcb733422",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.alwaysdata.com/en/offers/"
+  },
+  "modal": {
+    "hash": "4cf42e52d95ab5eb54f62c8a47008d6c0f24f02ee2d2a96ed941193000773660",
+    "checked_at": "2026-12-17",
+    "source_url": "https://modal.com/pricing"
+  },
+  "northflank": {
+    "hash": "4c98aebdeef3d473e89732db029391e1ee078ed1991c32a81e87613ae6557b77",
+    "checked_at": "2026-12-17",
+    "source_url": "https://northflank.com/pricing"
+  },
+  "recraft": {
+    "hash": "3c2521c7d7875fe17c2849ec400d5a5795c017470916e9cbef266105de7b98b4",
+    "checked_at": "2026-12-17",
+    "source_url": "https://recraft.ai/pricing"
+  },
+  "mapbox": {
+    "hash": "813d87230a472c67dd36e934ca2a8274651dcd7f581a99c3256a940f69f7d62e",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.mapbox.com/pricing"
+  },
+  "maptiler": {
+    "hash": "c8e9f9aac58b0f26bbecd2ed87f2abeeaee69ed653b4b65bb69ef7aaa293069c",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.maptiler.com/cloud/pricing/"
+  },
+  "openrouteservice": {
+    "hash": "880d88b54c8095fde97e2687d63713385ee8a35536237525ec9b5047e9427eec",
+    "checked_at": "2026-12-17",
+    "source_url": "https://account.heigit.org/info/plans"
+  },
+  "axiom": {
+    "hash": "d54ebfcf2c53a7b8b4fcc3ebe75fb80c38db6c4161d31e28b5d599f7c883925f",
+    "checked_at": "2026-12-17",
+    "source_url": "https://axiom.co/pricing"
+  },
+  "grafana-cloud": {
+    "hash": "560bb688d86e1f3a8a7690b4b93e01e3ccca7c0c72722b3623ad66dfccd3c8aa",
+    "checked_at": "2026-12-17",
+    "source_url": "https://grafana.com/grafana/deployment-options/"
+  },
+  "langfuse-cloud": {
+    "hash": "6b67cd00b6c96c011dc0133f02ccafb20bb237d6aa1af770a153fc24971b0ae5",
+    "checked_at": "2026-12-17",
+    "source_url": "https://langfuse.com/pricing"
+  },
+  "weights-and-biases": {
+    "hash": "b29fa0307eb9a555ae7ebd479fecb3c2fdec13753b49c272154c49fb4d597ea5",
+    "checked_at": "2026-12-17",
+    "source_url": "https://wandb.ai/site/privately-hosted-pricing/"
+  },
+  "ocr-space": {
+    "hash": "a86ddd69f18035a9f5c04a2323e1f35a44cdb92463f70ad4325c62b574c07bb0",
+    "checked_at": "2026-12-17",
+    "source_url": "https://ocr.space/ocrapi"
+  },
+  "paddle": {
+    "hash": "06c2e065f299fa087670c34e69d46aab8b84669d30215dedda7b1ae50d8f4150",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.paddle.com/pricing"
+  },
+  "inngest": {
+    "hash": "f5dcc7b3aeb97eacaef2a9da475a29504a876d2a4e5d68c6e72a49dd17ffe65f",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.inngest.com/pricing"
+  },
+  "trigger-dev": {
+    "hash": "731cc68f970784a6fa1e2011186182d062b95bf7e364cb3d6f7712cc52c6c34b",
+    "checked_at": "2026-12-17",
+    "source_url": "https://trigger.dev/pricing"
+  },
+  "cal-com": {
+    "hash": "2e0b1d7dadec828fd0b5d120756c66b48a70273a2c070c6cbe7efe797f63d092",
+    "checked_at": "2026-12-17",
+    "source_url": "https://cal.com/pricing"
+  },
+  "calendly": {
+    "hash": "432eaa5bd9873d9d61f4a64813ef294f4128bfa09c71d59d20e7e85b15122dbc",
+    "checked_at": "2026-12-17",
+    "source_url": "https://calendly.com/pricing"
+  },
+  "apify": {
+    "hash": "01706913aa301326095b3f5f5b7bcaefb3291c2e08d7fd6bbdf5e6ecdfe7addc",
+    "checked_at": "2026-12-17",
+    "source_url": "https://apify.com/pricing"
+  },
+  "browserless": {
+    "hash": "72f108bad4bc3a0fc0394f4673bc917fd6860ca9be73261e2b162ed4edc425e1",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.browserless.io/pricing"
+  },
+  "doppler": {
+    "hash": "6b4199e0cb4dd3a984d034c84b20b759c199e93d1b1791e2bc93a4f0364a5fc8",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.doppler.com/pricing"
+  },
+  "infisical": {
+    "hash": "6638bea9348f6dc1ce13118d3d5ed333843a9417005afe04a0c283483ea20552",
+    "checked_at": "2026-12-17",
+    "source_url": "https://infisical.com/ai/pricing"
+  },
+  "snyk": {
+    "hash": "4f13b6020717fc8e881a6d7b0160192d6e2b74fe813989ca8f3f847959de481d",
+    "checked_at": "2026-12-17",
+    "source_url": "https://snyk.io/plans/"
+  },
+  "sonarqube-cloud": {
+    "hash": "dad0e3805241f461cd7b1307438061b5e50d979ae774d3c3215df07eafb1067f",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.sonarsource.com/products/sonarqube/cloud/new-pricing-plans-old/"
+  },
+  "twilio": {
+    "hash": "67de1214eebdf6d661d96733c34c0d89826707301d22860432e75b1739ab95e8",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.twilio.com/docs/usage/trials"
+  },
+  "cartesia": {
+    "hash": "41accdf91fda8eeeef79b815a15e5205ec8b37a8d3d422e8ebceabf2905bc6f2",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.cartesia.ai/pricing"
+  },
+  "backblaze-b2": {
+    "hash": "bc9b444ab4e6e94b1a32ad48926ce63ba0d6d252c672f20595a85fe56850150e",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing"
+  },
+  "chromatic": {
+    "hash": "4234559ff91a520f7dfc29067f0a8fe095ab03528f08da4c504695238c248b71",
+    "checked_at": "2026-12-17",
+    "source_url": "https://hpe.chromatic.com/pricing"
+  },
+  "codecov": {
+    "hash": "e99356cb08c05b7c15be3f269bcf8ae09d854f8c1b7a263e7fb131484e208f2c",
+    "checked_at": "2026-12-17",
+    "source_url": "https://about.codecov.io/pricing/"
+  },
+  "better-stack": {
+    "hash": "bed2544a4810fbf924edeba699b889d8746693a54f16f60e159deb103d999e3d",
+    "checked_at": "2026-12-17",
+    "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/"
+  },
+  "uptimerobot": {
+    "hash": "c85ed83a9c8a8d6eaee430464087cee1430d10ac0deae903ccb4d85fbe788c52",
+    "checked_at": "2026-12-17",
+    "source_url": "https://uptimerobot.com/pricing/"
+  },
+  "daily": {
+    "hash": "c6c6849494814742c207f128839b2782c88106ec800a1a09a72f8f0c8453b98e",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.daily.co/pricing/video-sdk/"
+  },
+  "livekit": {
+    "hash": "ed96ab605f1013815e4e114c6e5b0c71b39a5d095f12d6f4347d2b1032c4a007",
+    "checked_at": "2026-12-17",
+    "source_url": "https://livekit.com/pricing"
+  },
+  "make": {
+    "hash": "d2e27f889009fd6604a026a8797c2b5c50e3be4f3028257da12f5fccbb0c8138",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.make.com/pricing"
+  },
+  "zapier": {
+    "hash": "e6641417526252dc0ea7fd7ec0e34195ae299035c4d2d572bdad86483b1e34f0",
+    "checked_at": "2026-12-17",
+    "source_url": "https://zapier.com/pricing"
   }
 }

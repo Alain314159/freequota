@@ -1,5 +1,71 @@
 [
   {
+    "date": "2026-12-17",
+    "service": "Fly.io",
+    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
+    "source_url": "https://docs.fly.io/about/free-plan"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Tavily",
+    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
+    "source_url": "https://docs.tavily.com/documentation/api-credits"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "SambaNova Cloud (SambaCloud)",
+    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
+    "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "OpenRouter (free models)",
+    "summary": "Official pricing page changed \u2014 limits flagged for re-verification.",
+    "source_url": "https://openrouter.ai/collections/free-models"
+  },
+  {
+    "date": "2026-12-10",
+    "service": "Stability AI",
+    "summary": "Image APIs retired.",
+    "source_url": "https://platform.stability.ai/pricing"
+  },
+  {
+    "date": "2026-12-01",
+    "service": "Remove.bg",
+    "summary": "Standalone service closed.",
+    "source_url": "https://www.remove.bg/pricing"
+  },
+  {
+    "date": "2026-11-26",
+    "service": "Ideogram",
+    "summary": "Zero free credits for new accounts.",
+    "source_url": "https://ideogram.ai/manage-api"
+  },
+  {
+    "date": "2026-11-16",
+    "service": "Lemon Squeezy",
+    "summary": "Closed to new stores; processing ends 2027-03-31.",
+    "source_url": "https://www.lemonsqueezy.com/pricing"
+  },
+  {
+    "date": "2026-09-01",
+    "service": "CockroachDB",
+    "summary": "Free Cloud tier ended for new organizations.",
+    "source_url": "https://www.cockroachlabs.com/pricing/"
+  },
+  {
+    "date": "2026-07-01",
+    "service": "Strapi Cloud",
+    "summary": "Free plan sunset; signups stopped, projects deleted 2026-09-01.",
+    "source_url": "https://strapi.io/pricing-cloud"
+  },
+  {
+    "date": "2026-02-01",
+    "service": "Koyeb",
+    "summary": "Free Starter plan closed to new users.",
+    "source_url": "https://www.koyeb.com/pricing"
+  },
+  {
     "date": "2026-12-14",
     "service": "Groq",
     "summary": "Free tier cut: main chat models 1,000 \u2192 100 requests/day (30 \u2192 10 RPM).",
