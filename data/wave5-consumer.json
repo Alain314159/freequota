@@ -1,0 +1,393 @@
+[
+  {
+    "id": "reface",
+    "name": "Reface",
+    "category": "ai-image-editing",
+    "tagline": "AI face swap photos and videos",
+    "free_tier": "No free tier on web: face swaps cost tokens (1 token per face); limited demo/intro offers may be shown to new users",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$9.99/month Plus, 300 tokens ($6.99 first month), or $9.99 one-time 200-token pack",
+    "card_required": null,
+    "expires": null,
+    "url": "https://reface.ai",
+    "source_url": "https://reface.ai/unboring/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Uncertain: mobile app free/ad-supported allowance is not stated on the official pricing page; web pricing is token-based and plan tokens do not roll over.",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "faceapp",
+    "name": "FaceApp",
+    "category": "ai-image-editing",
+    "tagline": "AI face editor with age and style filters",
+    "free_tier": "Free download with a limited set of filters; watermarked saves, all filters/tools need PRO",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "FaceApp PRO in-app only; US App Store lists PRO purchases at $10-$100 without labelling billing periods",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+    "source_url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+    "verified_at": "2026-12-17",
+    "notes": "Uncertain: no public web pricing; PRO monthly/yearly prices are shown only inside the app and vary by country. PRO removes watermark; personal use only per terms.",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "facetune",
+    "name": "Facetune",
+    "category": "ai-image-editing",
+    "tagline": "AI selfie retouching and portrait editor",
+    "free_tier": "Free to download with a 7-day free trial of premium tools; after the trial continued access requires a subscription",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$25/month, $40 every 3 months, or $77.99/year (website prices)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://www.facetuneapp.com/pricing",
+    "source_url": "https://www.facetuneapp.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Pure trial, not an ongoing free tier. App-store prices differ; cancel at least 48 hours before renewal on web subscriptions.",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "letsenhance",
+    "name": "LetsEnhance",
+    "category": "ai-image-editing",
+    "tagline": "AI image upscaler and photo enhancer",
+    "free_tier": "10 one-time free credits; upscale up to 8 megapixels, watermarked output",
+    "has_free_tier": false,
+    "access_type": "both",
+    "paid_from": "$9/month Starter, 100 credits/month (annual-billing rate shown)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://letsenhance.io/pricing",
+    "source_url": "https://letsenhance.io/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "One-time credit grant, not a recurring free tier. Watermark removed after buying a subscription or bundle, including re-downloads of free-credit images.",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "topaz-photo",
+    "name": "Topaz Photo",
+    "category": "ai-image-editing",
+    "tagline": "AI photo restoration, sharpening and upscaling",
+    "free_tier": "No free plan and no trial mode listed",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$19/month Topaz for Web Image; Topaz Photo $39/month or $199/year",
+    "card_required": null,
+    "expires": null,
+    "url": "https://topazlabs.com/pricing",
+    "source_url": "https://topazlabs.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Formerly Topaz Photo AI. Personal plans allow commercial use only for organisations under $1M annual revenue; refunds only within 2 days of purchase.",
+    "use_cases": [
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "headshotpro",
+    "name": "HeadshotPro",
+    "category": "ai-image-editing",
+    "tagline": "AI professional headshots from selfies",
+    "free_tier": "No free tier; one-time packages only, no subscription",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$29 one-time Basic (30 headshots); Professional $39, Executive $59",
+    "card_required": null,
+    "expires": null,
+    "url": "https://www.headshotpro.com",
+    "source_url": "https://www.headshotpro.com/docs/individual/billing/credits-and-pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Credit-based; extra photo-credit packs from $3.99. No recurring charge.",
+    "use_cases": [
+      "images",
+      "career"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "aragon-ai",
+    "name": "Aragon AI",
+    "category": "ai-image-editing",
+    "tagline": "AI headshot generator for LinkedIn and teams",
+    "free_tier": "No free tier listed; paid one-time headshot packages",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$35 one-time Basic, 40 headshots (list $44, 20% limited-time sale)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://www.aragon.ai/pricing",
+    "source_url": "https://www.aragon.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Basic/Standard resolution 896x1088px, Executive 1792x2176px. Refund only if photos not downloaded; sale price may not be permanent.",
+    "use_cases": [
+      "images",
+      "career"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "solvely",
+    "name": "Solvely",
+    "category": "ai-education",
+    "tagline": "AI homework solver and study tools",
+    "free_tier": "Starter free: limited solutions (pricing page lists 2 solves) plus free AI humanizer up to 500 words/day",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$12.99/month Pro or $67.99/year; weekly $3.99 first week then $8.99/week",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://solvely.ai",
+    "source_url": "https://solvely.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Uncertain: whether the 2 free solves are daily or total is not clearly stated; solver allowance is a taste, regular use needs Pro. Fees stated non-refundable.",
+    "use_cases": [
+      "study"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "gptzero",
+    "name": "GPTZero",
+    "category": "ai-writing",
+    "tagline": "AI text detector for students and teachers",
+    "free_tier": "Free: 10,000 words/month, basic AI scan, 1 free Advanced Scan, 5 AI highlights in Chrome extension",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$12.99/month Premium billed annually ($23.99 billed monthly)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://gptzero.me/pricing",
+    "source_url": "https://gptzero.me/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Free-plan submissions may be anonymised and used to improve the detector, unlike paid accounts.",
+    "use_cases": [
+      "write",
+      "study"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "undetectable-ai",
+    "name": "Undetectable AI",
+    "category": "ai-writing",
+    "tagline": "AI humanizer and AI detector",
+    "free_tier": "AI detector free without sign-up; humanizer only a 250-word free trial",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$5/month for 10,000 words billed yearly ($60/year), or $9.99 billed monthly",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://undetectable.ai/pricing",
+    "source_url": "https://undetectable.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Free tier is the detector; the humanizer itself has no recurring free allowance beyond the 250-word trial.",
+    "use_cases": [
+      "write",
+      "study"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "novoresume",
+    "name": "Novoresume",
+    "category": "ai-resume",
+    "tagline": "Resume and cover letter builder with AI tools",
+    "free_tier": "Basic free: 1 one-page resume, 8 templates, 2 AI credits/month, Novoresume branding on the PDF",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$21.99/month Pro, $47.99 every 3 months, or $179.99/year; 1 Month Pass $23.99 once",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://novoresume.com",
+    "source_url": "https://novoresume.com/page/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Free PDF carries branding/logo line and no cover letter. Prices vary by region.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "zety",
+    "name": "Zety",
+    "category": "ai-resume",
+    "tagline": "AI resume and cover letter builder",
+    "free_tier": "Basic free: resume/cover letter builders and templates, unlimited edits, download in TXT format only",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$5.95/month Annual billed as $71.40/year; Pro $1.95 for 14 days then $25.95 every 4 weeks",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://zety.com/pricing",
+    "source_url": "https://zety.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Free export is plain-text TXT with no formatting; PDF/Word downloads require a paid plan that auto-renews.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "resume-worded",
+    "name": "Resume Worded",
+    "category": "ai-resume",
+    "tagline": "AI resume and LinkedIn profile checker",
+    "free_tier": "Free account: resume score, a sample of the feedback and previews of the AI tools",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$49/month Pro, $99 every 3 months, or $229 one payment for a year",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://resumeworded.com/get-pro",
+    "source_url": "https://resumeworded.com/get-pro",
+    "verified_at": "2026-12-17",
+    "notes": "Full line-by-line reports, AutoFix/Magic Write rewrites and templates are Pro only; no free trial of Pro.",
+    "use_cases": [
+      "career",
+      "write"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "planner-5d",
+    "name": "Planner 5D",
+    "category": "ai-design",
+    "tagline": "AI interior design and 2D/3D home planner",
+    "free_tier": "Free $0: unlimited design projects, 2D/3D editing on web and mobile, 25 one-time AI credits for new accounts, 0 recurring AI credits/month",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$4.99/month Premium billed annually, 100 AI credits every 30 days",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://planner5d.com/use/ai-interior-design",
+    "source_url": "https://planner5d.com/use/ai-interior-design",
+    "verified_at": "2026-12-17",
+    "notes": "Free plan covers about half the furniture catalogue and no renders; AI credits beyond the welcome grant need a plan or credit packs.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "interior-ai",
+    "name": "Interior AI",
+    "category": "ai-design",
+    "tagline": "AI interior redesigns from a room photo",
+    "free_tier": "No free plan or free trial listed",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$49/month Pro (1,000 designs/month) or $349 billed yearly",
+    "card_required": null,
+    "expires": null,
+    "url": "https://interiorai.com/pricing",
+    "source_url": "https://interiorai.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "All plans include a commercial use licence; FAQ rules out refunds. Login details arrive after payment.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "brandmark",
+    "name": "Brandmark",
+    "category": "ai-design",
+    "tagline": "AI logo generator with brand kit",
+    "free_tier": "No free tier: generating and previewing logos is free, downloadable files require purchase",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$35 one-time Basic (PNG and vector logo files); Designer $95, Enterprise $195",
+    "card_required": null,
+    "expires": null,
+    "url": "https://brandmark.io/pricing/",
+    "source_url": "https://brandmark.io/pricing/",
+    "verified_at": "2026-12-17",
+    "notes": "One-time payments, no subscription; full copyright for commercial and personal use included with purchase.",
+    "use_cases": [
+      "design",
+      "images"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "replika",
+    "name": "Replika",
+    "category": "ai-app",
+    "tagline": "AI companion app (18+)",
+    "free_tier": "Free start only: around 100 messages, a short voice call and a few selfies, then a paid plan is required to keep talking",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$79.99/year Plus (US); Max $89.99/year",
+    "card_required": null,
+    "expires": null,
+    "url": "https://replika.com/pricing",
+    "source_url": "https://replika.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Uncertain/transition: official pricing page (Dec 2026) describes rebuilt app with Plus/Max yearly plans for new users; earlier users may still see Pro/Ultra/Platinum plans and different prices. Adults 18+.",
+    "use_cases": [
+      "chat"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "kindroid",
+    "name": "Kindroid",
+    "category": "ai-app",
+    "tagline": "Customisable AI companion with long-term memory",
+    "free_tier": "No ongoing free tier since 2026-10-01: one-time preview of about 50 messages (15 in some regions) and 5 selfies, then read-only",
+    "has_free_tier": false,
+    "access_type": "app",
+    "paid_from": "$13.99/month Standard on web (last published; $15.99/month in app stores)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://kindroid.ai",
+    "source_url": "https://kindroid.ai/v2/docs/subscriptions/",
+    "verified_at": "2026-12-17",
+    "notes": "Uncertain: help centre no longer prints dollar prices and says exact price shows at checkout, web usually cheaper. 3-day trial requires a payment method and auto-converts.",
+    "use_cases": [
+      "chat"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "nomi-ai",
+    "name": "Nomi AI",
+    "category": "ai-app",
+    "tagline": "AI companion characters with memory, voice and images",
+    "free_tier": "Free: about 50 messages/day (up to 400 characters each), 2 selfie/art images/day, no credit card required",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": "$15.99/month Standard, $39.99/quarter, or $99.99/year",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://nomi.ai",
+    "source_url": "https://nomi.ai",
+    "verified_at": "2026-12-17",
+    "notes": "Voice, video and group chats need a subscription. A cheaper Launch Plan appears in the US App Store but is not described on public pages.",
+    "use_cases": [
+      "chat",
+      "images"
+    ],
+    "specialty": "specialist"
+  }
+]

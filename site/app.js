@@ -57,10 +57,13 @@ function edit1(a, b) { // typo tolerance: distance <=1 for words 4+ chars
   return diff + (a.length - i) + (b.length - j) <= 1;
 }
 function matchesQuery(s, q) {
+  const qn = norm(q || "");
+  if (/(^|\s)(gratis|free)(\s|$)/.test(qn) && !s.has_free_tier) return false;
+  if (/sin tarjeta|no card|no credit/.test(qn) && s.card_required !== false) return false;
   if (!q) return true;
   const hay = norm([s.name, s.tagline, s.category, (s.use_cases||[]).join(" "), s.specialty, s.free_tier, s.free_models||"", s.paid_models||"", s.best_for||"", s.regions||""].join(" "));
   const words = hay.split(/[^a-z0-9]+/).filter(Boolean);
-  const tokens = norm(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !["crear","hacer","make","create","para","con","the","for","una","uno","que","como","quiero","necesito","mejor","best"].includes(t));
+  const tokens = norm(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !["crear","hacer","make","create","para","con","the","for","una","uno","que","como","quiero","necesito","mejor","best","gratis","free","sin","tarjeta","card","credit","no"].includes(t));
   if (!tokens.length) return true;
   return tokens.every((t) => {
     const alts = [t, ...(SYN[t] || [])];
@@ -83,8 +86,9 @@ function filtered() {
   });
 }
 
+function score(s){const q=norm(state.q||"");if(!q)return s.has_free_tier?1:0;const n=norm(s.name);let v=0;if(n===q)v+=100;else if(n.startsWith(q))v+=50;else if(n.includes(q))v+=30;if((s.use_cases||[]).some(u=>q.includes(u)))v+=10;if(s.has_free_tier)v+=5;if(s.quality_tier==="frontier")v+=3;return v;}
 function render() {
-  const list = filtered();
+  const list = filtered().sort((a,b)=>score(b)-score(a));
   $("#results-title").textContent = `Services (${list.length})`;
   $("#empty").hidden = list.length > 0;
   $("#grid").hidden = state.table;
@@ -105,7 +109,7 @@ function render() {
   }
   $("#grid").innerHTML = list.map((s) => `
     <article class="card">
-      <h3><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a></h3>
+      <h3><a href="/services/${esc(s.id)}/" rel="noopener">${esc(s.name)}</a></h3>
       <p class="tagline">${esc(s.tagline)}</p>
       <p class="limit">${esc(s.free_tier)}</p>
       ${s.free_models ? `<p class="notes">🆓 Models: ${esc(s.free_models)}</p>` : ""}

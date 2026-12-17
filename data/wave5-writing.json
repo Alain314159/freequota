@@ -1,0 +1,419 @@
+[
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-marketing",
+    "expires": "trial 7 days",
+    "free_tier": "No free tier; 7-day free trial on monthly Starter/Plus/Professional plans",
+    "has_free_tier": false,
+    "id": "scalenut",
+    "name": "Scalenut",
+    "notes": "Starter: 10 tracked prompts, 1 workspace/domain, 5 GEO articles and 5 optimizations/month at list limits (doubled on the annual offer). Pricing page does not state whether the trial needs a card.",
+    "paid_from": "$59/month Starter ($24/month billed annually on current 60%-off limited offer)",
+    "source_url": "https://www.scalenut.com/pricing",
+    "specialty": "specialist",
+    "tagline": "GEO/SEO platform: AI visibility tracking plus article creation and optimization",
+    "url": "https://www.scalenut.com/pricing",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-marketing",
+    "expires": "never",
+    "free_tier": "Free: 1 user, 10 queries/month, Topic Navigator, Keywords, SERP X-ray/Heatmap; no site inventory, tracked topics, Content Briefs or strategy documents",
+    "has_free_tier": true,
+    "id": "marketmuse",
+    "name": "MarketMuse",
+    "notes": "Uncertain: paid Optimize/Research/Strategy prices are not published (demo/sales quote); older $149/month figures are stale. Free limits corroborated by multiple Dec 2026 reads of the official pricing page; card requirement not stated.",
+    "paid_from": null,
+    "source_url": "https://marketmuse.com/pricing",
+    "specialty": "specialist",
+    "tagline": "Content intelligence and strategy platform (by Siteimprove)",
+    "url": "https://marketmuse.com/pricing",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-marketing",
+    "expires": null,
+    "free_tier": "No free tier; 'Start for free' trial offered on pricing page (trial length not stated there)",
+    "has_free_tier": false,
+    "id": "clearscope",
+    "name": "Clearscope",
+    "notes": "Essentials: 50 tracked queries, 50 pages, 20 Discoveries and 20 Drafts/month, unlimited users/projects, no minimum contract. Third parties report a 14-day trial, but the official pricing page read does not state length or card requirement.",
+    "paid_from": "$129/month Essentials",
+    "source_url": "https://www.clearscope.io/pricing",
+    "specialty": "specialist",
+    "tagline": "SEO/AI-answer content optimization with tracked queries and drafts",
+    "url": "https://www.clearscope.io/pricing",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-writing",
+    "expires": "trial 14 days",
+    "free_tier": "No free tier; 14-day free trial of Starter (up to 5 users, 5 Playbooks, 3 active connectors), no credit card required",
+    "has_free_tier": false,
+    "id": "writer",
+    "name": "WRITER",
+    "notes": "Official plans page publishes no dollar price: Starter is per-seat monthly/annual with fixed credit limits, Enterprise is contact-sales. Third-party $29/$39 per seat figures are not on the official page, so paid_from is null. API access included (expanded rate limits on Enterprise).",
+    "paid_from": null,
+    "source_url": "https://writer.com/plans/",
+    "specialty": "specialist",
+    "tagline": "Enterprise agentic AI platform with brand voice, playbooks and Knowledge Graph",
+    "url": "https://writer.com/plans/",
+    "use_cases": [
+      "write",
+      "marketing"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-writing",
+    "expires": "one-time credits, no time limit stated",
+    "free_tier": "Free: 5 one-time article credits on signup, no credit card required, solo use, up to 3 domains",
+    "has_free_tier": true,
+    "id": "byword",
+    "name": "Byword",
+    "notes": "Free credits do not replenish monthly. API access starts on Standard ($299/month). Annual billing saves 17%.",
+    "paid_from": "$99/month Starter (25 articles/month; $83/month billed annually)",
+    "source_url": "https://byword.ai/pricing/",
+    "specialty": "specialist",
+    "tagline": "SEO article generator publishing directly to CMSs",
+    "url": "https://byword.ai/pricing/",
+    "use_cases": [
+      "write",
+      "marketing"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-writing",
+    "expires": "one-time allowance; does not replenish monthly",
+    "free_tier": "Free account: 5,000 one-time words, no credit card; free site analysis without an account",
+    "has_free_tier": true,
+    "id": "koala-ai",
+    "name": "Koala AI",
+    "notes": "Plan prices/limits from official support docs (Starter $25, Professional $49, Boost $99/month; annual 20% less). API/webhooks included on paid plans. Older $9 entry price no longer listed.",
+    "paid_from": "$25/month Starter (45,000 words/month; $20/month billed annually)",
+    "source_url": "https://koala.sh/blog/best-ai-writers-for-seo",
+    "specialty": "specialist",
+    "tagline": "AI SEO writer (KoalaWriter) with research, internal links and CMS publishing",
+    "url": "https://koala.sh/blog/best-ai-writers-for-seo",
+    "use_cases": [
+      "write",
+      "marketing"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-writing",
+    "expires": "never",
+    "free_tier": "Free plan, no credit card required (limits not published on pricing page)",
+    "has_free_tier": true,
+    "id": "junia-ai",
+    "name": "Junia AI",
+    "notes": "Uncertain yearly price: Junia pages and Dec 2026 reads show $27/month billed yearly normally, with $17-$20 sale figures; confirm at checkout. API/team/AutoBlog start on Scale plans. Free-plan limits unpublished.",
+    "paid_from": "$34/month Growth, 10 SEO articles/month ($27/month billed yearly per Junia's own compare page)",
+    "source_url": "https://www.junia.ai/compare/junia-vs-frase",
+    "specialty": "specialist",
+    "tagline": "AI SEO writer with autoblogging, keyword research and 1-click linking",
+    "url": "https://www.junia.ai/pricing",
+    "use_cases": [
+      "write",
+      "marketing"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-writing",
+    "expires": "never",
+    "free_tier": "Free: 500-word limit per check, grammar/spelling/punctuation, 10 rephrases/day, 3 Sparks/day, 2 runs per report",
+    "has_free_tier": true,
+    "id": "prowritingaid",
+    "name": "ProWritingAid",
+    "notes": "English only. Premium removes word limit and adds desktop app/unlimited rephrases; Premium Pro adds more Sparks. Card requirement for Free not stated on pages read.",
+    "paid_from": "$10/month Premium billed yearly ($120/year; $30/month billed monthly)",
+    "source_url": "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free",
+    "specialty": "specialist",
+    "tagline": "Writing editor with grammar, style reports and AI rephrasing (Sparks)",
+    "url": "https://prowritingaid.com/en/Appclick/Desktop/App/Purchase",
+    "use_cases": [
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-writing",
+    "expires": "never",
+    "free_tier": "Free version on the website, no sign-up required: spelling, simple punctuation and some style checks in 30+ languages",
+    "has_free_tier": true,
+    "id": "languagetool",
+    "name": "LanguageTool",
+    "notes": "Browser extension became Premium-only (14-day Premium trial for extension users); website stays free. Free public API: 20 requests/min, 75,000 chars/min. Premium price above Basic was not captured on the page read, so paid_from is the Basic entry price.",
+    "paid_from": "$5.83/month Basic billed yearly ($69.90/year)",
+    "source_url": "https://languagetool.org/onboarding-premium?force_language=1",
+    "specialty": "specialist",
+    "tagline": "Multilingual grammar, spelling and style checker with paraphraser",
+    "url": "https://languagetool.org/",
+    "use_cases": [
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-marketing",
+    "expires": "trial 7 days",
+    "free_tier": "No free tier; 7-day free trial on Gold plan terms, no credit card required",
+    "has_free_tier": false,
+    "id": "neuronwriter",
+    "name": "NEURONwriter",
+    "notes": "Bronze: 2 projects, 25 content analyses, 15,000 AI credits/month. API access from Gold ($69/month). Yearly billing = 2 months free.",
+    "paid_from": "$23/month Bronze ($230/year billed yearly)",
+    "source_url": "https://neuronwriter.com/pricing/",
+    "specialty": "specialist",
+    "tagline": "SEO content optimization and AI visibility platform with NLP analysis",
+    "url": "https://neuronwriter.com/pricing/",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-marketing",
+    "expires": "never",
+    "free_tier": "Free limited use: 3 free searches/day unsubscribed; free Chrome extension",
+    "has_free_tier": true,
+    "id": "ubersuggest",
+    "name": "Ubersuggest",
+    "notes": "Paid plans also have a 7-day free trial (monthly subscriptions). Business $49/month, Enterprise $99/month, each with a lifetime option at 10x. Card requirement for free searches/trial not stated on pages read.",
+    "paid_from": "$29/month Individual (or $290 lifetime)",
+    "source_url": "https://neilpatel.com/blog/is-ubersuggest-worth-it/",
+    "specialty": "specialist",
+    "tagline": "Beginner SEO keyword/domain research tool by Neil Patel",
+    "url": "https://neilpatel.com/blog/is-ubersuggest-worth-it/",
+    "use_cases": [
+      "marketing"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-marketing",
+    "expires": "trial 14 days",
+    "free_tier": "No free tier; 14-day free trial (up to 10 projects, 750 tracked keywords/day, 20 AI prompts/day, 100K API credits), no credit card required; some free daily tool checks without an account",
+    "has_free_tier": false,
+    "id": "se-ranking",
+    "name": "SE Ranking",
+    "notes": "Growth $279/month ($223.20 annually); Enterprise custom. API/MCP access included from Core; standalone API pricing also sold separately.",
+    "paid_from": "$129/month Core ($103.20/month billed annually)",
+    "source_url": "https://seranking.com/subscription.html",
+    "specialty": "specialist",
+    "tagline": "All-in-one SEO/GEO platform with rank tracking, audits and AI articles",
+    "url": "https://seranking.com/subscription.html",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": false,
+    "category": "ai-marketing",
+    "expires": "trial 30 days",
+    "free_tier": "No free tier; 30-day free trial, no credit card required",
+    "has_free_tier": false,
+    "id": "sprout-social",
+    "name": "Sprout Social",
+    "notes": "Essentials: up to 5 profiles, AI Optimal Send Times. Standard $199, Professional $299, Advanced $399/seat/month billed annually. Older pricing FAQ text still quotes Standard from $99; the Essentials tier is the current entry plan per Sprout's Dec 2026 pages.",
+    "paid_from": "$79/seat/month Essentials billed annually ($99/seat/month billed monthly)",
+    "source_url": "https://sproutsocial.com/insights/which-sprout-social-plan-is-right-for-you/",
+    "specialty": "specialist",
+    "tagline": "Social media management, inbox, listening and analytics for teams",
+    "url": "https://sproutsocial.com/plans-and-pricing/",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": false,
+    "category": "ai-marketing",
+    "expires": "trial 14 days",
+    "free_tier": "No free tier; 14-day free trial of Pro, no credit card required",
+    "has_free_tier": false,
+    "id": "socialbee",
+    "name": "SocialBee",
+    "notes": "Bootstrap: up to 5 social profiles, AI content creation included on every plan. Posting stops when the trial expires. Prices exclude VAT/GST.",
+    "paid_from": "$29/month Bootstrap ($290/year billed annually)",
+    "source_url": "https://socialbee.com/pricing/",
+    "specialty": "specialist",
+    "tagline": "AI-powered social media scheduling, content creation and analytics",
+    "url": "https://socialbee.com/pricing/",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": false,
+    "category": "ai-marketing",
+    "expires": "never",
+    "free_tier": "Free forever: 1 user, 1 workspace, 3 social accounts (X excluded), 10 scheduled posts/account, 25 drafts, 24-hour post history",
+    "has_free_tier": true,
+    "id": "publer",
+    "name": "Publer",
+    "notes": "Free trials of paid features need no card. Business from $10/month per social account adds unlimited AI use and Brand Voices; every 10th account free. Paid per-account prices from Publer's Dec 2026 guides; pricing page itself renders prices dynamically.",
+    "paid_from": "$5/month per social account Professional",
+    "source_url": "https://publer.com/plans",
+    "specialty": "specialist",
+    "tagline": "Social media scheduling with AI assistant on paid Business plan",
+    "url": "https://publer.com/plans",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": false,
+    "category": "ai-marketing",
+    "expires": "trial 14 days",
+    "free_tier": "No free tier; 14-day free trial, no credit card required",
+    "has_free_tier": false,
+    "id": "vista-social",
+    "name": "Vista Social",
+    "notes": "Professional: 2 users, 15 profiles, 1,000 AI credits. Advanced $199/month, Scale $449/month, Enterprise custom. Trial account/data kept 30 days after expiry.",
+    "paid_from": "$99/month Professional ($950/year billed annually)",
+    "source_url": "https://vistasocial.com/llms.txt",
+    "specialty": "specialist",
+    "tagline": "Social media management for agencies with AI credits, inbox and reporting",
+    "url": "https://vistasocial.com/pricing/",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-marketing",
+    "expires": "never",
+    "free_tier": "Free: up to 10,000 subscribers, unlimited forms/landing pages and unlimited email broadcasts",
+    "has_free_tier": true,
+    "id": "kit",
+    "name": "Kit (formerly ConvertKit)",
+    "notes": "Free limits from Kit's official help center; Creator entry price corroborated by multiple Dec 2026 reads of kit.com/pricing (price scales with active subscribers; Pro from $79/month at 1,000). Automations/sequences start on Creator. Card requirement for Free not stated.",
+    "paid_from": "$39/month Creator at up to 1,000 subscribers ($390/year billed annually)",
+    "source_url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
+    "specialty": "specialist",
+    "tagline": "Email marketing and automation platform for creators",
+    "url": "https://kit.com/pricing",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": null,
+    "category": "ai-marketing",
+    "expires": "never",
+    "free_tier": "Free (formerly Launch): up to 2,500 subscribers, unlimited sends, website and podcast included, 1 publication/seat",
+    "has_free_tier": true,
+    "id": "beehiiv",
+    "name": "beehiiv",
+    "notes": "Plans renamed Oct 2026: Launch->Free, Scale->Lite, Max->Pro. Lite entry price corroborated by multiple Dec 2026 reads of the official pricing page; price scales with subscribers. Paid subscriptions/ad network/automations start on Lite. Card requirement for Free not stated on official pages read.",
+    "paid_from": "$59/month Lite at up to 1,000 subscribers ($49/month billed annually)",
+    "source_url": "https://www.beehiiv.com/blog/beehiiv-pricing-2026",
+    "specialty": "specialist",
+    "tagline": "Newsletter platform with website, podcast and recommendation network",
+    "url": "https://www.beehiiv.com/pricing",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-marketing",
+    "expires": "never",
+    "free_tier": "Free: up to 250 active profiles, 500 emails/month, $5 mobile messages and Composer usage/month (amount varies by page: $5-$10)",
+    "has_free_tier": true,
+    "id": "klaviyo",
+    "name": "Klaviyo",
+    "notes": "Marketing plan from $25/month at 500 profiles (limited-time $1 first month shown). Over the free profile limit, sending is blocked until back under it or upgraded. Card requirement for Free not stated.",
+    "paid_from": "$20/month Email at 500 active profiles (5,000 emails/month)",
+    "source_url": "https://www.klaviyo.com/pricing",
+    "specialty": "specialist",
+    "tagline": "Email/SMS marketing automation with AI Composer for ecommerce",
+    "url": "https://www.klaviyo.com/pricing",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": false,
+    "category": "ai-marketing",
+    "expires": "trial 14 days",
+    "free_tier": "No free tier; 14-day free trial, no credit card required (250 uploaded contacts, 1,000 emails, 100 credits)",
+    "has_free_tier": false,
+    "id": "instantly",
+    "name": "Instantly",
+    "notes": "Growth: unlimited email accounts/warmup, 1,000 contacts, 5,000 emails/month, AI Sequence Writer. Lead Finder/CRM/credits are separate paid add-ons (from $9/month). Older Instantly pages quote $37/month, which is the annual rate, not monthly.",
+    "paid_from": "$47/month Growth outreach ($37.60/month billed annually)",
+    "source_url": "https://instantly.ai/blog/instantly-vs-apollo-vs-smartlead-comparison/",
+    "specialty": "specialist",
+    "tagline": "Cold email outreach platform with unlimited accounts, warmup and AI sequence writer",
+    "url": "https://instantly.ai/blog/instantly-vs-apollo-vs-smartlead-comparison/",
+    "use_cases": [
+      "marketing",
+      "write"
+    ],
+    "verified_at": "2026-12-17"
+  }
+]

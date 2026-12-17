@@ -1,0 +1,342 @@
+[
+  {
+    "access_type": "both",
+    "card_required": null,
+    "category": "video",
+    "expires": "Daily credits renew at 00:00 UTC and expire at the end of the day if unused; membership credits expire at the next 30-day cycle",
+    "free_tier": "Basic $0: 60 initial credits plus 30 daily credits; Basic output up to 540p with PixVerse watermark",
+    "has_free_tier": true,
+    "id": "pixverse",
+    "name": "PixVerse",
+    "notes": "Standard is $10/mo monthly or $8/mo billed yearly ($96/yr) for 1,200 credits per 30 days plus 60 daily credits, watermark-free up to 720p. Web and API credits/memberships are separate. Official page prices checked 2026-10-15 per PixVerse; card requirement for free plan not stated on the official page read.",
+    "paid_from": "$10/mo",
+    "source_url": "https://pixverse.ai/en/ai-info-page",
+    "specialty": "specialist",
+    "tagline": "AI text/image-to-video generator with its own models plus partner models",
+    "url": "https://pixverse.ai/en",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": null,
+    "category": "video",
+    "expires": "Subscription credits valid 30 days; purchased and bonus credits valid 2 years (official pricing FAQ)",
+    "free_tier": "Free $0/mo: sign-up trial credits plus daily-login credits (amount not published on the pricing page read), 10 references/month, Q4 model at 540p costing 2 credits/sec",
+    "has_free_tier": true,
+    "id": "vidu",
+    "name": "Vidu AI",
+    "notes": "Standard $10/mo or $8.25/mo billed yearly ($99/yr) for 800 credits/month; Premium $43/mo, Ultimate $115/mo. Official pricing page rendered as a loading shell when fetched; figures are from the official page's indexed text. Free credit amount is uncertain: the official page does not publish a number in the text read, so no monthly free-credit count is claimed here.",
+    "paid_from": "$10/mo",
+    "source_url": "https://www.vidu.com/pricing",
+    "specialty": "specialist",
+    "tagline": "ShengShu AI video generator with multi-reference consistency",
+    "url": "https://www.vidu.com/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": null,
+    "category": "video",
+    "expires": "Subscription credits refresh on billing date (monthly) or every 30 days (annual) and do not roll over",
+    "free_tier": "Free $0: limited set of models, no monthly credits included, 1 generation at a time, visible watermark can appear, no commercial use",
+    "has_free_tier": true,
+    "id": "higgsfield",
+    "name": "Higgsfield AI",
+    "notes": "Starter $19/mo for 270 credits/month with commercial use; Plus $59/mo (1,200 credits), Ultra from $129/mo. Generations on free-plan models still deduct credits, and the free plan includes no monthly credits, so free generation volume depends on any promotional/sign-up credits. API has a separate dollar balance. Official pricing explainer says prices verified October 2026.",
+    "paid_from": "$19/mo",
+    "source_url": "https://higgsfield.ai/blog/higgsfield-pricing-explained",
+    "specialty": "specialist",
+    "tagline": "Multi-model AI video/image studio with camera-motion controls",
+    "url": "https://higgsfield.ai",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "video",
+    "expires": "Free credits do not expire but do not reset or renew; unused free credits are replaced when upgrading (official help center)",
+    "free_tier": "Free $0 forever, no billing: 800 one-time credits, LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
+    "has_free_tier": true,
+    "id": "ltx-studio",
+    "name": "LTX Studio",
+    "notes": "Lite $15/mo or $12/mo billed yearly ($144/yr) for 8,000 credits/month, still personal use; commercial license starts at Standard $35/mo ($28 billed yearly). LTX API is billed separately from Studio. Help center notes free credits may not be offered in every region.",
+    "paid_from": "$15/mo",
+    "source_url": "https://ltx.io/studio/pricing",
+    "specialty": "specialist",
+    "tagline": "Lightricks storyboard-to-video AI production studio",
+    "url": "https://ltx.io/studio/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": false,
+    "category": "video",
+    "expires": "Free daily credits expire at the end of the day",
+    "free_tier": "Free: 120 credits/day on US free web accounts (daily allowance varies by region); watermark-free downloads are a paid benefit",
+    "has_free_tier": true,
+    "id": "dreamina",
+    "name": "Dreamina (by CapCut)",
+    "notes": "Basic USD 15/mo for 1,575 credits/month (US reference rate); Standard $36/mo, Advanced $79/mo, Ultra $520/mo. Free credits work with eligible models such as Seedance for video. Distinct product from CapCut editor already listed. Official Dreamina page states no card required for the advertised free entry.",
+    "paid_from": "$15/mo",
+    "source_url": "https://dreamina.capcut.com/ai-video/ai-animation-generators-workflow-comparison",
+    "specialty": "specialist",
+    "tagline": "ByteDance AI image/video studio, home of Seedance models",
+    "url": "https://dreamina.capcut.com",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "video",
+    "expires": "Daily credits do not roll over",
+    "free_tier": "Free with a Google account, no subscription: 50 Flow credits/day; a Veo 3.1 Lite clip (4, 6 or 8s, 720p) costs 10 credits",
+    "has_free_tier": true,
+    "id": "google-flow",
+    "name": "Google Flow",
+    "notes": "Flow has no plan of its own: Google AI Plus $4.99/mo (US) adds 200 Flow credits/month, Pro $19.99/mo adds 1,000, Ultra $99.99/mo adds 10,000. Distinct from Gemini API/app entries already listed. Card requirement for the free daily credits not stated in the official help text quoted; marked null.",
+    "paid_from": "$4.99/mo",
+    "source_url": "https://support.google.com/flow/answer/16526234",
+    "specialty": "specialist",
+    "tagline": "Google AI filmmaking studio powered by Veo models",
+    "url": "https://support.google.com/flow/answer/16526234",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": null,
+    "category": "ai-video",
+    "expires": null,
+    "free_tier": "Developer Basic free, no upfront payment: 25 minutes/month of AI conversational video, 5 minutes/month of AI video generation, access to 25 stock replicas, 30+ languages",
+    "has_free_tier": true,
+    "id": "tavus",
+    "name": "Tavus",
+    "notes": "Developer Starter $59/mo plus pay-as-you-go (100 conversational minutes, 10 generation minutes); Growth $397/mo. Separate consumer PALs line: Free $0 with 15 minutes of voice/video calls, Plus $20/mo. Card requirement for free Basic not stated on pricing page; marked null.",
+    "paid_from": "$59/mo",
+    "source_url": "https://www.tavus.io/pricing",
+    "specialty": "specialist",
+    "tagline": "Real-time conversational AI humans (replicas) via API and no-code portal",
+    "url": "https://www.tavus.io/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": null,
+    "category": "video",
+    "expires": "Monthly Play credits do not roll over; credit-pack balances do not expire",
+    "free_tier": "No free tier listed on the official Hedra Play pricing page; after cancellation only limited watermarked generations remain available",
+    "has_free_tier": false,
+    "id": "hedra",
+    "name": "Hedra",
+    "notes": "Basic $20/mo billed monthly for 2,000 credits/month with commercial use; Pro $50/mo (7,200 credits), Ultra from $100/mo. Play credits and the USD API wallet are separate. No free plan or trial is shown on the official pricing page read.",
+    "paid_from": "$20/mo",
+    "source_url": "https://www.hedra.com/play/pricing",
+    "specialty": "specialist",
+    "tagline": "AI character/video generation platform (Hedra Play) plus model API",
+    "url": "https://www.hedra.com/play/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-video",
+    "expires": "Free projects expire after 3 days (official help center)",
+    "free_tier": "Free $0/mo: 60 credits/month, full editor, watermarked exports, 720p, projects expire after 3 days",
+    "has_free_tier": true,
+    "id": "vizard",
+    "name": "Vizard",
+    "notes": "1 credit per minute of uploaded video for clipping. Creator yearly price of $14.50/mo for 600 credits/month is from Vizard's official comparison page (updated November 2026); the separate Vizard Agent pricing page lists different Creator pricing, so paid_from is uncertain and should be rechecked on the pricing page. API spends the same plan credits at no extra fee.",
+    "paid_from": "$14.50/mo billed yearly",
+    "source_url": "https://vizard.ai/pricing",
+    "specialty": "specialist",
+    "tagline": "AI clipping of long videos into captioned shorts, with full editor",
+    "url": "https://vizard.ai/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-video",
+    "expires": null,
+    "free_tier": "No free tier: one free try on 1 video with no credit card, preview and edit only; downloading or posting requires a paid plan",
+    "has_free_tier": false,
+    "id": "klap",
+    "name": "Klap",
+    "notes": "Basic $29/mo or $14.50/mo billed yearly ($174/yr) for 100 clips/month; Pro $59/mo, Pro+ $189/mo. Prices corroborated by multiple December 2026 reads of the official pricing page; the official page itself could not be fetched in this run (browser rate limit), so treat as slightly less certain.",
+    "paid_from": "$29/mo",
+    "source_url": "https://klap.app/pricing",
+    "specialty": "specialist",
+    "tagline": "AI clipping of podcasts/streams into captioned vertical shorts",
+    "url": "https://klap.app/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-video",
+    "expires": "Unused paid-plan credits roll over for one extra month; free-plan credits do not carry into a paid upgrade",
+    "free_tier": "Free $0: 10 credits/month, up to 2 video ads or 20 image ads, 300 AI actors, 40 ad templates, watermarked exports",
+    "has_free_tier": true,
+    "id": "creatify",
+    "name": "Creatify",
+    "notes": "Standard $15/mo billed monthly or $10/mo billed yearly for 55 credits/month; Pro $55/mo (280 credits), Ultra $95/mo. Figures corroborated by multiple December 2026 reads of the official pricing page; the official page itself could not be fetched in this run (browser rate limit).",
+    "paid_from": "$15/mo",
+    "source_url": "https://creatify.ai/pricing",
+    "specialty": "specialist",
+    "tagline": "AI UGC video/image ads from a product URL, photos or script",
+    "url": "https://creatify.ai/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": false,
+    "category": "ai-video",
+    "expires": null,
+    "free_tier": "Free $0/forever: 5 videos/month, max 2-minute videos, 720p, Lumen5 branded outro, 2 AI voiceover minutes",
+    "has_free_tier": true,
+    "id": "lumen5",
+    "name": "Lumen5",
+    "notes": "Basic $19/mo billed yearly: unlimited videos up to 10 minutes, no Lumen5 branding. Official pricing FAQ: sign up free without payment details; card only required to upgrade. Free plan includes no AI animation minutes.",
+    "paid_from": "$19/mo billed yearly",
+    "source_url": "https://lumen5.com/pricing/",
+    "specialty": "specialist",
+    "tagline": "Turns blog posts, documents and scripts into branded marketing videos",
+    "url": "https://lumen5.com/pricing/",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "ai-video",
+    "expires": "Videos created during a free trial are kept for 90 days",
+    "free_tier": "No free tier: free trial only, max 3 videos, 2,000 credits, watermarked exports, no downloads; AI avatars not included in free trial",
+    "has_free_tier": false,
+    "id": "vyond",
+    "name": "Vyond",
+    "notes": "Starter $99/mo or $699 billed annually with 10,000 credits/user/month; Professional $199/mo or $1,199/yr. Paid plan trials may be offered in select regions for $10. Card requirement for the free trial not stated on the official pages read; marked null.",
+    "paid_from": "$99/mo",
+    "source_url": "https://www.vyond.com/faqs/",
+    "specialty": "specialist",
+    "tagline": "Animated business/training video maker with AI avatars and instant video",
+    "url": "https://www.vyond.com/faqs/",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-video",
+    "expires": null,
+    "free_tier": "Free $0, no credit card: 3 lip-sync video generations/month up to 15 seconds each (watermarked), plus a shared pool of 10 text-to-speech/dubbing generations/month (up to 3 dubbing)",
+    "has_free_tier": true,
+    "id": "sync-labs",
+    "name": "sync. labs (sync.so)",
+    "notes": "Usage-billed plans (Hobbyist/Creator/Growth/Scale) charge a monthly base fee plus per-frame lip-sync usage (about $0.04-$0.05/sec for lipsync-2 at 25fps, up to $0.133/sec for sync-3); no bundled generations. Free generations end once subscribed. The $5 Hobbyist base fee is corroborated by December 2026 reads of the official pricing page; official docs read here confirm the free allowance and usage model.",
+    "paid_from": "$5/mo + usage",
+    "source_url": "https://sync.so/docs/product/billing",
+    "specialty": "specialist",
+    "tagline": "Lip-sync, dubbing and dialogue replacement for existing video",
+    "url": "https://sync.so",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": false,
+    "category": "ai-video",
+    "expires": "Trial minutes expire 7 days after account creation (per terms summarized in December 2026 reads)",
+    "free_tier": "No free tier: free trial only with 3 minutes of localization, no credit card, voice cloning and built-in editor; no lip-sync on trial",
+    "has_free_tier": false,
+    "id": "rask-ai",
+    "name": "Rask AI",
+    "notes": "Creator $39/mo billed monthly or $329/yr for 25 minutes/month (300/year); Creator Pro $99/mo adds multi-speaker lip-sync. One minute = one minute of finished translated video per language. Figures corroborated by multiple late-2026 reads of the official pricing page; the official page itself could not be fetched in this run (browser rate limit).",
+    "paid_from": "$39/mo",
+    "source_url": "https://www.rask.ai/pricing",
+    "specialty": "specialist",
+    "tagline": "AI video dubbing/translation with voice cloning and lip-sync on higher plans",
+    "url": "https://www.rask.ai/pricing",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "both",
+    "card_required": true,
+    "category": "ai-video",
+    "expires": "Trial lasts 72 hours from sign-up",
+    "free_tier": "No free tier: 72-hour free trial with 1,000 credits and all features unlocked; card required (hold, not charged) and Starter starts automatically unless cancelled",
+    "has_free_tier": false,
+    "id": "arcads",
+    "name": "Arcads",
+    "notes": "Starter 8,000 credits/month at $1,056/yr standard yearly price (about $88/mo); one talking-actor video up to 2 minutes uses 800 credits. Dollar prices are shown in-app and Arcads warns it tests pricing, so account prices may differ. Figures from Arcads help center as read in December 2026; official help page could not be fetched in this run (browser rate limit).",
+    "paid_from": "$88/mo billed yearly",
+    "source_url": "https://help.arcads.ai/en/articles/17595066-how-does-arcads-pricing-work",
+    "specialty": "specialist",
+    "tagline": "AI actor UGC talking-head video ads from a script",
+    "url": "https://arcads.ai",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  },
+  {
+    "access_type": "app",
+    "card_required": null,
+    "category": "video",
+    "expires": null,
+    "free_tier": "No free tier: paid $5 trial for 5 days with 500 credits and full access, converting to Creator at $29/mo unless cancelled",
+    "has_free_tier": false,
+    "id": "kaiber",
+    "name": "Kaiber",
+    "notes": "Starter $10/mo or $8/mo billed annually for 500 credits/month (no Beat Sync); Creator $29/mo (1,500 credits), Pro $99/mo. Credit expiry is conflicting across sources (help center: credits do not expire/roll over; terms: expire one year after issuance), so expires is null. UNCERTAIN: source_url is a secondary page summarizing kaiber.ai pricing checked 2026-12-17 because the official pricing page could not be fetched in this run (browser rate limit); recheck kaiber.ai/pricing before merging.",
+    "paid_from": "$10/mo",
+    "source_url": "https://saaspic.com/tools/kaiber-ai/",
+    "specialty": "specialist",
+    "tagline": "AI video/animation for music visuals with Beat Sync",
+    "url": "https://kaiber.ai",
+    "use_cases": [
+      "video"
+    ],
+    "verified_at": "2026-12-17"
+  }
+]

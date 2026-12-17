@@ -1,0 +1,212 @@
+[
+  {
+    "id": "pipedream",
+    "name": "Pipedream",
+    "category": "workflow-automation",
+    "tagline": "Developer-first workflows, integrations and MCP tools for AI agents",
+    "free_tier": "Free $0 development-only plan, no card required, all features in development, unlimited team; production use requires a paid plan",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$99/mo billed annually ($150/mo monthly) for Startup production plan",
+    "card_required": false,
+    "expires": null,
+    "url": "https://pipedream.com/pricing",
+    "source_url": "https://pipedream.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Pricing changed in late 2026 to a Connect-based model: Free is development only, Startup includes 100 external users and 10,000 usage credits/mo. Earlier workflow plans (100 free credits/mo, Basic $29/mo) were replaced; confirm current terms on the pricing page.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "activepieces",
+    "name": "Activepieces",
+    "category": "workflow-automation",
+    "tagline": "Open-source AI workflow automation with agents, flows and MCP",
+    "free_tier": "1,000 credits/month, unlimited flows, up to 5 users, chat-to-automation, agents, tables, MCPs and API access; free forever, no card",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$20/mo flat (Plus, 10,000 credits/month)",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.activepieces.com/pricing",
+    "source_url": "https://www.activepieces.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "One credit covers a whole run regardless of steps; AI steps on included models cost extra based on model cost, each agent tool call is 1 credit. Self-hostable Community Edition also available.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "dify",
+    "name": "Dify",
+    "category": "ai-agents",
+    "tagline": "Visual builder for AI agents, chatbots and agentic workflows with RAG",
+    "free_tier": "Sandbox free: 500 app runs/month, 200 one-time AI credits (basic models), 1 team member, up to 5 apps, 50 knowledge documents, 50 MB vector storage, 1,000 trigger events total",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$59 per workspace/mo billed annually ($590/year, Professional)",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://dify.ai/pricing/dify-cloud",
+    "source_url": "https://dify.ai/pricing/dify-cloud",
+    "verified_at": "2026-12-17",
+    "notes": "AI credits do not reset on Sandbox; you can bring your own model API keys after credits run out. Self-hosted Community Edition is also free under the Dify Open Source License.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "flowise",
+    "name": "Flowise",
+    "category": "ai-agents",
+    "tagline": "Open-source visual builder for LLM apps and AI agents",
+    "free_tier": "Cloud Free $0/mo: 2 flows & assistants, 100 predictions/month, 5 MB storage; self-hosted open-source edition free",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$35/mo (Cloud Starter, unlimited flows, 10,000 predictions/month)",
+    "card_required": null,
+    "expires": null,
+    "url": "https://flowiseai.com/",
+    "source_url": "https://flowiseai.com/",
+    "verified_at": "2026-12-17",
+    "notes": "WARNING: vendor announced sunset in 2026 (code freeze 29 Jul 2026, repo archived 10 Aug 2026, end of life 31 Aug 2026); cloud pricing was still shown on the homepage in Nov 2026. Verify availability before building on it.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "langflow",
+    "name": "Langflow",
+    "category": "ai-agents",
+    "tagline": "Open-source visual builder for AI agents, RAG apps and MCP servers",
+    "free_tier": "Free and MIT-licensed: full platform self-hosted (pip/Docker) or free Desktop app, no usage caps on flows or users; you pay only hosting and model API costs",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": null,
+    "card_required": null,
+    "expires": "never",
+    "url": "https://www.langflow.org/",
+    "source_url": "https://www.langflow.org/",
+    "verified_at": "2026-12-17",
+    "notes": "No first-party hosted cloud since DataStax removed hosted Langflow in Apr 2026; IBM sells Elite Support at unpublished prices, so no published paid plan.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "coze",
+    "name": "Coze",
+    "category": "ai-agents",
+    "tagline": "ByteDance platform for building AI agents, bots and workflows",
+    "free_tier": "Free to build; each account gets 30 free API calls and 100 free Web SDK calls, plus 10 free workflow test runs per day; model/plugin usage beyond that is billed in Coze tokens",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": null,
+    "card_required": null,
+    "expires": null,
+    "url": "https://docs.coze.com/guides/token",
+    "source_url": "https://docs.coze.com/guides/token",
+    "verified_at": "2026-12-17",
+    "notes": "Coze Premium subscription exists but its price was not verified on an official page in this pass, so paid_from is null. Free API/SDK quotas are one-time, not monthly.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "mindstudio",
+    "name": "MindStudio",
+    "category": "ai-agents",
+    "tagline": "No-code visual builder for AI agents with 200+ models",
+    "free_tier": "Free $0/mo plus AI usage: 1 agent, 1,000 runs/month, 200+ models via service router with no API keys required, or bring your own keys",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$20/mo ($16/mo billed yearly) for Individual, plus AI usage at provider rates",
+    "card_required": null,
+    "expires": "never",
+    "url": "https://mindstudio.ai/pricing",
+    "source_url": "https://mindstudio.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Model usage bills on top of every plan including Free, so Free is not fully $0 in practice. Pricing page now leads with Remy ($99/mo after trial) and lists this builder as Legacy MindStudio.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "stackai",
+    "name": "StackAI",
+    "category": "ai-agents",
+    "tagline": "No-code enterprise AI agent and document workflow platform",
+    "free_tier": "Free $0/mo: 500 runs/month, 2 projects, 1 seat, community support on Discord",
+    "has_free_tier": true,
+    "access_type": "app",
+    "paid_from": null,
+    "card_required": null,
+    "expires": "never",
+    "url": "https://www.stackai.com/pricing",
+    "source_url": "https://www.stackai.com/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "No published self-serve paid tier: only Free and custom-priced Enterprise (SSO, on-prem/VPC, dedicated infrastructure). Acquired by Asana in 2026.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "dust",
+    "name": "Dust",
+    "category": "ai-agents",
+    "tagline": "Team workspace for custom AI agents on company knowledge and tools",
+    "free_tier": "No standing free tier: Free seat is $0 with 500 credits lifetime that never renew, then an upgrade is required",
+    "has_free_tier": false,
+    "access_type": "both",
+    "paid_from": "€24/seat/mo billed yearly (€30/mo monthly) for Pro with 8,000 credits/seat/month, excl. VAT",
+    "card_required": null,
+    "expires": "500 lifetime credits, no renewal",
+    "url": "https://dust.tt/home/pricing",
+    "source_url": "https://dust.tt/home/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "Free/Pro/Max are seat types inside the Business plan (teams up to 100) and can be mixed. Prices shown in euros on the official page; USD visitors may see dollar equivalents.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  },
+  {
+    "id": "browse-ai",
+    "name": "Browse AI",
+    "category": "ai-agents",
+    "tagline": "No-code web robots that scrape and monitor websites into structured data",
+    "free_tier": "Free forever: 50 credits/month (up to 50 pages and/or 2,500 rows), 2 domains, 3 team members, unlimited robots, REST API/webhooks and residential proxies included, no card",
+    "has_free_tier": true,
+    "access_type": "both",
+    "paid_from": "$19/mo billed annually ($228/year, Personal; $48/mo month-to-month)",
+    "card_required": false,
+    "expires": "never",
+    "url": "https://www.browse.ai/pricing",
+    "source_url": "https://www.browse.ai/pricing",
+    "verified_at": "2026-12-17",
+    "notes": "One credit is one standard page or 50 rows, whichever is more; premium sites cost 2-10 credits per run. Failed tasks are free.",
+    "use_cases": [
+      "agents",
+      "automation"
+    ],
+    "specialty": "specialist"
+  }
+]
