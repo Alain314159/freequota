@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Tier Radar — Verified free tiers for AI APIs & dev services</title>
+<meta name="description" content="A verified directory of free tiers for AI APIs and developer services: real limits, card requirements and expiry, re-checked automatically every week.">
+<link rel="canonical" href="https://free-tier-radar.pages.dev/">
+<meta property="og:title" content="Free Tier Radar">
+<meta property="og:description" content="Verified free tiers for AI APIs & dev services. Real limits, re-checked weekly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://free-tier-radar.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Free Tier Radar","url":"https://free-tier-radar.pages.dev/","description":"Verified free tiers for AI APIs and developer services."}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>📡 Free Tier Radar</h1>
+    <p class="sub">Free tiers for AI APIs &amp; developer services — with the <strong>real limits</strong>, whether a card is required, and when they expire. Every entry is verified against the official pricing page and re-checked automatically every week.</p>
+    <p class="meta" id="meta">Loading dataset…</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search services, limits, categories…" aria-label="Search">
+      <label class="toggle"><input type="checkbox" id="nocard"> No card required</label>
+      <label class="toggle"><input type="checkbox" id="noexpire"> Never expires</label>
+    </div>
+    <nav id="cats" aria-label="Categories"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="changes" hidden>
+    <h2>Recent changes</h2>
+    <ul id="changes-list"></ul>
+  </section>
+  <section>
+    <h2 id="results-title">Services</h2>
+    <div id="grid" class="grid"></div>
+    <p id="empty" hidden>No services match. Try clearing filters.</p>
+  </section>
+  <section id="support">
+    <h2>Support the radar</h2>
+    <p>Free Tier Radar is open source and free. If it saved you from a surprise bill or a dead free tier, consider supporting its maintenance. Donation options are listed in the repository.</p>
+    <p><a class="btn" href="https://github.com/Alain314159/free-tier-radar">⭐ Star on GitHub</a></p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Dataset: <a href="data/services.json">services.json</a> (MIT) · Limits verified against official pages; always confirm before depending on a free tier in production.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

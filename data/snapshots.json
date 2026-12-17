@@ -1,0 +1,272 @@
+{
+  "google-gemini-api": {
+    "hash": "95cb3d882ab600b907007fc30dfa7e4f2570b27e0f9831386e7e822294bd1356",
+    "checked_at": "2026-12-17",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  "groq": {
+    "hash": "13ee8b8bda080e19a911c5b90201695a345d9b2c7cf6f0e1ac51cf52cdf84491",
+    "checked_at": "2026-12-17",
+    "source_url": "https://console.groq.com/docs/rate-limits"
+  },
+  "cerebras": {
+    "hash": "18da426051d1ae398bfe45458c28d5f35211451b487eeedce7abf35b2c269614",
+    "checked_at": "2026-12-17",
+    "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
+  },
+  "openrouter-free": {
+    "hash": "1a4a2efa2ffa4a47ec3ac4640bc28a48af2f0ab76d099800c0b4c5ba6497e06d",
+    "checked_at": "2026-12-17",
+    "source_url": "https://openrouter.ai/collections/free-models"
+  },
+  "mistral-la-plateforme": {
+    "hash": "bf47eb484953f523c103a727bcd2f8033fcd2f3988ac7964d9c1190964335599",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits"
+  },
+  "cohere": {
+    "hash": "4794fcc4e4d18dac57d4d8c14d044e154455fb6a09d911ace7db3155d16df73f",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.cohere.com/docs/rate-limits"
+  },
+  "hugging-face-inference": {
+    "hash": "85395f596bd9b12801248b77a3448f555f71b8cb82299d9bfb922742294f1f16",
+    "checked_at": "2026-12-17",
+    "source_url": "https://huggingface.co/docs/inference-providers/pricing"
+  },
+  "together-ai": {
+    "hash": "f03842122e9aaef45d9f5e185ad39590dfbbe6aa097e36e25de949b7d2a0b2a2",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.together.ai/docs/administration/billing"
+  },
+  "fireworks-ai": {
+    "hash": "6a0add6fb4fc1dfaeecf1365f2c8a2238ec7d75e9549157950cad4df3421afa1",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit"
+  },
+  "sambanova-cloud": {
+    "hash": "c3342b20a58cff102e4ccb7f6f7a07347dda092e70590654fbd1b0c9d5ef8989",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits"
+  },
+  "nvidia-nim": {
+    "hash": "b2370efce7a9c251110a69848900622789d9d5b03c9544a59f33164cd66d4566",
+    "checked_at": "2026-12-17",
+    "source_url": "https://build.nvidia.com/ibm"
+  },
+  "github-models": {
+    "hash": "9c3c8872cc6805dcb8af5cc2c1034dacb5ac2e27da734fdf84f9aa2eca0925e7",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.github.com/en/github-models"
+  },
+  "voyage-ai": {
+    "hash": "821280929a39cf093d7bdefe8061a8377ae9f462d8111a7d7576d14d6cb62e11",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.voyageai.com/docs/pricing"
+  },
+  "jina-ai": {
+    "hash": "54e5f84474dbe468057f98c7dbc655e2f5c19731aae00510f165dccb95c05288",
+    "checked_at": "2026-12-17",
+    "source_url": "https://jina.ai/reader"
+  },
+  "tavily": {
+    "hash": "8006df2b3062f7e14c33bd298ddfbaf092afb5d9a7fcefc4e405bc0edb2d5fd6",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.tavily.com/documentation/api-credits"
+  },
+  "brave-search-api": {
+    "hash": "a76ec5748c095467fdb7114ac99e48d65502c03b966e38f4f0161067571515c8",
+    "checked_at": "2026-12-17",
+    "source_url": "https://api-dashboard.search.brave.com/documentation/pricing"
+  },
+  "elevenlabs": {
+    "hash": "8a4c9e251f1a3cb7152ccea5c85c531732ad89e3d87d068a42352f861335b15a",
+    "checked_at": "2026-12-17",
+    "source_url": "https://elevenlabs.io/pricing"
+  },
+  "deepgram": {
+    "hash": "727c7a525baec9fb4cd985c611037ebca9cd0bac464fd981304235802c8048e0",
+    "checked_at": "2026-12-17",
+    "source_url": "https://deepgram.com/pricing"
+  },
+  "assemblyai": {
+    "hash": "ff412e6e57bd382088ceec00134e97aa15609721c1e14f200acd9ff080038566",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.assemblyai.com/docs/billing-and-pricing"
+  },
+  "replicate": {
+    "hash": "73298bdbafa1eaf4011874ab9ba4d33d09e8974afb976576b15fcb9932ca82e0",
+    "checked_at": "2026-12-17",
+    "source_url": "https://replicate.com/pricing"
+  },
+  "cloudinary": {
+    "hash": "18510614aa50963543b57d1108bd265a30c71b5e85711190d1f11f3f666dc5f4",
+    "checked_at": "2026-12-17",
+    "source_url": "https://cloudinary.com/pricing"
+  },
+  "imagekit": {
+    "hash": "abf117c53185fa2fe079764487401634d5bb33d2d08cb54ea061cc1588fb4158",
+    "checked_at": "2026-12-17",
+    "source_url": "https://imagekit.io/plans/"
+  },
+  "uploadthing": {
+    "hash": "29d60a52bf19cd99d201e039c5ee1fd096063524ab1b938c03ce3b188906a089",
+    "checked_at": "2026-12-17",
+    "source_url": "https://uploadthing.com/"
+  },
+  "pinecone": {
+    "hash": "735d1137810cc266363c523d80941794057d2d265386a70c9d8a6d07c587bb50",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.pinecone.io/pricing/"
+  },
+  "qdrant-cloud": {
+    "hash": "6b52820b02c419862f57e699e5b94d4d5e0361f5e6c91a138e89b4066705dc97",
+    "checked_at": "2026-12-17",
+    "source_url": "https://qdrant.tech/pricing/"
+  },
+  "algolia": {
+    "hash": "fdb860e0db7927f60f0ade0249197a4c4b3aef478a127f577a048b8580158dbd",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.algolia.com/pricing/free-plan"
+  },
+  "typesense-cloud": {
+    "hash": "6e0c69cc5fcecd731dc658c3aa32f4586e9b84411e492899a9582f1970ea5d06",
+    "checked_at": "2026-12-17",
+    "source_url": "https://cloud.typesense.org/pricing"
+  },
+  "cloudflare-workers": {
+    "hash": "e2c735184a61061e0dbfaa3910123ec44e18df39a456c3e9db572e12f2588d78",
+    "checked_at": "2026-12-17",
+    "source_url": "https://developers.cloudflare.com/workers/platform/pricing"
+  },
+  "cloudflare-pages": {
+    "hash": "392a26e617bac42fa987f842731fd24f39875a3d3e15c984aeae135405951105",
+    "checked_at": "2026-12-17",
+    "source_url": "https://developers.cloudflare.com/pages/platform/limits"
+  },
+  "cloudflare-r2": {
+    "hash": "38d01f6d133e57c3585407935c2759d7d80575d550065f50eaed99271485f029",
+    "checked_at": "2026-12-17",
+    "source_url": "https://developers.cloudflare.com/r2/pricing"
+  },
+  "cloudflare-d1": {
+    "hash": "0719018fcdc9cd52985735b98438c9845bb6a1488051b65d15a0040e42db4fc5",
+    "checked_at": "2026-12-17",
+    "source_url": "https://developers.cloudflare.com/d1/platform/pricing"
+  },
+  "vercel": {
+    "hash": "a96e5dac467c1410aae4390136148d821d6828e4b1a6340b849efda1055470db",
+    "checked_at": "2026-12-17",
+    "source_url": "https://vercel.com/pricing"
+  },
+  "netlify": {
+    "hash": "d2eefe631e6892fa7a6099dd472e210446fc8f98cb53f54ba3d13af3944ffa74",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/"
+  },
+  "render": {
+    "hash": "34e4ae2c9e48c9de1f23d3bd7717c1baf0a0d477068a71993535fa10c22458eb",
+    "checked_at": "2026-12-17",
+    "source_url": "https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses"
+  },
+  "railway": {
+    "hash": "74da4156b4f7a54457873def8d124c786d5df9b15df76ce373955d5f0ae41199",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.railway.com/pricing/free-plan"
+  },
+  "deno-deploy": {
+    "hash": "8645d723067569d6ce88ef2d7eda5372d9f1fd7db331ccbd6dde4ea6af76ab28",
+    "checked_at": "2026-12-17",
+    "source_url": "https://deno.com/deploy/pricing"
+  },
+  "fly-io": {
+    "hash": "79924122d5a54629a989503033647f06b22e065bb558528b513ac1d0e1feaca7",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.fly.io/about/free-plan"
+  },
+  "oracle-cloud-always-free": {
+    "hash": "a4fdfc23b2bbbbc22e975e66513d8fcae2d068c1a75a6a1e1aa16310a8f94178",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
+  },
+  "convex": {
+    "hash": "10d22a3a053c1e52efbc02935e95034ede5e3f6b6aa058daafaa00854e50955e",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.convex.dev/production/state/limits"
+  },
+  "appwrite-cloud": {
+    "hash": "ac80a3898a37c97fc5d9375ee46801cb553fe47a1162697ce95f596239f08d67",
+    "checked_at": "2026-12-17",
+    "source_url": "https://appwrite.io/pricing"
+  },
+  "supabase": {
+    "hash": "2f2ea25bc183ac41652ba5c26f6535cf26e8d893948b9331c68f32a059c187b3",
+    "checked_at": "2026-12-17",
+    "source_url": "https://supabase.com/llms-full.txt"
+  },
+  "neon": {
+    "hash": "40d519060e96fcc32260b369bf51dc4d07bac4469d3ab79f2e3a1a08ee0cce58",
+    "checked_at": "2026-12-17",
+    "source_url": "https://neon.com/docs/introduction/plans"
+  },
+  "turso": {
+    "hash": "12a2fb13df02f99f5737a45be85c542fed6a86341ac8c5ce056eefa2a0c8270b",
+    "checked_at": "2026-12-17",
+    "source_url": "https://turso.tech/pricing?frequency=monthly"
+  },
+  "upstash": {
+    "hash": "b74d140b6dd166f583aca76ca9c7eb47d773a2a88892fed24e022c4bfe8ea393",
+    "checked_at": "2026-12-17",
+    "source_url": "https://upstash.com/pricing/redis"
+  },
+  "mongodb-atlas": {
+    "hash": "42e2092a98a93483d9f5fab9a3baa9ed3445bf10903d344a1b4f015aa7a2fcc4",
+    "checked_at": "2026-12-17",
+    "source_url": "https://www.mongodb.com/pricing"
+  },
+  "firebase": {
+    "hash": "dd9c2479e97171091bc5b44c62f3d0d2cfd94dcf88ceb1939c82f0817697ac07",
+    "checked_at": "2026-12-17",
+    "source_url": "https://firebase.google.com/pricing"
+  },
+  "resend": {
+    "hash": "b9bb86f5af66ebd9e5feb64cee0f5db7f92121ce57bfb6e54ef2ec75359afe8c",
+    "checked_at": "2026-12-17",
+    "source_url": "https://resend.com/pricing"
+  },
+  "posthog": {
+    "hash": "9714c94555077643ba174d2bd24f80d5e1154e09af1719d2a6b73ca225e86c11",
+    "checked_at": "2026-12-17",
+    "source_url": "https://posthog.com/pricing"
+  },
+  "sentry": {
+    "hash": "91aaff62107892efc99cd2a2c6b044d26da8a5444cead51153e025f00e04dcdf",
+    "checked_at": "2026-12-17",
+    "source_url": "https://sentry.io/pricing/"
+  },
+  "github-actions": {
+    "hash": "3220d9c85ed6244218b4744d614f83c092b6584c0f73e17f7395c486109ce5bf",
+    "checked_at": "2026-12-17",
+    "source_url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+  },
+  "gitlab-ci": {
+    "hash": "fd0af3844d480a8905dcfec0bb2de5a338e57b6967afdc7bdb7a844cb254a020",
+    "checked_at": "2026-12-17",
+    "source_url": "https://about.gitlab.com/pricing"
+  },
+  "clerk": {
+    "hash": "c36ab30ce632ba45308f532393c3b71f00cdbbee02b2eea9868cfcc4c0a048ce",
+    "checked_at": "2026-12-17",
+    "source_url": "https://clerk.com/pricing"
+  },
+  "auth0": {
+    "hash": "639497eccbbbae0fe48c308d4fffa415002d94981d758befb74e6540606b3460",
+    "checked_at": "2026-12-17",
+    "source_url": "https://auth0.com/pricing"
+  },
+  "workos": {
+    "hash": "fa8afdbe83682d92d4de8a026a6867f663415e60d8e018b8b732ba5d9686e775",
+    "checked_at": "2026-12-17",
+    "source_url": "https://workos.com/pricing.md"
+  }
+}

@@ -1,0 +1,32 @@
+:root{--bg:#0b1020;--card:#141b33;--text:#e8ecf8;--muted:#9aa6c7;--accent:#4ade80;--border:#26315c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 8px}
+h1{font-size:2.4rem;margin:0 0 8px}
+.sub{color:var(--muted);max-width:720px;font-size:1.05rem}
+.meta{color:var(--accent);font-size:.9rem}
+.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:20px 0 12px}
+#q{flex:1;min-width:240px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1rem}
+.toggle{color:var(--muted);font-size:.95rem;cursor:pointer}
+#cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--border);background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:.9rem}
+.chip.active{background:var(--accent);color:#06280f;border-color:var(--accent);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.card h3 a{color:var(--text);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.tagline{color:var(--muted);margin:0 0 10px;font-size:.92rem}
+.limit{font-size:.98rem;margin:0 0 12px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.75rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.badge.good{color:var(--accent);border-color:var(--accent)}
+.badge.warn{color:#fbbf24;border-color:#fbbf24}
+.notes{color:var(--muted);font-size:.85rem;margin-top:10px}
+.verified{color:var(--muted);font-size:.78rem;margin-top:10px}
+.verified a{color:var(--muted)}
+#changes{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:6px 20px;margin:24px 0}
+.btn{display:inline-block;background:var(--accent);color:#06280f;font-weight:700;padding:10px 20px;border-radius:12px;text-decoration:none}
+footer{color:var(--muted);font-size:.88rem;padding:24px 20px 48px}
+footer a{color:var(--accent)}

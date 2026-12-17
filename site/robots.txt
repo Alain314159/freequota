@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://free-tier-radar.pages.dev/sitemap.xml

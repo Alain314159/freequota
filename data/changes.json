@@ -1,0 +1,56 @@
+[
+  {
+    "date": "2026-12-14",
+    "service": "Groq",
+    "summary": "Free tier cut: main chat models 1,000 \u2192 100 requests/day (30 \u2192 10 RPM).",
+    "source_url": "https://console.groq.com/docs/rate-limits"
+  },
+  {
+    "date": "2026-11-01",
+    "service": "Mistral",
+    "summary": "Free Experiment API tier removed; Free mode no longer includes API usage.",
+    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+  },
+  {
+    "date": "2026-11-01",
+    "service": "Hugging Face",
+    "summary": "Free monthly inference credit removed; free accounts now get none.",
+    "source_url": "https://huggingface.co/docs/inference-providers/pricing"
+  },
+  {
+    "date": "2026-08-01",
+    "service": "Algolia",
+    "summary": "Free plan included records cut 1,000,000 \u2192 50,000.",
+    "source_url": "https://www.algolia.com/pricing/free-plan"
+  },
+  {
+    "date": "2026-07-30",
+    "service": "GitHub Models",
+    "summary": "Fully retired: playground, catalog and inference API shut down.",
+    "source_url": "https://docs.github.com/en/github-models"
+  },
+  {
+    "date": "2026-04-14",
+    "service": "Netlify",
+    "summary": "Bandwidth/compute credit rates doubled, halving what 300 free credits buy.",
+    "source_url": "https://www.netlify.com/changelog/tag/billing/"
+  },
+  {
+    "date": "2026-02-03",
+    "service": "Firebase",
+    "summary": "Cloud Storage removed from the free Spark plan; Blaze required.",
+    "source_url": "https://firebase.google.com/pricing"
+  },
+  {
+    "date": "2026-02-01",
+    "service": "Brave Search API",
+    "summary": "Free 2,000 queries/month plan removed; replaced by $5/month credit, card required.",
+    "source_url": "https://api-dashboard.search.brave.com/documentation/pricing"
+  },
+  {
+    "date": "2026-02-05",
+    "service": "Clerk",
+    "summary": "Free tier raised: 10,000 \u2192 50,000 monthly retained users.",
+    "source_url": "https://clerk.com/pricing"
+  }
+]
