@@ -12,6 +12,7 @@ import re
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,7 +24,11 @@ GITHUB = "https://github.com/Alain314159/freequota"
 DONATION_ADDRESS = "0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372"
 
 services = json.loads((ROOT / "data/services.json").read_text())
-changes = json.loads((ROOT / "data/changes.json").read_text())
+# Defense in depth: bot flags belong in data/pending-flags.json (unreviewed,
+# never published); even if a type=flagged entry leaks into changes.json,
+# it must not reach /changes/, the RSS feed or the sitemap.
+changes = [c for c in json.loads((ROOT / "data/changes.json").read_text())
+           if c.get("type") != "flagged"]
 by_id = {s["id"]: s for s in services}
 
 index_html = (SITE / "index.html").read_text()
@@ -31,6 +36,22 @@ if DONATION_ADDRESS not in index_html:
     raise SystemExit("donation address in gen_pages.py does not match site/index.html")
 
 QUALITY_RANK = {"frontier": 0, "strong": 1, "good": 2, "basic": 3}
+
+
+def safe_https_url(value):
+    """Return value only if it is an https URL with a host and no userinfo.
+
+    Data files are contributor-edited; never emit a javascript:/data:/http:
+    (or credential-bearing) href from them.
+    """
+    if not isinstance(value, str):
+        return None
+    parsed = urlparse(value.strip())
+    if parsed.scheme != "https" or not parsed.hostname:
+        return None
+    if parsed.username or parsed.password:
+        return None
+    return value.strip()
 
 
 def esc(x):
@@ -264,23 +285,23 @@ for s in services:
     ) + "</table>"
 
     source_bits = []
-    if s.get("source_url"):
+    if safe_https_url(s.get("source_url")):
         source_bits.append(
-            f"Source: <a href=\"{esc(s['source_url'])}\" rel=\"noopener\">official page</a>"
+            f"Source: <a href=\"{esc(safe_https_url(s['source_url']))}\" rel=\"noopener\">official page</a>"
         )
     if s.get("verified_at"):
         source_bits.append(f"Verified {esc(s['verified_at'])}")
-    if s.get("benchmark") and s.get("benchmark_source_url"):
+    if s.get("benchmark") and safe_https_url(s.get("benchmark_source_url")):
         source_bits.append(
-            f"Benchmark source: <a href=\"{esc(s['benchmark_source_url'])}\" rel=\"noopener\">source</a>"
+            f"Benchmark source: <a href=\"{esc(safe_https_url(s['benchmark_source_url']))}\" rel=\"noopener\">source</a>"
         )
-    if s.get("regions") and s.get("regions_source_url"):
+    if s.get("regions") and safe_https_url(s.get("regions_source_url")):
         source_bits.append(
-            f"Regions source: <a href=\"{esc(s['regions_source_url'])}\" rel=\"noopener\">source</a>"
+            f"Regions source: <a href=\"{esc(safe_https_url(s['regions_source_url']))}\" rel=\"noopener\">source</a>"
         )
-    if s.get("url"):
+    if safe_https_url(s.get("url")):
         source_bits.append(
-            f"<a href=\"{esc(s['url'])}\" rel=\"noopener\">Visit {esc(s['name'])}</a>"
+            f"<a href=\"{esc(safe_https_url(s['url']))}\" rel=\"noopener\">Visit {esc(s['name'])}</a>"
         )
 
     alts = alternatives(s)
@@ -379,8 +400,8 @@ for c in sorted_changes:
     else:
         name = f"<b>{name}</b>"
     source = ""
-    if c.get("source_url"):
-        source = f" · <a href=\"{esc(c['source_url'])}\" rel=\"noopener\">source</a>"
+    if safe_https_url(c.get("source_url")):
+        source = f" · <a href=\"{esc(safe_https_url(c['source_url']))}\" rel=\"noopener\">source</a>"
     change_rows.append(
         f"<div class='change'><b>{esc(c.get('date'))}</b> · {name} — "
         f"{esc(c.get('summary') or c.get('change') or '')}{source}</div>"
@@ -410,11 +431,11 @@ def rfc822(date_str):
 rss_items = []
 for c in sorted_changes:
     sid = change_service_id(c)
-    link = f"{BASE}/services/{sid}/" if sid else (c.get("source_url") or BASE + "/changes/")
+    link = f"{BASE}/services/{sid}/" if sid else (safe_https_url(c.get("source_url")) or BASE + "/changes/")
     summary = c.get("summary") or c.get("change") or ""
     description = summary
-    if c.get("source_url"):
-        description += f" Source: {c['source_url']}"
+    if safe_https_url(c.get("source_url")):
+        description += f" Source: {safe_https_url(c['source_url'])}"
     guid = re.sub(r"[^a-z0-9]+", "-", f"{c.get('date')}-{c.get('service')}".lower()).strip("-")
     rss_items.append(
         "<item>"
@@ -470,7 +491,7 @@ from a source, and the benchmark source is linked on the service page.</li>
 <h2>The daily bot</h2>
 <p>A bot re-checks every official source page daily and hashes its visible
 text. When a page changes, the bot <strong>flags the service for human
-re-verification</strong> in the <a href="/changes/">changes log</a>. The bot
+re-verification</strong> (unreviewed flags are not published). The bot
 never edits limits by itself: a flagged change is only published after the
 new limit has been read on the official page.</p>
 <h2>Ranking</h2>

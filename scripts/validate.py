@@ -2,7 +2,8 @@
 """Validate data/services.json against the dataset schema.
 
 Errors (exit 1): missing required fields, duplicate or non-slug ids,
-non-https url/source_url, values outside the access_type / specialty /
+unsafe url/source_url (anti-SSRF: https only, no userinfo, no
+localhost/.local/.internal host, no private/reserved IP literal), values outside the access_type / specialty /
 quality_tier enums, wrong types (card_required must be bool|null,
 has_free_tier bool, use_cases a non-empty list), malformed verified_at
 dates, and placeholder strings such as free_models: "None".
@@ -15,6 +16,7 @@ error -- but it is printed so it cannot grow unnoticed.
 
 Usage: python3 scripts/validate.py [path/to/services.json]
 """
+import ipaddress
 import json
 import re
 import sys
@@ -52,11 +54,53 @@ QUALITY_TIERS = {"frontier", "strong", "good", "basic"}
 PLACEHOLDER_STRINGS = {"none", "null", "n/a", "unknown", "tbd"}
 
 
+def url_error(value: object) -> str | None:
+    """Anti-SSRF check for contributor-supplied URLs the bot will fetch.
+
+    Returns None when safe, else a reason. Only https, no userinfo, and
+    the host must not be localhost, a .local/.internal name, or a
+    non-global (private/reserved/loopback/link-local/multicast) IP
+    literal. DNS names are not resolved here -- check.py must still
+    guard redirects/resolution at fetch time.
+    """
+    if not isinstance(value, str) or not value.strip():
+        return "must be a non-empty https URL string"
+    if any(ch.isspace() or ord(ch) < 0x20 for ch in value):
+        return "URL contains whitespace/control characters"
+    try:
+        parsed = urlparse(value)
+        host = parsed.hostname
+        _ = parsed.port  # raises ValueError on a malformed port
+    except ValueError as e:
+        return f"unparseable URL ({e})"
+    if parsed.scheme != "https":
+        return f"scheme must be https, got {parsed.scheme!r}"
+    if parsed.username or parsed.password:
+        return "URL must not contain userinfo (user:pass@host)"
+    if not host:
+        return "URL has no host"
+    host = host.rstrip(".").lower()
+    if host == "localhost" or host.endswith(".localhost"):
+        return "host must not be localhost"
+    if host.endswith((".local", ".internal")):
+        return "host must not end in .local/.internal"
+    if "%" in host:
+        return "host must not contain a zone id / percent-encoding"
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        # Reject numeric encodings resolvers may still treat as IPs
+        # (2130706433, 0x7f000001, 0177.0.0.1) instead of DNS names.
+        if re.fullmatch(r"[0-9.]+|0x[0-9a-f]+", host):
+            return f"host is a non-standard IP encoding ({host})"
+        return None  # ordinary DNS name
+    if not ip.is_global:
+        return f"host is a non-global IP literal ({host}); private/reserved/loopback addresses are forbidden"
+    return None
+
+
 def is_https_url(value: object) -> bool:
-    if not isinstance(value, str):
-        return False
-    parsed = urlparse(value)
-    return parsed.scheme == "https" and bool(parsed.netloc)
+    return url_error(value) is None
 
 
 def validate(services: object) -> tuple[list[str], list[str]]:
@@ -105,11 +149,11 @@ def validate(services: object) -> tuple[list[str], list[str]]:
             err("category", f"must be a slug ^[a-z0-9-]+$, got {s['category']!r}")
 
         for field in ("url", "source_url"):
-            if field in s and not is_https_url(s[field]):
-                err(field, f"must be an https URL, got {s[field]!r}")
+            if field in s and (reason := url_error(s[field])):
+                err(field, f"unsafe URL {s[field]!r}: {reason}")
         for field in OPTIONAL_URL_FIELDS:
-            if s.get(field) is not None and not is_https_url(s[field]):
-                err(field, f"must be an https URL when present, got {s[field]!r}")
+            if s.get(field) is not None and (reason := url_error(s[field])):
+                err(field, f"unsafe URL {s[field]!r}: {reason}")
 
         if "card_required" in s and s["card_required"] is not None \
                 and not isinstance(s["card_required"], bool):

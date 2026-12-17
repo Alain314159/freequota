@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 # Never run two checks at once (they would race on snapshots/changes);
 # queue instead of cancelling so a manual run cannot kill the daily one.
@@ -17,31 +18,87 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Actions pinned to full commit SHAs (tags are mutable).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Validate dataset schema
+        id: validate
         run: python3 scripts/validate.py
       - name: Re-check official pricing pages
         # Fails loudly if more than 15% of fetches fail
         # (FREE_TIER_FAIL_THRESHOLD overrides the threshold).
+        # Bot flags go to data/pending-flags.json (unreviewed, unpublished);
+        # data/changes.json holds curated entries only. check.py also
+        # writes the data/bot-status.json heartbeat.
         id: check
         run: python3 scripts/check.py
       - name: Rebuild README and site data
         run: python3 scripts/build_readme.py
       - name: Regenerate site pages
         run: python3 scripts/gen_pages.py
+      - name: Verify bot heartbeat
+        # Runs even if check failed (a failed run must still prove it ran);
+        # fails if data/bot-status.json is missing, has no coverage, or
+        # its date is stale (not from this run / last 2 days).
+        if: ${{ !cancelled() }}
+        id: heartbeat
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          path = Path("data/bot-status.json")
+          if not path.exists():
+              print("::error::data/bot-status.json missing: check.py wrote no heartbeat")
+              sys.exit(1)
+          try:
+              status = json.loads(path.read_text())
+          except Exception as e:
+              print(f"::error::data/bot-status.json is not valid JSON: {e}")
+              sys.exit(1)
+          if not isinstance(status, dict):
+              print("::error::data/bot-status.json must be a JSON object")
+              sys.exit(1)
+          coverage = status.get("coverage")
+          if coverage is None or coverage == "" or coverage == {}:
+              print(f"::error::data/bot-status.json has no coverage field: {status!r}")
+              sys.exit(1)
+          raw = next((status[k] for k in
+                      ("date", "checked_at", "last_run", "updated_at",
+                       "timestamp", "run_at") if status.get(k)), None)
+          if not raw:
+              print(f"::error::data/bot-status.json has no date field: {status!r}")
+              sys.exit(1)
+          try:
+              when = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+          except ValueError:
+              print(f"::error::data/bot-status.json date is unparseable: {raw!r}")
+              sys.exit(1)
+          if when.tzinfo is None:
+              when = when.replace(tzinfo=timezone.utc)
+          now = datetime.now(timezone.utc)
+          if when < now - timedelta(days=2) or when > now + timedelta(days=1):
+              print(f"::error::bot heartbeat is stale/future-dated: {raw} (now {now.isoformat()})")
+              sys.exit(1)
+          print(f"heartbeat ok: date={raw} coverage={coverage!r}")
+          PY
       - name: Commit changes
         # Persist partial progress even when check failed: the runner is
         # ephemeral, skipping this would discard the day's snapshots/flags.
+        # Explicit paths only: never sweep unrelated files into the bot commit.
         if: ${{ !cancelled() }}
         run: |
           git config user.name "freequota-bot"
           git config user.email "actions@github.com"
-          git add data README.md site
+          for p in data/snapshots.json data/changes.json \
+                   data/pending-flags.json data/bot-status.json \
+                   data/uncheckable.json README.md site; do
+            if [ -e "$p" ]; then git add -- "$p"; fi
+          done
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
@@ -50,8 +107,35 @@ jobs:
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      - name: Re-fail if the check failed
-        if: ${{ steps.check.outcome == 'failure' }}
+      - name: Open or update bot-health issue on failure
+        # One deduped open issue (label + title "bot-health"), commented on
+        # repeat failures instead of spamming a new issue every day.
+        if: ${{ failure() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOMES: >-
+            validate=${{ steps.validate.outcome }}
+            check=${{ steps.check.outcome }}
+            heartbeat=${{ steps.heartbeat.outcome }}
         run: |
-          echo "::error::Daily check failed (see Re-check step); partial progress was committed."
+          set -euo pipefail
+          gh label create bot-health --color B60205 \
+            --description "Daily free-tier bot is failing" 2>/dev/null || true
+          body="Daily free-tier check failed on $(date -u +%F). Run: ${RUN_URL} Steps: ${OUTCOMES}. Partial progress was committed if possible; see the run log."
+          existing="$(gh issue list --label bot-health --state open \
+            --limit 20 --json number,title \
+            --jq '[.[] | select(.title | contains("bot-health"))][0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+            echo "Commented on existing bot-health issue #${existing}"
+          else
+            gh issue create --title "bot-health: daily free-tier check failing" \
+              --label bot-health --body "$body"
+          fi
+
+      - name: Re-fail if the check or heartbeat failed
+        if: ${{ !cancelled() && (steps.check.outcome == 'failure' || steps.heartbeat.outcome == 'failure' || steps.validate.outcome == 'failure') }}
+        run: |
+          echo "::error::Daily check/heartbeat/validation failed (see steps above); partial progress was committed and a bot-health issue opened/updated."
           exit 1
