@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-17",
+    "service": "Fly.io",
+    "service_id": "fly-io",
+    "summary": "Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance.",
+    "source_url": "https://docs.fly.io/about/free-plan"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Cerebras Inference",
+    "service_id": "cerebras",
+    "summary": "Cerebras Free Trial rate-limit table now also lists inkling-2-small (15 RPM, 1M tokens/day) and much higher qwen-3.8-27b trial limits (300 RPM, no daily token cap), alongside gpt-oss-120b.",
+    "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Apify",
+    "service_id": "apify",
+    "summary": "Apify: Free plan confirmed to require no credit card ($5 of usage/month, renews monthly, unchanged).",
+    "source_url": "https://apify.com/pricing"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Lovable",
+    "service_id": "lovable",
+    "summary": "Lovable Free also includes 1 connector credit/month, 10 simulator credits/week and a daily chat allowance; Pro now verified from $25/month billed monthly or $21/month billed yearly.",
+    "source_url": "https://docs.lovable.dev/introduction/subscription-plans"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Browserbase",
+    "service_id": "browserbase",
+    "summary": "Browserbase Free limits expanded (15-minute sessions, 1,000 Search/Fetch calls monthly) and Developer plan added at $20 with 100 browser hours/month.",
+    "source_url": "https://docs.browserbase.com/account/billing/plans"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "E2B",
+    "service_id": "e2b",
+    "summary": "E2B Pro pricing added: $150/month base price plus usage-based compute, with Hobby still $0 and a one-time $100 credit.",
+    "source_url": "https://docs.e2b.dev/billing"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Portkey",
+    "service_id": "portkey",
+    "summary": "Portkey paid pricing clarified: Pro is $49/month for 100K requests/month, while Dev remains free at 10K requests/month with 3-day retention.",
+    "source_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Klaviyo",
+    "service_id": "klaviyo",
+    "summary": "Klaviyo's free plan now lists $10/month of Composer usage (previously $5-$10 depending on the page) alongside 250 active profiles and 500 emails/month, and adds starter allowances the directory did not record: Reviews for 50 orders/month, Customer Agent for 10 resolutions/month and Helpdesk for 10 tickets/month.",
+    "source_url": "https://www.klaviyo.com/pricing"
+  },
+  {
     "date": "2026-12-18",
     "service": "Mem",
     "summary": "Going read-only; shutting down 2027-01-15.",
