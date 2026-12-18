@@ -39,18 +39,5 @@
     "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
     "new_hash": "444e62db5b5269576df7b023f44bb322fafc521c7abe769830f6a785040c8563",
     "triage_note": "new_excerpt shows only a first-month-for-$1 promo (ends December 29) and Eleven v4 announcement, no Free-plan credit limit; browser.open of the official pricing URL was blocked by policy. Entry notes already state the official page could not be fetched directly and 10,000 credits/month was corroborated by secondary Dec 2026 sources. The $1 promo is temporary and does not by itself change the free tier, but the free limit could not be re-verified officially here."
-  },
-  {
-    "date": "2026-12-17",
-    "service": "SambaNova Cloud (SambaCloud)",
-    "service_id": "sambanova-cloud",
-    "type": "flagged",
-    "summary": "Official pricing page changed — limits flagged for re-verification.",
-    "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
-    "old_excerpt": "",
-    "new_excerpt": "Rate Limits Policy - SambaNova Documentation Documentation Index Fetch the complete documentation index at: /docs/llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. SambaNova Documentation home page v3.0.1 English Search... ⌘ K Ask Assistant ⌘ I Community Try It Now Try It Now Search... Navigation Models SambaNova model rate limits Developer guide API reference Integrations Sam",
-    "diff_snippet": "(no previous excerpt stored; baseline predates excerpt capture)",
-    "new_hash": "0fd8672091ec334566419f6f723f9efda5aa37e52e222281404c4ce7a5a1a452",
-    "triage_note": "Official rate-limits page confirms Free Tier applies when no payment method is linked and all SambaCloud models are Preview/evaluation only, matching entry; but the fetched text only renders the Developer Tier table (gpt-oss-120b and gemma-4-31B-it, 60 RPM/12,000 RPD), not the Free Tier table, so the entry's 20 RPM / 20 RPD / 200,000 TPD per model could not be confirmed from official text here (multiple Nov-Dec 2026 secondary sources citing the official docs do corroborate those exact limits). Scope conflict: those secondary sources say the free table lists only gpt-oss-120b and gemma-4-31B-it, while entry free_models also lists GLM-5.3 and MiniMax-M3.1-Flash; cannot verify officially which models the free tier covers, so no update proposed rather than inventing scope."
   }
 ]

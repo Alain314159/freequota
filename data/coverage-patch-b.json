@@ -1,0 +1,76 @@
+{
+  "looka": {
+    "source_url": "https://help.looka.com/llms.txt",
+    "old_source_url": "https://looka.com/pricing",
+    "evidence": "Old https://looka.com/pricing: HTTP 403 (also /, /blog, help.looka.com/ all 403). New: official Intercom help-centre llms.txt, 14658 chars extracted, rejection_reason=None, PRICE_HINT free/subscription; indexes help articles incl. 'What's included in each of the logo-only packages?' and Brand Kit subscription vs logo-only packages. Individual .md articles disconnect, so llms.txt index is the fetchable surface.",
+    "notes_append": "Coverage source is the official help-centre llms.txt index (pricing/help pages 403 to the bot UA); it tracks package/subscription help articles, not live prices."
+  },
+  "google-stitch": {
+    "source_url": "https://discuss.ai.google.dev/t/request-for-a-higher-stitch-daily-credit-limit/210687",
+    "old_source_url": "https://stitch.google.com",
+    "evidence": "Old https://stitch.google.com: JS shell, 23 chars. stitch.withgoogle.com, labs.google/stitch, /docs/faq also 23-char shells. New: official Google AI Developers Forum thread, 6170 chars, rejection=None, PRICE_HINT free/credits/limit/quota/subscription/tier; text states free tier with 400 daily design credits and (staff reply) no paid subscription/pay-as-you-go tier yet. stitch.google.com/llms.txt also fetchable (3068 chars) but has no free/credit/pricing signal, so forum thread preferred.",
+    "notes_append": "Coverage source is an official Google forum thread stating the 400 daily-credit free cap; thread content can gain replies, so diffs need human review."
+  },
+  "craiyon": {
+    "source_url": "https://www.craiyon.com/llms.txt",
+    "old_source_url": "https://www.craiyon.com/pricing",
+    "evidence": "Old https://www.craiyon.com/pricing: HTTP 403 (also /, /faq, /terms, sitemap). New: official llms.txt, 5084 chars, rejection=None, PRICE_HINT free/credits/limit/plan/pricing; opens 'Craiyon is a free AI image generator...' with free tools.",
+    "notes_append": "Coverage source is official llms.txt (site pages 403 to bot UA)."
+  },
+  "describely": {
+    "source_url": "https://describely.ai/pricing",
+    "old_source_url": "https://describely.com/pricing",
+    "evidence": "Old https://describely.com/pricing: RemoteDisconnected (wrong/legacy domain; .com /, /blog, help also disconnect). New: official describely.ai pricing, 8901 chars, rejection=None, PRICE_HINT $/free/pricing/subscription/credit; FAQ JSON-LD: first 5 products free, then pay-as-you-go $0.75/product, no subscription.",
+    "notes_append": "Official domain is describely.ai, not describely.com."
+  },
+  "drift-salesloft": {
+    "source_url": "https://www.salesloft.com/company/newsroom/1-mind-partnership",
+    "old_source_url": "https://www.drift.com",
+    "evidence": "Old https://www.drift.com: JS shell 68 chars (also /pricing, /blog 68; help.drift.com 404; help.salesloft.com Drift Sunset FAQ shell 71 chars). New: official Salesloft newsroom sunset announcement, 6808 chars, rejection=None, PRICE_HINT present; text: 'announcing the gradual sunset of its Drift conversational marketing solution', 1mind named successor. No public Drift pricing exists (sales/sunset), so sunset page is the checkable official signal.",
+    "notes_append": "Drift has no public pricing/free tier; coverage source is Salesloft's official sunset announcement. Help-centre FAQ (retirement 2027-01-31) is a JS shell to the bot."
+  },
+  "duolingo": {
+    "source_url": "https://blog.duolingo.com/duolingo-energy/",
+    "old_source_url": "https://www.duolingo.com/",
+    "evidence": "Old https://www.duolingo.com/: JS shell 8 chars (also /super, en.duolingo.com/terms, /help/super-duolingo, support.duolingo.com all 8). New: official Duolingo blog Energy post, 3825 chars, rejection=None, PRICE_HINT free; explains Energy limit replacing Hearts for free learners, 'More to come, but always free'.",
+    "notes_append": "Coverage source is official blog post on the free-tier Energy limit (app/help pages are JS shells)."
+  },
+  "jobscan": {
+    "source_url": "https://jobscansupport.frontkb.com/en/articles/11538113",
+    "old_source_url": "https://www.jobscan.co/pricing",
+    "evidence": "Old https://www.jobscan.co/pricing: RemoteDisconnected (also / 403, /blog 403, /terms 403, help.jobscan.co disconnect). New: official Jobscan Support Center (Front KB) article 'When do I get my free monthly scans?', 721 chars, rejection=None, PRICE_HINT free/plan; states Free Membership plan, free scans added monthly, unused roll over to max 5.",
+    "notes_append": "Coverage source is Jobscan's official support KB article on free monthly scans (main site bot-walled)."
+  },
+  "realtor-com": {
+    "source_url": "https://www.realtor.com/pro",
+    "old_source_url": "https://www.realtor.com/",
+    "evidence": "Old https://www.realtor.com/: HTTP 429. New: official /pro page, 2466 chars, rejection=None, PRICE_HINT free; text: 'We're for keeping online listings free, not pay to play' and 'Helping real estate pros grow, always free'. (/news/ and /advice/ also fetchable but only incidental $ headlines.)",
+    "notes_append": "Coverage source is official /pro page stating listings stay free (homepage rate-limits the bot with 429)."
+  },
+  "seaart-ai": {
+    "source_url": "https://www.seaart.ai/",
+    "old_source_url": "https://www.seaart.ai/mall",
+    "evidence": "Old https://www.seaart.ai/mall: JS shell 63 chars. New: official homepage, 8386 chars, rejection=None, PRICE_HINT free/credits/plan/limit; FAQ JSON-LD: 'Is SeaArt AI free to use?' — welcome credits, one-time 180-Credit welcome bonus, daily check-in Stamina, paid plan for more.",
+    "notes_append": "Coverage source is homepage FAQ (mall/pricing page is a JS shell); FAQ mentions welcome/daily credits rather than the 130 Stamina/day figure."
+  },
+  "stable-audio": {
+    "source_url": "https://stability.ai/explainers/make-music-online-with-ai-stable-audio-in-browser",
+    "old_source_url": "https://stableaudio.com/pricing",
+    "evidence": "Old https://stableaudio.com/pricing: JS shell 47 chars (also / 12, /terms 31). New: official Stability AI explainer, 16877 chars, rejection=None, PRICE_HINT $/free/credits/plan/pricing/per month; section 'What a free account gets you' with plan table Free $0/50 credits, Solo $12, Session $30, Producer $90, Studio $199.",
+    "notes_append": "Coverage source is Stability AI's official explainer with the full plan/credit table (stableaudio.com pricing is a JS shell)."
+  },
+  "loudly": {
+    "source_url": "https://loudly.com/",
+    "old_source_url": "https://loudly.com/music/pricing",
+    "evidence": "Old https://loudly.com/music/pricing: JS shell 50 chars (www variant also 50; /pricing 404; help disconnect). New: official homepage, 18618 chars, rejection=None, PRICE_HINT free/plan; text: 'Free to start', 'with a paid plan, ready to publish', 'Commercial license included with every paid plan'.",
+    "notes_append": "Coverage source is homepage (pricing page is a JS shell); it signals free start + paid plans but not prices."
+  },
+  "_impossible": {
+    "playht": "Service shut down 2025-12-31; play.ht/pricing, /, /blog, /terms, /llms.txt, play.ai, docs.play.ai, status.play.ht all RemoteDisconnected (domains no longer serve a site), docs.play.ht and its API reference return 401. No official fetchable page remains; needs honest fallback (closed-service handling), not a source_url.",
+    "quizlet": "quizlet.com/upgrade, /plus, /blog, /teachers, /gb/upgrade, about./teachers./blog. subdomains, help.quizlet.com (root, /hc/en-us, article) and quizlet.zendesk.com all HTTP 403 to bot UA; /llms.txt 403, help llms.txt 404. No official fetchable alternative found.",
+    "brainly": "brainly.com/ RemoteDisconnected; /plus, /tutor, /help 403; about.brainly.com and help.brainly.com disconnect; brainly.zendesk.com 403; regional official sites (brainly.pl/.lat/.in/.co.id, nosdevoirs.fr, eodev.com) all 403; /llms.txt 404. No public pricing page exists and every official surface is bot-walled.",
+    "fitbod": "fitbod.me/ 403; /pricing, /blog, /faqs/, blog article, app.fitbod.me, help.fitbod.me (root, subscriptions section, trial article) all 403; www.fitbod.me and /blog/ disconnect; /llms.txt 403. No official fetchable alternative found.",
+    "tensor-art": "tensor.art/purchase/vip 403 (also /, /en, /privacy, /llms.txt 403); /event/proupdate (www and apex), /terms, /blog disconnect; docs.tensor.art 404. Official Pro announcement exists but is not fetchable with bot UA.",
+    "boomy": "boomy.com/pricing, /, /faq, /terms, /about, /press all JS shells (58 chars); support.boomy.com help centre and article 403; help.boomy.com disconnect; /llms.txt and /llms-full.txt 404. No official server-rendered alternative found."
+  }
+}

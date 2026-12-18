@@ -1,0 +1,83 @@
+{
+  "iflytek-spark-api": {
+    "source_url": "https://www.xfyun.cn/doc/spark/Web.html",
+    "old_source_url": "https://xinghuo.xfyun.cn/sparkapi",
+    "evidence": "Old xinghuo.xfyun.cn/sparkapi = JS shell (12 chars). Official iFlytek doc center page server-renders: 8187 chars, 16 PRICE_HINT lines; states free quota claim (领取免费额度), token billing, Lite/Pro/Max/4.0 Ultra versions metered separately, Max package sunset notice. No rejection.",
+    "notes_append": "Coverage source is the official Spark API doc page (xfyun.cn/doc/spark/Web.html): it signals free-quota/model/version changes but does not list per-model prices; re-verify prices on the pricing page manually."
+  },
+  "scaleway-generative-apis": {
+    "source_url": "https://github.com/scaleway/docs-content/blob/HEAD/pages/generative-apis/faq.mdx",
+    "old_source_url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
+    "evidence": "Old scaleway.com pricing = HTTP 403 (also /en/pricing/ and /en/docs/... 403). Official Scaleway docs-content repo FAQ (source of scaleway.com docs): 29309 chars, 87 PRICE_HINT lines; Free Tier 1,000,000 tokens + 60 audio minutes, per-token billing, minimum billing unit. No rejection.",
+    "notes_append": "Coverage source is Scaleway's official docs-content GitHub repo (Generative APIs FAQ) because scaleway.com returns 403 to the bot UA; it carries the free-tier allowance and billing rules, not the full per-model price table."
+  },
+  "read-ai": {
+    "source_url": "https://www.read.ai/plans-pricing",
+    "old_source_url": "https://support.read.ai/hc/en-us/articles/57202000020115-How-much-do-Read-s-plans-cost-and-what-does-each-include",
+    "evidence": "Old support.read.ai Zendesk article = HTTP 403. Official plans page server-renders: 9698 chars, 50 PRICE_HINT lines, Plans & Pricing content. No rejection."
+  },
+  "vistacreate": {
+    "source_url": "https://create.vista.com/plans/",
+    "old_source_url": "https://support.create.vista.com/hc/en-us/articles/6347917526940-Compare-VistaCreate-plans-Starter-vs-Pro",
+    "evidence": "Old support.create.vista.com Zendesk article = HTTP 403. Official plans page: 1634 chars, 13 PRICE_HINT lines; Starter plan, Pro 10 USD/mo up to 10 seats, 14-day free trial then $120/yr. No rejection."
+  },
+  "mixo": {
+    "source_url": "https://www.mixo.io/help/how-to-create-a-website-for-free-with-mixo/",
+    "old_source_url": "https://www.mixo.io/pricing",
+    "evidence": "Old mixo.io/pricing = JS shell (0 chars). Official help article: 5032 chars, 13 PRICE_HINT lines; free-plan page limits and upgrade-to-paid-plan conditions. Homepage also fetchable (5360 chars, 'Free plan available', 'No credit card required') but carries no prices. No rejection.",
+    "notes_append": "Coverage source is Mixo's official help article on the free plan (pricing page is a JS shell); it signals free-plan limits, not paid prices."
+  },
+  "flowise": {
+    "source_url": "https://github.com/FlowiseAI/Flowise",
+    "old_source_url": "https://flowiseai.com/",
+    "evidence": "Old flowiseai.com (also /pricing, /sunset, docs.flowiseai.com) = connection closed without response on every try. Official GitHub repo: 4388 chars, 3 PRICE_HINT lines, archived-by-owner banner (Aug 13, 2026) = EOL/sunset signal. No rejection.",
+    "notes_append": "Coverage source is the official archived GitHub repo: it signals sunset/EOL status only; Cloud plan prices are not on it and flowiseai.com is unreachable to the bot UA (connection closed)."
+  },
+  "scispace": {
+    "source_url": "https://scispace.com/llms.txt",
+    "old_source_url": "https://scispace.com/credits-guide",
+    "evidence": "Old scispace.com/credits-guide, /pricing, / and typeset.io/pricing = HTTP 403. Official llms.txt: 5119 chars, PRICE_HINT present; pricing summary Free (limited, 2 chats/day) / Premium / Advanced with feature limits. No rejection.",
+    "notes_append": "Coverage source is SciSpace's official llms.txt pricing summary (site returns 403 to the bot UA); summary may lag the credits guide and lists no dollar prices."
+  },
+  "gauth": {
+    "source_url": "https://www.gauth.com/plus",
+    "old_source_url": "https://gauthmath.com/plus",
+    "evidence": "Old gauthmath.com/plus (and www.gauthmath.com/plus, homepage, /terms) = HTTP 403. Official international domain gauth.com/plus server-renders: 13584 chars, 16 PRICE_HINT lines; Free Plan $0 with limited answers/AI queries vs Plus. No rejection.",
+    "notes_append": "Coverage source is the official international gauth.com/plus page (gauthmath.com returns 403); allowances/prices may differ by region from the US site."
+  },
+  "nomic-atlas": {
+    "source_url": "https://docs.nomic.ai/api/getting-started/rate-limits",
+    "old_source_url": "https://atlas.nomic.ai/pricing",
+    "evidence": "Old atlas.nomic.ai/pricing = JS shell (11 chars). Official docs rate-limits page: 2593 chars, 16 PRICE_HINT lines; per-tier quota buckets, 1200 req/5min embedding limit, Atlas Platform note. No rejection. nomic.ai/pricing now prices a different (AEC agent) product, so it was NOT used.",
+    "notes_append": "Coverage source is the official Nomic Platform rate-limits doc; Nomic's public pricing page now covers a different product (AEC agent plans), so Atlas plan prices need manual re-verification."
+  },
+  "finnhub": {
+    "source_url": "https://finnhub.io/static/swagger.json",
+    "old_source_url": "https://api.finnhub.io/pricing-stock-api-market-data",
+    "evidence": "Old api.finnhub.io pricing + finnhub.io/pricing + /docs/api = JS shells (99-145 chars). Official public Swagger schema linked from Finnhub docs: 60000 chars (truncated), 8 PRICE_HINT lines; contains 30 API calls/second plan limit text and per-endpoint premium markers (25 'premium' hits in extracted text). No rejection.",
+    "notes_append": "Coverage source is Finnhub's official public Swagger schema (pricing/docs pages are JS shells); it signals endpoint premium/free status and rate limits, not dollar prices."
+  },
+  "hubspot-crm": {
+    "source_url": "https://www.hubspot.com/products/crm",
+    "old_source_url": "https://www.hubspot.com/pricing/crm",
+    "evidence": "Old hubspot.com/pricing/crm and /pricing = JS shell (17 chars). Official Free CRM product page server-renders: 22472 chars, 39 PRICE_HINT lines. No rejection."
+  },
+  "mailgun": {
+    "source_url": "https://www.mailgun.com/pricing/",
+    "old_source_url": "https://help.mailgun.com/hc/en-us/articles/203068914-What-does-the-Free-plan-offer",
+    "evidence": "Old help.mailgun.com Zendesk article = HTTP 403. Official pricing page server-renders: 13763 chars, 36 PRICE_HINT lines, 4 email plan options. No rejection."
+  },
+  "solvely": {
+    "source_url": "https://solvely.ai/",
+    "old_source_url": "https://solvely.ai/pricing",
+    "evidence": "Old solvely.ai/pricing = JS shell (43 chars). Official homepage server-renders: 17638 chars, 13 PRICE_HINT lines; free version with basic homework help vs Solvely Unlimited subscription. No rejection.",
+    "notes_append": "Coverage source is Solvely's official homepage (pricing page is a JS shell); it signals free vs Unlimited positioning, not prices or exact free-solve counts."
+  },
+  "_impossible": {
+    "turboscribe": "HTTP 403 host-wide: turboscribe.ai/pricing, /, /help, /support, /terms, /blog and turboscribe.com/, /pricing all 403 to FreeQuota/1.0 UA; llms.txt 404. No other official fetchable page found.",
+    "dora-ai": "Connection closed without response host-wide: dora.run/, www.dora.run, /pricing, /terms, /privacy, /ai, docs/help/blog.dora.run all fail the same way. No alternative official domain found.",
+    "coze": "JS shell everywhere: docs.coze.com/guides/token, /guides/subscription, /llms.txt, token.md = 131 chars; coze.com/, /premium, /open/docs/guides/subscription, /llms.txt = 92 chars; coze.cn = 22 chars. coze-dev/coze-studio GitHub is the self-hosted product, not hosted Coze plans, so not used.",
+    "course-hero": "HTTP 403 host-wide: support.coursehero.com article and /hc/en-us, coursehero.zendesk.com same article, www.coursehero.com/, /pricing/, /premier/, /terms/, /llms.txt all 403; blog.coursehero.com connection closed; learneo.com fetchable but corporate, no Course Hero plan/limit content.",
+    "zety": "Read timeout host-wide on every try: zety.com/pricing (x3), /, /resume-builder, /terms, /contact, /blog, /llms.txt, www.zety.com/pricing, /es; zety.pl connection closed. No alternative official fetchable page found."
+  }
+}

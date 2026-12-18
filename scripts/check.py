@@ -15,6 +15,26 @@ shells) are excluded from the failure threshold but coverage is always
 reported honestly in data/bot-status.json (heartbeat). A success
 auto-removes a service from the uncheckable list.
 
+Secondary check (`check_url`, optional per entry in services.json):
+an official, fetchable fallback page (official docs / changelog /
+status page / GitHub releases of the official project) for entries
+whose pricing/source page blocks the bot. Semantics: the primary
+`source_url` is always tried first; `check_url` is fetched (and
+hashed exactly like `source_url`) only when the primary fetch fails
+or is rejected as a shell/challenge page. A secondary success is a
+weaker signal than a primary one -- it proves an official page
+changed, not that the pricing page did -- so snapshots record
+`check_kind` ("primary"/"secondary") and `checked_url`, pending
+flags say which kind changed, and coverage is reported split:
+coverage_primary + coverage_secondary = coverage_total (legacy
+snapshots without `check_kind` count as primary). Switching the
+checked target (primary<->secondary, or a curated `check_url`
+change) re-baselines the snapshot without flagging a change, since
+hashes of different pages are not comparable. Entries with no
+snapshot at all have no automated check: they are listed as
+`uncovered_ids` in the heartbeat and queued weekly in the
+`coverage-review` GitHub issue for manual/agent review.
+
 Safety: source URLs are SSRF-validated (https, no userinfo, host must
 resolve to public IPs; every redirect re-validated). A global deadline
 bounds the run; partial results are saved.
@@ -63,6 +83,8 @@ DATE_NOISE = [
     (re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"), ""),
     (re.compile(r"\b\d+\s+(seconds?|minutes?|hours?|days?)\s+ago\b", re.I), ""),
     (re.compile(r"©\s*\d{4}"), "©"),
+    (re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}\s*,\s*\d{4}\b"), ""),
+    (re.compile(r"\b\d[\d,]*\s+(stars?|forks?|watchers?|followers?)\b", re.I), ""),
 ]
 PRICE_HINT = re.compile(r"(\$|€|£|\bfree\b|\bplan\b|per month|/mo\b|credits?|requests?|"
                         r"tokens?|limit|quota|tier|pricing|subscription|trial)", re.I)
@@ -241,19 +263,63 @@ def rejection_reason(text: str) -> str | None:
     return None
 
 
-def check_one(service: dict):
-    url = service.get("source_url") or service["url"]
+def _fetch_checked(url: str):
+    """Fetch+extract+hash one URL. Returns ((text, digest, legacy), None)
+    or (None, error). Same acceptance rules for primary and secondary."""
     try:
         page = fetch_html(url)
     except Exception as e:
-        return service["id"], None, f"fetch failed: {e}"
+        return None, f"fetch failed: {e}"
     text = extract_text(page)
     reason = rejection_reason(text)
     if reason:
-        return service["id"], None, reason
+        return None, reason
     digest = hashlib.sha256(text.lower().encode()).hexdigest()
     legacy = hashlib.sha256(legacy_hash_text(page).encode()).hexdigest()
-    return service["id"], (text, digest, legacy), None
+    return (text, digest, legacy), None
+
+
+def check_one(service: dict):
+    """Primary source_url first; check_url only if the primary fails.
+
+    Returns (id, fetched, error); fetched is
+    (text, digest, legacy, check_kind, checked_url, primary_error),
+    where primary_error is set only for a secondary success (so the
+    flag/log can say why the weaker signal was used).
+    """
+    primary_url = service.get("source_url") or service["url"]
+    fetched, error = _fetch_checked(primary_url)
+    if fetched:
+        return service["id"], (*fetched, "primary", primary_url, None), None
+    check_url = service.get("check_url")
+    if isinstance(check_url, str) and check_url and check_url != primary_url:
+        fetched, secondary_error = _fetch_checked(check_url)
+        if fetched:
+            return service["id"], (*fetched, "secondary", check_url, error), None
+        return service["id"], None, (
+            f"primary failed ({error}); secondary check_url failed ({secondary_error})")
+    return service["id"], None, error
+
+
+def coverage_counts(services: list, snapshots: dict):
+    """(primary, secondary, uncovered_ids) from stored snapshots.
+
+    An entry is covered iff it has a snapshot hash; its kind is the
+    snapshot's check_kind (absent = legacy primary snapshot). No
+    snapshot = no automated check has ever succeeded for it.
+    """
+    primary = secondary = 0
+    uncovered = []
+    for s in services:
+        snap = snapshots.get(s["id"], {})
+        if snap.get("hash"):
+            if snap.get("check_kind") == "secondary":
+                secondary += 1
+            else:
+                primary += 1
+        else:
+            uncovered.append(s["id"])
+    return primary, secondary, uncovered
 
 
 def diff_snippet(old_text: str, new_text: str, limit: int = 2000) -> str:
@@ -336,10 +402,11 @@ def main(argv=None) -> int:
             print(f"warning: deadline hit, {deadline_skipped} checks skipped (partial save)")
 
     ok = failed = failed_checkable = changed = new_baseline = 0
+    checked_primary = checked_secondary = target_switches = 0
     for s in selected:
         if s["id"] not in results:
             continue
-        url = s.get("source_url") or s["url"]
+        primary_url = s.get("source_url") or s["url"]
         fetched, error = results[s["id"]]
         if error or fetched is None:
             failed += 1
@@ -347,29 +414,58 @@ def main(argv=None) -> int:
                 failed_checkable += 1
             print(f"  ! {s['id']}: {error}")
             continue
-        text, digest, legacy = fetched
+        text, digest, legacy, check_kind, checked_url, primary_error = fetched
+        if check_kind == "secondary":
+            checked_secondary += 1
+            print(f"  ~ {s['id']}: primary failed ({primary_error}); "
+                  f"secondary check_url ok")
+        else:
+            checked_primary += 1
         if s["id"] in uncheckable:
-            uncheckable.discard(s["id"])  # success auto-removes
-            print(f"  + {s['id']}: checkable again, removed from uncheckable")
+            uncheckable.discard(s["id"])  # any success auto-removes
+            print(f"  + {s['id']}: checkable again ({check_kind}), "
+                  f"removed from uncheckable")
         old = snapshots.get(s["id"], {})
         old_hash = old.get("hash")
+        old_kind = old.get("check_kind", "primary") if old_hash else None
+        old_checked_url = old.get("checked_url") or old.get("source_url")
+        # Hashes of different pages are not comparable: a target switch
+        # (primary<->secondary, or a curated check_url change)
+        # re-baselines silently instead of flagging a fake "change".
+        target_switched = bool(old_hash) and (
+            old_kind != check_kind
+            or (check_kind == "secondary" and old_checked_url != checked_url))
         # Migration: old snapshots hashed legacy text. If legacy matches,
         # page is unchanged; silently upgrade snapshot format.
         unchanged = old_hash in (digest, legacy)
         if not old_hash:
             new_baseline += 1
+        elif target_switched:
+            target_switches += 1
+            print(f"  = {s['id']}: check target switched "
+                  f"{old_kind} -> {check_kind}, snapshot re-baselined (no flag)")
         elif not unchanged and not args.baseline:
             changed += 1
             entry = {
                 "date": today, "service": s["name"], "service_id": s["id"],
                 "type": "flagged", "status": "pending-review",
-                "summary": "Official pricing page changed — limits flagged for re-verification.",
-                "source_url": url,
+                "summary": (
+                    "Official pricing page changed — limits flagged for re-verification."
+                    if check_kind == "primary" else
+                    "Official secondary page (check_url) changed; primary pricing "
+                    "page is not bot-checkable — limits flagged for manual "
+                    "re-verification."),
+                "source_url": checked_url,
+                "check_kind": check_kind,
+                "checked_url": checked_url,
+                "primary_source_url": primary_url,
                 "old_excerpt": pricing_excerpt(old.get("text", "")),
                 "new_excerpt": pricing_excerpt(text),
                 "diff_snippet": diff_snippet(old.get("text", ""), text),
                 "new_hash": digest,
             }
+            if primary_error:
+                entry["primary_error"] = primary_error
             if not any(p.get("service_id") == s["id"] and p.get("new_hash") == digest
                        for p in pending):
                 pending.insert(0, entry)
@@ -381,17 +477,31 @@ def main(argv=None) -> int:
         else:
             ok += 1
         snapshots[s["id"]] = {
-            "hash": digest, "checked_at": today, "source_url": url,
+            "hash": digest, "checked_at": today,
+            # source_url kept = URL actually hashed (legacy consumers);
+            # check_kind/checked_url say whether that was the primary
+            # pricing page or the secondary check_url fallback.
+            "source_url": checked_url, "checked_url": checked_url,
+            "check_kind": check_kind,
             "text": text, "excerpt": pricing_excerpt(text, 500),
         }
 
-    covered = sum(1 for s in services if snapshots.get(s["id"], {}).get("hash"))
+    cov_primary, cov_secondary, uncovered_ids = coverage_counts(services, snapshots)
+    covered = cov_primary + cov_secondary
     status = {
         "date": today, "checked": len(results), "selected": len(selected),
         "ok": ok, "failed": failed, "failed_checkable": failed_checkable,
+        "checked_primary": checked_primary,
+        "checked_secondary": checked_secondary,
+        "target_switches": target_switches,
         "changed_pending": changed, "new_baseline": new_baseline,
         "deadline_skipped": deadline_skipped,
         "coverage": f"{covered}/{len(services)}",
+        "coverage_primary": cov_primary,
+        "coverage_secondary": cov_secondary,
+        "coverage_total": covered,
+        "coverage_uncovered": len(uncovered_ids),
+        "uncovered_ids": uncovered_ids,
         "coverage_pct": round(100 * covered / len(services), 1) if services else 0,
         "uncheckable": len(uncheckable), "pending_total": len(pending),
         "duration_seconds": round(time.monotonic() - started, 1),

@@ -33,7 +33,19 @@ def main() -> None:
 
     snapshots_path = ROOT / "data/snapshots.json"
     snapshots = json.loads(snapshots_path.read_text()) if snapshots_path.exists() else {}
-    covered = sum(1 for s in services if snapshots.get(s["id"], {}).get("hash"))
+    # Coverage split, same rule as scripts/check.py coverage_counts():
+    # snapshot hash present = covered; check_kind "secondary" counts
+    # separately, absent check_kind = legacy primary snapshot.
+    cov_primary = cov_secondary = 0
+    for s in services:
+        snap = snapshots.get(s["id"], {})
+        if snap.get("hash"):
+            if snap.get("check_kind") == "secondary":
+                cov_secondary += 1
+            else:
+                cov_primary += 1
+    covered = cov_primary + cov_secondary
+    uncovered = len(services) - covered
 
     lines = [
         "# 📡 FreeQuota",
@@ -52,10 +64,15 @@ def main() -> None:
         f"🌐 **Browse & filter:** {SITE_URL}  ",
         f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services: "
         f"{with_free} with a free tier, {without_free} tracked with no free tier; last verified {latest})  ",
-        f"🤖 **Bot coverage:** snapshots for {covered}/{len(services)} source pages so far. "
-        "A flagged change means the official page changed and the entry needs human",
-        "re-verification — it does not by itself prove the limit changed. Entries",
-        "without a snapshot have not been bot-checked yet.",
+        f"🤖 **Bot coverage:** {cov_primary} primary + {cov_secondary} secondary = "
+        f"{covered}/{len(services)} entries have an automated check. Primary means the",
+        "bot hashes the official pricing/source page; secondary means that page blocks",
+        "the bot, so it hashes a secondary official page instead (`check_url`: docs,",
+        "changelog, status page or official releases) — a weaker signal, counted",
+        f"separately. The other {uncovered} entries have no automated check yet and are",
+        "queued for manual review in the weekly `coverage-review` issue. A flagged",
+        "change means the checked page changed and the entry needs human",
+        "re-verification — it does not by itself prove the limit changed.",
         "",
         "💛 **Support:** if this saved you from a surprise bill, a star helps others",
         "find it. Donations in USDT on **BNB Smart Chain (BEP-20) only**: "
@@ -125,7 +142,8 @@ def main() -> None:
         src = ROOT / "data" / name
         if src.exists():
             shutil.copy(src, site_data / name)
-    print(f"README built: {len(services)} services, bot coverage {covered}/{len(services)}")
+    print(f"README built: {len(services)} services, bot coverage "
+          f"{cov_primary} primary + {cov_secondary} secondary = {covered}/{len(services)}")
 
 
 if __name__ == "__main__":

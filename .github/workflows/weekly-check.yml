@@ -67,6 +67,26 @@ jobs:
           if coverage is None or coverage == "" or coverage == {}:
               print(f"::error::data/bot-status.json has no coverage field: {status!r}")
               sys.exit(1)
+          # Coverage must be split exactly: primary + secondary = total,
+          # and the "covered/total" string must agree with the split.
+          split = [status.get(k) for k in
+                   ("coverage_primary", "coverage_secondary", "coverage_total")]
+          if not all(isinstance(v, int) for v in split):
+              print(f"::error::data/bot-status.json lacks integer coverage_primary/secondary/total: {status!r}")
+              sys.exit(1)
+          if split[0] + split[1] != split[2]:
+              print(f"::error::coverage split does not add up: {split[0]} + {split[1]} != {split[2]}")
+              sys.exit(1)
+          try:
+              covered_str, total_str = str(coverage).split("/")
+              if int(covered_str) != split[2] or int(total_str) <= 0:
+                  raise ValueError
+          except ValueError:
+              print(f"::error::coverage {coverage!r} disagrees with coverage_total {split[2]}")
+              sys.exit(1)
+          if not isinstance(status.get("uncovered_ids"), list):
+              print(f"::error::data/bot-status.json lacks uncovered_ids list: {status!r}")
+              sys.exit(1)
           raw = next((status[k] for k in
                       ("date", "checked_at", "last_run", "updated_at",
                        "timestamp", "run_at") if status.get(k)), None)
@@ -106,6 +126,94 @@ jobs:
           git commit -m "chore: daily free-tier re-check"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Weekly coverage-review queue
+        # Entries with no automated check at all (no snapshot: primary
+        # source_url unreachable and no working check_url fallback) go
+        # to ONE deduped issue (label + title "coverage-review") for
+        # manual/agent review. Runs Mondays (UTC) and on manual
+        # dispatch; the body is rewritten each time, never spammed as
+        # comments. When the queue empties, the issue is closed.
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] && [ "$(date -u +%u)" != "1" ]; then
+            echo "Not Monday (UTC) and not a manual dispatch; coverage-review queue runs weekly."
+            exit 0
+          fi
+          body_file="$(mktemp)"
+          count="$(python3 - "$body_file" <<'PY'
+          import json, sys
+          from datetime import date
+          from pathlib import Path
+          services = json.loads(Path("data/services.json").read_text())
+          snapshots = json.loads(Path("data/snapshots.json").read_text()) \
+              if Path("data/snapshots.json").exists() else {}
+          uncheckable = set(json.loads(Path("data/uncheckable.json").read_text()).get("ids", [])) \
+              if Path("data/uncheckable.json").exists() else set()
+          # No snapshot hash = no automated check has ever succeeded
+          # (neither primary source_url nor secondary check_url).
+          uncovered = [s for s in services
+                       if not snapshots.get(s["id"], {}).get("hash")]
+          primary = sum(1 for s in services
+                        if snapshots.get(s["id"], {}).get("hash")
+                        and snapshots[s["id"]].get("check_kind") != "secondary")
+          secondary = sum(1 for s in services
+                          if snapshots.get(s["id"], {}).get("hash")
+                          and snapshots[s["id"]].get("check_kind") == "secondary")
+          lines = [
+              f"Coverage queue as of {date.today().isoformat()}: "
+              f"{primary} primary + {secondary} secondary = "
+              f"{primary + secondary}/{len(services)} entries have an automated check; "
+              f"{len(uncovered)} have none.",
+              "",
+              "Each entry below needs one of: a fetchable official "
+              "`source_url`, an official secondary `check_url` "
+              "(docs/changelog/status/official releases) the bot can hash, "
+              "or a manual re-verification of its limits. This issue is "
+              "rewritten weekly by the daily-check workflow; do not edit "
+              "the list by hand.",
+              "",
+          ]
+          for s in sorted(uncovered, key=lambda s: s["id"]):
+              notes = []
+              if s["id"] in uncheckable:
+                  notes.append("known uncheckable (bot wall/JS shell)")
+              if s.get("check_url"):
+                  notes.append(f"check_url set but not working yet: {s['check_url']}")
+              suffix = f" — {'; '.join(notes)}" if notes else ""
+              lines.append(f"- [ ] `{s['id']}` ({s['name']}) — "
+                           f"source: {s.get('source_url') or s['url']}{suffix}")
+          Path(sys.argv[1]).write_text("\n".join(lines) + "\n")
+          print(len(uncovered))
+          PY
+          )"
+          gh label create coverage-review --color FBCA04 \
+            --description "Entries without any automated bot check" 2>/dev/null || true
+          existing="$(gh issue list --label coverage-review --state open \
+            --limit 20 --json number,title \
+            --jq '[.[] | select(.title | contains("coverage-review"))][0].number // empty')"
+          if [ "$count" = "0" ]; then
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" \
+                --body "Queue empty on $(date -u +%F): every entry now has a primary or secondary automated check. Run: ${RUN_URL}"
+              gh issue close "$existing"
+              echo "Closed coverage-review issue #${existing} (queue empty)"
+            else
+              echo "Coverage queue empty; no issue needed."
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file "$body_file"
+            echo "Updated coverage-review issue #${existing} (${count} uncovered)"
+          else
+            gh issue create \
+              --title "coverage-review: entries without any automated check" \
+              --label coverage-review --body-file "$body_file"
+          fi
 
       - name: Open or update bot-health issue on failure
         # One deduped open issue (label + title "bot-health"), commented on

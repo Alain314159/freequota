@@ -54,6 +54,7 @@ rather than filling with `"None"`, `"unknown"` or similar placeholders
 | `quality_tier` | enum | `frontier`, `strong`, `good`, or `basic`. Omit if unrated. |
 | `best_for` | string | The job this free tier is best at. |
 | `benchmark` | string | Benchmark result with date/context, not a bare score. |
+| `check_url` | string | Optional secondary **official** page (docs, changelog, status page, official GitHub releases) the bot hashes only when `source_url` cannot be fetched (bot wall / JS shell). It is a change signal, never proof of a limit — `source_url` still proves the free tier. Coverage counts it separately as "secondary". |
 | `benchmark_source_url` | string | https source for `benchmark`. |
 | `regions` | string | Where the free tier is available / excluded. |
 | `regions_source_url` | string | https source for `regions`. |
@@ -104,15 +105,24 @@ skipped checking a field.
 `scripts/check.py` fetches every `source_url` daily (12 at a time,
 20s timeout, one retry), hashes the visible text and compares it with
 `data/snapshots.json`. When a page changes, it flags the service in
-`data/changes.json` with `"type": "flagged"`, the old/new text
-excerpts and a diff snippet, for human re-verification. A flag means
+`data/pending-flags.json` (unreviewed, unpublished) with the old/new
+text excerpts and a diff snippet, for human re-verification; only
+curated entries in `data/changes.json` are published. A flag means
 "the page changed", not "the limit changed"; the bot never edits
 limits by itself. Shell/captcha pages (under 200 chars of text, or
 challenge markers) count as failed fetches and never replace a good
-snapshot, and the run fails if more than 15% of fetches fail
-(`FREE_TIER_FAIL_THRESHOLD` overrides). Curated entries in
-`data/changes.json` are never trimmed; only bot-flagged ones are
-capped at 200.
+snapshot, and the run fails if more than 15% of checkable fetches
+fail (`FREE_TIER_FAIL_THRESHOLD` overrides).
+
+If the primary `source_url` fails and the entry has a `check_url`
+(secondary official page), the bot hashes that instead and records
+the snapshot as `check_kind: "secondary"` — a weaker signal, reported
+separately in `data/bot-status.json`
+(`coverage_primary + coverage_secondary = coverage_total`) and in the
+README. Entries with neither check working have no automated check:
+they are listed as `uncovered_ids` in `data/bot-status.json` and
+queued weekly in the `coverage-review` GitHub issue for manual
+review.
 
 Useful chunked runs while developing:
 

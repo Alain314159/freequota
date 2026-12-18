@@ -1,0 +1,182 @@
+{
+ "_meta": {
+  "date": "2026-12-17",
+  "front": "E",
+  "null_counts": {
+   "fields_filled": "29 null fields + 1 correction (sambanova-cloud.free_models)",
+   "global_after_estimated_if_applied": {
+    "card_required": 301,
+    "expires": 193,
+    "paid_from": 151,
+    "total": 645,
+    "services": 627
+   },
+   "global_before": {
+    "card_required": 311,
+    "expires": 206,
+    "paid_from": 157,
+    "services": 627,
+    "total": 674
+   },
+   "popular_scope_after_if_applied": {
+    "card_required": 13,
+    "expires": 7,
+    "paid_from": 3,
+    "total": 23
+   },
+   "popular_scope_before": {
+    "card_required": 23,
+    "expires": 20,
+    "paid_from": 9,
+    "total": 52
+   }
+  },
+  "scope": "Popular entries only (43 ids: chatgpt/claude/gemini/copilot/grok/deepseek/kimi/qwen/perplexity/midjourney/suno/elevenlabs/runway/kling/cursor/windsurf/github-copilot/notion/canva/figma/vercel+ v0+ai-gateway/netlify/supabase/firebase/cloudflare x5/openai-api/anthropic-api + the 4 pending). Only null card_required/expires/paid_from filled, except sambanova-cloud.free_models correction from the pending resolution. Official sources only; card_required only where an official page states it (CONTRIBUTING.md rule), expires=never only for a standing free plan.",
+  "still_null_in_scope": {
+   "card_required": {
+    "alibaba-qwen-model-studio": "Official free-quota page: complete sign-up/account information, no purchase required for free quota; an old Alibaba Cloud free-trial blog says add a payment method at sign-up. Conflict/age -> null.",
+    "chatgpt-app": "Official Free Tier FAQ/help pages checked do not state card requirement for the Free plan (payment method only mentioned for trials/promos/subscriptions).",
+    "claude-code": "No free tier; claude.com/pricing lists Credit card among payment methods for paid plans but does not state a card is required to sign up (entry notes already say this).",
+    "cursor": "Official X Subscription pricing docs silent on card for the $0 tier.",
+    "deepseek-api": "Official pricing docs: fees deducted from topped-up/granted balance; accepted payment methods/card requirement not stated on pages checked.",
+    "framer": "Official pricing lists payment methods for subscriptions only; silent on card for Free.",
+    "kling-ai": "Official credit guide says $0 free forever, silent on card.",
+    "moonshot-kimi-api": "Official docs: minimum $1 recharge required to start; whether that recharge must be by card is not stated on the page checked.",
+    "suno": "Official pricing page (fetched) says Free forever, silent on card.",
+    "v0-by-vercel": "Official v0 pricing docs silent on card for Free.",
+    "vercel": "Official pricing: Hobby free, cannot purchase additional usage; card requirement for Hobby signup not stated (community posts are not official statements).",
+    "windsurf": "Official devin.ai/pricing Free $0/month, silent on card.",
+    "xai-grok-api": "Official billing FAQ: prepaid credits OR monthly invoiced billing; payment-card requirement not stated as mandatory (invoicing alternative exists)."
+   },
+   "expires": {
+    "anthropic-api": "No free tier/trial (official pricing FAQ); expires not applicable.",
+    "claude-code": "No free tier (paid plan/API/cloud only); expires not applicable/not stated.",
+    "deepseek-api": "No free tier; granted-balance expiry not published on pricing page checked.",
+    "midjourney": "No free tier or trial on main service; expires not applicable.",
+    "moonshot-kimi-api": "No free tier ($1 minimum recharge); voucher expiry not stated on page checked.",
+    "openai-api": "No free tier; note purchased prepaid credits expire after one year (official help), but that is paid credit, not a free offer, so expires stays null.",
+    "xai-grok-api": "No free tier; not stated."
+   },
+   "paid_from": {
+    "bing-image-creator": "No paid plan for Image Creator itself (extra fast creations via Microsoft Rewards points); null = not published as a price.",
+    "deepseek-chat-app": "No official consumer paid plan found (API billed separately); null = not published.",
+    "qwen-chat-app": "No official consumer pricing page found (API billed separately); null = not published."
+   }
+  }
+ },
+ "_pending_resolution": {
+  "bing-image-creator": {
+   "evidence": "Pending excerpt from official bing.com/create sign-in card: '10 free creations in Fast mode / Unlimited creations in Standard mode / Guest limits reset daily.' Entry (15 fast/day, 200 prompts/24h) rests on Microsoft's help/FAQ surface as reported in Dec 2026 checks; bing.com is blocked to this fetcher, so neither surface could be re-read directly here and no signed-in counter was available. Secondary Dec 2026 checks consistently report the same split (help=15, create page=10), but per instructions they are not used as evidence.",
+   "suggested_action": "Keep pending-review. Either re-check bing.com/images/create/help and a signed-in counter, or change free_tier wording to state the disagreement, e.g. 'Microsoft's pages disagree: create page says 10 free Fast creations/day, help page says 15; then standard speed; 200 prompts/24h'. paid_from stays null (no paid plan; Rewards points only).",
+   "verdict": "unresolved — official Microsoft surfaces disagree (10 vs 15); do not silently keep 15 as verified"
+  },
+  "elevenlabs": {
+   "evidence": "Pending excerpt from official https://elevenlabs.io/pricing shows only a temporary 'First month for $1' promo (ends December 29) and Eleven v4 announcement, no Free-plan limit. elevenlabs.io is blocked to this fetcher and site-restricted search returned no indexed official pricing/help page stating the 10,000 credits/month, so the entry's figure remains corroborated only by secondary Dec 2026 sources citing the official page (not used as evidence here). The $1 first-month promo is a paid-plan discount and does not by itself change the free tier.",
+   "suggested_action": "Keep entry and pending-review until the official pricing page can be read (live browser or next bot snapshot with the plan cards in text). Do not change 10,000 credits/month, monthly reset, or paid_from on this evidence.",
+   "verdict": "unresolved — free limit could not be re-verified on an official page from here; no evidence of a change either"
+  },
+  "framer": {
+   "evidence": "Official pricing page fetched 2026-12-17 (https://www.framer.com/pricing): Free card says '$0 / 500 AI credits / month', but its own footnote says 'On the free plan, when your workspace has no active subscriptions, you receive 500 credits to try Agents' (no renewal), and 'Every paid plan includes monthly credits'. Official Help (https://www.framer.com/help/articles/how-ai-credits-and-agents-pricing-work/, updated 2026-09-30): 'On the Free plan, workspaces without an active subscription get 500 credits to try Agents... On paid plans, AI credits renew on each plan's billing renewal date' — renewal is stated only for paid plans. The '/month' on the card is therefore not corroborated by Framer's own footnote/help.",
+   "suggested_action": "Keep entry wording '500 AI credits (period unclear)' and pending-review; do not upgrade to '500/month' until Framer states renewal for free workspaces. expires=never already correct for the standing Free plan; card_required stays null.",
+   "verdict": "unresolved — official Framer pages conflict on whether the 500 free AI credits renew monthly"
+  },
+  "sambanova-cloud": {
+   "evidence": "Official docs Markdown version https://docs.sambanova.ai/docs/en/models/rate-limits.md (the HTML page only renders the Developer Tier tab, which is why the bot excerpt missed the Free table): Free Tier = no payment method linked; Free Tier table: gpt-oss-120b 20 RPM/20 RPD/200,000 TPD and gemma-4-31B-it 20/20/200,000, and no other models. Developer Tier: same two models at 60 RPM/12,000 RPD, 20M tokens/day across all models. All SambaCloud models Preview/evaluation only.",
+   "suggested_action": "Apply the sambanova-cloud fields in this patch (expires, paid_from, free_models without GLM-5.3/MiniMax-M3.1-Flash) and clear the pending flag. Consider pointing source_url at the .md URL so the daily bot sees the Free Tier table.",
+   "verdict": "resolved — entry limits confirmed, free model scope corrected"
+  }
+ },
+ "anthropic-api": {
+  "card_required": true,
+  "evidence": "Official Claude pricing page (https://platform.claude.com/docs/en/about-claude/pricing): 'The Claude API has no free tier or self-serve trial... Buy credits on the Billing page. The minimum purchase is $5 USD.' 'Major credit cards are accepted for standard accounts... Enterprise customers can arrange invoicing.'"
+ },
+ "canva-ai-app": {
+  "evidence": "Official Canva pricing (https://www.canva.com/en_gb/pricing/): Free US$0/month for one person with limited AI allowance, listed as a standing plan next to Pro/Business; cancelling a paid plan returns the account to Canva Free (https://www.canva.com/help/cancel-canva-plan/).",
+  "expires": "never"
+ },
+ "cloudflare-d1": {
+  "card_required": false,
+  "evidence": "Official D1 pricing (https://developers.cloudflare.com/d1/platform/pricing): 'Will D1 always have a Free plan? Yes, the Workers Free plan will always include the ability to prototype and experiment with D1 for free'; paid table lists Workers Paid included amounts and overage rates. Official Workers pricing (https://developers.cloudflare.com/workers/platform/pricing/): 'By default, users have access to the Workers Free plan... Workers Paid plan... minimum charge of $5 USD per month.' Official changelog: after creating a Free account you may 'Add a payment method to enable additional Cloudflare products' (https://developers.cloudflare.com/changelog/product-group/core-platform/4/).",
+  "expires": "never",
+  "paid_from": "Workers Paid $5/month minimum + usage beyond included amounts (e.g. $0.001/million rows read beyond 25B/month, $0.75/GB-month beyond 5 GB)"
+ },
+ "cloudflare-r2": {
+  "evidence": "Official R2 pricing (https://developers.cloudflare.com/r2/pricing, fetched): 'You can use the following amount of storage and operations each month for free' (10 GB-month, 1M Class A, 10M Class B); overage rates as listed, with the storage rate explicitly dated 2027-01-01 on the page (current pre-2027 storage rate not captured in the fetched text).",
+  "expires": "monthly reset",
+  "paid_from": "pay-as-you-go beyond the monthly free tier (Standard storage $0.0185/GB-month from 2027-01-01, Class A $4.50/million, Class B $0.36/million requests)"
+ },
+ "cloudflare-workers-ai": {
+  "card_required": false,
+  "evidence": "Official Cloudflare docs (source_url https://developers.cloudflare.com/realtime/realtimekit/ai/transcription): 'On the Workers Free plan, Workers AI includes 10,000 Neurons per day.' Workers Free is the default plan and payment method is added only to enable additional/paid products (https://developers.cloudflare.com/workers/platform/pricing/ and changelog cited under cloudflare-d1). Note: entry source_url is a RealtimeKit transcription page; a Workers AI pricing URL would be a better source_url.",
+  "expires": "daily reset"
+ },
+ "deepseek-chat-app": {
+  "evidence": "Official DeepSeek app page (entry source_url https://www.deepseek.com/en/news/deepseek-app/; entry verified 2026-12-17): chat presented as 100% free, no ads, no in-app purchases — standing free consumer app, no trial/expiry stated.",
+  "expires": "never"
+ },
+ "figma": {
+  "card_required": false,
+  "evidence": "Official Figma Help 'Create a new team' (https://help.figma.com/hc/en-us/articles/360039484194-Create-a-new-team): 'Starter plan: Free'; 'If you select Professional, you'll be prompted to select seat types... and enter payment information' — payment info is prompted only for the paid plan."
+ },
+ "firebase": {
+  "evidence": "Official Firebase pricing (https://firebase.google.com/pricing, fetched): Spark is the 'No-cost' plan with 'No payment method needed'; Blaze is 'Pay as you go' with 'No-cost usage from Spark plan included'. No trial end for Spark (the 3-month trial on that page is Cloud SQL only).",
+  "expires": "never",
+  "paid_from": "Blaze pay-as-you-go (Spark no-cost quotas included, then per-usage rates)"
+ },
+ "gemini-notebook": {
+  "evidence": "Official Google support: Notebook limits by plan — Without a plan standard, AI Plus two times higher (https://support.google.com/gemininotebook/answer/17670842); official Google One page: Google AI Plus $4.99/mo (https://one.google.com/intl/en_us/about/google-ai-plans/#compare-plans).",
+  "paid_from": "$4.99/month Google AI Plus (US), which raises Gemini Notebook limits 2x vs no plan"
+ },
+ "google-gemini-api": {
+  "evidence": "Official Gemini API docs: free tier is a standing tier; 'Upgrading to the paid tier increases your rate limits and requires setting up Cloud Billing... add a payment method, and prepay a minimum of $10 in paid credits' (https://ai.google.dev/tutorials/get_started_swift, Api-Revision 2026-05-20). Pricing page itself returned only a JS shell to the fetcher (60 chars), so no per-token cheapest rate quoted here.",
+  "expires": "never",
+  "paid_from": "pay-as-you-go per token on the paid tier (Cloud Billing, minimum $10 prepaid credits to upgrade)"
+ },
+ "grok-app": {
+  "evidence": "Official Grok pricing help (https://grok.com/help/account-and-billing/pricing, fetched): plan table starts at $0 with paid Plus $8/mo above it — standing free tier of The X Subscription, no trial end stated.",
+  "expires": "never"
+ },
+ "kimi-app": {
+  "evidence": "Official Kimi membership pricing (entry source_url https://www.kimi.ai/membership/pricing; entry verified 2026-12-17, page is a JS shell to the fetcher): Free $0 tier listed alongside paid Plus — standing free plan, no trial end stated.",
+  "expires": "never"
+ },
+ "microsoft-copilot-app": {
+  "evidence": "Official Microsoft Support (https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365): 'Microsoft Copilot (free) - available free of cost... Microsoft Copilot is available at no cost... Sign in isn't required' — standing free version, not a trial.",
+  "expires": "never"
+ },
+ "netlify": {
+  "card_required": false,
+  "evidence": "Official Netlify blog (https://www.netlify.com/blog/introducing-netlify-free-plan/): '100% free: Deploy with no credit card required and no fees. Ever.' Current pricing page (https://www.netlify.com/pricing/): Free $0 forever, 300 credits/month hard limit."
+ },
+ "notion-ai-app": {
+  "card_required": false,
+  "evidence": "Official Notion Help: 'Everyone can try Notion AI for free' on Free/Plus trial allowance (https://www.notion.com/en-gb/help/complimentary-ai-responses) and 'The Free Plan is completely free for individual use'; payment method is asked for paid-plan/Business trials, not for the Free-plan AI trial allowance (https://www.notion.com/en-gb/help/paid-plan-trials)."
+ },
+ "openai-api": {
+  "card_required": true,
+  "evidence": "Official OpenAI Help (https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing): new API accounts use prepaid billing, setup requires adding payment details, minimum purchase $5, 'setup requires a valid payment method even if the wallet can cover the purchase'; only standard credit/debit cards supported for API credits (https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined)."
+ },
+ "perplexity-app": {
+  "card_required": false,
+  "evidence": "Official Perplexity Help Center (https://www.perplexity.ai/help-center/en/articles/11187416, updated 2026-12-14): card required only for trial/promotional subscriptions; 'If no card is added within that window, your account will be downgraded to Perplexity's free version' — i.e. the Free plan itself runs without a card."
+ },
+ "qwen-chat-app": {
+  "evidence": "Official Qwen page (entry source_url https://qwen.ai/news/2025/04/29/qwen3.html; entry verified 2026-12-17, page is a JS shell to the fetcher): Qwen Chat presented as free to use and open to all — standing free access, no trial/expiry stated. Weakest evidence in this patch; coordinator may keep null.",
+  "expires": "never"
+ },
+ "sambanova-cloud": {
+  "evidence": "Official rate-limits docs, Markdown version (https://docs.sambanova.ai/docs/en/models/rate-limits.md): Free Tier table lists only gpt-oss-120b and gemma-4-31B-it at 20 RPM / 20 RPD / 200,000 TPD; 'Free Tier: Applied when there is no payment method linked', Developer Tier when one is linked. Official blog pricing example: https://sambanova.ai/blog/start-building-with-lightning-fast-gpt-oss-120b-on-sambacloud. GLM-5.3 and MiniMax-M3.1-Flash are NOT in the official Free Tier table, so they are removed from free_models (paid_models unchanged).",
+  "expires": "daily reset",
+  "free_models": "gpt-oss-120b; gemma-4-31B-it",
+  "paid_from": "Developer Tier pay-as-you-go per token after linking a payment method (e.g. gpt-oss-120b $0.22 input / $0.59 output per 1M tokens, official blog 2026-08-25)"
+ },
+ "supabase": {
+  "card_required": false,
+  "evidence": "Official Supabase docs: 'Your Free Plan subscription will run indefinitely unless you delete the organization' and payment methods are added to upgrade (https://supabase.com/docs/guides/platform/manage-your-subscription); 'you will not be charged while using the Free Plan' (https://supabase.com/docs/guides/platform/cost-control). No card statement for Free signup found; false rests on Free running indefinitely with card only for paid upgrade — coordinator may keep null if stricter reading preferred."
+ },
+ "vercel-ai-gateway": {
+  "card_required": true,
+  "evidence": "Official Vercel Academy AI Gateway setup (https://vercel.com/academy/ai-summary-app-with-nextjs/ai-gateway-setup): 'To use the free AI Gateway credits, your team needs a valid payment method on file.' Official pricing docs (https://vercel.com/docs/ai-gateway/pricing): $5/month included free credits; 'Once you purchase credits, your account transitions to the paid tier and the monthly free credit no longer applies.'",
+  "expires": "monthly reset"
+ }
+}

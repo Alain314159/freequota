@@ -1,0 +1,76 @@
+{
+  "brevo": {
+    "source_url": "https://www.brevo.com/features/email-api/",
+    "old_source_url": "https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans",
+    "evidence": "chars=20701, contiene free plan with 300 emails per day; PRICE_HINT=$,credit,free,limit,per month,plan,pricing,request",
+    "notes_append": "Official email-API page; FAQ states the free-plan daily limit."
+  },
+  "deepl-api-developer": {
+    "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
+    "old_source_url": "https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans",
+    "evidence": "chars=48209, contiene DeepL API - free plans, 500,000 characters; PRICE_HINT=$,free,limit,plan,pricing,quota,request,requests",
+    "notes_append": "Docs usage-limits page (free vs paid document limits); the 1,000,000-char Developer total itself is not on this page."
+  },
+  "openai-api": {
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "old_source_url": "https://platform.openai.com/pricing",
+    "evidence": "chars=20654, contiene Prices per 1M tokens, $ rates; PRICE_HINT=$,credits,free,limit,per month,plan,pricing,request",
+    "notes_append": "Developer docs pricing page replacing the JS-shell platform pricing page."
+  },
+  "udio": {
+    "source_url": "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
+    "old_source_url": "https://www.udio.com/pricing",
+    "evidence": "chars=3095, contiene 10 daily credits, monthly limit of 100 credits, three 130-second songs per day on free; PRICE_HINT=credit,credits,free,limit,per month,pricing,subscription,tier",
+    "notes_append": "Help Center credits article."
+  },
+  "tensordock": {
+    "source_url": "https://console.tensordock.com/faq",
+    "old_source_url": "https://tensordock.com/",
+    "evidence": "chars=3737, contiene Deposit $5.00-$10,000.00; PRICE_HINT=$,credit,credits,request,subscription,tier",
+    "notes_append": "Console FAQ showing the $5 minimum deposit; no free tier."
+  },
+  "perplexity-app": {
+    "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+    "old_source_url": "https://www.perplexity.ai/pro",
+    "evidence": "chars=60000, contiene Free (Standard) plan, Pro Searches 3/day, Research Queries 1/month; PRICE_HINT=$,/mo,credit,credits,free,limit,per month,plan",
+    "notes_append": "Help Center plan comparison (slug form; bare ID 404s)."
+  },
+  "kimi-app": {
+    "source_url": "https://www.kimi.ai/resources/kimi-k3-pricing",
+    "old_source_url": "https://www.kimi.ai/membership/pricing",
+    "evidence": "chars=9904, contiene Free $0, project storage 500MB, membership plan table; PRICE_HINT=$,credits,free,limit,per month,plan,pricing,request",
+    "notes_append": "Official resources pricing article with the membership table incl. Free."
+  },
+  "poe-app": {
+    "source_url": "https://poe.com/subscription_plans",
+    "old_source_url": "https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs",
+    "evidence": "chars=2971, contiene 5 subscription plans from $4.17/month, points/day and points/month tiers; PRICE_HINT=$,per month,pricing,subscription",
+    "notes_append": "Official subscription pricing page (JSON-LD offers); free daily points amount is not published on this page."
+  },
+  "character-ai-app": {
+    "source_url": "https://character.ai/subscribe",
+    "old_source_url": "https://support.character.ai/hc/en-us/articles/55388952900379--c-ai-lite-FAQ",
+    "evidence": "chars=2705, contiene Free vs lite vs (c.ai+) table, Pins 15 on Free, $94.99/year; PRICE_HINT=$,free,limit,subscription",
+    "notes_append": "Official subscribe page with Free/lite/plus comparison."
+  },
+  "gamma-app": {
+    "source_url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
+    "old_source_url": "https://gamma.app/pricing",
+    "evidence": "chars=11707, contiene Free plan 400 credits, credits do not refresh, up to 2,000 credits; PRICE_HINT=credit,credits,free,limit,plan,request,subscription,tokens",
+    "notes_append": "Help Center credits article."
+  },
+  "quillbot-app": {
+    "source_url": "https://quillbot.com/blog/writing/quillbot-vs-grammarly/",
+    "old_source_url": "https://quillbot.com/upgrade/mastercard",
+    "evidence": "chars=18904, contiene Free Plan, 125 words paraphrasing, character limits; PRICE_HINT=$,/mo,free,limit,per month,plan,pricing",
+    "notes_append": "Official blog comparison listing free limits; note it says 600 words summarizing vs 1,200 on the upgrade page - recheck entry."
+  },
+  "_impossible": {
+    "contentful": "www.contentful.com returns HTTP 429 to FreeQuota UA on pricing, help/usage-limits-august-2026, help/free-plan-faqs and developers/docs/technical-limits; no other official host with plan limits found.",
+    "leonardo-ai": "leonardo.ai returns HTTP 403 (pricing, news, terms) / connection closed (text-to-video); only fetchable official pages are docs.leonardo.ai API pricing, which does not contain the web free plan (150 fast tokens/day) - different product.",
+    "midjourney": "docs.midjourney.com help articles and www.midjourney.com/help return HTTP 403; www.midjourney.com/pricing closes the connection without response.",
+    "qwen-chat-app": "qwen.ai pages are JS shells (4 chars extracted: home, blog, termsservice); no fetchable official consumer pricing/limits page (Alibaba Cloud API pricing is a different product).",
+    "canva-ai-app": "www.canva.com returns HTTP 403 to FreeQuota UA on pricing (en_gb/en_us/root), help/dreamlab-access-restrictions and policies/terms-of-use.",
+    "you-com-app": "support.you.com consumer-subscription article is a JS shell (67 chars); only fetchable official pricing is you.com/pricing/web-search-apis, which is the developer API (free 100 queries/day) - not the discontinued consumer chat this entry tracks, so using it would misrepresent coverage."
+  }
+}

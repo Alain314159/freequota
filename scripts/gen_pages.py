@@ -489,11 +489,17 @@ as a free tier.</li>
 from a source, and the benchmark source is linked on the service page.</li>
 </ul>
 <h2>The daily bot</h2>
-<p>A bot re-checks every official source page daily and hashes its visible
-text. When a page changes, the bot <strong>flags the service for human
-re-verification</strong> (unreviewed flags are not published). The bot
-never edits limits by itself: a flagged change is only published after the
-new limit has been read on the official page.</p>
+<p>A bot re-checks official source pages daily and hashes their visible
+text. Where a pricing page blocks the bot, it hashes a secondary official
+page instead (docs, changelog, status page or official releases) — a
+weaker signal, counted separately as "secondary" coverage in the README
+and <code>data/bot-status.json</code>. Entries with no working automated
+check are queued for manual review in a weekly coverage issue rather
+than silently skipped. When a checked page changes, the bot
+<strong>flags the service for human re-verification</strong> (unreviewed
+flags are not published). The bot never edits limits by itself: a
+flagged change is only published after the new limit has been read on
+the official page.</p>
 <h2>Ranking</h2>
 <p>Category pages list services with a real free tier first, then by
 recorded quality tier (frontier, then strong, then good). Alternatives on
@@ -514,8 +520,9 @@ expire.</p>
 <p>The dataset currently tracks <strong>{len(services)} services</strong>,
 of which <strong>{free_count} have a real free tier</strong> and
 {len(services) - free_count} are listed honestly as having none. Every
-entry is verified against the official pricing page and re-checked for
-changes daily by a bot; see the <a href="/methodology/">methodology</a>.</p>
+entry is verified against the official pricing page, and a bot watches
+official pages for changes daily where they can be fetched (see the
+coverage split in the <a href="/methodology/">methodology</a>).</p>
 <p>The dataset is open source under the MIT licence on
 <a href="{GITHUB}">GitHub</a>, so anyone can reuse it, audit it or correct
 it. Recent free-tier cuts and changes are tracked on the
@@ -530,7 +537,8 @@ surprise bill or a dead free tier, you can support its maintenance:</p>
 sponsor_body = f"""<h1>Sponsor FreeQuota</h1>
 <p class="sub">Founding sponsorship: <strong>29 USDT for 30 days</strong>.</p>
 <p>FreeQuota is a verified directory of {len(services)} AI and
-developer services, checked against official pages and re-checked daily.
+developer services, checked against official pages and watched daily
+by a bot where those pages can be fetched.
 Sponsorship keeps that verification work going.</p>
 <h2>What sponsorship is — and is not</h2>
 <ul>

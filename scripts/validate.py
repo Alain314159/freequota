@@ -42,7 +42,10 @@ OPTIONAL_BOOL_FIELDS = (
     "trains_on_data_free", "ads_free_tier", "commercial_use_free",
     "watermark_free",
 )
-OPTIONAL_URL_FIELDS = ("benchmark_source_url", "regions_source_url")
+# check_url: optional secondary official page the bot hashes only when
+# source_url cannot be fetched (see scripts/check.py docstring). Same
+# anti-SSRF rules as every other URL the bot may fetch.
+OPTIONAL_URL_FIELDS = ("benchmark_source_url", "regions_source_url", "check_url")
 KNOWN_FIELDS = set(
     REQUIRED_FIELDS + OPTIONAL_STRING_FIELDS + OPTIONAL_BOOL_FIELDS
     + OPTIONAL_URL_FIELDS + ("quality_tier",)
@@ -210,6 +213,9 @@ def validate(services: object) -> tuple[list[str], list[str]]:
             elif value.strip().lower() in PLACEHOLDER_STRINGS:
                 err(field, f"placeholder {value!r}; omit the field or state the real value")
 
+        if s.get("check_url") and s["check_url"] == s.get("source_url"):
+            warnings.append(f"{label}: check_url duplicates source_url; "
+                            "the fallback would fetch the same page")
         if s.get("benchmark") and not s.get("benchmark_source_url"):
             warnings.append(f"{label}: benchmark present without benchmark_source_url")
         if s.get("regions") and not s.get("regions_source_url"):

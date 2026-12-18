@@ -1,0 +1,53 @@
+{
+  "contentful": {
+    "check_url": "https://contentfulstatus.com/",
+    "evidence": "fetch_html+extract_text chars=4425, rejection_reason=None; text lists Content Management/Delivery API, Web App, Website, Studio components Operational. www.contentful.com pricing/docs/whats-new/help/terms returned HTTP 429 (not retried), support.contentful.com 403. Alternative that also works: github.com/contentful/contentful.js/releases chars=6303 (SDK releases, no daily churn) if status churn is unacceptable.",
+    "signal": "status: official Statuspage (Content Delivery/Management API, Web App, Website components); incident/component changes only, no pricing signal. Caveat: Past Incidents dates ('Dec 18 , 2026') are not stripped by normalize_lines, so the hash churns daily unless date normalization is extended."
+  },
+  "midjourney": {
+    "check_url": "https://github.com/midjourney",
+    "evidence": "chars=4472, rejection_reason=None; popular repo 'docs' described as '(deprecated) Source for Midjourney's official wiki', plus archived forks (jax/flax). docs.midjourney.com and www.midjourney.com/updates|terms 403, nijijourney.com/updates 403, updates.midjourney.com and /rss/ shell chars=46, status.midjourney.com shell chars=19, alpha.midjourney.com 403.",
+    "signal": "github-org (very weak): official org page; only signals org/repo presence and star/fork counts of deprecated/forked repos. No plan, pricing, trial or model-release signal."
+  },
+  "qwen-chat-app": {
+    "check_url": "https://chat.qwen.ai/",
+    "evidence": "chars=387, rejection_reason=None; lines: 'How can I help you?', 'Auto', 'By using Qwen, you agree to our Terms of Service and Privacy Policy', 'Official App provided by Qwen'. qwen.ai/blog|news|terms shell chars=4; qwenlm.github.io/blog chars=3388 but frozen archive redirecting to qwen.ai (no future signal); Alibaba Cloud Model Studio model-pricing chars=60000 works but is API pricing, a different product from Qwen Chat; github.com/QwenLM/Qwen/releases chars=563 empty of releases.",
+    "signal": "service-homepage shell (thin): the Qwen Chat app's own landing text (greeting, 'Auto' model selector, Terms/Privacy line, app promo). Changes only if the app shell/terms/model-selector text changes; no pricing or usage-cap signal."
+  },
+  "canva-ai-app": {
+    "check_url": "https://www.canva.dev/docs/apps/rest-apis/credit-rates/",
+    "evidence": "chars=3811, rejection_reason=None, PRICE_HINT=$,credit,credits,limit,requests; text: 'Credits are priced at US$0.01 each', design generation 10 credits/page, image generation model table. www.canva.com help/newsroom/policies 403. Alternative: status.canva.com chars=2574 works with 'Canva AI Platform' and 'Billing and subscriptions' components, but Past Incidents dates churn the hash daily; developer changelog www.canva.dev/docs/apps/rest-apis/changelog/ chars=24537 also works.",
+    "signal": "pricing-adjacent docs (developer, not consumer): Canva REST API credit rates incl. image-generation model credit costs. Signals Canva AI/API credit pricing changes; does NOT show the consumer Canva Free / Magic Studio monthly AI allowance."
+  },
+  "playht": {
+    "check_url": "https://github.com/playht",
+    "evidence": "chars=3632, rejection_reason=None; repos PlayDiffusion, pyht ('PlayHT Python SDK'), text-to-speech-api, playht-nodejs-sdk all 'Public archive' (pyht archived Apr 7, 2026). play.ht and play.ai (incl. pricing/blog/terms/help/status) disconnect, docs.play.ht 401, docs.play.ai disconnects.",
+    "signal": "github-org (very weak, post-shutdown): archived official repos only. Signals org removal/unarchiving or a relaunch; no pricing signal, service closed 2025-12-31."
+  },
+  "quizlet": {
+    "check_url": "https://github.com/quizlet",
+    "evidence": "chars=4016, rejection_reason=None; pinned hammock, pinyin-converter, commit-changes-action; 'Showing 10 of 28 repositories'. help.quizlet.com disconnects, quizlet.zendesk.com 403, quizlet.com blog/terms/privacy/features 403, status.quizlet.com 403, blog.quizlet.com 403.",
+    "signal": "github-org (weak): official org page, pinned/repos activity and star counts. No Quizlet Plus pricing, free-limit or product signal; star/updated-date noise possible."
+  },
+  "brainly": {
+    "check_url": "https://status.brainly.com/",
+    "evidence": "chars=2107, rejection_reason=None; components brainly.com, znanija.com, brainly.pl, Tutoring Operational, with dated incident history. help.brainly.com disconnects, brainly.zendesk.com 403, brainly.com terms/subscription 403, blog.brainly.com disconnects. github.com/brainly chars=3020 also works but is a weaker/noisier signal than status.",
+    "signal": "status: official Statuspage (Brainly Web, brainly.com and regional domains, Tutoring components); incident/component changes only, no pricing or free-cap signal. Caveat: Past Incidents dates churn the hash daily unless date normalization is extended."
+  },
+  "fitbod": {
+    "check_url": "https://github.com/fitbod",
+    "evidence": "chars=3259, rejection_reason=None; popular repos my_workout ('Sample Workout Project'), archived parse-server/swift-sdk forks. help.fitbod.me (incl. Subscriptions section) 403, fitbod.zendesk.com 403, fitbod.me blog/privacy 403, app.fitbod.me 403, support/status/blog subdomains disconnect.",
+    "signal": "github-org (very weak): official org page, mostly archived forks plus a sample project. No subscription price, trial or product signal; star-count noise possible."
+  },
+  "tensor-art": {
+    "check_url": "https://github.com/Tensor-Art/tensorart-skills",
+    "evidence": "chars=14334, rejection_reason=None, PRICE_HINT=credit,credits,limit,request,token; README: 'Official AI Agent Skills for TensorArt', 'preview exact credit quotes', live catalog of 35 generation tools with per-tool credit costs (e.g. ~0.8-3 credits). tensor.art incl. purchase/vip/models 403, tams-docs.tensor.art shell chars=43, docs-tams.tensor.art (incl. calc-credits and intro-to-billing docs) disconnects, help/status subdomains disconnect.",
+    "signal": "pricing-adjacent official repo README: official TensorArt agent-skills repo documenting generation tools and exact credit quotes/costs via the OpenAPI. Signals tool-catalog and credit-cost changes; does NOT show web VIP pricing or the free daily-credit top-up. Star/commit-count noise possible."
+  },
+  "boomy": {
+    "check_url": "https://status.boomy.com/",
+    "evidence": "chars=1514, rejection_reason=None; components Song Generation Service, Payouts & Transfers, Authentication Operational. boomy.com incl. pricing/blog/terms/updates is a JS shell chars=58, help.boomy.com disconnects, support.boomy.com 403. github.com/boomy is an unrelated org ('Boomerang') and was rejected as not official Boomy.",
+    "signal": "status: official Statuspage (API, Boomy.com, Song Generation, Search/Library, Payouts & Transfers components); incident/component changes only, no pricing or free-plan signal. Caveat: Past Incidents dates churn the hash daily unless date normalization is extended."
+  },
+  "_impossible": []
+}
