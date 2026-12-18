@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free tier badge — FreeQuota</title>
+<meta name="description" content="Embed a badge showing your service's free tier is verified by FreeQuota, or a live per-service badge.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.55}
+code,pre{background:#f2f2f2;border-radius:6px}
+pre{padding:.8rem;overflow-x:auto}
+code{padding:.1rem .3rem}
+pre code{padding:0;background:none}
+</style>
+</head>
+<body>
+<p><a href="/">← FreeQuota</a></p>
+<h1>“Free tier verified” badge</h1>
+<p>Running a service with a genuine free tier? Show it. The badge links to
+your FreeQuota listing, where the limits are checked against your official
+pricing page.</p>
+
+<h2>Static badge</h2>
+<p><img src="/badge/free-tier-verified.svg" alt="free tier: verified by FreeQuota"></p>
+<p>Markdown:</p>
+<pre><code>[![Free tier verified by FreeQuota](https://freequota.pages.dev/badge/free-tier-verified.svg)](https://freequota.pages.dev/)</code></pre>
+<p>HTML:</p>
+<pre><code>&lt;a href="https://freequota.pages.dev/"&gt;&lt;img src="https://freequota.pages.dev/badge/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+
+<h2>Live per-service badge</h2>
+<p>Shows your verification date — or turns red if your free tier disappears.
+Replace <code>google-gemini-api</code> with your service id (the slug in your
+FreeQuota page URL, <code>/services/&lt;id&gt;/</code>):</p>
+<p><img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg" alt="free tier badge example"></p>
+<pre><code>[![Free tier](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg)](https://freequota.pages.dev/services/google-gemini-api/)</code></pre>
+
+<h2>Not listed yet?</h2>
+<p>FreeQuota tracks 627 services with official sources. If yours is missing
+or its limits changed, open an issue or PR on
+<a href="https://github.com/Alain314159/freequota">GitHub</a> — every entry
+needs an official page proving the free tier.</p>
+
+<h2>Dataset</h2>
+<p>The full dataset is free to reuse (MIT):
+<a href="/data/services.csv">services.csv</a> ·
+<a href="/data/schema.md">schema</a> ·
+<a href="/data/services.json">services.json</a></p>
+</body>
+</html>

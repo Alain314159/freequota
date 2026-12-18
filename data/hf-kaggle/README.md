@@ -1,0 +1,75 @@
+---
+license: mit
+task_categories:
+  - tabular-classification
+  - text-retrieval
+language:
+  - en
+tags:
+  - free-tier
+  - saas
+  - ai-tools
+  - pricing
+  - developer-tools
+size_categories:
+  - n<1K
+pretty_name: FreeQuota — verified free tiers of 627 services
+---
+
+# FreeQuota dataset
+
+Verified free tiers (and confirmed absences of one) for **627
+services** — 465 with a free tier, 162 without.
+Every row carries the official `source_url` proving the claim and a
+`verified_at` date (latest: 2026-12-17); a daily bot re-checks sources
+for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota
+
+## Files
+
+- `services.csv` — flat table, one row per service (schema: https://freequota.pages.dev/data/schema.md)
+- `services.json` — same data as JSON (list of objects)
+
+## Columns
+
+- `id` — Stable slug; page at /services/<id>/ and badge at /badge/<id>.svg
+- `name` — Service display name
+- `category` — Category slug (e.g. llm-api, image-generation)
+- `tagline` — One-line summary
+- `has_free_tier` — true if a real free tier exists (not just a trial)
+- `free_tier` — Free-tier limits as published by the provider
+- `card_required` — true/false if a payment card is required; empty = unknown
+- `expires` — When the free tier expires ('never', a duration, ...); empty = unknown
+- `access_type` — How it is accessed (api, web, app, ...)
+- `paid_from` — Cheapest paid entry point, as published
+- `url` — Official product/pricing URL
+- `source_url` — Official page proving the free-tier claim
+- `verified_at` — Date the entry was last checked against source_url (YYYY-MM-DD)
+- `use_cases` — Semicolon-separated use cases (chat; code; image; ...)
+- `specialty` — What the service specializes in
+- `free_models` — Models available on the free tier (AI services)
+- `paid_models` — Models only on paid tiers (AI services)
+- `context_window` — Context window of free models, as published
+- `quality_tier` — Rough quality tier of the free offering
+- `best_for` — What the free tier is best for
+- `benchmark` — Benchmark evidence for the models offered
+- `benchmark_source_url` — Source for the benchmark claim
+- `regions` — Regional availability notes, as published
+- `regions_source_url` — Source for the regions claim
+- `commercial_use_free` — Commercial use allowed on free tier; empty = unknown
+- `trains_on_data_free` — Provider may train on free-tier data; empty = unknown
+- `ads_free_tier` — Ads shown on the free tier; empty = unknown
+- `watermark_free` — Watermark on free-tier output; empty = unknown
+- `decision_notes` — Short guidance for choosing this service
+- `notes` — Caveats and fine print
+- `check_url` — URL the daily bot re-checks for changes
+
+## License
+
+MIT (see LICENSE.md). Free-tier limits belong to their respective services;
+always confirm on the official page before depending on a free tier.
+
+## Kaggle
+
+This folder is also the Kaggle package: `kaggle-dataset-metadata.json` is the
+CLI metadata template (fill in your Kaggle username in `id` before
+`kaggle datasets create -p .`). No upload has been performed by the exporter.

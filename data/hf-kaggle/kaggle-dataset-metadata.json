@@ -1,0 +1,25 @@
+{
+  "title": "FreeQuota \u2014 verified free tiers of online services",
+  "id": "YOUR_KAGGLE_USERNAME/freequota-free-tiers",
+  "licenses": [
+    {
+      "name": "MIT"
+    }
+  ],
+  "keywords": [
+    "free tier",
+    "saas",
+    "ai tools",
+    "pricing"
+  ],
+  "resources": [
+    {
+      "path": "services.csv",
+      "description": "One row per service; see schema at https://freequota.pages.dev/data/schema.md"
+    },
+    {
+      "path": "services.json",
+      "description": "Same data as JSON"
+    }
+  ]
+}

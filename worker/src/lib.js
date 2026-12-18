@@ -32,3 +32,45 @@ export function parseTransferLog(log){
   return{tx_hash:log.transactionHash,log_index:parseInt(log.logIndex,16),block_number:parseInt(log.blockNumber,16),
     from_addr:"0x"+t[1].slice(-40),amount_micro:weiToMicro(BigInt(log.data))};
 }
+
+// ---- Analytics (privacy-friendly aggregates: no cookies, no IP, no PII) ----
+export const EVENT_TYPES = new Set(["pageview", "search", "search_zero"]);
+export function normalizePath(raw) {
+  let p = String(raw ?? "/").split(/[?#]/)[0].toLowerCase();
+  if (!p.startsWith("/")) p = "/" + p;
+  p = p.replace(/[^a-z0-9/_.\-]/g, "-").replace(/\/{2,}/g, "/");
+  const seg = p.split("/").filter(Boolean).slice(0, 3); // bound cardinality
+  return ("/" + seg.join("/")).slice(0, 120) || "/";
+}
+export function normalizeQuery(raw) {
+  if (String(raw ?? "").includes("@")) return null; // email-like, never store
+  const q = String(raw ?? "").normalize("NFKC").toLowerCase().trim()
+    .replace(/[^\p{L}\p{N} .\-]/gu, " ").replace(/\s+/g, " ").slice(0, 60).trim();
+  if (!q || /\d{7,}/.test(q)) return null; // PII guard
+  return q;
+}
+// Returns {type, key} to count, or {error}. key = path for pageview, query for search*.
+export function validateEvent(body) {
+  if (!body || !EVENT_TYPES.has(body.type)) return { error: "type must be pageview|search|search_zero" };
+  if (body.type === "pageview") return { type: body.type, key: normalizePath(body.path) };
+  const q = normalizeQuery(body.query);
+  if (!q) return { error: "query required (normalized, max 60 chars, no PII)" };
+  return { type: body.type, key: q };
+}
+
+// ---- Badge SVG (shields-style, no external deps) ----
+const escXml = s => String(s).replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c]));
+export function badgeSvg(label, value, color = "#2ea44f") {
+  const lw = 10 + label.length * 6.5, vw = 10 + value.length * 6.5, w = lw + vw;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="20" role="img" aria-label="${escXml(label)}: ${escXml(value)}">`
+    + `<title>${escXml(label)}: ${escXml(value)}</title>`
+    + `<rect width="${lw}" height="20" fill="#555"/><rect x="${lw}" width="${vw}" height="20" fill="${color}"/>`
+    + `<g fill="#fff" font-family="Verdana,Geneva,sans-serif" font-size="11" text-anchor="middle">`
+    + `<text x="${lw / 2}" y="14">${escXml(label)}</text><text x="${lw + vw / 2}" y="14">${escXml(value)}</text></g></svg>`;
+}
+export function serviceBadge(entry) { // entry: {name, free, verified_at} | undefined
+  if (!entry) return { status: 404, svg: badgeSvg("free tier", "unknown service", "#999") };
+  return entry.free
+    ? { status: 200, svg: badgeSvg("free tier", `verified ${entry.verified_at || ""}`.trim(), "#2ea44f") }
+    : { status: 200, svg: badgeSvg("free tier", "none", "#c0392b") };
+}

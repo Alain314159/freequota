@@ -1,4 +1,6 @@
-import { ADDR, USDT, TRANSFER, filterName, pledgeAmountMicro, formatMicro, matchesPledge, parseTransferLog } from "./lib.js";
+import { ADDR, USDT, TRANSFER, filterName, pledgeAmountMicro, formatMicro, matchesPledge, parseTransferLog,
+  validateEvent, serviceBadge } from "./lib.js";
+import { BADGE_SERVICES } from "./services-badge.js";
 const PUBLICNODE = "https://bsc-rpc.publicnode.com";
 const DATASEED = "https://bsc-dataseed.bnbchain.org";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
@@ -95,6 +97,60 @@ async function claim(req, env) {
   return json({ ok: claimed > 0, claimed, name: f.name });
 }
 
+
+// ---- Analytics: aggregate counters in D1. No cookies/IP/PII stored;
+// rate limiting is in-memory per isolate (hashed IP, minute buckets, pruned).
+const rateBuckets = new Map();
+let analyticsReady = false;
+async function ensureAnalytics(env) {
+  if (analyticsReady) return;
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS analytics_counters(
+    day TEXT NOT NULL, type TEXT NOT NULL, key TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, type, key))`).run();
+  analyticsReady = true;
+}
+async function event(req, env) {
+  const body = await req.json().catch(() => null); // accepts text/plain JSON (CORS-simple)
+  const v = validateEvent(body);
+  if (v.error) return json({ error: v.error }, 400);
+  const minute = Math.floor(Date.now() / 60000);
+  const bucketKey = (await sha((req.headers.get("CF-Connecting-IP") || "?") + (env.IP_SALT || "ftr"))) + ":" + minute;
+  const n = (rateBuckets.get(bucketKey) || 0) + 1;
+  if (rateBuckets.size > 5000) for (const k of rateBuckets.keys()) if (!k.endsWith(":" + minute)) rateBuckets.delete(k);
+  rateBuckets.set(bucketKey, n);
+  if (n > 60) return json({ error: "rate limited" }, 429);
+  await ensureAnalytics(env);
+  const day = new Date().toISOString().slice(0, 10);
+  await env.DB.prepare(`INSERT INTO analytics_counters(day,type,key,count) VALUES(?,?,?,1)
+    ON CONFLICT(day,type,key) DO UPDATE SET count=count+1`).bind(day, v.type, v.key).run();
+  return json({ ok: true });
+}
+async function stats(env) {
+  await ensureAnalytics(env);
+  const today = new Date().toISOString().slice(0, 10);
+  const totals = (await env.DB.prepare(
+    "SELECT type,SUM(count) c FROM analytics_counters GROUP BY type").all()).results;
+  const todayRows = (await env.DB.prepare(
+    "SELECT type,SUM(count) c FROM analytics_counters WHERE day=? GROUP BY type").bind(today).all()).results;
+  const top = async type => (await env.DB.prepare(
+    "SELECT key,SUM(count) c FROM analytics_counters WHERE type=? GROUP BY key ORDER BY c DESC LIMIT 20")
+    .bind(type).all()).results.map(r => ({ key: r.key, count: r.c }));
+  const daily = (await env.DB.prepare(
+    `SELECT day,SUM(count) c FROM analytics_counters WHERE type='pageview'
+     GROUP BY day ORDER BY day DESC LIMIT 30`).all()).results.reverse()
+    .map(r => ({ day: r.day, pageviews: r.c }));
+  const byType = rows => Object.fromEntries(rows.map(r => [r.type, r.c]));
+  return json({ totals: byType(totals), today: { day: today, ...byType(todayRows) },
+    top_paths: await top("pageview"), top_searches: await top("search"),
+    top_zero_searches: await top("search_zero"), daily_pageviews_30d: daily,
+    privacy: "aggregate counters only; no cookies, IPs or PII stored" });
+}
+function badge(id) {
+  const b = serviceBadge(BADGE_SERVICES[id]);
+  return new Response(b.svg, { status: b.status, headers: { "Content-Type": "image/svg+xml",
+    "Cache-Control": "public, max-age=3600", ...CORS } });
+}
+
 export default {
   async scheduled(_e, env, ctx) { ctx.waitUntil(poll(env).catch(e => console.error("poll", e.message))); },
   async fetch(req, env) {
@@ -111,11 +167,15 @@ export default {
           tx: "https://bscscan.com/tx/" + r.tx_hash, date: new Date(r.created_at).toISOString() })),
           total_usdt: formatMicro(total.s), donations: total.c });
       }
+      if (url.pathname === "/api/event" && req.method === "POST") return event(req, env);
+      if (url.pathname === "/api/stats" && req.method === "GET") return stats(env);
+      const bm = url.pathname.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);
+      if (bm && req.method === "GET") return badge(bm[1]);
       if (url.pathname === "/api/health") {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
       }
-      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/api/pledge", "/api/claim", "/api/donors", "/api/health"] });
+      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/badge/<service-id>.svg"] });
     } catch (e) { return json({ error: e.message }, 500); }
   }
 };
