@@ -1,9 +1,6 @@
 {
   "note": "Known uncheckable from bot egress (bot-wall/JS shell/connection). Excluded from failure threshold; coverage still reported. Success auto-removes.",
   "ids": [
-    "dora-ai",
-    "hubspot-crm",
-    "perplexity-app",
     "turboscribe"
   ]
 }

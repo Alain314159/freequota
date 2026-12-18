@@ -5157,7 +5157,7 @@
     "has_free_tier": true,
     "id": "perplexity-app",
     "name": "Perplexity free",
-    "notes": "Help table updated 2026-12-14. Help Center plan comparison (slug form; bare ID 404s).",
+    "notes": "Help table updated 2026-12-14. Help Center plan comparison (slug form; bare ID 404s). Secondary check added 2026-12-17 (official docs/status/org signal; primary pricing page not fetchable from bot egress).",
     "paid_from": "$17/month billed annually Pro",
     "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
     "tagline": "AI answer engine with cited sources",
@@ -5179,7 +5179,8 @@
     "quality_tier": "basic",
     "best_for": "Quick cited answers and source checking, not deep reasoning",
     "regions": "No supported-country list published; current terms bar exporting/re-exporting the services into any U.S. embargoed country or U.S.-designated terrorist-supporting country (unnamed). Terms effective January 1, 2027 name the sanctioned jurisdictions as Cuba, Iran, North Korea, and the Crimea, Donetsk and Luhansk regions of Ukraine.",
-    "regions_source_url": "https://www.perplexity.ai/hub/legal/terms-of-service"
+    "regions_source_url": "https://www.perplexity.ai/hub/legal/terms-of-service",
+    "check_url": "https://docs.perplexity.ai/llms.txt"
   },
   {
     "access_type": "app",
@@ -12483,12 +12484,13 @@
     "url": "https://www.dora.run",
     "source_url": "https://www.dora.run",
     "verified_at": "2026-12-17",
-    "notes": "Basic is $18/site/month billed monthly and adds custom domain and banner removal (2,000 credits/month); Pro $25/site/month billed yearly. Card requirement not stated in pricing extracts. Reported shut down 2026-05-01 (third-party reports, official site unreachable 2026-12-17); needs re-verification/removal.",
+    "notes": "Basic is $18/site/month billed monthly and adds custom domain and banner removal (2,000 credits/month); Pro $25/site/month billed yearly. Card requirement not stated in pricing extracts. Reported shut down 2026-05-01 (third-party reports, official site unreachable 2026-12-17); needs re-verification/removal. Secondary check added 2026-12-17 (official docs/status/org signal; primary pricing page not fetchable from bot egress).",
     "use_cases": [
       "design",
       "hosting"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "check_url": "https://github.com/dora-team"
   },
   {
     "id": "mixo",
@@ -13982,7 +13984,7 @@
     "url": "https://www.hubspot.com/pricing/crm",
     "source_url": "https://www.hubspot.com/products/crm",
     "verified_at": "2026-12-17",
-    "notes": "Official pricing page read directly 2026-12-17. It does not state a credit-card requirement for the free account in the fetched text, so card_required is null. Branding stays on live chat, email, forms and meeting links on Free.",
+    "notes": "Official pricing page read directly 2026-12-17. It does not state a credit-card requirement for the free account in the fetched text, so card_required is null. Branding stays on live chat, email, forms and meeting links on Free. Secondary check added 2026-12-17 (official docs/status/org signal; primary pricing page not fetchable from bot egress).",
     "use_cases": [
       "marketing",
       "support",
@@ -13990,7 +13992,8 @@
       "forms",
       "email"
     ],
-    "specialty": "specialist"
+    "specialty": "specialist",
+    "check_url": "https://status.hubspot.com/"
   },
   {
     "id": "zoho-crm",

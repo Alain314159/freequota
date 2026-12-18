@@ -9,11 +9,11 @@ and flags pages that changed (see `data/changes.json`).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
 📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 627 services: 465 with a free tier, 162 tracked with no free tier; last verified 2026-12-17)  
-🤖 **Bot coverage:** 608 primary + 15 secondary = 623/627 entries have an automated check. Primary means the
+🤖 **Bot coverage:** 609 primary + 17 secondary = 626/627 entries have an automated check. Primary means the
 bot hashes the official pricing/source page; secondary means that page blocks
 the bot, so it hashes a secondary official page instead (`check_url`: docs,
 changelog, status page or official releases) — a weaker signal, counted
-separately. The other 4 entries have no automated check yet and are
+separately. The other 1 entries have no automated check yet and are
 queued for manual review in the weekly `coverage-review` issue. A flagged
 change means the checked page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed.
