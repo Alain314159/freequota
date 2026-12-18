@@ -40,6 +40,9 @@ jobs:
         run: python3 scripts/build_readme.py
       - name: Regenerate site pages
         run: python3 scripts/gen_pages.py
+      - name: System improvements (confidence/staleness/queue/digest)
+        # Derived only, stdlib, no network: see data/IMPROVEMENTS.md.
+        run: python3 scripts/system_improvements.py build
       - name: Verify bot heartbeat
         # Runs even if check failed (a failed run must still prove it ran);
         # fails if data/bot-status.json is missing, has no coverage, or
@@ -116,7 +119,9 @@ jobs:
           git config user.email "actions@github.com"
           for p in data/snapshots.json data/changes.json \
                    data/pending-flags.json data/bot-status.json \
-                   data/uncheckable.json README.md site; do
+                   data/uncheckable.json data/staleness-report.md \
+                   data/reverify-queue.json data/alert-digest.md \
+                   README.md site; do
             if [ -e "$p" ]; then git add -- "$p"; fi
           done
           if git diff --cached --quiet; then

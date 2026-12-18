@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""System improvements: confidence, staleness, re-verify queue, digest.
+
+Everything here is DERIVED at build time from data/services.json (plus
+data/changes.json / data/pending-flags.json / data/bot-status.json).
+Nothing is hand-edited into services.json: a hand-written score would
+rot the day after it was written, while these inputs are already kept
+current by the daily bot and by reviewers.
+
+Subcommands (default: build = all of them):
+  confidence  site/data/confidence.json + site/confidence.html (subtle page)
+  staleness   data/staleness-report.md   (verified_at age tiers)
+  queue       data/reverify-queue.json   (oldest / least-confident first)
+  digest      data/alert-digest.md       (weekly summary, issue-body ready)
+  build       all of the above
+
+`diff_relevance()` is the shared scoring function for pending-flag
+triage: import it instead of re-implementing keyword heuristics.
+
+Usage: python3 scripts/system_improvements.py [cmd] [--today YYYY-MM-DD]
+       [--limit N] [--days N]
+Stdlib only, no network, no spending.
+"""
+import argparse
+import html
+import json
+import re
+import sys
+from collections import Counter
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+SITE = ROOT / "site"
+
+PLACEHOLDERS = {"", "none", "null", "n/a", "unknown", "tbd", "-"}
+
+# Core informative fields. Category-specific enrichment (free_models,
+# benchmark, regions...) is deliberately NOT scored: an entry is not
+# less trustworthy because a benchmark does not apply to it.
+CORE_FIELDS = ("tagline", "free_tier", "card_required", "expires",
+               "paid_from", "notes", "use_cases", "access_type")
+
+
+def parse_date(value):
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def _present(value):
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return value.strip().lower() not in PLACEHOLDERS
+    if isinstance(value, (list, dict)):
+        return len(value) > 0
+    return True  # booleans incl. False are real information
+
+
+def _https(value):
+    return isinstance(value, str) and urlparse(value).scheme == "https" \
+        and bool(urlparse(value).hostname)
+
+
+def recency_points(age_days):
+    """0-30. Unknown/future verification dates earn nothing."""
+    if age_days is None or age_days < 0:
+        return 0
+    for limit, points in ((7, 30), (30, 26), (90, 20), (180, 12), (365, 6)):
+        if age_days <= limit:
+            return points
+    return 0
+
+
+def confidence(entry, today):
+    """Score 0-100 = completeness 40 + source 30 + recency 30.
+
+    Returns dict with score, tier (high/medium/low) and the factor
+    breakdown so the number is always explainable, never magic.
+    """
+    present = [f for f in CORE_FIELDS if _present(entry.get(f))]
+    completeness = round(40 * len(present) / len(CORE_FIELDS))
+    missing = [f for f in CORE_FIELDS if f not in present]
+
+    source = 0
+    if _https(entry.get("source_url")):
+        source += 20
+    if _https(entry.get("url")):
+        source += 5
+    # A second official page the bot can fall back to, or sourced
+    # enrichment claims, mean the entry is cross-checkable.
+    if _https(entry.get("check_url")) or (
+            _present(entry.get("benchmark"))
+            and _https(entry.get("benchmark_source_url"))) or (
+            _present(entry.get("regions"))
+            and _https(entry.get("regions_source_url"))):
+        source += 5
+
+    verified = parse_date(entry.get("verified_at"))
+    age = (today - verified).days if verified else None
+    recency = recency_points(age)
+
+    score = completeness + source + recency
+    tier = "high" if score >= 90 else "medium" if score >= 70 else "low"
+    return {"score": score, "tier": tier,
+            "factors": {"completeness": completeness, "source": source,
+                        "recency": recency},
+            "missing_core_fields": missing,
+            "verified_at": entry.get("verified_at"),
+            "age_days": age}
+
+
+def staleness_tier(age_days):
+    if age_days is None or age_days < 0:
+        return "unknown"      # missing / malformed / future-dated
+    if age_days <= 30:
+        return "fresh"
+    if age_days <= 90:
+        return "aging"
+    if age_days <= 180:
+        return "stale"
+    return "critical"
+
+
+# --- diff relevance (shared with pending-flag triage) -------------------
+
+# Words that, appearing/disappearing on a pricing page, usually mean the
+# free tier itself moved. Weighted: removal/limit language > generic.
+RELEVANCE_KEYWORDS = {
+    "removed": 18, "discontinued": 18, "no longer": 18, "shut down": 18,
+    "deprecated": 12, "limit": 10, "quota": 10, "credit": 8, "credits": 8,
+    "free tier": 10, "free plan": 10, "trial": 8, "credit card": 8,
+    "pricing": 6, "price": 6, "per month": 6, "/month": 6, "tokens": 5,
+    "requests": 5, "upgrade": 4, "billing": 4,
+}
+_NUMBER = re.compile(r"\$?\d[\d,]*(?:\.\d+)?\s*(?:%|k|m|gb|mb|tokens?|requests?|credits?)?",
+                     re.I)
+
+
+def _numbers(text):
+    return Counter(re.sub(r"[,\s]", "", m.group(0).lower())
+                   for m in _NUMBER.finditer(text or ""))
+
+
+def diff_relevance(old_text, new_text):
+    """0-100: how likely a page diff is a real free-tier change.
+
+    Deterministic and explainable; triage code should import this
+    rather than grow its own keyword list. Identical/empty diffs = 0.
+    """
+    old, new = (old_text or "").lower(), (new_text or "").lower()
+    if old == new:
+        return 0
+    if not old or not new:
+        # No baseline excerpt to diff against (25/85 pending flags):
+        # uncomparable, needs a look, but keyword presence in the new
+        # page alone must not masquerade as a measured change.
+        return 40
+    score, reasons = 0, []
+    for word, weight in RELEVANCE_KEYWORDS.items():
+        if (word in old) != (word in new):
+            score += weight
+            reasons.append(word)
+    changed_numbers = sum((_numbers(old) - _numbers(new)).values()) + \
+        sum((_numbers(new) - _numbers(old)).values())
+    if changed_numbers:
+        score += min(30, 6 * changed_numbers)
+        reasons.append(f"{changed_numbers} number(s) changed")
+    if old and new:
+        ratio = abs(len(new) - len(old)) / max(len(old), len(new))
+        if ratio > 0.5:
+            score += 10
+            reasons.append("page length changed >50%")
+    return min(100, score)
+
+
+def relevance_reasons(old_text, new_text):
+    """Human-readable companion to diff_relevance() for reports."""
+    old, new = (old_text or "").lower(), (new_text or "").lower()
+    if old != new and (not old or not new):
+        return ["no baseline excerpt to diff"]
+    out = [w for w in RELEVANCE_KEYWORDS if (w in old) != (w in new)]
+    n = sum((_numbers(old) - _numbers(new)).values()) + \
+        sum((_numbers(new) - _numbers(old)).values())
+    if n:
+        out.append(f"{n} number(s) changed")
+    return out
+
+
+# --- loading -------------------------------------------------------------
+
+def load(name, default):
+    path = DATA / name
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def scored_services(today):
+    services = load("services.json", [])
+    out = []
+    for s in services:
+        c = confidence(s, today)
+        out.append({"id": s.get("id"), "name": s.get("name"),
+                    "category": s.get("category"),
+                    "source_url": s.get("source_url"), **c,
+                    "staleness": staleness_tier(c["age_days"])})
+    return out
+
+
+# --- outputs -------------------------------------------------------------
+
+def write_confidence(scored, today):
+    payload = {
+        "generated_at": today.isoformat(),
+        "method": "completeness(40)+source(30)+recency(30); see data/IMPROVEMENTS.md",
+        "tiers": dict(Counter(s["tier"] for s in scored)),
+        "entries": {s["id"]: {"score": s["score"], "tier": s["tier"],
+                              "factors": s["factors"],
+                              "missing_core_fields": s["missing_core_fields"],
+                              "verified_at": s["verified_at"],
+                              "age_days": s["age_days"]}
+                    for s in scored},
+    }
+    (SITE / "data").mkdir(parents=True, exist_ok=True)
+    (SITE / "data" / "confidence.json").write_text(
+        json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
+
+    # Subtle standalone page: summary + the entries that most need a
+    # second look. Static HTML (no JS/CSP surface); the card UI can
+    # read confidence.json later without changing this format.
+    lowest = sorted(scored, key=lambda s: (s["score"], s["id"] or ""))[:50]
+    rows = "\n".join(
+        f'<tr><td>{html.escape(str(s["name"]))}</td><td>{s["score"]}</td>'
+        f'<td>{s["tier"]}</td><td>{html.escape(str(s["verified_at"] or "—"))}</td>'
+        f'<td>{html.escape(", ".join(s["missing_core_fields"]) or "—")}</td></tr>'
+        for s in lowest)
+    tiers = payload["tiers"]
+    page = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data confidence — FreeQuota</title></head><body>
+<h1>Data confidence</h1>
+<p>Every entry is scored at build time (never by hand) from field
+completeness, official sourcing and verification recency.
+{len(scored)} entries: {tiers.get('high', 0)} high,
+{tiers.get('medium', 0)} medium, {tiers.get('low', 0)} low.
+Generated {today.isoformat()}. Raw data:
+<a href="data/confidence.json">data/confidence.json</a>.</p>
+<h2>Lowest-confidence entries</h2>
+<table><thead><tr><th>Service</th><th>Score</th><th>Tier</th>
+<th>Verified</th><th>Missing core fields</th></tr></thead>
+<tbody>{rows}</tbody></table>
+</body></html>
+"""
+    (SITE / "confidence.html").write_text(page)
+    return payload["tiers"]
+
+
+def write_staleness(scored, today):
+    counts = Counter(s["staleness"] for s in scored)
+    oldest = sorted((s for s in scored if s["age_days"] is not None),
+                    key=lambda s: (-s["age_days"], s["id"] or ""))[:50]
+    unknown = [s for s in scored if s["staleness"] == "unknown"]
+    lines = [f"# Staleness report — {today.isoformat()}", "",
+             "Age of `verified_at`. Generated by "
+             "`scripts/system_improvements.py staleness`; do not edit by hand.",
+             "", "| Tier | Age | Entries |", "|---|---|---|",
+             f"| fresh | ≤30d | {counts.get('fresh', 0)} |",
+             f"| aging | 31–90d | {counts.get('aging', 0)} |",
+             f"| stale | 91–180d | {counts.get('stale', 0)} |",
+             f"| critical | >180d | {counts.get('critical', 0)} |",
+             f"| unknown | missing/malformed/future | {counts.get('unknown', 0)} |",
+             "", "## Oldest verified entries", ""]
+    lines += [f"- `{s['id']}` ({s['name']}) — verified {s['verified_at']} "
+              f"({s['age_days']}d ago, {s['staleness']}, confidence {s['score']})"
+              for s in oldest] or ["- none"]
+    if unknown:
+        lines += ["", "## Unknown verification date", ""]
+        lines += [f"- `{s['id']}` ({s['name']}) — verified_at={s['verified_at']!r}"
+                  for s in unknown]
+    (DATA / "staleness-report.md").write_text("\n".join(lines) + "\n")
+    return dict(counts)
+
+
+def build_queue(scored, limit):
+    """Oldest first; low confidence and pending bot flags break ties up."""
+    pending_ids = {p.get("service_id") for p in load("pending-flags.json", [])}
+    def key(s):
+        age = s["age_days"] if s["age_days"] is not None else 10 ** 6
+        return (-age, s["score"], s["id"] or "")
+    queue = []
+    for s in sorted(scored, key=key)[:limit]:
+        reasons = []
+        if s["staleness"] in ("stale", "critical", "unknown"):
+            reasons.append(f"staleness:{s['staleness']}")
+        if s["tier"] == "low":
+            reasons.append("low-confidence")
+        if s["id"] in pending_ids:
+            reasons.append("pending-bot-flag")
+        if s["missing_core_fields"]:
+            reasons.append("missing:" + ",".join(s["missing_core_fields"]))
+        queue.append({"id": s["id"], "name": s["name"],
+                      "verified_at": s["verified_at"],
+                      "age_days": s["age_days"], "staleness": s["staleness"],
+                      "confidence": s["score"], "tier": s["tier"],
+                      "source_url": s["source_url"],
+                      "reasons": reasons or ["oldest-verified"]})
+    return queue
+
+
+def write_queue(scored, today, limit):
+    queue = build_queue(scored, limit)
+    payload = {"generated_at": today.isoformat(),
+               "note": "Oldest/least-confident entries for bot or agent "
+                       "re-verification. Generated; do not edit by hand.",
+               "queue": queue}
+    (DATA / "reverify-queue.json").write_text(
+        json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
+    return len(queue)
+
+
+def build_digest(scored, today, days):
+    since = today - timedelta(days=days)
+    changes = [c for c in load("changes.json", [])
+               if (d := parse_date(c.get("date"))) and since <= d <= today]
+    future = [c for c in load("changes.json", [])
+              if (d := parse_date(c.get("date"))) and d > today]
+    pending = load("pending-flags.json", [])
+    for p in pending:
+        p["_relevance"] = diff_relevance(p.get("old_excerpt", ""),
+                                         p.get("new_excerpt", ""))
+    pending.sort(key=lambda p: (-p["_relevance"], p.get("service_id") or ""))
+    stale = Counter(s["staleness"] for s in scored)
+    tiers = Counter(s["tier"] for s in scored)
+    bot = load("bot-status.json", {})
+
+    lines = [f"# FreeQuota weekly alert digest — {today.isoformat()}", "",
+             f"Window: last {days} days (since {since.isoformat()}). "
+             "Generated by `scripts/system_improvements.py digest`; "
+             "safe to paste as a GitHub issue body.", "",
+             "## Snapshot", "",
+             f"- Entries: {len(scored)} "
+             f"(confidence high {tiers.get('high', 0)} / "
+             f"medium {tiers.get('medium', 0)} / low {tiers.get('low', 0)})",
+             f"- Staleness: fresh {stale.get('fresh', 0)}, "
+             f"aging {stale.get('aging', 0)}, stale {stale.get('stale', 0)}, "
+             f"critical {stale.get('critical', 0)}, "
+             f"unknown {stale.get('unknown', 0)}",
+             f"- Pending bot flags awaiting review: {len(pending)}"]
+    if bot:
+        lines.append(f"- Bot heartbeat: {bot.get('date', '?')} — "
+                     f"coverage {bot.get('coverage', '?')}, "
+                     f"failed {bot.get('failed', '?')}")
+    lines += ["", f"## Confirmed changes ({len(changes)})", ""]
+    lines += [f"- {c.get('date')} **{c.get('service')}** — {c.get('summary')}"
+              for c in sorted(changes, key=lambda c: c.get("date", ""),
+                              reverse=True)] or ["- none in window"]
+    if future:
+        lines += ["", f"⚠ {len(future)} change(s) are future-dated and "
+                  "excluded above; check data/changes.json."]
+    lines += ["", "## Pending flags by diff relevance (top 20)", ""]
+    lines += [f"- [{p['_relevance']}] `{p.get('service_id')}` "
+              f"({p.get('service')}) — {p.get('summary', '')} "
+              f"({', '.join(relevance_reasons(p.get('old_excerpt',''), p.get('new_excerpt',''))) or 'no keyword/number signal'})"
+              for p in pending[:20]] or ["- none pending"]
+    queue = build_queue(scored, 10)
+    lines += ["", "## Next re-verification queue (top 10)", ""]
+    lines += [f"- `{q['id']}` — verified {q['verified_at']} "
+              f"({q['age_days']}d), confidence {q['confidence']}, "
+              f"{'; '.join(q['reasons'])}" for q in queue]
+    return "\n".join(lines) + "\n"
+
+
+def write_digest(scored, today, days):
+    (DATA / "alert-digest.md").write_text(build_digest(scored, today, days))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("cmd", nargs="?", default="build",
+                    choices=("build", "confidence", "staleness", "queue", "digest"))
+    ap.add_argument("--today", help="override date (YYYY-MM-DD), for tests")
+    ap.add_argument("--limit", type=int, default=50, help="queue size")
+    ap.add_argument("--days", type=int, default=7, help="digest window")
+    args = ap.parse_args(argv)
+    today = parse_date(args.today) if args.today else date.today()
+    if today is None:
+        ap.error("--today must be YYYY-MM-DD")
+    scored = scored_services(today)
+    if not scored:
+        print("no services found", file=sys.stderr)
+        return 1
+    if args.cmd in ("build", "confidence"):
+        print("confidence tiers:", write_confidence(scored, today))
+    if args.cmd in ("build", "staleness"):
+        print("staleness tiers:", write_staleness(scored, today))
+    if args.cmd in ("build", "queue"):
+        print("reverify queue:", write_queue(scored, today, args.limit))
+    if args.cmd in ("build", "digest"):
+        write_digest(scored, today, args.days)
+        print("digest: data/alert-digest.md")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

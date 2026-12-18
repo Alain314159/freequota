@@ -1,0 +1,660 @@
+{
+ "generated_at": "2026-12-18",
+ "note": "Oldest/least-confident entries for bot or agent re-verification. Generated; do not edit by hand.",
+ "queue": [
+  {
+   "id": "better-stack",
+   "name": "Better Stack",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "bugsnag",
+   "name": "Bugsnag",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.bugsnag.com/pricing/",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "cocounsel",
+   "name": "CoCounsel (Thomson Reuters)",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://legal.thomsonreuters.com/en/products/cocounsel",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "continue",
+   "name": "Continue",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://continue.dev/",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "eliseai",
+   "name": "EliseAI",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.eliseai.com/",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "flair-ai",
+   "name": "Flair AI",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://flair.ai/pricing",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "github-pages",
+   "name": "GitHub Pages",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "gong",
+   "name": "Gong",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.gong.io/pricing",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "levity",
+   "name": "Levity",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://levity.ai/en/faq",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "lex",
+   "name": "Lex",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.aiignitions.com/lex-page-review",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "lexis-plus-ai",
+   "name": "Lexis+ with Protégé (formerly Lexis+ AI)",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "pi-app",
+   "name": "Pi",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://hey.pi.ai/",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "sourcegraph-cody",
+   "name": "Sourcegraph Cody",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "tabnine",
+   "name": "Tabnine",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.tabnine.com/contact",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "tailor-brands",
+   "name": "Tailor Brands",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.tailorbrands.com/products/logo-maker",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "tome",
+   "name": "Tome",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://theproofdesk.com/tome-app-review",
+   "reasons": [
+    "pending-bot-flag",
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "trigger-dev",
+   "name": "Trigger.dev",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://trigger.dev/pricing",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "umami-cloud",
+   "name": "Umami Cloud",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://umami.is/pricing",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "uploadthing",
+   "name": "UploadThing",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://uploadthing.com/",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "visily",
+   "name": "Visily",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 80,
+   "tier": "medium",
+   "source_url": "https://www.visily.ai/pricing",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "aider",
+   "name": "Aider",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://aider.chat/docs/llms.html",
+   "reasons": [
+    "missing:expires,paid_from"
+   ]
+  },
+  {
+   "id": "aiml-api",
+   "name": "AI/ML API (AIMLAPI)",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://help.aimlapi.com/article/22-managing-your-subscription",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "akash-network",
+   "name": "Akash Network",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://akash.network/docs/getting-started/",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "alpha-vantage",
+   "name": "Alpha Vantage",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.alphavantage.co/support/#support",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "alwaysdata",
+   "name": "alwaysdata",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.alwaysdata.com/en/offers/",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "amp",
+   "name": "Amp",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://ampcode.com/docs/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "anyword",
+   "name": "Anyword",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://anyword.com/pricing",
+   "reasons": [
+    "missing:card_required,notes"
+   ]
+  },
+  {
+   "id": "aragon-ai",
+   "name": "Aragon AI",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.aragon.ai/pricing",
+   "reasons": [
+    "pending-bot-flag",
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "aws-bedrock",
+   "name": "Amazon Bedrock",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://aws.amazon.com/bedrock/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "azure-openai",
+   "name": "Azure OpenAI Service",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "backblaze-b2",
+   "name": "Backblaze B2",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "bardeen",
+   "name": "Bardeen",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.bardeen.ai/pricing",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "base44",
+   "name": "Base44",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://base44.com/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "baserow-cloud",
+   "name": "Baserow Cloud",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://baserow.io/pricing?version=hosted",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "brandmark",
+   "name": "Brandmark",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://brandmark.io/pricing/",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "chegg",
+   "name": "Chegg Study",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.chegg.com/",
+   "reasons": [
+    "pending-bot-flag",
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "civitai",
+   "name": "Civitai",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://education.civitai.com/civitais-guide-to-membership-tiers/",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://claude.com/pricing?currency=USD",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "clearscope",
+   "name": "Clearscope",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.clearscope.io/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://docs.cline.bot/getting-started/free-models",
+   "reasons": [
+    "pending-bot-flag",
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "codecov",
+   "name": "Codecov",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://about.codecov.io/pricing/",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "coze",
+   "name": "Coze",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://docs.coze.com/guides/token",
+   "reasons": [
+    "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "crewai",
+   "name": "CrewAI",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://crewai.com/pricing",
+   "reasons": [
+    "missing:card_required,notes"
+   ]
+  },
+  {
+   "id": "daily",
+   "name": "Daily",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.daily.co/pricing/video-sdk/",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "datocms",
+   "name": "DatoCMS",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.datocms.com/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "designs-ai",
+   "name": "Designs.ai",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://designs.ai/en/pricing?annual=true",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "digits",
+   "name": "Digits",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://digits.com/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "donotpay",
+   "name": "DoNotPay",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://donotpay.com/",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "doppler",
+   "name": "Doppler",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.doppler.com/pricing",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "drift-salesloft",
+   "name": "Drift (Salesloft)",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.salesloft.com/company/newsroom/1-mind-partnership",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  }
+ ]
+}
