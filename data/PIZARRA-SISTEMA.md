@@ -5,7 +5,7 @@
 - Entrega: data/AUDIT-DATA-ACCURACY.md; corregir solo errores inequívocos en services.json; sin deploy.
 
 ## Frente 4 — Schema/validation audit
-- Estado: RECLAMADO / EN CURSO (2026-12-18)
+- Estado: HECHO (2026-12-18) — validate 0 errores/30 warnings, 14 tests OK; ver data/AUDIT-SCHEMA.md
 - Alcance: data/services.json (627) consistencia de campos, enums, semántica null, duplicados/casi-duplicados, servicios muertos, verified_at; reforzar scripts/validate.py (errores vs warnings).
 - Entrega: data/AUDIT-SCHEMA.md con conteos; fixes de datos solo seguros con evidencia; commit+push; sin deploy.
 

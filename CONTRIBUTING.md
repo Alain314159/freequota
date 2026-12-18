@@ -26,7 +26,7 @@ Required fields (every entry, no exceptions):
 |---|---|---|
 | `id` | string | Unique slug, `^[a-z0-9-]+$` (e.g. `google-gemini-api`). Never reuse or rename an id; snapshots and URLs key off it. |
 | `name` | string | Display name as the service calls itself. |
-| `category` | string | Slug `^[a-z0-9-]+$`. Reuse an existing category (`llm-api`, `hosting`, `ai-image-editing`, …) instead of inventing a near-duplicate. |
+| `category` | enum | Closed set enforced by `scripts/validate.py` (`CATEGORIES`, 59 values). Reuse an existing category (`llm-api`, `hosting`, `ai-image-editing`, …) instead of inventing a near-duplicate; a genuinely new category is added to `CATEGORIES` in the same PR. |
 | `tagline` | string | One line: what the service is. |
 | `free_tier` | string | The concrete limit with numbers ("50 credits/month"), not "generous free tier". For no-free-tier entries, say so and what exists instead (trial, one-time credits, cut). |
 | `card_required` | `true` \| `false` \| `null` | Only `true`/`false` when an official page states it. `null` = not stated officially. Never infer from "it asked me at signup" alone without a citable page. |
@@ -37,12 +37,19 @@ Required fields (every entry, no exceptions):
 | `has_free_tier` | boolean | `true` only for a real, recurring free tier. Trial-only, one-time-credit-only and cut offers are `false` — those entries stay in the dataset (marked 🚫 in the README) so the absence is documented. |
 | `access_type` | enum | `api`, `app`, or `both`. |
 | `paid_from` | string \| `null` | Cheapest way to pay, as stated officially (`"$20/month"`, `"pay-as-you-go per token"`). `null` = not published / not checked. No placeholder strings. |
-| `use_cases` | list of slugs | Non-empty, no duplicates (e.g. `["chat", "code"]`). Reuse existing values (`agents`, `automation`, `career`, `chat`, `code`, `data`, `design`, `ecommerce`, `finance`, `health`, `images`, `legal`, `marketing`, `meetings`, `music`, `presentations`, `productivity`, `real-estate`, `research`, `study`, `support`, `translate`, `video`, `voice`, `write`, …); every entry needs at least one, including dev-infra. |
+| `use_cases` | list of slugs | Non-empty, no duplicates (e.g. `["chat", "code"]`). Closed set enforced by `scripts/validate.py` (`USE_CASES`, 43 values: `agents`, `automation`, `career`, `chat`, `code`, `data`, `design`, `ecommerce`, `finance`, `health`, `images`, `legal`, `marketing`, `meetings`, `music`, `presentations`, `productivity`, `real-estate`, `research`, `study`, `support`, `translate`, `video`, `voice`, `write`, …); a genuinely new value is added to `USE_CASES` in the same PR. Every entry needs at least one, including dev-infra. |
 | `specialty` | enum | `generalist` or `specialist`. |
 
 Optional fields (include when an official source states them; omit
 rather than filling with `"None"`, `"unknown"` or similar placeholders
-— the validator rejects those):
+— the validator rejects those). Null vs missing is a real distinction
+in this dataset: explicit `null` means "checked, not stated
+officially" (e.g. the four boolean fields, `free_models: null` = no
+free models), while a missing field means "not checked / not
+applicable". Both render the same; the validator reports the counts
+split so neither grows unnoticed. `benchmark`/`regions` must always
+come with their `*_source_url` (and vice versa) — that pairing is a
+validator error, not a warning. See `data/AUDIT-SCHEMA.md`.
 
 | Field | Type | Meaning |
 |---|---|---|
