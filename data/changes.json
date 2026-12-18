@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-18",
+    "service": "Redfin",
+    "service_id": "redfin",
+    "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
+    "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
+  },
+  {
+    "date": "2026-12-18",
+    "service": "Tencent Cloud TokenHub (Hunyuan)",
+    "service_id": "tencent-tokenhub-hunyuan",
+    "summary": "New-user free package verified on official doc (1M tokens per language model, claimable until 2026-12-31, valid 1 year); unverified USD balance-freeze claim removed.",
+    "source_url": "https://cloud.tencent.com/document/product/1823/130053"
+  },
+  {
     "date": "2026-12-17",
     "service": "Framer",
     "service_id": "framer",
