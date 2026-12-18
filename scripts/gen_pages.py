@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the static service/hub/change/info pages, RSS, sitemap,
-_headers and 404.html for FreeQuota from data/*.json.
+"""Generate the static service/hub/alternatives/compare/Spanish/change/info
+pages, RSS, sitemap, _headers and 404.html for FreeQuota from data/*.json.
 
 Run from anywhere:  python3 scripts/gen_pages.py
 Only writes under site/ (generated pages + feed.xml + sitemap.xml +
@@ -76,15 +76,55 @@ def write_if_changed(path, content):
 written = 0
 
 
-def page(title, desc, body, path):
-    """Full HTML page with canonical + Open Graph + Twitter meta."""
+def page(title, desc, body, path, lang="en", alternates=()):
+    """Full HTML page with canonical + Open Graph + Twitter meta.
+
+    `alternates` is a sequence of (hreflang, path) pairs for the same page
+    in other languages; the English version doubles as x-default. Only
+    generated pages carry these — site/index.html is hand-maintained, so
+    its hreflang tags must be added there separately.
+    """
     desc = trunc(desc, 160)
     url = BASE + path
+    hreflang = "".join(
+        f'<link rel="alternate" hreflang="{esc(code)}" href="{esc(BASE + alt_path)}">'
+        for code, alt_path in alternates
+    )
+    en_path = next((p for code, p in alternates if code == "en"), None)
+    if en_path:
+        hreflang += (
+            f'<link rel="alternate" hreflang="x-default" href="{esc(BASE + en_path)}">'
+        )
+    switcher = ""
+    if alternates:
+        links = " · ".join(
+            f'<a href="{esc(alt_path)}" hreflang="{esc(code)}" lang="{esc(code)}">'
+            f"{'English' if code == 'en' else 'Español'}</a>"
+            for code, alt_path in alternates if code != lang
+        )
+        if links:
+            switcher = f' <span style="float:right">{links}</span>'
+    if lang == "es":
+        footer = (
+            'Verificado en las páginas oficiales · <a href="/methodology/">Metodología</a> '
+            '· <a href="/about/">Acerca de</a> · <a href="/sponsor/">Patrocinar</a> '
+            '· <a href="/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
+            f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
+        )
+        home = "/es/"
+    else:
+        footer = (
+            'Verified against official pages · <a href="/methodology/">Methodology</a> '
+            '· <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> '
+            '· <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> '
+            f'· <a href="{GITHUB}">Dataset on GitHub (MIT)</a>'
+        )
+        home = "/"
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | FreeQuota</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{esc(url)}">
+<link rel="canonical" href="{esc(url)}">{hreflang}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
@@ -95,9 +135,9 @@ def page(title, desc, body, path):
 <meta name="twitter:description" content="{esc(desc)}">
 <link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
 <link rel="stylesheet" href="/styles.css"></head>
-<body><div class="wrap"><header style="padding:24px 0"><a href="/">← FreeQuota</a></header>
+<body><div class="wrap"><header style="padding:24px 0"><a href="{home}">← FreeQuota</a>{switcher}</header>
 {body}
-<footer>Verified against official pages · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> · <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> · <a href="{GITHUB}">Dataset on GitHub (MIT)</a></footer>
+<footer>{footer}</footer>
 </div></body></html>
 """
 
@@ -217,6 +257,45 @@ def alternatives(s, limit=5):
     return [t[0] for t in scored[:limit]]
 
 
+# ------------------------------------------------- alternatives & compare
+# Curated by prominence (the services people actually search alternatives
+# for), not by any traffic data we do not have. Ids are dataset ids, so
+# e.g. ChatGPT is "chatgpt-app". Anything missing from the dataset is
+# skipped silently rather than generating a broken page.
+TOP_ALTERNATIVE_IDS = [
+    "chatgpt-app", "claude-app", "gemini-app", "perplexity-app",
+    "cursor", "github-copilot-free", "midjourney", "leonardo-ai",
+    "suno", "elevenlabs", "runway", "notion-ai-app", "canva-ai-app",
+    "figma", "vercel", "supabase", "groq", "openai-api",
+    "deepseek-chat-app", "kimi-app",
+]
+TOP_ALTERNATIVES = [by_id[i] for i in TOP_ALTERNATIVE_IDS if i in by_id]
+TOP_ALTERNATIVE_ID_SET = {s["id"] for s in TOP_ALTERNATIVES}
+
+COMPARE_PAIRS = [
+    ("chatgpt-app", "claude-app"),
+    ("gemini-app", "chatgpt-app"),
+    ("perplexity-app", "chatgpt-app"),
+    ("cursor", "github-copilot-free"),
+    ("suno", "udio"),
+    ("midjourney", "leonardo-ai"),
+    ("groq", "cerebras"),
+    ("deepseek-chat-app", "kimi-app"),
+    ("elevenlabs", "playht"),
+    ("openai-api", "anthropic-api"),
+    ("google-gemini-api", "openrouter-free"),
+    ("runway", "kling-ai"),
+    ("vercel", "netlify"),
+    ("supabase", "firebase"),
+    ("figma", "canva-ai-app"),
+]
+COMPARE_PAIRS = [(a, b) for a, b in COMPARE_PAIRS if a in by_id and b in by_id]
+
+
+def compare_slug(a_id, b_id):
+    return f"{a_id}-vs-{b_id}"
+
+
 def yes_no(value):
     if value is True:
         return "Yes"
@@ -313,9 +392,15 @@ for s in services:
             f"{esc(trunc(a.get('free_tier'), 140))}</li>"
             for a in alts
         )
+        more = ""
+        if s["id"] in TOP_ALTERNATIVE_ID_SET:
+            more = (
+                f'<p><a href="/alternatives/{esc(s["id"])}/">'
+                f"See all alternatives to {esc(s['name'])}</a></p>"
+            )
         alt_html = (
             f'<section id="alternatives"><h2>Alternatives to {esc(s["name"])}</h2>'
-            f"<ul>{items}</ul></section>"
+            f"<ul>{items}</ul>{more}</section>"
         )
 
     body = (
@@ -364,7 +449,291 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     )
     written += write_if_changed(
         SITE / "best" / slug / "index.html",
-        page(title, desc, body, f"/best/{slug}/"),
+        page(title, desc, body, f"/best/{slug}/",
+             alternates=(("en", f"/best/{slug}/"), ("es", f"/es/best/{slug}/"))),
+    )
+
+# ------------------------------------------------------- alternatives pages
+def service_row(s, note=""):
+    quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
+    badge = "" if s.get("has_free_tier") else " · <strong>no free tier</strong>"
+    return (
+        f"<div class='change'><a href='/services/{esc(s['id'])}/'>"
+        f"<b>{esc(s['name'])}</b></a>{quality}{badge} — "
+        f"{esc(trunc(s.get('free_tier'), 180))}{note}</div>"
+    )
+
+
+alt_index_rows = []
+for s in TOP_ALTERNATIVES:
+    alts = alternatives(s, limit=12)
+    free_alts = [a for a in alts if a.get("has_free_tier")]
+    status = (
+        f"{esc(s['name'])} has a free tier: {esc(trunc(s.get('free_tier'), 180))}"
+        if s.get("has_free_tier") else
+        f"{esc(s['name'])} does not currently offer a free tier"
+        + (f" — {esc(trunc(s.get('free_tier'), 180))}" if s.get("free_tier") else ".")
+    )
+    compare_links = "".join(
+        f"<li><a href='/compare/{compare_slug(a, b)}/'>"
+        f"{esc(by_id[a]['name'])} vs {esc(by_id[b]['name'])}</a></li>"
+        for a, b in COMPARE_PAIRS if s["id"] in (a, b)
+    )
+    body = (
+        '<nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;'
+        'list-style:none;padding:0;margin:0 0 12px;flex-wrap:wrap">'
+        '<li><a href="/">Home</a></li><li aria-hidden="true">›</li>'
+        '<li><a href="/alternatives/">Alternatives</a></li>'
+        '<li aria-hidden="true">›</li>'
+        f'<li aria-current="page">{esc(s["name"])}</li></ol></nav>'
+        f"<h1>Alternatives to {esc(s['name'])}</h1>"
+        f"<p class='sub'>{esc(s.get('tagline'))}</p>"
+        f"<p>{status}</p>"
+        f"<p>The {len(alts)} services below are the closest matches in the "
+        "FreeQuota dataset, matched by shared use cases "
+        f"({esc(', '.join(s.get('use_cases') or []))}) and category "
+        f"({esc(category_label(s.get('category')))}), with services that "
+        "have a real free tier first and then by recorded quality tier "
+        "(frontier, strong, good, basic). This is a dataset match, not a "
+        "hand-picked ranking, and paid placement never affects it. Limits "
+        "are verified against official pages; always confirm on the "
+        "official page before depending on a free tier.</p>"
+        + "".join(service_row(a) for a in alts)
+        + f"<p><a href='/services/{esc(s['id'])}/'>"
+          f"{esc(s['name'])} free-tier details</a></p>"
+        + (f"<h2>Compare {esc(s['name'])}</h2><ul>{compare_links}</ul>"
+           if compare_links else "")
+    )
+    desc = (
+        f"{len(free_alts)} alternatives to {s['name']} with a free tier: "
+        + ", ".join(a["name"] for a in free_alts[:5])
+    )
+    written += write_if_changed(
+        SITE / "alternatives" / s["id"] / "index.html",
+        page(f"Alternatives to {s['name']}", desc, body,
+             f"/alternatives/{s['id']}/"),
+    )
+    alt_index_rows.append(
+        f"<div class='change'><a href='/alternatives/{esc(s['id'])}/'>"
+        f"<b>Alternatives to {esc(s['name'])}</b></a> — "
+        f"{len(free_alts)} of {len(alts)} listed matches have a free tier</div>"
+    )
+
+written += write_if_changed(
+    SITE / "alternatives" / "index.html",
+    page(
+        "Free alternatives to popular services",
+        "Alternatives with real free tiers to "
+        + ", ".join(s["name"] for s in TOP_ALTERNATIVES[:5]) + " and more.",
+        "<h1>Free alternatives to popular services</h1>"
+        "<p class='sub'>Closest matches from the dataset for the services "
+        "people most often look for alternatives to, free tiers first.</p>"
+        + "".join(alt_index_rows),
+        "/alternatives/",
+    ),
+)
+
+# ------------------------------------------------------------ compare pages
+COMPARE_FIELDS = [
+    ("Free tier", lambda s: ("Yes — " if s.get("has_free_tier") else "No — ")
+     + (s.get("free_tier") or "")),
+    ("Card required", lambda s: yes_no(s.get("card_required"))
+     or "Not stated on the official page"),
+    ("Expires", lambda s: s.get("expires")),
+    ("Free models", lambda s: s.get("free_models")),
+    ("Paid unlocks", lambda s: s.get("paid_models")),
+    ("Paid from", lambda s: s.get("paid_from")),
+    ("Benchmark", lambda s: s.get("benchmark")),
+    ("Quality tier", lambda s: s.get("quality_tier")),
+    ("Best for", lambda s: s.get("best_for")),
+    ("Regions", lambda s: s.get("regions")),
+    ("Context window", lambda s: s.get("context_window")),
+    ("Access", lambda s: s.get("access_type")),
+    ("Category", lambda s: category_label(s.get("category"))),
+    ("Use cases", lambda s: ", ".join(s.get("use_cases") or [])),
+    ("Specialty", lambda s: s.get("specialty")),
+    ("Commercial use on free tier", lambda s: yes_no(s.get("commercial_use_free"))),
+    ("Trains on free-tier data", lambda s: yes_no(s.get("trains_on_data_free"))),
+    ("Ads on free tier", lambda s: yes_no(s.get("ads_free_tier"))),
+    ("Watermark on free tier", lambda s: yes_no(s.get("watermark_free"))),
+    ("Verified", lambda s: s.get("verified_at")),
+]
+
+compare_index_rows = []
+for a_id, b_id in COMPARE_PAIRS:
+    a, b = by_id[a_id], by_id[b_id]
+    rows = []
+    for label, get in COMPARE_FIELDS:
+        va, vb = get(a), get(b)
+        if va or vb:
+            rows.append(
+                f"<tr><th>{esc(label)}</th><td>{esc(va or '—')}</td>"
+                f"<td>{esc(vb or '—')}</td></tr>"
+            )
+
+    def compare_links(s):
+        bits = [f"<a href='/services/{esc(s['id'])}/'>"
+                f"{esc(s['name'])} free-tier details</a>"]
+        if s["id"] in TOP_ALTERNATIVE_ID_SET:
+            bits.append(f"<a href='/alternatives/{esc(s['id'])}/'>"
+                        f"Alternatives to {esc(s['name'])}</a>")
+        if safe_https_url(s.get("url")):
+            bits.append(f"<a href=\"{esc(safe_https_url(s['url']))}\" "
+                        f"rel=\"noopener\">Visit {esc(s['name'])}</a>")
+        if safe_https_url(s.get("source_url")):
+            bits.append(f"<a href=\"{esc(safe_https_url(s['source_url']))}\" "
+                        "rel=\"noopener\">official source</a>")
+        return " · ".join(bits)
+
+    body = (
+        '<nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;'
+        'list-style:none;padding:0;margin:0 0 12px;flex-wrap:wrap">'
+        '<li><a href="/">Home</a></li><li aria-hidden="true">›</li>'
+        '<li><a href="/compare/">Compare</a></li>'
+        '<li aria-hidden="true">›</li>'
+        f'<li aria-current="page">{esc(a["name"])} vs {esc(b["name"])}</li></ol></nav>'
+        f"<h1>{esc(a['name'])} vs {esc(b['name'])}</h1>"
+        f"<p class='sub'>{esc(a.get('tagline'))} — compared with — "
+        f"{esc(b.get('tagline'))}</p>"
+        "<p>Side by side from the FreeQuota dataset, verified against "
+        "official pages. No winner is declared here: which one fits "
+        "depends on the limits, models and conditions you need, so read "
+        "the rows that matter to you and confirm on the official page "
+        "before depending on either free tier.</p>"
+        f"<table><tr><th></th><th>{esc(a['name'])}</th>"
+        f"<th>{esc(b['name'])}</th></tr>{''.join(rows)}</table>"
+        f"<p>{compare_links(a)}</p><p>{compare_links(b)}</p>"
+    )
+    desc = (
+        f"{a['name']} vs {b['name']}: free tier, card required, expiry, "
+        "models and limits side by side, verified against official pages."
+    )
+    written += write_if_changed(
+        SITE / "compare" / compare_slug(a_id, b_id) / "index.html",
+        page(f"{a['name']} vs {b['name']}", desc, body,
+             f"/compare/{compare_slug(a_id, b_id)}/"),
+    )
+    compare_index_rows.append(
+        f"<div class='change'><a href='/compare/{compare_slug(a_id, b_id)}/'>"
+        f"<b>{esc(a['name'])} vs {esc(b['name'])}</b></a></div>"
+    )
+
+written += write_if_changed(
+    SITE / "compare" / "index.html",
+    page(
+        "Compare free tiers side by side",
+        "Factual side-by-side comparisons of popular services: "
+        + "; ".join(f"{by_id[a]['name']} vs {by_id[b]['name']}"
+                    for a, b in COMPARE_PAIRS[:3]) + ".",
+        "<h1>Compare free tiers side by side</h1>"
+        "<p class='sub'>Factual comparisons from the dataset — limits, "
+        "card required, expiry and models, with no declared winner.</p>"
+        + "".join(compare_index_rows),
+        "/compare/",
+    ),
+)
+
+# ------------------------------------------------------------- Spanish /es/
+# Partial translation on purpose: landing + hub pages in Spanish, while the
+# per-service data (limits, taglines) stays in English and says so. Hub
+# slugs are shared with the English pages so hreflang pairs line up.
+HUB_TITLES_ES = {
+    "free-llm-apis": "APIs gratuitas de LLM y programación",
+    "free-ai-image-generators": "Generadores de imágenes con IA gratuitos",
+    "free-ai-video-generators": "Generadores de video con IA gratuitos",
+    "free-ai-music-generators": "Generadores de música con IA gratuitos",
+    "free-ai-writing-tools": "Herramientas de escritura con IA gratuitas",
+    "free-ai-chatbots": "Chatbots de IA gratuitos",
+}
+ES_DATA_NOTE = (
+    "<p role=\"note\">Nota: esta es una traducción parcial. Los títulos y "
+    "textos de esta página están en español, pero los datos de cada "
+    "servicio (límites del nivel gratuito, modelos y condiciones) se "
+    "muestran en inglés, tal como están verificados en el conjunto de "
+    "datos.</p>"
+)
+
+es_free_count = sum(1 for s in services if s.get("has_free_tier"))
+es_hub_rows = "".join(
+    f"<div class='change'><a href='/es/best/{slug}/'>"
+    f"<b>{esc(HUB_TITLES_ES[slug])}</b></a> — "
+    f"{sum(1 for s in hub_items[slug] if s.get('has_free_tier'))} "
+    "servicios con nivel gratuito real</div>"
+    for slug in HUBS
+)
+es_landing_body = (
+    "<h1>Niveles gratuitos verificados, en español</h1>"
+    f"<p class='sub'>FreeQuota sigue {len(services)} servicios de IA y "
+    f"para desarrolladores: {es_free_count} tienen un nivel gratuito real "
+    f"y {len(services) - es_free_count} se listan con honestidad como sin "
+    "nivel gratuito. Cada dato se verifica en la página oficial del "
+    "servicio, con los límites concretos, si pide tarjeta y cuándo vence.</p>"
+    + ES_DATA_NOTE
+    + "<h2>Explorar por categoría</h2>" + es_hub_rows
+    + "<h2>Más en FreeQuota (en inglés)</h2><ul>"
+      "<li><a href=\"/\">Directorio completo y buscador</a></li>"
+      "<li><a href=\"/alternatives/\">Alternativas gratuitas a servicios "
+      "populares</a></li>"
+      "<li><a href=\"/compare/\">Comparaciones lado a lado</a></li>"
+      "<li><a href=\"/changes/\">Cambios y recortes de niveles "
+      "gratuitos</a></li>"
+      "<li><a href=\"/methodology/\">Metodología de verificación</a></li>"
+      "</ul>"
+      "<p>Un nivel gratuito de verdad no es una prueba temporal ni un "
+      "crédito único: aquí se distinguen siempre, y si la página oficial "
+      "no dice algo, el dato dice «no consta» en lugar de inventarlo. "
+      "Confirma siempre en la página oficial antes de depender de un "
+      "nivel gratuito.</p>"
+)
+written += write_if_changed(
+    SITE / "es" / "index.html",
+    page(
+        "Niveles gratuitos de IA y servicios para desarrolladores",
+        f"{es_free_count} servicios con nivel gratuito real de "
+        f"{len(services)} seguidos, verificados en las páginas oficiales.",
+        es_landing_body, "/es/", lang="es",
+        alternates=(("en", "/"), ("es", "/es/")),
+    ),
+)
+
+for slug in HUBS:
+    items = hub_items[slug]
+    free_items = [s for s in items if s.get("has_free_tier")]
+    paid_items = [s for s in items if not s.get("has_free_tier")]
+
+    def hub_row_es(s):
+        quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
+        badge = "" if s.get("has_free_tier") else " · <strong>sin nivel gratuito</strong>"
+        return (
+            f"<div class='change'><a href='/services/{esc(s['id'])}/'>"
+            f"<b>{esc(s['name'])}</b></a>{quality}{badge} — "
+            f"{esc(trunc(s.get('free_tier'), 140))}</div>"
+        )
+
+    body = (
+        f"<h1>{esc(HUB_TITLES_ES[slug])}</h1>"
+        f"<p class='sub'>{len(free_items)} servicios con un nivel gratuito "
+        "real, verificados en las páginas oficiales, ordenados primero los "
+        "gratuitos y luego por nivel de calidad (frontier, strong, good)."
+        + (f" Otros {len(paid_items)} servicios de esta categoría no tienen "
+           "nivel gratuito y se listan aparte, abajo, para comparar."
+           if paid_items else "")
+        + "</p>"
+        + ES_DATA_NOTE
+        + "".join(hub_row_es(s) for s in free_items)
+    )
+    if paid_items:
+        body += "<h2>Sin nivel gratuito</h2>" + "".join(
+            hub_row_es(s) for s in paid_items)
+    desc = (
+        f"{len(free_items)} opciones gratuitas verificadas: "
+        + ", ".join(s["name"] for s in free_items[:5])
+    )
+    written += write_if_changed(
+        SITE / "es" / "best" / slug / "index.html",
+        page(HUB_TITLES_ES[slug], desc, body, f"/es/best/{slug}/", lang="es",
+             alternates=(("en", f"/best/{slug}/"),
+                         ("es", f"/es/best/{slug}/"))),
     )
 
 # ---------------------------------------------------------------- changes + RSS
@@ -613,6 +982,14 @@ urls += [(f"{BASE}/{slug}/", latest_verified)
          for slug in ("methodology", "about", "sponsor")]
 urls += [(f"{BASE}/services/{s['id']}/", s.get("verified_at") or latest_verified)
          for s in services]
+urls += [(BASE + "/alternatives/", latest_verified)]
+urls += [(f"{BASE}/alternatives/{s['id']}/", latest_verified)
+         for s in TOP_ALTERNATIVES]
+urls += [(BASE + "/compare/", latest_verified)]
+urls += [(f"{BASE}/compare/{compare_slug(a, b)}/", latest_verified)
+         for a, b in COMPARE_PAIRS]
+urls += [(BASE + "/es/", latest_verified)]
+urls += [(f"{BASE}/es/best/{slug}/", latest_verified) for slug in HUBS]
 sitemap = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -632,5 +1009,7 @@ print(
     + ",".join(f"{slug}:{len(hub_items[slug])}"
                f"({sum(1 for s in hub_items[slug] if s.get('has_free_tier'))} free)"
                for slug in HUBS)
+    + f" alternatives={len(TOP_ALTERNATIVES)}+index compare={len(COMPARE_PAIRS)}+index"
+    + f" es=1+{len(HUBS)}hubs"
     + f" changes={len(sorted_changes)} sitemap_urls={len(urls)} files_written={written}"
 )
