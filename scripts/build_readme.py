@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DONATION_ADDRESS = "0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372"
 REPO_URL = "https://github.com/Alain314159/freequota"
 # TODO(domain): switch to https://freequota.dev once purchased.
-SITE_URL = "https://free-tier-radar-9n5.pages.dev/"
+SITE_URL = "https://freequota.pages.dev/"
 
 
 def card(s):

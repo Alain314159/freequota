@@ -39,7 +39,7 @@ function reportErrorUrl(s) {
   const title = `[data] Wrong info: ${s.name || s.id || "service"}`;
   const body = [
     `Service: ${s.name || ""} (${s.id || ""})`,
-    `Page: https://free-tier-radar-9n5.pages.dev${servicePath(s)}`,
+    `Page: https://freequota.pages.dev${servicePath(s)}`,
     "",
     "What is wrong? (free limit / card required / expiry / models / other)",
     "",

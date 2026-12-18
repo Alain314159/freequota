@@ -18,7 +18,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # TODO(domain): buy freequota.dev and point BASE/canonical/sitemap there; pages.dev stays until then.
-BASE = "https://free-tier-radar-9n5.pages.dev"
+BASE = "https://freequota.pages.dev"
 GITHUB = "https://github.com/Alain314159/freequota"
 # Donation address: must match site/index.html exactly (checked below).
 DONATION_ADDRESS = "0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372"
