@@ -73,7 +73,13 @@
       <button type="button" class="preset" data-amount="10" aria-pressed="false">$10</button>
       <button type="button" class="preset" data-amount="25" aria-pressed="false">$25</button>
     </div>
+    <p class="support-name"><label>Public name for the donors wall (optional)<br>
+      <input id="donor-name" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Alex — or leave blank to stay anonymous"></label></p>
+    <p class="support-custom"><label>Or custom whole amount (USDT, min 1)
+      <input id="donor-custom" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="e.g. 7"></label></p>
+    <p class="support-actions"><button type="button" class="btn" id="pledge-btn">Get my exact amount</button></p>
     <p class="support-send">Send <output id="support-amount">5 USDT</output> to:</p>
+    <p class="support-note" id="pledge-note">With a name, we give you an exact amount whose decimals identify you on the wall. Anonymous? Just send any amount to the address.</p>
     <p class="support-address"><code id="addr">0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372</code></p>
     <p class="support-actions">
       <button type="button" class="btn" data-copy="address">Copy address</button>
@@ -82,6 +88,16 @@
     </p>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
     <p class="support-warning">⚠️ Only USDT on BNB Smart Chain (BEP-20); other networks/assets will be lost.</p>
+    <details class="support-claim"><summary>Already donated? Add your name with the transaction hash</summary>
+      <p><label>Public name <input id="claim-name" type="text" maxlength="40" placeholder="Your name"></label></p>
+      <p><label>Transaction hash <input id="claim-tx" type="text" spellcheck="false" placeholder="0x… (64 hex characters)"></label></p>
+      <p><button type="button" class="btn btn-secondary" id="claim-btn">Claim my donation</button></p>
+    </details>
+    <div id="donors-wall" hidden>
+      <h3>♥ Donors</h3>
+      <ul id="donors-list" class="donors-list"></ul>
+      <p class="support-note" id="donors-total"></p>
+    </div>
   </section>
 </main>
 <footer class="wrap">
@@ -90,46 +106,6 @@
 </footer>
 <div id="compare-tray" class="compare-tray" hidden aria-label="Comparison tray"></div>
 <script src="app.js"></script>
-<script>
-(function () {
-  var presets = Array.prototype.slice.call(document.querySelectorAll(".preset[data-amount]"));
-  var amountOut = document.getElementById("support-amount");
-  var addr = document.getElementById("addr");
-  var status = document.getElementById("copy-status");
-  var selected = "5";
-  function say(msg) { if (status) status.textContent = msg; }
-  presets.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      selected = btn.getAttribute("data-amount");
-      presets.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      if (amountOut) amountOut.textContent = selected + " USDT";
-      say("");
-    });
-  });
-  function fallbackSelect(text, label) {
-    if (label === "address" && addr && window.getSelection && document.createRange) {
-      var range = document.createRange();
-      range.selectNodeContents(addr);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    }
-    say("Copy failed — " + (label === "address" ? "the address is selected; copy it manually." : "type " + text + " manually."));
-  }
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var kind = btn.getAttribute("data-copy");
-      var text = kind === "amount" ? selected : (addr ? addr.textContent.trim() : "");
-      var label = kind === "amount" ? "amount" : "address";
-      if (!text) { say("Nothing to copy."); return; }
-      if (!navigator.clipboard || !navigator.clipboard.writeText) { fallbackSelect(text, label); return; }
-      navigator.clipboard.writeText(text).then(function () {
-        say(label === "amount" ? "Amount copied: " + text + " USDT." : "Address copied.");
-      }, function () { fallbackSelect(text, label); });
-    });
-  });
-})();
-</script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "aa6c26a72302488187c3aa22e56b210f"}'></script>

@@ -6,7 +6,8 @@
 
 const PAGE_SIZE = 60;
 const MAX_COMPARE = 4;
-const ANALYTICS_URL = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/event";
+const WORKER_URL = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev";
+const ANALYTICS_URL = WORKER_URL + "/api/event";
 const LS_STACK = "freequota.stack.v1";
 const LS_LAST_VISIT = "freequota.lastVisit.v1";
 const LS_SEEN_CHANGES = "freequota.seenChanges.v1";
@@ -1050,35 +1051,110 @@ function bindControls() {
   bindSupport();
 }
 
-/* Support block wiring (presets + honest copy) when present in the page. */
+/* Support block: presets/custom, pledge exact amount, claim, donors wall. */
 function bindSupport() {
   const addr = $("#addr");
   const amountOut = $("#support-amount");
   const status = $("#copy-status");
+  const nameIn = $("#donor-name");
+  const customIn = $("#donor-custom");
   let amount = "5";
+  let exactAmount = null;
+  const say = (m) => { if (status) status.textContent = m; };
+  const chosen = () => {
+    const c = customIn && customIn.value.trim();
+    return c ? c : amount;
+  };
+  const showAmount = () => {
+    if (amountOut) amountOut.textContent = (exactAmount || chosen()) + " USDT";
+  };
   document.querySelectorAll(".preset[data-amount]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      amount = btn.dataset.amount;
+      amount = btn.dataset.amount; exactAmount = null;
+      if (customIn) customIn.value = "";
       document.querySelectorAll(".preset[data-amount]").forEach((b) =>
         b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-      if (amountOut) amountOut.textContent = `${amount} USDT`;
-      if (status) status.textContent = "";
+      showAmount(); say("");
     });
   });
+  if (customIn) customIn.addEventListener("input", () => { exactAmount = null; showAmount(); });
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const text = btn.dataset.copy === "amount" ? amount : (addr ? addr.textContent.trim() : "");
-      if (!text) return;
+      const text = btn.dataset.copy === "amount" ? (exactAmount || chosen()) : (addr ? addr.textContent.trim() : "");
+      if (!text) { say("Nothing to copy."); return; }
       try {
         await navigator.clipboard.writeText(text);
-        if (status) status.textContent = btn.dataset.copy === "amount"
-          ? `Copied ${amount} — now paste it as the amount in your wallet.`
-          : "Address copied. Send only USDT on BNB Smart Chain (BEP-20).";
-      } catch {
-        if (status) status.textContent = "Copy failed in this browser — select the text and copy it manually.";
-      }
+        say(btn.dataset.copy === "amount"
+          ? `Copied ${text} — paste it exactly as the amount in your wallet.`
+          : "Address copied. Send only USDT on BNB Smart Chain (BEP-20).");
+      } catch { say("Copy failed in this browser — select the text and copy it manually."); }
     });
   });
+  const pledgeBtn = $("#pledge-btn");
+  if (pledgeBtn) pledgeBtn.addEventListener("click", async () => {
+    const base = Number(chosen());
+    if (!Number.isInteger(base) || base < 1 || base > 10000) {
+      say("Amount must be a whole number of USDT, at least 1."); return;
+    }
+    pledgeBtn.disabled = true; say("Getting your exact amount…");
+    try {
+      const res = await fetch(WORKER_URL + "/api/pledge", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: nameIn ? nameIn.value.trim() : "", amount: base }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+      exactAmount = data.exact_amount;
+      if (addr && data.address) addr.textContent = data.address;
+      showAmount();
+      say(data.name
+        ? `Send exactly ${exactAmount} USDT within 24 hours and “${data.name}” appears on the donors wall automatically.`
+        : `Send exactly ${exactAmount} USDT within 24 hours. No name given, so it stays anonymous.`);
+    } catch (e) {
+      say("Could not get an exact amount (" + e.message + "). You can still donate any amount to the address below; use the transaction-hash claim to add your name after.");
+    } finally { pledgeBtn.disabled = false; }
+  });
+  const claimBtn = $("#claim-btn");
+  if (claimBtn) claimBtn.addEventListener("click", async () => {
+    const name = ($("#claim-name") || {}).value || "";
+    const tx = (($("#claim-tx") || {}).value || "").trim();
+    if (!name.trim()) { say("Enter the public name for the claim."); return; }
+    if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) { say("Transaction hash must be 0x followed by 64 hex characters."); return; }
+    claimBtn.disabled = true; say("Checking the transaction on-chain…");
+    try {
+      const res = await fetch(WORKER_URL + "/api/claim", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: name.trim(), tx_hash: tx }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "not claimed (already named?)");
+      say(`Claimed — “${data.name}” is on the donors wall. Thank you!`);
+      loadDonors();
+    } catch (e) { say("Claim failed: " + e.message); }
+    finally { claimBtn.disabled = false; }
+  });
+  loadDonors();
+}
+
+async function loadDonors() {
+  const wall = $("#donors-wall");
+  const list = $("#donors-list");
+  if (!wall || !list) return;
+  try {
+    const res = await fetch(WORKER_URL + "/api/donors");
+    if (!res.ok) return;
+    const data = await res.json();
+    const donors = Array.isArray(data.donors) ? data.donors : [];
+    if (!donors.length) { wall.hidden = true; return; }
+    list.innerHTML = donors.map((d) => {
+      const tx = safeUrl(d.tx);
+      const amt = esc(d.amount_usdt) + " USDT";
+      return `<li><span>${esc(d.name)}</span><span>${tx ? `<a href="${esc(tx)}" rel="noopener">${amt}</a>` : amt}</span></li>`;
+    }).join("");
+    const total = $("#donors-total");
+    if (total && data.total_usdt) total.textContent = `Total received: ${data.total_usdt} USDT in ${data.donations} donation(s). Thank you!`;
+    wall.hidden = false;
+  } catch { /* wall stays hidden; donation address still works */ }
 }
 
 async function load() {
