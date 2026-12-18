@@ -1,6 +1,76 @@
 [
   {
     "date": "2026-12-17",
+    "service": "Framer",
+    "service_id": "framer",
+    "summary": "Resolve 500-credit period ambiguity and add verified Free limits; paid_from unchanged (not in fetched FAQ).",
+    "source_url": "https://www.framer.com/pricing"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Cerebras Inference",
+    "service_id": "cerebras",
+    "summary": "Add verified payment method requirement and 30-day credit expiry.",
+    "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Northflank",
+    "service_id": "northflank",
+    "summary": "Add payment-method requirement; fill paid_from.",
+    "source_url": "https://northflank.com/pricing"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Hyperbolic",
+    "service_id": "hyperbolic",
+    "summary": "Note $1 phone-verification credit and $5 minimum.",
+    "source_url": "https://www.hyperbolic.ai/docs/faq/account-billing"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "AI21",
+    "service_id": "ai21",
+    "summary": "Add 3-month expiry.",
+    "source_url": "https://docs.ai21.com/docs/usage-cost"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Inception Labs Mercury",
+    "service_id": "inception-labs-mercury",
+    "summary": "Add wind-down deadline 2026-12-28 to free-tier text.",
+    "source_url": "https://docs.inceptionlabs.ai/get-started"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Playground AI",
+    "service_id": "playground-ai",
+    "summary": "Free plan now explicitly includes a commercial license (not in current entry); entry paid clarified as $12/mo billed yearly vs $15 monthly. Free limits unchanged.",
+    "source_url": "https://Playground.com/blog/best-ai-design-tools-print-on-demand"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Cline",
+    "service_id": "cline",
+    "summary": "Cline joining Replit: new account sign-ups closed, free-model access now existing-accounts-only and time-limited to Jan 15, 2027; ClinePass no longer purchasable by new users.",
+    "source_url": "https://docs.cline.bot/getting-started/free-models"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "OpenRouter (free models)",
+    "service_id": "openrouter-free",
+    "summary": "Add $9 effective threshold and failed attempts counting toward daily cap.",
+    "source_url": "https://openrouter.ai/collections/free-models"
+  },
+  {
+    "date": "2026-12-17",
+    "service": "Bing Image Creator",
+    "service_id": "bing-image-creator",
+    "summary": "Fast-mode free creations cut from 15/day to 10; standard mode now stated unlimited (200 prompts/24h cap no longer shown on official page).",
+    "source_url": "https://www.bing.com/create"
+  },
+  {
+    "date": "2026-12-17",
     "service": "Fly.io",
     "service_id": "fly-io",
     "summary": "Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance.",
