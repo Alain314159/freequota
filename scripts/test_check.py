@@ -113,5 +113,28 @@ class Guards(unittest.TestCase):
         self.assertIn("malformed", error)
 
 
+class ExtractorMigration(unittest.TestCase):
+    def test_hidden_removal_is_unchanged(self):
+        old = ("Free plan 100 requests per month\n"
+               "hidden menu pricing features blog login signup\n" * 3)
+        new = "Free plan 100 requests per month"
+        self.assertTrue(check.extractor_migration_unchanged(old, new))
+
+    def test_limit_change_vetoes_migration(self):
+        old = "Free plan 100 requests per month\nhidden chrome words here"
+        new = "Free plan 50 requests per month"
+        self.assertFalse(check.extractor_migration_unchanged(old, new))
+
+    def test_price_change_vetoes_migration(self):
+        old = "Pro plan $12/month\nhidden chrome words here"
+        new = "Pro plan $10/month"
+        self.assertFalse(check.extractor_migration_unchanged(old, new))
+
+    def test_unrelated_page_not_migrated(self):
+        old = "Free plan 100 requests per month"
+        new = "Completely different marketing copy about widgets"
+        self.assertFalse(check.extractor_migration_unchanged(old, new))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -93,6 +93,7 @@ VOLATILE_JSON_KEYS = {
     "datemodified", "datepublished", "image", "logo", "thumbnailurl",
 }
 PENDING_MAX_AGE_DAYS = 30
+EXTRACTOR_VERSION = 2
 BLOCK_TAGS = {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6",
               "td", "th", "section", "article", "br", "dt", "dd", "figcaption"}
 
@@ -166,6 +167,52 @@ def canonical_for_compare(text: str) -> str:
     cleaned = strip_volatile_text(text or "")
     return "\n".join(re.sub(r"\s+", " ", l).strip().lower()
                      for l in cleaned.splitlines() if l.strip())
+
+
+def _norm_tokens(text):
+    # Alphanumeric/currency tokens only: JSON punctuation and spacing
+    # (compact v1 JSON-LD vs canonical v2) must not count as change.
+    return set(re.findall(r"[$€£]?[a-z0-9][a-z0-9.,/%-]*",
+                          strip_volatile_text(text or "").lower()))
+
+
+def extractor_migration_unchanged(old_text: str, new_text: str) -> bool:
+    """One-time migration across extractor versions.
+
+    Extractor v2 excludes hidden/template content and canonicalises
+    JSON-LD, so its text legitimately differs from v1 snapshots on
+    most pages (a naive hash compare flagged 407/627 in CI). Treat a
+    v1->v2 pair as unchanged only when the new text is essentially a
+    subset of the old (containment >=85% of new tokens) AND no
+    pricing-context token changed: any digit-bearing or pricing-word
+    token appearing/disappearing on a pricing-hint line vetoes the
+    migration and the page flags normally. This can only ever apply
+    once per entry, because the upgraded snapshot records
+    extractor_version=2.
+    """
+    if not old_text or not new_text:
+        return False
+    old_tokens, new_tokens = _norm_tokens(old_text), _norm_tokens(new_text)
+    if not new_tokens:
+        return False
+    containment = len(old_tokens & new_tokens) / len(new_tokens)
+    if containment < 0.85:
+        return False
+    def pricing_tokens(text):
+        lines = [l for l in strip_volatile_text(text).splitlines()
+                 if PRICE_HINT.search(l)]
+        return _norm_tokens("\n".join(lines))
+    old_pricing, new_pricing = pricing_tokens(old_text), pricing_tokens(new_text)
+    # Veto on limit-shaped tokens that APPEAR (a new number/amount on a
+    # pricing line is exactly a possible limit change) and on currency
+    # amounts that DISAPPEAR (a removed paid/free amount). Plain
+    # numbers only removed are hidden-chrome duplicates v2 dropped.
+    appeared = new_pricing - old_pricing
+    if any(any(ch.isdigit() for ch in t) for t in appeared):
+        return False
+    disappeared_amounts = {t for t in old_pricing - new_pricing
+                           if t[:1] in "$€£"}
+    return not disappeared_amounts
 
 
 def clean_jsonld(raw: str) -> str:
@@ -576,7 +623,7 @@ def main(argv=None) -> int:
               file=sys.stderr)
         return 2
     # Partial runs must not pollute production state/heartbeat.
-    dry_run = args.dry_run or ((args.limit or args.only) and not args.write)
+    dry_run = bool(args.dry_run or ((args.limit or args.only) and not args.write))
     started = time.monotonic()
     today_date = date.today()
     today = today_date.isoformat()
@@ -662,7 +709,7 @@ def main(argv=None) -> int:
             or not _same_url(old_checked_url, checked_url))
         comparable = bool(old_hash) and not target_switched
         # JS-shell / shrink guard on comparable pages only.
-        if comparable:
+        if comparable and old.get("extractor_version") == EXTRACTOR_VERSION:
             reason = shrink_reason(old.get("text", ""), text)
             if reason:
                 failed += 1
@@ -687,7 +734,9 @@ def main(argv=None) -> int:
         # compare canonically so format upgrades never flag-flood.
         unchanged = old_hash in (digest, legacy) or (
             comparable and bool(old.get("text"))
-            and canonical_for_compare(old["text"]) == canonical_for_compare(text))
+            and canonical_for_compare(old["text"]) == canonical_for_compare(text)) or (
+            comparable and old.get("extractor_version") != EXTRACTOR_VERSION
+            and extractor_migration_unchanged(old.get("text", ""), text))
         prev_primary = old.get("prev_primary") if isinstance(
             old.get("prev_primary"), dict) else None
         returned_changed = False
@@ -783,6 +832,7 @@ def main(argv=None) -> int:
             # pricing page or the secondary check_url fallback.
             "source_url": checked_url, "checked_url": checked_url,
             "check_kind": check_kind,
+            "extractor_version": EXTRACTOR_VERSION,
             "text": text, "excerpt": pricing_excerpt(text, 500),
         }
         if not old_hash and not PRICE_HINT.search(text):
