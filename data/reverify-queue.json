@@ -129,6 +129,7 @@
    "tier": "medium",
    "source_url": "https://www.aiignitions.com/lex-page-review",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -194,6 +195,7 @@
    "tier": "medium",
    "source_url": "https://www.tailorbrands.com/products/logo-maker",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -286,6 +288,7 @@
    "tier": "medium",
    "source_url": "https://help.aimlapi.com/article/22-managing-your-subscription",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -378,6 +381,7 @@
    "tier": "medium",
    "source_url": "https://aws.amazon.com/bedrock/pricing",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -536,6 +540,7 @@
    "tier": "medium",
    "source_url": "https://about.codecov.io/pricing/",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,paid_from"
    ]
   },
@@ -575,6 +580,7 @@
    "tier": "medium",
    "source_url": "https://www.daily.co/pricing/video-sdk/",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,paid_from"
    ]
   },
