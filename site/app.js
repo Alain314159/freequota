@@ -60,7 +60,10 @@ function reportErrorUrl(s) {
   ].join("\n");
   return `https://github.com/Alain314159/freequota/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
-const accessLabel = (s) => ({ api: "API", app: "App / web", both: "API + app" }[s.access_type] || "API");
+const accessLabel = (s) => ({ api: "API", app: "App / web", both: "API + app" }[s.access_type] || "unknown");
+/* Human category label; word-wise so "email" never becomes "emAIl". */
+const ACRONYMS = { ai: "AI", llm: "LLM", api: "API", ci: "CI", ocr: "OCR", cms: "CMS", sms: "SMS" };
+const categoryLabel = (c) => String(c || "service").split("-").map((w) => ACRONYMS[w] || w).join(" ");
 
 /* ---------- analytics: aggregate only, no cookies, no PII, fail silently ---------- */
 function sendEvent(type, extra) {
@@ -147,7 +150,8 @@ const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "unknown");
 /* Rows of the side-by-side comparison: [label, value(service)].
    Missing dataset values read "unknown"/"—", never invented. */
 const COMPARE_ROWS = [
-  ["Category", (s) => s.category || "—"],
+  ["Category", (s) => categoryLabel(s.category)],
+  ["Use cases", (s) => (s.use_cases || []).join(", ") || "—"],
   ["Free tier", (s) => (s.has_free_tier === false ? "No free tier. " : "") + (s.free_tier || "—")],
   ["Free models", (s) => s.free_models || "—"],
   ["Paid models", (s) => s.paid_models || "—"],
@@ -165,6 +169,8 @@ const COMPARE_ROWS = [
   ["Access", (s) => accessLabel(s)],
   ["Specialty", (s) => s.specialty || "unknown"],
   ["Context window", (s) => s.context_window || "—"],
+  ["Notes", (s) => s.notes || "—"],
+  ["Decision notes", (s) => s.decision_notes || "—"],
   ["Verified", (s) => s.verified_at || "—"],
 ];
 /* [{label, values:[...], differs}] — differs when not all values are equal. */
@@ -397,6 +403,10 @@ function decisionKeywords(s) {
   if (s.card_required === true) kw.push("card required credit card");
   if (s.has_free_tier === false) kw.push("no free tier paid only");
   else kw.push("free tier");
+  if (/\bnever\b|does not expire|no expiry|permanent/i.test(s.expires || ""))
+    kw.push("never expires no expiry permanent sin vencimiento");
+  else if (s.expires) kw.push("expires expiry trial vencimiento");
+  kw.push(categoryLabel(s.category), accessLabel(s));
   return kw.join(" ");
 }
 function fieldIndex(text) {
@@ -494,7 +504,7 @@ function passesFilters(s, parsed, { ignoreNocard = false } = {}) {
   if (state.free === "yes" && s.has_free_tier === false) return false;
   if (state.free === "no" && s.has_free_tier !== false) return false;
   if (parsed.freeOnly && s.has_free_tier !== true) return false;
-  const access = s.access_type || "api";
+  const access = s.access_type || "unknown";
   if (state.access === "api" && !(access === "api" || access === "both")) return false; // API = api ∪ both
   if (state.access === "app" && access !== "app") return false;
   if (state.access === "both" && access !== "both") return false;
@@ -539,7 +549,7 @@ function qualityBadge(s) {
   return `<span class="badge quality">Quality: ${esc(s.quality_tier)}</span>`;
 }
 function badges(s) {
-  const b = [`<span class="badge">${esc(s.category)}</span>`, `<span class="badge">${accessLabel(s)}</span>`];
+  const b = [`<span class="badge">${esc(categoryLabel(s.category))}</span>`, `<span class="badge">${accessLabel(s)}</span>`];
   // Specialty only when it says something: generalists anywhere, specialists
   // only among LLM/app general-purpose tools (elsewhere it is the routine case).
   if (s.specialty === "generalist") b.push('<span class="badge">Generalist</span>');
@@ -557,8 +567,9 @@ function badges(s) {
   if (s.expires) {
     const never = NEVER_RE.test(s.expires);
     b.push(`<span class="badge ${never ? "good" : "warn"}">${esc(s.expires)}</span>`);
-  }
+  } else b.push('<span class="badge unknown">Expiry: unknown</span>');
   if (s.paid_from) b.push(`<span class="badge">Paid: ${esc(s.paid_from)}</span>`);
+  else b.push('<span class="badge unknown">Paid: unknown</span>');
   return b.join("");
 }
 
@@ -633,11 +644,12 @@ function tableRowHtml(s) {
   return `
       <tr>
         <td>${url ? `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(s.name)}</a>` : esc(s.name)}</td>
-        <td>${esc(s.category)}</td>
+        <td>${esc(categoryLabel(s.category))}</td>
         <td>${s.has_free_tier === false ? "❌ " : "✅ "}${esc(s.free_tier)}</td>
         <td>${accessLabel(s)}</td>
         <td>${s.card_required === false ? "No" : s.card_required === true ? "Yes" : "unknown"}</td>
-        <td>${esc(s.paid_from || "—")}</td>
+        <td>${esc(s.expires || "unknown")}</td>
+        <td>${esc(s.paid_from || "unknown")}</td>
         <td>${esc(s.free_models || "—")}</td>
         <td>${esc(s.benchmark || "—")}${benchSource ? ` (<a href="${esc(benchSource)}" rel="noopener" target="_blank">source</a>)` : ""}</td>
       </tr>`;

@@ -21,6 +21,8 @@
   ],
   "coverage_pct": 99.8,
   "uncheckable": 1,
-  "pending_total": 98,
-  "duration_seconds": 71.8
+  "pending_total": 77,
+  "duration_seconds": 71.8,
+  "pending_services": 77,
+  "pending_after_triage": 77
 }

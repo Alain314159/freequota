@@ -1,0 +1,90 @@
+[
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "fitbod",
+    "service": "Fitbod",
+    "flag_date": "2026-12-18",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 24,
+    "new_hash": "73a78241703176a587af09f8bb3bcf1def5a08d603c8ba93d9b75e34f56c25ec"
+  },
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "ahrefs",
+    "service": "Ahrefs",
+    "flag_date": "2026-12-18",
+    "check_kind": "primary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 0,
+    "new_hash": "fc948289a5579ec9128ca26d0f6453a7fbff113e33592d0b05cd806852b1874c"
+  },
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "google-stitch",
+    "service": "Google Stitch",
+    "flag_date": "2026-12-18",
+    "check_kind": "primary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 0,
+    "new_hash": "919c506df4d9072b1f49b2d9f4d6d118ec6df0c3deab169f8be33920a9a78cbc"
+  },
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "grammarly-app",
+    "service": "Grammarly free",
+    "flag_date": "2026-12-18",
+    "check_kind": "primary",
+    "reason": "stored diff shows no change after normalization",
+    "diff_relevance": 0,
+    "new_hash": "c6882b0302b89dd2e92446dd1d3b9454dc85c3cfd3c3bcb411176aead60afde4"
+  },
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "manus",
+    "service": "Manus",
+    "flag_date": "2026-12-18",
+    "check_kind": "primary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 0,
+    "new_hash": "3edbe539270c3dec178fe1d67977e5d64bf2be6b446a21eed578d48e4110ba2b"
+  },
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-18",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 0,
+    "new_hash": "5b95403f3c8d17bc15939b2c4a7c1989a0e4629b9bb74f28ac3a8484fc429de2"
+  },
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "photoroom",
+    "service": "Photoroom",
+    "flag_date": "2026-12-18",
+    "check_kind": "primary",
+    "reason": "stored diff shows no change after normalization",
+    "diff_relevance": 0,
+    "new_hash": "138a107573bc8f0dbe200864127f8b53a144f2fa952b5d9252792b19125b285f"
+  },
+  {
+    "date": "2026-12-18",
+    "action": "auto-dismissed-noise",
+    "service_id": "piktochart",
+    "service": "Piktochart",
+    "flag_date": "2026-12-18",
+    "check_kind": "primary",
+    "reason": "stored diff shows no change after normalization",
+    "diff_relevance": 0,
+    "new_hash": "3fb86c85d1a14ba54b56568dc13347396e59c32cdb7cfa52690e10790e1b4d99"
+  }
+]

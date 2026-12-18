@@ -215,8 +215,28 @@ for slug, items in hub_items.items():
         service_hub.setdefault(s["id"], slug)
 
 
+_ACRONYMS = {"ai": "AI", "llm": "LLM", "api": "API", "ci": "CI",
+             "ocr": "OCR", "cms": "CMS", "sms": "SMS"}
+
+
 def category_label(category):
-    return (category or "service").replace("-", " ").replace("ai", "AI")
+    # Word-wise acronym handling: a blanket replace("ai", "AI") would
+    # mangle e.g. "email" into "emAIl".
+    return " ".join(_ACRONYMS.get(w, w)
+                    for w in (category or "service").split("-"))
+
+
+def access_label(s):
+    return {"api": "API", "app": "App / web",
+            "both": "API + app"}.get(s.get("access_type"), "Unknown")
+
+
+def decision_value(s, key):
+    """Yes/No for captured decision fields; explicit Unknown when the
+    field was captured but null; None (row omitted) when absent."""
+    if key not in s:
+        return None
+    return yes_no(s.get(key)) or "Unknown (not stated on the official page)"
 
 
 def breadcrumb(s):
@@ -341,23 +361,27 @@ for s in services:
     rows = [
         ("Free tier" if free else "Free tier status", s.get("free_tier")),
         ("Card required", yes_no(s.get("card_required")) or "Not stated on the official page"),
-        ("Expires", s.get("expires")),
+        ("Expires", s.get("expires") or "Unknown (not stated on the official page)"),
         ("Free models", s.get("free_models")),
         ("Paid unlocks", s.get("paid_models")),
-        ("Paid from", s.get("paid_from")),
+        ("Paid from", s.get("paid_from") or "Unknown (not stated on the official page)"),
         ("Benchmark", s.get("benchmark")),
         ("Quality tier", s.get("quality_tier")),
         ("Best for", s.get("best_for")),
         ("Regions", s.get("regions")),
         ("Context window", s.get("context_window")),
-        ("Access", s.get("access_type")),
+        ("Access", access_label(s)),
         ("Category", category_label(s.get("category"))),
+        ("Use cases", ", ".join(s.get("use_cases") or [])),
         ("Specialty", s.get("specialty")),
-        ("Commercial use on free tier", yes_no(s.get("commercial_use_free"))),
-        ("Trains on free-tier data", yes_no(s.get("trains_on_data_free"))),
-        ("Ads on free tier", yes_no(s.get("ads_free_tier"))),
-        ("Watermark on free tier", yes_no(s.get("watermark_free"))),
-        ("Notes", s.get("notes") or s.get("decision_notes")),
+        ("Commercial use on free tier", decision_value(s, "commercial_use_free")),
+        ("Trains on free-tier data", decision_value(s, "trains_on_data_free")),
+        ("Ads on free tier", decision_value(s, "ads_free_tier")),
+        ("Watermark on free tier", decision_value(s, "watermark_free")),
+        # Both notes fields are shown: decision_notes used to be hidden
+        # whenever notes existed (151 entries).
+        ("Notes", s.get("notes")),
+        ("Decision notes", s.get("decision_notes")),
     ]
     table = "<table>" + "".join(
         f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in rows if v
@@ -539,23 +563,25 @@ COMPARE_FIELDS = [
      + (s.get("free_tier") or "")),
     ("Card required", lambda s: yes_no(s.get("card_required"))
      or "Not stated on the official page"),
-    ("Expires", lambda s: s.get("expires")),
+    ("Expires", lambda s: s.get("expires") or "Unknown"),
     ("Free models", lambda s: s.get("free_models")),
     ("Paid unlocks", lambda s: s.get("paid_models")),
-    ("Paid from", lambda s: s.get("paid_from")),
+    ("Paid from", lambda s: s.get("paid_from") or "Unknown"),
     ("Benchmark", lambda s: s.get("benchmark")),
     ("Quality tier", lambda s: s.get("quality_tier")),
     ("Best for", lambda s: s.get("best_for")),
     ("Regions", lambda s: s.get("regions")),
     ("Context window", lambda s: s.get("context_window")),
-    ("Access", lambda s: s.get("access_type")),
+    ("Access", access_label),
     ("Category", lambda s: category_label(s.get("category"))),
     ("Use cases", lambda s: ", ".join(s.get("use_cases") or [])),
     ("Specialty", lambda s: s.get("specialty")),
-    ("Commercial use on free tier", lambda s: yes_no(s.get("commercial_use_free"))),
-    ("Trains on free-tier data", lambda s: yes_no(s.get("trains_on_data_free"))),
-    ("Ads on free tier", lambda s: yes_no(s.get("ads_free_tier"))),
-    ("Watermark on free tier", lambda s: yes_no(s.get("watermark_free"))),
+    ("Commercial use on free tier", lambda s: decision_value(s, "commercial_use_free")),
+    ("Trains on free-tier data", lambda s: decision_value(s, "trains_on_data_free")),
+    ("Ads on free tier", lambda s: decision_value(s, "ads_free_tier")),
+    ("Watermark on free tier", lambda s: decision_value(s, "watermark_free")),
+    ("Notes", lambda s: s.get("notes")),
+    ("Decision notes", lambda s: s.get("decision_notes")),
     ("Verified", lambda s: s.get("verified_at")),
 ]
 
@@ -650,7 +676,7 @@ ES_DATA_NOTE = (
     "textos de esta página están en español, pero los datos de cada "
     "servicio (límites del nivel gratuito, modelos y condiciones) se "
     "muestran en inglés, tal como están verificados en el conjunto de "
-    "datos.</p>"
+    "datos. Los enlaces a cada servicio llevan a su ficha en inglés.</p>"
 )
 
 es_free_count = sum(1 for s in services if s.get("has_free_tier"))
@@ -705,9 +731,11 @@ for slug in HUBS:
         quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
         badge = "" if s.get("has_free_tier") else " · <strong>sin nivel gratuito</strong>"
         return (
-            f"<div class='change'><a href='/services/{esc(s['id'])}/'>"
+            f"<div class='change'><a href='/services/{esc(s['id'])}/' "
+            f"hreflang='en' lang='en'>"
             f"<b>{esc(s['name'])}</b></a>{quality}{badge} — "
-            f"{esc(trunc(s.get('free_tier'), 140))}</div>"
+            f"{esc(trunc(s.get('free_tier'), 140))} "
+            "<span>(ficha en inglés)</span></div>"
         )
 
     body = (
@@ -962,8 +990,11 @@ written += write_if_changed(SITE / "404.html", not_found)
 # handler + JSON-LD block in index.html need 'unsafe-inline'; service
 # favicons come from Google's favicon service (www.google.com, served via
 # *.gstatic.com); the header icon is a data: URI.
+# Must keep the Cloudflare Web Analytics beacon and the donations/
+# analytics Worker allowances: regenerating without them silently
+# breaks analytics and donation claims on the next CI run.
 headers = """/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google.com https://*.gstatic.com; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google.com https://*.gstatic.com https://free-tier-radar-donations.tienda-ul5r2q.workers.dev; connect-src 'self' https://free-tier-radar-donations.tienda-ul5r2q.workers.dev https://cloudflareinsights.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY

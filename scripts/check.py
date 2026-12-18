@@ -27,10 +27,27 @@ changed, not that the pricing page did -- so snapshots record
 `check_kind` ("primary"/"secondary") and `checked_url`, pending
 flags say which kind changed, and coverage is reported split:
 coverage_primary + coverage_secondary = coverage_total (legacy
-snapshots without `check_kind` count as primary). Switching the
-checked target (primary<->secondary, or a curated `check_url`
-change) re-baselines the snapshot without flagging a change, since
-hashes of different pages are not comparable. Entries with no
+snapshots without `check_kind` count as primary). Coverage counts
+stored snapshots, so bot-status.json also reports honest today
+numbers: fetched_today_primary/secondary, checked_ok_primary/
+secondary, failed_today, flagged_today, pending_services and
+stale_snapshot (failed today or not re-checked in >2 days).
+Switching the checked target (primary<->secondary, a curated
+`check_url` change, or a curated primary `source_url` change)
+re-baselines the snapshot without flagging a change, since hashes
+of different pages are not comparable -- except that a
+primary->secondary switch keeps the old primary snapshot in
+`prev_primary`, and when the primary returns it is compared against
+that, so a change during the outage flags instead of vanishing.
+JSON-LD volatile keys (reviewCount, ratingValue, dateModified,
+image/logo URLs) are stripped before hashing; diffs are token-level;
+a fetch that shrinks >50% vs its baseline or loses every pricing
+hint is a failed check (JS shell/wall), never a new baseline. The
+pending queue supersedes older flags per service, expires flags
+older than 30 days (snapshot still held, so still-changed pages
+re-flag), auto-resolves on revert, and is sorted by canonical
+diff_relevance priority. --limit/--only runs are dry-run unless
+--write; --baseline requires --confirm-baseline. Entries with no
 snapshot at all have no automated check: they are listed as
 `uncovered_ids` in the heartbeat and queued weekly in the
 `coverage-review` GitHub issue for manual/agent review.
@@ -42,11 +59,17 @@ bounds the run; partial results are saved.
 import argparse, difflib, hashlib, ipaddress, json, os, re, socket, sys, time
 import urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
+from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from system_improvements import diff_relevance, relevance_reasons
+except Exception:  # pragma: no cover - canonical scorer is in-repo
+    def diff_relevance(old, new): return 40 if old != new else 0
+    def relevance_reasons(old, new): return []
 DATA = ROOT / "data"
 UA = {"User-Agent": "FreeQuota/1.0 (+https://github.com/Alain314159/freequota)"}
 MAX_WORKERS = 12
@@ -59,7 +82,17 @@ MAX_TEXT_CHARS = 60_000
 DEFAULT_DEADLINE = 1500
 
 SKIP_TAGS = {"script", "style", "nav", "header", "footer", "aside", "form",
-             "noscript", "svg", "button", "select", "textarea", "iframe"}
+             "noscript", "svg", "button", "select", "textarea", "iframe",
+             "template"}
+# JSON-LD counters/timestamps that churn without any limit changing.
+# Offers/price fields are deliberately NOT in this set.
+VOLATILE_JSON_KEYS = {
+    "reviewcount", "ratingcount", "ratingvalue", "bestrating",
+    "worstrating", "upvotecount", "downvotecount", "answercount",
+    "commentcount", "viewcount", "likecount", "followercount",
+    "datemodified", "datepublished", "image", "logo", "thumbnailurl",
+}
+PENDING_MAX_AGE_DAYS = 30
 BLOCK_TAGS = {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6",
               "td", "th", "section", "article", "br", "dt", "dd", "figcaption"}
 
@@ -90,36 +123,107 @@ PRICE_HINT = re.compile(r"(\$|€|£|\bfree\b|\bplan\b|per month|/mo\b|credits?|
                         r"tokens?|limit|quota|tier|pricing|subscription|trial)", re.I)
 
 
+def strip_volatile(obj):
+    """Recursively drop volatile JSON-LD keys (counters, timestamps,
+    image/logo URLs); pricing/offers data is kept."""
+    if isinstance(obj, dict):
+        return {k: strip_volatile(v) for k, v in obj.items()
+                if k.lower() not in VOLATILE_JSON_KEYS}
+    if isinstance(obj, list):
+        return [strip_volatile(v) for v in obj]
+    return obj
+
+
+_VOLATILE_RE = re.compile(
+    r'"(?:' + "|".join(sorted(VOLATILE_JSON_KEYS)) +
+    r')"\s*:\s*(?:"[^"]*"|[\d.]+|true|false|null)\s*,?', re.I)
+
+
+def strip_volatile_text(text: str) -> str:
+    """Remove volatile JSON keys from stored/extracted text.
+
+    Lines that parse as JSON are cleaned structurally and re-emitted
+    canonically (so key order/spacing cannot flag); other lines get a
+    targeted regex removal. Used both at extraction time and to compare
+    pre-fix snapshots against new hashes (migration: no flag flood).
+    """
+    out = []
+    for line in (text or "").splitlines():
+        stripped = line.strip()
+        if stripped[:1] in "{[":
+            try:
+                cleaned = strip_volatile(json.loads(stripped))
+                out.append(json.dumps(cleaned, sort_keys=True,
+                                      ensure_ascii=False))
+                continue
+            except (ValueError, TypeError):
+                pass
+        out.append(_VOLATILE_RE.sub("", line))
+    return "\n".join(out)
+
+
+def canonical_for_compare(text: str) -> str:
+    cleaned = strip_volatile_text(text or "")
+    return "\n".join(re.sub(r"\s+", " ", l).strip().lower()
+                     for l in cleaned.splitlines() if l.strip())
+
+
+def clean_jsonld(raw: str) -> str:
+    try:
+        return json.dumps(strip_volatile(json.loads(raw)),
+                          sort_keys=True, ensure_ascii=False)
+    except (ValueError, TypeError):
+        return _VOLATILE_RE.sub("", re.sub(r"\s+", " ", raw)).strip()
+
+
 class TextExtractor(HTMLParser):
-    """Linear-time visible-text extraction, one line per block."""
+    """Linear-time visible-text extraction, one line per block.
+
+    Skip state is a tag stack (not a bare counter) so malformed or
+    unmatched end tags cannot leak nav/script text into the hash, and
+    hidden / display:none / <template> content is excluded. JSON-LD is
+    kept but cleaned of volatile keys before it can flag.
+    """
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.lines, self.buf, self.skip_depth, self.keep_script = [], [], 0, False
+        self.lines, self.buf, self.skip_stack = [], [], []
+        self.keep_script, self.script_buf = False, []
 
     def handle_starttag(self, tag, attrs):
-        if tag == "script":
-            typ = dict(attrs).get("type", "")
-            self.keep_script = "ld+json" in typ
+        attr = dict(attrs)
+        style = (attr.get("style") or "").replace(" ", "").lower()
+        hidden = "hidden" in attr or "display:none" in style \
+            or "visibility:hidden" in style
+        if tag == "script" and not self.skip_stack:
+            self.keep_script = "ld+json" in (attr.get("type") or "")
+            self.script_buf = []
             if not self.keep_script:
-                self.skip_depth += 1
-        elif tag in SKIP_TAGS:
-            self.skip_depth += 1
-        if tag in BLOCK_TAGS:
+                self.skip_stack.append(tag)
+        elif tag in SKIP_TAGS or hidden:
+            self.skip_stack.append(tag)
+        if tag in BLOCK_TAGS and not self.skip_stack:
             self._flush()
 
     def handle_endtag(self, tag):
-        if tag == "script":
-            if self.keep_script:
-                self.keep_script = False
-            elif self.skip_depth:
-                self.skip_depth -= 1
-        elif tag in SKIP_TAGS and self.skip_depth:
-            self.skip_depth -= 1
-        if tag in BLOCK_TAGS:
+        if tag == "script" and self.keep_script:
+            cleaned = clean_jsonld("".join(self.script_buf))
+            self.keep_script, self.script_buf = False, []
+            if cleaned:
+                self._flush()
+                self.lines.append(cleaned)
+        elif tag in self.skip_stack:
+            # Pop through the matching open tag; unclosed inner skipped
+            # elements do not swallow the rest of the page.
+            while self.skip_stack:
+                if self.skip_stack.pop() == tag:
+                    break
+        if tag in BLOCK_TAGS and not self.skip_stack:
             self._flush()
 
     def handle_data(self, data):
-        if self.skip_depth == 0:
+        if self.keep_script:
+            self.script_buf.append(data)
+        elif not self.skip_stack:
             self.buf.append(data)
 
     def _flush(self):
@@ -132,10 +236,9 @@ class TextExtractor(HTMLParser):
         self._flush()
         return "\n".join(self.lines)
 
-
 def normalize_lines(raw: str) -> str:
     out = []
-    for line in raw.splitlines():
+    for line in strip_volatile_text(raw).splitlines():
         line = line.strip()
         if not line or NOISE_LINE.match(line):
             continue
@@ -287,6 +390,8 @@ def check_one(service: dict):
     where primary_error is set only for a secondary success (so the
     flag/log can say why the weaker signal was used).
     """
+    if not service.get("id") or not (service.get("source_url") or service.get("url")):
+        return service.get("id") or "<missing-id>", None, "malformed service entry: missing id/url"
     primary_url = service.get("source_url") or service["url"]
     fetched, error = _fetch_checked(primary_url)
     if fetched:
@@ -323,15 +428,100 @@ def coverage_counts(services: list, snapshots: dict):
 
 
 def diff_snippet(old_text: str, new_text: str, limit: int = 2000) -> str:
+    """Token-level diff windows around each divergence.
+
+    Whole-line diffs buried the changed token inside giant JSON-LD
+    lines and truncation cut it off; token windows spend the same
+    budget on what actually changed, in page order.
+    """
     if not old_text:
         return "(no previous text stored; see new_excerpt)"
-    diff = [l for l in difflib.unified_diff(
-        old_text.splitlines(), new_text.splitlines(),
-        fromfile="old", tofile="new", lineterm="", n=0)
-        if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
-    # Pricing-relevant changed lines first.
-    diff.sort(key=lambda l: 0 if PRICE_HINT.search(l) else 1)
-    return "\n".join(diff)[:limit] or "(no line diff after normalization)"
+    old_tokens = old_text.split()[:20000]
+    new_tokens = new_text.split()[:20000]
+    if old_tokens == new_tokens:
+        return "(no token diff after normalization)"
+    matcher = difflib.SequenceMatcher(a=old_tokens, b=new_tokens,
+                                      autojunk=False)
+    chunks = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        ctx = 8
+        old_win = " ".join(old_tokens[max(0, i1 - ctx):i2 + ctx])
+        new_win = " ".join(new_tokens[max(0, j1 - ctx):j2 + ctx])
+        if old_win:
+            chunks.append("- " + old_win)
+        if new_win:
+            chunks.append("+ " + new_win)
+        if len(chunks) >= 24:
+            chunks.append("… (more changes truncated)")
+            break
+    return "\n".join(chunks)[:limit] or "(no token diff after normalization)"
+
+
+def shrink_reason(old_text: str, new_text: str) -> str | None:
+    """JS-shell / login-wall guard against a known-good baseline.
+
+    A fetch that loses most of the page, or every pricing hint the
+    baseline had, is a failed check -- never a new baseline and never
+    a 'changed' flag a human must wade through.
+    """
+    if not old_text or len(old_text) < 500:
+        return None
+    if len(new_text) < 0.5 * len(old_text):
+        return (f"page shrank {len(old_text)}->{len(new_text)} chars "
+                f"(JS shell / wall?); snapshot held")
+    old_hints = sum(1 for l in old_text.splitlines() if PRICE_HINT.search(l))
+    new_hints = sum(1 for l in new_text.splitlines() if PRICE_HINT.search(l))
+    if old_hints >= 3 and new_hints == 0:
+        return ("page lost all pricing hints the baseline had "
+                "(JS shell / wall?); snapshot held")
+    return None
+
+
+def _parse_day(value):
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def prune_pending(pending: list, today: date,
+                  max_age_days: int = PENDING_MAX_AGE_DAYS):
+    """Queue lifecycle: supersede, expire, prioritise.
+
+    Keeps only the newest flag per service (older ones are superseded:
+    reviewing them would advance a snapshot to a stale state), drops
+    flags older than max_age_days (the snapshot is still held, so a
+    still-changed page re-flags fresh on the next run), stamps a
+    priority from the canonical diff_relevance, and sorts highest
+    priority first. Returns (kept, stats).
+    """
+    stats = {"superseded": 0, "expired": 0}
+    by_service = {}
+    for entry in pending:
+        if not isinstance(entry, dict) or not entry.get("service_id"):
+            stats["superseded"] += 1
+            continue
+        day = _parse_day(entry.get("date"))
+        if day is not None and (today - day).days > max_age_days:
+            stats["expired"] += 1
+            continue
+        prev = by_service.get(entry["service_id"])
+        if prev is None:
+            by_service[entry["service_id"]] = entry
+        else:
+            stats["superseded"] += 1
+            if (entry.get("date") or "") > (prev.get("date") or ""):
+                by_service[entry["service_id"]] = entry
+    kept = list(by_service.values())
+    for entry in kept:
+        entry["priority"] = diff_relevance(entry.get("old_excerpt", ""),
+                                           entry.get("new_excerpt", ""))
+        entry["relevance_reasons"] = relevance_reasons(
+            entry.get("old_excerpt", ""), entry.get("new_excerpt", ""))
+    kept.sort(key=lambda e: (-e["priority"], e.get("service_id") or ""))
+    return kept, stats
 
 
 def fail_threshold() -> float:
@@ -361,39 +551,71 @@ def load_json(path: Path, default, baseline: bool):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _same_url(a, b):
+    return bool(a) and bool(b) and a.rstrip("/").lower() == b.rstrip("/").lower()
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
     ap.add_argument("--only", action="append", default=[])
-    ap.add_argument("--baseline", action="store_true")
+    ap.add_argument("--baseline", action="store_true",
+                    help="advance every snapshot without flagging (guarded)")
+    ap.add_argument("--confirm-baseline", action="store_true",
+                    help="required with --baseline: it erases pending signal")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="fetch and report only; write no state files")
+    ap.add_argument("--write", action="store_true",
+                    help="allow --limit/--only runs to write state "
+                         "(they are dry-run by default)")
     ap.add_argument("--deadline-seconds", type=int, default=DEFAULT_DEADLINE)
     args = ap.parse_args(argv)
+    if args.baseline and not args.confirm_baseline:
+        print("error: --baseline advances every snapshot without flags; "
+              "pass --confirm-baseline if that is really intended",
+              file=sys.stderr)
+        return 2
+    # Partial runs must not pollute production state/heartbeat.
+    dry_run = args.dry_run or ((args.limit or args.only) and not args.write)
     started = time.monotonic()
-    today = date.today().isoformat()
+    today_date = date.today()
+    today = today_date.isoformat()
 
     services = json.loads((DATA / "services.json").read_text(encoding="utf-8"))
     snapshots = load_json(DATA / "snapshots.json", {}, args.baseline)
-    pending = load_json(DATA / "pending-flags.json", [], True)
-    uncheckable_doc = load_json(DATA / "uncheckable.json", {"ids": []}, True)
+    pending = load_json(DATA / "pending-flags.json", [], args.baseline)
+    uncheckable_doc = load_json(DATA / "uncheckable.json", {"ids": []},
+                                args.baseline)
     uncheckable = set(uncheckable_doc.get("ids", []))
+    previous_status = {}
+    if (DATA / "bot-status.json").exists():
+        try:
+            previous_status = json.loads(
+                (DATA / "bot-status.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous_status = {}
 
     selected = services
     if args.only:
         wanted = {s.strip() for c in args.only for s in c.split(",") if s.strip()}
-        unknown = wanted - {s["id"] for s in services}
+        unknown = wanted - {s.get("id") for s in services}
         if unknown:
             print(f"error: unknown id(s): {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
-        selected = [s for s in services if s["id"] in wanted]
+        selected = [s for s in services if s.get("id") in wanted]
     if args.limit:
         selected = selected[: args.limit]
 
     results, deadline_skipped = {}, 0
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(check_one, s): s["id"] for s in selected}
+        futs = {pool.submit(check_one, s): s.get("id") or "<missing-id>"
+                for s in selected}
         try:
             for fut in as_completed(futs, timeout=args.deadline_seconds):
-                sid, fetched, error = fut.result()
+                try:
+                    sid, fetched, error = fut.result()
+                except Exception as e:  # one bad entry never kills the run
+                    sid, fetched, error = futs[fut], None, f"check crashed: {e}"
                 results[sid] = (fetched, error)
         except TimeoutError:
             deadline_skipped = sum(1 for f in futs if not f.done())
@@ -403,51 +625,118 @@ def main(argv=None) -> int:
 
     ok = failed = failed_checkable = changed = new_baseline = 0
     checked_primary = checked_secondary = target_switches = 0
+    fetched_primary = fetched_secondary = 0
+    ok_primary = ok_secondary = auto_resolved = baseline_unverified = 0
+    failed_ids = []
     for s in selected:
-        if s["id"] not in results:
+        sid = s.get("id")
+        if sid not in results:
             continue
-        primary_url = s.get("source_url") or s["url"]
-        fetched, error = results[s["id"]]
+        primary_url = s.get("source_url") or s.get("url")
+        fetched, error = results[sid]
         if error or fetched is None:
             failed += 1
-            if s["id"] not in uncheckable:
+            failed_ids.append(sid)
+            if sid not in uncheckable:
                 failed_checkable += 1
-            print(f"  ! {s['id']}: {error}")
+            print(f"  ! {sid}: {error}")
             continue
         text, digest, legacy, check_kind, checked_url, primary_error = fetched
         if check_kind == "secondary":
-            checked_secondary += 1
-            print(f"  ~ {s['id']}: primary failed ({primary_error}); "
-                  f"secondary check_url ok")
+            fetched_secondary += 1
         else:
-            checked_primary += 1
-        if s["id"] in uncheckable:
-            uncheckable.discard(s["id"])  # any success auto-removes
-            print(f"  + {s['id']}: checkable again ({check_kind}), "
-                  f"removed from uncheckable")
-        old = snapshots.get(s["id"], {})
+            fetched_primary += 1
+        old = snapshots.get(sid, {}) if isinstance(snapshots.get(sid), dict) else {}
         old_hash = old.get("hash")
         old_kind = old.get("check_kind", "primary") if old_hash else None
         old_checked_url = old.get("checked_url") or old.get("source_url")
         # Hashes of different pages are not comparable: a target switch
-        # (primary<->secondary, or a curated check_url change)
-        # re-baselines silently instead of flagging a fake "change".
+        # (primary<->secondary, a curated check_url change, or a curated
+        # primary source_url change) re-baselines instead of flagging a
+        # fake "change" -- but a primary->secondary switch keeps the old
+        # primary snapshot in prev_primary so a change that happens
+        # during the outage is flagged when the primary returns, not
+        # silently re-baselined away.
         target_switched = bool(old_hash) and (
             old_kind != check_kind
-            or (check_kind == "secondary" and old_checked_url != checked_url))
-        # Migration: old snapshots hashed legacy text. If legacy matches,
-        # page is unchanged; silently upgrade snapshot format.
-        unchanged = old_hash in (digest, legacy)
+            or not _same_url(old_checked_url, checked_url))
+        comparable = bool(old_hash) and not target_switched
+        # JS-shell / shrink guard on comparable pages only.
+        if comparable:
+            reason = shrink_reason(old.get("text", ""), text)
+            if reason:
+                failed += 1
+                failed_ids.append(sid)
+                if sid not in uncheckable:
+                    failed_checkable += 1
+                print(f"  ! {sid}: {reason}")
+                continue
+        if check_kind == "secondary":
+            checked_secondary += 1
+            print(f"  ~ {sid}: primary failed ({primary_error}); "
+                  f"secondary check_url ok")
+        else:
+            checked_primary += 1
+        if sid in uncheckable and check_kind == "primary":
+            # Only a primary success proves the pricing page is back;
+            # secondary success must not clear the known-uncheckable mark.
+            uncheckable.discard(sid)
+            print(f"  + {sid}: primary checkable again, "
+                  f"removed from uncheckable")
+        # Migration: legacy hashes, and pre-volatile-strip snapshots,
+        # compare canonically so format upgrades never flag-flood.
+        unchanged = old_hash in (digest, legacy) or (
+            comparable and bool(old.get("text"))
+            and canonical_for_compare(old["text"]) == canonical_for_compare(text))
+        prev_primary = old.get("prev_primary") if isinstance(
+            old.get("prev_primary"), dict) else None
+        returned_changed = False
+        if (target_switched and check_kind == "primary" and prev_primary
+                and prev_primary.get("hash")):
+            returned_changed = not (
+                prev_primary["hash"] in (digest, legacy)
+                or (prev_primary.get("text") and canonical_for_compare(
+                    prev_primary["text"]) == canonical_for_compare(text)))
         if not old_hash:
             new_baseline += 1
+            if not PRICE_HINT.search(text):
+                baseline_unverified += 1
+                print(f"  ? {sid}: first baseline has no pricing hint; "
+                      f"marked baseline_unverified")
+        elif returned_changed and not args.baseline:
+            changed += 1
+            entry = {
+                "date": today, "service": s.get("name"), "service_id": sid,
+                "type": "flagged", "status": "pending-review",
+                "summary": ("Official pricing page changed while only the "
+                            "secondary check_url was reachable — limits "
+                            "flagged for re-verification."),
+                "source_url": checked_url, "check_kind": check_kind,
+                "checked_url": checked_url,
+                "primary_source_url": primary_url,
+                "old_excerpt": pricing_excerpt(prev_primary.get("text", "")),
+                "new_excerpt": pricing_excerpt(text),
+                "diff_snippet": diff_snippet(prev_primary.get("text", ""), text),
+                "new_hash": digest,
+            }
+            if not any(p.get("service_id") == sid
+                       and p.get("new_hash") == digest for p in pending
+                       if isinstance(p, dict)):
+                pending.insert(0, entry)
+            print(f"  -> {sid}: primary returned changed vs pre-outage "
+                  f"snapshot, pending review (snapshot held)")
+            old["last_checked_at"] = today
+            snapshots[sid] = old
+            continue
         elif target_switched:
             target_switches += 1
-            print(f"  = {s['id']}: check target switched "
-                  f"{old_kind} -> {check_kind}, snapshot re-baselined (no flag)")
+            print(f"  = {sid}: check target switched "
+                  f"{old_kind} -> {check_kind} ({old_checked_url} -> "
+                  f"{checked_url}), snapshot re-baselined (no flag)")
         elif not unchanged and not args.baseline:
             changed += 1
             entry = {
-                "date": today, "service": s["name"], "service_id": s["id"],
+                "date": today, "service": s.get("name"), "service_id": sid,
                 "type": "flagged", "status": "pending-review",
                 "summary": (
                     "Official pricing page changed — limits flagged for re-verification."
@@ -466,17 +755,28 @@ def main(argv=None) -> int:
             }
             if primary_error:
                 entry["primary_error"] = primary_error
-            if not any(p.get("service_id") == s["id"] and p.get("new_hash") == digest
-                       for p in pending):
+            if not any(p.get("service_id") == sid and p.get("new_hash") == digest
+                       for p in pending if isinstance(p, dict)):
                 pending.insert(0, entry)
-            print(f"  -> {s['id']}: changed, pending review (snapshot held)")
+            print(f"  -> {sid}: changed, pending review (snapshot held)")
             # Snapshot does NOT advance past unreviewed flag.
             old["last_checked_at"] = today
-            snapshots[s["id"]] = old
+            snapshots[sid] = old
             continue
         else:
             ok += 1
-        snapshots[s["id"]] = {
+            if comparable and unchanged:
+                # Page reverted to the snapshot: stale flags auto-resolve.
+                before = len(pending)
+                pending = [p for p in pending
+                           if not (isinstance(p, dict)
+                                   and p.get("service_id") == sid)]
+                auto_resolved += before - len(pending)
+        if check_kind == "primary":
+            ok_primary += 1
+        else:
+            ok_secondary += 1
+        snapshot = {
             "hash": digest, "checked_at": today,
             # source_url kept = URL actually hashed (legacy consumers);
             # check_kind/checked_url say whether that was the primary
@@ -485,16 +785,56 @@ def main(argv=None) -> int:
             "check_kind": check_kind,
             "text": text, "excerpt": pricing_excerpt(text, 500),
         }
+        if not old_hash and not PRICE_HINT.search(text):
+            snapshot["baseline_unverified"] = True
+        if check_kind == "secondary":
+            # Preserve the last primary snapshot across the outage.
+            if old_kind == "primary" and old_hash:
+                snapshot["prev_primary"] = {
+                    "hash": old_hash, "text": old.get("text", ""),
+                    "checked_url": old_checked_url,
+                    "checked_at": old.get("checked_at"),
+                }
+            elif prev_primary:
+                snapshot["prev_primary"] = prev_primary
+        snapshots[sid] = snapshot
 
+    pending, queue_stats = prune_pending(pending, today_date)
     cov_primary, cov_secondary, uncovered_ids = coverage_counts(services, snapshots)
     covered = cov_primary + cov_secondary
+    # Honest freshness: a snapshot that failed today, or has not been
+    # re-checked in >2 days, is stale even though it still counts in
+    # the legacy snapshot-exists coverage headline.
+    stale_ids = []
+    for svc in services:
+        snap = snapshots.get(svc.get("id"), {})
+        if not isinstance(snap, dict) or not snap.get("hash"):
+            continue
+        last = _parse_day(snap.get("last_checked_at") or snap.get("checked_at"))
+        if svc.get("id") in failed_ids or last is None \
+                or (today_date - last).days > 2:
+            stale_ids.append(svc.get("id"))
+    prev_covered = previous_status.get("coverage_total")
     status = {
         "date": today, "checked": len(results), "selected": len(selected),
         "ok": ok, "failed": failed, "failed_checkable": failed_checkable,
+        "failed_today": failed, "failed_ids": failed_ids,
         "checked_primary": checked_primary,
         "checked_secondary": checked_secondary,
+        # Honest today-numbers: fetched = page retrieved+extracted today;
+        # checked_ok = fetched and unchanged/baselined (not flagged).
+        "fetched_today": fetched_primary + fetched_secondary,
+        "fetched_today_primary": fetched_primary,
+        "fetched_today_secondary": fetched_secondary,
+        "checked_ok_primary": ok_primary,
+        "checked_ok_secondary": ok_secondary,
+        "flagged_today": changed,
         "target_switches": target_switches,
         "changed_pending": changed, "new_baseline": new_baseline,
+        "baseline_unverified": baseline_unverified,
+        "auto_resolved": auto_resolved,
+        "queue_superseded": queue_stats["superseded"],
+        "queue_expired": queue_stats["expired"],
         "deadline_skipped": deadline_skipped,
         "coverage": f"{covered}/{len(services)}",
         "coverage_primary": cov_primary,
@@ -503,19 +843,30 @@ def main(argv=None) -> int:
         "coverage_uncovered": len(uncovered_ids),
         "uncovered_ids": uncovered_ids,
         "coverage_pct": round(100 * covered / len(services), 1) if services else 0,
+        "previous_coverage_total": prev_covered,
+        "coverage_delta": (covered - prev_covered
+                           if isinstance(prev_covered, int) else None),
+        "stale_snapshot": len(stale_ids), "stale_ids": stale_ids,
+        "pending_services": len({p.get("service_id") for p in pending}),
         "uncheckable": len(uncheckable), "pending_total": len(pending),
+        "dry_run": dry_run,
         "duration_seconds": round(time.monotonic() - started, 1),
     }
-    # Pending first, then snapshots, status, uncheckable (crash-safe order).
-    atomic_write(DATA / "pending-flags.json", pending)
-    atomic_write(DATA / "snapshots.json", snapshots)
-    atomic_write(DATA / "bot-status.json", status)
-    uncheckable_doc["ids"] = sorted(uncheckable)
-    atomic_write(DATA / "uncheckable.json", uncheckable_doc)
-    print(f"done: {status}")
+    if dry_run:
+        print(f"dry-run: no state written; would-flag={changed} "
+              f"pending_after={len(pending)} status={status}")
+    else:
+        # Pending first, then snapshots, status, uncheckable (crash-safe).
+        atomic_write(DATA / "pending-flags.json", pending)
+        atomic_write(DATA / "snapshots.json", snapshots)
+        atomic_write(DATA / "bot-status.json", status)
+        uncheckable_doc["ids"] = sorted(uncheckable)
+        atomic_write(DATA / "uncheckable.json", uncheckable_doc)
+        print(f"done: {status}")
 
-    checkable = [s for s in selected if s["id"] in results]
-    denom = sum(1 for s in checkable if s["id"] not in set(uncheckable_doc["ids"]))
+    checkable = [s for s in selected if s.get("id") in results]
+    denom = sum(1 for s in checkable
+                if s.get("id") not in set(uncheckable_doc.get("ids", [])))
     threshold = fail_threshold()
     if denom and failed_checkable / denom > threshold:
         print(f"error: {failed_checkable}/{denom} checkable fetches failed "

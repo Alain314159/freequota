@@ -46,6 +46,13 @@ def main() -> None:
                 cov_primary += 1
     covered = cov_primary + cov_secondary
     uncovered = len(services) - covered
+    bot_status = {}
+    status_path = ROOT / "data/bot-status.json"
+    if status_path.exists():
+        try:
+            bot_status = json.loads(status_path.read_text())
+        except (OSError, ValueError):
+            bot_status = {}
 
     lines = [
         "# 📡 FreeQuota",
@@ -58,8 +65,9 @@ def main() -> None:
         "",
         "**Verified free tiers for AI APIs and developer services** — real limits,",
         "whether a card is required, and when they expire. Every entry is checked",
-        "against the official pricing page, and a bot re-checks source pages daily",
-        "and flags pages that changed (see `data/changes.json`).",
+        "against its official page, and a bot re-checks source pages daily where",
+        "they can be fetched, flagging pages that changed for human",
+        "re-verification (unreviewed flags are not published).",
         "",
         f"🌐 **Browse & filter:** {SITE_URL}  ",
         f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services: "
@@ -69,7 +77,15 @@ def main() -> None:
         "bot hashes the official pricing/source page; secondary means that page blocks",
         "the bot, so it hashes a secondary official page instead (`check_url`: docs,",
         "changelog, status page or official releases) — a weaker signal, counted",
-        f"separately. The other {uncovered} entries have no automated check yet and are",
+        "separately. Coverage counts entries with a stored snapshot"
+        + (f"; on {bot_status.get('date')} the bot actually fetched "
+           f"{bot_status.get('fetched_today')} pages "
+           f"({bot_status.get('fetched_today_primary')} primary + "
+           f"{bot_status.get('fetched_today_secondary')} secondary), "
+           f"{bot_status.get('failed_today')} failed, "
+           f"{bot_status.get('flagged_today')} flagged pending review"
+           if isinstance(bot_status.get('fetched_today'), int) else "")
+        + f". The other {uncovered} entries have no automated check yet and are",
         "queued for manual review in the weekly `coverage-review` issue. A flagged",
         "change means the checked page changed and the entry needs human",
         "re-verification — it does not by itself prove the limit changed.",
@@ -105,7 +121,7 @@ def main() -> None:
             lines.append(
                 f"| [{cell(s['name'])}]({s['url']}){marker} "
                 f"| {cell(s['free_tier'])} | {card(s)} "
-                f"| {cell(s.get('expires') or '—')} "
+                f"| {cell(s.get('expires') or 'unknown')} "
                 f"| [official]({s['source_url']}) |"
             )
         lines.append("")

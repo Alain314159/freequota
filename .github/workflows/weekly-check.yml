@@ -25,6 +25,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
+      - name: Unit tests (bot, triage, validation, system improvements)
+        run: |
+          python3 scripts/test_check.py
+          python3 scripts/test_triage.py
+          python3 scripts/test_validate.py
+          python3 scripts/test_system_improvements.py
       - name: Validate dataset schema
         id: validate
         run: python3 scripts/validate.py
@@ -36,6 +42,11 @@ jobs:
         # writes the data/bot-status.json heartbeat.
         id: check
         run: python3 scripts/check.py
+      - name: Triage pending flags (high-confidence noise only)
+        # Dismisses only provable volatile noise, logs every dismissal
+        # to data/triage-log.json, never edits limits/snapshots.
+        if: ${{ !cancelled() }}
+        run: python3 scripts/triage.py
       - name: Rebuild README and site data
         run: python3 scripts/build_readme.py
       - name: Regenerate site pages
@@ -107,7 +118,54 @@ jobs:
           if when < now - timedelta(days=2) or when > now + timedelta(days=1):
               print(f"::error::bot heartbeat is stale/future-dated: {raw} (now {now.isoformat()})")
               sys.exit(1)
-          print(f"heartbeat ok: date={raw} coverage={coverage!r}")
+          # Health, not just arithmetic: the run must have checked
+          # everything selected, skipped nothing at the deadline, and
+          # report honest today-numbers that add up.
+          for field in ("selected", "checked", "deadline_skipped",
+                        "fetched_today", "fetched_today_primary",
+                        "fetched_today_secondary", "failed_today",
+                        "flagged_today", "pending_total",
+                        "pending_services", "stale_snapshot"):
+              if not isinstance(status.get(field), int):
+                  print(f"::error::bot-status lacks integer {field}: {status!r}")
+                  sys.exit(1)
+          if status["checked"] != status["selected"]:
+              print(f"::error::checked {status['checked']} != selected {status['selected']}")
+              sys.exit(1)
+          if status["deadline_skipped"] != 0:
+              print(f"::error::deadline skipped {status['deadline_skipped']} checks")
+              sys.exit(1)
+          if status["fetched_today"] != (status["fetched_today_primary"]
+                                         + status["fetched_today_secondary"]):
+              print("::error::fetched_today split does not add up")
+              sys.exit(1)
+          # fetched includes shrink-guard rejections, which also count
+          # as failed; the partition that must add up is accepted
+          # primary + accepted secondary + failed == checked.
+          accepted = (status.get("checked_primary", 0)
+                      + status.get("checked_secondary", 0))
+          if accepted + status["failed_today"] != status["checked"]:
+              print(f"::error::accepted {accepted} + failed "
+                    f"{status['failed_today']} != checked {status['checked']}")
+              sys.exit(1)
+          delta = status.get("coverage_delta")
+          total = int(total_str)
+          if isinstance(delta, int) and delta < -max(2, round(0.02 * total)):
+              print(f"::error::coverage dropped by {-delta} since previous run")
+              sys.exit(1)
+          # Heartbeat must be from today (UTC): yesterday's file means
+          # today's check never wrote one (e.g. validate failed first).
+          if when.date() != now.date():
+              print(f"::error::bot heartbeat is not from today: {raw}")
+              sys.exit(1)
+          print(f"heartbeat ok: date={raw} coverage={coverage!r} "
+                f"fetched_today={status['fetched_today']} "
+                f"(primary {status['fetched_today_primary']} + "
+                f"secondary {status['fetched_today_secondary']}) "
+                f"failed={status['failed_today']} "
+                f"flagged={status['flagged_today']} "
+                f"pending={status['pending_total']} "
+                f"stale={status['stale_snapshot']}")
           PY
       - name: Commit changes
         # Persist partial progress even when check failed: the runner is
@@ -119,7 +177,8 @@ jobs:
           git config user.email "actions@github.com"
           for p in data/snapshots.json data/changes.json \
                    data/pending-flags.json data/bot-status.json \
-                   data/uncheckable.json data/staleness-report.md \
+                   data/uncheckable.json data/triage-log.json \
+                   data/staleness-report.md \
                    data/reverify-queue.json data/alert-digest.md \
                    README.md site; do
             if [ -e "$p" ]; then git add -- "$p"; fi
