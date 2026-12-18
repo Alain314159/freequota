@@ -1,6 +1,6 @@
 # 📡 FreeQuota
 
-[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-627-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-628-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **Verified free tiers for AI APIs and developer services** — real limits,
 whether a card is required, and when they expire. Every entry is checked
@@ -9,12 +9,12 @@ they can be fetched, flagging pages that changed for human
 re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
-📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 627 services: 464 with a free tier, 163 tracked with no free tier; last verified 2026-12-18)  
-🤖 **Bot coverage:** 609 primary + 17 secondary = 626/627 entries have an automated check. Primary means the
+📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-18)  
+🤖 **Bot coverage:** 609 primary + 17 secondary = 626/628 entries have an automated check. Primary means the
 bot hashes the official pricing/source page; secondary means that page blocks
 the bot, so it hashes a secondary official page instead (`check_url`: docs,
 changelog, status page or official releases) — a weaker signal, counted
-separately. Coverage counts entries with a stored snapshot; on 2026-12-18 the bot actually fetched 612 pages (595 primary + 17 secondary), 15 failed, 170 flagged pending review. The other 1 entries have no automated check yet and are
+separately. Coverage counts entries with a stored snapshot; on 2026-12-18 the bot actually fetched 612 pages (595 primary + 17 secondary), 15 failed, 170 flagged pending review. The other 2 entries have no automated check yet and are
 queued for manual review in the weekly `coverage-review` issue. A flagged
 change means the checked page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed.
@@ -80,6 +80,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Kindroid](https://kindroid.ai) 🚫 no free tier | No ongoing free tier since 2026-10-01: one-time preview of about 50 messages (15 in some regions) and 5 selfies, then read-only | ❔ | unknown | [official](https://kindroid.ai/v2/docs/subscriptions/) |
 | [Meta AI](https://meta.ai) | Free at meta.ai, Meta AI app and WhatsApp/Instagram/Messenger/Facebook; limits being tested on compute-intensive features, cap unpublished | ✅ no | unknown | [official](https://ai.meta.com/meta-ai/assistant/) |
 | [Microsoft Copilot free](https://copilot.cloud.microsoft) | No cost; chat, real-time web answers, Edge page summaries; sign-in adds history, image creation, longer conversations, voice; no published daily number | ✅ no | never | [official](https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365) |
+| [Muse](https://muse.ai) | Free with a weekly usage limit that refreshes (exact free token allowance not published on Meta's official subscription help page); at the limit, upgrade to a paid plan or wait for the refresh | ❔ | unknown | [official](https://www.meta.com/help/subscriptions/1021145227643680/) |
 | [Nomi AI](https://nomi.ai) | Free: about 50 messages/day (up to 400 characters each), 2 selfie/art images/day, no credit card required | ✅ no | never | [official](https://nomi.ai) |
 | [Notion AI](https://www.notion.com) 🚫 no free tier | No free tier: Free/Plus get limited trial AI responses (amount unpublished); then Business/Enterprise required | ✅ no | one-time trial allowance | [official](https://www.notion.com/en-gb/help/complimentary-ai-responses) |
 | [Perplexity free](https://www.perplexity.ai) | Practically unlimited basic searches; 3 Pro Searches/day; 1 Research query/month; no advanced model choice or image generation | ✅ no | never | [official](https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you) |
@@ -146,7 +147,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [OpenCode](https://opencode.ai) | 100% free to use with a set of free models and no account needed; the free model roster rotates and no official quota is published | ✅ no | unknown | [official](https://opencode.ai/docs/console/models) |
 | [OpenHands](https://app.all-hands.dev/) | Free open-source Agent Canvas (MIT) to self-host with your own LLM key, plus a small set of free OpenHands-provided models (DeepSeek V4 Flash variants) when run through OpenHands Cloud | ❔ | unknown | [official](https://docs.openhands.dev/openhands/usage/llms/openhands-llms) |
 | [Poolside](https://www.poolside.ai/models) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://poolside.ai/blog/introducing-laguna-xs-2-1) |
-| [Qodo](https://www.qodo.ai/pricing/) 🚫 no free tier | No permanent free tier; 14-day free trial with unlimited reviews/credits and no credit card required. Qualified open-source projects can apply for free access | ✅ no | unknown | [official](https://www.qodo.ai/pricing/) |
+| [Qodo](https://www.qodo.ai/pricing/) 🚫 no free tier | No permanent free tier; 14-day free trial with unlimited reviews/credits and no credit card required. Qualified open-source projects can apply for free access | ✅ no | trial 14 days | [official](https://www.qodo.ai/pricing/) |
 | [Roomote (formerly Roo Code)](https://roomote.dev/) | Self-hosted Roomote is free and open source (Apache-2.0), model-agnostic/BYOK; you supply infrastructure and model access. Roomote Cloud offers a 7-day free trial for the first workspace with no payment method required | ✅ no | unknown | [official](https://roomote.dev/legal/cloud-terms) |
 | [Sourcegraph Cody](https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans) |
 | [Tabnine](https://www.tabnine.com/contact) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://www.tabnine.com/contact) |
@@ -208,7 +209,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | Service | Free tier | Card? | Expires | Source |
 |---|---|---|---|---|
 | [CopyMonkey](https://copymonkey.ai/pricing) | Free starter access: starter points to try the platform without a credit card; no standing free plan with published limits (now transitioning into Jinnify workspace) | ✅ no | unknown | [official](https://copymonkey.ai/pricing) |
-| [Describely](https://describely.com/pricing) | First 5 products free with no credit card, unlimited generations per product; then pay-as-you-go with no subscription | ✅ no | never | [official](https://describely.ai/pricing) |
+| [Describely](https://describely.com/pricing) 🚫 no free tier | First 5 products free with no credit card, unlimited generations per product; then pay-as-you-go with no subscription | ✅ no | one-time: first 5 products only | [official](https://describely.ai/pricing) |
 | [Hypotenuse AI](https://hypotenuse.ai/pricing) 🚫 no free tier | No free tier: no free plan or self-serve trial on current pricing page; Basic and Ecommerce Enterprise are both custom quote-based and start with a sales demo | ❔ | unknown | [official](https://hypotenuse.ai/pricing) |
 | [Shopify (Sidekick/Magic)](https://www.shopify.com/pricing) | Free Agentic plan ($0/month) for selling in AI channels only, plus 3-day free trial of full plans with no card; Sidekick/Magic AI included on every paid plan at no extra charge, no free full store | ✅ no | never (3-day trial of full plans) | [official](https://www.shopify.com/pricing) |
 | [Squarespace AI](https://www.squarespace.com/pricing) 🚫 no free tier | Trial only: no free plan; every site starts with a 14-day free trial, no card required, publishing requires a paid plan. Paid Basic includes only 10 one-time AI credits | ✅ no | trial 14 days | [official](https://www.squarespace.com/pricing) |
@@ -309,12 +310,12 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Akash Network](https://akash.network/docs/getting-started/) | One-time trial: $1 free credits for 30 days; trial deployments auto-close after 24 hours; top GPUs excluded | ❔ | 30 days | [official](https://akash.network/docs/getting-started/) |
 | [Baseten](https://www.baseten.co/pricing/) | One-time starting credits for new workspaces (amount not stated in current billing docs; blog said $30); no perpetual free plan | ✅ no | unknown | [official](https://docs.baseten.co/organization/billing) |
 | [Daytona](https://www.daytona.io/pricing) | Advertised $200 free compute included, no card for trial; free credits not usable for GPU sandboxes | ✅ no | unknown | [official](https://www.daytona.io/pricing) |
-| [E2B](https://e2b.dev/pricing) | Hobby $0 with one-time $100 usage credit; sessions up to 1 hour, 10 concurrent sandboxes | ✅ no | unknown | [official](https://docs.e2b.dev/billing) |
+| [E2B](https://e2b.dev/pricing) 🚫 no free tier | Hobby $0 with one-time $100 usage credit; sessions up to 1 hour, 10 concurrent sandboxes | ✅ no | one-time $100 credit; workspace blocked once credits run out without a payment method | [official](https://docs.e2b.dev/billing) |
 | [io.net](https://io.net/docs/guides/payment/io-intelligence-payments) | IO Intelligence Standard: free light daily access then pay-as-you-go; daily amount unpublished. No free GPU credits. | ❔ | Daily allowance | [official](https://io.net/docs/guides/payment/io-intelligence-payments) |
 | [Lambda](https://lambda.com/pricing) 🚫 no free tier | No free tier — paid on-demand instances only | ❔ | unknown | [official](https://lambda.com/pricing) |
 | [Ollama Cloud](https://ollama.com/pricing) 🚫 no free tier | No free tier for cloud models — $0 subscription but every cloud request paid per token from purchased credits | ❔ | unknown | [official](https://ollama.com/pricing) |
 | [Prime Intellect](https://www.primeintellect.ai/compute) 🚫 no free tier | No free tier — prepaid wallet, no signup credits found | ❔ | unknown | [official](https://docs.primeintellect.ai/sandboxes/overview) |
-| [RunPod](https://www.runpod.io/pricing) 🚫 no free tier | No free tier — prepaid credits only; start with as little as $10 | ✅ no | unknown | [official](https://docs.runpod.io/accounts-billing/billing) |
+| [RunPod](https://www.runpod.io/pricing) 🚫 no free tier | No free tier — prepaid credits only | ❔ | unknown | [official](https://docs.runpod.io/accounts-billing/billing) |
 | [SaladCloud](https://salad.com/pricing/) 🚫 no free tier | No free tier — official FAQ: no free trial; pay-as-you-go per second | ❔ | unknown | [official](https://salad.com/pricing/) |
 | [TensorDock](https://tensordock.com/) 🚫 no free tier | No free tier — pay-as-you-go from prepaid balance; deposit from $5 | ⚠️ yes | unknown | [official](https://console.tensordock.com/faq) |
 | [Vast.ai](https://vast.ai/launch-your-gpu) 🚫 no free tier | No free tier — official page: no free trial currently; start with $5 credits | ✅ no | unknown | [official](https://vast.ai/launch-your-gpu) |
@@ -323,7 +324,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 
 | Service | Free tier | Card? | Expires | Source |
 |---|---|---|---|---|
-| [CoCounsel (Thomson Reuters)](https://legal.thomsonreuters.com/en/products/cocounsel) 🚫 no free tier | No free tier; demo/quote only (small-firm configurator prices reported, not a public list) | ❔ | unknown | [official](https://legal.thomsonreuters.com/en/products/cocounsel) |
+| [CoCounsel (Thomson Reuters)](https://legal.thomsonreuters.com/en/products/cocounsel) 🚫 no free tier | No free tier; free trial on request, otherwise demo/quote only (small-firm configurator prices reported, not a public list) | ❔ | unknown | [official](https://legal.thomsonreuters.com/en/products/cocounsel) |
 | [DoNotPay](https://donotpay.com/) 🚫 no free tier | No free tier found; subscription reported about $18/month | ❔ | unknown | [official](https://donotpay.com/) |
 | [Harvey](https://www.harvey.ai/) 🚫 no free tier | No free tier; demo/quote only, no published price | ❔ | unknown | [official](https://www.harvey.ai/) |
 | [Lexis+ with Protégé (formerly Lexis+ AI)](https://www.lexisnexis.com/en-us/products/lexis-plus.page) 🚫 no free tier | No free tier; demo/quote only, no public seat price | ❔ | unknown | [official](https://www.lexisnexis.com/en-us/products/lexis-plus.page) |
@@ -337,7 +338,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Ahrefs](https://ahrefs.com/free) | Ahrefs Free: unlimited verified websites, Site Audit 5,000 crawl credits/project/month, Site Explorer up to 1,000 backlinks and 1,000 keywords visible at once for verified sites, Web Analytics up to 1M events/project, AI Content Helper 1 free doc/month | ✅ no | never | [official](https://ahrefs.com/free) |
 | [beehiiv](https://www.beehiiv.com/pricing) | Free (formerly Launch): up to 2,500 subscribers, unlimited sends, website and podcast included, 1 publication/seat | ❔ | never | [official](https://www.beehiiv.com/blog/beehiiv-pricing-2026) |
 | [Buffer](https://buffer.com/pricing) | Free forever: up to 3 channels, 10 scheduled posts/channel at a time, 100 ideas, 1 user, AI Assistant, Insights, community inbox; API access with 5 keys and 1,000 requests/channel/month up to 3,000 | ✅ no | never | [official](https://buffer.com/pricing) |
-| [Clearscope](https://www.clearscope.io/pricing) 🚫 no free tier | No free tier; 'Start for free' trial offered on pricing page (trial length not stated there) | ❔ | unknown | [official](https://www.clearscope.io/pricing) |
+| [Clearscope](https://www.clearscope.io/pricing) 🚫 no free tier | No free tier; 14-day free trial offered on pricing page | ❔ | trial 14 days | [official](https://www.clearscope.io/pricing) |
 | [Frase](https://www.frase.io/pricing) 🚫 no free tier | Trial only: no free plan; 7-day trial of Professional features capped at 5 articles, 50 audit pages, 25 AI prompts and up to 3 seats | ✅ no | trial 7 days | [official](https://www.frase.io/pricing) |
 | [Hootsuite](https://www.hootsuite.com/plans) 🚫 no free tier | Trial only: no free plan (retired in 2023); 14-day trial on self-serve plans, limited to 10-20 posts/day per organization, no bulk scheduling | ❔ | trial 14 days | [official](https://www.hootsuite.com/plans) |
 | [Instantly](https://instantly.ai/blog/instantly-vs-apollo-vs-smartlead-comparison/) 🚫 no free tier | No free tier; 14-day free trial, no credit card required (250 uploaded contacts, 1,000 emails, 100 credits) | ✅ no | trial 14 days | [official](https://instantly.ai/blog/instantly-vs-apollo-vs-smartlead-comparison/) |
@@ -444,7 +445,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Drift (Salesloft)](https://www.drift.com) 🚫 no free tier | No free tier and no public trial or price; sales quote only, product sunsetting with 1mind as successor | ❔ | sunset announced 2026-03 | [official](https://www.salesloft.com/company/newsroom/1-mind-partnership) |
 | [Freshdesk](https://www.freshworks.com/freshdesk/helpdesk-system/) 🚫 no free tier | No permanent free plan: 14-day free trial, then an optional Free Program for 1-2 agents for 6 months (ticketing, knowledge base, pre-built reports) activated from inside the account; after 6 months a paid plan is required | ✅ no | trial 14 days; Free Program 6 months | [official](https://crmsupport.freshworks.com/support/solutions/articles/50000011778-understanding-freshdesk-pricing-plans) |
 | [Intercom Fin](https://www.intercom.com/pricing) 🚫 no free tier | No free tier; 14-day free trial, no card required; Fin priced per outcome on paid plans | ✅ no | trial 14 days | [official](https://www.intercom.com/pricing) |
-| [SiteGPT](https://sitegpt.ai/pricing) 🚫 no free tier | No free tier; 7-day free trial, credit card required | ⚠️ yes | trial 7 days | [official](https://b-cdn.sitegpt.ai/pricing) |
+| [SiteGPT](https://sitegpt.ai/pricing) 🚫 no free tier | No free tier; 7-day free trial, credit card required | ⚠️ yes | trial 7 days | [official](https://sitegpt.ai/pricing) |
 | [Tidio Lyro](https://www.tidio.com/pricing/) | Free forever: 50 human conversations/month, 100 Flows visitors/month, and 50 one-time Lyro AI conversations per project (lifetime, do not renew) | ✅ no | never | [official](https://www.tidio.com/pricing/) |
 | [Voiceflow](https://www.voiceflow.com/pricing) | Free plan with a one-time credit grant that does not renew (amount not stated on public pricing page; Dec 2026 in-app checks reported $1-$5); agencies get a separate no-card trial | ✅ no | one-time credits | [official](https://www.voiceflow.com/pricing) |
 | [Zendesk AI](https://www.zendesk.com/pricing) 🚫 no free tier | No free tier; 14-day free trial | ❔ | trial 14 days | [official](https://www.zendesk.com/pricing) |
@@ -473,7 +474,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [invideo AI](https://invideo.io/pricing/) | Free plan with a limited weekly credit allowance (amount not published), watermarked downloads; editor, edits and exports use no credits | ✅ no | never | [official](https://invideo.io/pricing/) |
 | [Kapwing](https://www.kapwing.com/pricing) | Free: 10 AI credits for the life of the account (about 10 min auto-subtitles), watermarked 720p exports up to 4 minutes, 30 export minutes/month, 5 GB storage, projects kept 3 days | ❔ | never | [official](https://www.kapwing.com/pricing) |
 | [Klap](https://klap.app/pricing) 🚫 no free tier | No free tier: one free try on 1 video with no credit card, preview and edit only; downloading or posting requires a paid plan | ✅ no | unknown | [official](https://klap.app/pricing) |
-| [Lumen5](https://lumen5.com/pricing/) | Free $0/forever: 5 videos/month, max 2-minute videos, 720p, Lumen5 branded outro, 2 AI voiceover minutes | ✅ no | unknown | [official](https://lumen5.com/pricing/) |
+| [Lumen5](https://lumen5.com/pricing/) | Free $0/forever: 5 videos/month, max 2-minute videos, 720p, Lumen5 branded outro, 2 AI voiceover minutes | ✅ no | never | [official](https://lumen5.com/pricing/) |
 | [Opus Clip](https://www.opus.pro/pricing) | Free Forever: 60 credits/month (1 credit = 1 minute of source video), up to 1080p, watermark, no editing, clips exportable for 3 days | ✅ no | never | [official](https://www.opus.pro/pricing) |
 | [Pictory](https://pictory.ai/pricing/) 🚫 no free tier | No free tier; 14-day free trial with 300 credits (up to ~10 min), 3 projects, 720p with branding, then Starter from $25/month billed yearly | ✅ no | trial 14 days | [official](https://pictory.ai/pricing/) |
 | [Rask AI](https://www.rask.ai/pricing) 🚫 no free tier | No free tier: free trial only with 3 minutes of localization, no credit card, voice cloning and built-in editor; no lip-sync on trial | ✅ no | Trial minutes expire 7 days after account creation (per terms summarized in December 2026 reads) | [official](https://www.rask.ai/pricing) |
@@ -523,7 +524,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 
 | Service | Free tier | Card? | Expires | Source |
 |---|---|---|---|---|
-| [Auth0](https://auth0.com/pricing) | Free: up to 25,000 monthly active users; 1 tenant; 3 admins; unlimited social connections; passwordless and passkeys; 5 organizations; 1,000 machine-to-machine authentications; 1-day log retention; 1 custom domain | ✅ no | never | [official](https://auth0.com/pricing) |
+| [Auth0](https://auth0.com/pricing) | Free: up to 25,000 monthly active users; 1 tenant; 3 admins; unlimited social connections; passwordless and passkeys; 5 organizations; 1,000 machine-to-machine authentications; 1-day log retention; 1 custom domain (credit-card verification required for custom domains) | ✅ no | never | [official](https://auth0.com/pricing) |
 | [Clerk](https://clerk.com/pricing) | Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations; custom domain; fixed 7-day session lifetime; 1-day log retention | ✅ no | never | [official](https://clerk.com/pricing) |
 | [Kinde](https://www.kinde.com/pricing/) | Free forever: 10,500 monthly active users, 5 monthly active organizations, MFA, custom domain, 10 feature flags, 1 enterprise SSO connection, unlimited dashboard seats | ✅ no | never | [official](https://www.kinde.com/pricing/) |
 | [Logto Cloud](https://logto.io/pricing) | Free: up to 50,000 MAU, 50K access tokens/month, 3 applications, 1 machine-to-machine app, 3 social connectors, 1 custom domain, 1 webhook, 3-day audit log retention | ✅ no | unknown | [official](https://logto.io/pricing) |
@@ -544,7 +545,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Bitbucket Pipelines](https://www.atlassian.com/software/bitbucket/pricing?tab=) | Free plan (up to 5 users): unlimited public/private repositories, 50 Pipelines build minutes/month, 1 GB Git LFS storage | ❔ | monthly reset | [official](https://www.atlassian.com/software/bitbucket/pricing?tab=) |
 | [CircleCI](https://circleci.com/pricing/) | 30,000 credits/month, up to 5 active users/month, 30x concurrency, Docker/Windows/Linux/Arm/macOS/self-hosted runners; open source up to 400,000 credits/month for Linux/Arm/Docker | ✅ no | never | [official](https://circleci.com/pricing/) |
 | [GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | Standard GitHub-hosted runners free in public repositories and for self-hosted runners; GitHub Free private repos: $12 USD/month included compute usage (about 2,000 standard Linux 2-core minutes), 500 MB artifact storage, 10 GB cache per repository | ✅ no | monthly reset | [official](https://docs.github.com/en/billing/concepts/product-billing/github-actions) |
-| [GitLab CI](https://about.gitlab.com/pricing) | GitLab.com Free: 400 compute minutes/month per top-level group on GitLab-hosted runners; 5 users per private top-level group; 10 GiB storage per project; self-hosted runners unlimited | ⚠️ yes | unknown | [official](https://about.gitlab.com/pricing) |
+| [GitLab CI](https://about.gitlab.com/pricing) | GitLab.com Free: 400 compute minutes/month per top-level group on GitLab-hosted runners (card/debit verification required to use hosted runners on Free; not required with your own runners); 5 users per private top-level group; 10 GiB storage per project; self-hosted runners unlimited | ⚠️ yes | never | [official](https://about.gitlab.com/pricing) |
 
 ## cms
 
@@ -572,7 +573,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Qdrant Cloud](https://qdrant.tech/pricing/) | Free Tier: single node with 0.5 vCPU, 1 GB RAM, 4 GB disk, plus free Cloud Inference on selected Qdrant-hosted models | ❔ | never | [official](https://qdrant.tech/pricing/) |
 | [Redis Cloud](https://redis.io/docs/latest/operate/rc/subscriptions/view-essentials-subscription/essentials-plan-details/) | Free Essentials database: 30 MB, 30 concurrent connections, 100 ops/sec, 5 GB monthly bandwidth, single database | ✅ no | unknown | [official](https://redis.io/docs/latest/operate/rc/subscriptions/view-essentials-subscription/essentials-plan-details/) |
 | [Supabase](https://supabase.com/pricing) | 2 active projects; 500 MB database per project (shared CPU, 500 MB RAM); 50,000 monthly active users; 5 GB egress + 5 GB cached egress; 1 GB file storage; unlimited API requests | ✅ no | never | [official](https://supabase.com/llms-full.txt) |
-| [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/serverless-faqs.md) | Always-free quota for up to 5 Starter instances per organization; each instance: 5 GiB row storage + 5 GiB columnar storage + 50 million Request Units/month | ❔ | unknown | [official](https://docs.pingcap.com/tidbcloud/serverless-faqs.md) |
+| [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/serverless-faqs.md) | Always-free quota for up to 5 Starter instances per organization; each instance: 5 GiB row storage + 5 GiB columnar storage + 50 million Request Units/month | ❔ | never | [official](https://docs.pingcap.com/tidbcloud/serverless-faqs.md) |
 | [Turso](https://turso.tech/pricing) | 100 databases; 5 GB storage; 500 million rows read/month; 10 million rows written/month; 3 GB monthly syncs; 1-day point-in-time restore | ✅ no | never | [official](https://turso.tech/pricing?frequency=monthly) |
 | [Upstash](https://upstash.com/pricing/redis) | Redis Free: 1 database; 250 MB data size; 500K commands/month; 10 GB monthly bandwidth; 10,000 max commands/sec | ✅ no | never | [official](https://upstash.com/pricing/redis) |
 
@@ -625,7 +626,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 
 | Service | Free tier | Card? | Expires | Source |
 |---|---|---|---|---|
-| [ConfigCat](https://configcat.com/blog/top-launchdarkly-alternatives/) | Forever Free: 10 feature flags, 2 environments, 2 products, 5M config JSON downloads/month, 20 GB traffic/month, unlimited seats, 99% uptime SLA | ❔ | never | [official](https://configcat.com/blog/top-launchdarkly-alternatives/) |
+| [ConfigCat](https://configcat.com/blog/top-launchdarkly-alternatives/) | Forever Free: 10 feature flags, 2 environments, 2 products, 5M config JSON downloads/month, 20 GB traffic/month, unlimited seats, 99% uptime SLA | ✅ no | never | [official](https://configcat.com/pricing/) |
 | [Flagsmith](https://www.flagsmith.com/pricing) | 50,000 API requests/mo, 1 team member, 1 project, unlimited feature flags, environments, identities and segments | ❔ | never | [official](https://www.flagsmith.com/pricing) |
 | [GrowthBook](https://www.growthbook.io/pricing) | Cloud Starter: up to 3 users, 1 project, unlimited feature flags, experiments and traffic, 1M managed-warehouse events/mo, 1M CDN requests/mo, 5 GB CDN bandwidth/mo | ✅ no | never | [official](https://www.growthbook.io/pricing) |
 
@@ -734,7 +735,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [StepFun](https://platform.stepfun.ai/docs/en/guides/pricing/details) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://platform.stepfun.ai/docs/en/guides/pricing/details) |
 | [Tencent Cloud TokenHub (Hunyuan)](https://console.cloud.tencent.com/tokenhub/models) 🚫 no free tier | New-user package: 1M free tokens per language model, claimable until 2026-12-31, valid 1 year from claim | ❔ | Free package claimable until 2026-12-31; tokens valid 1 year | [official](https://cloud.tencent.com/document/product/1729/97731) |
 | [Together AI](https://docs.together.ai/docs/administration/billing) 🚫 no free tier | No free trial or standing free tier. First credit purchase minimum $15 per organization before API key creation; prepaid credits do not expire | ⚠️ yes | unknown | [official](https://docs.together.ai/docs/administration/billing) |
-| [Upstage Solar API](https://console.upstage.ai/docs/models/solar-pro-4) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://console.upstage.ai/docs/models/solar-pro-4) |
+| [Upstage Solar API](https://console.upstage.ai/docs/models/solar-pro-4) 🚫 no free tier | No free API tier; free Playground chat with Solar Pro 4, no API key needed | ❔ | unknown | [official](https://console.upstage.ai/docs/models/solar-pro-4) |
 | [Venice AI](https://venice.ai/pricing) | No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits) | ❔ | unknown | [official](https://venice.ai/pricing) |
 | [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/pricing) | $5/month in free credits for free-tier-eligible models (subset of catalogue, rate-limited); monthly free credit stops once credits are purchased | ⚠️ yes | monthly reset | [official](https://vercel.com/docs/ai-gateway/pricing) |
 | [Volcano Engine Ark (Doubao API)](https://www.volcengine.com/docs/82379/1544106) 🚫 no free tier | 500,000 free inference tokens per base model (one-off, opt-in free-tokens mode) | ❔ | unknown | [official](https://www.volcengine.com/docs/82379/1544106) |
@@ -812,7 +813,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 |---|---|---|---|---|
 | [Inngest](https://www.inngest.com/pricing) | 50k executions/month, 500k events ingested/month, 5 concurrent steps, 5 seats, 100k queue depth, 50 realtime connections, 24-hour trace history | ✅ no | unknown | [official](https://www.inngest.com/pricing) |
 | [Svix](https://www.svix.com/pricing/) | Free: up to 50,000 messages/month, 50 messages/second, 7-day payload retention, embeddable webhooks UI, Dispatch/Stream/Ingest | ✅ no | unknown | [official](https://www.svix.com/pricing/) |
-| [Trigger.dev](https://trigger.dev/pricing) | $5 usage credits/month, 20 concurrent runs, 5 team members, 10 schedules, 1-day log retention | ❔ | unknown | [official](https://trigger.dev/pricing) |
+| [Trigger.dev](https://trigger.dev/pricing) | $5 usage credits/month, 20 concurrent runs, 5 team members, 10 schedules, 1-day log retention | ✅ no | never | [official](https://trigger.dev/pricing) |
 
 ## scheduling
 
@@ -877,7 +878,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | Service | Free tier | Card? | Expires | Source |
 |---|---|---|---|---|
 | [Amazon Polly](https://aws.amazon.com/polly/pricing/) | Free tier for the first 12 months: 5M Standard characters/month, 1M Neural characters/month, 500k Long-Form characters/month, 100k Generative characters/month | ❔ | Free tier amounts run for the first 12 months | [official](https://aws.amazon.com/polly/pricing/) |
-| [AssemblyAI](https://www.assemblyai.com/docs/billing-and-pricing) | $50 free credits for new accounts for Pre-recorded STT, Real-time STT, Speech Understanding and Streaming TTS | ✅ no | Credits do not expire | [official](https://www.assemblyai.com/docs/billing-and-pricing) |
+| [AssemblyAI](https://www.assemblyai.com/docs/billing-and-pricing) 🚫 no free tier | $50 free credits for new accounts for Pre-recorded STT, Real-time STT, Speech Understanding and Streaming TTS | ✅ no | Credits do not expire | [official](https://www.assemblyai.com/docs/billing-and-pricing) |
 | [Azure AI Speech](https://azure.microsoft.com/en-us/pricing/details/speech/) | Free (F0): 5 audio hours/month realtime speech-to-text, 0.5 million neural TTS characters/month, 5 audio hours/month speech translation | ❔ | never | [official](https://azure.microsoft.com/en-us/pricing/details/speech/) |
 | [Cartesia](https://www.cartesia.ai/pricing) | 20,000 credits/month for TTS/STT plus $1/month prepaid voice-agent usage (about 33 agent minutes), 2 concurrent TTS requests, 1 phone number | ❔ | never | [official](https://www.cartesia.ai/pricing) |
 | [Deepgram](https://deepgram.com/pricing) | $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go | ✅ no | Free credit does not expire | [official](https://deepgram.com/pricing) |
@@ -894,7 +895,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Soniox](https://soniox.com/soniox-app/pricing) | Soniox App Free: Smart Scribe, Translator and Voice Typing with free credits added every week (amount not published); the API itself has no free tier or signup credits | ❔ | App free credits added weekly | [official](https://soniox.com/soniox-app/pricing) |
 | [Speechmatics](https://www.speechmatics.com) | New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free. | ✅ no | Sign-up bonus credits last 12 months | [official](https://www.speechmatics.com/pricing) |
 | [TurboScribe](https://turboscribe.ai/pricing) | Free: 3 transcripts/day, files up to 30 minutes, 1 upload at a time, lower-priority queue, no credit card required | ✅ no | Daily allowance | [official](https://turboscribe.ai/pricing) |
-| [WellSaid Labs](https://wellsaid.io/pricing) 🚫 no free tier | Free trial: 3 download minutes/month, full Studio access, no commercial rights, no credit card | ✅ no | trial (length unpublished) | [official](https://wellsaid.io/pricing) |
+| [WellSaid Labs](https://wellsaid.io/pricing) 🚫 no free tier | No free plan; every plan is custom-scoped (talk to sales for a quote) and trials are demo-based with your own content | ❔ | unknown | [official](https://wellsaid.io/pricing) |
 
 ## storage
 
@@ -903,7 +904,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Backblaze B2](https://www.backblaze.com/cloud-storage/pricing) | First 10 GB storage always free; free egress up to 3x average monthly storage; Class A/B/C API calls free, first 2,500 Class D calls/day free | ❔ | never | [official](https://www.backblaze.com/cloud-storage/transaction-pricing) |
 | [Cloudflare R2](https://developers.cloudflare.com/r2/pricing) | 10 GB-month Standard storage/month, 1 million Class A operations/month, 10 million Class B operations/month, free egress | ⚠️ yes | monthly reset | [official](https://developers.cloudflare.com/r2/pricing) |
 | [Tigris](https://www.tigrisdata.com/pricing/) | Every month on every account: 5 GB Standard storage, 10,000 Class A (PUT/COPY/POST/LIST) requests, 100,000 Class B (GET and other) requests; egress free | ✅ no | unknown | [official](https://www.tigrisdata.com/pricing/) |
-| [UploadThing](https://uploadthing.com/#pricing) | 2GB App plan: $0/month for 2 GB storage | ❔ | unknown | [official](https://uploadthing.com/) |
+| [UploadThing](https://uploadthing.com/#pricing) | 2GB App plan: $0/month for 2 GB storage | ❔ | never | [official](https://uploadthing.com/) |
 
 ## testing
 
@@ -936,7 +937,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Google Flow](https://support.google.com/flow/answer/16526234) | Free with a Google account, no subscription: 50 Flow credits/day; a Veo 3.1 Lite clip (4, 6 or 8s, 720p) costs 10 credits. Peak-hours restriction: during peak hours, roughly 2 PM to 5 PM UTC, non-subscribers may not be able to generate videos (images and the Flow Agent still work) | ❔ | Daily credits do not roll over | [official](https://support.google.com/flow/answer/16526234) |
 | [Hailuo AI (MiniMax)](https://hailuoai.video) | Trial only: Free plan with 0 monthly credits; new users receive a one-time welcome package of free credits (amount not published in official terms), watermarked downloads. | ✅ no | Welcome credits expire 3 days after being granted | [official](https://hailuoai.video/doc/payment-policy.html) |
 | [Hedra](https://www.hedra.com/play/pricing) 🚫 no free tier | No free tier listed on the official Hedra Play pricing page; after cancellation only limited watermarked generations remain available | ❔ | Monthly Play credits do not roll over; credit-pack balances do not expire | [official](https://www.hedra.com/play/pricing) |
-| [Higgsfield AI](https://higgsfield.ai) | Free $0: limited set of models, no monthly credits included, 1 generation at a time, visible watermark can appear, no commercial use | ❔ | Subscription credits refresh on billing date (monthly) or every 30 days (annual) and do not roll over | [official](https://higgsfield.ai/blog/higgsfield-pricing-explained) |
+| [Higgsfield AI](https://higgsfield.ai) | Free $0: limited set of models, no monthly credits included, 1 generation at a time, visible watermark can appear, no commercial use | ❔ | never | [official](https://higgsfield.ai/blog/higgsfield-pricing-explained) |
 | [Kaiber](https://kaiber.ai) 🚫 no free tier | No free tier: paid $5 trial for 5 days with 500 credits and full access, converting to Creator at $29/mo unless cancelled | ❔ | unknown | [official](https://helpcenter.kaiber.ai/articles/6291249-kaiber-plans-what-you-need-to-know) |
 | [Kling AI](https://kling.ai) | Basic plan $0 free forever with no monthly credits; free credits granted on registration and through monthly logins (amount not published by Kling). | ❔ | never | [official](https://kling.ai/blog/kling-video-3-0-credit-cost-guide) |
 | [LiveKit Cloud](https://livekit.com/pricing) | Build free: 5,000 WebRTC participant-minutes/month, 1,000 agent session minutes/month, 50 GB downstream data, 100 concurrent connections, 5 concurrent agent sessions, $2.50 inference credits | ❔ | never | [official](https://livekit.com/pricing) |

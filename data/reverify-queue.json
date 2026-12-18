@@ -29,19 +29,6 @@
    ]
   },
   {
-   "id": "cocounsel",
-   "name": "CoCounsel (Thomson Reuters)",
-   "verified_at": "2026-12-17",
-   "age_days": 1,
-   "staleness": "fresh",
-   "confidence": 80,
-   "tier": "medium",
-   "source_url": "https://legal.thomsonreuters.com/en/products/cocounsel",
-   "reasons": [
-    "missing:card_required,expires,paid_from"
-   ]
-  },
-  {
    "id": "continue",
    "name": "Continue",
    "verified_at": "2026-12-17",
@@ -214,19 +201,6 @@
    ]
   },
   {
-   "id": "trigger-dev",
-   "name": "Trigger.dev",
-   "verified_at": "2026-12-17",
-   "age_days": 1,
-   "staleness": "fresh",
-   "confidence": 80,
-   "tier": "medium",
-   "source_url": "https://trigger.dev/pricing",
-   "reasons": [
-    "missing:card_required,expires,paid_from"
-   ]
-  },
-  {
    "id": "umami-cloud",
    "name": "Umami Cloud",
    "verified_at": "2026-12-17",
@@ -235,19 +209,6 @@
    "confidence": 80,
    "tier": "medium",
    "source_url": "https://umami.is/pricing",
-   "reasons": [
-    "missing:card_required,expires,paid_from"
-   ]
-  },
-  {
-   "id": "uploadthing",
-   "name": "UploadThing",
-   "verified_at": "2026-12-17",
-   "age_days": 1,
-   "staleness": "fresh",
-   "confidence": 80,
-   "tier": "medium",
-   "source_url": "https://uploadthing.com/",
    "reasons": [
     "missing:card_required,expires,paid_from"
    ]
@@ -504,19 +465,6 @@
    ]
   },
   {
-   "id": "clearscope",
-   "name": "Clearscope",
-   "verified_at": "2026-12-17",
-   "age_days": 1,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://www.clearscope.io/pricing",
-   "reasons": [
-    "missing:card_required,expires"
-   ]
-  },
-  {
    "id": "cline",
    "name": "Cline",
    "verified_at": "2026-12-17",
@@ -528,20 +476,6 @@
    "reasons": [
     "pending-bot-flag",
     "missing:card_required,expires"
-   ]
-  },
-  {
-   "id": "codecov",
-   "name": "Codecov",
-   "verified_at": "2026-12-17",
-   "age_days": 1,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://about.codecov.io/pricing/",
-   "reasons": [
-    "pending-bot-flag",
-    "missing:card_required,paid_from"
    ]
   },
   {
@@ -637,19 +571,6 @@
    ]
   },
   {
-   "id": "doppler",
-   "name": "Doppler",
-   "verified_at": "2026-12-17",
-   "age_days": 1,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://www.doppler.com/pricing",
-   "reasons": [
-    "missing:card_required,paid_from"
-   ]
-  },
-  {
    "id": "drift-salesloft",
    "name": "Drift (Salesloft)",
    "verified_at": "2026-12-17",
@@ -658,6 +579,84 @@
    "confidence": 85,
    "tier": "medium",
    "source_url": "https://www.salesloft.com/company/newsroom/1-mind-partnership",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "eden-ai",
+   "name": "Eden AI",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.edenai.co/",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "erase-bg",
+   "name": "Erase.bg",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.erase.bg/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "facetune",
+   "name": "Facetune",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.facetuneapp.com/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "factory-droid",
+   "name": "Factory (Droid)",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://docs.factory.com/pricing/individuals",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "featherless-ai",
+   "name": "Featherless AI",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://featherless.ai/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "flagsmith",
+   "name": "Flagsmith",
+   "verified_at": "2026-12-17",
+   "age_days": 1,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.flagsmith.com/pricing",
    "reasons": [
     "missing:card_required,paid_from"
    ]

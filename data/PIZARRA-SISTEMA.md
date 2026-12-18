@@ -1,6 +1,6 @@
 
 ## Frente 1 — Data accuracy audit
-- Estado: RECLAMADO / EN CURSO (2026-12-18)
+- Estado: HECHO (2026-12-18) — muestra estratificada 80/627; 9/80 con ≥1 campo confirmado erróneo (estimación ponderada 9,2%), 31/80 con error/incompleto/ausente publicado; 30 entradas corregidas en services.json, validate 0 errores; ver data/AUDIT-DATA-ACCURACY.md; sin deploy
 - Alcance: muestra estratificada aleatoria ~80 de 627 en data/services.json; verificar free_tier, has_free_tier, card_required, expires, paid_from, free_models, benchmark, regions vs source_url oficial.
 - Entrega: data/AUDIT-DATA-ACCURACY.md; corregir solo errores inequívocos en services.json; sin deploy.
 
