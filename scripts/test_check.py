@@ -388,5 +388,178 @@ class BotRegressionRealStillFlags(unittest.TestCase):
                          check.canonical_for_compare(new))
 
 
+class ReflagFlood20261219(unittest.TestCase):
+    """Run 50535632085: flagged_today=234, pending=231, mostly the
+    same formatting diffs re-flagging because stored snapshots could
+    never compare equal to a fresh extraction. Fixtures are the real
+    pending shapes for saner-ai and recall (compact glued JSON-LD,
+    hidden FAQ text, "$48" vs "$ 48", breadcrumb position token)."""
+
+    # Verbatim stored saner-ai JSON-LD line (compact, original order).
+    SANER_OLD_LD = ('{"@context":"https://schema.org","@type":"WebPage",'
+                    '"name":"Pricing","url":"https://www.saner.ai/pricing",'
+                    '"description":"Compare the Free, Standard and Starter '
+                    'plans for Saner.AI. Paid plans start at $8 per month '
+                    'billed yearly."}')
+    SANER_BODY = ("$ 0 /month\nLimited ~100 tasks & notes\n"
+                  "Monthly price $ 12 $ 8 /month\nSave $ 48 billed yearly")
+
+    def test_saner_compact_jsonld_canonical_equal(self):
+        old = "Pricing | Saner.AI\n" + self.SANER_OLD_LD + "\n" + self.SANER_BODY
+        new = check.extract_text(page(
+            '{ "@context": "https://schema.org", "@type": "WebPage", '
+            '"description": "Compare the Free, Standard and Starter '
+            'plans for Saner.AI. Paid plans start at $8 per month '
+            'billed yearly.", "name": "Pricing", '
+            '"url": "https://www.saner.ai/pricing" }',
+            body="Pricing | Saner.AI"))
+        new += "\n" + self.SANER_BODY
+        self.assertEqual(check.canonical_for_compare(old),
+                         check.canonical_for_compare(new))
+
+    def test_saner_hidden_faq_migration_not_vetoed_by_dollar_spacing(self):
+        # Pre-v2 snapshot kept hidden FAQ text ("saves you $48");
+        # fresh extraction drops it and shows "Save $ 48" visibly.
+        # Same amount, different spacing: migration must absorb it.
+        old = (self.SANER_OLD_LD + "\n" + self.SANER_BODY + "\n"
+               "Saner.AI has three plans. Free costs $0. Starter is $8 "
+               "a month and Standard is $16 a month, both billed yearly. "
+               "Paid month to month, Starter is $12 and Standard is "
+               "$20, so yearly billing saves you $48 a year on either "
+               "plan. You can start on Free without a credit card.")
+        new = (check.clean_jsonld(self.SANER_OLD_LD) + "\n"
+               + self.SANER_BODY + "\nMonthly price $ 20 $ 16 /month\n"
+               "Save $ 48 billed yearly")
+        self.assertTrue(check.extractor_migration_unchanged(old, new))
+
+    def test_saner_price_change_still_flags(self):
+        old = self.SANER_OLD_LD + "\n" + self.SANER_BODY
+        new = old.replace("$8 per month", "$9 per month") \
+                 .replace("$ 12 $ 8 /month", "$ 12 $ 9 /month")
+        self.assertNotEqual(check.canonical_for_compare(old),
+                            check.canonical_for_compare(new))
+        self.assertFalse(check.extractor_migration_unchanged(old, new))
+
+    # Real recall shape: every JSON-LD block glued onto one compact
+    # line in the stored snapshot (Organization with volatile logo,
+    # FAQPage with prices, BreadcrumbList with position before name);
+    # fresh extraction emits each block spaced, sorted, one per line.
+    RECALL_OLD = (
+        "Recall Pricing | Free, Plus from $10, Max from $38\n"
+        '{"@context":"https://schema.org","@type":"Organization",'
+        '"@id":"https://www.recall.it/#organization","name":"Recall",'
+        '"url":"https://www.recall.it",'
+        '"logo":"https://www.recall.it/icon.svg",'
+        '"address":{"@type":"PostalAddress","addressLocality":"Amsterdam",'
+        '"addressCountry":"NL"}}'
+        '{"@context":"https://schema.org","@type":"FAQPage",'
+        '"description":"Free: 10 AI summaries a month. Plus from '
+        '$10/month. Max from $38/month."}'
+        '{"@context":"https://schema.org","@type":"BreadcrumbList",'
+        '"itemListElement":[{"@type":"ListItem","position":1,'
+        '"name":"Home","item":"https://www.recall.it/"},'
+        '{"@type":"ListItem","position":2,"name":"Pricing",'
+        '"item":"https://www.recall.it/pricing"}]}\n'
+        "Free\n10 AI summaries per month\nPlus\n$ 10\nper month")
+
+    def recall_new(self, plus_price=10):
+        blocks = [
+            '{"@context": "https://schema.org", '
+            '"@id": "https://www.recall.it/#organization", '
+            '"@type": "Organization", "address": {"@type": '
+            '"PostalAddress", "addressCountry": "NL", '
+            '"addressLocality": "Amsterdam"}, "name": "Recall", '
+            '"url": "https://www.recall.it"}',
+            '{"@context": "https://schema.org", "@type": "FAQPage", '
+            '"description": "Free: 10 AI summaries a month. Plus from '
+            f'${plus_price}/month. Max from $38/month."}}',
+            '{"@context": "https://schema.org", '
+            '"@type": "BreadcrumbList", "itemListElement": '
+            '[{"@type": "ListItem", "item": "https://www.recall.it/", '
+            '"name": "Home", "position": 1}, {"@type": "ListItem", '
+            '"item": "https://www.recall.it/pricing", '
+            '"name": "Pricing", "position": 2}]}',
+        ]
+        return ("Recall Pricing | Free, Plus from $10, Max from $38\n"
+                + "\n".join(blocks)
+                + "\nFree\n10 AI summaries per month\nPlus\n$ 10\nper month")
+
+    def test_recall_glued_jsonld_canonical_equal(self):
+        self.assertEqual(check.canonical_for_compare(self.RECALL_OLD),
+                         check.canonical_for_compare(self.recall_new()))
+        self.assertTrue(check.extractor_migration_unchanged(
+            self.RECALL_OLD, self.recall_new()))
+
+    def test_recall_price_change_in_glued_jsonld_still_flags(self):
+        new = self.recall_new(plus_price=12)
+        self.assertNotEqual(check.canonical_for_compare(self.RECALL_OLD),
+                            check.canonical_for_compare(new))
+        self.assertFalse(check.extractor_migration_unchanged(
+            self.RECALL_OLD, new))
+
+    def test_embedded_and_trailing_jsonld(self):
+        # Title-prefixed JSON (cohere shape) and JSON with trailing
+        # visible text (modal shape) vs canonical separate lines.
+        old = ('Different Types of API Keys | Cohere '
+               '{"@context":"https://schema.org","@type":"BreadcrumbList",'
+               '"name":"Pricing"}\nFree plan 100 requests')
+        new = ('Different Types of API Keys | Cohere\n'
+               '{"@context": "https://schema.org", '
+               '"@type": "BreadcrumbList", "name": "Pricing"}\n'
+               'Free plan 100 requests')
+        self.assertEqual(check.canonical_for_compare(old),
+                         check.canonical_for_compare(new))
+        old2 = ('{"@context":"https://schema.org","@type":"Organization",'
+                '"name":"Modal"} Pricing: Pay per second | Modal\n'
+                'Free plan $30 included')
+        new2 = ('{"@context": "https://schema.org", '
+                '"@type": "Organization", "name": "Modal"}\n'
+                'Pricing: Pay per second | Modal\nFree plan $30 included')
+        self.assertEqual(check.canonical_for_compare(old2),
+                         check.canonical_for_compare(new2))
+
+    def test_copyright_line_absent_in_old_snapshot_no_flag(self):
+        # Pre-v3 extraction dropped copyright lines whole; v3 keeps
+        # the remainder. Canonical comparison must absorb that, but
+        # a price sharing the legal line must still flag.
+        old = "Free plan: 100 requests per month\nPro $12/month"
+        new = old + "\n© Svc Inc. All rights reserved."
+        self.assertEqual(check.canonical_for_compare(old),
+                         check.canonical_for_compare(new))
+        priced = old + "\n© Svc Inc. Pro $14/month"
+        self.assertNotEqual(check.canonical_for_compare(old),
+                            check.canonical_for_compare(priced))
+
+    def test_legal_line_year_range_and_limited_company(self):
+        # Real litmaps flag: year range after the company name and
+        # "Limited" must not veto the pure-legal drop.
+        old = "Free plan: 100 requests per month\nPro $12/month"
+        new = old + "\nCopyright © Litmap Limited. 2016-2026. " \
+                    "All rights reserved."
+        self.assertEqual(check.canonical_for_compare(old),
+                         check.canonical_for_compare(new))
+
+    def test_embedded_jsonld_spaced_brace(self):
+        # Real framer shape: title + '{ "@context": ...' on one line.
+        old = ('Framer: Pricing { "@context": "https://schema.org", '
+               '"@type": "Organization", "url": "https://www.framer.com" }\n'
+               'Free plan 100 requests')
+        new = ('Framer: Pricing\n'
+               '{"@context": "https://schema.org", '
+               '"@type": "Organization", "url": "https://www.framer.com"}\n'
+               'Free plan 100 requests')
+        self.assertEqual(check.canonical_for_compare(old),
+                         check.canonical_for_compare(new))
+
+    def test_truncation_at_line_boundary(self):
+        html = "<body>" + "".join(
+            f"<p>Free plan line {i} with 100 requests per month and "
+            f"plenty of descriptive pricing text to fill space</p>"
+            for i in range(2000)) + "</body>"
+        text = check.extract_text(html)
+        self.assertLessEqual(len(text), check.MAX_TEXT_CHARS)
+        self.assertTrue(text.splitlines()[-1].endswith("fill space"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

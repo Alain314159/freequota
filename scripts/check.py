@@ -93,7 +93,12 @@ VOLATILE_JSON_KEYS = {
     "datemodified", "datepublished", "image", "logo", "thumbnailurl",
 }
 PENDING_MAX_AGE_DAYS = 30
-EXTRACTOR_VERSION = 2
+# v3: copyright lines kept (only the year is noise), plain-counter and
+# menu-order normalization, and JSON-LD sequence canonicalisation.
+# The bump matters: snapshots stored by older extractors get the
+# one-time extractor_migration_unchanged pass instead of flagging
+# every formatting-only difference the new extractor produces.
+EXTRACTOR_VERSION = 3
 BLOCK_TAGS = {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6",
               "td", "th", "section", "article", "br", "dt", "dd", "figcaption"}
 
@@ -183,25 +188,93 @@ _VOLATILE_RE = re.compile(
     r')"\s*:\s*(?:"[^"]*"|[\d.]+|true|false|null)\s*,?', re.I)
 
 
+_JSON_DECODER = json.JSONDecoder()
+
+
+def _split_json_values(s: str):
+    """Parse s as a sequence of JSON values plus trailing text.
+
+    Pre-v2 snapshots glued every JSON-LD block (and sometimes the
+    page title / following visible text) onto ONE line:
+    ``{...Organization...}{...FAQPage...}`` or ``Title {...}``.
+    json.loads() rejects that ("Extra data"), so the old code fell
+    back to regex stripping and the compact, original-key-order text
+    never compared equal to the canonical spaced/sorted extraction
+    -- the 2026-12-19 re-flag flood (234 flags, 231 pending).
+    Returns (values, trailing) or None if no JSON value parses.
+    """
+    values, idx, n = [], 0, len(s)
+    while idx < n:
+        while idx < n and s[idx] in " \t":
+            idx += 1
+        if idx >= n or s[idx] not in "{[":
+            break
+        try:
+            value, end = _JSON_DECODER.raw_decode(s, idx)
+        except ValueError:
+            break
+        if not isinstance(value, (dict, list)):
+            break
+        values.append(value)
+        idx = end
+    if not values:
+        return None
+    return values, s[idx:].strip()
+
+
+def _canonical_json_lines(values) -> list:
+    return [json.dumps(strip_volatile(v), sort_keys=True,
+                       ensure_ascii=False) for v in values]
+
+
 def strip_volatile_text(text: str) -> str:
     """Remove volatile JSON keys from stored/extracted text.
 
-    Lines that parse as JSON are cleaned structurally and re-emitted
-    canonically (so key order/spacing cannot flag); other lines get a
-    targeted regex removal. Used both at extraction time and to compare
-    pre-fix snapshots against new hashes (migration: no flag flood).
+    Lines that parse as JSON -- including a glued sequence of JSON
+    values, JSON after a title prefix, and JSON with trailing
+    visible text -- are cleaned structurally and re-emitted
+    canonically, one value per line (so key order/spacing/gluing
+    cannot flag); other lines get a targeted regex removal. Used
+    both at extraction time and to compare pre-fix snapshots
+    against new hashes (migration: no flag flood).
     """
     out = []
     for line in (text or "").splitlines():
         stripped = line.strip()
         if stripped[:1] in "{[":
-            try:
-                cleaned = strip_volatile(json.loads(stripped))
-                out.append(json.dumps(cleaned, sort_keys=True,
-                                      ensure_ascii=False))
+            split = _split_json_values(stripped)
+            if split:
+                values, trailing = split
+                out.extend(_canonical_json_lines(values))
+                if trailing:
+                    out.append(_VOLATILE_RE.sub("", trailing))
                 continue
-            except (ValueError, TypeError):
-                pass
+        else:
+            # Embedded JSON-LD: "Page Title {\"@context\":...}".
+            # Only accept a strict-JSON span that looks like
+            # structured data, never a brace snippet in prose/code.
+            done = False
+            for match in re.finditer(r'\{\s*"|\[\s*\{', stripped):
+                start = match.start()
+                if start == 0:
+                    continue
+                split = _split_json_values(stripped[start:])
+                if not split:
+                    continue
+                values, trailing = split
+                span = stripped[start:start + 400]
+                if "@context" in span or "@type" in span \
+                        or len(stripped) - start >= 200:
+                    prefix = stripped[:start].strip(" |·-")
+                    if prefix:
+                        out.append(prefix)
+                    out.extend(_canonical_json_lines(values))
+                    if trailing:
+                        out.append(_VOLATILE_RE.sub("", trailing))
+                    done = True
+                    break
+            if done:
+                continue
         out.append(_VOLATILE_RE.sub("", line))
     return "\n".join(out)
 
@@ -265,40 +338,90 @@ def _sort_menu_runs(lines: list) -> list:
     return out
 
 
+def _is_pure_legal(line: str) -> bool:
+    """Copyright/legal boilerplate with no pricing content.
+
+    Pre-v3 extraction dropped these lines whole; v3 keeps the
+    remainder after the year. Canonical comparison drops them on
+    BOTH sides so old snapshots (line absent) compare equal to a
+    fresh extraction (line present) instead of re-flagging. A legal
+    line carrying a price/limit/digit is kept: it must never mask
+    a real change sharing the line.
+    """
+    lowered = line.lower()
+    if not (lowered.startswith(("©", "(c)", "copyright"))
+            or "all rights reserved" in lowered):
+        return False
+    # Years/year-ranges are legal noise wherever they sit on the
+    # line ("Copyright © Litmap Limited. 2016-2026. ..."); any
+    # other digit, a currency amount, or price/limit language
+    # (word-bounded: a company called "... Limited" is not a
+    # limit) keeps the line.
+    without_years = re.sub(r"\b\d{4}(?:\s*[-–—]\s*\d{4})?\b", "", line)
+    return not (any(ch.isdigit() for ch in without_years)
+                or re.search(r"[$€£]", line)
+                or LIMIT_VETO.search(line))
+
+
 def canonical_for_compare(text: str) -> str:
-    # Same per-line normalization as extraction, so a snapshot stored
-    # before counter/menu/copyright normalization compares equal to a
-    # fresh extraction instead of flag-flooding. NOISE_LINE menu words
-    # are kept here (dropping them would equate different diffs);
-    # only bare legal lines, which extraction also drops, are removed.
+    # Mirror extraction's per-line drops/normalization exactly, so a
+    # snapshot stored before counter/menu/copyright normalization
+    # compares equal to a fresh extraction instead of flag-flooding:
+    # NOISE_LINE labels and <2-char lines are dropped by extraction
+    # (keeping them here only manufactures diffs vs stored text),
+    # consecutive duplicates are deduped, and pure legal lines are
+    # dropped (see _is_pure_legal).
     lines = []
     for raw in strip_volatile_text(text or "").splitlines():
+        if NOISE_LINE.match(raw.strip()):
+            continue
         line = _clean_line(raw.strip())
-        if line and not _is_bare_legal(line):
+        if len(line) >= 2 and not _is_bare_legal(line) \
+                and not _is_pure_legal(line):
             lines.append(line.lower())
-    return "\n".join(_sort_menu_runs(lines))
+    dedup = [l for i, l in enumerate(lines)
+             if i == 0 or l != lines[i - 1]]
+    return "\n".join(_sort_menu_runs(dedup))
 
 
 def _norm_tokens(text):
     # Alphanumeric/currency tokens only: JSON punctuation and spacing
-    # (compact v1 JSON-LD vs canonical v2) must not count as change.
-    return set(re.findall(r"[$€£]?[a-z0-9][a-z0-9.,/%-]*",
-                          strip_volatile_text(text or "").lower()))
+    # (compact v1 JSON-LD vs canonical spaced) must not count as
+    # change. Formatting variants of the same amount must tokenise
+    # identically or the migration veto fires on pure reformatting
+    # (real cases: hidden FAQ "$48" vs visible "$ 48" on saner-ai;
+    # breadcrumb '"position":2,' -> token "2," vs sorted
+    # '"position": 2}' -> token "2" on recall).
+    cleaned = "\n".join(
+        _clean_line(l) for l in strip_volatile_text(text or "").splitlines())
+    cleaned = re.sub(r"([$€£])\s+(?=\d)", r"\1", cleaned.lower())
+    cleaned = re.sub(r"(?<=\d),(?=\d)", "", cleaned)  # 1,000 == 1000
+    tokens = set()
+    for tok in re.findall(r"[$€£]?[a-z0-9][a-z0-9.,/%-]*", cleaned):
+        tok = tok.rstrip(".,/%-")
+        # 12.00 == 12, 12.50 == 12.5 (amount formatting, not a change)
+        tok = re.sub(r"(\d)\.0+$", r"\1", tok)
+        tok = re.sub(r"(\.\d*?)0+$", r"\1", tok)
+        if tok:
+            tokens.add(tok)
+    return tokens
 
 
 def extractor_migration_unchanged(old_text: str, new_text: str) -> bool:
     """One-time migration across extractor versions.
 
-    Extractor v2 excludes hidden/template content and canonicalises
-    JSON-LD, so its text legitimately differs from v1 snapshots on
-    most pages (a naive hash compare flagged 407/627 in CI). Treat a
-    v1->v2 pair as unchanged only when the new text is essentially a
-    subset of the old (containment >=85% of new tokens) AND no
-    pricing-context token changed: any digit-bearing or pricing-word
-    token appearing/disappearing on a pricing-hint line vetoes the
-    migration and the page flags normally. This can only ever apply
-    once per entry, because the upgraded snapshot records
-    extractor_version=2.
+    Newer extractors exclude hidden/template content, canonicalise
+    JSON-LD, keep copyright remainders and strip counters, so their
+    text legitimately differs from older snapshots on most pages
+    (a naive hash compare flagged 407/627 in CI; the v3 formatting
+    changes re-flagged 234). Treat an old->new pair as unchanged
+    only when the new text is essentially a subset of the old
+    (containment >=85% of new tokens) AND no pricing-context token
+    changed: any digit-bearing token appearing on a pricing-hint
+    line, or a currency amount disappearing from one, vetoes the
+    migration and the page flags normally. This can only ever
+    apply once per entry, because the upgraded snapshot records
+    the current extractor_version.
     """
     if not old_text or not new_text:
         return False
@@ -328,11 +451,15 @@ def extractor_migration_unchanged(old_text: str, new_text: str) -> bool:
 
 
 def clean_jsonld(raw: str) -> str:
-    try:
-        return json.dumps(strip_volatile(json.loads(raw)),
-                          sort_keys=True, ensure_ascii=False)
-    except (ValueError, TypeError):
-        return _VOLATILE_RE.sub("", re.sub(r"\s+", " ", raw)).strip()
+    split = _split_json_values((raw or "").strip())
+    if split:
+        values, trailing = split
+        lines = _canonical_json_lines(values)
+        if trailing:
+            lines.append(_VOLATILE_RE.sub(
+                "", re.sub(r"\s+", " ", trailing)).strip())
+        return "\n".join(l for l in lines if l)
+    return _VOLATILE_RE.sub("", re.sub(r"\s+", " ", raw)).strip()
 
 
 class TextExtractor(HTMLParser):
@@ -407,7 +534,16 @@ def normalize_lines(raw: str) -> str:
     # drop consecutive duplicates (menus/A-B repeats), then make
     # menu-label order irrelevant (see _sort_menu_runs for the veto)
     dedup = [l for i, l in enumerate(out) if i == 0 or l != out[i - 1]]
-    return "\n".join(_sort_menu_runs(dedup))[:MAX_TEXT_CHARS]
+    text = "\n".join(_sort_menu_runs(dedup))
+    if len(text) > MAX_TEXT_CHARS:
+        # Truncate at a line boundary: a cap cutting a JSON-LD line
+        # mid-string stores unparseable text that can never compare
+        # canonically equal again (perpetual re-flag). A single line
+        # longer than the cap is kept truncated (dropping it would
+        # empty the page); its hash is at least deterministic.
+        cut = text[:MAX_TEXT_CHARS]
+        text = cut.rsplit("\n", 1)[0] if "\n" in cut else cut
+    return text
 
 
 def extract_text(html: str) -> str:
@@ -843,7 +979,16 @@ def main(argv=None) -> int:
                   f"removed from uncheckable")
         # Migration: legacy hashes, and pre-volatile-strip snapshots,
         # compare canonically so format upgrades never flag-flood.
-        unchanged = old_hash in (digest, legacy) or (
+        # Hash-only legacy snapshots (38 stored 2026-12-17 with a hash
+        # but no text) can never compare or produce a reviewable
+        # diff: flagging them holds the snapshot forever and
+        # re-flags every run. Re-baseline them like a target switch
+        # (pending flags for them auto-resolve below).
+        hash_only = bool(old_hash) and not (old.get("text") or "").strip()
+        if hash_only and old_hash not in (digest, legacy):
+            print(f"  = {sid}: hash-only legacy snapshot (no stored "
+                  f"text to diff), snapshot re-baselined (no flag)")
+        unchanged = hash_only or old_hash in (digest, legacy) or (
             comparable and bool(old.get("text"))
             and canonical_for_compare(old["text"]) == canonical_for_compare(text)) or (
             comparable and old.get("extractor_version") != EXTRACTOR_VERSION
@@ -893,6 +1038,12 @@ def main(argv=None) -> int:
             print(f"  = {sid}: check target switched "
                   f"{old_kind} -> {check_kind} ({old_checked_url} -> "
                   f"{checked_url}), snapshot re-baselined (no flag)")
+            if hash_only:
+                before = len(pending)
+                pending = [p for p in pending
+                           if not (isinstance(p, dict)
+                                   and p.get("service_id") == sid)]
+                auto_resolved += before - len(pending)
         elif not unchanged and not args.baseline:
             changed += 1
             entry = {
@@ -925,8 +1076,9 @@ def main(argv=None) -> int:
             continue
         else:
             ok += 1
-            if comparable and unchanged:
-                # Page reverted to the snapshot: stale flags auto-resolve.
+            if unchanged and (comparable or hash_only):
+                # Page reverted to the snapshot (or hash-only legacy
+                # snapshot re-baselined): stale flags auto-resolve.
                 before = len(pending)
                 pending = [p for p in pending
                            if not (isinstance(p, dict)
