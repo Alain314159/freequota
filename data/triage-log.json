@@ -873,5 +873,16 @@
     "check_kind": "primary",
     "reason": "Diff was nav/section ordering (Image/Video/Embedding/Speech). Free-model roster still present; Go price not in excerpt but no diff evidence of change.",
     "new_hash": "4e94795c69187ead8d706f5b7751d4c639dbd2e6e196c3c48a18bdbead84ee10"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "auto-dismissed-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-19",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 24,
+    "new_hash": "e0570b453bfd9dcce30192521b9889313aab5384395978faf2cc454243d88262"
   }
 ]

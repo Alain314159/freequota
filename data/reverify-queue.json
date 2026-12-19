@@ -107,20 +107,6 @@
    ]
   },
   {
-   "id": "lex",
-   "name": "Lex",
-   "verified_at": "2026-12-17",
-   "age_days": 2,
-   "staleness": "fresh",
-   "confidence": 80,
-   "tier": "medium",
-   "source_url": "https://www.aiignitions.com/lex-page-review",
-   "reasons": [
-    "pending-bot-flag",
-    "missing:card_required,expires,paid_from"
-   ]
-  },
-  {
    "id": "lexis-plus-ai",
    "name": "Lexis+ with Protégé (formerly Lexis+ AI)",
    "verified_at": "2026-12-17",
@@ -195,6 +181,7 @@
    "tier": "medium",
    "source_url": "https://theproofdesk.com/tome-app-review",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -312,20 +299,6 @@
    "tier": "medium",
    "source_url": "https://www.aragon.ai/pricing",
    "reasons": [
-    "missing:card_required,expires"
-   ]
-  },
-  {
-   "id": "aws-bedrock",
-   "name": "Amazon Bedrock",
-   "verified_at": "2026-12-17",
-   "age_days": 2,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://aws.amazon.com/bedrock/pricing",
-   "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -448,20 +421,6 @@
    ]
   },
   {
-   "id": "cline",
-   "name": "Cline",
-   "verified_at": "2026-12-17",
-   "age_days": 2,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://docs.cline.bot/getting-started/free-models",
-   "reasons": [
-    "pending-bot-flag",
-    "missing:card_required,expires"
-   ]
-  },
-  {
    "id": "coze",
    "name": "Coze",
    "verified_at": "2026-12-17",
@@ -485,20 +444,6 @@
    "source_url": "https://crewai.com/pricing",
    "reasons": [
     "missing:card_required,notes"
-   ]
-  },
-  {
-   "id": "daily",
-   "name": "Daily",
-   "verified_at": "2026-12-17",
-   "age_days": 2,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://www.daily.co/pricing/video-sdk/",
-   "reasons": [
-    "pending-bot-flag",
-    "missing:card_required,paid_from"
    ]
   },
   {
@@ -589,6 +534,7 @@
    "tier": "medium",
    "source_url": "https://www.erase.bg/pricing",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -653,6 +599,58 @@
    "confidence": 85,
    "tier": "medium",
    "source_url": "https://github.com/FlowiseAI/Flowise",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "getimg-ai",
+   "name": "getimg.ai",
+   "verified_at": "2026-12-17",
+   "age_days": 2,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://getimg.ai/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "github-models",
+   "name": "GitHub Models",
+   "verified_at": "2026-12-17",
+   "age_days": 2,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://docs.github.com/en/github-models",
+   "reasons": [
+    "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "goose",
+   "name": "Goose",
+   "verified_at": "2026-12-17",
+   "age_days": 2,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://goose-docs.ai/docs/getting-started/providers/",
+   "reasons": [
+    "missing:expires,paid_from"
+   ]
+  },
+  {
+   "id": "greptile",
+   "name": "Greptile",
+   "verified_at": "2026-12-17",
+   "age_days": 2,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.greptile.com/pricing",
    "reasons": [
     "missing:card_required,expires"
    ]

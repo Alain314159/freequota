@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-19T21:53:22.408375+00:00",
+  "model": "gemini-2.5-flash",
+  "shadow_mode": true,
+  "note": "Labels only: never discards flags or edits data.",
+  "labels": [
+    {
+      "service_id": "tome",
+      "ai_label": "probable-real",
+      "reason": "Mentions changes to free tier limits and pricing.",
+      "priority": 56
+    },
+    {
+      "service_id": "squarespace-ai",
+      "ai_label": "probable-real",
+      "reason": "Added annual billing and trial options with discount.",
+      "priority": 42
+    },
+    {
+      "service_id": "volcengine-ark-doubao",
+      "ai_label": "probable-real",
+      "reason": "Contains updated token pricing formulas and rates.",
+      "priority": 40
+    },
+    {
+      "service_id": "erase-bg",
+      "ai_label": "probable-real",
+      "reason": "Prices and credit costs decreased across plans.",
+      "priority": 30
+    },
+    {
+      "service_id": "recall",
+      "ai_label": "probable-real",
+      "reason": "The Max plan was completely removed.",
+      "priority": 30
+    },
+    {
+      "service_id": "google-stitch",
+      "ai_label": "probable-real",
+      "reason": "Counter-shaped limit changed from 171 to 172.",
+      "priority": 12
+    },
+    {
+      "service_id": "mailchimp",
+      "ai_label": "probable-real",
+      "reason": "Pricing changed from $20/month to 0/month.",
+      "priority": 12
+    },
+    {
+      "service_id": "grammarly-app",
+      "ai_label": "probable-real",
+      "reason": "New pricing offer added: try pro for $0 today.",
+      "priority": 6
+    },
+    {
+      "service_id": "chegg",
+      "ai_label": "uncertain",
+      "reason": "Diff consists of unreadable binary or garbage text.",
+      "priority": 30
+    },
+    {
+      "service_id": "openart",
+      "ai_label": "uncertain",
+      "reason": "no exact diff; not sent to AI",
+      "priority": 30
+    },
+    {
+      "service_id": "pinecone",
+      "ai_label": "uncertain",
+      "reason": "no exact diff; not sent to AI",
+      "priority": 30
+    },
+    {
+      "service_id": "tencent-tokenhub-hunyuan",
+      "ai_label": "uncertain",
+      "reason": "Binary or unreadable diff, insufficient evidence.",
+      "priority": 30
+    },
+    {
+      "service_id": "topaz-photo",
+      "ai_label": "uncertain",
+      "reason": "no exact diff; not sent to AI",
+      "priority": 30
+    },
+    {
+      "service_id": "magnific",
+      "ai_label": "uncertain",
+      "reason": "no exact diff; not sent to AI",
+      "priority": 0
+    },
+    {
+      "service_id": "fal-ai",
+      "ai_label": "probable-noise",
+      "reason": "Only reading time and article title changes.",
+      "priority": 42
+    },
+    {
+      "service_id": "deepinfra",
+      "ai_label": "probable-noise",
+      "reason": "Swapped model discount dates and model lists.",
+      "priority": 30
+    },
+    {
+      "service_id": "interior-ai",
+      "ai_label": "probable-noise",
+      "reason": "Only seconds range and image file paths changed.",
+      "priority": 30
+    },
+    {
+      "service_id": "openrouter-free",
+      "ai_label": "probable-noise",
+      "reason": "Only volatile token usage counters updated.",
+      "priority": 30
+    },
+    {
+      "service_id": "faceapp",
+      "ai_label": "probable-noise",
+      "reason": "Only volatile ratings, reviews, and schema formatting changed.",
+      "priority": 18
+    },
+    {
+      "service_id": "kling-ai",
+      "ai_label": "probable-noise",
+      "reason": "Only promotional text, blog posts, and features changed.",
+      "priority": 12
+    },
+    {
+      "service_id": "memrise",
+      "ai_label": "probable-noise",
+      "reason": "Only review helpful counters and recommendations changed.",
+      "priority": 12
+    },
+    {
+      "service_id": "bing-image-creator",
+      "ai_label": "probable-noise",
+      "reason": "Only minor UI text addition without pricing impact.",
+      "priority": 0
+    },
+    {
+      "service_id": "intercom-fin",
+      "ai_label": "probable-noise",
+      "reason": "Call to action text changed, pricing and discount unchanged.",
+      "priority": 0
+    },
+    {
+      "service_id": "semantic-scholar",
+      "ai_label": "probable-noise",
+      "reason": "Unrelated keyword and name reordering.",
+      "priority": 0
+    }
+  ]
+}
