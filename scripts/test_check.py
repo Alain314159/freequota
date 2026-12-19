@@ -63,8 +63,163 @@ class TokenDiff(unittest.TestCase):
         old = '{"a":"' + "x " * 500 + '","price":10}'
         new = '{"a":"' + "x " * 500 + '","price":20}'
         diff = check.diff_snippet(old, new)
-        self.assertIn('"price":20}', diff)
+        # Canonical JSON-LD spacing; the changed price is literal.
+        self.assertIn('"price": 20}', diff)
+        self.assertIn('"price": 10}', diff)
         self.assertLessEqual(len(diff), 2000)
+
+
+class ExactDiff(unittest.TestCase):
+    """Stored-diff regression: the old page-order token windows
+    spent the 2,000-char budget on whatever diverged first, so a
+    real price/limit change could be truncated out of the stored
+    diff entirely (both AI backtests then labelled it noise).
+    The exact diff is canonical, price/limit-first, and marks any
+    omission as truncated."""
+
+    def test_price_change_literal_despite_insertion_at_top(self):
+        # Insertion at the beginning used to shift every window and
+        # push the price change past the truncation point.
+        filler = [f"Widget feature description number {i} "
+                  f"with plenty of marketing words" for i in range(80)]
+        old = "\n".join(filler + ["Pro plan $12/month",
+                                  "Free plan 100 requests per month"])
+        inserted = [f"Seasonal promo announcement {i} "
+                    f"with plenty of marketing words" for i in range(80)]
+        new = "\n".join(inserted + filler + ["Pro plan $14/month",
+                                             "Free plan 100 requests "
+                                             "per month"])
+        diff, truncated = check.exact_diff(old, new)
+        self.assertIn("- pro plan $12/month", diff)
+        self.assertIn("+ pro plan $14/month", diff)
+        # Price unit first, before the inserted banner lines.
+        self.assertLess(diff.index("$14/month"),
+                        diff.index("seasonal promo"))
+        self.assertLessEqual(len(diff), 2000)
+        # Omitted banner lines are marked, never silently dropped.
+        self.assertTrue(truncated)
+        self.assertIn("more changes truncated", diff)
+
+    def test_limit_change_literal_after_many_changes(self):
+        old_lines = [f"Changelog entry {i} describing a widget "
+                     f"improvement in detail" for i in range(60)]
+        new_lines = [f"Changelog entry {i} describing a gadget "
+                     f"improvement in detail" for i in range(60)]
+        old = "\n".join(old_lines + ["Free plan: 1000 credits per month"])
+        new = "\n".join(new_lines + ["Free plan: 500 credits per month"])
+        diff, truncated = check.exact_diff(old, new)
+        self.assertIn("- free plan: 1000 credits per month", diff)
+        self.assertIn("+ free plan: 500 credits per month", diff)
+        self.assertTrue(truncated)
+        self.assertLessEqual(len(diff), 2000)
+
+    def test_jsonld_reorder_plus_price_shows_only_price(self):
+        old = ('{"@context":"https://schema.org","name":"Pricing",'
+               '"description":"Free and Pro plans",'
+               '"offers":{"price":12,"priceCurrency":"USD"}}\n'
+               'Free plan 100 requests per month')
+        new = ('{ "offers": {"priceCurrency": "USD", "price": 14}, '
+               '"description": "Free and Pro plans", '
+               '"name": "Pricing", '
+               '"@context": "https://schema.org" }\n'
+               'Free plan 100 requests per month')
+        diff, truncated = check.exact_diff(old, new)
+        self.assertIn('"price": 12', diff)
+        self.assertIn('"price": 14', diff)
+        self.assertFalse(truncated)
+
+    def test_noise_classes_produce_no_diff(self):
+        # Reordering / counters / copyright year: canonical diff is
+        # empty, so no flag evidence is manufactured.
+        old = ("Product features\nCustomer stories\nHelp center\n"
+               "Company blog\nFree plan: 100 requests per month\n"
+               "31,632 users joined in the last 7 days\n"
+               "1,240,583 views\nRated 4.9 from 9,390 reviews\n"
+               "© 2020-2026 Svc Inc. All rights reserved.")
+        new = ("Company blog\nHelp center\nCustomer stories\n"
+               "Product features\nFree plan: 100 requests per month\n"
+               "29,201 users joined in the last 7 days\n"
+               "1,298,110 views\nRated 5.0 from 9,397 reviews\n"
+               "© 2020-2027 Svc Inc. All rights reserved.")
+        diff, truncated = check.exact_diff(old, new)
+        self.assertEqual(diff, "(no token diff after normalization)")
+        self.assertFalse(truncated)
+
+    def test_counter_shaped_limit_veto_intact_in_diff(self):
+        # "100 users included" is a limit, not a counter: the number
+        # must survive canonicalisation and appear literally.
+        diff, truncated = check.exact_diff(
+            "Free plan\n100 users included\n1000 views per month",
+            "Free plan\n50 users included\n500 views per month")
+        self.assertIn("- 100 users included", diff)
+        self.assertIn("+ 50 users included", diff)
+        self.assertIn("+ 500 views per month", diff)
+        self.assertFalse(truncated)
+
+    def test_long_inserted_line_price_at_end_visible(self):
+        old = "Free plan 100 requests per month\nPro plan $12/month"
+        long_line = (" ".join(["widget"] * 200)
+                     + " Enterprise plan $99/month")
+        new = old + "\n" + long_line
+        diff, truncated = check.exact_diff(old, new)
+        self.assertIn("$99/month", diff)
+        # The rest of the giant inserted line was elided: partial
+        # evidence, marked truncated so triage cannot dismiss on it.
+        self.assertTrue(truncated)
+        self.assertLessEqual(len(diff), 2000)
+
+    def test_price_in_middle_of_giant_changed_span_visible(self):
+        # Whole long line rewritten, price in the middle: head/tail
+        # abbreviation must not elide exactly the price token.
+        old = " ".join([f"alpha{i}" for i in range(150)]
+                       + ["pro", "plan", "$12/month"]
+                       + [f"omega{i}" for i in range(150)])
+        new = " ".join([f"beta{i}" for i in range(150)]
+                       + ["pro", "plan", "$14/month"]
+                       + [f"gamma{i}" for i in range(150)])
+        diff, truncated = check.exact_diff(old, new)
+        self.assertIn("$12/month", diff)
+        self.assertIn("$14/month", diff)
+        self.assertTrue(truncated)
+        self.assertLessEqual(len(diff), 2000)
+
+    def test_complete_diff_not_marked_truncated(self):
+        diff, truncated = check.exact_diff(
+            "Free plan 100 requests per month",
+            "Free plan 50 requests per month")
+        self.assertEqual(
+            diff,
+            "- free plan 100 requests per month\n"
+            "+ free plan 50 requests per month")
+        self.assertFalse(truncated)
+
+    def test_flag_excerpts_anchored_on_change_not_window(self):
+        # Pricing filler before the price line used to fill the
+        # 4,000-char excerpt window; an insertion at the top shifted
+        # the price out of the new excerpt entirely.
+        filler = [f"Plan feature {i}: pricing details and limits "
+                  f"for every team size imaginable" for i in range(80)]
+        old = "\n".join(filler + ["Pro plan $12/month"])
+        new = "\n".join(["New banner: pricing update announcement"]
+                        + filler + ["Pro plan $14/month"])
+        old_excerpt, new_excerpt = check.flag_excerpts(old, new)
+        self.assertIn("$12/month", old_excerpt)
+        self.assertIn("$14/month", new_excerpt)
+        self.assertLessEqual(len(old_excerpt), 4000)
+        self.assertLessEqual(len(new_excerpt), 4000)
+        # Changed lines first, not buried after the filler window.
+        self.assertTrue(new_excerpt.startswith("pro plan $14/month")
+                        or new_excerpt.startswith("new banner"))
+
+    def test_flag_evidence_fields(self):
+        evidence = check.flag_evidence(
+            "Pro plan $12/month", "Pro plan $14/month")
+        self.assertEqual(evidence["diff_format"],
+                         "exact-canonical-v1")
+        self.assertFalse(evidence["diff_truncated"])
+        self.assertIn("$14/month", evidence["diff_snippet"])
+        self.assertIn("$12/month", evidence["old_excerpt"])
+        self.assertIn("$14/month", evidence["new_excerpt"])
 
 
 class ShrinkGuard(unittest.TestCase):

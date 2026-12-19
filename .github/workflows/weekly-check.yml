@@ -31,6 +31,7 @@ jobs:
           python3 scripts/test_triage.py
           python3 scripts/test_validate.py
           python3 scripts/test_system_improvements.py
+          python3 scripts/test_ai_backtest.py
       - name: Validate dataset schema
         id: validate
         run: python3 scripts/validate.py

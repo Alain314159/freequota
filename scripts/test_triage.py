@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check  # noqa: E402
 import triage  # noqa: E402
 
 TODAY = date(2026, 12, 18)
@@ -65,6 +66,58 @@ class Classify(unittest.TestCase):
     def test_no_line_diff_is_noise(self):
         e = entry(diff_snippet="(no line diff after normalization)")
         noise, _ = triage.classify(e)
+        self.assertTrue(noise)
+
+    def test_exact_diff_truncated_flag_proves_nothing(self):
+        # Short but explicitly incomplete exact diff: the omitted
+        # changes could hide a price move, so never auto-dismiss.
+        e = entry(diff_snippet="-31632 users joined\n+29201 users joined",
+                  diff_format="exact-canonical-v1", diff_truncated=True)
+        noise, reason = triage.classify(e)
+        self.assertFalse(noise)
+        self.assertIn("truncated", reason)
+
+    def test_exact_complete_diff_at_cap_can_prove_noise(self):
+        # Explicit completeness beats the legacy length heuristic:
+        # a complete exact diff at/over 2000 chars is full evidence.
+        pad = " ".join(["widget"] * 400)
+        e = entry(diff_snippet=f"-{pad} 31632 users joined\n"
+                               f"+{pad} 29201 users joined",
+                  diff_format="exact-canonical-v1", diff_truncated=False)
+        self.assertGreaterEqual(len(e["diff_snippet"]), 2000)
+        noise, _ = triage.classify(e)
+        self.assertTrue(noise)
+
+    def test_legacy_queue_entry_without_flags_unchanged(self):
+        # Existing pending entries (no diff_format/diff_truncated)
+        # keep the old heuristics exactly.
+        e = entry(diff_snippet="-" + "x" * 1999)
+        self.assertNotIn("diff_truncated", e)
+        noise, _ = triage.classify(e)
+        self.assertFalse(noise)
+
+    def test_exact_diff_from_check_keeps_real_price(self):
+        # End to end: insertion at the top + price change at the
+        # bottom; the stored exact diff must keep the flag.
+        filler = [f"Widget feature description {i} in detail"
+                  for i in range(80)]
+        old = "\n".join(filler + ["Pro plan $12/month"])
+        new = "\n".join([f"Promo announcement {i} in detail"
+                         for i in range(80)]
+                        + filler + ["Pro plan $14/month"])
+        evidence = check.flag_evidence(old, new)
+        e = entry(**evidence)
+        noise, _ = triage.classify(e)
+        self.assertFalse(noise)
+        self.assertIn("$14/month", e["diff_snippet"])
+
+    def test_exact_diff_from_check_dismisses_proven_noise(self):
+        evidence = check.flag_evidence(
+            "Free plan 100 requests\n31,632 users joined in the "
+            "last 7 days\n© 2026 Svc Inc",
+            "Free plan 100 requests\n29,201 users joined in the "
+            "last 7 days\n© 2027 Svc Inc")
+        noise, _ = triage.classify(entry(**evidence))
         self.assertTrue(noise)
 
 

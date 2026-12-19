@@ -40,7 +40,12 @@ primary->secondary switch keeps the old primary snapshot in
 `prev_primary`, and when the primary returns it is compared against
 that, so a change during the outage flags instead of vanishing.
 JSON-LD volatile keys (reviewCount, ratingValue, dateModified,
-image/logo URLs) are stripped before hashing; diffs are token-level;
+image/logo URLs) are stripped before hashing; stored flag diffs are
+exact canonical changed lines/tokens, price/limit first, capped at
+2,000 chars with diff_truncated marking any omission (the old
+page-order windows could truncate the real change away entirely),
+and flag excerpts are anchored on the changed lines instead of a
+shiftable first-4,000-chars pricing window;
 a fetch that shrinks >50% vs its baseline or loses every pricing
 hint is a failed check (JS shell/wall), never a new baseline. The
 pending queue supersedes older flags per service, expires flags
@@ -721,36 +726,386 @@ def coverage_counts(services: list, snapshots: dict):
     return primary, secondary, uncovered
 
 
-def diff_snippet(old_text: str, new_text: str, limit: int = 2000) -> str:
-    """Token-level diff windows around each divergence.
+DIFF_FORMAT = "exact-canonical-v1"
+_DIFF_TRUNCATED_MARKER = "… (more changes truncated)"
+_DIFF_LINE_MAX = 320      # lines up to this are shown whole, literally
+_DIFF_UNIT_MAX = 900      # one changed line/pair never eats the budget
 
-    Whole-line diffs buried the changed token inside giant JSON-LD
-    lines and truncation cut it off; token windows spend the same
-    budget on what actually changed, in page order.
+
+def _canonical_lines(text: str) -> list:
+    return canonical_for_compare(text).splitlines() if text else []
+
+
+def _change_tier(*lines) -> int:
+    """0 = price/limit language, 1 = digit-bearing, 2 = other.
+
+    Price/limit units are emitted first, so a banner inserted at the
+    top of the page can never push the real price change out of the
+    stored diff budget (the shifted-window failure that made both
+    AI backtests label real changes as noise).
     """
-    if not old_text:
-        return "(no previous text stored; see new_excerpt)"
-    old_tokens = old_text.split()[:20000]
-    new_tokens = new_text.split()[:20000]
-    if old_tokens == new_tokens:
-        return "(no token diff after normalization)"
-    matcher = difflib.SequenceMatcher(a=old_tokens, b=new_tokens,
+    text = " ".join(l for l in lines if l)
+    if LIMIT_VETO.search(text) or PRICE_HINT.search(text):
+        return 0
+    if any(ch.isdigit() for ch in text):
+        return 1
+    return 2
+
+
+def _pair_changed_lines(olds: list, news: list) -> list:
+    """Pair deleted/inserted lines inside one diff block.
+
+    Equal counts pair by position (the usual line edit). Unequal
+    counts pair by token overlap when the block is small enough for
+    that to stay cheap; huge redesign blocks pair by position and
+    leave the rest unpaired. Pairing only affects presentation:
+    every changed line is still emitted (or truncation is marked).
+    """
+    if not olds:
+        return [(None, n) for n in news]
+    if not news:
+        return [(o, None) for o in olds]
+    if len(olds) == len(news) or len(olds) * len(news) > 4096:
+        pairs = list(zip(olds, news))
+        pairs += [(o, None) for o in olds[len(news):]]
+        pairs += [(None, n) for n in news[len(olds):]]
+        return pairs
+    old_sets = [set(o.split()) for o in olds]
+    new_sets = [set(n.split()) for n in news]
+    scored = []
+    for i, oset in enumerate(old_sets):
+        for j, nset in enumerate(new_sets):
+            union = oset | nset
+            score = len(oset & nset) / len(union) if union else 0
+            if score >= 0.45:
+                scored.append((-score, i, j))
+    used_old, used_new, pairs = set(), set(), []
+    for _score, i, j in sorted(scored):
+        if i not in used_old and j not in used_new:
+            used_old.add(i)
+            used_new.add(j)
+            pairs.append((i, j, olds[i], news[j]))
+    pairs += [(i, len(news), o, None)
+              for i, o in enumerate(olds) if i not in used_old]
+    pairs += [(len(olds), j, None, n)
+              for j, n in enumerate(news) if j not in used_new]
+    pairs.sort(key=lambda p: (p[0], p[1]))
+    return [(o, n) for _i, _j, o, n in pairs]
+
+
+def _changed_units(old_lines: list, new_lines: list) -> list:
+    """Changed line units in page order, from canonical lines.
+
+    Diffing canonical text (not raw) is the point: JSON-LD key
+    reordering/spacing, volatile counters, menu order, copyright
+    years and whitespace are already proven noise by
+    canonical_for_compare, so they cannot flood or shift the stored
+    diff. What remains is exactly the change that raised the flag,
+    with the price/limit veto intact (canonicalisation never strips
+    a number carrying price/limit context).
+    """
+    units = []
+    matcher = difflib.SequenceMatcher(a=old_lines, b=new_lines,
                                       autojunk=False)
-    chunks = []
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             continue
-        ctx = 8
-        old_win = " ".join(old_tokens[max(0, i1 - ctx):i2 + ctx])
-        new_win = " ".join(new_tokens[max(0, j1 - ctx):j2 + ctx])
-        if old_win:
-            chunks.append("- " + old_win)
-        if new_win:
-            chunks.append("+ " + new_win)
-        if len(chunks) >= 24:
-            chunks.append("… (more changes truncated)")
+        for old_line, new_line in _pair_changed_lines(
+                old_lines[i1:i2], new_lines[j1:j2]):
+            units.append({
+                "old": old_line, "new": new_line, "order": len(units),
+                "tier": _change_tier(old_line, new_line),
+            })
+    return units
+
+
+def _cap_display(text: str, cap: int):
+    """(text, abbreviated) -- a single giant token (binary garbage,
+    data URI) must not eat the whole diff budget. Abbreviation is
+    price-aware: head + segment around the first price/limit token
+    + tail, so a price in the middle of a giant changed span is
+    never the part elided."""
+    if len(text) <= cap:
+        return text, False
+    match = None
+    for m in re.finditer(r"\S+", text):
+        if LIMIT_VETO.search(m.group()) or PRICE_HINT.search(m.group()):
+            match = m
             break
-    return "\n".join(chunks)[:limit] or "(no token diff after normalization)"
+    if match is None:
+        half = max(10, (cap - 1) // 2)
+        return text[:half] + "…" + text[-half:], True
+    third = max(10, (cap - 2) // 3)
+    start = max(0, match.start() - third // 2)
+    segment = text[start:start + third]
+    return (text[:third] + "…" + segment + "…" + text[-third:]), True
+
+
+def _token_windows(old_line: str, new_line: str, max_chars: int):
+    """Exact changed-token windows inside a long line pair.
+
+    Every changed token is shown literally with up to 4 tokens of
+    context; unchanged context between windows is elided with ….
+    If the windows themselves exceed max_chars, price/limit windows
+    win and the omission is reported (incomplete=True) so triage
+    can never auto-dismiss on partial evidence.
+    """
+    old_tokens, new_tokens = old_line.split(), new_line.split()
+    matcher = difflib.SequenceMatcher(a=old_tokens, b=new_tokens,
+                                      autojunk=False)
+    changes = [(i1, i2, j1, j2)
+               for tag, i1, i2, j1, j2 in matcher.get_opcodes()
+               if tag != "equal"]
+    if not changes:
+        text, abbr = _cap_display(old_line, max_chars)
+        return "- " + text, abbr
+    windows = []
+    for i1, i2, j1, j2 in changes:
+        win = [max(0, i1 - 4), min(len(old_tokens), i2 + 4),
+               max(0, j1 - 4), min(len(new_tokens), j2 + 4),
+               _change_tier(" ".join(old_tokens[i1:i2]),
+                            " ".join(new_tokens[j1:j2]))]
+        if windows and win[0] <= windows[-1][1] and win[2] <= windows[-1][3]:
+            prev = windows[-1]
+            prev[1] = max(prev[1], win[1])
+            prev[3] = max(prev[3], win[3])
+            prev[4] = min(prev[4], win[4])
+        else:
+            windows.append(win)
+    rendered = []
+    for order, (oi1, oi2, nj1, nj2, tier) in enumerate(windows):
+        old_win = " ".join(old_tokens[oi1:oi2])
+        new_win = " ".join(new_tokens[nj1:nj2])
+        if oi1:
+            old_win = "… " + old_win
+        if oi2 < len(old_tokens):
+            old_win += " …"
+        if nj1:
+            new_win = "… " + new_win
+        if nj2 < len(new_tokens):
+            new_win += " …"
+        old_win, abbr_old = _cap_display(old_win, 440)
+        new_win, abbr_new = _cap_display(new_win, 440)
+        rendered.append((tier, order,
+                         f"- {old_win}\n+ {new_win}",
+                         abbr_old or abbr_new))
+    total = sum(len(r[2]) + 1 for r in rendered)
+    if total <= max_chars:
+        return ("\n".join(r[2] for r in rendered),
+                any(r[3] for r in rendered))
+    selected, used = [], 0
+    for tier, order, text, abbr in sorted(rendered):
+        if used + len(text) + 1 <= max_chars or not selected:
+            selected.append((order, text, abbr))
+            used += len(text) + 1
+    selected.sort()
+    return ("\n".join(t for _o, t, _a in selected),
+            len(selected) < len(rendered)
+            or any(a for _o, _t, a in selected))
+
+
+def _interesting_windows(line: str, sign: str, max_chars: int):
+    """Windows around price/limit/digit tokens of a long inserted or
+    deleted line, so a price at the end of a giant line is stored
+    literally instead of the line's first characters. Always
+    incomplete evidence: the rest of the changed line is elided."""
+    tokens = line.split()
+    hits = [i for i, tok in enumerate(tokens)
+            if LIMIT_VETO.search(tok) or PRICE_HINT.search(tok)
+            or any(ch.isdigit() for ch in tok)]
+    if not hits:
+        text, _abbr = _cap_display(line, max_chars - 2)
+        return f"{sign} {text}", True
+    spans = []
+    for i in hits:
+        span = [max(0, i - 3), min(len(tokens), i + 4),
+                _change_tier(tokens[i])]
+        if spans and span[0] <= spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], span[1])
+            spans[-1][2] = min(spans[-1][2], span[2])
+        else:
+            spans.append(span)
+    rendered = []
+    for order, (a, b, tier) in enumerate(spans):
+        win = " ".join(tokens[a:b])
+        if a:
+            win = "… " + win
+        if b < len(tokens):
+            win += " …"
+        win, _abbr = _cap_display(win, 440)
+        rendered.append((tier, order, win))
+    selected, used = [], 2
+    for tier, order, win in sorted(rendered):
+        if used + len(win) + 3 <= max_chars or not selected:
+            selected.append((order, win))
+            used += len(win) + 3
+    selected.sort()
+    return f"{sign} " + " … ".join(w for _o, w in selected), True
+
+
+def _render_unit(unit: dict, max_chars: int = _DIFF_UNIT_MAX):
+    """(text, incomplete) for one changed line unit."""
+    old_line, new_line = unit["old"], unit["new"]
+    if old_line is not None and new_line is not None:
+        if len(old_line) <= _DIFF_LINE_MAX \
+                and len(new_line) <= _DIFF_LINE_MAX:
+            return f"- {old_line}\n+ {new_line}", False
+        return _token_windows(old_line, new_line, max_chars)
+    line, sign = (old_line, "-") if old_line is not None else (new_line, "+")
+    if len(line) <= _DIFF_LINE_MAX:
+        return f"{sign} {line}", False
+    return _interesting_windows(line, sign, max_chars)
+
+
+def _exact_diff_lines(old_lines: list, new_lines: list, limit: int):
+    """(diff_text, truncated) -- price/limit units first, then
+    digit-bearing, then the rest, page order inside each tier.
+    truncated=True whenever any changed unit/window was omitted or
+    abbreviated: partial evidence must never prove noise."""
+    if old_lines == new_lines:
+        return "(no token diff after normalization)", False
+    units = _changed_units(old_lines, new_lines)
+    rendered = []
+    for unit in units:
+        text, incomplete = _render_unit(unit)
+        rendered.append((unit["tier"], unit["order"], text, incomplete))
+    rendered.sort(key=lambda r: (r[0], r[1]))
+    total = sum(len(r[2]) + 1 for r in rendered)
+    complete = total <= limit and not any(r[3] for r in rendered)
+    budget = limit if complete else limit - len(_DIFF_TRUNCATED_MARKER) - 1
+    selected, used = [], 0
+    for _tier, _order, text, incomplete in rendered:
+        if used + len(text) + (1 if selected else 0) <= budget:
+            selected.append((text, incomplete))
+            used += len(text) + (1 if len(selected) > 1 else 0)
+    truncated = len(selected) < len(rendered) \
+        or any(inc for _t, inc in selected)
+    if not selected:  # limit smaller than one unit: keep its head
+        text, _inc = _cap_display(rendered[0][2], max(20, budget))
+        selected, truncated = [(text, True)], True
+    out = "\n".join(t for t, _inc in selected)
+    if truncated:
+        out = out + "\n" + _DIFF_TRUNCATED_MARKER
+    return out[:limit], truncated
+
+
+def exact_diff(old_text: str, new_text: str, limit: int = 2000):
+    """(diff_text, truncated) for a pending flag. See
+    _changed_units for why the diff is computed on canonical text."""
+    if not old_text:
+        return "(no previous text stored; see new_excerpt)", True
+    return _exact_diff_lines(_canonical_lines(old_text),
+                             _canonical_lines(new_text), limit)
+
+
+def diff_snippet(old_text: str, new_text: str, limit: int = 2000) -> str:
+    """Exact changed lines/tokens, price/limit first, capped.
+
+    Replaces the old page-order token windows, whose 2,000-char
+    budget was spent on whatever diverged first (JSON-LD
+    reformatting, a banner inserted at the top) so the real price
+    change could be truncated away entirely -- the stored diff then
+    genuinely looked like noise. Canonicalisation removes the
+    proven-noise formatting, prioritisation puts price/limit
+    changes first, and any omission is marked truncated.
+    """
+    return exact_diff(old_text, new_text, limit)[0]
+
+
+def _unit_side_text(unit: dict, side: str) -> str:
+    line = unit[side]
+    if line is None:
+        return ""
+    if len(line) <= _DIFF_LINE_MAX:
+        return line
+    text, _incomplete = _render_unit(unit)
+    sign = "-" if side == "old" else "+"
+    parts = [l[2:] for l in text.splitlines() if l.startswith(sign + " ")]
+    return " … ".join(parts) or line[:_DIFF_LINE_MAX]
+
+
+def _flag_excerpts_lines(old_lines: list, new_lines: list, limit: int):
+    """(old_excerpt, new_excerpt) anchored on the change.
+
+    The old excerpts were the first 4,000 chars of pricing lines:
+    inserting anything at the top shifted the window and the price
+    line fell out. Now the changed lines come first (price/limit
+    first), then identical unchanged pricing context fills both
+    excerpts with the same budget, so excerpt comparison and
+    diff_relevance measure the change, not the shift.
+    """
+    units = sorted(_changed_units(old_lines, new_lines),
+                   key=lambda u: (u["tier"], u["order"]))
+    sides = {}
+    for side in ("old", "new"):
+        parts, used = [], 0
+        for unit in units:
+            part = _unit_side_text(unit, side)
+            if not part:
+                continue
+            if used + len(part) + (1 if parts else 0) > limit:
+                continue
+            parts.append(part)
+            used += len(part) + (1 if len(parts) > 1 else 0)
+        sides[side] = "\n".join(parts)
+    # Identical fill for both sides: unchanged pricing lines
+    # (multiset intersection, old page order), same budget.
+    from collections import Counter
+    remaining = Counter(new_lines)
+    fill_lines = []
+    for line in old_lines:
+        if remaining[line] > 0:
+            remaining[line] -= 1
+            if PRICE_HINT.search(line):
+                fill_lines.append(line)
+    if not fill_lines:
+        remaining = Counter(new_lines)
+        for line in old_lines:
+            if remaining[line] > 0:
+                remaining[line] -= 1
+                fill_lines.append(line)
+    fill_budget = max(0, limit - max(len(sides["old"]),
+                                     len(sides["new"])) - 1)
+    fill, used = [], 0
+    for line in fill_lines:
+        if used + len(line) + (1 if fill else 0) > fill_budget:
+            continue
+        fill.append(line)
+        used += len(line) + (1 if len(fill) > 1 else 0)
+    fill_text = "\n".join(fill)
+    out = {}
+    for side in ("old", "new"):
+        out[side] = "\n".join(p for p in (sides[side], fill_text) if p)
+        out[side] = out[side][:limit]
+    return out["old"], out["new"]
+
+
+def flag_excerpts(old_text: str, new_text: str, limit: int = 4000):
+    if not old_text:
+        return "", pricing_excerpt(new_text, limit)
+    return _flag_excerpts_lines(_canonical_lines(old_text),
+                                _canonical_lines(new_text), limit)
+
+
+def flag_evidence(old_text: str, new_text: str) -> dict:
+    """Stored evidence for one pending flag: exact diff (with an
+    explicit completeness flag for triage/AI) + change-anchored
+    excerpts. Existing queue entries without these fields keep the
+    legacy heuristics in triage.py."""
+    if not old_text:
+        return {"old_excerpt": "",
+                "new_excerpt": pricing_excerpt(new_text),
+                "diff_snippet": "(no previous text stored; "
+                                "see new_excerpt)",
+                "diff_truncated": True, "diff_format": DIFF_FORMAT}
+    old_lines = _canonical_lines(old_text)
+    new_lines = _canonical_lines(new_text)
+    diff, truncated = _exact_diff_lines(old_lines, new_lines, 2000)
+    old_excerpt, new_excerpt = _flag_excerpts_lines(
+        old_lines, new_lines, 4000)
+    return {"old_excerpt": old_excerpt, "new_excerpt": new_excerpt,
+            "diff_snippet": diff, "diff_truncated": truncated,
+            "diff_format": DIFF_FORMAT}
 
 
 def shrink_reason(old_text: str, new_text: str) -> str | None:
@@ -1019,9 +1374,7 @@ def main(argv=None) -> int:
                 "source_url": checked_url, "check_kind": check_kind,
                 "checked_url": checked_url,
                 "primary_source_url": primary_url,
-                "old_excerpt": pricing_excerpt(prev_primary.get("text", "")),
-                "new_excerpt": pricing_excerpt(text),
-                "diff_snippet": diff_snippet(prev_primary.get("text", ""), text),
+                **flag_evidence(prev_primary.get("text", ""), text),
                 "new_hash": digest,
             }
             if not any(p.get("service_id") == sid
@@ -1059,9 +1412,7 @@ def main(argv=None) -> int:
                 "check_kind": check_kind,
                 "checked_url": checked_url,
                 "primary_source_url": primary_url,
-                "old_excerpt": pricing_excerpt(old.get("text", "")),
-                "new_excerpt": pricing_excerpt(text),
-                "diff_snippet": diff_snippet(old.get("text", ""), text),
+                **flag_evidence(old.get("text", ""), text),
                 "new_hash": digest,
             }
             if primary_error:

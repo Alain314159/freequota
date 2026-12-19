@@ -93,9 +93,17 @@ def _diff_evidence(entry):
             minus.append(line[1:].strip())
         elif line.startswith("+") and not line.startswith("+++"):
             plus.append(line[1:].strip())
-    # Old whole-line diffs were capped at 2000 chars; a diff at the cap
-    # may be hiding the changed token, so it proves nothing.
-    truncated = len(diff) >= 2000 or "more changes truncated" in diff
+    # Exact diffs (diff_format="exact-canonical-v1") carry an explicit
+    # completeness flag: any omitted/abbreviated change sets it, and
+    # a complete diff proves noise even at the 2000-char cap. Legacy
+    # queue entries have no flag: old diffs were capped at 2000 chars
+    # in page order, so a diff at the cap may hide the changed token
+    # and proves nothing.
+    explicit = entry.get("diff_truncated")
+    if isinstance(explicit, bool):
+        truncated = explicit or "more changes truncated" in diff
+    else:
+        truncated = len(diff) >= 2000 or "more changes truncated" in diff
     return minus, plus, truncated
 
 
