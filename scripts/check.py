@@ -110,18 +110,61 @@ SHELL_MARKERS = ("page not found", "404 not found", "this page could not be foun
 NOISE_LINE = re.compile(
     r"^(home|pricing|features|docs|documentation|blog|login|log in|sign in|sign up|"
     r"get started|contact|about|careers|privacy|terms|cookies?|accept( all)?|"
-    r"menu|search|dashboard|©.*|copyright.*|all rights reserved.*)$", re.I)
+    r"menu|search|dashboard)$", re.I)
+# Copyright lines are NOT dropped whole: only the year / year-range is
+# noise, the rest of the line (company, anything else on it) is kept,
+# so a price sharing the line can never be masked.
+COPYRIGHT_NOISE = [
+    (re.compile(r"©\s*\d{4}(?:\s*[-–—]\s*\d{4})?"), "©"),
+    (re.compile(r"\(c\)\s*\d{4}(?:\s*[-–—]\s*\d{4})?", re.I), "(c)"),
+    (re.compile(r"\b(copyright)\s*(?:©\s*)?\d{4}(?:\s*[-–—]\s*\d{4})?",
+                re.I), r"\1"),
+]
 DATE_NOISE = [
     (re.compile(r"\b(last updated|updated on|as of)\s*:?\s*[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}", re.I), r"\1"),
     (re.compile(r"\b\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?\b"), ""),
     (re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"), ""),
     (re.compile(r"\b\d+\s+(seconds?|minutes?|hours?|days?)\s+ago\b", re.I), ""),
-    (re.compile(r"©\s*\d{4}"), "©"),
     (re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}\s*,\s*\d{4}\b"), ""),
-    (re.compile(r"\b\d[\d,]*\s+(stars?|forks?|watchers?|followers?)\b", re.I), ""),
 ]
 PRICE_HINT = re.compile(r"(\$|€|£|\bfree\b|\bplan\b|per month|/mo\b|credits?|requests?|"
                         r"tokens?|limit|quota|tier|pricing|subscription|trial)", re.I)
+# Price/limit veto: a line carrying any of this context is never
+# counter-stripped or menu-sorted, however counter-shaped its number
+# looks ("100 users included", "1,000 views per month" are limits,
+# not social-proof counters). Counter nouns alone (users/views/
+# reviews) are deliberately absent: bare "31,632 users joined ..."
+# is churn, and only the surrounding limit language vetoes.
+LIMIT_VETO = re.compile(
+    r"(\$|€|£|\bfree\b|\bplan\b|\bprice\b|\bpricing\b|\blimit\b|\bquota\b|"
+    r"\btier\b|\bcredits?\b|\brequests?\b|\btokens?\b|\bsubscription\b|"
+    r"\btrial\b|\bcard\b|\bincluded?\b|\bincludes?\b|\bup to\b|"
+    r"\bmaximum\b|\bmax\b|\ballowance\b|\bcapacity\b|\bsupports?\b|"
+    r"\bseats?\b|\bstorage\b|\bbandwidth\b|\bminutes?\b|\bhours?\b|"
+    r"\bgb\b|\btb\b|\bmb\b|\bunlimited\b|\bmonth\b|\bmonthly\b|"
+    r"\bannually\b|\byearly\b|per\s+(day|week|month|year|user|seat)|"
+    r"/\s*(mo|day|week|month|year)\b|\busd\b|\beur\b)", re.I)
+_COUNTER_NOUNS = (r"users?|views?|reviews?|ratings?|downloads?|"
+                  r"subscribers?|followers?|customers?|members?|"
+                  r"visitors?|signups?|installs?|likes?|votes?|"
+                  r"stars?|forks?|watchers?")
+# Plain-text volatile counters (the JSON-LD ones live in
+# VOLATILE_JSON_KEYS). Applied only to lines with no LIMIT_VETO.
+COUNTER_NOISE = [
+    # "31,632 users joined in the last 7 days" window churn.
+    (re.compile(r"\b(joined|signed up|registered) in the last \d+ days\b",
+                re.I), r"\1"),
+    # "Rated 4.9" / "rating: 4.9/5" (review count handled below).
+    (re.compile(r"\b(rated|rating)\s*:?\s*\d+(?:\.\d+)?"
+                r"(?:\s*/\s*\d+(?:\.\d+)?)?", re.I), r"\1"),
+    (re.compile(r"\b\d+(?:\.\d+)?\s*★"), "★"),
+    # "31,632 users", "1.2M views", "9,390 reviews": keep the noun.
+    (re.compile(r"\+?\b\d[\d,]*(?:\.\d+)?\s*[kKmMbB]?\+?\s+("
+                + _COUNTER_NOUNS + r")\b", re.I), r"\1"),
+    # "Users: 31,632" label-first counters.
+    (re.compile(r"\b(" + _COUNTER_NOUNS + r")\s*:\s*\+?[\d,]+"
+                r"(?:\.\d+)?\s*[kKmMbB]?\+?", re.I), r"\1:"),
+]
 
 
 def strip_volatile(obj):
@@ -163,10 +206,77 @@ def strip_volatile_text(text: str) -> str:
     return "\n".join(out)
 
 
+def _clean_line(line: str) -> str:
+    """Per-line noise normalization shared by extraction and by the
+    canonical comparison of pre-fix snapshots: copyright year/range,
+    dates, and plain counters -- the last only when the line carries
+    no price/limit veto context."""
+    for pat, repl in COPYRIGHT_NOISE:
+        line = pat.sub(repl, line)
+    for pat, repl in DATE_NOISE:
+        line = pat.sub(repl, line)
+    if not LIMIT_VETO.search(line):
+        for pat, repl in COUNTER_NOISE:
+            line = pat.sub(repl, line)
+    return re.sub(r"\s+", " ", line).strip(" |·-")
+
+
+_BARE_LEGAL = {"©", "(c)", "copyright", "© copyright", "copyright ©",
+               "all rights reserved", "© all rights reserved",
+               "copyright all rights reserved"}
+
+
+def _is_bare_legal(line: str) -> bool:
+    return line.lower().strip(" .") in _BARE_LEGAL
+
+
+def _is_menu_line(line: str) -> bool:
+    """Short label lines only: no digits, no currency, no sentence
+    punctuation, no price/limit language. Plan names next to values
+    ("Free plan" / "100 requests") never qualify, so sorting menu
+    runs cannot mask a value swap between plans."""
+    words = line.split()
+    return (2 <= len(words) <= 5 and len(line) <= 48
+            and not any(ch.isdigit() for ch in line)
+            and not re.search(r"[$€£.!?:;()\[\]{}<>\"']", line)
+            and not LIMIT_VETO.search(line))
+
+
+def _sort_menu_runs(lines: list) -> list:
+    """Sort runs of >=3 consecutive menu-label lines: menu/feature
+    lists reorder (A/B tests, CMS edits) without content changing.
+    Anything else keeps its exact position."""
+    out, run = [], []
+
+    def flush():
+        if len(run) >= 3:
+            out.extend(sorted(run, key=str.lower))
+        else:
+            out.extend(run)
+        run.clear()
+
+    for line in lines:
+        if _is_menu_line(line):
+            run.append(line)
+        else:
+            flush()
+            out.append(line)
+    flush()
+    return out
+
+
 def canonical_for_compare(text: str) -> str:
-    cleaned = strip_volatile_text(text or "")
-    return "\n".join(re.sub(r"\s+", " ", l).strip().lower()
-                     for l in cleaned.splitlines() if l.strip())
+    # Same per-line normalization as extraction, so a snapshot stored
+    # before counter/menu/copyright normalization compares equal to a
+    # fresh extraction instead of flag-flooding. NOISE_LINE menu words
+    # are kept here (dropping them would equate different diffs);
+    # only bare legal lines, which extraction also drops, are removed.
+    lines = []
+    for raw in strip_volatile_text(text or "").splitlines():
+        line = _clean_line(raw.strip())
+        if line and not _is_bare_legal(line):
+            lines.append(line.lower())
+    return "\n".join(_sort_menu_runs(lines))
 
 
 def _norm_tokens(text):
@@ -199,8 +309,10 @@ def extractor_migration_unchanged(old_text: str, new_text: str) -> bool:
     if containment < 0.85:
         return False
     def pricing_tokens(text):
+        # LIMIT_VETO lines ("100 users included") are limit-bearing
+        # even without a PRICE_HINT word: same veto as elsewhere.
         lines = [l for l in strip_volatile_text(text).splitlines()
-                 if PRICE_HINT.search(l)]
+                 if PRICE_HINT.search(l) or LIMIT_VETO.search(l)]
         return _norm_tokens("\n".join(lines))
     old_pricing, new_pricing = pricing_tokens(old_text), pricing_tokens(new_text)
     # Veto on limit-shaped tokens that APPEAR (a new number/amount on a
@@ -289,14 +401,13 @@ def normalize_lines(raw: str) -> str:
         line = line.strip()
         if not line or NOISE_LINE.match(line):
             continue
-        for pat, repl in DATE_NOISE:
-            line = pat.sub(repl, line)
-        line = re.sub(r"\s+", " ", line).strip(" |·-")
-        if len(line) >= 2:
+        line = _clean_line(line)
+        if len(line) >= 2 and not _is_bare_legal(line):
             out.append(line)
-    # drop consecutive duplicates (menus/A-B repeats)
+    # drop consecutive duplicates (menus/A-B repeats), then make
+    # menu-label order irrelevant (see _sort_menu_runs for the veto)
     dedup = [l for i, l in enumerate(out) if i == 0 or l != out[i - 1]]
-    return "\n".join(dedup)[:MAX_TEXT_CHARS]
+    return "\n".join(_sort_menu_runs(dedup))[:MAX_TEXT_CHARS]
 
 
 def extract_text(html: str) -> str:

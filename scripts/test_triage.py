@@ -86,5 +86,189 @@ class TriageQueue(unittest.TestCase):
                             for e in log))
 
 
+class BotRegressionNoiseAutoDiscard(unittest.TestCase):
+    """191-flag triage (93d340f): proven noise classes must classify
+    as auto-discardable, with the diff itself as evidence."""
+
+    def assert_noise(self, **kw):
+        noise, reason = triage.classify(entry(**kw))
+        self.assertTrue(noise, reason)
+
+    def test_jsonld_key_reordering(self):
+        self.assert_noise(diff_snippet=(
+            '-{"@context":"https://schema.org","name":"Pricing",'
+            '"description":"Free and Pro plans start at $12"}\n'
+            '+{"@context": "https://schema.org", '
+            '"description": "Free and Pro plans start at $12", '
+            '"name": "Pricing"}'))
+
+    def test_jsonld_whitespace_indentation(self):
+        self.assert_noise(diff_snippet=(
+            '-{"name":"Svc","offers":{"price":12}}\n'
+            '+{ "name": "Svc", "offers": { "price": 12 } }'))
+
+    def test_excerpt_truncation_shift_same_content(self):
+        # Excerpts truncated at different points by the JSON-LD
+        # reformat; the stored diff proves identical content.
+        self.assert_noise(
+            old_excerpt='{"name":"Pricing","description":"Free plan $12',
+            new_excerpt='{ "description": "Free plan $12", "name": "Pric',
+            diff_snippet=(
+                '-{"name":"Pricing","description":"Free plan details"}\n'
+                '+{ "description": "Free plan details", '
+                '"name": "Pricing" }'))
+
+    def test_menu_line_reordering(self):
+        self.assert_noise(diff_snippet=(
+            "-Product features Customer stories Help center Company blog\n"
+            "+Company blog Help center Customer stories Product features"))
+
+    def test_whitespace_only_diff(self):
+        self.assert_noise(diff_snippet=(
+            "-Free plan:   100   requests per month\n"
+            "+Free plan: 100 requests per month"))
+
+    def test_user_counter_churn(self):
+        self.assert_noise(diff_snippet=(
+            "-31632 users joined in the last 7 days\n"
+            "+29201 users joined in the last 7 days"))
+
+    def test_view_counter_churn(self):
+        self.assert_noise(diff_snippet="-1240583 views\n+1298110 views")
+
+    def test_rating_counter_churn(self):
+        self.assert_noise(diff_snippet=(
+            "-Rated 4.9 from 9390 reviews\n"
+            "+Rated 5.0 from 9397 reviews"))
+
+    def test_date_churn(self):
+        self.assert_noise(diff_snippet=(
+            "-Last updated December 18, 2026\n"
+            "+Last updated December 19, 2026"))
+
+    def test_copyright_year_change(self):
+        self.assert_noise(diff_snippet=(
+            "-© 2026 Svc Inc. All rights reserved.\n"
+            "+© 2027 Svc Inc. All rights reserved."))
+
+    def test_copyright_year_range_change(self):
+        self.assert_noise(diff_snippet=(
+            "-© 2020-2026 Svc Inc\n+© 2020-2027 Svc Inc"))
+
+
+class BotRegressionRealNeverDiscard(unittest.TestCase):
+    """Real-change classes: classify must keep, however small the
+    diff or however much proven noise surrounds it."""
+
+    def assert_kept(self, **kw):
+        noise, reason = triage.classify(entry(**kw))
+        self.assertFalse(noise, reason)
+
+    def test_price_change_12_to_14(self):
+        self.assert_kept(diff_snippet="-$12/month\n+$14/month",
+                         old_excerpt="$12/month", new_excerpt="$14/month")
+
+    def test_free_limit_minutes_5_to_3(self):
+        self.assert_kept(
+            diff_snippet=("-Free plan includes 5 minutes of video "
+                          "per month\n"
+                          "+Free plan includes 3 minutes of video "
+                          "per month"),
+            old_excerpt="5 minutes free", new_excerpt="3 minutes free")
+
+    def test_free_limit_credits_1000_to_500(self):
+        self.assert_kept(diff_snippet=("-1000 credits per month\n"
+                                       "+500 credits per month"),
+                         old_excerpt="1000 credits",
+                         new_excerpt="500 credits")
+
+    def test_free_tier_removed(self):
+        self.assert_kept(
+            diff_snippet=("-Free plan $0 forever\n"
+                          "+Pro plan only, starting at $12/month"),
+            old_excerpt="Free plan $0", new_excerpt="Pro $12/month")
+
+    def test_card_required_wording_change(self):
+        self.assert_kept(
+            diff_snippet=("-Free plan. No credit card required.\n"
+                          "+Free plan. Credit card required."),
+            old_excerpt="No credit card required",
+            new_excerpt="Credit card required")
+
+    def test_quota_number_change(self):
+        self.assert_kept(
+            diff_snippet=("-Free quota: 10000 requests per month\n"
+                          "+Free quota: 5000 requests per month"),
+            old_excerpt="quota 10000 requests",
+            new_excerpt="quota 5000 requests")
+
+    def test_price_change_hidden_by_jsonld_reorder(self):
+        # Noise-shaped diff (reorder + spacing) carrying a real price
+        # move: never auto-discard.
+        self.assert_kept(diff_snippet=(
+            '-{"name":"Pricing","offers":{"price":12}}\n'
+            '+{ "offers": {"price": 14}, "name": "Pricing" }'))
+
+    def test_counter_churn_plus_limit_change(self):
+        self.assert_kept(
+            diff_snippet=("-9390 reviews, free limit 100 requests\n"
+                          "+9397 reviews, free limit 50 requests"),
+            old_excerpt="limit 100 requests",
+            new_excerpt="limit 50 requests")
+
+    def test_menu_reorder_with_limit_values_kept(self):
+        # Identical token multiset, but the values swapped plans:
+        # reorder dismissal is vetoed by limit language/digits.
+        self.assert_kept(diff_snippet=(
+            "-Free 100 requests Pro 1000 requests\n"
+            "+Free 1000 requests Pro 100 requests"))
+
+    def test_users_included_limit_kept(self):
+        self.assert_kept(diff_snippet=("-100 users included\n"
+                                       "+50 users included"),
+                         old_excerpt="100 users included",
+                         new_excerpt="50 users included")
+
+    def test_views_included_limit_kept(self):
+        self.assert_kept(diff_snippet=("-1000 views included\n"
+                                       "+500 views included"),
+                         old_excerpt="1000 views included",
+                         new_excerpt="500 views included")
+
+    def test_copyright_range_plus_price_kept(self):
+        self.assert_kept(diff_snippet=(
+            "-© 2020-2026 Svc Inc. Pro $12/month\n"
+            "+© 2020-2027 Svc Inc. Pro $14/month"))
+
+    def test_bare_number_change_kept(self):
+        # No counter/date context in the diff: proves nothing.
+        self.assert_kept(diff_snippet="-100\n+50",
+                         old_excerpt="100", new_excerpt="50")
+
+    def test_mixed_queue_dismisses_noise_keeps_real(self):
+        pending = [
+            entry(service_id="noise-ld", diff_snippet=(
+                '-{"name":"Pricing","description":"Free plans $12"}\n'
+                '+{ "description": "Free plans $12", "name": "Pricing" }')),
+            entry(service_id="noise-counter", diff_snippet=(
+                "-31632 users joined in the last 7 days\n"
+                "+29201 users joined in the last 7 days")),
+            entry(service_id="real-price",
+                  diff_snippet="-$12/month\n+$14/month",
+                  old_excerpt="$12/month", new_excerpt="$14/month"),
+            entry(service_id="real-limit",
+                  diff_snippet=("-1000 credits per month\n"
+                                "+500 credits per month"),
+                  old_excerpt="1000 credits", new_excerpt="500 credits"),
+        ]
+        kept, log = triage.triage(pending, TODAY)
+        self.assertEqual({e["service_id"] for e in kept},
+                         {"real-price", "real-limit"})
+        self.assertEqual({e["service_id"] for e in log},
+                         {"noise-ld", "noise-counter"})
+        self.assertTrue(all(e["action"] == "auto-dismissed-noise"
+                            and e["reason"] for e in log))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

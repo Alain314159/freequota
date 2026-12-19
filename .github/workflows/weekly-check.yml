@@ -18,7 +18,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       # Actions pinned to full commit SHAs (tags are mutable).
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -51,9 +51,23 @@ jobs:
         run: python3 scripts/build_readme.py
       - name: Regenerate site pages
         run: python3 scripts/gen_pages.py
-      - name: System improvements (confidence/staleness/queue/digest)
+      - name: System improvements (confidence/staleness/queue; digest weekly)
         # Derived only, stdlib, no network: see data/IMPROVEMENTS.md.
-        run: python3 scripts/system_improvements.py build
+        # Confidence/staleness/queue refresh daily; the alert digest is
+        # a WEEKLY summary (Mondays UTC + manual dispatch), so
+        # data/alert-digest.md does not churn/commit daily.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$(date -u +%u)" = "1" ]; then
+            python3 scripts/system_improvements.py build
+          else
+            python3 scripts/system_improvements.py confidence
+            python3 scripts/system_improvements.py staleness
+            python3 scripts/system_improvements.py queue
+            echo "Digest skipped: weekly (Monday UTC / manual dispatch only)."
+          fi
       - name: Verify bot heartbeat
         # Runs even if check failed (a failed run must still prove it ran);
         # fails if data/bot-status.json is missing, has no coverage, or
@@ -190,6 +204,68 @@ jobs:
           git commit -m "chore: daily free-tier re-check"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Flag budget (>20 flags created in one run)
+        # 191-flag incident (2026-12-19) must never silently repeat:
+        # if this run created >20 flags, open/update ONE deduped issue
+        # (label + title "bot-flag-budget") with counts by class and
+        # top queued services; comment on each over-budget run so it
+        # is seen. First later healthy run back under budget comments
+        # "resolved" and closes it. Alerting only: this step does not
+        # fail the job (bot-health covers actual failures), and it
+        # never closes/creates on a missing/stale heartbeat.
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+          HEARTBEAT_OUTCOME: ${{ steps.heartbeat.outcome }}
+        run: |
+          set -euo pipefail
+          body_file="$(mktemp)"
+          summary_file="$(mktemp)"
+          python3 scripts/system_improvements.py budget \
+            --body-file "$body_file" --summary-file "$summary_file" \
+            --run-url "$RUN_URL"
+          field() {
+            python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' \
+              "$summary_file" "$1"
+          }
+          valid="$(field valid)"
+          over="$(field over)"
+          flagged="$(field flagged_today)"
+          if [ "$valid" != "True" ]; then
+            echo "::warning::No valid heartbeat for today; flag budget not evaluated (bot-health/heartbeat steps cover this)."
+            exit 0
+          fi
+          gh label create bot-flag-budget --color D93F0B \
+            --description "More than 20 bot flags created in one run" 2>/dev/null || true
+          existing="$(gh issue list --label bot-flag-budget --state open \
+            --limit 20 --json number,title \
+            --jq '[.[] | select(.title | contains("bot-flag-budget"))][0].number // empty')"
+          if [ "$over" = "True" ]; then
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --body-file "$body_file"
+              gh issue comment "$existing" \
+                --body "Still over budget on $(date -u +%F): ${flagged} flags created in one run (budget >20). Run: ${RUN_URL}"
+              echo "Updated bot-flag-budget issue #${existing} (${flagged} flags)"
+            else
+              gh issue create \
+                --title "bot-flag-budget: >20 flags created in one run" \
+                --label bot-flag-budget --body-file "$body_file"
+            fi
+          elif [ -n "$existing" ]; then
+            if [ "$CHECK_OUTCOME" = "success" ] && [ "$HEARTBEAT_OUTCOME" = "success" ]; then
+              gh issue comment "$existing" \
+                --body "Resolved on $(date -u +%F): ${flagged} flags created in one run, back under the >20 budget. Run: ${RUN_URL}"
+              gh issue close "$existing"
+              echo "Closed bot-flag-budget issue #${existing} (${flagged} flags, under budget)"
+            else
+              echo "Under budget (${flagged} flags) but check/heartbeat did not succeed; leaving bot-flag-budget issue #${existing} open."
+            fi
+          else
+            echo "Flag budget ok: ${flagged} flags created (budget >20 alerts)."
+          fi
 
       - name: Weekly coverage-review queue
         # Entries with no automated check at all (no snapshot: primary

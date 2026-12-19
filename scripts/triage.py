@@ -31,6 +31,7 @@ Usage: python3 scripts/triage.py [--dry-run] [--today YYYY-MM-DD]
 Stdlib only, no network.
 """
 import argparse
+from collections import Counter
 import json
 import re
 import sys
@@ -51,13 +52,28 @@ DATE_TOKEN = re.compile(
     r"^(\d{4}-\d{2}-\d{2}([t ]\d{2}:\d{2}(:\d{2})?)?|\d{1,2}/\d{1,2}/\d{2,4}|"
     r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?|"
     r"\d{1,2},?|\d{4})$", re.I)
-COUNTER_CONTEXT = re.compile(r"\b(reviews?|ratings?|stars?|votes?)\b", re.I)
-# Any of these in the changed tokens means "could be a real limit
-# change": never auto-dismiss, however small the diff looks.
+COUNTER_CONTEXT = re.compile(
+    r"(©|\bcopyright\b|\bupdated\b|\bago\b|\bjoined\b|\brated\b|"
+    r"\b(users?|views?|reviews?|ratings?|stars?|votes?|downloads?|"
+    r"subscribers?|followers?|customers?|members?|visitors?|signups?|"
+    r"installs?|likes?|forks?|watchers?)\b|"
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)",
+    re.I)
+# Any of these in the diff means "could be a real limit change":
+# never auto-dismiss, however small the diff looks. Counter nouns
+# alone (users/views/reviews) are not vetoes -- bare counter churn
+# is noise -- but limit language around them is: "100 users
+# included" -> "50 users included" must keep, exactly like credits.
 PRICE_TOKEN = re.compile(
     r"(\$|€|£|\bfree\b|\bplan\b|\blimit\b|\bquota\b|\bcredits?\b|"
     r"\btokens?\b|\brequests?\b|\btier\b|\bpricing\b|\bprice\b|"
-    r"\btrial\b|\bcard\b|/mo\b|per month)", re.I)
+    r"\btrial\b|\bcard\b|\bincluded?\b|\bincludes?\b|\bup to\b|"
+    r"\bmaximum\b|\bmax\b|\ballowance\b|\bcapacity\b|\bsupports?\b|"
+    r"\bseats?\b|\bstorage\b|\bbandwidth\b|\bminutes?\b|\bhours?\b|"
+    r"\bgb\b|\btb\b|\bmb\b|\bunlimited\b|\bmonth\b|\bmonthly\b|"
+    r"\bannually\b|\byearly\b|\brequired\b|"
+    r"per\s+(day|week|month|year|user|seat)|"
+    r"/\s*(mo|day|week|month|year)\b|\busd\b|\beur\b)", re.I)
 
 
 def _changed_tokens(entry):
@@ -86,10 +102,19 @@ def _diff_evidence(entry):
 def _is_noise_token(tok):
     bare = tok.strip('",:{}[]()')
     return bool(VOLATILE_TOKEN.search(bare) or DATE_TOKEN.match(bare)
-                or re.fullmatch(r"[\d,]+(\.\d+)?", bare)
+                # Copyright year-range token: "2020-2026".
+                or re.fullmatch(r"\d{4}\s*[-–—]\s*\d{4}", bare)
+                or bare in ("©", "(c)")
+                or re.fullmatch(r"[\d,]+(\.\d+)?[kKmMbB]?\+?", bare)
                 or COUNTER_CONTEXT.search(bare)
-                or bare.lower() in ("today", "yesterday", "updated")
+                or bare.lower() in ("today", "yesterday", "updated",
+                                    "last", "days")
                 or re.fullmatch(r"https?://\S+", bare))
+
+
+def _token_multiset(lines):
+    return Counter(t.strip('",:{}[]()').lower()
+                   for t in " ".join(lines).split())
 
 
 def classify(entry):
@@ -112,13 +137,26 @@ def classify(entry):
                 sorted(canonical_for_compare(l) for l in plus):
             return True, ("diff identical after stripping volatile "
                           "JSON-LD keys")
+        diff_text_all = " ".join(minus + plus)
+        # Menu/feature-list reordering: identical token multiset, only
+        # order moved. Vetoed by any price/limit language or any
+        # digit-bearing token, so a plan-value swap ("Free 100 ...
+        # Pro 1000" -> "Free 1000 ... Pro 100", same multiset) keeps.
+        if _token_multiset(minus) == _token_multiset(plus) \
+                and not PRICE_TOKEN.search(diff_text_all) \
+                and not any(ch.isdigit() for ch in diff_text_all):
+            return True, "diff is token reordering only (menu/list order)"
         diff_changed = set(" ".join(minus).split()) ^ \
             set(" ".join(plus).split())
         # A bare number change inside a pricing line ("100 credits" ->
         # "50 credits") has number-only changed tokens but is exactly
-        # the signal we must keep: pricing context anywhere in the
-        # diff lines vetoes the counter-noise path.
-        if diff_changed and not PRICE_TOKEN.search(" ".join(minus + plus)) \
+        # the signal we must keep: pricing/limit context anywhere in
+        # the diff lines vetoes the counter-noise path, and the diff
+        # must actually show counter/date context -- a context-free
+        # number change proves nothing and stays pending.
+        if diff_changed and not PRICE_TOKEN.search(diff_text_all) \
+                and (COUNTER_CONTEXT.search(diff_text_all)
+                     or VOLATILE_TOKEN.search(diff_text_all)) \
                 and all(_is_noise_token(t) for t in diff_changed):
             return True, "diff changed tokens are only volatile counters/dates"
         return False, "diff contains non-noise changed tokens"

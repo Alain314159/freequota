@@ -12,7 +12,9 @@ Subcommands (default: build = all of them):
   staleness   data/staleness-report.md   (verified_at age tiers)
   queue       data/reverify-queue.json   (oldest / least-confident first)
   digest      data/alert-digest.md       (weekly summary, issue-body ready)
-  build       all of the above
+  budget      flag-budget report for one run (issue body + JSON summary;
+              the workflow opens/closes the deduped bot-flag-budget issue)
+  build       confidence + staleness + queue + digest
 
 `diff_relevance()` is the shared scoring function for pending-flag
 triage: import it instead of re-implementing keyword heuristics.
@@ -36,6 +38,11 @@ DATA = ROOT / "data"
 SITE = ROOT / "site"
 
 PLACEHOLDERS = {"", "none", "null", "n/a", "unknown", "tbd", "-"}
+
+# Flags created in a single run above this = extractor/triage regression
+# until proven otherwise (191-flag incident, 2026-12-19). The workflow
+# alerts via one deduped issue; it never silently repeats.
+FLAG_BUDGET = 20
 
 # Core informative fields. Category-specific enrichment (free_models,
 # benchmark, regions...) is deliberately NOT scored: an entry is not
@@ -327,6 +334,117 @@ def write_queue(scored, today, limit):
     return len(queue)
 
 
+# --- flag classes / budget ----------------------------------------------
+
+# Kept-reasons from triage.py that mean "cannot prove noise, but also
+# cannot prove a real change": these queue as uncertain, not real.
+_UNCERTAIN_KEPT = ("no baseline", "truncated", "cannot prove",
+                   "no diff evidence", "not recognisable",
+                   "not recognizable", "uncomparable")
+
+
+def flag_class(entry):
+    """'real' (queued, non-noise evidence) or 'uncertain' (queued,
+    inconclusive evidence). A manual triage_note saying "uncertain"
+    wins over the automatic kept-reason: a human already looked."""
+    if "uncertain" in (entry.get("triage_note") or "").lower():
+        return "uncertain"
+    kept = ((entry.get("triage") or {}).get("kept") or "").lower()
+    if not kept or any(marker in kept for marker in _UNCERTAIN_KEPT):
+        return "uncertain"
+    return "real"
+
+
+def _dated(entries, since, today):
+    return [e for e in entries
+            if (d := parse_date(e.get("date"))) and since <= d <= today]
+
+
+def flag_budget(today, run_url=""):
+    """(summary dict, issue-body markdown) for one run's flag budget.
+
+    `flagged_today` in the heartbeat is the count created by the run;
+    it is only trusted when the heartbeat is dated today (`valid`).
+    Class counts are observed, not a partition: triage also dismisses
+    older flags, so discarded-today + queued-from-today need not sum
+    to flagged_today.
+    """
+    bot = load("bot-status.json", {})
+    pending = load("pending-flags.json", [])
+    log = load("triage-log.json", [])
+    flagged = bot.get("flagged_today")
+    valid = isinstance(flagged, int) and parse_date(bot.get("date")) == today
+    discarded = _dated(log, today, today)
+    queued_today = _dated(pending, today, today)
+    classes = Counter(flag_class(p) for p in queued_today)
+    kinds = Counter(e.get("check_kind") or "unknown"
+                    for e in queued_today + discarded)
+    discard_reasons = Counter(e.get("reason") or "unknown"
+                              for e in discarded)
+    summary = {
+        "date": today.isoformat(), "budget": FLAG_BUDGET,
+        "flagged_today": flagged if isinstance(flagged, int) else None,
+        "valid": valid,
+        "over": bool(valid and flagged > FLAG_BUDGET),
+        "auto_discarded_today": len(discarded),
+        "queued_today_real": classes.get("real", 0),
+        "queued_today_uncertain": classes.get("uncertain", 0),
+        "pending_total": len(pending),
+        "coverage": bot.get("coverage"),
+        "failed_today": bot.get("failed_today"),
+    }
+    top = sorted(queued_today,
+                 key=lambda p: (-(p.get("priority") or 0),
+                                -diff_relevance(p.get("old_excerpt", ""),
+                                                p.get("new_excerpt", "")),
+                                p.get("service_id") or ""))[:20]
+    lines = [
+        f"Flag budget exceeded on {today.isoformat()}: "
+        f"**{flagged} flags created in one run** "
+        f"(budget: >{FLAG_BUDGET} alerts). This is the 191-flag "
+        "incident pattern (2026-12-19) until proven otherwise — "
+        "check the extractor/triage before reviewing flags by hand.",
+        "",
+        f"- Run: {run_url or '(see Actions tab)'}",
+        f"- Created this run (`flagged_today`): {flagged}",
+        f"- Auto-discarded by triage today (incl. older flags): "
+        f"{len(discarded)}",
+        f"- Still queued from today: {classes.get('real', 0)} real / "
+        f"{classes.get('uncertain', 0)} uncertain",
+        f"- Pending total after triage: {len(pending)}",
+        f"- Coverage: {bot.get('coverage', '?')} "
+        f"({bot.get('coverage_primary', '?')} primary + "
+        f"{bot.get('coverage_secondary', '?')} secondary), "
+        f"failed today: {bot.get('failed_today', '?')}",
+        "",
+        "## Counts by class",
+        "",
+        "| Class | Count |", "|---|---|",
+        f"| created this run | {flagged} |",
+        f"| auto-discarded (triage, today) | {len(discarded)} |",
+        f"| queued real (from today) | {classes.get('real', 0)} |",
+        f"| queued uncertain (from today) | {classes.get('uncertain', 0)} |",
+    ]
+    lines += [f"| check_kind: {kind} (queued+discarded today) | {n} |"
+              for kind, n in sorted(kinds.items())]
+    if discard_reasons:
+        lines += ["", "Auto-discarded by reason:", ""]
+        lines += [f"- {n}× {reason}"
+                  for reason, n in discard_reasons.most_common()]
+    lines += ["", "## Top queued services from today (priority, then "
+              "diff relevance)", ""]
+    lines += [f"- `{p.get('service_id')}` ({p.get('service')}) — "
+              f"{flag_class(p)}, priority {p.get('priority')}, "
+              f"relevance {diff_relevance(p.get('old_excerpt', ''), p.get('new_excerpt', ''))}, "
+              f"{p.get('check_kind') or 'unknown'} check"
+              for p in top] or ["- none still queued from today "
+                                 "(all auto-discarded or superseded)"]
+    lines += ["", "This issue is rewritten by the daily-check workflow "
+              "while over budget and auto-closed by the first later "
+              "run back under budget. Do not edit the counts by hand."]
+    return summary, "\n".join(lines) + "\n"
+
+
 def build_digest(scored, today, days):
     since = today - timedelta(days=days)
     changes = [c for c in load("changes.json", [])
@@ -356,9 +474,31 @@ def build_digest(scored, today, days):
              f"unknown {stale.get('unknown', 0)}",
              f"- Pending bot flags awaiting review: {len(pending)}"]
     if bot:
-        lines.append(f"- Bot heartbeat: {bot.get('date', '?')} — "
-                     f"coverage {bot.get('coverage', '?')}, "
-                     f"failed {bot.get('failed', '?')}")
+        lines.append(
+            f"- Bot heartbeat: {bot.get('date', '?')} — "
+            f"coverage {bot.get('coverage', '?')} "
+            f"({bot.get('coverage_primary', '?')} primary + "
+            f"{bot.get('coverage_secondary', '?')} secondary), "
+            f"uncovered {bot.get('uncovered_ids') or []}, "
+            f"failed today {bot.get('failed_today', bot.get('failed', '?'))}, "
+            f"flags created in latest run "
+            f"{bot.get('flagged_today', '?')} (budget >{FLAG_BUDGET} alerts)")
+        failed_ids = bot.get("failed_ids") or []
+        if failed_ids:
+            lines.append("- Fetch failures (latest run): "
+                         + ", ".join(f"`{i}`" for i in failed_ids[:20])
+                         + (f" … +{len(failed_ids) - 20} more"
+                            if len(failed_ids) > 20 else ""))
+    discarded = _dated(load("triage-log.json", []), since, today)
+    queued_classes = Counter(flag_class(p) for p in pending)
+    lines += ["", f"## Flag triage (last {days} days)", "",
+              f"- Auto-discarded as proven noise: {len(discarded)}",
+              f"- Queued now: {queued_classes.get('real', 0)} real / "
+              f"{queued_classes.get('uncertain', 0)} uncertain "
+              f"({len(pending)} pending total)"]
+    lines += [f"  - {n}× {reason}" for reason, n in
+              Counter(e.get("reason") or "unknown"
+                      for e in discarded).most_common()]
     lines += ["", f"## Confirmed changes ({len(changes)})", ""]
     lines += [f"- {c.get('date')} **{c.get('service')}** — {c.get('summary')}"
               for c in sorted(changes, key=lambda c: c.get("date", ""),
@@ -386,14 +526,27 @@ def write_digest(scored, today, days):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("cmd", nargs="?", default="build",
-                    choices=("build", "confidence", "staleness", "queue", "digest"))
+                    choices=("build", "confidence", "staleness", "queue",
+                             "digest", "budget"))
     ap.add_argument("--today", help="override date (YYYY-MM-DD), for tests")
     ap.add_argument("--limit", type=int, default=50, help="queue size")
     ap.add_argument("--days", type=int, default=7, help="digest window")
+    ap.add_argument("--body-file", help="budget: write issue body here")
+    ap.add_argument("--summary-file", help="budget: write JSON summary here")
+    ap.add_argument("--run-url", default="", help="budget: Actions run URL")
     args = ap.parse_args(argv)
     today = parse_date(args.today) if args.today else date.today()
     if today is None:
         ap.error("--today must be YYYY-MM-DD")
+    if args.cmd == "budget":
+        summary, body = flag_budget(today, args.run_url)
+        if args.body_file:
+            Path(args.body_file).write_text(body)
+        if args.summary_file:
+            Path(args.summary_file).write_text(
+                json.dumps(summary, indent=1) + "\n")
+        print(json.dumps(summary))
+        return 0
     scored = scored_services(today)
     if not scored:
         print("no services found", file=sys.stderr)

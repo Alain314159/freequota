@@ -1,0 +1,790 @@
+{
+  "labels": {
+    "saner-ai": {
+      "id": "saner-ai",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "recall": {
+      "id": "recall",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "vercel": {
+      "id": "vercel",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "baseten": {
+      "id": "baseten",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "daily": {
+      "id": "daily",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "sembly-ai": {
+      "id": "sembly-ai",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "writesonic": {
+      "id": "writesonic",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "aws-bedrock": {
+      "id": "aws-bedrock",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "invideo": {
+      "id": "invideo",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "brevo": {
+      "id": "brevo",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "hubspot-crm": {
+      "id": "hubspot-crm",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "imagineart": {
+      "id": "imagineart",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "kiro": {
+      "id": "kiro",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "neuronwriter": {
+      "id": "neuronwriter",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "speechmatics": {
+      "id": "speechmatics",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "twelve-data": {
+      "id": "twelve-data",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "descript-app": {
+      "id": "descript-app",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "fireflies-ai": {
+      "id": "fireflies-ai",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "fliki": {
+      "id": "fliki",
+      "label": "probable-real",
+      "reason": "price and limit changes"
+    },
+    "novita-ai": {
+      "id": "novita-ai",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "openhands": {
+      "id": "openhands",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "prime-intellect": {
+      "id": "prime-intellect",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "remnote": {
+      "id": "remnote",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting and additional details"
+    },
+    "valyu": {
+      "id": "valyu",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting and additional details"
+    },
+    "writer": {
+      "id": "writer",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting and additional details"
+    },
+    "formspree": {
+      "id": "formspree",
+      "label": "probable-real",
+      "reason": "price change from 0.00 to 15.00"
+    },
+    "gitlab-ci": {
+      "id": "gitlab-ci",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting and additional details"
+    },
+    "gitlab-duo": {
+      "id": "gitlab-duo",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting and additional details"
+    },
+    "pictory": {
+      "id": "pictory",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting and additional details"
+    },
+    "gumloop": {
+      "id": "gumloop",
+      "label": "probable-real",
+      "reason": "price change from 0 to 37"
+    },
+    "jina-ai": {
+      "id": "jina-ai",
+      "label": "probable-real",
+      "reason": "free tokens value differs"
+    },
+    "mailgun": {
+      "id": "mailgun",
+      "label": "probable-noise",
+      "reason": "no price/limit change"
+    },
+    "ramp": {
+      "id": "ramp",
+      "label": "probable-noise",
+      "reason": "no price/limit change"
+    },
+    "surfer": {
+      "id": "surfer",
+      "label": "probable-real",
+      "reason": "price value differs"
+    },
+    "zhipu-glm-zai": {
+      "id": "zhipu-glm-zai",
+      "label": "probable-noise",
+      "reason": "no price/limit change"
+    },
+    "runware": {
+      "id": "runware",
+      "label": "probable-real",
+      "reason": "discount value differs"
+    },
+    "together-ai": {
+      "id": "together-ai",
+      "label": "probable-noise",
+      "reason": "no price/limit change"
+    },
+    "capcut-app": {
+      "id": "capcut-app",
+      "label": "probable-real",
+      "reason": "price value differs"
+    },
+    "contentful": {
+      "id": "contentful",
+      "label": "probable-noise",
+      "reason": "no price/limit change"
+    },
+    "kaiber": {
+      "id": "kaiber",
+      "label": "probable-noise",
+      "reason": "no price/limit change"
+    },
+    "kittl": {
+      "id": "kittl",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "qodo": {
+      "id": "qodo",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "railway": {
+      "id": "railway",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "stepfun": {
+      "id": "stepfun",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "steve-ai": {
+      "id": "steve-ai",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "asana-ai": {
+      "id": "asana-ai",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "brainly": {
+      "id": "brainly",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "brilliant": {
+      "id": "brilliant",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "chatbase": {
+      "id": "chatbase",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "chegg": {
+      "id": "chegg",
+      "label": "probable-noise",
+      "reason": "binary data change"
+    },
+    "circleback": {
+      "id": "circleback",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "cline": {
+      "id": "cline",
+      "label": "probable-real",
+      "reason": "changed credit expiration date"
+    },
+    "codecov": {
+      "id": "codecov",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "colossyan": {
+      "id": "colossyan",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "copymonkey": {
+      "id": "copymonkey",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "d-id": {
+      "id": "d-id",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "datarobot": {
+      "id": "datarobot",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "deepl-api-developer": {
+      "id": "deepl-api-developer",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "fireworks-ai": {
+      "id": "fireworks-ai",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "fly-io": {
+      "id": "fly-io",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "framer": {
+      "id": "framer",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "higgsfield": {
+      "id": "higgsfield",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "hostinger-ai-builder": {
+      "id": "hostinger-ai-builder",
+      "label": "probable-noise",
+      "reason": "menu reorder"
+    },
+    "ifttt-ai": {
+      "id": "ifttt-ai",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "inception-labs-mercury": {
+      "id": "inception-labs-mercury",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "inworld-ai": {
+      "id": "inworld-ai",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "io-net": {
+      "id": "io-net",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "lambda": {
+      "id": "lambda",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "lex": {
+      "id": "lex",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "lindy": {
+      "id": "lindy",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "linkup": {
+      "id": "linkup",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "livekit": {
+      "id": "livekit",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "luma-dream-machine": {
+      "id": "luma-dream-machine",
+      "label": "probable-real",
+      "reason": "price and credits differ"
+    },
+    "meta-ai-app": {
+      "id": "meta-ai-app",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "metricool": {
+      "id": "metricool",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "modal": {
+      "id": "modal",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "mubert": {
+      "id": "mubert",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "ngrok": {
+      "id": "ngrok",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "notion-ai-app": {
+      "id": "notion-ai-app",
+      "label": "probable-noise",
+      "reason": "JSON-LD reformatting"
+    },
+    "openai-api": {
+      "id": "openai-api",
+      "label": "probable-noise",
+      "reason": "menu reorder"
+    },
+    "openart": {
+      "id": "openart",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "penpot-cloud": {
+      "id": "penpot-cloud",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "perplexity-api": {
+      "id": "perplexity-api",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "piktochart": {
+      "id": "piktochart",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "pinecone": {
+      "id": "pinecone",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "pixai": {
+      "id": "pixai",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "replika": {
+      "id": "replika",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "runpod": {
+      "id": "runpod",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "scraperapi": {
+      "id": "scraperapi",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "socialbee": {
+      "id": "socialbee",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "solvely": {
+      "id": "solvely",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "sprout-social": {
+      "id": "sprout-social",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "storydoc": {
+      "id": "storydoc",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "tailor-brands": {
+      "id": "tailor-brands",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "tidio-lyro": {
+      "id": "tidio-lyro",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "todoist-ai": {
+      "id": "todoist-ai",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "tome": {
+      "id": "tome",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "topaz-photo": {
+      "id": "topaz-photo",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "ubersuggest": {
+      "id": "ubersuggest",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "vercel-ai-gateway": {
+      "id": "vercel-ai-gateway",
+      "label": "probable-real",
+      "reason": "price and credit information changed"
+    },
+    "vyond": {
+      "id": "vyond",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "weights-and-biases": {
+      "id": "weights-and-biases",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "aragon-ai": {
+      "id": "aragon-ai",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "cloudinary": {
+      "id": "cloudinary",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "hedra": {
+      "id": "hedra",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "loops": {
+      "id": "loops",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "svix": {
+      "id": "svix",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "planner-5d": {
+      "id": "planner-5d",
+      "label": "probable-real",
+      "reason": "price and limit changes"
+    },
+    "replit": {
+      "id": "replit",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "sudowrite": {
+      "id": "sudowrite",
+      "label": "probable-noise",
+      "reason": "schema.org reformatting"
+    },
+    "synthesia": {
+      "id": "synthesia",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "cohere": {
+      "id": "cohere",
+      "label": "probable-noise",
+      "reason": "reformatted breadcrumb list"
+    },
+    "creatify": {
+      "id": "creatify",
+      "label": "probable-noise",
+      "reason": "reformatted organization"
+    },
+    "intercom-fin": {
+      "id": "intercom-fin",
+      "label": "probable-noise",
+      "reason": "reformatted organization"
+    },
+    "ollama-cloud": {
+      "id": "ollama-cloud",
+      "label": "probable-noise",
+      "reason": "reformatted organization"
+    },
+    "reka": {
+      "id": "reka",
+      "label": "probable-noise",
+      "reason": "reformatted breadcrumb list"
+    },
+    "runway": {
+      "id": "runway",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "sync-labs": {
+      "id": "sync-labs",
+      "label": "probable-noise",
+      "reason": "reformatted breadcrumb list"
+    },
+    "genspark": {
+      "id": "genspark",
+      "label": "probable-noise",
+      "reason": "reformatted breadcrumb list"
+    },
+    "tactiq": {
+      "id": "tactiq",
+      "label": "probable-noise",
+      "reason": "reformatted organization"
+    },
+    "aiml-api": {
+      "id": "aiml-api",
+      "label": "probable-noise",
+      "reason": "reformatted breadcrumb list"
+    },
+    "anthropic-api": {
+      "id": "anthropic-api",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "axiom-ai-browser": {
+      "id": "axiom-ai-browser",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "bing-image-creator": {
+      "id": "bing-image-creator",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "black-forest-labs-flux": {
+      "id": "black-forest-labs-flux",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "canva-ai-app": {
+      "id": "canva-ai-app",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "clerk": {
+      "id": "clerk",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "coingecko-api": {
+      "id": "coingecko-api",
+      "label": "probable-real",
+      "reason": "price change"
+    },
+    "dora-ai": {
+      "id": "dora-ai",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "faceapp": {
+      "id": "faceapp",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "firebase": {
+      "id": "firebase",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "gamma-app": {
+      "id": "gamma-app",
+      "label": "probable-noise",
+      "reason": "reordered sentences"
+    },
+    "google-stitch": {
+      "id": "google-stitch",
+      "label": "probable-noise",
+      "reason": "bug numbers changed"
+    },
+    "hootsuite": {
+      "id": "hootsuite",
+      "label": "probable-real",
+      "reason": "price and offer count changed"
+    },
+    "huggingchat-app": {
+      "id": "huggingchat-app",
+      "label": "probable-noise",
+      "reason": "typo corrections"
+    },
+    "ideogram": {
+      "id": "ideogram",
+      "label": "probable-noise",
+      "reason": "reordered sentences and minor changes"
+    },
+    "krea-ai": {
+      "id": "krea-ai",
+      "label": "probable-real",
+      "reason": "changed plan names and features"
+    },
+    "lara-translate-api": {
+      "id": "lara-translate-api",
+      "label": "probable-noise",
+      "reason": "minor wording change"
+    },
+    "lumen5": {
+      "id": "lumen5",
+      "label": "probable-noise",
+      "reason": "minor wording change"
+    },
+    "magnific": {
+      "id": "magnific",
+      "label": "probable-noise",
+      "reason": "minor wording change and reordered sentences"
+    },
+    "manus": {
+      "id": "manus",
+      "label": "probable-noise",
+      "reason": "minor wording change and date update"
+    },
+    "neon": {
+      "id": "neon",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "opencode": {
+      "id": "opencode",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "parallel-ai": {
+      "id": "parallel-ai",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "perplexity-app": {
+      "id": "perplexity-app",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "photoroom": {
+      "id": "photoroom",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "playht": {
+      "id": "playht",
+      "label": "probable-noise",
+      "reason": "removed text"
+    },
+    "poe-app": {
+      "id": "poe-app",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "prowritingaid": {
+      "id": "prowritingaid",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "seaart-ai": {
+      "id": "seaart-ai",
+      "label": "probable-noise",
+      "reason": "reformatted text"
+    },
+    "tavus": {
+      "id": "tavus",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "tldv": {
+      "id": "tldv",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "venice-ai": {
+      "id": "venice-ai",
+      "label": "probable-noise",
+      "reason": "repeated identical lines"
+    },
+    "visme": {
+      "id": "visme",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    },
+    "weatherapi-com": {
+      "id": "weatherapi-com",
+      "label": "probable-noise",
+      "reason": "reformatted JSON-LD"
+    }
+  },
+  "confusion": {
+    "('noise', 'probable-real')": 20,
+    "('noise', 'probable-noise')": 124,
+    "('real', 'probable-noise')": 7,
+    "('real', 'probable-real')": 3,
+    "('uncertain', 'probable-real')": 1,
+    "('uncertain', 'probable-noise')": 2,
+    "('noise', 'none')": 8,
+    "('real', 'none')": 1
+  },
+  "secs": 36.7
+}
