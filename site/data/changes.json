@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-19",
+    "service": "Poe",
+    "service_id": "poe-app",
+    "summary": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
+    "source_url": "https://poe.com/subscription_plans"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Vizard",
+    "service_id": "vizard",
+    "summary": "Watermark applies to Agent, not Clipping, on Free.",
+    "source_url": "https://vizard.ai/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Framer",
+    "service_id": "framer",
+    "summary": "500 AI credits are monthly (not one-time/unstated); free bandwidth is 5 GB. Wording already in old excerpt, entry had not caught up.",
+    "source_url": "https://www.framer.com/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Fly.io",
+    "service_id": "fly-io",
+    "summary": "Removed the discontinued one-time $30 Sprites credit from free_tier and notes; rest of Free plan verified unchanged on official page.",
+    "source_url": "https://docs.fly.io/about/free-plan"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "AI/ML API (AIMLAPI)",
+    "service_id": "aiml-api",
+    "summary": "Set expires to 12-month inactivity expiry and correct notes.",
+    "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Kiro (AWS)",
+    "service_id": "kiro",
+    "summary": "Add Claude Haiku 4.5 to free tier/models.",
+    "source_url": "https://kiro.dev/pricing/"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Kittl",
+    "service_id": "kittl",
+    "summary": "Update paid_from only; consider updating notes price history when applying.",
+    "source_url": "https://www.kittl.com/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Fliki",
+    "service_id": "fliki",
+    "summary": "Update free_tier minutes only; paid_from unchanged.",
+    "source_url": "https://fliki.ai/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Hostinger AI Builder",
+    "service_id": "hostinger-ai-builder",
+    "summary": "paid_from $1.99/month -> $2.99/month (48-month term, renews $10.99/month); verified live 2026-12-19. Free/trial 250 credits unchanged.",
+    "source_url": "https://www.hostinger.com/horizons-ai"
+  },
+  {
     "date": "2026-12-18",
     "service": "Redfin",
     "service_id": "redfin",
