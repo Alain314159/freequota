@@ -10,11 +10,11 @@ re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
 📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-18)  
-🤖 **Bot coverage:** 609 primary + 17 secondary = 626/628 entries have an automated check. Primary means the
+🤖 **Bot coverage:** 610 primary + 17 secondary = 627/628 entries have an automated check. Primary means the
 bot hashes the official pricing/source page; secondary means that page blocks
 the bot, so it hashes a secondary official page instead (`check_url`: docs,
 changelog, status page or official releases) — a weaker signal, counted
-separately. Coverage counts entries with a stored snapshot; on 2026-12-18 the bot actually fetched 612 pages (595 primary + 17 secondary), 15 failed, 170 flagged pending review. The other 2 entries have no automated check yet and are
+separately. Coverage counts entries with a stored snapshot; on 2026-12-19 the bot actually fetched 613 pages (596 primary + 17 secondary), 15 failed, 195 flagged pending review. The other 1 entries have no automated check yet and are
 queued for manual review in the weekly `coverage-review` issue. A flagged
 change means the checked page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed.

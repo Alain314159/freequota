@@ -86,5 +86,49 @@
     "reason": "stored diff shows no change after normalization",
     "diff_relevance": 0,
     "new_hash": "3fb86c85d1a14ba54b56568dc13347396e59c32cdb7cfa52690e10790e1b4d99"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "auto-dismissed-noise",
+    "service_id": "fitbod",
+    "service": "Fitbod",
+    "flag_date": "2026-12-19",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 12,
+    "new_hash": "a80872e33bf21ec5c24a24e3460fce5a4dee526f95f1fa0154c21ce0e82321f6"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "auto-dismissed-noise",
+    "service_id": "ahrefs",
+    "service": "Ahrefs",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 0,
+    "new_hash": "ef90d0746caac3ef6352441a17f3835ceb6d8829a9edee2fbcba2d4c5ffb1ea9"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "auto-dismissed-noise",
+    "service_id": "enhancv",
+    "service": "Enhancv",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 0,
+    "new_hash": "a09bdf2646d7088aa4cadf3950bad5d8e08c945a8ff2bc5880c4542b8933373b"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "auto-dismissed-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-19",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 0,
+    "new_hash": "e689e3bb05161b07c3b3999aa54797fbc3e11c73c35a0cef3864770708e08d24"
   }
 ]
