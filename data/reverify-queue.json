@@ -182,7 +182,6 @@
    "tier": "medium",
    "source_url": "https://www.tailorbrands.com/products/logo-maker",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -196,7 +195,6 @@
    "tier": "medium",
    "source_url": "https://theproofdesk.com/tome-app-review",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -314,7 +312,6 @@
    "tier": "medium",
    "source_url": "https://www.aragon.ai/pricing",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -368,7 +365,6 @@
    "tier": "medium",
    "source_url": "https://www.bardeen.ai/pricing",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,paid_from"
    ]
   },
@@ -541,7 +537,6 @@
    "tier": "medium",
    "source_url": "https://digits.com/pricing",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
