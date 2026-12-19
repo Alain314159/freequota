@@ -12,12 +12,14 @@ harness re-tests an AI ONLY on exact diffs, with the same hard gate:
     GATE: 0 real changes labelled probable-noise, and every real
     change must receive a label. Anything else fails (exit 1).
 
-Rules-first stays: this script is NOT wired into the daily workflow
-and never edits data. Wiring Gemini into GitHub Actions would need
-a new repo secret (GEMINI_API_KEY) -- that is a pending decision for
-Alain, not something this script creates or assumes. Locally it
-reads the key from the GEMINI_API_KEY environment variable only;
-the key is never printed, logged or stored.
+Rules-first stays: this harness never edits data. Since
+2026-12-19 Gemini runs in the daily workflow in SHADOW mode only
+(scripts/ai_label.py, secret GEMINI_API_KEY): it labels/orders the
+queue, never discards or edits. The simulated exact-diff backtest
+passed the gate 0/75 real-as-noise with the two hard rules now in
+PROMPT_HEADER; the gate must be re-proven on real exact diffs.
+Locally the key comes from the GEMINI_API_KEY environment variable
+only; it is never printed, logged or stored.
 
 Historical reconstruction audit (--audit-reconstruction): the 166
 backtest flags cannot be faithfully re-diffed from git history.
@@ -86,8 +88,24 @@ Labels:
   not contain enough evidence to prove either. When in doubt,
   choose "uncertain" -- never guess "probable-noise".
 
+Hard rules (from the 2026-12-19 simulated exact-diff backtest):
+- Symmetric swap = noise: if the same price/limit values appear on
+  both sides, only reordered or exchanged between lines/plans, and
+  no value is added, removed or changed, it is "probable-noise"
+  even though price lines moved. Compare the multiset of values,
+  not their positions.
+- Removal of a free/trial line without replacement is NEVER
+  noise: if a line mentioning free, trial, credits or quota
+  disappears and nothing equivalent replaces it, label
+  "probable-real" (or "uncertain" if the diff is truncated) --
+  a deleted free-tier mention may mean the free tier is gone.
+
 Examples:
 - "- pro plan $12/month\\n+ pro plan $14/month" -> probable-real
+- "- basic $10, pro $20\\n+ pro $20, basic $10" -> probable-noise
+  (same values, only reordered)
+- "- free trial usage included" (line removed, no replacement)
+  -> probable-real
 - "- free plan: 1000 credits per month\\n+ free plan: 500 credits
   per month" -> probable-real
 - "- 100 users included\\n+ 50 users included" -> probable-real

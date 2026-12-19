@@ -32,6 +32,7 @@ jobs:
           python3 scripts/test_validate.py
           python3 scripts/test_system_improvements.py
           python3 scripts/test_ai_backtest.py
+          python3 scripts/test_ai_label.py
       - name: Validate dataset schema
         id: validate
         run: python3 scripts/validate.py
@@ -48,6 +49,17 @@ jobs:
         # to data/triage-log.json, never edits limits/snapshots.
         if: ${{ !cancelled() }}
         run: python3 scripts/triage.py
+      - name: Gemini shadow labelling (labels only, never discards)
+        # Shadow mode: labels/orders the pending queue into
+        # data/ai-labels.json. Never discards flags or edits data;
+        # rules stay the only dismissal path. Non-blocking: no key,
+        # quota or API failure leaves the bot exactly as before.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/ai_label.py
       - name: Rebuild README and site data
         run: python3 scripts/build_readme.py
       - name: Regenerate site pages
@@ -193,6 +205,7 @@ jobs:
           for p in data/snapshots.json data/changes.json \
                    data/pending-flags.json data/bot-status.json \
                    data/uncheckable.json data/triage-log.json \
+                   data/ai-labels.json \
                    data/staleness-report.md \
                    data/reverify-queue.json data/alert-digest.md \
                    README.md site; do
