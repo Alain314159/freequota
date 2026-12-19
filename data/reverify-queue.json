@@ -240,20 +240,6 @@
    ]
   },
   {
-   "id": "aiml-api",
-   "name": "AI/ML API (AIMLAPI)",
-   "verified_at": "2026-12-17",
-   "age_days": 2,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://help.aimlapi.com/article/22-managing-your-subscription",
-   "reasons": [
-    "pending-bot-flag",
-    "missing:card_required,expires"
-   ]
-  },
-  {
    "id": "akash-network",
    "name": "Akash Network",
    "verified_at": "2026-12-17",
@@ -382,6 +368,7 @@
    "tier": "medium",
    "source_url": "https://www.bardeen.ai/pricing",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,paid_from"
    ]
   },
@@ -554,6 +541,7 @@
    "tier": "medium",
    "source_url": "https://digits.com/pricing",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -659,6 +647,19 @@
    "source_url": "https://www.flagsmith.com/pricing",
    "reasons": [
     "missing:card_required,paid_from"
+   ]
+  },
+  {
+   "id": "flowise",
+   "name": "Flowise",
+   "verified_at": "2026-12-17",
+   "age_days": 2,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://github.com/FlowiseAI/Flowise",
+   "reasons": [
+    "missing:card_required,expires"
    ]
   }
  ]

@@ -2,8 +2,8 @@
  "generated_at": "2026-12-19",
  "method": "completeness(40)+source(30)+recency(30); see data/IMPROVEMENTS.md",
  "tiers": {
-  "high": 505,
-  "medium": 123
+  "high": 506,
+  "medium": 122
  },
  "entries": {
   "google-gemini-api": {
@@ -497,8 +497,8 @@
    "missing_core_fields": [
     "paid_from"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "oracle-cloud-always-free": {
    "score": 95,
@@ -2314,8 +2314,8 @@
    "missing_core_fields": [
     "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "zed-ai": {
    "score": 85,
@@ -2794,8 +2794,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-18",
-   "age_days": 1
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "character-ai-app": {
    "score": 90,
@@ -3143,8 +3143,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "heygen": {
    "score": 100,
@@ -3538,8 +3538,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "looka": {
    "score": 85,
@@ -3650,8 +3650,8 @@
    "missing_core_fields": [
     "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "webflow": {
    "score": 90,
@@ -3704,8 +3704,8 @@
    "missing_core_fields": [
     "expires"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "photoroom": {
    "score": 90,
@@ -5640,8 +5640,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "klap": {
    "score": 90,
@@ -6222,19 +6222,18 @@
    "age_days": 2
   },
   "aiml-api": {
-   "score": 85,
-   "tier": "medium",
+   "score": 90,
+   "tier": "high",
    "factors": {
-    "completeness": 30,
+    "completeness": 35,
     "source": 25,
     "recency": 30
    },
    "missing_core_fields": [
-    "card_required",
-    "expires"
+    "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 2
+   "verified_at": "2026-12-19",
+   "age_days": 0
   },
   "deepinfra": {
    "score": 90,
