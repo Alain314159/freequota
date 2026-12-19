@@ -351,5 +351,53 @@
     "service": "Clerk",
     "summary": "Free tier raised: 10,000 → 50,000 monthly retained users.",
     "source_url": "https://clerk.com/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Writesonic",
+    "summary": "Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged.",
+    "source_url": "https://writesonic.com/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Twelve Data",
+    "summary": "Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated.",
+    "source_url": "https://twelvedata.com/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Brilliant",
+    "summary": "Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff.",
+    "source_url": "https://brilliant.org/subscribe/"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Hostinger AI Builder",
+    "summary": "Free trial credits rose from 250 (entry) to 500; paid price unchanged.",
+    "source_url": "https://www.hostinger.com/horizons-ai"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Inworld AI",
+    "summary": "Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page.",
+    "source_url": "https://inworld.ai/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "Lindy",
+    "summary": "Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo.",
+    "source_url": "https://www.lindy.ai/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "LiveKit Cloud",
+    "summary": "Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page.",
+    "source_url": "https://livekit.com/pricing"
+  },
+  {
+    "date": "2026-12-19",
+    "service": "RunPod",
+    "summary": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
+    "source_url": "https://docs.runpod.io/accounts-billing/billing"
   }
 ]

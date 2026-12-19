@@ -163,5 +163,715 @@
     "reason": "diff changed tokens are only volatile counters/dates",
     "diff_relevance": 0,
     "new_hash": "62adf77b16965b0f6d4863f1a1cca1503ba93fc59ddde261b9c7db2c2b1d91b8"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "vercel",
+    "service": "Vercel",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Holiday Bundle/Token Pass promo added; Hobby limits and $20 Pro unchanged. Projects/deployments-per-day not shown in fetched extract but not contradicted.",
+    "new_hash": "5d79c51149d9d11a74aeaa86ae44e98396e9ccf3389263c63d5aaa6087b103f4"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "baseten",
+    "service": "Baseten",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Schema/formatting change only; entry matches.",
+    "new_hash": "229d8d2f0268f90efd832c52b3a59c8c5cf99cec50d54bca0556664c90746074"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "daily",
+    "service": "Daily",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Automatic volume tiers replaced by talk-to-sales volume discounts; free allowance and base rates unchanged.",
+    "new_hash": "7e4d2e43f2af77656860bcc44b800a055eb4fd475a76172d2a96b43ebb1cb86c"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "muse",
+    "service": "Muse",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Page content now extracted in full; entry already matches.",
+    "new_hash": "c86b8123c3cfed7307d5d9ef65e3cd758cea82830a959264520f7dbe86b87353"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "writesonic",
+    "service": "Writesonic",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged.",
+    "new_hash": "8d112d0c0a6d271decb08d787afde29291ed518f619a4df7ce04afc3561cbd66"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "aws-bedrock",
+    "service": "Amazon Bedrock",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Navigation/model additions only; entry example price still exact.",
+    "new_hash": "fde714ae2bf6e2269f926575d358cb66c36c0abbb011a3992d13365b9e3f857d"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "imagineart",
+    "service": "ImagineArt",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches including rescale and yearly Basic note.",
+    "new_hash": "3cc42962f4b57709428cc94771cf224fc1582613a8293d6622fa94c54d8db56f"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "kiro",
+    "service": "Kiro (AWS)",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches; add-ons only on paid tiers.",
+    "new_hash": "d3603141dcad105b7e562cf493dd41cd77403cb04aba7f7f4709e1d3963c5f99"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "speechmatics",
+    "service": "Speechmatics",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches.",
+    "new_hash": "100fa771d7ca7b119efc9390316abbf7cfee6fdc81078b36d7373e2cbd1be78d"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "google-jules",
+    "service": "Google Jules (Gemini Code Assist)",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches (paid $19.99 not on this docs page, not contradicted).",
+    "new_hash": "deb52b09a84518ab4758eb3d5bbc95f4d5246b94e424ecfd42feb4395fdf0fba"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "twelve-data",
+    "service": "Twelve Data",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated.",
+    "new_hash": "a3b27fd854bfb6d019cb00552054e91c665385a033b590603a4ecd95c0d5de21"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "fireflies-ai",
+    "service": "Fireflies.ai",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches.",
+    "new_hash": "5bd07ee6814d5e479bf084ca5fc50b545c3208fa07abeb730161d9915ea44494"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "fliki",
+    "service": "Fliki",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches; yearly Standard amount not shown on fetched page but $28 monthly + yearly discount consistent with $21 billed yearly, not contradicted.",
+    "new_hash": "e6c286771b4896f74f57e9a52364b10e81ad5ce694e33d55ba9c8945d6a11e11"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "openhands",
+    "service": "OpenHands",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches.",
+    "new_hash": "2a6b349bd75a71e5c4550e9459dd6c3294a1b197b39dbf4f83239af63c4a246b"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "prime-intellect",
+    "service": "Prime Intellect",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches; note launch rates time-limited to 2026-12-22.",
+    "new_hash": "77b00ff6813cbf04a2ebe5e8dd8f7e09a9717b1b5da875dbb113b1dd2f701d45"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "valyu",
+    "service": "Valyu",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Browser fetch rate-limited (429) so verified via flag old/new official excerpts: only schema formatting changed. Free-credit table amounts not in excerpt, unchanged between excerpts.",
+    "new_hash": "bd795954a14214e096de9d49bcbe1ae2bf89a3b5b087978e8ff3f2c95db34999"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "formspree",
+    "service": "Formspree",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Browser fetch rate-limited (429); verified via flag excerpts. Free limits unchanged; paid annual rates $10/$20/$60 shown, entry paid_from null not wrong.",
+    "new_hash": "c80a52da0940aa36d120774ce4498850595a4f91b850ffea89925ec9b918a66c"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "gitlab-ci",
+    "service": "GitLab CI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Browser fetch rate-limited (429); verified via flag excerpts. No change to Free plan terms in excerpt; 400-min/5-user/10GiB figures not in pricing excerpt (entry notes corroboration elsewhere) and not contradicted.",
+    "new_hash": "e3c65482b172122946e44000c8f6dcc0d314f86af14e5a4e4710d5e816f041cf"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "gitlab-duo",
+    "service": "GitLab Duo",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Browser fetch rate-limited (429); verified via flag excerpts. Entry matches: no free Duo credits, $1/credit, Premium $29.",
+    "new_hash": "e3c65482b172122946e44000c8f6dcc0d314f86af14e5a4e4710d5e816f041cf"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "jina-ai",
+    "service": "Jina AI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Page added header/capability docs; limits unchanged.",
+    "new_hash": "8d04593e924c76555a5647a1417a60b98e7a17a86ec552ee7c2165a653ae975f"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "ramp",
+    "service": "Ramp",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Feature list reordered only.",
+    "new_hash": "1e0e903a7c11fa2761cb0386da60677c34923e1b9660fddeae77f45318dd79c9"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "surfer",
+    "service": "Surfer",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Cyber Week promo labels dropped from extraction; prices/trial unchanged.",
+    "new_hash": "1544cf7fabf7c9cbd73b57c11e4b60488b29568be96cd824bc7f34d6b3130b4f"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "zhipu-glm-zai",
+    "service": "Zhipu GLM / Z.ai",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only.",
+    "new_hash": "e6bf8c45231aefc9779e7bdecb40ae064d49e20e9576727d7d7b502384147ae6"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "runware",
+    "service": "Runware",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Model catalog/prices rotated; free credit unchanged.",
+    "new_hash": "06d01889f8d70ed304264ccbe6bd4d95a04e02547ab7fbac3afb2537c3207161"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "together-ai",
+    "service": "Together AI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "No free tier change.",
+    "new_hash": "10139185224631de41beccbd1a57ebd5ba58dccdf669ed632305744233d00c1d"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "capcut-app",
+    "service": "CapCut free",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Pro/Ultra AI credit details added; entry figures unchanged.",
+    "new_hash": "3eb0e58c4423ed7d6acb9b32d27e34dcc64d723274fa68d997cd956c16786ba2"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "kittl",
+    "service": "Kittl",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only.",
+    "new_hash": "1f97ee704c5cc821eb2dbf305f07a2a85de4794714c1b419358ba48683395407"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "stepfun",
+    "service": "StepFun",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "New StepAudio/step-5 rows; entry example unchanged.",
+    "new_hash": "be4ebb78c840c3e7024ace93f32f6ff0a6e8e9327b5407b8e09aae96d8533300"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "steve-ai",
+    "service": "Steve AI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Wording removals only; free-plan existence and price conflict unchanged.",
+    "new_hash": "c9e25f1100ce3ed9463cc764f4325a169ac9f1fc1b372924e37657ec0d2fdc43"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "brilliant",
+    "service": "Brilliant",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff.",
+    "new_hash": "d04e29ca41eedcd90caa98d152f3f23628abc7b9b3ad6dda98fa3ab51ac50dfb"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "cline",
+    "service": "Cline",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only; dates blank in extraction but no diff evidence they changed.",
+    "new_hash": "b051936a63b8f6711d305071777d55d6e0ba0a7afdd33e85c9eb5555069ff895"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "copymonkey",
+    "service": "CopyMonkey",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only.",
+    "new_hash": "272f5a098a7f62666bbd9aa1c8874c3890fd6e99c8bff2f97345a167cd17dc57"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "datarobot",
+    "service": "DataRobot",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only.",
+    "new_hash": "1a2d65b8cdb0ec49f837e46961de636be0ae81499a10691480b122e6f642fd5d"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "deepl-api-developer",
+    "service": "DeepL API Developer",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only on usage-limits page.",
+    "new_hash": "3ded9002e6c704e0e4a64dae9dcee68472f4012ea436148eebb040796f4e7db8"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "fireworks-ai",
+    "service": "Fireworks AI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only.",
+    "new_hash": "6ae83887c0b68869e6000feab0bf69ebee68340e1c533d8e8f1ef38837a25f03"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "fly-io",
+    "service": "Fly.io",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only; entry verified 2026-12-19 already.",
+    "new_hash": "5d21d65126ecbb869eb4da39e581935d4ba106bb28a2cc2765b66b79a09c4c20"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "framer",
+    "service": "Framer",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "JSON-LD formatting only.",
+    "new_hash": "a4d9068bc260d1c3abcc1f4d161593000be9dfd084cd7b95c819503a51e28753"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "hostinger-ai-builder",
+    "service": "Hostinger AI Builder",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Free trial credits rose from 250 (entry) to 500; paid price unchanged.",
+    "new_hash": "e84621175ec4a68b6bacb40c47f9c32b9f30842f1cc6a17a4ed3fa7dbc880342"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "ifttt-ai",
+    "service": "IFTTT",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches official page exactly; diff was JSON-LD formatting.",
+    "new_hash": "805ab896014da4f966555cc200b923eec25f22c70b3e71e8095bc162ab376870"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "inception-labs-mercury",
+    "service": "Inception Labs Mercury",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches; diff was schema formatting.",
+    "new_hash": "c3f9ac7ab41834c0a3a5d597c1f1a0b34d30ba25a3a3f1d371a7b92e78dea637"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "inworld-ai",
+    "service": "Inworld AI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page.",
+    "new_hash": "c776b990b991d1614f6405044ca45fc745088ef9e580921ae27a32536d1b189c"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "io-net",
+    "service": "io.net",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches, including the noted inconsistency (table still says Standard has no refreshes, pay only for what you use); daily amount still unpublished.",
+    "new_hash": "a0de8984fc0923e8eb759d217c0a8077f58b56231882a9ca5cb06864fa08dfb6"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "lambda",
+    "service": "Lambda",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches official pricing page.",
+    "new_hash": "fa4194496d9934175d87a16b38ed0d6124bc3895ca28d395bf4196a61740fbd5"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "lex",
+    "service": "Lex",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches source; note source_url is a review quoting the official banner, not lex.page itself.",
+    "new_hash": "130598ed646855498a73fe3b98e66d96389a56418dc92bc8956d32483f47399f"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "lindy",
+    "service": "Lindy",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo.",
+    "new_hash": "2de567be51677218850056369aa5a44ed3c3efd3b32de1d29bd4bde3cdfcb369"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "linkup",
+    "service": "Linkup",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches official pricing docs.",
+    "new_hash": "2be3322ad128ffdd23f35cee6ab528a132d15c56abd8baa8bc4a09472e0686e0"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "livekit",
+    "service": "LiveKit Cloud",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corrobo",
+    "new_hash": "575fbc3f851dc9dcdb2063485a48e74b7159c695a6e2bd8527aa01de95d564c2"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "luma-dream-machine",
+    "service": "Luma Dream Machine (Luma)",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches; pricing page fetch omitted plan prices in text, confirmed via official Luma learning-center/llm-info pages in search.",
+    "new_hash": "fadbbc143aee3ce5c4037dba32f30d4fd8650c82280288391639f8fd3a422afa"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "modal",
+    "service": "Modal",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches. paid_from stays null: Starter is pay-as-you-go beyond the $30 credits (next fixed plan Team is $250+compute/mo), so no single entry price.",
+    "new_hash": "65ddf6906e0d2facb08b14ad16c4d9ba659ea20f1c1fffd11c6868ef4ff51b3b"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "ngrok",
+    "service": "ngrok",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches official limits page and pricing snippet.",
+    "new_hash": "f8cbe2c85812ab3bb88c20c86b0e82ec2b9ce68db6237fdf7de64fc316eb5a4e"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "openai-api",
+    "service": "OpenAI API",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches (its $0.10/$0.50 is the short-context standard rate).",
+    "new_hash": "593aa49134814c31a54b2f063e00ccab8bba8ad69b9acf2f9ba6694647cfcccf"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "perplexity-api",
+    "service": "Perplexity API / Sonar",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Entry matches official docs excerpt in flag (direct fetch hit HTTP 429, but excerpt covers every entry claim); diff was schema formatting.",
+    "new_hash": "d0dc1660ae4d1544963654bb4361086804426d1ffa00a5e37b17b00862609bef"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-real",
+    "service_id": "runpod",
+    "service": "RunPod",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
+    "new_hash": "154772dcdd085f36973a332f74e539364acfb673bbc2ab8ab748d936c74a474d"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "weights-and-biases",
+    "service": "Weights & Biases",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Flag excerpt was binary/garbled; live official table matches entry exactly.",
+    "new_hash": "ce45db6a47982f41bdb520fe61d4101dbab6f498ab20d13264473e3a451003b3"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "google-antigravity",
+    "service": "Google Antigravity",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff only added Pro/Ultra prices to schema/text and layout; entry already had $19.99.",
+    "new_hash": "482dc5820fbcd3db1a8e0fae36f1e64e43a45629f540305c922451537671bf1a"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "loops",
+    "service": "Loops",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was JSON-LD formatting/reordering only.",
+    "new_hash": "5c9e8fc5986f4e1cd758ea5a5166266402f5e317ab89051e759fdfed515f4da1"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "planner-5d",
+    "service": "Planner 5D",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was section ordering only.",
+    "new_hash": "5e98f46e5f7cb32dc9957b16a099f13741c30b9b4e9bf824935508637583e80b"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "synthesia",
+    "service": "Synthesia",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was holiday-sale countdown/formatting; standard prices unchanged (first-month promo is temporary).",
+    "new_hash": "453c55c07f7cced42a2a52d1a3d44d5e98b8f2c3076ca76a5d2a8c36bba39929"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "claap",
+    "service": "Claap",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was schema formatting.",
+    "new_hash": "81951e4d572624ed6d199c1a972432ea227ebef90500c2b8995d1ce5d91ce725"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "vizard",
+    "service": "Vizard",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Pricing page renders paid prices as $0 (dynamic extraction artifact); help center confirms $174/yr. Diff was feature-list ordering.",
+    "new_hash": "956519dc3d2ecdd68e73a6337cdd4baeaaf94966b2a6e8182df082f151e761a9"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "zendesk-ai",
+    "service": "Zendesk AI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was schema formatting/address addition.",
+    "new_hash": "970546a13256f2b4f67c02927afc0f86e8493c27b8cdf2763986622c1078e9e8"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "ollama-cloud",
+    "service": "Ollama Cloud",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was schema formatting. Pro/Max subscriptions exist but entry point remains pay-as-you-go with no free cloud tier.",
+    "new_hash": "f1669d780a5f61a04ebd5b9d1fd6ff4379a41607b0bd1722d6711ea6aad5d3c1"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "publer",
+    "service": "Publer",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was 'Most Popular' badge ordering.",
+    "new_hash": "eca2febfd8c6abe994a3ffafcf29f63b4e8f0653906637b5ed07271a4ca3d353"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "runway",
+    "service": "Runway",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was schema reordering.",
+    "new_hash": "b44144f2aa4927c3d4d2a16146c2c780d16e6bc8cf4427f027a7e6ad27e1393b"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "anthropic-api",
+    "service": "Anthropic API",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was schema formatting.",
+    "new_hash": "3d47787470a948afdfcbcf0371c6ce837db5e5fd2147fed2dc217b2f81ff39ce"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "black-forest-labs-flux",
+    "service": "Black Forest Labs FLUX API",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was schema formatting; entry's from-$0.008/image still correct.",
+    "new_hash": "c5ec2ea614a6b149fc575ec168c981b1c6e7bcff41cf733ceb60c0b15b956c19"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "coingecko-api",
+    "service": "CoinGecko API",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was nav ordering and volatile example price. Entry (10k/mo, 50+ endpoints, 1 key, no card, paid_from null) still correct; note $29 annual/$35 monthly reconciles the old disagreement and newer official pages say 100 calls/min, so paid_from could optionally be filled, but nothing in entry is wron",
+    "new_hash": "c4c1013405fef2094ed6b533c92e59cf4bfe2dce77efcd8a941026cfb37067ae"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "descript-app",
+    "service": "Descript free",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was schema breadcrumb formatting.",
+    "new_hash": "bb2263b73d054afd0a343c8c1fa99a2030f1b5fc5f9e013fd077e68f42439d0b"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "huggingchat-app",
+    "service": "HuggingChat",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was only relative timestamps ('about 1 month ago') on user comments. Core entry unchanged; exact $0.10 credit remains unverified as entry notes already state.",
+    "new_hash": "e1c77ab5a9364d215fd01f9b15a6a049fb82302d15f634bbce93d68c74115444"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "krea-ai",
+    "service": "Krea AI",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff added a model name (Seedance 2.6) and reordered feature list; limits/prices unchanged.",
+    "new_hash": "6927b76759d69c345bd889d6b305264605182d21fcd535a7f49e714c0db00eab"
+  },
+  {
+    "date": "2026-12-19",
+    "action": "manual-noise",
+    "service_id": "opencode",
+    "service": "OpenCode",
+    "flag_date": "2026-12-19",
+    "check_kind": "primary",
+    "reason": "Diff was nav/section ordering (Image/Video/Embedding/Speech). Free-model roster still present; Go price not in excerpt but no diff evidence of change.",
+    "new_hash": "4e94795c69187ead8d706f5b7751d4c639dbd2e6e196c3c48a18bdbead84ee10"
   }
 ]
