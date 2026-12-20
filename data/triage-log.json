@@ -884,5 +884,27 @@
     "reason": "diff changed tokens are only volatile counters/dates",
     "diff_relevance": 24,
     "new_hash": "e0570b453bfd9dcce30192521b9889313aab5384395978faf2cc454243d88262"
+  },
+  {
+    "date": "2026-12-20",
+    "action": "auto-dismissed-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-20",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 24,
+    "new_hash": "7553b0e3b0fd3851e0cdef56d9b465dfe6841d37bf9b749c3751ad1af48a005f"
+  },
+  {
+    "date": "2026-12-20",
+    "action": "auto-dismissed-noise",
+    "service_id": "lex",
+    "service": "Lex",
+    "flag_date": "2026-12-20",
+    "check_kind": "primary",
+    "reason": "diff identical after stripping volatile JSON-LD keys",
+    "diff_relevance": 0,
+    "new_hash": "130598ed646855498a73fe3b98e66d96389a56418dc92bc8956d32483f47399f"
   }
 ]

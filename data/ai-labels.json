@@ -1,61 +1,103 @@
 {
-  "generated_at": "2026-12-19T21:53:22.408375+00:00",
+  "generated_at": "2026-12-20T12:22:19.207775+00:00",
   "model": "gemini-2.5-flash",
   "shadow_mode": true,
   "note": "Labels only: never discards flags or edits data.",
   "labels": [
     {
-      "service_id": "tome",
+      "service_id": "krea-ai",
       "ai_label": "probable-real",
-      "reason": "Mentions changes to free tier limits and pricing.",
-      "priority": 56
+      "reason": "Added features, seat counts, limits, and credit card requirements.",
+      "priority": 46
     },
     {
       "service_id": "squarespace-ai",
       "ai_label": "probable-real",
-      "reason": "Added annual billing and trial options with discount.",
+      "reason": "Pricing and billing frequency modifications (core monthly/annually).",
       "priority": 42
     },
     {
       "service_id": "volcengine-ark-doubao",
       "ai_label": "probable-real",
-      "reason": "Contains updated token pricing formulas and rates.",
+      "reason": "Added token-based pricing formulas and unit rates.",
       "priority": 40
     },
     {
-      "service_id": "erase-bg",
+      "service_id": "apify",
       "ai_label": "probable-real",
-      "reason": "Prices and credit costs decreased across plans.",
+      "reason": "Plan names, prices, limits, and add-on pricing updated.",
+      "priority": 38
+    },
+    {
+      "service_id": "brilliant",
+      "ai_label": "probable-real",
+      "reason": "Subscription prices increased ($12 to $14, $15 to $17.50, etc.).",
       "priority": 30
     },
     {
-      "service_id": "recall",
+      "service_id": "mubert",
       "ai_label": "probable-real",
-      "reason": "The Max plan was completely removed.",
+      "reason": "Plan features, song allowances, and track limits modified.",
       "priority": 30
     },
     {
-      "service_id": "google-stitch",
+      "service_id": "opencode",
       "ai_label": "probable-real",
-      "reason": "Counter-shaped limit changed from 171 to 172.",
-      "priority": 12
+      "reason": "New pricing figures added.",
+      "priority": 30
     },
     {
-      "service_id": "mailchimp",
+      "service_id": "runware",
       "ai_label": "probable-real",
-      "reason": "Pricing changed from $20/month to 0/month.",
+      "reason": "Pricing per second changed and model count updated.",
+      "priority": 30
+    },
+    {
+      "service_id": "sitegpt",
+      "ai_label": "probable-real",
+      "reason": "Trial message limits added to trial descriptions.",
+      "priority": 30
+    },
+    {
+      "service_id": "planner-5d",
+      "ai_label": "probable-real",
+      "reason": "Currency symbol and pricing values changed.",
+      "priority": 24
+    },
+    {
+      "service_id": "ahrefs",
+      "ai_label": "probable-real",
+      "reason": "Currency and pricing changed.",
       "priority": 12
     },
     {
       "service_id": "grammarly-app",
       "ai_label": "probable-real",
-      "reason": "New pricing offer added: try pro for $0 today.",
+      "reason": "Added a trial/pricing offer line.",
       "priority": 6
+    },
+    {
+      "service_id": "brevo",
+      "ai_label": "probable-real",
+      "reason": "Addition of free smtp server mention.",
+      "priority": 0
+    },
+    {
+      "service_id": "notta",
+      "ai_label": "probable-real",
+      "reason": "Removal of preorder product promo.",
+      "priority": 0
+    },
+    {
+      "service_id": "google-jules",
+      "ai_label": "uncertain",
+      "reason": "Truncated diff showing plan details without clear numeric price/limit changes.",
+      "priority": 54
     },
     {
       "service_id": "chegg",
       "ai_label": "uncertain",
-      "reason": "Diff consists of unreadable binary or garbage text.",
+      "reason": "Binary or unreadable diff contents.",
       "priority": 30
     },
     {
@@ -73,7 +115,7 @@
     {
       "service_id": "tencent-tokenhub-hunyuan",
       "ai_label": "uncertain",
-      "reason": "Binary or unreadable diff, insufficient evidence.",
+      "reason": "Binary or corrupted diff text, unreadable.",
       "priority": 30
     },
     {
@@ -83,69 +125,129 @@
       "priority": 30
     },
     {
+      "service_id": "weights-and-biases",
+      "ai_label": "uncertain",
+      "reason": "Diff is heavily truncated and unreadable.",
+      "priority": 30
+    },
+    {
       "service_id": "magnific",
       "ai_label": "uncertain",
       "reason": "no exact diff; not sent to AI",
       "priority": 0
     },
     {
+      "service_id": "tome",
+      "ai_label": "probable-noise",
+      "reason": "Blog/review text changes only; no pricing or limits changed.",
+      "priority": 56
+    },
+    {
       "service_id": "fal-ai",
       "ai_label": "probable-noise",
-      "reason": "Only reading time and article title changes.",
-      "priority": 42
+      "reason": "Article and review titles changed, no pricing or limits affected.",
+      "priority": 36
+    },
+    {
+      "service_id": "coingecko-api",
+      "ai_label": "probable-noise",
+      "reason": "Volatile market price data and date parameters changed.",
+      "priority": 30
     },
     {
       "service_id": "deepinfra",
       "ai_label": "probable-noise",
-      "reason": "Swapped model discount dates and model lists.",
-      "priority": 30
-    },
-    {
-      "service_id": "interior-ai",
-      "ai_label": "probable-noise",
-      "reason": "Only seconds range and image file paths changed.",
-      "priority": 30
-    },
-    {
-      "service_id": "openrouter-free",
-      "ai_label": "probable-noise",
-      "reason": "Only volatile token usage counters updated.",
+      "reason": "Model list reordered and discount percentages unchanged.",
       "priority": 30
     },
     {
       "service_id": "faceapp",
       "ai_label": "probable-noise",
-      "reason": "Only volatile ratings, reviews, and schema formatting changed.",
-      "priority": 18
+      "reason": "Version numbers and update notes changed only.",
+      "priority": 30
+    },
+    {
+      "service_id": "google-stitch",
+      "ai_label": "probable-noise",
+      "reason": "Volatile counter values changed.",
+      "priority": 30
+    },
+    {
+      "service_id": "interior-ai",
+      "ai_label": "probable-noise",
+      "reason": "Image metadata and numbers changed, no pricing impact.",
+      "priority": 30
+    },
+    {
+      "service_id": "openrouter-free",
+      "ai_label": "probable-noise",
+      "reason": "Model list reordered and token counters updated.",
+      "priority": 30
+    },
+    {
+      "service_id": "fitbod",
+      "ai_label": "probable-noise",
+      "reason": "Only repository statistics and tags updated.",
+      "priority": 24
     },
     {
       "service_id": "kling-ai",
       "ai_label": "probable-noise",
-      "reason": "Only promotional text, blog posts, and features changed.",
+      "reason": "Only blog post and news titles changed.",
+      "priority": 18
+    },
+    {
+      "service_id": "bing-image-creator",
+      "ai_label": "probable-noise",
+      "reason": "Only formatting or metadata line removed.",
+      "priority": 12
+    },
+    {
+      "service_id": "dora-ai",
+      "ai_label": "probable-noise",
+      "reason": "Only repository stats and loading text changed.",
+      "priority": 12
+    },
+    {
+      "service_id": "huggingchat-app",
+      "ai_label": "probable-noise",
+      "reason": "Only date format changed.",
       "priority": 12
     },
     {
       "service_id": "memrise",
       "ai_label": "probable-noise",
-      "reason": "Only review helpful counters and recommendations changed.",
+      "reason": "Helpful review counter changed and links added.",
       "priority": 12
     },
     {
-      "service_id": "bing-image-creator",
+      "service_id": "brainly",
       "ai_label": "probable-noise",
-      "reason": "Only minor UI text addition without pricing impact.",
+      "reason": "Only status text added, no pricing or limit changes.",
       "priority": 0
     },
     {
-      "service_id": "intercom-fin",
+      "service_id": "buffer",
       "ai_label": "probable-noise",
-      "reason": "Call to action text changed, pricing and discount unchanged.",
+      "reason": "Marketing text changed, no prices or limits modified.",
+      "priority": 0
+    },
+    {
+      "service_id": "gamma-app",
+      "ai_label": "probable-noise",
+      "reason": "FAQ or heading questions updated, no price/limit changes.",
+      "priority": 0
+    },
+    {
+      "service_id": "quizlet",
+      "ai_label": "probable-noise",
+      "reason": "Topic keywords and loading states updated.",
       "priority": 0
     },
     {
       "service_id": "semantic-scholar",
       "ai_label": "probable-noise",
-      "reason": "Unrelated keyword and name reordering.",
+      "reason": "Example names and topics swapped, no pricing/limit changes.",
       "priority": 0
     }
   ]
