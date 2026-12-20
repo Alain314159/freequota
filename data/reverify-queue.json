@@ -181,7 +181,6 @@
    "tier": "medium",
    "source_url": "https://theproofdesk.com/tome-app-review",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
