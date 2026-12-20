@@ -12,12 +12,15 @@ harness re-tests an AI ONLY on exact diffs, with the same hard gate:
     GATE: 0 real changes labelled probable-noise, and every real
     change must receive a label. Anything else fails (exit 1).
 
-Rules-first stays: this harness never edits data. Since
-2026-12-19 Gemini runs in the daily workflow in SHADOW mode only
-(scripts/ai_label.py, secret GEMINI_API_KEY): it labels/orders the
-queue, never discards or edits. The simulated exact-diff backtest
-passed the gate 0/75 real-as-noise with the two hard rules now in
-PROMPT_HEADER; the gate must be re-proven on real exact diffs.
+Rules-first stays: this harness never edits data. Gemini ran in
+SHADOW mode 2026-12-19/20 (scripts/ai_label.py, secret
+GEMINI_API_KEY) and passed the hard gate on real exact diffs
+(0/16 real-as-noise; data/GEMINI-GATE-2026-12-20.md), so ai_label
+now dismisses proven noise only (complete exact readable diff;
+truncated/legacy/binary never) with an auditable log. It still
+never edits services data or applies real changes. The simulated
+exact-diff backtest passed 0/75 with the two hard rules in
+PROMPT_HEADER.
 Locally the key comes from the GEMINI_API_KEY environment variable
 only; it is never printed, logged or stored.
 

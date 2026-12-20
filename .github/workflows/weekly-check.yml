@@ -49,11 +49,14 @@ jobs:
         # to data/triage-log.json, never edits limits/snapshots.
         if: ${{ !cancelled() }}
         run: python3 scripts/triage.py
-      - name: Gemini shadow labelling (labels only, never discards)
-        # Shadow mode: labels/orders the pending queue into
-        # data/ai-labels.json. Never discards flags or edits data;
-        # rules stay the only dismissal path. Non-blocking: no key,
-        # quota or API failure leaves the bot exactly as before.
+      - name: Gemini labelling + proven-noise dismissal
+        # Gate passed 2026-12-20 (data/GEMINI-GATE-2026-12-20.md):
+        # 0/16 real changes labelled noise on two real shadow runs.
+        # Dismisses ONLY probable-noise with a complete exact
+        # readable diff (truncated/legacy/binary never), logs every
+        # dismissal to data/triage-log.json, never edits services
+        # data or applies real changes. Non-blocking: no key, quota
+        # or API failure dismisses nothing and leaves the bot as-is.
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 15

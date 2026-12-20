@@ -715,6 +715,30 @@ class ReflagFlood20261219(unittest.TestCase):
         self.assertLessEqual(len(text), check.MAX_TEXT_CHARS)
         self.assertTrue(text.splitlines()[-1].endswith("fill space"))
 
+    def test_ai_dismissed_hash_suppression_exact_text_only(self):
+        # Gate 2026-12-20: only the exact page text Gemini dismissed
+        # as proven noise is suppressed; any other hash re-flags.
+        log = [
+            {"action": "ai-dismissed-noise", "service_id": "a",
+             "new_hash": "h1"},
+            {"action": "ai-dismissed-noise", "service_id": "a",
+             "new_hash": "h2"},
+            {"action": "auto-dismissed-noise", "service_id": "b",
+             "new_hash": "h3"},
+            {"action": "manual-noise", "service_id": "c",
+             "new_hash": "h4"},
+            {"action": "ai-dismissed-noise", "service_id": "d"},
+            "junk",
+        ]
+        dismissed = check.ai_dismissed_hashes(log)
+        self.assertTrue(check.is_ai_dismissed(dismissed, "a", "h1"))
+        self.assertTrue(check.is_ai_dismissed(dismissed, "a", "h2"))
+        self.assertFalse(check.is_ai_dismissed(dismissed, "a", "hX"))
+        self.assertFalse(check.is_ai_dismissed(dismissed, "b", "h3"))
+        self.assertFalse(check.is_ai_dismissed(dismissed, "c", "h4"))
+        self.assertFalse(check.is_ai_dismissed(dismissed, "d", None))
+        self.assertEqual(check.ai_dismissed_hashes(None), {})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1204,6 +1204,26 @@ def _same_url(a, b):
     return bool(a) and bool(b) and a.rstrip("/").lower() == b.rstrip("/").lower()
 
 
+def ai_dismissed_hashes(triage_log):
+    """{service_id: {new_hash}} for flags Gemini dismissed as proven
+    noise (scripts/ai_label.py, gate 2026-12-20). A later fetch whose
+    digest equals a dismissed hash is the exact page text already
+    judged noise, so it must not re-flag; any further change hashes
+    differently, re-flags with the full diff and is re-judged."""
+    out = {}
+    for entry in triage_log or []:
+        if isinstance(entry, dict) \
+                and entry.get("action") == "ai-dismissed-noise" \
+                and entry.get("service_id") and entry.get("new_hash"):
+            out.setdefault(entry["service_id"], set()).add(
+                entry["new_hash"])
+    return out
+
+
+def is_ai_dismissed(dismissed, service_id, digest):
+    return bool(digest) and digest in dismissed.get(service_id, ())
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
@@ -1236,6 +1256,14 @@ def main(argv=None) -> int:
     uncheckable_doc = load_json(DATA / "uncheckable.json", {"ids": []},
                                 args.baseline)
     uncheckable = set(uncheckable_doc.get("ids", []))
+    # Proven-noise hashes Gemini already dismissed; exact-text
+    # suppression only (see ai_dismissed_hashes). Missing/corrupt
+    # log = no suppression, never a reason to fail the check.
+    try:
+        ai_dismissed = ai_dismissed_hashes(json.loads(
+            (DATA / "triage-log.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        ai_dismissed = {}
     previous_status = {}
     if (DATA / "bot-status.json").exists():
         try:
@@ -1357,6 +1385,16 @@ def main(argv=None) -> int:
                 prev_primary["hash"] in (digest, legacy)
                 or (prev_primary.get("text") and canonical_for_compare(
                     prev_primary["text"]) == canonical_for_compare(text)))
+        # Exact page text Gemini already dismissed as proven noise:
+        # snapshot may advance to it without re-flagging. Any further
+        # change hashes differently and flags normally below.
+        dismissed_noise = is_ai_dismissed(ai_dismissed, sid, digest) \
+            and not args.baseline
+        if dismissed_noise:
+            returned_changed = False
+            unchanged = True
+            print(f"  = {sid}: page text already dismissed as proven "
+                  f"noise by Gemini (hash match), snapshot advanced")
         if not old_hash:
             new_baseline += 1
             if not PRICE_HINT.search(text):
@@ -1391,7 +1429,7 @@ def main(argv=None) -> int:
             print(f"  = {sid}: check target switched "
                   f"{old_kind} -> {check_kind} ({old_checked_url} -> "
                   f"{checked_url}), snapshot re-baselined (no flag)")
-            if hash_only:
+            if hash_only or dismissed_noise:
                 before = len(pending)
                 pending = [p for p in pending
                            if not (isinstance(p, dict)
@@ -1427,9 +1465,10 @@ def main(argv=None) -> int:
             continue
         else:
             ok += 1
-            if unchanged and (comparable or hash_only):
+            if unchanged and (comparable or hash_only or dismissed_noise):
                 # Page reverted to the snapshot (or hash-only legacy
-                # snapshot re-baselined): stale flags auto-resolve.
+                # snapshot re-baselined, or exact text already
+                # dismissed as proven noise): stale flags auto-resolve.
                 before = len(pending)
                 pending = [p for p in pending
                            if not (isinstance(p, dict)
