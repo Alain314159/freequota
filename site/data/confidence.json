@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20",
+ "generated_at": "2026-12-21",
  "method": "completeness(40)+source(30)+recency(30); see data/IMPROVEMENTS.md",
  "tiers": {
   "high": 507,
@@ -16,7 +16,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "groq": {
    "score": 90,
@@ -31,7 +31,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cerebras": {
    "score": 95,
@@ -45,7 +45,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "openrouter-free": {
    "score": 100,
@@ -57,7 +57,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "mistral-la-plateforme": {
    "score": 90,
@@ -72,7 +72,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cohere": {
    "score": 95,
@@ -86,7 +86,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hugging-face-inference": {
    "score": 90,
@@ -101,7 +101,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "together-ai": {
    "score": 90,
@@ -116,7 +116,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "fireworks-ai": {
    "score": 90,
@@ -131,7 +131,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "sambanova-cloud": {
    "score": 100,
@@ -143,7 +143,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "nvidia-nim": {
    "score": 90,
@@ -158,7 +158,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "github-models": {
    "score": 85,
@@ -173,7 +173,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "voyage-ai": {
    "score": 95,
@@ -187,7 +187,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "jina-ai": {
    "score": 90,
@@ -202,7 +202,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "tavily": {
    "score": 100,
@@ -214,7 +214,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "brave-search-api": {
    "score": 100,
@@ -226,7 +226,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "elevenlabs": {
    "score": 100,
@@ -238,7 +238,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "deepgram": {
    "score": 100,
@@ -250,7 +250,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "assemblyai": {
    "score": 100,
@@ -262,7 +262,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "replicate": {
    "score": 95,
@@ -276,7 +276,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cloudinary": {
    "score": 95,
@@ -288,7 +288,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "imagekit": {
    "score": 90,
@@ -302,7 +302,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "uploadthing": {
    "score": 90,
@@ -316,7 +316,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "pinecone": {
    "score": 100,
@@ -328,7 +328,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "qdrant-cloud": {
    "score": 90,
@@ -342,7 +342,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "algolia": {
    "score": 100,
@@ -354,7 +354,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "typesense-cloud": {
    "score": 95,
@@ -368,7 +368,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cloudflare-workers": {
    "score": 100,
@@ -380,7 +380,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cloudflare-pages": {
    "score": 95,
@@ -392,7 +392,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cloudflare-r2": {
    "score": 95,
@@ -404,7 +404,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cloudflare-d1": {
    "score": 95,
@@ -416,7 +416,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "vercel": {
    "score": 95,
@@ -430,7 +430,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "netlify": {
    "score": 100,
@@ -442,7 +442,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "render": {
    "score": 95,
@@ -456,7 +456,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "railway": {
    "score": 95,
@@ -470,7 +470,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "deno-deploy": {
    "score": 90,
@@ -484,7 +484,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "fly-io": {
    "score": 95,
@@ -498,7 +498,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "oracle-cloud-always-free": {
    "score": 95,
@@ -512,7 +512,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "convex": {
    "score": 95,
@@ -524,7 +524,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "appwrite-cloud": {
    "score": 90,
@@ -538,7 +538,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "supabase": {
    "score": 100,
@@ -550,7 +550,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "neon": {
    "score": 95,
@@ -562,7 +562,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "turso": {
    "score": 95,
@@ -574,7 +574,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "upstash": {
    "score": 95,
@@ -586,7 +586,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "mongodb-atlas": {
    "score": 100,
@@ -598,7 +598,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "firebase": {
    "score": 100,
@@ -610,7 +610,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "resend": {
    "score": 95,
@@ -622,7 +622,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "brevo": {
    "score": 95,
@@ -634,7 +634,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "posthog": {
    "score": 95,
@@ -646,7 +646,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "sentry": {
    "score": 90,
@@ -660,7 +660,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "github-actions": {
    "score": 100,
@@ -672,7 +672,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "gitlab-ci": {
    "score": 90,
@@ -686,7 +686,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "clerk": {
    "score": 95,
@@ -698,7 +698,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "auth0": {
    "score": 95,
@@ -710,7 +710,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "workos": {
    "score": 90,
@@ -724,7 +724,7 @@
     "expires"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "amplitude": {
    "score": 95,
@@ -736,7 +736,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "mixpanel": {
    "score": 90,
@@ -750,7 +750,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "umami-cloud": {
    "score": 80,
@@ -766,7 +766,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ably": {
    "score": 90,
@@ -780,7 +780,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pusher": {
    "score": 90,
@@ -794,7 +794,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "circleci": {
    "score": 95,
@@ -806,7 +806,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "contentful": {
    "score": 100,
@@ -818,7 +818,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "hygraph": {
    "score": 95,
@@ -830,7 +830,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "sanity": {
    "score": 90,
@@ -844,7 +844,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "storyblok": {
    "score": 95,
@@ -856,7 +856,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "aiven": {
    "score": 90,
@@ -870,7 +870,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "figma": {
    "score": 100,
@@ -882,7 +882,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "penpot-cloud": {
    "score": 95,
@@ -894,7 +894,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "airtable": {
    "score": 100,
@@ -906,7 +906,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "baserow-cloud": {
    "score": 85,
@@ -921,7 +921,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mailchimp": {
    "score": 95,
@@ -935,7 +935,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "mailerlite": {
    "score": 95,
@@ -947,7 +947,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "bugsnag": {
    "score": 80,
@@ -963,7 +963,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "honeybadger": {
    "score": 95,
@@ -975,7 +975,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "flagsmith": {
    "score": 85,
@@ -990,7 +990,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "growthbook": {
    "score": 95,
@@ -1002,7 +1002,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "formspree": {
    "score": 85,
@@ -1017,7 +1017,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "web3forms": {
    "score": 90,
@@ -1031,7 +1031,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "alwaysdata": {
    "score": 85,
@@ -1046,7 +1046,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "modal": {
    "score": 90,
@@ -1060,7 +1060,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "northflank": {
    "score": 95,
@@ -1072,7 +1072,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "replit": {
    "score": 95,
@@ -1086,7 +1086,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "leonardo-ai": {
    "score": 95,
@@ -1100,7 +1100,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "recraft": {
    "score": 95,
@@ -1114,7 +1114,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mapbox": {
    "score": 95,
@@ -1126,7 +1126,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "maptiler": {
    "score": 90,
@@ -1140,7 +1140,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "openrouteservice": {
    "score": 85,
@@ -1155,7 +1155,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "axiom": {
    "score": 95,
@@ -1167,7 +1167,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "grafana-cloud": {
    "score": 90,
@@ -1181,7 +1181,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "langfuse-cloud": {
    "score": 95,
@@ -1193,7 +1193,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "weights-and-biases": {
    "score": 85,
@@ -1208,7 +1208,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "ocr-space": {
    "score": 85,
@@ -1223,7 +1223,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "paddle": {
    "score": 95,
@@ -1237,7 +1237,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "inngest": {
    "score": 85,
@@ -1252,7 +1252,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "trigger-dev": {
    "score": 95,
@@ -1264,7 +1264,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "cal-com": {
    "score": 95,
@@ -1276,7 +1276,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "calendly": {
    "score": 95,
@@ -1288,7 +1288,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "apify": {
    "score": 90,
@@ -1302,7 +1302,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "browserless": {
    "score": 90,
@@ -1316,7 +1316,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "doppler": {
    "score": 90,
@@ -1330,7 +1330,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "infisical": {
    "score": 85,
@@ -1345,7 +1345,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "snyk": {
    "score": 90,
@@ -1359,7 +1359,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "sonarqube-cloud": {
    "score": 90,
@@ -1373,7 +1373,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "twilio": {
    "score": 95,
@@ -1387,7 +1387,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cartesia": {
    "score": 95,
@@ -1401,7 +1401,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "backblaze-b2": {
    "score": 85,
@@ -1416,7 +1416,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "chromatic": {
    "score": 90,
@@ -1430,7 +1430,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "codecov": {
    "score": 90,
@@ -1444,7 +1444,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "deepl-api-developer": {
    "score": 90,
@@ -1459,7 +1459,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "better-stack": {
    "score": 80,
@@ -1475,7 +1475,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "uptimerobot": {
    "score": 95,
@@ -1487,7 +1487,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "daily": {
    "score": 85,
@@ -1502,7 +1502,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "livekit": {
    "score": 90,
@@ -1516,7 +1516,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "make": {
    "score": 100,
@@ -1528,7 +1528,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "zapier": {
    "score": 100,
@@ -1540,7 +1540,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "openai-api": {
    "score": 95,
@@ -1554,7 +1554,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "anthropic-api": {
    "score": 95,
@@ -1568,7 +1568,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "xai-grok-api": {
    "score": 90,
@@ -1583,7 +1583,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "perplexity-api": {
    "score": 100,
@@ -1595,7 +1595,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "deepseek-api": {
    "score": 90,
@@ -1610,7 +1610,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "alibaba-qwen-model-studio": {
    "score": 95,
@@ -1624,7 +1624,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "zhipu-glm-zai": {
    "score": 95,
@@ -1638,7 +1638,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "moonshot-kimi-api": {
    "score": 90,
@@ -1653,7 +1653,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "minimax-api": {
    "score": 90,
@@ -1668,7 +1668,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "stepfun": {
    "score": 90,
@@ -1683,7 +1683,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "siliconflow": {
    "score": 90,
@@ -1698,7 +1698,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "novita-ai": {
    "score": 95,
@@ -1712,7 +1712,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hyperbolic": {
    "score": 95,
@@ -1726,7 +1726,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "venice-ai": {
    "score": 90,
@@ -1741,7 +1741,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "chutes": {
    "score": 90,
@@ -1756,7 +1756,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gmi-cloud": {
    "score": 95,
@@ -1770,7 +1770,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "nebius-ai-studio": {
    "score": 100,
@@ -1782,7 +1782,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ai21": {
    "score": 95,
@@ -1796,7 +1796,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "reka": {
    "score": 95,
@@ -1810,7 +1810,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "inception-labs-mercury": {
    "score": 100,
@@ -1822,7 +1822,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "fal-ai": {
    "score": 95,
@@ -1836,7 +1836,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "runway": {
    "score": 100,
@@ -1848,7 +1848,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "luma-dream-machine": {
    "score": 90,
@@ -1863,7 +1863,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "pika": {
    "score": 90,
@@ -1878,7 +1878,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kling-ai": {
    "score": 95,
@@ -1892,7 +1892,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "hailuo-minimax": {
    "score": 100,
@@ -1904,7 +1904,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "suno": {
    "score": 95,
@@ -1918,7 +1918,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "udio": {
    "score": 95,
@@ -1932,7 +1932,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ideogram": {
    "score": 90,
@@ -1947,7 +1947,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "midjourney": {
    "score": 95,
@@ -1961,7 +1961,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "black-forest-labs-flux": {
    "score": 90,
@@ -1976,7 +1976,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "runware": {
    "score": 85,
@@ -1991,7 +1991,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "segmind": {
    "score": 85,
@@ -2006,7 +2006,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gladia": {
    "score": 100,
@@ -2018,7 +2018,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "speechmatics": {
    "score": 100,
@@ -2030,7 +2030,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "rev-ai": {
    "score": 90,
@@ -2045,7 +2045,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "otter-ai": {
    "score": 100,
@@ -2057,7 +2057,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "fireflies-ai": {
    "score": 95,
@@ -2071,7 +2071,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "cursor": {
    "score": 95,
@@ -2085,7 +2085,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "windsurf": {
    "score": 95,
@@ -2099,7 +2099,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "github-copilot-free": {
    "score": 100,
@@ -2111,7 +2111,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tabnine": {
    "score": 80,
@@ -2127,7 +2127,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "continue": {
    "score": 80,
@@ -2143,7 +2143,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "jetbrains-ai-assistant": {
    "score": 95,
@@ -2157,7 +2157,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "amazon-q-developer": {
    "score": 95,
@@ -2171,7 +2171,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "google-jules": {
    "score": 95,
@@ -2185,7 +2185,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "v0-by-vercel": {
    "score": 95,
@@ -2199,7 +2199,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "bolt-new": {
    "score": 100,
@@ -2211,7 +2211,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "lovable": {
    "score": 95,
@@ -2225,7 +2225,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "poolside": {
    "score": 90,
@@ -2240,7 +2240,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "augment-code": {
    "score": 90,
@@ -2255,7 +2255,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "sourcegraph-cody": {
    "score": 80,
@@ -2271,7 +2271,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "amp": {
    "score": 85,
@@ -2286,7 +2286,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "trae": {
    "score": 95,
@@ -2300,7 +2300,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kiro": {
    "score": 95,
@@ -2314,7 +2314,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "zed-ai": {
    "score": 85,
@@ -2329,7 +2329,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "baseten": {
    "score": 90,
@@ -2343,7 +2343,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "runpod": {
    "score": 85,
@@ -2358,7 +2358,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "lambda": {
    "score": 85,
@@ -2373,7 +2373,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "vast-ai": {
    "score": 90,
@@ -2387,7 +2387,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tensordock": {
    "score": 90,
@@ -2401,7 +2401,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "saladcloud": {
    "score": 85,
@@ -2416,7 +2416,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "io-net": {
    "score": 90,
@@ -2430,7 +2430,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "akash-network": {
    "score": 85,
@@ -2445,7 +2445,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ollama-cloud": {
    "score": 85,
@@ -2460,7 +2460,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "weaviate-cloud": {
    "score": 95,
@@ -2474,7 +2474,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "zilliz-cloud": {
    "score": 95,
@@ -2488,7 +2488,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "chroma-cloud": {
    "score": 90,
@@ -2503,7 +2503,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "exa": {
    "score": 95,
@@ -2517,7 +2517,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "firecrawl": {
    "score": 90,
@@ -2531,7 +2531,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "serper": {
    "score": 95,
@@ -2545,7 +2545,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "serpapi": {
    "score": 95,
@@ -2559,7 +2559,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "browserbase": {
    "score": 95,
@@ -2571,7 +2571,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "steel-dev": {
    "score": 90,
@@ -2585,7 +2585,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "e2b": {
    "score": 95,
@@ -2597,7 +2597,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "daytona": {
    "score": 90,
@@ -2611,7 +2611,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "langsmith": {
    "score": 90,
@@ -2625,7 +2625,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "helicone": {
    "score": 90,
@@ -2639,7 +2639,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "portkey": {
    "score": 90,
@@ -2653,7 +2653,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "prime-intellect": {
    "score": 85,
@@ -2668,7 +2668,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "chatgpt-app": {
    "score": 95,
@@ -2682,7 +2682,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "claude-app": {
    "score": 100,
@@ -2694,7 +2694,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gemini-app": {
    "score": 100,
@@ -2706,7 +2706,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "microsoft-copilot-app": {
    "score": 100,
@@ -2718,7 +2718,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "perplexity-app": {
    "score": 100,
@@ -2730,7 +2730,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "grok-app": {
    "score": 100,
@@ -2742,7 +2742,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "deepseek-chat-app": {
    "score": 95,
@@ -2756,7 +2756,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kimi-app": {
    "score": 100,
@@ -2768,7 +2768,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "qwen-chat-app": {
    "score": 95,
@@ -2782,7 +2782,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "poe-app": {
    "score": 100,
@@ -2794,7 +2794,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "character-ai-app": {
    "score": 90,
@@ -2808,7 +2808,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gamma-app": {
    "score": 100,
@@ -2820,7 +2820,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "canva-ai-app": {
    "score": 100,
@@ -2832,7 +2832,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "capcut-app": {
    "score": 100,
@@ -2844,7 +2844,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "descript-app": {
    "score": 100,
@@ -2856,7 +2856,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "notion-ai-app": {
    "score": 100,
@@ -2868,7 +2868,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "grammarly-app": {
    "score": 100,
@@ -2880,7 +2880,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "quillbot-app": {
    "score": 90,
@@ -2895,7 +2895,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "meta-ai-app": {
    "score": 95,
@@ -2909,7 +2909,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "muse": {
    "score": 90,
@@ -2924,7 +2924,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "pi-app": {
    "score": 80,
@@ -2940,7 +2940,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "you-com-app": {
    "score": 85,
@@ -2956,7 +2956,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "huggingchat-app": {
    "score": 90,
@@ -2971,7 +2971,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "jasper": {
    "score": 100,
@@ -2983,7 +2983,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "copy-ai": {
    "score": 90,
@@ -2998,7 +2998,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "writesonic": {
    "score": 100,
@@ -3010,7 +3010,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "rytr": {
    "score": 95,
@@ -3022,7 +3022,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "sudowrite": {
    "score": 95,
@@ -3036,7 +3036,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lex": {
    "score": 80,
@@ -3052,7 +3052,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "textcortex": {
    "score": 90,
@@ -3066,7 +3066,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hyperwrite": {
    "score": 90,
@@ -3080,7 +3080,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "anyword": {
    "score": 85,
@@ -3095,7 +3095,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "wordtune": {
    "score": 95,
@@ -3107,7 +3107,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pictory": {
    "score": 95,
@@ -3119,7 +3119,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "invideo": {
    "score": 100,
@@ -3131,7 +3131,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "fliki": {
    "score": 95,
@@ -3143,7 +3143,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "heygen": {
    "score": 100,
@@ -3155,7 +3155,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "synthesia": {
    "score": 95,
@@ -3169,7 +3169,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "d-id": {
    "score": 95,
@@ -3183,7 +3183,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "colossyan": {
    "score": 95,
@@ -3195,7 +3195,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "steve-ai": {
    "score": 85,
@@ -3210,7 +3210,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "veed": {
    "score": 95,
@@ -3224,7 +3224,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kapwing": {
    "score": 95,
@@ -3238,7 +3238,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "opus-clip": {
    "score": 100,
@@ -3250,7 +3250,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "wisecut": {
    "score": 90,
@@ -3264,7 +3264,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "submagic": {
    "score": 100,
@@ -3276,7 +3276,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "captions": {
    "score": 95,
@@ -3290,7 +3290,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mubert": {
    "score": 90,
@@ -3304,7 +3304,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "soundraw": {
    "score": 90,
@@ -3318,7 +3318,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "aiva": {
    "score": 95,
@@ -3330,7 +3330,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "beatoven": {
    "score": 90,
@@ -3344,7 +3344,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lalal-ai": {
    "score": 100,
@@ -3356,7 +3356,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "krisp": {
    "score": 100,
@@ -3368,7 +3368,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "adobe-podcast": {
    "score": 90,
@@ -3382,7 +3382,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "riverside": {
    "score": 95,
@@ -3394,7 +3394,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "playht": {
    "score": 95,
@@ -3408,7 +3408,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "resemble-ai": {
    "score": 95,
@@ -3422,7 +3422,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "murf": {
    "score": 100,
@@ -3434,7 +3434,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "speechify": {
    "score": 100,
@@ -3446,7 +3446,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "naturalreader": {
    "score": 95,
@@ -3458,7 +3458,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tome": {
    "score": 80,
@@ -3474,7 +3474,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "beautiful-ai": {
    "score": 95,
@@ -3486,7 +3486,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "slidesai": {
    "score": 90,
@@ -3500,7 +3500,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pitch": {
    "score": 90,
@@ -3514,7 +3514,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "prezi": {
    "score": 95,
@@ -3526,7 +3526,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kittl": {
    "score": 95,
@@ -3538,7 +3538,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "looka": {
    "score": 85,
@@ -3553,7 +3553,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "designs-ai": {
    "score": 85,
@@ -3568,7 +3568,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "khroma": {
    "score": 90,
@@ -3582,7 +3582,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "uizard": {
    "score": 95,
@@ -3594,7 +3594,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "google-stitch": {
    "score": 90,
@@ -3608,7 +3608,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "visily": {
    "score": 80,
@@ -3624,7 +3624,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "relume": {
    "score": 95,
@@ -3636,7 +3636,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "framer": {
    "score": 90,
@@ -3650,7 +3650,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "webflow": {
    "score": 90,
@@ -3664,7 +3664,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "durable": {
    "score": 90,
@@ -3678,7 +3678,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "10web": {
    "score": 95,
@@ -3690,7 +3690,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hostinger-ai-builder": {
    "score": 90,
@@ -3704,7 +3704,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "photoroom": {
    "score": 90,
@@ -3718,7 +3718,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pixelcut": {
    "score": 90,
@@ -3732,7 +3732,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "clipdrop": {
    "score": 90,
@@ -3746,7 +3746,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "fotor": {
    "score": 95,
@@ -3758,7 +3758,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "picsart": {
    "score": 100,
@@ -3770,7 +3770,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "adobe-firefly": {
    "score": 95,
@@ -3784,7 +3784,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "bing-image-creator": {
    "score": 95,
@@ -3798,7 +3798,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "nightcafe": {
    "score": 90,
@@ -3812,7 +3812,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "craiyon": {
    "score": 95,
@@ -3824,7 +3824,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "remini": {
    "score": 90,
@@ -3838,7 +3838,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lensa-ai": {
    "score": 90,
@@ -3852,7 +3852,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "artbreeder": {
    "score": 90,
@@ -3866,7 +3866,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "surfer": {
    "score": 95,
@@ -3878,7 +3878,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "semrush": {
    "score": 95,
@@ -3890,7 +3890,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ahrefs": {
    "score": 95,
@@ -3902,7 +3902,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "adcreative-ai": {
    "score": 90,
@@ -3916,7 +3916,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "predis-ai": {
    "score": 95,
@@ -3928,7 +3928,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "buffer": {
    "score": 90,
@@ -3942,7 +3942,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hootsuite": {
    "score": 90,
@@ -3956,7 +3956,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "later": {
    "score": 90,
@@ -3970,7 +3970,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "metricool": {
    "score": 95,
@@ -3982,7 +3982,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "frase": {
    "score": 95,
@@ -3994,7 +3994,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "shopify-sidekick": {
    "score": 100,
@@ -4006,7 +4006,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "wix-ai": {
    "score": 95,
@@ -4020,7 +4020,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "squarespace-ai": {
    "score": 95,
@@ -4034,7 +4034,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "copymonkey": {
    "score": 90,
@@ -4048,7 +4048,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "describely": {
    "score": 95,
@@ -4060,7 +4060,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "hypotenuse-ai": {
    "score": 85,
@@ -4075,7 +4075,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "fathom": {
    "score": 90,
@@ -4089,7 +4089,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tldv": {
    "score": 95,
@@ -4101,7 +4101,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "granola": {
    "score": 90,
@@ -4115,7 +4115,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mem": {
    "score": 85,
@@ -4130,7 +4130,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "motion": {
    "score": 95,
@@ -4142,7 +4142,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "reclaim-ai": {
    "score": 85,
@@ -4157,7 +4157,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "sunsama": {
    "score": 90,
@@ -4171,7 +4171,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "todoist-ai": {
    "score": 85,
@@ -4186,7 +4186,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "clickup-ai": {
    "score": 95,
@@ -4198,7 +4198,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "asana-ai": {
    "score": 95,
@@ -4210,7 +4210,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "monday-ai": {
    "score": 95,
@@ -4222,7 +4222,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "rows": {
    "score": 95,
@@ -4234,7 +4234,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "julius-ai": {
    "score": 85,
@@ -4249,7 +4249,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hex": {
    "score": 90,
@@ -4263,7 +4263,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lindy": {
    "score": 100,
@@ -4275,7 +4275,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "relevance-ai": {
    "score": 85,
@@ -4290,7 +4290,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "manus": {
    "score": 95,
@@ -4304,7 +4304,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "genspark": {
    "score": 100,
@@ -4316,7 +4316,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "crewai": {
    "score": 85,
@@ -4331,7 +4331,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "autogpt": {
    "score": 95,
@@ -4343,7 +4343,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "agentgpt": {
    "score": 90,
@@ -4357,7 +4357,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "bardeen": {
    "score": 85,
@@ -4372,7 +4372,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "axiom-ai-browser": {
    "score": 95,
@@ -4384,7 +4384,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gumloop": {
    "score": 95,
@@ -4396,7 +4396,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "relay-app": {
    "score": 85,
@@ -4411,7 +4411,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "n8n-ai": {
    "score": 90,
@@ -4426,7 +4426,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ifttt-ai": {
    "score": 90,
@@ -4440,7 +4440,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "intercom-fin": {
    "score": 100,
@@ -4452,7 +4452,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "zendesk-ai": {
    "score": 95,
@@ -4466,7 +4466,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "tidio-lyro": {
    "score": 95,
@@ -4478,7 +4478,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "crisp-ai": {
    "score": 95,
@@ -4490,7 +4490,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "drift-salesloft": {
    "score": 85,
@@ -4505,7 +4505,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "chatbase": {
    "score": 95,
@@ -4517,7 +4517,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "sitegpt": {
    "score": 90,
@@ -4531,7 +4531,7 @@
     "notes"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "customgpt": {
    "score": 90,
@@ -4545,7 +4545,7 @@
     "notes"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "voiceflow": {
    "score": 100,
@@ -4557,7 +4557,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "botpress": {
    "score": 95,
@@ -4571,7 +4571,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "polymer-search": {
    "score": 95,
@@ -4583,7 +4583,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "akkio": {
    "score": 90,
@@ -4597,7 +4597,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "obviously-ai": {
    "score": 85,
@@ -4612,7 +4612,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "monkeylearn": {
    "score": 95,
@@ -4624,7 +4624,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "levity": {
    "score": 80,
@@ -4640,7 +4640,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "datarobot": {
    "score": 90,
@@ -4654,7 +4654,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "h2o-ai": {
    "score": 95,
@@ -4666,7 +4666,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "khanmigo": {
    "score": 95,
@@ -4680,7 +4680,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "duolingo": {
    "score": 100,
@@ -4692,7 +4692,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "quizlet": {
    "score": 100,
@@ -4704,7 +4704,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "photomath": {
    "score": 95,
@@ -4716,7 +4716,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "wolfram-alpha": {
    "score": 100,
@@ -4728,7 +4728,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "symbolab": {
    "score": 90,
@@ -4742,7 +4742,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "elicit": {
    "score": 95,
@@ -4754,7 +4754,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "consensus": {
    "score": 95,
@@ -4766,7 +4766,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "semantic-scholar": {
    "score": 90,
@@ -4780,7 +4780,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "researchrabbit": {
    "score": 95,
@@ -4792,7 +4792,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "brainly": {
    "score": 100,
@@ -4804,7 +4804,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "chegg": {
    "score": 85,
@@ -4819,7 +4819,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "anki": {
    "score": 95,
@@ -4831,7 +4831,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "brilliant": {
    "score": 95,
@@ -4843,7 +4843,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "google-translate": {
    "score": 95,
@@ -4857,7 +4857,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "microsoft-translator": {
    "score": 90,
@@ -4871,7 +4871,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lingvanex": {
    "score": 85,
@@ -4886,7 +4886,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "yandex-translate": {
    "score": 90,
@@ -4900,7 +4900,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "papago": {
    "score": 90,
@@ -4914,7 +4914,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "teal": {
    "score": 95,
@@ -4926,7 +4926,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kickresume": {
    "score": 95,
@@ -4938,7 +4938,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "rezi": {
    "score": 95,
@@ -4950,7 +4950,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "jobscan": {
    "score": 95,
@@ -4962,7 +4962,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "resume-io": {
    "score": 95,
@@ -4974,7 +4974,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "enhancv": {
    "score": 95,
@@ -4986,7 +4986,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ramp": {
    "score": 95,
@@ -5000,7 +5000,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "quickbooks-online": {
    "score": 100,
@@ -5012,7 +5012,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "xero": {
    "score": 100,
@@ -5024,7 +5024,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "digits": {
    "score": 85,
@@ -5039,7 +5039,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pilot": {
    "score": 85,
@@ -5054,7 +5054,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "fitbod": {
    "score": 95,
@@ -5068,7 +5068,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "freeletics": {
    "score": 90,
@@ -5082,7 +5082,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "wysa": {
    "score": 95,
@@ -5094,7 +5094,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "flo": {
    "score": 95,
@@ -5106,7 +5106,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "myfitnesspal": {
    "score": 95,
@@ -5118,7 +5118,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "donotpay": {
    "score": 85,
@@ -5133,7 +5133,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "harvey": {
    "score": 85,
@@ -5149,7 +5149,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "spellbook": {
    "score": 85,
@@ -5164,7 +5164,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cocounsel": {
    "score": 80,
@@ -5180,7 +5180,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "lexis-plus-ai": {
    "score": 80,
@@ -5196,7 +5196,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "zillow": {
    "score": 90,
@@ -5210,7 +5210,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "redfin": {
    "score": 95,
@@ -5222,7 +5222,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "realtor-com": {
    "score": 90,
@@ -5236,7 +5236,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "eliseai": {
    "score": 80,
@@ -5252,7 +5252,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lofty": {
    "score": 90,
@@ -5266,7 +5266,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "playground-ai": {
    "score": 85,
@@ -5281,7 +5281,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "krea-ai": {
    "score": 90,
@@ -5295,7 +5295,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "magnific": {
    "score": 85,
@@ -5310,7 +5310,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tensor-art": {
    "score": 90,
@@ -5325,7 +5325,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "seaart-ai": {
    "score": 90,
@@ -5339,7 +5339,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pixai": {
    "score": 85,
@@ -5354,7 +5354,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "civitai": {
    "score": 85,
@@ -5369,7 +5369,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "imagineart": {
    "score": 90,
@@ -5383,7 +5383,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "starryai": {
    "score": 85,
@@ -5398,7 +5398,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "openart": {
    "score": 90,
@@ -5412,7 +5412,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "getimg-ai": {
    "score": 85,
@@ -5427,7 +5427,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "flair-ai": {
    "score": 80,
@@ -5443,7 +5443,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pebblely": {
    "score": 85,
@@ -5458,7 +5458,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "claid": {
    "score": 90,
@@ -5472,7 +5472,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "snapedit": {
    "score": 85,
@@ -5487,7 +5487,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "picwish": {
    "score": 85,
@@ -5502,7 +5502,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "erase-bg": {
    "score": 85,
@@ -5517,7 +5517,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pixverse": {
    "score": 90,
@@ -5531,7 +5531,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "vidu": {
    "score": 90,
@@ -5545,7 +5545,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "higgsfield": {
    "score": 90,
@@ -5559,7 +5559,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "ltx-studio": {
    "score": 95,
@@ -5571,7 +5571,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "dreamina": {
    "score": 95,
@@ -5583,7 +5583,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "google-flow": {
    "score": 90,
@@ -5597,7 +5597,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tavus": {
    "score": 85,
@@ -5612,7 +5612,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hedra": {
    "score": 90,
@@ -5626,7 +5626,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "vizard": {
    "score": 95,
@@ -5638,7 +5638,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "klap": {
    "score": 90,
@@ -5652,7 +5652,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "creatify": {
    "score": 95,
@@ -5664,7 +5664,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lumen5": {
    "score": 95,
@@ -5676,7 +5676,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "vyond": {
    "score": 90,
@@ -5690,7 +5690,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "sync-labs": {
    "score": 90,
@@ -5704,7 +5704,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "rask-ai": {
    "score": 95,
@@ -5716,7 +5716,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "arcads": {
    "score": 95,
@@ -5728,7 +5728,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kaiber": {
    "score": 85,
@@ -5743,7 +5743,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "stable-audio": {
    "score": 90,
@@ -5757,7 +5757,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "boomy": {
    "score": 95,
@@ -5771,7 +5771,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "loudly": {
    "score": 95,
@@ -5783,7 +5783,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kits-ai": {
    "score": 90,
@@ -5797,7 +5797,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "rime": {
    "score": 95,
@@ -5809,7 +5809,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "fish-audio": {
    "score": 95,
@@ -5821,7 +5821,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "inworld-ai": {
    "score": 85,
@@ -5836,7 +5836,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "soniox": {
    "score": 90,
@@ -5850,7 +5850,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "azure-ai-speech": {
    "score": 90,
@@ -5864,7 +5864,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "google-cloud-text-to-speech": {
    "score": 90,
@@ -5878,7 +5878,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "amazon-polly": {
    "score": 90,
@@ -5892,7 +5892,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "auphonic": {
    "score": 90,
@@ -5906,7 +5906,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "moises": {
    "score": 90,
@@ -5920,7 +5920,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "turboscribe": {
    "score": 95,
@@ -5932,7 +5932,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "cleanvoice": {
    "score": 95,
@@ -5944,7 +5944,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "landr": {
    "score": 85,
@@ -5959,7 +5959,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "narakeet": {
    "score": 90,
@@ -5973,7 +5973,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "wellsaid-labs": {
    "score": 80,
@@ -5989,7 +5989,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "voicemod": {
    "score": 90,
@@ -6003,7 +6003,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "baidu-qianfan-ernie": {
    "score": 90,
@@ -6017,7 +6017,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tencent-tokenhub-hunyuan": {
    "score": 90,
@@ -6031,7 +6031,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "volcengine-ark-doubao": {
    "score": 85,
@@ -6046,7 +6046,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "iflytek-spark-api": {
    "score": 85,
@@ -6061,7 +6061,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "baichuan-api": {
    "score": 90,
@@ -6075,7 +6075,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ovhcloud-ai-endpoints": {
    "score": 90,
@@ -6089,7 +6089,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "scaleway-generative-apis": {
    "score": 85,
@@ -6104,7 +6104,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "infomaniak-ai-services": {
    "score": 90,
@@ -6118,7 +6118,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "cloudflare-workers-ai": {
    "score": 95,
@@ -6130,7 +6130,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "aws-bedrock": {
    "score": 85,
@@ -6145,7 +6145,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "azure-openai": {
    "score": 85,
@@ -6160,7 +6160,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ibm-watsonx-ai": {
    "score": 85,
@@ -6175,7 +6175,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "vercel-ai-gateway": {
    "score": 95,
@@ -6187,7 +6187,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "requesty": {
    "score": 90,
@@ -6201,7 +6201,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "eden-ai": {
    "score": 85,
@@ -6216,7 +6216,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "aiml-api": {
    "score": 90,
@@ -6230,7 +6230,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "deepinfra": {
    "score": 90,
@@ -6244,7 +6244,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "featherless-ai": {
    "score": 85,
@@ -6259,7 +6259,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "upstage-solar-api": {
    "score": 85,
@@ -6274,7 +6274,7 @@
     "expires"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "opper-ai": {
    "score": 90,
@@ -6288,7 +6288,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "claude-code": {
    "score": 85,
@@ -6303,7 +6303,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "openai-codex": {
    "score": 85,
@@ -6318,7 +6318,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "google-antigravity": {
    "score": 85,
@@ -6333,7 +6333,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "cline": {
    "score": 85,
@@ -6348,7 +6348,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "aider": {
    "score": 85,
@@ -6363,7 +6363,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "opencode": {
    "score": 90,
@@ -6377,7 +6377,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "kilo-code": {
    "score": 85,
@@ -6392,7 +6392,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "roomote": {
    "score": 90,
@@ -6406,7 +6406,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "coderabbit": {
    "score": 90,
@@ -6420,7 +6420,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "greptile": {
    "score": 85,
@@ -6435,7 +6435,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "qodo": {
    "score": 95,
@@ -6447,7 +6447,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "factory-droid": {
    "score": 85,
@@ -6462,7 +6462,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "warp": {
    "score": 85,
@@ -6477,7 +6477,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "base44": {
    "score": 85,
@@ -6492,7 +6492,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "emergent": {
    "score": 90,
@@ -6506,7 +6506,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "openhands": {
    "score": 85,
@@ -6521,7 +6521,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "goose": {
    "score": 85,
@@ -6536,7 +6536,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "dyad": {
    "score": 90,
@@ -6550,7 +6550,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gitlab-duo": {
    "score": 85,
@@ -6565,7 +6565,7 @@
     "expires"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "scalenut": {
    "score": 90,
@@ -6579,7 +6579,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "marketmuse": {
    "score": 85,
@@ -6594,7 +6594,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "clearscope": {
    "score": 90,
@@ -6608,7 +6608,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "writer": {
    "score": 90,
@@ -6622,7 +6622,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "byword": {
    "score": 95,
@@ -6634,7 +6634,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "koala-ai": {
    "score": 95,
@@ -6646,7 +6646,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "junia-ai": {
    "score": 95,
@@ -6658,7 +6658,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "prowritingaid": {
    "score": 90,
@@ -6672,7 +6672,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "languagetool": {
    "score": 95,
@@ -6684,7 +6684,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "neuronwriter": {
    "score": 95,
@@ -6696,7 +6696,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ubersuggest": {
    "score": 90,
@@ -6710,7 +6710,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "se-ranking": {
    "score": 95,
@@ -6722,7 +6722,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "sprout-social": {
    "score": 95,
@@ -6734,7 +6734,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "socialbee": {
    "score": 95,
@@ -6746,7 +6746,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "publer": {
    "score": 95,
@@ -6758,7 +6758,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "vista-social": {
    "score": 95,
@@ -6770,7 +6770,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kit": {
    "score": 90,
@@ -6784,7 +6784,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "beehiiv": {
    "score": 90,
@@ -6798,7 +6798,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "klaviyo": {
    "score": 90,
@@ -6812,7 +6812,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "instantly": {
    "score": 95,
@@ -6824,7 +6824,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "read-ai": {
    "score": 90,
@@ -6838,7 +6838,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "meetgeek": {
    "score": 95,
@@ -6850,7 +6850,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tactiq": {
    "score": 95,
@@ -6862,7 +6862,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "circleback": {
    "score": 90,
@@ -6876,7 +6876,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "avoma": {
    "score": 95,
@@ -6888,7 +6888,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "sembly-ai": {
    "score": 90,
@@ -6902,7 +6902,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "notta": {
    "score": 95,
@@ -6914,7 +6914,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "grain": {
    "score": 90,
@@ -6928,7 +6928,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "fellow": {
    "score": 90,
@@ -6942,7 +6942,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "supernormal": {
    "score": 95,
@@ -6954,7 +6954,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "claap": {
    "score": 90,
@@ -6968,7 +6968,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "gong": {
    "score": 80,
@@ -6984,7 +6984,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tana": {
    "score": 90,
@@ -6998,7 +6998,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "akiflow": {
    "score": 95,
@@ -7010,7 +7010,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "recall": {
    "score": 95,
@@ -7022,7 +7022,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "saner-ai": {
    "score": 90,
@@ -7036,7 +7036,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "plus-ai": {
    "score": 95,
@@ -7048,7 +7048,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "decktopus": {
    "score": 90,
@@ -7062,7 +7062,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "presentations-ai": {
    "score": 90,
@@ -7076,7 +7076,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "slidebean": {
    "score": 95,
@@ -7088,7 +7088,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "alai": {
    "score": 90,
@@ -7102,7 +7102,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "storydoc": {
    "score": 95,
@@ -7114,7 +7114,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "visme": {
    "score": 95,
@@ -7126,7 +7126,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "adobe-express": {
    "score": 95,
@@ -7138,7 +7138,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "piktochart": {
    "score": 95,
@@ -7150,7 +7150,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "venngage": {
    "score": 90,
@@ -7164,7 +7164,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "vistacreate": {
    "score": 95,
@@ -7176,7 +7176,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tailor-brands": {
    "score": 80,
@@ -7192,7 +7192,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "dora-ai": {
    "score": 95,
@@ -7206,7 +7206,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "mixo": {
    "score": 95,
@@ -7218,7 +7218,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "softr": {
    "score": 95,
@@ -7230,7 +7230,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "dorik": {
    "score": 90,
@@ -7244,7 +7244,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "pipedream": {
    "score": 90,
@@ -7258,7 +7258,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "activepieces": {
    "score": 95,
@@ -7270,7 +7270,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "dify": {
    "score": 90,
@@ -7284,7 +7284,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "flowise": {
    "score": 85,
@@ -7299,7 +7299,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "langflow": {
    "score": 85,
@@ -7314,7 +7314,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "coze": {
    "score": 85,
@@ -7330,7 +7330,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mindstudio": {
    "score": 90,
@@ -7344,7 +7344,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "stackai": {
    "score": 85,
@@ -7359,7 +7359,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "dust": {
    "score": 90,
@@ -7373,7 +7373,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "browse-ai": {
    "score": 95,
@@ -7385,7 +7385,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gemini-notebook": {
    "score": 95,
@@ -7397,7 +7397,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "scite": {
    "score": 85,
@@ -7412,7 +7412,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "litmaps": {
    "score": 90,
@@ -7426,7 +7426,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "connected-papers": {
    "score": 90,
@@ -7440,7 +7440,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "scispace": {
    "score": 90,
@@ -7454,7 +7454,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "chatpdf": {
    "score": 95,
@@ -7466,7 +7466,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "openalex": {
    "score": 90,
@@ -7480,7 +7480,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kagi-search": {
    "score": 90,
@@ -7494,7 +7494,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "linkup": {
    "score": 90,
@@ -7508,7 +7508,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "parallel-ai": {
    "score": 95,
@@ -7520,7 +7520,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "valyu": {
    "score": 95,
@@ -7532,7 +7532,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "meilisearch-cloud": {
    "score": 95,
@@ -7544,7 +7544,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gauth": {
    "score": 95,
@@ -7556,7 +7556,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "knowunity": {
    "score": 90,
@@ -7570,7 +7570,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "studyfetch": {
    "score": 90,
@@ -7584,7 +7584,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "numerade": {
    "score": 90,
@@ -7598,7 +7598,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "remnote": {
    "score": 90,
@@ -7612,7 +7612,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "course-hero": {
    "score": 95,
@@ -7626,7 +7626,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "memrise": {
    "score": 90,
@@ -7640,7 +7640,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "brainscape": {
    "score": 90,
@@ -7654,7 +7654,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "github-pages": {
    "score": 80,
@@ -7670,7 +7670,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "koyeb": {
    "score": 90,
@@ -7684,7 +7684,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tidb-cloud": {
    "score": 90,
@@ -7698,7 +7698,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "cockroachdb-cloud": {
    "score": 95,
@@ -7710,7 +7710,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "redis-cloud": {
    "score": 90,
@@ -7724,7 +7724,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kinde": {
    "score": 95,
@@ -7736,7 +7736,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "stytch": {
    "score": 85,
@@ -7751,7 +7751,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "logto-cloud": {
    "score": 90,
@@ -7765,7 +7765,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "tigris": {
    "score": 90,
@@ -7779,7 +7779,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "honeycomb": {
    "score": 90,
@@ -7793,7 +7793,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "new-relic": {
    "score": 95,
@@ -7805,7 +7805,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "rollbar": {
    "score": 95,
@@ -7817,7 +7817,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "bitbucket-pipelines": {
    "score": 90,
@@ -7831,7 +7831,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "configcat": {
    "score": 95,
@@ -7843,7 +7843,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "datocms": {
    "score": 85,
@@ -7858,7 +7858,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "prismic": {
    "score": 85,
@@ -7873,7 +7873,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "healthchecks-io": {
    "score": 85,
@@ -7888,7 +7888,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "svix": {
    "score": 90,
@@ -7902,7 +7902,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "ngrok": {
    "score": 90,
@@ -7916,7 +7916,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "scrapingbee": {
    "score": 90,
@@ -7930,7 +7930,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "scraperapi": {
    "score": 95,
@@ -7942,7 +7942,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "zenrows": {
    "score": 95,
@@ -7954,7 +7954,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mindee": {
    "score": 95,
@@ -7966,7 +7966,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "llamaparse": {
    "score": 90,
@@ -7980,7 +7980,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mathpix-ocr-api": {
    "score": 90,
@@ -7994,7 +7994,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mixedbread": {
    "score": 90,
@@ -8008,7 +8008,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "nomic-atlas": {
    "score": 90,
@@ -8022,7 +8022,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "geoapify": {
    "score": 95,
@@ -8034,7 +8034,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "opencage": {
    "score": 90,
@@ -8048,7 +8048,7 @@
     "expires"
    ],
    "verified_at": "2026-12-18",
-   "age_days": 2
+   "age_days": 3
   },
   "locationiq": {
    "score": 90,
@@ -8062,7 +8062,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "openweather": {
    "score": 90,
@@ -8076,7 +8076,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "weatherapi-com": {
    "score": 95,
@@ -8088,7 +8088,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "alpha-vantage": {
    "score": 85,
@@ -8103,7 +8103,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "twelve-data": {
    "score": 95,
@@ -8115,7 +8115,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "finnhub": {
    "score": 90,
@@ -8129,7 +8129,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "coingecko-api": {
    "score": 90,
@@ -8143,7 +8143,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "newsapi-org": {
    "score": 90,
@@ -8157,7 +8157,7 @@
     "paid_from"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gnews-api": {
    "score": 95,
@@ -8169,7 +8169,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "lara-translate-api": {
    "score": 95,
@@ -8181,7 +8181,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "hubspot-crm": {
    "score": 95,
@@ -8195,7 +8195,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "zoho-crm": {
    "score": 95,
@@ -8207,7 +8207,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "mailgun": {
    "score": 95,
@@ -8219,7 +8219,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "loops": {
    "score": 90,
@@ -8233,7 +8233,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "fillout": {
    "score": 90,
@@ -8247,7 +8247,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "freshdesk": {
    "score": 95,
@@ -8259,7 +8259,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "reface": {
    "score": 85,
@@ -8274,7 +8274,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "faceapp": {
    "score": 90,
@@ -8288,7 +8288,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "facetune": {
    "score": 85,
@@ -8303,7 +8303,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "letsenhance": {
    "score": 85,
@@ -8318,7 +8318,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "topaz-photo": {
    "score": 85,
@@ -8333,7 +8333,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "headshotpro": {
    "score": 85,
@@ -8348,7 +8348,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "aragon-ai": {
    "score": 85,
@@ -8363,7 +8363,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "solvely": {
    "score": 90,
@@ -8377,7 +8377,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "gptzero": {
    "score": 90,
@@ -8391,7 +8391,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "undetectable-ai": {
    "score": 90,
@@ -8405,7 +8405,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "novoresume": {
    "score": 90,
@@ -8419,7 +8419,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "zety": {
    "score": 95,
@@ -8433,7 +8433,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "resume-worded": {
    "score": 90,
@@ -8447,7 +8447,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "planner-5d": {
    "score": 90,
@@ -8461,7 +8461,7 @@
     "card_required"
    ],
    "verified_at": "2026-12-19",
-   "age_days": 1
+   "age_days": 2
   },
   "interior-ai": {
    "score": 85,
@@ -8476,7 +8476,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "brandmark": {
    "score": 85,
@@ -8491,7 +8491,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "replika": {
    "score": 85,
@@ -8506,7 +8506,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "kindroid": {
    "score": 85,
@@ -8521,7 +8521,7 @@
     "expires"
    ],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   },
   "nomi-ai": {
    "score": 95,
@@ -8533,7 +8533,7 @@
    },
    "missing_core_fields": [],
    "verified_at": "2026-12-17",
-   "age_days": 3
+   "age_days": 4
   }
  }
 }

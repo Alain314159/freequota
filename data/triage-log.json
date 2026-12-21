@@ -1144,5 +1144,60 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 0,
     "new_hash": "6eb340b72b3eede00b0564d715d73617a954cfe023f0ae30b3601cf04e8a6ba4"
+  },
+  {
+    "date": "2026-12-21",
+    "action": "auto-dismissed-noise",
+    "service_id": "dora-ai",
+    "service": "Dora AI",
+    "flag_date": "2026-12-21",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 30,
+    "new_hash": "25311f47cd4547c17705411ec7787429309859f588951e4508e9f4fbcf8e894a"
+  },
+  {
+    "date": "2026-12-21",
+    "action": "auto-dismissed-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-21",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 30,
+    "new_hash": "e8691aa4ec6f1093dd98759b797914b5ac093f3a2d269130324fe2c2cdd763bf"
+  },
+  {
+    "date": "2026-12-21",
+    "action": "auto-dismissed-noise",
+    "service_id": "fitbod",
+    "service": "Fitbod",
+    "flag_date": "2026-12-21",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 24,
+    "new_hash": "75f0b21ac449bc7cda336e6a0f7999f84e4b1702ca4c0a7f86e8d3d7a824e863"
+  },
+  {
+    "date": "2026-12-21",
+    "action": "auto-dismissed-noise",
+    "service_id": "quizlet",
+    "service": "Quizlet",
+    "flag_date": "2026-12-21",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 24,
+    "new_hash": "c3caf11a13c5a66d6a95018b5f278a96aa28535c7875838fbaa6dfd937d1af63"
+  },
+  {
+    "date": "2026-12-21",
+    "action": "auto-dismissed-noise",
+    "service_id": "lex",
+    "service": "Lex",
+    "flag_date": "2026-12-21",
+    "check_kind": "primary",
+    "reason": "diff identical after stripping volatile JSON-LD keys",
+    "diff_relevance": 0,
+    "new_hash": "130598ed646855498a73fe3b98e66d96389a56418dc92bc8956d32483f47399f"
   }
 ]

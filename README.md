@@ -14,7 +14,7 @@ re-verification (unreviewed flags are not published).
 bot hashes the official pricing/source page; secondary means that page blocks
 the bot, so it hashes a secondary official page instead (`check_url`: docs,
 changelog, status page or official releases) — a weaker signal, counted
-separately. Coverage counts entries with a stored snapshot; on 2026-12-20 the bot actually fetched 612 pages (595 primary + 17 secondary), 16 failed, 45 flagged pending review. The other 1 entries have no automated check yet and are
+separately. Coverage counts entries with a stored snapshot; on 2026-12-21 the bot actually fetched 612 pages (595 primary + 17 secondary), 16 failed, 73 flagged pending review. The other 1 entries have no automated check yet and are
 queued for manual review in the weekly `coverage-review` issue. A flagged
 change means the checked page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed.
