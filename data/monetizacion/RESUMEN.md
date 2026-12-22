@@ -1,0 +1,6 @@
+# Monetización FreeQuota — síntesis 50 agentes Muse (2026-12-22)
+Estado verificado: 628 servicios/462 gratis, 52 pageviews totales (solo home mide), 0 donaciones, bot verde 627/628, 117 pending.
+Veredicto: no hay problema de cobro, hay ausencia de tráfico/medición. Ads hoy ~$0.03-0.16; Adsterra a ~10k pv/mes, payout USDT TRC20/ERC20 min $100. Sponsor 29 USDT es founding/goodwill, pero slot no definido/implementado: primer bloqueo. Donaciones: confianza existe, ask desconectado de fichas/hubs y E2E sin probar (2-3 USDT).
+Top moves ICE: 1 GitHub funnel, 2 Search Console+medición todas páginas, 3 definir sponsor, 4 owner box fichas (corregir/claim/badge), 5 triaje pending, 6 bloque donación, 7 alternatives/compare+enlazado, 8 stats citable, 9 dataset/API, 10 lanzamiento enero (HN a mano Alain).
+Implementado seguro en repo (sin deploy): RSS autodiscovery home, Sponsor en nav, conteos 627->628 badge/data, lastmod sitemap cap hoy, dataset HF/Kaggle+schema+badge worker regenerados 628/462.
+Necesita sí Alain: deploy, Search Console (cuenta Google), definir slot sponsor/precio/segmento sin-free, prueba donación real 2-3 USDT, lanzamiento/contactos/publicar, cuentas HF/Kaggle/Adsterra, dominio pago (descartado por ahora), stats públicas sí/no, licencia dataset.

@@ -1,0 +1,60 @@
+# 33 — El comparador como activo compartible y SEO
+
+Revisor 33/50 · 2026-12-22 · Solo informe: sin código, sin gasto, sin publicar ni contactar.
+Estado de partida (`PIZARRA.md`): 628 servicios / 462 gratis, 52 pageviews, 0 donaciones.
+
+## Veredicto en una línea
+
+El comparador es probablemente el **activo SEO/compartible con mejor relación impacto/esfuerzo que ya existe** —hay 15 páginas «X vs Y» estáticas e indexables y un comparador interactivo de hasta 4 con enlace compartible—, pero hoy está **desconectado del dinero y casi huérfano**: la home no enlaza a `/compare/`, las fichas de servicio tampoco, las páginas estáticas no tienen botón de compartir, ni imagen social, ni ningún CTA de donación/sponsor, y nadie mide si se comparten. No hace falta construir un comparador: hace falta **enlazarlo, hacerlo compartible de verdad y ponerle la caja** — en ese orden, todo $0. Impacto potencial: alto (intención de búsqueda «X vs Y» + viralidad por enlace). Esfuerzo: bajo-medio (plantilla + enlaces internos). Riesgo principal: expandir pares sin curar y caer en SEO programático spam.
+
+## Evidencia: hay dos comparadores, no uno
+
+### A. Estático e indexable: 15 pares curados
+
+- `scripts/gen_pages.py:295-312` define `COMPARE_PAIRS` (15 pares: ChatGPT vs Claude, Gemini vs ChatGPT, Perplexity vs ChatGPT, Cursor vs Copilot Free, Suno vs Udio, Midjourney vs Leonardo, Groq vs Cerebras, DeepSeek vs Kimi, ElevenLabs vs PlayHT, OpenAI API vs Anthropic API, Gemini API vs OpenRouter, Runway vs Kling, Vercel vs Netlify, Supabase vs Firebase, Figma vs Canva) y genera `site/compare/<a>-vs-<b>/index.html` + índice `/compare/`.
+- Bien hecho: canonical propio, título/H1 «A vs B», meta description, OG/Twitter básicos, breadcrumb, tabla de 22 campos (`COMPARE_FIELDS`, gen_pages.py:561-584) incluyendo lo que nadie más compara —tarjeta requerida, caducidad, uso comercial, si entrena con tus datos, watermark, fecha de verificación—, enlaces a ficha, alternativas y fuente oficial de cada uno, y presencia en `sitemap.xml` con `robots.txt` permitiendo todo.
+- Honestidad diferencial: «No winner is declared here» y pares donde uno **no** tiene free tier (Midjourney, Cerebras, PlayHT) o ninguno (OpenAI API vs Anthropic API, ambos sin free tier). Eso es exactamente la marca FreeQuota frente a comparadores afiliados que coronan al que paga. No tocar ese principio; es el activo.
+
+### B. Interactivo y compartible: hasta 4, con URL
+
+- `site/app.js`: checkbox «Compare» en cada tarjeta (máx. 4, `MAX_COMPARE`), bandeja fija, tabla lado a lado con filas que difieren marcadas con ≠, estado en la URL (`?compare=id,id`) y botón «Copy share link» (app.js:678-776). Al abrir un enlace compartido la comparación se abre sola (app.js:1233-1238, 1193-1195). Esto ya es un mecanismo viral funcional: «mira, estos 3 son gratis sin tarjeta» se comparte en un chat y el receptor aterriza en la comparación, no en la home genérica.
+- Pero `?compare=` **no es indexable** (es la home con query; el canonical de la home es `/`) ni debe serlo: su trabajo es compartir, no SEO. Los dos comparadores se complementan; el error sería tratarlos como uno.
+
+## Los huecos, en orden de daño
+
+1. **Huérfano interno.** La navegación de la home (`site/index.html`) enlaza hubs, cambios y `#support`, pero **no `/compare/` ni `/alternatives/`**. Las fichas `/services/<id>/` tampoco enlazan a sus comparaciones (solo a alternativas): el enlace a cada par vive únicamente en las páginas `/alternatives/` de sus dos servicios (1-3 enlaces entrantes por par, verificado contando `href="/compare/…"` en todo `site/`). Google y el visitante descubren el comparador casi solo por sitemap. Para SEO, el enlazado interno desde home + fichas + hubs es la señal gratuita más fuerte que se está desperdiciando.
+2. **Compartir sin tarjeta social.** Ninguna página `/compare/` tiene `og:image` (la plantilla `page()`, gen_pages.py:80-140, no lo emite para ninguna página generada) y el `twitter:card` es `summary` pequeño, mientras la home usa `summary_large_image` —también sin imagen—. Un «Groq vs Cerebras» compartido en X/Telegram/Discord/WhatsApp sale como texto pelado: sin imagen con los dos nombres y el dato clave (gratis sí/no, tarjeta sí/no), el CTR del share se desploma. Tampoco hay botón de compartir/copiar enlace en las páginas estáticas (el interactivo sí lo tiene): compartir exige copiar la URL a mano.
+3. **Sin monetización en la página de mayor intención.** Quien busca «X vs Y free tier» está decidiendo dónde crear cuenta: es el visitante con más intención del sitio. Sus páginas solo ofrecen el enlace «Sponsor» del pie. No hay bloque de donación, ni house-ad, ni captura (RSS/alertas de cambios de esos dos servicios), ni slot de sponsor. Con 52 pageviews esto no es ingreso perdido hoy; es que el día que el SEO traiga tráfico, aterrizará en páginas sin caja. La caja debe nacer con la plantilla, no añadirse después página a página.
+4. **Contenido fino para competir.** Cada página son 300-650 palabras, **cero H2**, un párrafo introductorio idéntico en las 15 («Side by side from the FreeQuota dataset…») y la tabla. La meta description es una plantilla («A vs B: free tier, card required, expiry, models and limits side by side…») sin el dato diferenciador real (p. ej. «Groq: gratis sin tarjeta, 100 req/día · Cerebras: sin free tier, trial de $5 con tarjeta»). Frente a comparadores con veredicto, FAQ y texto editorial, la tabla sola puede rankear por long-tail exacto pero pierde el clic y el featured snippet. Faltan, generables desde datos que ya existen: resumen TL;DR de 2-3 líneas con los hechos que difieren, sección «Elige A si… / Elige B si…» desde `best_for`/`decision_notes` (presentes en los servicios de los pares; en el dataset completo solo 113/628 y 156/628, ojo al escalar), y H2 por bloque (límites, tarjeta y caducidad, modelos, condiciones).
+5. **Datos de sitemap que mienten un poco.** Todas las URL de `/compare/` llevan `lastmod 2026-12-19` (la fecha máxima global), aunque los pares se verificaron el 12-17/12-18. Es el mismo patrón señalado en el informe 02: usar el máximo global exagera frescura. El `lastmod` honesto por par es el mínimo de los dos `verified_at` (la comparación es tan fresca como su lado más viejo).
+6. **Sin medición del compartir.** La analítica propia registra pageview y `search_zero`; no hay eventos `compare_add`, `compare_share`, `outbound_click` (el playbook ya los pedía, `data/GROWTH-PLAYBOOK.md:24`). Sin eso no se sabrá qué pares traen tráfico ni si el enlace compartible se usa, y la expansión de pares será a ciegas. Además `shareUrl()` limpia toda la query, así que ni siquiera un UTM de origen sobrevive al compartir: imposible atribuir.
+7. **Solo en inglés.** Hay `/es/` para home y hubs, pero no comparaciones en español («ChatGPT vs Claude gratis», «sin tarjeta» es búsqueda real hispana y con menos competencia). Es la extensión natural una vez la plantilla EN convierta; no antes.
+8. **El README no lo vende.** Ni un enlace a `/compare/` en el README de 980 líneas: el funnel de GitHub (informe 04) tampoco empuja al activo más enlazable. Un «Popular comparisons» con 5 pares en el README es superficie gratis ante la audiencia dev que comparte enlaces.
+
+## Qué NO hacer
+
+- **Nada combinatorio.** 628 servicios son 196.878 pares posibles (106.491 solo entre gratuitos). Generarlos es SEO spam: páginas finas duplicadas, crawl budget quemado y riesgo de penalización de todo el dominio. El playbook ya lo prohibía («NEVER combinatorial», GROWTH-PLAYBOOK.md:22) y proponía 30-50 pares curados. Esa sigue siendo la cifra: de 15 a 30-50, elegidos por demanda, no por combinatoria.
+- **No coronar ganador global ni vender el veredicto.** «Elige A si…» por caso de uso, sí; «ganador: A» (y menos si A patrocina), no. En cuanto un sponsor pueda comprar el resultado de un «vs», el comparador deja de ser el activo de confianza y pasa a ser uno más. El slot de sponsor en estas páginas debe ir etiquetado, fuera de la tabla y sin efecto en filas ni orden — coherente con «paid placement never affects ranking» de la metodología.
+- **No afiliados encubiertos en los botones «Visit».** Hoy son enlaces limpios con `rel="noopener"`. Si algún día hay afiliado, `rel="sponsored"` + etiqueta visible, y nunca como criterio para incluir un par.
+- **No duplicar el par invertido** (`claude-vs-chatgpt` además de `chatgpt-vs-claude`): un canonical por par, orden fijo; la búsqueda inversa la cubre el mismo título/contenido.
+
+## Plan propuesto (ordenado por impacto/esfuerzo, todo $0)
+
+1. **Enlazado interno** (esfuerzo mínimo, impacto SEO inmediato): «Compare» en la nav de la home; en cada ficha `/services/<id>/`, bloque «Compare <nombre>» con sus pares (la plantilla de alternativas ya lo hace, gen_pages.py:501-529: reutilizar); pares relevantes al pie de cada hub `/best/`. Y «Popular comparisons» en el README vía `build_readme.py`.
+2. **Tarjeta social + compartir**: `og:image` generado estáticamente por par (1200×630, nombres + «Free tier: Yes/No · Card: Yes/No» + fecha verificada; se genera en build, sin servicio externo ni gasto), `twitter:card=summary_large_image`, y botón «Copy link»/compartir nativo en la página estática. La misma plantilla de imagen sirve para fichas y hubs después.
+3. **Caja en la plantilla**: tras la tabla, bloque único reutilizable —donación («esto se verifica a diario; si te ahorró una tarjeta, apoya el radar») + RSS/alertas de cambios + enlace sponsor etiquetado—. Es el house-ad del informe 06 aplicado donde más intención hay. Nada dentro de la tabla.
+4. **Engordar la página desde datos existentes**: TL;DR con diferencias reales, «Elige A si / Elige B si», H2 por bloque, meta description con el dato diferenciador, `lastmod` = mínimo de ambos `verified_at`, y «comparaciones relacionadas» (pares que comparten un servicio) para tejer la malla interna.
+5. **Medir antes de escalar**: eventos `compare_view` (por par), `compare_add`, `compare_share`, `outbound_click` por servicio; conservar `utm_source=share` en el enlace copiado. Con 2-4 semanas de datos (o Search Console, gratis) se decide qué pares nuevos merecen página.
+6. **Expandir a 30-50 pares curados** con criterio escrito: ambos en el dataset con datos completos (`best_for`/`decision_notes` presentes o redactados), demanda plausible («X vs Y» de servicios conocidos: p. ej. pares de hosting, bases de datos, APIs LLM e imagen donde el dataset es denso) y al menos un eje de diferencia real (gratis vs no, tarjeta, caducidad). Cada par nuevo es una fila en `COMPARE_PAIRS`: el coste marginal es la curación, no el código.
+7. **Versión ES** de los pares que demuestren tráfico, reutilizando slugs y hreflang como ya hacen los hubs.
+
+## Monetización esperada, sin humo
+
+El comparador no cobra por sí mismo: es el **multiplicador de las demás vías**. Trae tráfico de alta intención (SEO «vs»), lo hace compartible (cada share es un visitante nuevo a coste cero) y lo entrega a la caja que exista (donación, sponsor, y mañana ads si el tráfico llega al umbral del informe 05). Con 52 pageviews, el ingreso directo hoy es 0 y seguirá siéndolo hasta que haya tráfico; el valor de hacerlo ahora es que es trabajo de plantilla que se hace una vez y rinde compuesto, y que los pares curados envejecen bien porque el bot vigila las fuentes. La métrica de éxito a 90 días no es USDT: es pares indexados con impresiones en Search Console, shares medidos y clics salientes por par. Si eso no se mueve, no se escala a 50 pares.
+
+## Qué necesita sí de Alain
+
+- Sí a tocar `scripts/gen_pages.py` + `site/index.html`/`app.js` (enlazado, OG image, caja, eventos) — este informe no edita código.
+- Sí a la lista de pares nuevos cuando se proponga (curación = decisión editorial suya) y a cualquier texto tipo «Elige A si…» que suene a veredicto.
+- Sí antes de publicar/compartir comparaciones fuera (lanzamiento sigue parado sin su orden) y antes de activar Search Console o cualquier analítica nueva.
+- Nada de esto requiere gasto, dominio pago ni cuentas nuevas.

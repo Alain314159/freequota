@@ -13,15 +13,15 @@ tags:
   - developer-tools
 size_categories:
   - n<1K
-pretty_name: FreeQuota — verified free tiers of 627 services
+pretty_name: FreeQuota — verified free tiers of 628 services
 ---
 
 # FreeQuota dataset
 
-Verified free tiers (and confirmed absences of one) for **627
-services** — 465 with a free tier, 162 without.
+Verified free tiers (and confirmed absences of one) for **628
+services** — 462 with a free tier, 166 without.
 Every row carries the official `source_url` proving the claim and a
-`verified_at` date (latest: 2026-12-18); a daily bot re-checks sources
+`verified_at` date (latest: 2026-12-19); a daily bot re-checks sources
 for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota
 
 ## Files

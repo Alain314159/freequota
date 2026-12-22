@@ -1006,7 +1006,8 @@ written += write_if_changed(SITE / "_headers", headers)
 
 # ---------------------------------------------------------------- sitemap
 latest_verified = max((s.get("verified_at") or "" for s in services), default="")
-latest_change = max((c.get("date") or "" for c in changes), default=latest_verified)
+_today = datetime.now(timezone.utc).date().isoformat()
+latest_change = min(max((c.get("date") or "" for c in changes), default=latest_verified), _today)
 urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change)]
 urls += [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
 urls += [(f"{BASE}/{slug}/", latest_verified)
