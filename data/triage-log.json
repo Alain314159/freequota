@@ -1199,5 +1199,38 @@
     "reason": "diff identical after stripping volatile JSON-LD keys",
     "diff_relevance": 0,
     "new_hash": "130598ed646855498a73fe3b98e66d96389a56418dc92bc8956d32483f47399f"
+  },
+  {
+    "date": "2026-12-22",
+    "action": "auto-dismissed-noise",
+    "service_id": "dora-ai",
+    "service": "Dora AI",
+    "flag_date": "2026-12-22",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 30,
+    "new_hash": "25311f47cd4547c17705411ec7787429309859f588951e4508e9f4fbcf8e894a"
+  },
+  {
+    "date": "2026-12-22",
+    "action": "auto-dismissed-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-22",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 30,
+    "new_hash": "ef4bd696ba4db440c0e30222a23ddd7c531671785b5d995c10aa31297b296e6e"
+  },
+  {
+    "date": "2026-12-22",
+    "action": "auto-dismissed-noise",
+    "service_id": "quizlet",
+    "service": "Quizlet",
+    "flag_date": "2026-12-22",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 24,
+    "new_hash": "c3caf11a13c5a66d6a95018b5f278a96aa28535c7875838fbaa6dfd937d1af63"
   }
 ]
