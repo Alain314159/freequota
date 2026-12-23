@@ -272,7 +272,6 @@
    "tier": "medium",
    "source_url": "https://ampcode.com/docs/pricing",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -312,7 +311,6 @@
    "tier": "medium",
    "source_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -339,6 +337,7 @@
    "tier": "medium",
    "source_url": "https://www.bardeen.ai/pricing",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,paid_from"
    ]
   },
@@ -418,7 +417,6 @@
    "tier": "medium",
    "source_url": "https://claude.com/pricing?currency=USD",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -458,7 +456,6 @@
    "tier": "medium",
    "source_url": "https://www.datocms.com/pricing",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -654,7 +651,6 @@
    "tier": "medium",
    "source_url": "https://www.harvey.ai/",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   }

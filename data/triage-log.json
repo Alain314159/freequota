@@ -2662,5 +2662,74 @@
     "check_kind": "primary",
     "reason": "human triage 2026-12-23: noise",
     "new_hash": "205d88358e19335bdaf4b44408f4ea14bd8f31f3af35715acef334c6e9747f13"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "auto-advanced-noise",
+    "service_id": "mailchimp",
+    "service": "Mailchimp",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "full-diff proof: menu-only change",
+    "new_hash": "b0a4549fd035560d7bb1f7234682c16494dc6ccf1a75d171b472cd5816f022c9"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "auto-dismissed-noise",
+    "service_id": "semantic-scholar",
+    "service": "Semantic Scholar",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "full-diff proof: text-only-only change (3 units, no price/digit signal)",
+    "diff_relevance": 0,
+    "new_hash": "287a848e99092330f37bd41f38c640c4b4f2602d0010d3a6e6a1a63323ca965a"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "ai-dismissed-noise",
+    "service_id": "tome",
+    "service": "Tome",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "Only blog/review title changes and unrelated article mentions.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 54,
+    "new_hash": "ba88784b1f8a55a64ae93e8f9d11f96c2e427f72cf53c9d899664de142f359ee"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "ai-dismissed-noise",
+    "service_id": "fal-ai",
+    "service": "fal.ai",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "Only blog post titles and reading times changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 18,
+    "new_hash": "c4f32a22533d42829bafcb948eae4939464826d0c7a5cf87fdb58c1fae18d709"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "ai-dismissed-noise",
+    "service_id": "granola",
+    "service": "Granola",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "Only embedded tweet statuses and social proof text changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "b6173e90f522e526926b86911bd3f2a6f782460121e401223af45004ece78337"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "ai-dismissed-noise",
+    "service_id": "cloudinary",
+    "service": "Cloudinary",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 0,
+    "new_hash": "1cbf7539cd7db4fd2eeb3189f84a894ea6135634a7a66a95f9550f94d0d8426f"
   }
 ]
