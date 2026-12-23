@@ -1357,7 +1357,7 @@ def _same_url(a, b):
 
 
 PROVEN_NOISE_ACTIONS = ("ai-dismissed-noise", "auto-dismissed-noise",
-                        "auto-advanced-noise", "manual-noise")
+                        "auto-advanced-noise", "manual-noise", "manual-real-applied")
 
 
 def proven_noise_hashes(triage_log):

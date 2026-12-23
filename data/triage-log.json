@@ -1662,5 +1662,1005 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 12,
     "new_hash": "ffffa6852272a33ddd4a82345fdc8b534ed48360fc0371832e84cf0e54566bf2"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "beautiful-ai",
+    "service": "Beautiful.ai",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "68635158b039b077787aab9fc58438591717e835fdd5468d9361854e265032e5"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "submagic",
+    "service": "Submagic",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "dc907fa03aa2bf26e012423e61d2768846cdf00eff7cc49cb99e3d4fecf00bde"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "modal",
+    "service": "Modal",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "2b1bdce3f02fda07e3716e4472a93aaf775bcbaaedb08fac0a58a76b782e977c"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "topaz-photo",
+    "service": "Topaz Photo",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "dbc5b6d85ee63c7fbd34b465cb33a3b327c2fe37b3348a543ce6aba713445aa2"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "exa",
+    "service": "Exa",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "ef1852f15a124162fd5d7981d856fbd8153a68cc81fe00459a17b13c02b5cba8"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "speechify",
+    "service": "Speechify",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "27d28490564a3db120f1c085d5fc32740803c2d861c97b5665aff48791e2e2a4"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "gumloop",
+    "service": "Gumloop",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "00dda39c963e696f8ce7db90eefd51461b9a622159166fccbcc86bd66cc720e5"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "fliki",
+    "service": "Fliki",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "d464fc36096f12f35f47d0d5aafc01230f0c7e4032f9ee099ee8b9d216e855e9"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "heygen",
+    "service": "HeyGen",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "657dcdecf42b43a906b92575032f7e61f4e17ea65206bdb68b584737295cd141"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "invideo",
+    "service": "invideo AI",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "19a4f3eca96f1a1959b11a10e189ac35ecdb4ee638b2b408b9e80baf1a480396"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "openart",
+    "service": "OpenArt",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "2e0ccc8e57a59bbf3410dc30d5ba30d01cc69d3c9cfb7bcf4bab0fca49745248"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "opencage",
+    "service": "OpenCage Geocoding API",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "afd1668fc0c57d5c0f8d683f38d4fc5c713024cbfb113485fea56bced7ed3d12"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "recall",
+    "service": "Recall",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "c6b57537997b98c9e17ded7a170ff93d3383d8e1d3511c7d868a83ac77aeab15"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "storyblok",
+    "service": "Storyblok",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "01e1d4c3229b64398c12c6d674f095c7d3b20cd6c1df23589dfac4aaf6c2a524"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "vercel-ai-gateway",
+    "service": "Vercel AI Gateway",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "0d6f8cfb4a32af19648a514df54093b470218ed5f25336a5fbfc3ec9428a2e8f"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "amp",
+    "service": "Amp",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "b369e01df0aa35a918fd49f365e8262176b9efe48eda7b343bd5677c89042523"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "opencode",
+    "service": "OpenCode",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "a9acbea6ae385d4f101230311f8fc1714db2dffabaddaf1e9e1ccf59ffd8f215"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "azure-openai",
+    "service": "Azure OpenAI Service",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "11246c16d854332a2935eb93b0280703d81a2f4d8fd2d4c34953aaef61afc339"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "hootsuite",
+    "service": "Hootsuite",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "7132b25ba279baa8a45c7f2a29156479c500839096dd103c736e2a35524e8a07"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "murf",
+    "service": "Murf",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "b3894d1faf39924247635d3ef78e0adf79e40c0ac3994d74504f738cf2e3f364"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "google-stitch",
+    "service": "Google Stitch",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "4caf2d4dee71af8682344a7b0fe525b759e3a58e803aefe01ec81736396714da"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "black-forest-labs-flux",
+    "service": "Black Forest Labs FLUX API",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "bcc9071449f97647b9a518b4d906c0d5522efaddf72a7a769fae8e05c5e8dd24"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "runware",
+    "service": "Runware",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "897fae37f7c89a750c23a3a8e8bae2ea354af5e5d3eef41ec82d1047a36216ae"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "speechmatics",
+    "service": "Speechmatics",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "e3206ce2ddd444be81a41aede53a07e25eba6cf27c5534b1fa62eb8c39d62fed"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "wolfram-alpha",
+    "service": "Wolfram|Alpha",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "a2d9704165d4b9499089f1eaade217c9c1e17df11defe595607b9a320d764003"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "openai-api",
+    "service": "OpenAI API",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "c7524f72a1b8787f4182bc6f792f7ade7918201a8250dff191cef039dcfa80d6"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "anthropic-api",
+    "service": "Anthropic API",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "e89ca605f515f32ea56b77e0305ec01fe9299699a22acfadca248b1b8085fcfd"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "claude-app",
+    "service": "Claude Free",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "89846a110108a040c01406fdae7806a5e92d3dff3831d603f31b02950ab3728b"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "claude-code",
+    "service": "Claude Code",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "89846a110108a040c01406fdae7806a5e92d3dff3831d603f31b02950ab3728b"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "lindy",
+    "service": "Lindy",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "abf92ab2da83b87e2b6a68cff052484b380508f140c3d5e234860f7db3bdda2a"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "kindroid",
+    "service": "Kindroid",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "e40009d7dd8d0aa72c0a6c0982e6f54e2a44ff1886a57d0c7fed9236fb6bd2e3"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "greptile",
+    "service": "Greptile",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "0ca45952307bcbc79d50a503589f68c049fc09b325e61d3f695322bff31a5f8a"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "ideogram",
+    "service": "Ideogram",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "2a7ad581e5a5207862591996a1af780fac3a8cfc1392fd510fcbc7139520e276"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "livekit",
+    "service": "LiveKit Cloud",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "c22495f362b58bb43a3d7c216bc2e3e48388b4d050b3bf79d0c1732454ea3bd5"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "wix-ai",
+    "service": "Wix AI",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "4e628357c9ac7e9d39524388d2a18b6c2a9b2dad4cd1c320d33ff1717f3360d2"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "gladia",
+    "service": "Gladia",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "04860e9da71d2db3222fdaa29b917a16b30aeea061f95a9857aaf7e455d13e10"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "requesty",
+    "service": "Requesty",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "38ec9649643207521c37724dd811632940b6c012ba492f000141f656246816e6"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "brilliant",
+    "service": "Brilliant",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "6f9c25d2e46128b71634f2ea3b8642ad499a6b2c63cde68b68c39ba625d4371c"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "intercom-fin",
+    "service": "Intercom Fin",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "10e8abfe10105ae213f667a98395ae9541fcad7869125541de61addb1c1c030f"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "convex",
+    "service": "Convex",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "0f6e61c9d08f879d1f1570d134176dac462ee606624e161cb70475ca6f48cb74"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "ifttt-ai",
+    "service": "IFTTT",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "382f55e3e0d35480079042b3aa433798c892c6a8163bb93475801f2073a3be83"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "pika",
+    "service": "Pika",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "2e6a3743c40073cd54acc8c58a1aef65e71df63b9353e5bd9c790569244d99fd"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "alibaba-qwen-model-studio",
+    "service": "Alibaba Qwen / DashScope (Model Studio)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "06813ba0244fa1afa081d7a13a6b120c42af452585c8bd6e3a91021d3b532c8f"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "browse-ai",
+    "service": "Browse AI",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "63a7a3875bc6f247029a0c5b0e824800b532f67ad228c7d3062b15eaf4539c1b"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "fish-audio",
+    "service": "Fish Audio",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "052d3eb85a2e6d307f7c483102f6712c62a740fd5b6a2fbbfe853570462d170d"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "framer",
+    "service": "Framer",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "30330c9b52eceae6c15225148c8d6984f27b1393d704c8bb061a89afdbc319f5"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "segmind",
+    "service": "Segmind",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "8647aec6f7582147e4409bed26b238746cf605c719ceb2eb9c009a10485faef8"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "sitegpt",
+    "service": "SiteGPT",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "28c7b110c4700506f4f71e5772d75b25ecb1472aa00fec912fce5352a1b6e15c"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "vercel",
+    "service": "Vercel",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "05d564584e630fdc316827748d80fed12139c70207d38614939cdfd3dc3ab92c"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "baidu-qianfan-ernie",
+    "service": "Baidu Qianfan (ERNIE API)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "2b66289f1cb69179dc9e1a97d73e466266ba5681f1daa70ea264558290228482"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "volcengine-ark-doubao",
+    "service": "Volcano Engine Ark (Doubao API)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "ee59f0598c221a5e36c92b6e49bfda7f3c591a2af9c7f425353f4b6e6f1e9dba"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "pinecone",
+    "service": "Pinecone",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "a1ff3a0b8cb954498e52eb0cb6445eeee1ee23ac7a19e7ac8578c5f51a16b94b"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "pipedream",
+    "service": "Pipedream",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "fdac82b128e14b6800b70ff77de0beb6a0dce1cadb859238896405f3e3a0c984"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "tana",
+    "service": "Tana",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "fdf43ae88e340b06104f76133c16fb84b9e1c9b0b7c6053941c903bf151dbc8d"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "mistral-la-plateforme",
+    "service": "Mistral La Plateforme / Studio",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "7c03bd4755e3db59a5049b435e5a7e092e1e58c64e717f3c7ed5b059f755e914"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "sentry",
+    "service": "Sentry",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "f193e080d328e4b321d69806844f052f3adc43d11689efd4a8520e8c4b381fae"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "baichuan-api",
+    "service": "Baichuan AI API",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "e2e0584b90fc51b5f0f475276ea55e67d8caa9b75680563b081f179dc6fd83f4"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "enhancv",
+    "service": "Enhancv",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "c4a43b020b6620e60798c1af5be49e1af933bfce988fe71c14f052c28b68dbfd"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "fal-ai",
+    "service": "fal.ai",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "51bb15d881c0551eaff9441188bf4b0bd54c764e90d40d4dafeca7fd1238b430"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "firecrawl",
+    "service": "Firecrawl",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "a12fa8e62f6c97554b5f29dc91e39418add8ac5e70b535c683509adf0c62d56e"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "interior-ai",
+    "service": "Interior AI",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "fecdca64d4449f53d421bd947d84d00b83bf192277d59376ff4feda1a0f4bcf7"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "kling-ai",
+    "service": "Kling AI",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "453a119a91d4619f6e52f6c2e97895d1698154429bb66ec3d2f8e301d7c026f8"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "magnific",
+    "service": "Magnific (formerly Freepik)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "bdbbcfa62c121d00bc7cfcbec8968884770f40f41c3c0368f940be3aaac27a98"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "mailchimp",
+    "service": "Mailchimp",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "d8cb5939199c415e77e7b5fe582bc1d3bfa2f06f85787aba4c2e898cbc36ea3d"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "memrise",
+    "service": "Memrise",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "8e60e9822eb6999f74a3367b8d67602e510dccbcb7e24d362c8b5222acbc8205"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "openrouter-free",
+    "service": "OpenRouter (free models)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "04d7958731cc5446f7bf29296f949f90a7d0391f623218feede4bf2d68c77480"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "pixelcut",
+    "service": "Pixelcut",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "fc0ea45fc26e1eb13412f34ae92eea6ce313e61185e22980b555310a4c240a5d"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "planner-5d",
+    "service": "Planner 5D",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "4cff17eea96b2c049c5c4d20fc1438f914acd580f7a2559934d110ae9fab4b85"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "quillbot-app",
+    "service": "QuillBot free",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "efe5f4a431d54d4e6ce085962595527ae6c305a336d9496b78f1fff610ac472a"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "runway",
+    "service": "Runway",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "1d53abc31c48cb28dc4f1036eb40b38d58fb7957f3e8a1dc9d2ddb7b1b082e4b"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "scaleway-generative-apis",
+    "service": "Scaleway Generative APIs",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "b77a12ed99b3699ee1ddeceb962a38f065f0f26f9762c95413b73367d0952026"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "scraperapi",
+    "service": "ScraperAPI",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "454db4070f9ed22c835f8f7a8cb7c5164fd22b0eb52f5904edc5cc7c0b9993e0"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "siliconflow",
+    "service": "SiliconFlow",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "d77bcb993eb3b913594eb6345afef7b4495352ed5cbd6d1c748be7ff060e309a"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "synthesia",
+    "service": "Synthesia",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "2c6471bc596ffcdc6f4f2618ad833c5ab80b9f3d8b73f2d0288dd1b80ad58fa8"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "adcreative-ai",
+    "service": "AdCreative.ai",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "d44a1af03a23e90fd3488e6bb210fa85eb9b7ec9e6fa0cef408a9e26250133ed"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "google-antigravity",
+    "service": "Google Antigravity",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "9b092c2ebbb6f688e5eeb296c5752df308d6596e09045be7be964318c86c010e"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "grammarly-app",
+    "service": "Grammarly free",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "57e4c3bfb794bd6355c660f1e8796c28eaf27199ddd2e0cefb9052a2668020b9"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "harvey",
+    "service": "Harvey",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "47815892936111c9f76714340b156416a990e6ad8737bb93c3071aceb8a14efa"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "ramp",
+    "service": "Ramp",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "1dd358aece83bb5d130a0adc5ca99dd94f44b4e224658ab29bb5232f58d31eb3"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "shopify-sidekick",
+    "service": "Shopify (Sidekick/Magic)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "fd56a99c77f3c75414d3a1f0668e841d76b4eb1e6eb6ed98697ed79e8f17da93"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "chutes",
+    "service": "Chutes",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "20302f1e9fdb416bdaa1fa95871699827a6bdc9e42e71f8eb6834ce552ab34b2"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "chatbase",
+    "service": "Chatbase",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "c8691a80ea72c011f8729621815e836abe980aa3342ae15127c657a7772c4613"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "langfuse-cloud",
+    "service": "Langfuse Cloud",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "a463f2fd4518cebec8c67d6d3ae326df70784ec9f27166e08cdf0a69c91e502a"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "loudly",
+    "service": "Loudly",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "f7fcfbab7cbaecde29bc532e63046b81ac994454fe9b4e404b83bf541814553e"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "reface",
+    "service": "Reface",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "4b388d778836f1d3fa9e1f0f216484e319e69954deaa04b864fe2805564c2220"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "assemblyai",
+    "service": "AssemblyAI",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "f32a25d314180676713f8a811f80e0c5290d7767d3e648cf5dc2b12766df8f02"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "cloudflare-workers",
+    "service": "Cloudflare Workers",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "d18b8859cc1ca8f9c46c7a9725ef77f149d0482276e60398996244df75631e55"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "colossyan",
+    "service": "Colossyan",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "fa7fdd1516e073524943828e91882c9c149525c9a42c036983fca66a0e0fd587"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "datocms",
+    "service": "DatoCMS",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "637d10eeece0b02da830629c7ce407b9e691545ee879308c9f37ffaf45fcfe9f"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "fly-io",
+    "service": "Fly.io",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "d3b320c2aa879895e67d4fb34baec15aae24cf21533b529f9c6731f5d2bc4a1f"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "hedra",
+    "service": "Hedra",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "6d28d524f92522ca4d5e569453e6d6c5d0081c4eb79ddfcafd09246422176e96"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "inception-labs-mercury",
+    "service": "Inception Labs Mercury",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "b286b12667e51e3454aa96ef5272a895e1e3f021f8c679e582be3d03ebbaadf9"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "nebius-ai-studio",
+    "service": "Nebius AI Studio (Token Factory)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "3205369fe3563a16b94a2f4ce73daefb88428cd261556709ba63ebe16146635f"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "ngrok",
+    "service": "ngrok",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "eb339d103f721c31e057b1bb2d8cd62d5b4cd6c03c2d42821566c3c7f96ad16f"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "prime-intellect",
+    "service": "Prime Intellect",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "506deb33c1624afa09a77e25bc6794b9e3f1157a2549d91b85407e00d40eaf37"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-real-applied",
+    "service_id": "rezi",
+    "service": "Rezi",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: real",
+    "new_hash": "bf415a3888c9a1bc3181ebb052d9d26dee6b431192d0834f7841a7baa976211b"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "solvely",
+    "service": "Solvely",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "6d6f8a8e01494c02283f09a1ec9462f12204c7c9d9f7bff0236bfe53df0e3b19"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "spellbook",
+    "service": "Spellbook",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "7e3984953f6f3f155614f9c51e0bed54a73cfc8f7087ee79db4da97e4679a769"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "vista-social",
+    "service": "Vista Social",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "48234601665c640e283e8c94cba7b4af9dd089230fcee87f47a07b1c319cddf6"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "manual-noise",
+    "service_id": "voicemod",
+    "service": "Voicemod",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-23: noise",
+    "new_hash": "205d88358e19335bdaf4b44408f4ea14bd8f31f3af35715acef334c6e9747f13"
   }
 ]
