@@ -1,0 +1,245 @@
+[
+  {
+    "service_id": "avoma",
+    "verdict": "noise",
+    "evidence_url": "https://www.avoma.com/pricing",
+    "notes": "Banner copy swap Avoma Skills -> AI Roleplay. Official page still: free 14-day unrestricted Organization trial, viewers/collaborators free; matches services.json."
+  },
+  {
+    "service_id": "bing-image-creator",
+    "verdict": "noise",
+    "evidence_url": "https://www.bing.com/create",
+    "notes": "Diff is only added UI label \"edit ideas\"; no limit/price token. Official page fetch blocked by fetch policy (bing.com), so verdict rests on the complete non-truncated diff."
+  },
+  {
+    "service_id": "brevo",
+    "verdict": "noise",
+    "evidence_url": "https://www.brevo.com/features/email-api/",
+    "notes": "Added site navigation/footer links only. Official page still free plan 300 emails/day, no card, full API access; matches services.json."
+  },
+  {
+    "service_id": "canva-ai-app",
+    "verdict": "noise",
+    "evidence_url": "https://www.canva.dev/docs/apps/rest-apis/credit-rates/",
+    "notes": "Secondary page: nav gained \"Cross-border data transfers\" link. Credit rates page unchanged in diff; no free-tier change shown."
+  },
+  {
+    "service_id": "chutes",
+    "verdict": "noise",
+    "evidence_url": "https://chutes.ai/pricing/",
+    "notes": "Heading/CTA wording and arrow glyphs only. Official page: prepaid credits, pay per model rate; still no free tier."
+  },
+  {
+    "service_id": "cline",
+    "verdict": "noise",
+    "evidence_url": "https://docs.cline.bot/getting-started/free-models",
+    "notes": "Added docs AI-assistant disclaimer only. Page still rotating free models, limited unpublished quota, IDE/CLI only, not API; matches services.json."
+  },
+  {
+    "service_id": "cloudflare-workers",
+    "verdict": "real",
+    "evidence_url": "https://developers.cloudflare.com/workers/platform/pricing",
+    "notes": "Official pricing page states \"Vectorize is available on both the Workers Free and Workers Paid plans\" with the free table above. Core Workers free unchanged: 100,000 req/day, 10ms CPU.",
+    "change": "Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory)."
+  },
+  {
+    "service_id": "colossyan",
+    "verdict": "noise",
+    "evidence_url": "https://www.colossyan.com/pricing",
+    "notes": "\"individual\" -> \"independent\" content creators wording. Page still Free Starter 20 NEO min/mo + 0.5 NEO2 min/mo, 15 auto-translations/mo, 1 editor, watermark/no SCORM; matches services.json."
+  },
+  {
+    "service_id": "descript-app",
+    "verdict": "noise",
+    "evidence_url": "https://www.descript.com/pricing",
+    "notes": "Structured-data A/B experiment token treatment->control only. Page still lists Free $0 plan; no limit change in diff."
+  },
+  {
+    "service_id": "fish-audio",
+    "verdict": "noise",
+    "evidence_url": "https://fish.audio/plan/",
+    "notes": "Truncated diff but official page verified: Free Tier $0, no card, 8,000 credits/mo, up to ~7 min, 500 chars/generation, 3 public voice slots; exactly matches services.json. Renames free plan->free tier, plus plan->plus, trailing slash. Note page card says \"Commercial use\" while FAQ says free is personal/non-commercial only - pre-existing contradiction, not in diff."
+  },
+  {
+    "service_id": "flagsmith",
+    "verdict": "noise",
+    "evidence_url": "https://www.flagsmith.com/pricing",
+    "notes": "Typo fix \"gets you get up\" -> \"gets you up\". Page still free 50,000 requests/mo, 1 team member, 1 project, unlimited flags/environments/identities/segments."
+  },
+  {
+    "service_id": "fly-io",
+    "verdict": "noise",
+    "evidence_url": "https://docs.fly.io/about/free-plan",
+    "notes": "Added sign-up sentence only. Page still $1 one-time credit no card (7 days), $5/mo usage with card, up to 3 Machines/3 Sprites, 5GB volumes, 1 member, 1 Developer Postgres; matches services.json."
+  },
+  {
+    "service_id": "fotor",
+    "verdict": "uncertain",
+    "evidence_url": "https://www.fotor.com/pricing",
+    "notes": "Truncated diff: new AI video tools added to menu (YouTube to TikTok, Shorts Maker, TikTok Clip Maker, repurposing, highlight maker, YouTube to Instagram). Official pricing fetch rendered paid Max tiers only, no Free Basic limits visible, so cannot confirm free credits/storage/chats unchanged. Needs re-check of free plan section."
+  },
+  {
+    "service_id": "gamma-app",
+    "verdict": "noise",
+    "evidence_url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
+    "notes": "Help article timestamp \"updated this week\" -> \"over a week ago\" and related-article swap. Page still: Free credits do not refresh, earn via referrals, free accounts up to 2,000 credits at once; consistent with services.json."
+  },
+  {
+    "service_id": "gnews-api",
+    "verdict": "noise",
+    "evidence_url": "https://gnews.io/pricing",
+    "notes": "CTA \"View documentation\" -> \"View docs (opens in a new tab)\". Page still free 100 req/day, 10 articles/req, 12h delay, 30 days history, 250-char content, non-commercial; matches services.json."
+  },
+  {
+    "service_id": "google-antigravity",
+    "verdict": "real",
+    "evidence_url": "https://antigravity.google/pricing/",
+    "notes": "Diff truncated, so further changes may be hidden; fetched pricing page confirms $0 individual plan and \"free across desktop, mobile, CLI, IDE extensions, and SDK\" description, Pro $19.99/Ultra from $99.99. Exact quota numbers still unpublished in fetched text.",
+    "change": "Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier platform scope."
+  },
+  {
+    "service_id": "hedra",
+    "verdict": "noise",
+    "evidence_url": "https://www.hedra.com/play/pricing",
+    "notes": "Structured data: \"GPU Sandboxes\" renamed \"Sandboxes\", isolated GPU -> GPU or CPU environments. Pricing page still no free tier (Basic $20/mo up), limited watermarked generations after cancellation; matches services.json."
+  },
+  {
+    "service_id": "inception-labs-mercury",
+    "verdict": "noise",
+    "evidence_url": "https://docs.inceptionlabs.ai/get-started",
+    "notes": "Code sample whitespace/formatting only. Page still 100M free tokens per new account, Mercury API winding down through 2026-12-28; matches services.json."
+  },
+  {
+    "service_id": "intercom-fin",
+    "verdict": "noise",
+    "evidence_url": "https://www.intercom.com/pricing",
+    "notes": "Startup CTA \"Apply now\" -> \"Claim startup offer\" (fetched page still shows Apply now in places; A/B copy). Still 93% startup discount, 14-day trial no card, Fin $0.99/outcome, no free tier."
+  },
+  {
+    "service_id": "jobscan",
+    "verdict": "noise",
+    "evidence_url": "https://jobscansupport.frontkb.com/en/articles/11538113",
+    "notes": "Cookie banner / \"no results found\" reordering. Article still free scans monthly, rollover capped at 5 unused scans; consistent with 5 scans/month in services.json."
+  },
+  {
+    "service_id": "lex",
+    "verdict": "noise",
+    "evidence_url": "https://www.aiignitions.com/lex-page-review",
+    "notes": "Third-party review site footer nav change (Crypto & Finance removed). Review still: Lex closed to new customers Sep 2026, winding down end of 2026; matches services.json. Not an official Lex page."
+  },
+  {
+    "service_id": "mapbox",
+    "verdict": "noise",
+    "evidence_url": "https://www.mapbox.com/pricing",
+    "notes": "Added full stop to a sentence. Page free allowances unchanged in checked sections: 50,000 GL JS loads, 25,000 mobile MAU, 100,000 Directions, 50,000 Static Images."
+  },
+  {
+    "service_id": "murf",
+    "verdict": "noise",
+    "evidence_url": "https://murf.ai/pricing",
+    "notes": "Added section headings only. Page still Free Studio 10 min voice generation, 10 projects, no downloads/commercial rights; API $10 free credit no card. Note: page also lists Murf Dub Free 100 credits, 2 credits/min, 2 projects - not in services.json, but not part of this diff (pre-existing)."
+  },
+  {
+    "service_id": "nebius-ai-studio",
+    "verdict": "noise",
+    "evidence_url": "https://nebius.com/builders-terms-and-conditions",
+    "notes": "Duplicated section headings de-duplicated in terms. Terms still $25 Token Factory credit (+$25 Tavily partner credit per current text, 90-day expiry); no credit amount change in diff."
+  },
+  {
+    "service_id": "ngrok",
+    "verdict": "noise",
+    "evidence_url": "https://ngrok.com/docs/pricing-limits",
+    "notes": "\"+\" -> \"and\" and colon spacing in paid-plan rows. Free limits unchanged: 3 endpoints, 1GB/mo, 20,000 HTTP req/mo, 5,000 TCP conn/mo, 1 user, dev domain."
+  },
+  {
+    "service_id": "nomic-atlas",
+    "verdict": "uncertain",
+    "evidence_url": "https://docs.nomic.ai/api/getting-started/rate-limits",
+    "notes": "Truncated diff adding schema.org metadata describing rate limits. Fetched page lists Platform API tiers 300/60/30 req/min and Embedding API 1200 req/5min per IP, but does not address Starter free plan (one public dataset etc. in services.json); cannot confirm free plan unchanged from this page."
+  },
+  {
+    "service_id": "notta",
+    "verdict": "noise",
+    "evidence_url": "https://www.notta.ai/en/pricing",
+    "notes": "Removed Notta Memo Pro preorder banner. Free unchanged: 1 seat, 120 min/mo, 3 min/conversation, 50 uploads/mo, 10 AI summaries/mo, 1,000 Brain credits/mo."
+  },
+  {
+    "service_id": "openai-codex",
+    "verdict": "noise",
+    "evidence_url": "https://learn.chatgpt.com/docs/pricing",
+    "notes": "Docs nav additions (setup/targets/evals/red team/meetings/Dots) and a removed headline. Free still quick coding tasks, GPT-6 Luna Standard speed desktop app subject to rollout, no image generation; matches services.json."
+  },
+  {
+    "service_id": "pipedream",
+    "verdict": "noise",
+    "evidence_url": "https://pipedream.com/pricing",
+    "notes": "Connect CTA copy now \"Start building for free / full access in development, no card, no paid plan until production\" - already the services.json description. Page confirms Free $0 dev-only, unlimited team, production requires paid."
+  },
+  {
+    "service_id": "prime-intellect",
+    "verdict": "noise",
+    "evidence_url": "https://docs.primeintellect.ai/sandboxes/overview",
+    "notes": "Complete non-truncated diff: CLI formatting plus sandbox outbound internet blocked by default (deny-all). No free tier/credit change; services.json still no free tier, prepaid wallet. Fetch of official page rate-limited (429) at triage time; verdict from exact diff."
+  },
+  {
+    "service_id": "resume-io",
+    "verdict": "uncertain",
+    "evidence_url": "https://resume.io/pricing",
+    "notes": "Truncated diff removing cookie banner text; more changes hidden. Fetched pricing page rendered FAQ only (7-day trial etc.), no free plan limits visible, so 1 resume/TXT-only in services.json could not be re-confirmed. Needs re-check."
+  },
+  {
+    "service_id": "rezi",
+    "verdict": "real",
+    "evidence_url": "https://www.rezi.ai/pricing",
+    "notes": "Official page verified: Free $0, 1 active resume, 3 PDF downloads, no card; FAQ states PDFs never watermarked on any plan. Creator Program nav items removed (not free-tier relevant).",
+    "change": "Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status."
+  },
+  {
+    "service_id": "semantic-scholar",
+    "verdict": "noise",
+    "evidence_url": "https://www.semanticscholar.org/",
+    "notes": "Complete non-truncated diff: homepage example author/topic rotation only. No API/free change in diff. Fetch rate-limited (429) at triage time; verdict from exact diff."
+  },
+  {
+    "service_id": "socialbee",
+    "verdict": "noise",
+    "evidence_url": "https://socialbee.com/pricing/",
+    "notes": "Complete non-truncated diff: nav Roadmap added, ConciergeBee marketplace label/commission disclosure, privacy-settings link removed. No trial/free change in diff. Fetch rate-limited (429); verdict from exact diff."
+  },
+  {
+    "service_id": "solvely",
+    "verdict": "noise",
+    "evidence_url": "https://solvely.ai/",
+    "notes": "Complete non-truncated diff: quiz-maker URL slug change and \"Whiteboard Tutor\" added to tool menu. No free limit (solves/humanizer words) change in diff. Fetch rate-limited (429); verdict from exact diff."
+  },
+  {
+    "service_id": "spellbook",
+    "verdict": "noise",
+    "evidence_url": "https://www.spellbook.legal/",
+    "notes": "Complete non-truncated diff: newsletter subscribe confirmation copy only. No pricing/free change in diff. Fetch rate-limited (429); verdict from exact diff."
+  },
+  {
+    "service_id": "tana",
+    "verdict": "noise",
+    "evidence_url": "https://tana.inc/pricing",
+    "notes": "Complete non-truncated diff: CTA \"Book a demo / Try it yourself\" -> \"Get started free / Book a demo / No credit card required\", consistent with existing Free forever plan in services.json; no limit change in diff. Fetch rate-limited (429); verdict from exact diff."
+  },
+  {
+    "service_id": "vercel",
+    "verdict": "noise",
+    "evidence_url": "https://vercel.com/pricing",
+    "notes": "Feature label \"Preview Deployment Suffix\" -> \"Custom Domain Suffix\" (Pro $100/mo add-on row, not Hobby). Hobby allowances checked unchanged: 100GB Fast Data Transfer, 1M CDN requests, 10GB Fast Origin, 1M function invocations, 4 Active CPU-hours, 360 GB-hours memory."
+  },
+  {
+    "service_id": "vista-social",
+    "verdict": "noise",
+    "evidence_url": "https://vistasocial.com/llms.txt",
+    "notes": "Complete non-truncated diff: llms.txt wording \"12k Vista Social accounts\" -> \"12k accounts\". No trial/free change in diff. Fetch rate-limited (429); verdict from exact diff."
+  },
+  {
+    "service_id": "voicemod",
+    "verdict": "noise",
+    "evidence_url": "https://voicemod.net",
+    "notes": "Complete non-truncated diff: binary/garbled asset bytes only, no readable pricing/free text change. Fetch rate-limited (429); verdict from exact diff."
+  }
+]

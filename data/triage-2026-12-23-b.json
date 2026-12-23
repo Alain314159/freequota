@@ -1,0 +1,210 @@
+[
+  {
+    "service_id": "sentry",
+    "priority": 22,
+    "verdict": "real",
+    "evidence_url": "https://sentry.io/pricing/",
+    "change": "Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier).",
+    "notes": "Live-verified 2026-12-23 on official pricing page: 14-day trial FAQ added; Developer limits otherwise match listing (1 user, 5,000 errors, 5M spans, 50 replays, 5 GB logs, 1 GB attachments, 1 uptime + 1 cron monitor, 10 dashboards); Team $29/mo matches paid_from."
+  },
+  {
+    "service_id": "adcreative-ai",
+    "priority": 18,
+    "verdict": "noise",
+    "evidence_url": "https://www.adcreative.ai",
+    "change": null,
+    "notes": "Live-verified: homepage still 7-day free trial with 20 credits, matching listing. Diff is only Christmas promo banner adding 50 free Image Lab edits (seasonal promo, not a plan/tier change)."
+  },
+  {
+    "service_id": "customgpt",
+    "priority": 18,
+    "verdict": "noise",
+    "evidence_url": "https://customgpt.ai/faq/",
+    "change": null,
+    "notes": "Live-verified FAQ: 7-day free trial still offered; Standard $99/month in FAQ vs listed $89/mo billed annually (annual vs monthly, not a diff change). Diff is only a webinar banner replacing a case-study line."
+  },
+  {
+    "service_id": "jina-ai",
+    "priority": 18,
+    "verdict": "uncertain",
+    "evidence_url": "https://jina.ai/reader",
+    "change": null,
+    "notes": "Official page fetch blocked by policy in this run, so no live re-verification. Bot diff (truncated) shows rewording that still states every new API key comes with 10M free tokens, matching listing; truncated remainder cannot be proven noise."
+  },
+  {
+    "service_id": "kling-ai",
+    "priority": 18,
+    "verdict": "noise",
+    "evidence_url": "https://kling.ai/blog/kling-video-3-0-credit-cost-guide",
+    "change": null,
+    "notes": "Live-verified official guide table: Basic $0 free forever, no monthly credits, non-commercial; Standard $6.99 first month renewing $8.80, matching listing. Diff is only related-article links rotating."
+  },
+  {
+    "service_id": "quillbot-app",
+    "priority": 18,
+    "verdict": "noise",
+    "evidence_url": "https://quillbot.com/blog/writing/quillbot-vs-grammarly/",
+    "change": null,
+    "notes": "Live-verified blog: QuillBot free limits still 125 words paraphrasing / 600 summarizing on this page (600 vs listed 1,200 summarizer discrepancy already recorded in entry notes, pre-existing). Diff edits the Grammarly side of the comparison and wordcount, not QuillBot free tier."
+  },
+  {
+    "service_id": "wellsaid-labs",
+    "priority": 18,
+    "verdict": "noise",
+    "evidence_url": "https://wellsaid.io/pricing",
+    "change": null,
+    "notes": "Live-verified pricing page: custom-scoped plans, demo-based trial, explicitly no free plan, matching listing. Diff only removes 01/02/03 step numbers."
+  },
+  {
+    "service_id": "chatbase",
+    "priority": 12,
+    "verdict": "real",
+    "evidence_url": "https://www.chatbase.com/pricing",
+    "change": "Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn).",
+    "notes": "Live-verified pricing FAQ states the 6-credit image action; Hobby 700 credits/month and no free tier unchanged. Rest of diff is case-study/integration list reordering."
+  },
+  {
+    "service_id": "datocms",
+    "priority": 12,
+    "verdict": "noise",
+    "evidence_url": "https://www.datocms.com/pricing",
+    "change": null,
+    "notes": "Diff is only og-card image URL version v=3 to v=4. No pricing/limit text changed. Live fetch not completed (browser 429); classification from complete (non-truncated) official-page diff."
+  },
+  {
+    "service_id": "flowise",
+    "priority": 12,
+    "verdict": "noise",
+    "evidence_url": "https://github.com/FlowiseAI/Flowise",
+    "change": null,
+    "notes": "Diff is only GitHub watcher count 392 to 391. No plan/limit change. Live fetch not completed (browser 429); complete non-truncated diff."
+  },
+  {
+    "service_id": "harvey",
+    "priority": 12,
+    "verdict": "noise",
+    "evidence_url": "https://www.harvey.ai/",
+    "change": null,
+    "notes": "Diff is marketing copy (demo CTA wording, Am Law 100 firms 80+ to 85). Still demo/quote only per diff; no free tier or price introduced. Live fetch not completed (browser 429); complete non-truncated diff."
+  },
+  {
+    "service_id": "hootsuite",
+    "priority": 12,
+    "verdict": "real",
+    "evidence_url": "https://www.hootsuite.com/plans",
+    "change": "Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits.",
+    "notes": "Diff adds nonprofit-pricing banner to official plans page; trial-only/no-free-plan listing otherwise unchanged in diff. Live fetch not completed (browser 429); complete non-truncated diff."
+  },
+  {
+    "service_id": "ifttt-ai",
+    "priority": 12,
+    "verdict": "noise",
+    "evidence_url": "https://ifttt.ai/plans",
+    "change": null,
+    "notes": "Diff adds a coming-soon Team plan teaser and removes PayPal from accepted payment methods. Free plan credits/limits unchanged in diff. Live fetch not completed (browser 429); complete non-truncated diff."
+  },
+  {
+    "service_id": "jasper",
+    "priority": 12,
+    "verdict": "uncertain",
+    "evidence_url": "https://www.jasper.ai/pricing",
+    "change": null,
+    "notes": "Visible diff is nav/marketing copy rewording, but diff is truncated, so a material change in the remainder cannot be ruled out. Live fetch not completed (browser 429)."
+  },
+  {
+    "service_id": "krisp",
+    "priority": 12,
+    "verdict": "uncertain",
+    "evidence_url": "https://krisp.ai/pricing",
+    "change": null,
+    "notes": "Visible diff is FAQ schema addition and fraud-detection renamed to social-engineering detection, but diff is truncated. Live fetch not completed (browser 429); cannot prove noise."
+  },
+  {
+    "service_id": "mailchimp",
+    "priority": 12,
+    "verdict": "noise",
+    "evidence_url": "https://mailchimp.com/pricing/marketing/",
+    "change": null,
+    "notes": "Live-verified: Free plan still 250 contacts, max 500 sends/month or 250/day, matching listing. Diff ($20 to 0/month) is a rendering glitch in the plan table; hero still shows Standard starts at $20/month after trial."
+  },
+  {
+    "service_id": "neon",
+    "priority": 12,
+    "verdict": "uncertain",
+    "evidence_url": "https://neon.com/docs/introduction/plans",
+    "change": null,
+    "notes": "Visible diff clarifies free storage enforcement (1 GB/project, 20 GB total, deletes/truncate still work over cap) with limits matching listing, but diff is truncated. Live fetch not completed (browser 429); cannot prove remainder is noise."
+  },
+  {
+    "service_id": "shopify-sidekick",
+    "priority": 12,
+    "verdict": "noise",
+    "evidence_url": "https://www.shopify.com/pricing",
+    "change": null,
+    "notes": "Diff is feature-list reordering on pricing page (shipping discount line replaced by support/B2B lines). No free Agentic plan or trial change in diff. Live fetch not completed (browser 429); complete non-truncated diff."
+  },
+  {
+    "service_id": "perplexity-app",
+    "priority": 10,
+    "verdict": "uncertain",
+    "evidence_url": "https://docs.perplexity.ai/llms.txt",
+    "change": null,
+    "notes": "Visible diff is API docs index additions (search location filter, agent endpoints) in llms.txt, unrelated to app free tier, but diff is truncated and source is not the app pricing page. Live fetch not attempted after browser 429."
+  },
+  {
+    "service_id": "arcads",
+    "priority": 6,
+    "verdict": "noise",
+    "evidence_url": "https://help.arcads.ai/en/articles/17595066-how-does-arcads-pricing-work",
+    "change": null,
+    "notes": "Diff is only help-article metadata (updated over a week ago to over 2 weeks ago). Trial/price text unchanged. Complete non-truncated diff; live fetch not attempted after browser 429."
+  },
+  {
+    "service_id": "baseten",
+    "priority": 6,
+    "verdict": "uncertain",
+    "evidence_url": "https://docs.baseten.co/organization/billing",
+    "change": null,
+    "notes": "Visible diff is billing-docs rewording (per-minute metering, partial minutes round up), but diff is truncated. Live fetch not attempted after browser 429; cannot prove remainder is noise."
+  },
+  {
+    "service_id": "grammarly-app",
+    "priority": 6,
+    "verdict": "noise",
+    "evidence_url": "https://www.grammarly.com/plans",
+    "change": null,
+    "notes": "Diff is only headline change (Great writing starts with a plan to Try Pro for $0 today). Free limits unchanged in diff. Complete non-truncated diff; live fetch not attempted after browser 429."
+  },
+  {
+    "service_id": "langfuse-cloud",
+    "priority": 6,
+    "verdict": "noise",
+    "evidence_url": "https://langfuse.com/pricing",
+    "change": null,
+    "notes": "Diff is wording (group budgets/policies to group-based) plus Wrapped/MCP gateway nav links. Hobby limits unchanged in diff. Complete non-truncated diff; live fetch not attempted after browser 429."
+  },
+  {
+    "service_id": "loudly",
+    "priority": 6,
+    "verdict": "noise",
+    "evidence_url": "https://loudly.com/",
+    "change": null,
+    "notes": "Diff is SEO title/meta description adding the word free. Free plan limits unchanged in diff. Complete non-truncated diff; live fetch not attempted after browser 429."
+  },
+  {
+    "service_id": "mistral-la-plateforme",
+    "priority": 6,
+    "verdict": "real",
+    "evidence_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
+    "change": "Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan.",
+    "notes": "Live-verified official usage-limits docs 2026-12-23: Max tier and weekly Vibe limit are new in diff and confirmed on page; free-mode terms otherwise match listing."
+  },
+  {
+    "service_id": "rime",
+    "priority": 6,
+    "verdict": "noise",
+    "evidence_url": "https://www.rime.ai/pricing",
+    "change": null,
+    "notes": "Diff adds one marketing sentence about Prism model. Free $50/month usage unchanged in diff. Complete non-truncated diff; live fetch not attempted after browser 429."
+  }
+]

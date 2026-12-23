@@ -1,0 +1,505 @@
+[
+  {
+    "service_id": "novita-ai",
+    "verdict": "uncertain",
+    "evidence_url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
+    "notes": "Source blog replaced: old post supporting rotating $0 models + $10 referral is gone; new post points to OpenRouter/Gemini free keys and does not in excerpt confirm Novita $0 lineup or referral. Needs live catalog/referral check before keeping entry as-is."
+  },
+  {
+    "service_id": "gumloop",
+    "verdict": "real",
+    "evidence_url": "https://www.gumloop.com/pricing",
+    "change": {
+      "free_tier": "No free tier; 14-day Pro trial, card required -> No free tier or Pro trial listed; Enterprise custom pricing only (Book a demo)",
+      "paid_from": "$37/mo (Pro, 20,000 credits/mo) -> Enterprise custom pricing",
+      "expires": "trial 14 days -> none listed"
+    },
+    "notes": "Live fetch 2026-12-23 confirms pricing page shows only Enterprise Custom Pricing; Pro $37/20k credits and 14-day trial removed from page and schema. Orchestration-fee FAQ also removed."
+  },
+  {
+    "service_id": "openart",
+    "verdict": "noise",
+    "evidence_url": "https://openart.ai/suite/pricing?interval=month",
+    "notes": "Promo rotation only (Seedance 30% off); Starter $14/mo 4,000 credits confirmed in new excerpt, 40 trial credits not contradicted."
+  },
+  {
+    "service_id": "heygen",
+    "verdict": "noise",
+    "evidence_url": "https://www.heygen.com/pricing",
+    "notes": "New model credit-cost table added; Creator 600/Pro 1,000 credits/mo confirmed, free 3 videos/mo not contradicted."
+  },
+  {
+    "service_id": "invideo",
+    "verdict": "noise",
+    "evidence_url": "https://invideo.io/pricing/",
+    "notes": "Unlimited-model promo until 31 Dec and FAQ additions; free weekly allowance/Starter price not changed in diff."
+  },
+  {
+    "service_id": "beautiful-ai",
+    "verdict": "real",
+    "evidence_url": "https://www.beautiful.ai/pricing",
+    "change": {
+      "free_tier": "No free tier; 14-day trial card required -> Free: try with 50 slides free, no credit card; 14-day Pro/Team trial also offered",
+      "card_required": "true -> false for 50-slide free tier (trial terms to confirm)",
+      "has_free_tier": "false -> true (50 slides free)",
+      "notes": "One-off month Pro $45 -> add Team $40/mo/user (was $50 shown struck through); Pro $14.50/mo billed annually unchanged"
+    },
+    "notes": "New excerpt: 'free / try with 50 slides free, no credit card', Pro $14.50/mo billed annually, Team $50->$40/mo/user, monthly Pro $45."
+  },
+  {
+    "service_id": "vercel-ai-gateway",
+    "verdict": "noise",
+    "evidence_url": "https://vercel.com/docs/ai-gateway/pricing",
+    "notes": "Copy edits only; $5/month free credits confirmed."
+  },
+  {
+    "service_id": "storyblok",
+    "verdict": "real",
+    "evidence_url": "https://www.storyblok.com/pricing",
+    "change": {
+      "free_tier": "Starter: 1 space, 1 seat included (max 2), 100,000 API requests/mo, 100 GB traffic/mo, 2 locales, 20,000 stories, 2,000 assets -> same Starter limits plus 25,000 AI credits/month"
+    },
+    "notes": "Official FAQ now states Starter always free, no card: 1 space, 1 seat (up to 2), 100GB traffic, 100k API requests, 2 locales and 25k AI credits/month. AI credits not in dataset entry. 45-day Growth Plus trial unchanged."
+  },
+  {
+    "service_id": "emergent",
+    "verdict": "uncertain",
+    "evidence_url": "https://emergent.sh/ai-app-builder",
+    "notes": "'10 free monthly credits' became '10 free credits', plus '$1 for 7 days trial offer' and 'one free deployment' (plan attribution unclear in excerpt). Entry already notes monthly-vs-first-day conflict; recurrence and deployment claim need pricing-section confirmation."
+  },
+  {
+    "service_id": "exa",
+    "verdict": "noise",
+    "evidence_url": "https://exa.ai/pricing",
+    "notes": "Free $10 credits/no card confirmed; enterprise billing wording and Snapshot endpoint exclusion only."
+  },
+  {
+    "service_id": "modal",
+    "verdict": "noise",
+    "evidence_url": "https://modal.com/pricing",
+    "notes": "Sandbox CPU/memory pricing presentation and model list changes; $30/mo free compute not contradicted."
+  },
+  {
+    "service_id": "opencode",
+    "verdict": "noise",
+    "evidence_url": "https://opencode.ai/docs/console/models",
+    "notes": "Model price table additions (incl. video per-second rates); free models/Go $10 not contradicted."
+  },
+  {
+    "service_id": "lindy",
+    "verdict": "real",
+    "evidence_url": "https://www.lindy.ai/pricing",
+    "change": {
+      "free_tier": "No free tier; $50 in credits valid 7 days -> No free tier; eligible new workspace owners can start a 7-day trial (credits/price/billing terms shown at checkout)",
+      "expires": "trial credits 7 days -> 7-day trial; billing starts after trial unless cancelled if paid checkout completed"
+    },
+    "notes": "Official FAQ replaced '$50 free credits last 7 days, then $49.99/user/mo' with eligible-owner 7-day trial/checkout terms. Slack teammates still get 7-day seat trial."
+  },
+  {
+    "service_id": "submagic",
+    "verdict": "noise",
+    "evidence_url": "https://www.submagic.co/pricing",
+    "notes": "FAQ confirms Starter $19/mo or $144/yr (= $12/mo yearly), 45 credits; free 15 credits not contradicted."
+  },
+  {
+    "service_id": "amp",
+    "verdict": "noise",
+    "evidence_url": "https://ampcode.com/docs/pricing",
+    "notes": "New Gigawatt tier and copy; Hobby BYOK free and 45,000 orb minutes confirmed in new excerpt."
+  },
+  {
+    "service_id": "speechify",
+    "verdict": "noise",
+    "evidence_url": "https://speechify.com/pricing",
+    "notes": "Confirms $139/year (~$11.58/mo); free limits not contradicted."
+  },
+  {
+    "service_id": "weights-and-biases",
+    "verdict": "uncertain",
+    "evidence_url": "https://wandb.ai/site/privately-hosted-pricing/",
+    "notes": "Diff is binary/encoding garbage (49 numbers changed, no readable text); cannot prove noise or change from flag. Entry free limits unverified by this flag."
+  },
+  {
+    "service_id": "faceapp",
+    "verdict": "uncertain",
+    "evidence_url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+    "notes": "US App Store IAP excerpt: 'FaceApp PRO $20.00' removed, 'Credit pack 500 $5.00' added. IAP list may be truncated/regional; PRO price range in entry ($10-$100) unverified from this diff alone."
+  },
+  {
+    "service_id": "greptile",
+    "verdict": "real",
+    "evidence_url": "https://www.greptile.com/pricing",
+    "change": {
+      "free_tier": "Starter free: 1 active developer, 50 free credits/month, unlimited repositories -> Start with 100 free credits, then pay-as-you-go $1/credit (Pro); Core $100/month unlimited lite reviews",
+      "paid_from": "Pro $1/credit -> Pro $1/credit after 100 free credits; Core $100/month"
+    },
+    "notes": "Pricing title changed free/pro/enterprise to pro/core/enterprise; free monthly starter removed, 100 one-time(?) free credits added - excerpt does not say monthly, do not assume recurrence."
+  },
+  {
+    "service_id": "mubert",
+    "verdict": "uncertain",
+    "evidence_url": "https://mubert.com/render/pricing",
+    "notes": "Plan table restructured to songs/mo (65/200/500 paid tiers, max lengths 2/3/4 min) and Ambassador description changed; excerpt column mapping unclear whether free Ambassador 25 tracks/mo + 5 downloads still stands."
+  },
+  {
+    "service_id": "fal-ai",
+    "verdict": "noise",
+    "evidence_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free",
+    "notes": "Blog/guide list rotation on Seedance-free page; trial terms not changed in diff."
+  },
+  {
+    "service_id": "opencage",
+    "verdict": "noise",
+    "evidence_url": "https://opencagedata.com/pricing",
+    "notes": "Formatting/VAT wording; trial 2,500 req/day, 1 req/sec, no card and $50 X-Small confirmed."
+  },
+  {
+    "service_id": "alibaba-qwen-model-studio",
+    "verdict": "real",
+    "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "change": {
+      "notes": "peak/off-peak undefined in entry -> peak hours now Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8; all other times incl. weekends/holidays off-peak (was 08:00-22:00 daily)"
+    },
+    "notes": "Official pricing doc redefined peak window for peak/off-peak billed models. Free quota (1M tokens/model, Singapore, 90 days) not changed in diff."
+  },
+  {
+    "service_id": "anthropic-api",
+    "verdict": "noise",
+    "evidence_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "notes": "New Opus/Sonnet 5.6 model prices added; no free tier introduced, Haiku example not removed in diff."
+  },
+  {
+    "service_id": "assemblyai",
+    "verdict": "noise",
+    "evidence_url": "https://www.assemblyai.com/docs/billing-and-pricing",
+    "notes": "LLM-gateway endpoint rename; YC discount scope clarified to speech-to-text. $50 free credits not contradicted."
+  },
+  {
+    "service_id": "azure-openai",
+    "verdict": "noise",
+    "evidence_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
+    "notes": "New GPT-6.3/GPT-Live rows with blank prices in extract; no free tier, example rate not removed."
+  },
+  {
+    "service_id": "baichuan-api",
+    "verdict": "noise",
+    "evidence_url": "https://platform.baichuan-ai.com/prices",
+    "notes": "New excerpt still shows CNY 80 gift/3 months and 0.00098/0.015 example prices; other model rows reordered/added."
+  },
+  {
+    "service_id": "baidu-qianfan-ernie",
+    "verdict": "noise",
+    "evidence_url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+    "notes": "New third-party model rows (DeepSeek/MiniMax) and table formatting; ERNIE example/voucher not contradicted."
+  },
+  {
+    "service_id": "black-forest-labs-flux",
+    "verdict": "noise",
+    "evidence_url": "https://bfl.ai/pricing",
+    "notes": "Video promo discount reduced 50%->25% off until 6 Jan; list per-second prices and $0.008/image entry unchanged."
+  },
+  {
+    "service_id": "brainly",
+    "verdict": "noise",
+    "evidence_url": "https://status.brainly.com/",
+    "notes": "Secondary status page incident timestamps only; no pricing evidence."
+  },
+  {
+    "service_id": "brilliant",
+    "verdict": "real",
+    "evidence_url": "https://brilliant.org/subscribe/",
+    "change": {
+      "paid_from": "Premium $15/month billed annually ($180/year; $12/month holiday discount) -> Premium $20/month billed annually ($16/month discounted); monthly $40 ($32 discounted)"
+    },
+    "notes": "Diff: $15->$20, $12->$16/mo, $30->$40, $24->$32/mo. Free tier unchanged in diff."
+  },
+  {
+    "service_id": "browse-ai",
+    "verdict": "noise",
+    "evidence_url": "https://www.browse.ai/pricing",
+    "notes": "Domain-definition FAQ added (2/10/50 domains); free 50 credits/mo not contradicted."
+  },
+  {
+    "service_id": "chegg",
+    "verdict": "uncertain",
+    "evidence_url": "https://www.chegg.com/",
+    "notes": "Diff is binary/encoding garbage from homepage; no readable pricing evidence. Entry $15.95/mo unverified by this flag."
+  },
+  {
+    "service_id": "claude-app",
+    "verdict": "noise",
+    "evidence_url": "https://claude.com/pricing",
+    "notes": "API per-MTok table added to pricing page; Free/Pro plan terms not changed in diff."
+  },
+  {
+    "service_id": "claude-code",
+    "verdict": "noise",
+    "evidence_url": "https://claude.com/pricing?currency=USD",
+    "notes": "Same API table addition as claude-app; Claude Code paid-plan requirement not contradicted."
+  },
+  {
+    "service_id": "coingecko-api",
+    "verdict": "noise",
+    "evidence_url": "https://data.coingecko.com/en/api",
+    "notes": "Example market-cap numbers and token count (53M->54M) only; Demo 10,000 credits/mo not contradicted."
+  },
+  {
+    "service_id": "convex",
+    "verdict": "noise",
+    "evidence_url": "https://docs.convex.dev/production/state/limits",
+    "notes": "Action timeout docs note only; free limits not changed."
+  },
+  {
+    "service_id": "deepinfra",
+    "verdict": "noise",
+    "evidence_url": "https://deepinfra.com/pricing",
+    "notes": "Featured model list rotation only; no free tier introduced."
+  },
+  {
+    "service_id": "firecrawl",
+    "verdict": "real",
+    "evidence_url": "https://www.firecrawl.dev/pricing",
+    "change": {
+      "free_tier": "Free $0: 1,000 credits/month, 2 concurrent -> same, plus optional pay-as-you-go top-ups on free (single-team accounts): 2,500 credits per $5 increment",
+      "paid_from": "null -> Hobby $19/month billed monthly or $16/month billed annually, now 15,000 credits/month (was 5,000)"
+    },
+    "notes": "Hobby credits tripled 5,000->15,000 at same price; top-up increments raised (Hobby 3,000/$5 etc.) and extended to free single-team accounts. Free 1,000/mo unchanged."
+  },
+  {
+    "service_id": "fitbod",
+    "verdict": "noise",
+    "evidence_url": "https://github.com/fitbod",
+    "notes": "Secondary GitHub org repo stats only."
+  },
+  {
+    "service_id": "fliki",
+    "verdict": "noise",
+    "evidence_url": "https://fliki.ai/pricing",
+    "notes": "Christmas sale banner and copy; free 3 credits/mo and plan prices not changed in diff."
+  },
+  {
+    "service_id": "framer",
+    "verdict": "noise",
+    "evidence_url": "https://www.framer.com/pricing",
+    "notes": "EUR regional pricing rendering; Basic 1,000 and next tier 3,000 AI credits/mo confirmed, free 500 not contradicted."
+  },
+  {
+    "service_id": "google-stitch",
+    "verdict": "noise",
+    "evidence_url": "https://discuss.ai.google.dev/t/request-for-a-higher-stitch-daily-credit-limit/210687",
+    "notes": "Forum thread titles about daily credits (400/day mentions consistent with entry); no official limit change."
+  },
+  {
+    "service_id": "ideogram",
+    "verdict": "real",
+    "evidence_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+    "change": {
+      "paid_from": "pay-as-you-go from $10, or $20/month Plus ($15 billed yearly) -> pay-as-you-go from $10, or $20/month Plus ($16/month billed yearly, $192/year); Pro $48/month billed yearly ($576/year), new Max $99/month billed yearly ($125 monthly), Team $24/user/month billed yearly"
+    },
+    "notes": "Yearly prices up: Plus $15->$16, Pro $42->$48, Team $20->$24 per user; Max tier added. Free/legacy weekly credits unchanged in excerpt."
+  },
+  {
+    "service_id": "interior-ai",
+    "verdict": "noise",
+    "evidence_url": "https://interiorai.com/pricing",
+    "notes": "Featurebase attachment IDs/URLs and a duration stat only; pricing not changed in diff."
+  },
+  {
+    "service_id": "livekit",
+    "verdict": "noise",
+    "evidence_url": "https://livekit.com/pricing",
+    "notes": "Inference per-minute model rates updated, AssemblyAI rows removed; free Build limits not contradicted."
+  },
+  {
+    "service_id": "magnific",
+    "verdict": "noise",
+    "evidence_url": "https://www.magnific.com/pricing",
+    "notes": "Relax-mode promo until Dec 25, parallel-generation and model credit costs; free 20/day not contradicted."
+  },
+  {
+    "service_id": "openai-api",
+    "verdict": "noise",
+    "evidence_url": "https://developers.openai.com/api/docs/pricing",
+    "notes": "New model rows (GPT-6.3 Astra etc.); no free tier, luna example not removed in diff."
+  },
+  {
+    "service_id": "openrouter-free",
+    "verdict": "noise",
+    "evidence_url": "https://openrouter.ai/collections/free-models",
+    "notes": "Free-model ranking/token-volume rotation; 20/min, 50/day limits not contradicted."
+  },
+  {
+    "service_id": "picsart",
+    "verdict": "uncertain",
+    "evidence_url": "https://picsart.com/pricing",
+    "notes": "Pro yearly shown $15->$7.35/mo, save $91.81/year, amid 50%-off-Ultra promo banners. Unclear if $7.35 is promo or new list price; entry says $10.50/mo billed yearly."
+  },
+  {
+    "service_id": "pika",
+    "verdict": "noise",
+    "evidence_url": "https://pika.art/pricing",
+    "notes": "Limited-time free-model promo extended to Jan 1; excerpt confirms Free $0 with 0 monthly credits, Starter $10/$8 yearly."
+  },
+  {
+    "service_id": "pinecone",
+    "verdict": "noise",
+    "evidence_url": "https://www.pinecone.io/pricing/",
+    "notes": "Section reordering/copy; Starter free and Builder $20/mo flat confirmed."
+  },
+  {
+    "service_id": "recall",
+    "verdict": "noise",
+    "evidence_url": "https://www.recall.it/pricing",
+    "notes": "Max plan removed from page; Free and Plus $10/mo terms in entry unchanged."
+  },
+  {
+    "service_id": "requesty",
+    "verdict": "noise",
+    "evidence_url": "https://www.requesty.ai/pricing",
+    "notes": "Clarification added: free still 200/day (schema + table), pay-as-you-go unlocks 1,000 free-model req/day. Entry correct."
+  },
+  {
+    "service_id": "runware",
+    "verdict": "noise",
+    "evidence_url": "https://runware.ai/pricing",
+    "notes": "Catalog growth 454->460 models and per-model rates; $2 business-email credit not contradicted."
+  },
+  {
+    "service_id": "runway",
+    "verdict": "noise",
+    "evidence_url": "https://runway.com/pricing",
+    "notes": "Model name updates (Seedance 2.6/Kling 4.5); free 125 one-time credits not contradicted."
+  },
+  {
+    "service_id": "scaleway-generative-apis",
+    "verdict": "noise",
+    "evidence_url": "https://github.com/scaleway/docs-content/blob/HEAD/pages/generative-apis/faq.mdx",
+    "notes": "GitHub commit hash change only in diff; 1M free tokens not contradicted."
+  },
+  {
+    "service_id": "scraperapi",
+    "verdict": "noise",
+    "evidence_url": "https://www.scraperapi.com/pricing/",
+    "notes": "Wording confirms 1,000 credits/month free, 5 concurrent, 7-day/5,000 trial, no card."
+  },
+  {
+    "service_id": "segmind",
+    "verdict": "noise",
+    "evidence_url": "https://www.segmind.com/pricing",
+    "notes": "Output-retention table clarified (1GB, 10GB after purchase); no free tier / $39 Pro not contradicted, retention not in entry."
+  },
+  {
+    "service_id": "siliconflow",
+    "verdict": "noise",
+    "evidence_url": "https://www.siliconflow.com/pricing",
+    "notes": "Table header reordering and announcement removal; $1 free credit not contradicted."
+  },
+  {
+    "service_id": "sitegpt",
+    "verdict": "real",
+    "evidence_url": "https://sitegpt.ai/pricing",
+    "change": {
+      "free_tier": "No free tier; 7-day free trial, credit card required -> same, trial includes 4,000 messages on every plan (advanced message counts as 10)"
+    },
+    "notes": "Trial message limit newly published on pricing page; price/trial length/card unchanged."
+  },
+  {
+    "service_id": "synthesia",
+    "verdict": "noise",
+    "evidence_url": "https://www.synthesia.io/pricing",
+    "notes": "Sale banner renamed holiday->new year; free Basic terms not contradicted."
+  },
+  {
+    "service_id": "tencent-tokenhub-hunyuan",
+    "verdict": "uncertain",
+    "evidence_url": "https://cloud.tencent.com/document/product/1729/97731",
+    "notes": "Diff is binary/encoding garbage; no readable pricing/free-package evidence. 1M-token package claimable until 2026-12-31 unverified by this flag."
+  },
+  {
+    "service_id": "topaz-photo",
+    "verdict": "noise",
+    "evidence_url": "https://topazlabs.com/pricing",
+    "notes": "Schema/metadata reordering only; prices not changed in diff."
+  },
+  {
+    "service_id": "volcengine-ark-doubao",
+    "verdict": "noise",
+    "evidence_url": "https://www.volcengine.com/docs/82379/1544106",
+    "notes": "Page updated-timestamp only (2026-12-19 -> 2026-12-22)."
+  },
+  {
+    "service_id": "wix-ai",
+    "verdict": "noise",
+    "evidence_url": "https://www.wix.com/website-builder",
+    "notes": "Marketing content/video schema additions; free plan and Light/Core prices not contradicted."
+  },
+  {
+    "service_id": "wolfram-alpha",
+    "verdict": "noise",
+    "evidence_url": "https://www.wolframalpha.com/pro/pricing",
+    "notes": "GBP regional pricing rendering (£9.99/£4.50 billed £54/yr); USD entry not contradicted."
+  },
+  {
+    "service_id": "enhancv",
+    "verdict": "noise",
+    "evidence_url": "https://enhancv.com/pricing/",
+    "notes": "MCP feature copy added; 7-day free/Pro prices not contradicted."
+  },
+  {
+    "service_id": "gladia",
+    "verdict": "noise",
+    "evidence_url": "https://www.gladia.io/pricing",
+    "notes": "Paid concurrency wording (from 50 pre-recorded / 200 real-time); free €50 credits not contradicted."
+  },
+  {
+    "service_id": "kindroid",
+    "verdict": "noise",
+    "evidence_url": "https://kindroid.ai/v2/docs/subscriptions/",
+    "notes": "Page description copy only; preview/paid terms not contradicted."
+  },
+  {
+    "service_id": "memrise",
+    "verdict": "noise",
+    "evidence_url": "https://play.google.com/store/apps/details/Memrise_AI_Language_Learning?id=com.memrise.android.memrisecompanion",
+    "notes": "Play Store review-helpful counts and similar-apps rotation only."
+  },
+  {
+    "service_id": "pixelcut",
+    "verdict": "noise",
+    "evidence_url": "https://www.pixelcut.ai/pricing",
+    "notes": "Template/video count marketing (2,117->4,000 videos); free/Pro terms not contradicted."
+  },
+  {
+    "service_id": "planner-5d",
+    "verdict": "noise",
+    "evidence_url": "https://planner5d.com/use/ai-interior-design",
+    "notes": "INR regional pricing rendering (₹0/₹425/₹2,833.33); USD entry not contradicted."
+  },
+  {
+    "service_id": "quizlet",
+    "verdict": "noise",
+    "evidence_url": "https://github.com/quizlet",
+    "notes": "Secondary GitHub org stats only."
+  },
+  {
+    "service_id": "ramp",
+    "verdict": "noise",
+    "evidence_url": "https://ramp.com/pricing",
+    "notes": "Investment yield 4.84%->4.87% only; Free/Plus pricing not contradicted."
+  },
+  {
+    "service_id": "reface",
+    "verdict": "real",
+    "evidence_url": "https://reface.ai/unboring/pricing",
+    "change": {
+      "notes": "pack tokens never expire (implied) -> pack tokens expire 12 months after purchase, spent after plan tokens"
+    },
+    "notes": "FAQ changed repeatedly: 'pack tokens never expire' -> 'pack tokens last 12 months'. Plus $9.99/300 tokens unchanged."
+  },
+  {
+    "service_id": "speechmatics",
+    "verdict": "noise",
+    "evidence_url": "https://www.speechmatics.com/pricing",
+    "notes": "Schema confirms $100 sign-up credits, no card, 12-month validity - matches entry."
+  }
+]

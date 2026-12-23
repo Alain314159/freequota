@@ -399,5 +399,131 @@
     "service": "RunPod",
     "summary": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
     "source_url": "https://docs.runpod.io/accounts-billing/billing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "sentry",
+    "service": "Sentry",
+    "summary": "Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier).",
+    "source_url": "https://sentry.io/pricing/"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "chatbase",
+    "service": "Chatbase",
+    "summary": "Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn).",
+    "source_url": "https://www.chatbase.com/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "hootsuite",
+    "service": "Hootsuite",
+    "summary": "Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits.",
+    "source_url": "https://www.hootsuite.com/plans"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "mistral-la-plateforme",
+    "service": "Mistral La Plateforme / Studio",
+    "summary": "Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan.",
+    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "cloudflare-workers",
+    "service": "Cloudflare Workers",
+    "summary": "Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory).",
+    "source_url": "https://developers.cloudflare.com/workers/platform/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "google-antigravity",
+    "service": "Google Antigravity",
+    "summary": "Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier ",
+    "source_url": "https://antigravity.google/pricing/"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "rezi",
+    "service": "Rezi",
+    "summary": "Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status.",
+    "source_url": "https://www.rezi.ai/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "gumloop",
+    "service": "Gumloop",
+    "summary": "{'free_tier': 'No free tier; 14-day Pro trial, card required -> No free tier or Pro trial listed; Enterprise custom pricing only (Book a demo)', 'paid_from': '$37/mo (Pro, 20,000 credits/mo) -> Enterprise custom pricing', 'expires': 'trial 14 days -> none listed'}",
+    "source_url": "https://www.gumloop.com/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "beautiful-ai",
+    "service": "Beautiful.ai",
+    "summary": "{'free_tier': 'No free tier; 14-day trial card required -> Free: try with 50 slides free, no credit card; 14-day Pro/Team trial also offered', 'card_required': 'true -> false for 50-slide free tier (trial terms to confirm)', 'has_free_tier': 'false -> true (50 slides free)', 'notes': 'One-off month ",
+    "source_url": "https://www.beautiful.ai/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "storyblok",
+    "service": "Storyblok",
+    "summary": "{'free_tier': 'Starter: 1 space, 1 seat included (max 2), 100,000 API requests/mo, 100 GB traffic/mo, 2 locales, 20,000 stories, 2,000 assets -> same Starter limits plus 25,000 AI credits/month'}",
+    "source_url": "https://www.storyblok.com/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "lindy",
+    "service": "Lindy",
+    "summary": "{'free_tier': 'No free tier; $50 in credits valid 7 days -> No free tier; eligible new workspace owners can start a 7-day trial (credits/price/billing terms shown at checkout)', 'expires': 'trial credits 7 days -> 7-day trial; billing starts after trial unless cancelled if paid checkout completed'}",
+    "source_url": "https://www.lindy.ai/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "greptile",
+    "service": "Greptile",
+    "summary": "{'free_tier': 'Starter free: 1 active developer, 50 free credits/month, unlimited repositories -> Start with 100 free credits, then pay-as-you-go $1/credit (Pro); Core $100/month unlimited lite reviews', 'paid_from': 'Pro $1/credit -> Pro $1/credit after 100 free credits; Core $100/month'}",
+    "source_url": "https://www.greptile.com/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "alibaba-qwen-model-studio",
+    "service": "Alibaba Qwen / DashScope (Model Studio)",
+    "summary": "{'notes': 'peak/off-peak undefined in entry -> peak hours now Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8; all other times incl. weekends/holidays off-peak (was 08:00-22:00 daily)'}",
+    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "brilliant",
+    "service": "Brilliant",
+    "summary": "{'paid_from': 'Premium $15/month billed annually ($180/year; $12/month holiday discount) -> Premium $20/month billed annually ($16/month discounted); monthly $40 ($32 discounted)'}",
+    "source_url": "https://brilliant.org/subscribe/"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "firecrawl",
+    "service": "Firecrawl",
+    "summary": "{'free_tier': 'Free $0: 1,000 credits/month, 2 concurrent -> same, plus optional pay-as-you-go top-ups on free (single-team accounts): 2,500 credits per $5 increment', 'paid_from': 'null -> Hobby $19/month billed monthly or $16/month billed annually, now 15,000 credits/month (was 5,000)'}",
+    "source_url": "https://www.firecrawl.dev/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "ideogram",
+    "service": "Ideogram",
+    "summary": "{'paid_from': 'pay-as-you-go from $10, or $20/month Plus ($15 billed yearly) -> pay-as-you-go from $10, or $20/month Plus ($16/month billed yearly, $192/year); Pro $48/month billed yearly ($576/year), new Max $99/month billed yearly ($125 monthly), Team $24/user/month billed yearly'}",
+    "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "sitegpt",
+    "service": "SiteGPT",
+    "summary": "{'free_tier': 'No free tier; 7-day free trial, credit card required -> same, trial includes 4,000 messages on every plan (advanced message counts as 10)'}",
+    "source_url": "https://sitegpt.ai/pricing"
+  },
+  {
+    "date": "2026-12-23",
+    "service_id": "reface",
+    "service": "Reface",
+    "summary": "{'notes': 'pack tokens never expire (implied) -> pack tokens expire 12 months after purchase, spent after plan tokens'}",
+    "source_url": "https://reface.ai/unboring/pricing"
   }
 ]
