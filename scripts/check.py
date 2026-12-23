@@ -47,7 +47,11 @@ page-order windows could truncate the real change away entirely),
 and flag excerpts are anchored on the changed lines instead of a
 shiftable first-4,000-chars pricing window;
 a fetch that shrinks >50% vs its baseline or loses every pricing
-hint is a failed check (JS shell/wall), never a new baseline. The
+hint is a failed check (JS shell/wall), never a new baseline.
+Proven-noise changes (full-diff volatile/menu/reorder only, see
+classify_change) advance the snapshot without flagging and are
+logged to triage-log.json; text-only changes flag with the proof
+stored (change_class) for triage to dismiss. The
 pending queue supersedes older flags per service, expires flags
 older than 30 days (snapshot still held, so still-changed pages
 re-flag), auto-resolves on revert, and is sorted by canonical
@@ -134,7 +138,8 @@ DATE_NOISE = [
     (re.compile(r"\b(last updated|updated on|as of)\s*:?\s*[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}", re.I), r"\1"),
     (re.compile(r"\b\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?\b"), ""),
     (re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"), ""),
-    (re.compile(r"\b\d+\s+(seconds?|minutes?|hours?|days?)\s+ago\b", re.I), ""),
+    (re.compile(r"\b\d+\s+(seconds?|minutes?|hours?|days?|weeks?|months?)\s+ago\b", re.I), ""),
+    (re.compile(r"\b\d+\s*[hdwm]\s+ago\b", re.I), ""),
     (re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}\s*,\s*\d{4}\b"), ""),
 ]
 PRICE_HINT = re.compile(r"(\$|€|£|\bfree\b|\bplan\b|per month|/mo\b|credits?|requests?|"
@@ -157,7 +162,10 @@ LIMIT_VETO = re.compile(
 _COUNTER_NOUNS = (r"users?|views?|reviews?|ratings?|downloads?|"
                   r"subscribers?|followers?|customers?|members?|"
                   r"visitors?|signups?|installs?|likes?|votes?|"
-                  r"stars?|forks?|watchers?")
+                  r"stars?|forks?|watchers?|teams?|companies|"
+                  r"developers?|businesses|organizations?|"
+                  r"organisations?|apps?|projects?|websites?|"
+                  r"stores?|agencies|creators?")
 # Plain-text volatile counters (the JSON-LD ones live in
 # VOLATILE_JSON_KEYS). Applied only to lines with no LIMIT_VETO.
 COUNTER_NOISE = [
@@ -171,6 +179,9 @@ COUNTER_NOISE = [
     # "31,632 users", "1.2M views", "9,390 reviews": keep the noun.
     (re.compile(r"\+?\b\d[\d,]*(?:\.\d+)?\s*[kKmMbB]?\+?\s+("
                 + _COUNTER_NOUNS + r")\b", re.I), r"\1"),
+    # "392 watching" / "1,204 online" presence counters.
+    (re.compile(r"\+?\b\d[\d,]*(?:\.\d+)?\s*[kKmMbB]?\+?\s+"
+                r"(watching|online)\b", re.I), r"\1"),
     # "Users: 31,632" label-first counters.
     (re.compile(r"\b(" + _COUNTER_NOUNS + r")\s*:\s*\+?[\d,]+"
                 r"(?:\.\d+)?\s*[kKmMbB]?\+?", re.I), r"\1:"),
@@ -296,6 +307,8 @@ def _clean_line(line: str) -> str:
     if not LIMIT_VETO.search(line):
         for pat, repl in COUNTER_NOISE:
             line = pat.sub(repl, line)
+    # Decorative arrows churn (\u2197 -> \u2192) without content change.
+    line = re.sub(r"[\u2190-\u21ff\u27a1\ufe0f]", " ", line)
     return re.sub(r"\s+", " ", line).strip(" |·-")
 
 
@@ -819,6 +832,97 @@ def _changed_units(old_lines: list, new_lines: list) -> list:
     return units
 
 
+# --- full-diff noise proof -------------------------------------------
+# The stored diff snippet is capped, so a truncated snippet can never
+# prove noise by itself -- that deadlocked 45/143 queued flags on
+# 2026-12-23 (rules AND Gemini both refuse truncated evidence, the
+# snapshot never advances, the diff only grows). The proof must be
+# computed on the FULL canonical diff at flag time, before capping,
+# and stored as change_class + unit stats. Classes:
+#   volatile/menu/reorder: proven noise; check.py advances the
+#     snapshot without flagging (auto_advanced_noise, logged).
+#   text-only: no price/limit/digit/JSON signal anywhere in the
+#     full diff; flagged, but triage.py dismisses it on the proof
+#     (auditable) and the snapshot then advances via hash suppression.
+#   digit/price: signal present; human/Gemini judgement required.
+AUTO_ADVANCE_CLASSES = ("volatile", "menu", "reorder")
+PROOF_NOISE_CLASSES = AUTO_ADVANCE_CLASSES + ("text-only",)
+_VOLATILE_TOKEN = re.compile(
+    r"(reviewcount|ratingcount|ratingvalue|upvotecount|downvotecount|"
+    r"answercount|commentcount|viewcount|likecount|followercount|"
+    r"datemodified|datepublished|thumbnailurl)", re.I)
+_DATE_TOKEN = re.compile(
+    r"^(\d{4}-\d{2}-\d{2}([t ]\d{2}:\d{2}(:\d{2})?)?|\d{1,2}/\d{1,2}/\d{2,4}|"
+    r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?|"
+    r"\d{1,2},?|\d{4})$", re.I)
+_COUNTER_CONTEXT = re.compile(
+    r"(\u00a9|\bcopyright\b|\bupdated\b|\bago\b|\bjoined\b|\brated\b|"
+    r"\bwatching\b|\bonline\b|"
+    r"\b(users?|views?|reviews?|ratings?|stars?|votes?|downloads?|"
+    r"subscribers?|followers?|customers?|members?|visitors?|signups?|"
+    r"installs?|likes?|forks?|watchers?|teams?|companies|developers?|"
+    r"businesses|organizations?|apps?|projects?|websites?)\b|"
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)",
+    re.I)
+
+
+def is_noise_token(tok):
+    """Volatile counter/date/URL token (shared with triage.py)."""
+    bare = tok.strip('",:{}[]()')
+    return bool(_VOLATILE_TOKEN.search(bare) or _DATE_TOKEN.match(bare)
+                or re.fullmatch(r"\d{4}\s*[-\u2013\u2014]\s*\d{4}", bare)
+                or bare in ("\u00a9", "(c)")
+                or re.fullmatch(r"[\d,]+(\.\d+)?[kKmMbB]?\+?", bare)
+                or _COUNTER_CONTEXT.search(bare)
+                or bare.lower() in ("today", "yesterday", "updated",
+                                    "last", "days")
+                or re.fullmatch(r"https?://\S+", bare))
+
+
+def classify_change(old_lines, new_lines):
+    """(change_class, stats) from the FULL canonical diff.
+
+    Never derived from the capped snippet: truncation cannot block
+    or fake the proof. Any price/limit veto, digit, or JSON line
+    demotes the class to digit/price (kept for judgement)."""
+    from collections import Counter
+    units = _changed_units(old_lines, new_lines)
+    stats = {"changed_units": len(units),
+             "price_units": sum(u["tier"] == 0 for u in units),
+             "digit_units": sum(u["tier"] == 1 for u in units),
+             "text_units": sum(u["tier"] == 2 for u in units)}
+    if not units:
+        return "none", stats
+    lines = [l for u in units for l in (u["old"], u["new"]) if l]
+    text = " ".join(lines)
+    if stats["price_units"]:
+        return "price", stats
+    jsonish = any(l.lstrip()[:1] in "{[" or '"@' in l for l in lines)
+    if stats["digit_units"]:
+        changed = set()
+        for u in units:
+            changed ^= set((u["old"] or "").split())
+            changed ^= set((u["new"] or "").split())
+        if not jsonish and changed \
+                and (_COUNTER_CONTEXT.search(text)
+                     or _VOLATILE_TOKEN.search(text)) \
+                and all(is_noise_token(t) for t in changed):
+            return "volatile", stats
+        return "digit", stats
+    # Tier-2 only: no veto/hint language, no digits anywhere.
+    if jsonish:
+        return "digit", stats  # structured-data edit: judgement
+    old_tokens = Counter(t for u in units if u["old"]
+                         for t in u["old"].split())
+    new_tokens = Counter(t for u in units if u["new"]
+                         for t in u["new"].split())
+    if old_tokens == new_tokens:
+        return "reorder", stats
+    if all(_is_menu_line(l) for l in lines):
+        return "menu", stats
+    return "text-only", stats
+
+
 def _cap_display(text: str, cap: int):
     """(text, abbreviated) -- a single giant token (binary garbage,
     data URI) must not eat the whole diff budget. Abbreviation is
@@ -958,12 +1062,15 @@ def _render_unit(unit: dict, max_chars: int = _DIFF_UNIT_MAX):
 
 
 def _exact_diff_lines(old_lines: list, new_lines: list, limit: int):
-    """(diff_text, truncated) -- price/limit units first, then
-    digit-bearing, then the rest, page order inside each tier.
-    truncated=True whenever any changed unit/window was omitted or
-    abbreviated: partial evidence must never prove noise."""
+    """(diff_text, truncated, omitted_stats) -- price/limit units
+    first, then digit-bearing, then the rest, page order inside
+    each tier. truncated=True whenever any changed unit/window was
+    omitted or abbreviated. omitted_signal=False means every
+    price/digit unit is shown in full, so the unseen remainder is
+    provably signal-free text (see classify_change)."""
     if old_lines == new_lines:
-        return "(no token diff after normalization)", False
+        return "(no token diff after normalization)", False, {
+            "omitted_units": 0, "omitted_signal": False}
     units = _changed_units(old_lines, new_lines)
     rendered = []
     for unit in units:
@@ -973,20 +1080,29 @@ def _exact_diff_lines(old_lines: list, new_lines: list, limit: int):
     total = sum(len(r[2]) + 1 for r in rendered)
     complete = total <= limit and not any(r[3] for r in rendered)
     budget = limit if complete else limit - len(_DIFF_TRUNCATED_MARKER) - 1
-    selected, used = [], 0
-    for _tier, _order, text, incomplete in rendered:
+    selected, used = [], 0  # indices into rendered
+    for idx, (_tier, _order, text, _inc) in enumerate(rendered):
         if used + len(text) + (1 if selected else 0) <= budget:
-            selected.append((text, incomplete))
+            selected.append(idx)
             used += len(text) + (1 if len(selected) > 1 else 0)
     truncated = len(selected) < len(rendered) \
-        or any(inc for _t, inc in selected)
+        or any(rendered[i][3] for i in selected)
+    omitted = [r for i, r in enumerate(rendered)
+               if i not in set(selected)]
+    omitted_signal = any(r[0] < 2 for r in omitted) or any(
+        rendered[i][3] and rendered[i][0] < 2 for i in selected)
     if not selected:  # limit smaller than one unit: keep its head
         text, _inc = _cap_display(rendered[0][2], max(20, budget))
-        selected, truncated = [(text, True)], True
-    out = "\n".join(t for t, _inc in selected)
+        out = text + "\n" + _DIFF_TRUNCATED_MARKER
+        return out[:limit], True, {
+            "omitted_units": len(rendered) - 1,
+            "omitted_signal": any(r[0] < 2 for r in rendered)}
+    out = "\n".join(rendered[i][2] for i in selected)
     if truncated:
         out = out + "\n" + _DIFF_TRUNCATED_MARKER
-    return out[:limit], truncated
+    return out[:limit], truncated, {
+        "omitted_units": len(omitted),
+        "omitted_signal": bool(omitted_signal)}
 
 
 def exact_diff(old_text: str, new_text: str, limit: int = 2000):
@@ -994,8 +1110,9 @@ def exact_diff(old_text: str, new_text: str, limit: int = 2000):
     _changed_units for why the diff is computed on canonical text."""
     if not old_text:
         return "(no previous text stored; see new_excerpt)", True
-    return _exact_diff_lines(_canonical_lines(old_text),
-                             _canonical_lines(new_text), limit)
+    diff, truncated, _stats = _exact_diff_lines(
+        _canonical_lines(old_text), _canonical_lines(new_text), limit)
+    return diff, truncated
 
 
 def diff_snippet(old_text: str, new_text: str, limit: int = 2000) -> str:
@@ -1100,12 +1217,18 @@ def flag_evidence(old_text: str, new_text: str) -> dict:
                 "diff_truncated": True, "diff_format": DIFF_FORMAT}
     old_lines = _canonical_lines(old_text)
     new_lines = _canonical_lines(new_text)
-    diff, truncated = _exact_diff_lines(old_lines, new_lines, 2000)
+    # 4,000-char budget (was 2,000): at 2,000, 45/143 queued diffs
+    # truncated and became undismissable; price units render first,
+    # so the extra budget mostly buys completeness proof.
+    diff, truncated, omitted = _exact_diff_lines(
+        old_lines, new_lines, 4000)
     old_excerpt, new_excerpt = _flag_excerpts_lines(
         old_lines, new_lines, 4000)
+    change_class, stats = classify_change(old_lines, new_lines)
     return {"old_excerpt": old_excerpt, "new_excerpt": new_excerpt,
             "diff_snippet": diff, "diff_truncated": truncated,
-            "diff_format": DIFF_FORMAT}
+            "diff_format": DIFF_FORMAT,
+            "change_class": change_class, **stats, **omitted}
 
 
 def shrink_reason(old_text: str, new_text: str) -> str | None:
@@ -1165,12 +1288,41 @@ def prune_pending(pending: list, today: date,
                 by_service[entry["service_id"]] = entry
     kept = list(by_service.values())
     for entry in kept:
-        entry["priority"] = diff_relevance(entry.get("old_excerpt", ""),
-                                           entry.get("new_excerpt", ""))
-        entry["relevance_reasons"] = relevance_reasons(
-            entry.get("old_excerpt", ""), entry.get("new_excerpt", ""))
+        # Priority from the changed lines themselves, not the
+        # excerpts: excerpts carry identical pricing fill whose
+        # truncation differed per side, inflating 50/143 flags to
+        # priority exactly 30 (the old number-count cap) on
+        # 2026-12-23. Exact diffs render price units first, so even
+        # a truncated snippet scores its signal-bearing part.
+        minus, plus = _diff_sides(entry)
+        if minus or plus:
+            old_side, new_side = "\n".join(minus), "\n".join(plus)
+        else:
+            old_side = entry.get("old_excerpt", "")
+            new_side = entry.get("new_excerpt", "")
+        entry["priority"] = diff_relevance(old_side, new_side)
+        entry["relevance_reasons"] = relevance_reasons(old_side,
+                                                       new_side)
+        # Age boost: a flag the page keeps re-raising must surface
+        # for review instead of expiring silently at 30 days.
+        first = _parse_day(entry.get("first_flagged")
+                           or entry.get("date"))
+        if first is not None and (today - first).days > 7:
+            entry["priority"] = min(
+                100, entry["priority"]
+                + min(20, ((today - first).days - 7) * 2))
     kept.sort(key=lambda e: (-e["priority"], e.get("service_id") or ""))
     return kept, stats
+
+
+def _diff_sides(entry):
+    minus, plus = [], []
+    for line in (entry.get("diff_snippet") or "").splitlines():
+        if line.startswith("- ") and not line.startswith("---"):
+            minus.append(line[2:])
+        elif line.startswith("+ ") and not line.startswith("+++"):
+            plus.append(line[2:])
+    return minus, plus
 
 
 def fail_threshold() -> float:
@@ -1204,24 +1356,68 @@ def _same_url(a, b):
     return bool(a) and bool(b) and a.rstrip("/").lower() == b.rstrip("/").lower()
 
 
-def ai_dismissed_hashes(triage_log):
-    """{service_id: {new_hash}} for flags Gemini dismissed as proven
-    noise (scripts/ai_label.py, gate 2026-12-20). A later fetch whose
-    digest equals a dismissed hash is the exact page text already
-    judged noise, so it must not re-flag; any further change hashes
-    differently, re-flags with the full diff and is re-judged."""
+PROVEN_NOISE_ACTIONS = ("ai-dismissed-noise", "auto-dismissed-noise",
+                        "auto-advanced-noise", "manual-noise")
+
+
+def proven_noise_hashes(triage_log):
+    """{service_id: {new_hash}} for page texts already judged proven
+    noise -- by Gemini, by rules triage, by auto-advance, or by a
+    human. A later fetch whose digest equals a dismissed hash is
+    the exact text already judged, so the snapshot advances to it
+    without re-flagging; any further change hashes differently,
+    re-flags with the full diff and is re-judged. (Before
+    2026-12-23 only Gemini dismissals were suppressed, so every
+    rules-dismissed flag re-flagged the next day guaranteed.)"""
     out = {}
     for entry in triage_log or []:
         if isinstance(entry, dict) \
-                and entry.get("action") == "ai-dismissed-noise" \
+                and entry.get("action") in PROVEN_NOISE_ACTIONS \
                 and entry.get("service_id") and entry.get("new_hash"):
             out.setdefault(entry["service_id"], set()).add(
                 entry["new_hash"])
     return out
 
 
+def ai_dismissed_hashes(triage_log):
+    return proven_noise_hashes(triage_log)
+
+
 def is_ai_dismissed(dismissed, service_id, digest):
     return bool(digest) and digest in dismissed.get(service_id, ())
+
+
+def queue_flag(pending, entry, today):
+    """Insert a flag, classifying it against the existing queue.
+
+    Returns "new" (service not queued), "repeat_same" (exact page
+    text already queued: the held snapshot still differs, but
+    nothing new happened -- 65 of the 145 flags on 2026-12-23 were
+    this, inflating flagged_today and the flag budget), or
+    "repeat_changed" (queued service changed again; the new flag
+    supersedes, carrying first_flagged/reflags so age is visible).
+    Mutates pending in place."""
+    sid, digest = entry["service_id"], entry["new_hash"]
+    existing = [p for p in pending if isinstance(p, dict)
+                and p.get("service_id") == sid]
+    if any(p.get("new_hash") == digest for p in existing):
+        for p in existing:
+            if p.get("new_hash") == digest:
+                p["last_seen"] = today
+                p["reflags"] = int(p.get("reflags") or 0) + 1
+        return "repeat_same"
+    if existing:
+        first = min((p.get("first_flagged") or p.get("date") or today)
+                    for p in existing)
+        entry["first_flagged"] = first
+        entry["reflags"] = max(int(p.get("reflags") or 0)
+                               for p in existing) + 1
+        pending.insert(0, entry)
+        return "repeat_changed"
+    entry["first_flagged"] = today
+    entry["reflags"] = 0
+    pending.insert(0, entry)
+    return "new"
 
 
 def main(argv=None) -> int:
@@ -1304,6 +1500,9 @@ def main(argv=None) -> int:
     checked_primary = checked_secondary = target_switches = 0
     fetched_primary = fetched_secondary = 0
     ok_primary = ok_secondary = auto_resolved = baseline_unverified = 0
+    flagged_new = flagged_repeat_same = flagged_repeat_changed = 0
+    auto_advanced_noise = 0
+    auto_advanced_log = []
     failed_ids = []
     for s in selected:
         sid = s.get("id")
@@ -1394,7 +1593,7 @@ def main(argv=None) -> int:
             returned_changed = False
             unchanged = True
             print(f"  = {sid}: page text already dismissed as proven "
-                  f"noise by Gemini (hash match), snapshot advanced")
+                  f"noise (hash match), snapshot advanced")
         if not old_hash:
             new_baseline += 1
             if not PRICE_HINT.search(text):
@@ -1402,28 +1601,48 @@ def main(argv=None) -> int:
                 print(f"  ? {sid}: first baseline has no pricing hint; "
                       f"marked baseline_unverified")
         elif returned_changed and not args.baseline:
-            changed += 1
-            entry = {
-                "date": today, "service": s.get("name"), "service_id": sid,
-                "type": "flagged", "status": "pending-review",
-                "summary": ("Official pricing page changed while only the "
-                            "secondary check_url was reachable — limits "
-                            "flagged for re-verification."),
-                "source_url": checked_url, "check_kind": check_kind,
-                "checked_url": checked_url,
-                "primary_source_url": primary_url,
-                **flag_evidence(prev_primary.get("text", ""), text),
-                "new_hash": digest,
-            }
-            if not any(p.get("service_id") == sid
-                       and p.get("new_hash") == digest for p in pending
-                       if isinstance(p, dict)):
-                pending.insert(0, entry)
-            print(f"  -> {sid}: primary returned changed vs pre-outage "
-                  f"snapshot, pending review (snapshot held)")
-            old["last_checked_at"] = today
-            snapshots[sid] = old
-            continue
+            evidence = flag_evidence(prev_primary.get("text", ""), text)
+            if evidence["change_class"] in AUTO_ADVANCE_CLASSES:
+                ok += 1
+                auto_advanced_noise += 1
+                auto_advanced_log.append({
+                    "date": today, "action": "auto-advanced-noise",
+                    "service_id": sid, "service": s.get("name"),
+                    "flag_date": today, "check_kind": check_kind,
+                    "reason": f"full-diff proof: "
+                              f"{evidence['change_class']}-only change",
+                    "new_hash": digest})
+                before = len(pending)
+                pending = [p for p in pending
+                           if not (isinstance(p, dict)
+                                   and p.get("service_id") == sid)]
+                auto_resolved += before - len(pending)
+                print(f"  = {sid}: {evidence['change_class']}-only "
+                      f"change vs pre-outage snapshot, snapshot "
+                      f"advanced (proven noise, no flag)")
+            else:
+                changed += 1
+                entry = {
+                    "date": today, "service": s.get("name"), "service_id": sid,
+                    "type": "flagged", "status": "pending-review",
+                    "summary": ("Official pricing page changed while only the "
+                                "secondary check_url was reachable — limits "
+                                "flagged for re-verification."),
+                    "source_url": checked_url, "check_kind": check_kind,
+                    "checked_url": checked_url,
+                    "primary_source_url": primary_url,
+                    **evidence,
+                    "new_hash": digest,
+                }
+                kind = queue_flag(pending, entry, today)
+                flagged_new += kind == "new"
+                flagged_repeat_same += kind == "repeat_same"
+                flagged_repeat_changed += kind == "repeat_changed"
+                print(f"  -> {sid}: primary returned changed vs pre-outage "
+                      f"snapshot, pending review (snapshot held)")
+                old["last_checked_at"] = today
+                snapshots[sid] = old
+                continue
         elif target_switched:
             target_switches += 1
             print(f"  = {sid}: check target switched "
@@ -1436,33 +1655,61 @@ def main(argv=None) -> int:
                                    and p.get("service_id") == sid)]
                 auto_resolved += before - len(pending)
         elif not unchanged and not args.baseline:
-            changed += 1
-            entry = {
-                "date": today, "service": s.get("name"), "service_id": sid,
-                "type": "flagged", "status": "pending-review",
-                "summary": (
-                    "Official pricing page changed — limits flagged for re-verification."
-                    if check_kind == "primary" else
-                    "Official secondary page (check_url) changed; primary pricing "
-                    "page is not bot-checkable — limits flagged for manual "
-                    "re-verification."),
-                "source_url": checked_url,
-                "check_kind": check_kind,
-                "checked_url": checked_url,
-                "primary_source_url": primary_url,
-                **flag_evidence(old.get("text", ""), text),
-                "new_hash": digest,
-            }
-            if primary_error:
-                entry["primary_error"] = primary_error
-            if not any(p.get("service_id") == sid and p.get("new_hash") == digest
-                       for p in pending if isinstance(p, dict)):
-                pending.insert(0, entry)
-            print(f"  -> {sid}: changed, pending review (snapshot held)")
-            # Snapshot does NOT advance past unreviewed flag.
-            old["last_checked_at"] = today
-            snapshots[sid] = old
-            continue
+            evidence = flag_evidence(old.get("text", ""), text)
+            if evidence["change_class"] in AUTO_ADVANCE_CLASSES:
+                # Proven volatile/menu/reorder-only change on the
+                # FULL diff: advance the snapshot instead of
+                # flagging. Holding it would re-flag daily and the
+                # accumulating diff would truncate into
+                # undismissability (the 2026-12-23 queue regrowth).
+                ok += 1
+                auto_advanced_noise += 1
+                auto_advanced_log.append({
+                    "date": today, "action": "auto-advanced-noise",
+                    "service_id": sid, "service": s.get("name"),
+                    "flag_date": today, "check_kind": check_kind,
+                    "reason": f"full-diff proof: "
+                              f"{evidence['change_class']}-only change",
+                    "new_hash": digest})
+                before = len(pending)
+                pending = [p for p in pending
+                           if not (isinstance(p, dict)
+                                   and p.get("service_id") == sid)]
+                auto_resolved += before - len(pending)
+                print(f"  = {sid}: {evidence['change_class']}-only "
+                      f"change, snapshot advanced (proven noise, "
+                      f"no flag)")
+            else:
+                changed += 1
+                entry = {
+                    "date": today, "service": s.get("name"),
+                    "service_id": sid,
+                    "type": "flagged", "status": "pending-review",
+                    "summary": (
+                        "Official pricing page changed — limits flagged for re-verification."
+                        if check_kind == "primary" else
+                        "Official secondary page (check_url) changed; primary pricing "
+                        "page is not bot-checkable — limits flagged for manual "
+                        "re-verification."),
+                    "source_url": checked_url,
+                    "check_kind": check_kind,
+                    "checked_url": checked_url,
+                    "primary_source_url": primary_url,
+                    **evidence,
+                    "new_hash": digest,
+                }
+                if primary_error:
+                    entry["primary_error"] = primary_error
+                kind = queue_flag(pending, entry, today)
+                flagged_new += kind == "new"
+                flagged_repeat_same += kind == "repeat_same"
+                flagged_repeat_changed += kind == "repeat_changed"
+                print(f"  -> {sid}: changed ({kind}), pending "
+                      f"review (snapshot held)")
+                # Snapshot does NOT advance past unreviewed flag.
+                old["last_checked_at"] = today
+                snapshots[sid] = old
+                continue
         else:
             ok += 1
             if unchanged and (comparable or hash_only or dismissed_noise):
@@ -1502,6 +1749,17 @@ def main(argv=None) -> int:
                 snapshot["prev_primary"] = prev_primary
         snapshots[sid] = snapshot
 
+    # Queue expiry with a proof: a flag whose exact page text is
+    # already the snapshot (reviewed/dismissed/advanced past) or
+    # whose service left the directory can never resolve by waiting.
+    if len(selected) == len(services):
+        known = {svc.get("id") for svc in services}
+        before = len(pending)
+        pending = [p for p in pending if isinstance(p, dict)
+                   and p.get("service_id") in known
+                   and snapshots.get(p.get("service_id"), {}).get(
+                       "hash") != p.get("new_hash")]
+        auto_resolved += before - len(pending)
     pending, queue_stats = prune_pending(pending, today_date)
     cov_primary, cov_secondary, uncovered_ids = coverage_counts(services, snapshots)
     covered = cov_primary + cov_secondary
@@ -1532,6 +1790,13 @@ def main(argv=None) -> int:
         "checked_ok_primary": ok_primary,
         "checked_ok_secondary": ok_secondary,
         "flagged_today": changed,
+        # Split: repeat_same is not new signal (held snapshot still
+        # differs from an already-queued page text); the flag
+        # budget counts new + repeat_changed only.
+        "flagged_new": flagged_new,
+        "flagged_repeat_same_hash": flagged_repeat_same,
+        "flagged_repeat_changed": flagged_repeat_changed,
+        "auto_advanced_noise": auto_advanced_noise,
         "target_switches": target_switches,
         "changed_pending": changed, "new_baseline": new_baseline,
         "baseline_unverified": baseline_unverified,
@@ -1560,6 +1825,17 @@ def main(argv=None) -> int:
               f"pending_after={len(pending)} status={status}")
     else:
         # Pending first, then snapshots, status, uncheckable (crash-safe).
+        if auto_advanced_log:
+            try:
+                triage_log = json.loads(
+                    (DATA / "triage-log.json").read_text(
+                        encoding="utf-8"))
+                if not isinstance(triage_log, list):
+                    triage_log = []
+            except (OSError, ValueError):
+                triage_log = []
+            triage_log.extend(auto_advanced_log)
+            atomic_write(DATA / "triage-log.json", triage_log)
         atomic_write(DATA / "pending-flags.json", pending)
         atomic_write(DATA / "snapshots.json", snapshots)
         atomic_write(DATA / "bot-status.json", status)

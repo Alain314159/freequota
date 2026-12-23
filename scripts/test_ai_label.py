@@ -87,5 +87,55 @@ class DiscardGuards(unittest.TestCase):
         self.assertFalse(ai_label.discardable(f, "probable-noise"))
 
 
+class Resilience20261223(unittest.TestCase):
+    """ai-labels.json stale 2026-12-20..23: all-or-nothing batches
+    + full-queue relabelling. Batch isolation, hash cache, cap,
+    and truncated-without-omitted-signal dismissal."""
+
+    def test_failed_batch_isolated(self):
+        calls = {"n": 0}
+        def transport(prompt):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("429 quota")
+            return json.dumps([{"id": "b", "label": "probable-noise",
+                                "reason": "x"}])
+        rows = ai_label.label_flags([flag("a"), flag("b")], transport,
+                                    batch_size=1)
+        by_id = {r["service_id"]: r for r in rows}
+        self.assertEqual(by_id["a"]["ai_label"], "uncertain")
+        self.assertIn("ai batch failed", by_id["a"]["reason"])
+        self.assertEqual(by_id["b"]["ai_label"], "probable-noise")
+
+    def test_cache_avoids_relabelling_same_hash(self):
+        def transport(prompt):
+            raise AssertionError("cached flag must not reach the AI")
+        cache = {("a", "hash-a"): ("probable-noise", "banner churn")}
+        rows = ai_label.label_flags([flag("a")], transport, cache=cache)
+        self.assertEqual(rows[0]["ai_label"], "probable-noise")
+        self.assertTrue(rows[0]["cached"])
+
+    def test_label_cap_defers_low_priority(self):
+        def transport(prompt):
+            return json.dumps([{"id": "hi", "label": "probable-real",
+                                "reason": "x"}])
+        rows = ai_label.label_flags(
+            [flag("lo", priority=1), flag("hi", priority=90)],
+            transport, max_new=1)
+        by_id = {r["service_id"]: r for r in rows}
+        self.assertIn("deferred", by_id["lo"]["reason"])
+        self.assertEqual(by_id["hi"]["ai_label"], "probable-real")
+
+    def test_truncated_no_omitted_signal_dismissable(self):
+        f = flag("x", truncated=True)
+        f["omitted_signal"] = False
+        f["omitted_units"] = 12
+        self.assertTrue(ai_label.discardable(f, "probable-noise"))
+        f["omitted_signal"] = True
+        self.assertFalse(ai_label.discardable(f, "probable-noise"))
+        del f["omitted_signal"]
+        self.assertFalse(ai_label.discardable(f, "probable-noise"))
+
+
 if __name__ == "__main__":
     unittest.main()

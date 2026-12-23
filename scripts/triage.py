@@ -18,11 +18,18 @@ proves the change is volatile noise:
   a review/rating counter;
 * the flag is a superseded duplicate (a newer flag for the same
   service exists) or expired (>30 days; the snapshot is still held,
-  so a still-changed page re-flags fresh).
+  so a still-changed page re-flags fresh);
+* the stored full-diff proof (change_class from
+  check.classify_change, computed before snippet capping) shows a
+  volatile/menu/reorder/text-only change with zero price/digit
+  units -- valid even when the snippet itself is truncated.
 
 Everything else stays pending for a human. Triage NEVER edits
 services.json, snapshots, or limits: a real change can only be
-applied by a reviewer reading the official page. Every dismissal is
+applied by a reviewer reading the official page. Dismissals carry
+new_hash into the log; check.py suppresses that exact page text
+and advances the snapshot to it on the next run (any further
+change re-flags). Every dismissal is
 appended to data/triage-log.json with its reason and canonical
 diff_relevance score (scripts/system_improvements.py -- import it,
 don't re-implement keyword heuristics).
@@ -41,7 +48,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import canonical_for_compare, prune_pending  # noqa: E402
+from check import (PROOF_NOISE_CLASSES, canonical_for_compare,  # noqa: E402
+                   is_noise_token as _is_noise_token, prune_pending)
 from system_improvements import diff_relevance, relevance_reasons  # noqa: E402
 
 VOLATILE_TOKEN = re.compile(
@@ -107,19 +115,6 @@ def _diff_evidence(entry):
     return minus, plus, truncated
 
 
-def _is_noise_token(tok):
-    bare = tok.strip('",:{}[]()')
-    return bool(VOLATILE_TOKEN.search(bare) or DATE_TOKEN.match(bare)
-                # Copyright year-range token: "2020-2026".
-                or re.fullmatch(r"\d{4}\s*[-–—]\s*\d{4}", bare)
-                or bare in ("©", "(c)")
-                or re.fullmatch(r"[\d,]+(\.\d+)?[kKmMbB]?\+?", bare)
-                or COUNTER_CONTEXT.search(bare)
-                or bare.lower() in ("today", "yesterday", "updated",
-                                    "last", "days")
-                or re.fullmatch(r"https?://\S+", bare))
-
-
 def _token_multiset(lines):
     return Counter(t.strip('",:{}[]()').lower()
                    for t in " ".join(lines).split())
@@ -127,6 +122,19 @@ def _token_multiset(lines):
 
 def classify(entry):
     """(is_noise, reason). High-confidence noise only; default keep."""
+    # Full-diff proof stored at flag time (check.classify_change):
+    # computed before the snippet was capped, so truncation cannot
+    # block it -- the deadlock that regrew the queue to 143 on
+    # 2026-12-23. Cross-check the unit stats so a corrupt/inconsistent
+    # proof never dismisses a signal-bearing flag.
+    change_class = entry.get("change_class")
+    if change_class in PROOF_NOISE_CLASSES:
+        if entry.get("price_units") or entry.get("digit_units"):
+            return False, (f"change_class={change_class} contradicts "
+                           f"signal unit stats; keeping")
+        return True, (f"full-diff proof: {change_class}-only change "
+                      f"({entry.get('changed_units')} units, no "
+                      f"price/digit signal)")
     old = entry.get("old_excerpt") or ""
     new = entry.get("new_excerpt") or ""
     if not old or not new:

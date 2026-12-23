@@ -153,35 +153,42 @@ def _numbers(text):
                    for m in _NUMBER.finditer(text or ""))
 
 
+def _changed_number_values(old, new):
+    """Distinct changed number values, years excluded.
+
+    The old scorer counted every occurrence (a pricing table
+    repeating one unit 130 times scored the 30 cap, same as a
+    $15->$20 rise; 50/143 queued flags sat at priority exactly 30
+    on 2026-12-23). Distinct values + a lower cap keep ordering
+    meaningful; currency amounts weigh more than bare numbers."""
+    def values(text):
+        return {v for v in _numbers(text)
+                if not re.fullmatch(r"(19|20)\d\d", v)}
+    changed = values(old) ^ values(new)
+    amounts = {v for v in changed if v.startswith("$")}
+    return changed - amounts, amounts
+
+
 def diff_relevance(old_text, new_text):
     """0-100: how likely a page diff is a real free-tier change.
 
     Deterministic and explainable; triage code should import this
     rather than grow its own keyword list. Identical/empty diffs = 0.
+    Callers pass changed lines (check.prune_pending), not excerpts.
     """
     old, new = (old_text or "").lower(), (new_text or "").lower()
     if old == new:
         return 0
     if not old or not new:
-        # No baseline excerpt to diff against (25/85 pending flags):
-        # uncomparable, needs a look, but keyword presence in the new
-        # page alone must not masquerade as a measured change.
+        # No baseline to diff against: uncomparable, needs a look,
+        # but keyword presence alone must not masquerade as change.
         return 40
-    score, reasons = 0, []
-    for word, weight in RELEVANCE_KEYWORDS.items():
-        if (word in old) != (word in new):
-            score += weight
-            reasons.append(word)
-    changed_numbers = sum((_numbers(old) - _numbers(new)).values()) + \
-        sum((_numbers(new) - _numbers(old)).values())
-    if changed_numbers:
-        score += min(30, 6 * changed_numbers)
-        reasons.append(f"{changed_numbers} number(s) changed")
-    if old and new:
-        ratio = abs(len(new) - len(old)) / max(len(old), len(new))
-        if ratio > 0.5:
-            score += 10
-            reasons.append("page length changed >50%")
+    keyword = sum(weight for word, weight in RELEVANCE_KEYWORDS.items()
+                  if (word in old) != (word in new))
+    numbers, amounts = _changed_number_values(old, new)
+    score = (min(keyword, 30)
+             + min(12, 4 * len(numbers))
+             + min(24, 8 * len(amounts)))
     return min(100, score)
 
 
@@ -191,10 +198,11 @@ def relevance_reasons(old_text, new_text):
     if old != new and (not old or not new):
         return ["no baseline excerpt to diff"]
     out = [w for w in RELEVANCE_KEYWORDS if (w in old) != (w in new)]
-    n = sum((_numbers(old) - _numbers(new)).values()) + \
-        sum((_numbers(new) - _numbers(old)).values())
-    if n:
-        out.append(f"{n} number(s) changed")
+    numbers, amounts = _changed_number_values(old, new)
+    if amounts:
+        out.append(f"{len(amounts)} amount(s) changed")
+    if numbers:
+        out.append(f"{len(numbers)} number(s) changed")
     return out
 
 
@@ -372,7 +380,14 @@ def flag_budget(today, run_url=""):
     bot = load("bot-status.json", {})
     pending = load("pending-flags.json", [])
     log = load("triage-log.json", [])
-    flagged = bot.get("flagged_today")
+    # Budget counts new signal only: repeat_same_hash flags are an
+    # already-queued page text re-raised against a held snapshot
+    # (65/145 on 2026-12-23), not new flags created by the run.
+    if isinstance(bot.get("flagged_new"), int) and \
+            isinstance(bot.get("flagged_repeat_changed"), int):
+        flagged = bot["flagged_new"] + bot["flagged_repeat_changed"]
+    else:
+        flagged = bot.get("flagged_today")
     valid = isinstance(flagged, int) and parse_date(bot.get("date")) == today
     discarded = _dated(log, today, today)
     queued_today = _dated(pending, today, today)

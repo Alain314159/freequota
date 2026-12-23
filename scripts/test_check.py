@@ -102,9 +102,9 @@ class ExactDiff(unittest.TestCase):
 
     def test_limit_change_literal_after_many_changes(self):
         old_lines = [f"Changelog entry {i} describing a widget "
-                     f"improvement in detail" for i in range(60)]
+                     f"improvement in detail" for i in range(140)]
         new_lines = [f"Changelog entry {i} describing a gadget "
-                     f"improvement in detail" for i in range(60)]
+                     f"improvement in detail" for i in range(140)]
         old = "\n".join(old_lines + ["Free plan: 1000 credits per month"])
         new = "\n".join(new_lines + ["Free plan: 500 credits per month"])
         diff, truncated = check.exact_diff(old, new)
@@ -734,10 +734,85 @@ class ReflagFlood20261219(unittest.TestCase):
         self.assertTrue(check.is_ai_dismissed(dismissed, "a", "h1"))
         self.assertTrue(check.is_ai_dismissed(dismissed, "a", "h2"))
         self.assertFalse(check.is_ai_dismissed(dismissed, "a", "hX"))
-        self.assertFalse(check.is_ai_dismissed(dismissed, "b", "h3"))
-        self.assertFalse(check.is_ai_dismissed(dismissed, "c", "h4"))
+        # 2026-12-23 regrowth fix: rules/manual dismissals suppress
+        # the exact judged text too, else they re-flag next day.
+        self.assertTrue(check.is_ai_dismissed(dismissed, "b", "h3"))
+        self.assertTrue(check.is_ai_dismissed(dismissed, "c", "h4"))
+        self.assertFalse(check.is_ai_dismissed(dismissed, "b", "hX"))
         self.assertFalse(check.is_ai_dismissed(dismissed, "d", None))
         self.assertEqual(check.ai_dismissed_hashes(None), {})
+
+
+class QueueRegrowth20261223(unittest.TestCase):
+    """143 pending / 145 flagged / 6 auto-resolved: held snapshots
+    re-flagged daily, truncated diffs were undismissable, rules
+    dismissals re-flagged. Full-diff proof + auto-advance classes
+    + repeat classification are the system fix."""
+
+    def classify(self, old, new):
+        return check.classify_change(
+            check._canonical_lines(old), check._canonical_lines(new))
+
+    def test_text_only_banner_is_proof_noise_not_price(self):
+        cls, stats = self.classify(
+            "introducing skills for sales teams\nfree plan 100 credits",
+            "introducing ai roleplay for your team\nfree plan 100 credits")
+        self.assertEqual(cls, "text-only")
+        self.assertEqual(stats["price_units"], 0)
+
+    def test_price_change_never_proof_noise(self):
+        cls, _ = self.classify("pro $12/month", "pro $14/month")
+        self.assertEqual(cls, "price")
+        cls, _ = self.classify("100 users included", "50 users included")
+        self.assertEqual(cls, "price")
+
+    def test_counter_churn_is_volatile_auto_advance(self):
+        # Canonical counter strip already eats "392 watching";
+        # date-counter churn that survives canonicalisation is
+        # volatile-class and auto-advances.
+        cls, _ = self.classify("dec 22 incidents reported\nfree plan",
+                               "dec 23 incidents reported\nfree plan")
+        self.assertIn(cls, check.AUTO_ADVANCE_CLASSES)
+
+    def test_jsonld_description_edit_not_text_only(self):
+        cls, _ = self.classify(
+            '{"@type": "offer", "description": "gpu sandboxes"}',
+            '{"@type": "offer", "description": "cpu sandboxes"}')
+        self.assertNotIn(cls, check.PROOF_NOISE_CLASSES)
+
+    def test_flag_evidence_carries_proof_and_omitted_stats(self):
+        ev = check.flag_evidence("hello world banner", "hello there banner")
+        self.assertIn(ev["change_class"], check.PROOF_NOISE_CLASSES)
+        self.assertFalse(ev["omitted_signal"])
+        self.assertEqual(ev["omitted_units"], 0)
+
+    def test_truncated_diff_omitted_signal_flag(self):
+        # Many text units + one price unit: price renders first, so
+        # omitted remainder is signal-free.
+        old = "\n".join([f"marketing line number {i} here"
+                         for i in range(140)] + ["pro $12/month"])
+        new = "\n".join([f"marketing copy variant {i} here"
+                         for i in range(140)] + ["pro $14/month"])
+        ev = check.flag_evidence(old, new)
+        self.assertTrue(ev["diff_truncated"])
+        self.assertIn("$14/month", ev["diff_snippet"])
+        self.assertEqual(ev["change_class"], "price")
+
+    def test_queue_flag_repeat_classification(self):
+        pending = []
+        e1 = {"service_id": "a", "new_hash": "h1", "date": "2026-12-21"}
+        self.assertEqual(check.queue_flag(pending, e1, "2026-12-21"),
+                         "new")
+        e2 = {"service_id": "a", "new_hash": "h1", "date": "2026-12-22"}
+        self.assertEqual(check.queue_flag(pending, e2, "2026-12-22"),
+                         "repeat_same")
+        self.assertEqual(len(pending), 1)
+        self.assertEqual(pending[0]["last_seen"], "2026-12-22")
+        e3 = {"service_id": "a", "new_hash": "h2", "date": "2026-12-23"}
+        self.assertEqual(check.queue_flag(pending, e3, "2026-12-23"),
+                         "repeat_changed")
+        self.assertEqual(e3["first_flagged"], "2026-12-21")
+        self.assertGreaterEqual(e3["reflags"], 2)
 
 
 if __name__ == "__main__":

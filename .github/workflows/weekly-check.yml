@@ -45,18 +45,23 @@ jobs:
         id: check
         run: python3 scripts/check.py
       - name: Triage pending flags (high-confidence noise only)
-        # Dismisses only provable volatile noise, logs every dismissal
-        # to data/triage-log.json, never edits limits/snapshots.
+        # Dismisses only provable noise (incl. stored full-diff
+        # change_class proof, valid even when the snippet truncated),
+        # logs every dismissal to data/triage-log.json; check.py then
+        # advances the snapshot past the exact dismissed text.
         if: ${{ !cancelled() }}
         run: python3 scripts/triage.py
       - name: Gemini labelling + proven-noise dismissal
         # Gate passed 2026-12-20 (data/GEMINI-GATE-2026-12-20.md):
         # 0/16 real changes labelled noise on two real shadow runs.
         # Dismisses ONLY probable-noise with a complete exact
-        # readable diff (truncated/legacy/binary never), logs every
-        # dismissal to data/triage-log.json, never edits services
-        # data or applies real changes. Non-blocking: no key, quota
-        # or API failure dismisses nothing and leaves the bot as-is.
+        # readable diff (or truncated with omitted_signal=false;
+        # legacy/binary never), logs every dismissal to
+        # data/triage-log.json, never edits services data. Batches
+        # are isolated and labels cached by hash; ai-labels.json +
+        # bot-status ai_* fields are written every run (incl.
+        # no-key/failure) so a dead Gemini step is visible, not
+        # silently stale (2026-12-21..23). Non-blocking.
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 15
@@ -154,11 +159,23 @@ jobs:
           for field in ("selected", "checked", "deadline_skipped",
                         "fetched_today", "fetched_today_primary",
                         "fetched_today_secondary", "failed_today",
-                        "flagged_today", "pending_total",
+                        "flagged_today", "flagged_new",
+                        "flagged_repeat_same_hash",
+                        "flagged_repeat_changed",
+                        "auto_advanced_noise", "pending_total",
                         "pending_services", "stale_snapshot"):
               if not isinstance(status.get(field), int):
                   print(f"::error::bot-status lacks integer {field}: {status!r}")
                   sys.exit(1)
+          if (status["flagged_new"] + status["flagged_repeat_same_hash"]
+                  + status["flagged_repeat_changed"]
+                  != status["flagged_today"]):
+              print("::error::flagged split does not add up to flagged_today")
+              sys.exit(1)
+          if status.get("ai_label_status") in ("skipped-no-key",
+                                               "partial-failure"):
+              print(f"::warning::ai-label status={status['ai_label_status']}: "
+                    "Gemini labelling degraded (queue still triaged by rules)")
           if status["checked"] != status["selected"]:
               print(f"::error::checked {status['checked']} != selected {status['selected']}")
               sys.exit(1)

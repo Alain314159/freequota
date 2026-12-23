@@ -323,5 +323,31 @@ class BotRegressionRealNeverDiscard(unittest.TestCase):
                             and e["reason"] for e in log))
 
 
+class FullDiffProof20261223(unittest.TestCase):
+    """Truncated snippets deadlocked dismissal; the stored
+    change_class proof (full diff, pre-cap) must dismiss."""
+
+    def test_truncated_text_only_proof_dismissed(self):
+        e = entry(diff_snippet="- banner one\n+ banner two\n"
+                               "… (more changes truncated)",
+                  diff_truncated=True, change_class="text-only",
+                  changed_units=40, price_units=0, digit_units=0)
+        is_noise, reason = triage.classify(e)
+        self.assertTrue(is_noise, reason)
+
+    def test_inconsistent_proof_kept(self):
+        e = entry(diff_snippet="- pro $12\n+ pro $14",
+                  diff_truncated=False, change_class="text-only",
+                  changed_units=1, price_units=1, digit_units=0)
+        is_noise, _ = triage.classify(e)
+        self.assertFalse(is_noise)
+
+    def test_price_class_kept(self):
+        e = entry(diff_snippet="- pro $12\n+ pro $14",
+                  diff_truncated=False, change_class="price",
+                  changed_units=1, price_units=1, digit_units=0)
+        self.assertFalse(triage.classify(e)[0])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
