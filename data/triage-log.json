@@ -1232,5 +1232,27 @@
     "reason": "diff changed tokens are only volatile counters/dates",
     "diff_relevance": 24,
     "new_hash": "c3caf11a13c5a66d6a95018b5f278a96aa28535c7875838fbaa6dfd937d1af63"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "auto-dismissed-noise",
+    "service_id": "dora-ai",
+    "service": "Dora AI",
+    "flag_date": "2026-12-23",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 30,
+    "new_hash": "f7082419be5d9f25eea19f7e56b32e4d1cb6c5b4bd3e273643dabed145e11206"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "auto-dismissed-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-23",
+    "check_kind": "secondary",
+    "reason": "diff changed tokens are only volatile counters/dates",
+    "diff_relevance": 30,
+    "new_hash": "c7871c2af7a4005e61a20c9fa884ac698d41351b1e096d974c544a9db87ce8bf"
   }
 ]
