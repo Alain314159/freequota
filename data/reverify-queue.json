@@ -589,7 +589,6 @@
    "tier": "medium",
    "source_url": "https://www.flagsmith.com/pricing",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,paid_from"
    ]
   },
@@ -603,7 +602,6 @@
    "tier": "medium",
    "source_url": "https://github.com/FlowiseAI/Flowise",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -647,17 +645,17 @@
    ]
   },
   {
-   "id": "greptile",
-   "name": "Greptile",
+   "id": "harvey",
+   "name": "Harvey",
    "verified_at": "2026-12-17",
    "age_days": 6,
    "staleness": "fresh",
    "confidence": 85,
    "tier": "medium",
-   "source_url": "https://www.greptile.com/pricing",
+   "source_url": "https://www.harvey.ai/",
    "reasons": [
     "pending-bot-flag",
-    "missing:card_required,expires"
+    "missing:card_required,expires,paid_from"
    ]
   }
  ]

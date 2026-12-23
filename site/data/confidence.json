@@ -2,8 +2,8 @@
  "generated_at": "2026-12-23",
  "method": "completeness(40)+source(30)+recency(30); see data/IMPROVEMENTS.md",
  "tiers": {
-  "high": 507,
-  "medium": 121
+  "high": 508,
+  "medium": 120
  },
  "entries": {
   "google-gemini-api": {
@@ -71,8 +71,8 @@
     "expires",
     "paid_from"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "cohere": {
    "score": 95,
@@ -379,8 +379,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "cloudflare-pages": {
    "score": 95,
@@ -659,8 +659,8 @@
    "missing_core_fields": [
     "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "github-actions": {
    "score": 100,
@@ -855,8 +855,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-18",
-   "age_days": 5
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "aiven": {
    "score": 90,
@@ -1623,8 +1623,8 @@
    "missing_core_fields": [
     "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "zhipu-glm-zai": {
    "score": 95,
@@ -1946,8 +1946,8 @@
     "card_required",
     "expires"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "midjourney": {
    "score": 95,
@@ -2520,18 +2520,16 @@
    "age_days": 6
   },
   "firecrawl": {
-   "score": 90,
+   "score": 95,
    "tier": "high",
    "factors": {
-    "completeness": 35,
+    "completeness": 40,
     "source": 25,
     "recency": 30
    },
-   "missing_core_fields": [
-    "paid_from"
-   ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "missing_core_fields": [],
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "serper": {
    "score": 95,
@@ -3485,8 +3483,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "slidesai": {
    "score": 90,
@@ -3955,8 +3953,8 @@
    "missing_core_fields": [
     "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "later": {
    "score": 90,
@@ -4274,8 +4272,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-19",
-   "age_days": 4
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "relevance-ai": {
    "score": 85,
@@ -4395,8 +4393,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "relay-app": {
    "score": 85,
@@ -4516,8 +4514,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "sitegpt": {
    "score": 90,
@@ -4530,8 +4528,8 @@
    "missing_core_fields": [
     "notes"
    ],
-   "verified_at": "2026-12-18",
-   "age_days": 5
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "customgpt": {
    "score": 90,
@@ -4842,8 +4840,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-19",
-   "age_days": 4
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "google-translate": {
    "score": 95,
@@ -4949,8 +4947,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "jobscan": {
    "score": 95,
@@ -6332,8 +6330,8 @@
     "card_required",
     "expires"
    ],
-   "verified_at": "2026-12-19",
-   "age_days": 4
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "cline": {
    "score": 85,
@@ -6423,19 +6421,18 @@
    "age_days": 6
   },
   "greptile": {
-   "score": 85,
-   "tier": "medium",
+   "score": 90,
+   "tier": "high",
    "factors": {
-    "completeness": 30,
+    "completeness": 35,
     "source": 25,
     "recency": 30
    },
    "missing_core_fields": [
-    "card_required",
-    "expires"
+    "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "qodo": {
    "score": 95,
@@ -8273,8 +8270,8 @@
     "card_required",
     "expires"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 6
+   "verified_at": "2026-12-23",
+   "age_days": 0
   },
   "faceapp": {
    "score": 90,
