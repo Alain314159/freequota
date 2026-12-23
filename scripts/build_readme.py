@@ -70,6 +70,8 @@ def main() -> None:
         "re-verification (unreviewed flags are not published).",
         "",
         f"🌐 **Browse & filter:** {SITE_URL}  ",
+        f"📰 **Changes:** {SITE_URL}changes/ · **En español:** {SITE_URL}es/ · "
+        f"**Methodology:** {SITE_URL}methodology/  ",
         f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services: "
         f"{with_free} with a free tier, {without_free} tracked with no free tier; last verified {latest})  ",
         f"🤖 **Bot coverage:** {cov_primary} primary + {cov_secondary} secondary = "
@@ -91,9 +93,13 @@ def main() -> None:
         "re-verification — it does not by itself prove the limit changed.",
         "",
         "💛 **Support:** if this saved you from a surprise bill, a star helps others",
-        "find it. Donations in USDT on **BNB Smart Chain (BEP-20) only**: "
+        f"find it. Donate at {SITE_URL}#support or sponsor at {SITE_URL}sponsor/ "
+        "(founding sponsorship: 29 USDT for 30 days, always labelled, and paid",
+        "placement never affects ranking, inclusion or recorded limits). Donations",
+        "are voluntary and irreversible, with no live total or progress bar claimed.",
+        "USDT on **BNB Smart Chain (BEP-20) only**: "
         f"`{DONATION_ADDRESS}` — send only BNB Smart Chain assets to this address;",
-        "other networks will be lost.",
+        "other networks/assets will be lost.",
         "",
         "## Why",
         "",
@@ -138,11 +144,21 @@ def main() -> None:
         "## Support",
         "",
         "If this saved you from a surprise bill, a star helps others find it.",
+        f"Donate at {SITE_URL}#support — donations are voluntary and irreversible,",
+        "and no live total or progress bar is claimed. Businesses can take the",
+        f"founding sponsorship at {SITE_URL}sponsor/ (29 USDT for 30 days, always",
+        "labelled; paid placement never affects ranking, inclusion or recorded",
+        "limits).",
+        "",
         "Donations in USDT on **BNB Smart Chain (BEP-20) only**:",
         "",
         f"`{DONATION_ADDRESS}`",
         "",
-        "⚠️ Send only BNB Smart Chain assets to this address; other networks will be lost.",
+        "⚠️ Send only BNB Smart Chain assets to this address; other networks/assets will be lost.",
+        "",
+        "Maintained by zorvanx. Built with AI assistance; entries are checked",
+        "against the official pages linked above, and bot-flagged changes are",
+        "re-verified by a human before the recorded limit is updated.",
         "",
         "## License",
         "",

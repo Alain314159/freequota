@@ -9,6 +9,7 @@ they can be fetched, flagging pages that changed for human
 re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
+📰 **Changes:** https://freequota.pages.dev/changes/ · **En español:** https://freequota.pages.dev/es/ · **Methodology:** https://freequota.pages.dev/methodology/  
 📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-23)  
 🤖 **Bot coverage:** 610 primary + 17 secondary = 627/628 entries have an automated check. Primary means the
 bot hashes the official pricing/source page; secondary means that page blocks
@@ -20,8 +21,11 @@ change means the checked page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed.
 
 💛 **Support:** if this saved you from a surprise bill, a star helps others
-find it. Donations in USDT on **BNB Smart Chain (BEP-20) only**: `0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372` — send only BNB Smart Chain assets to this address;
-other networks will be lost.
+find it. Donate at https://freequota.pages.dev/#support or sponsor at https://freequota.pages.dev/sponsor/ (founding sponsorship: 29 USDT for 30 days, always labelled, and paid
+placement never affects ranking, inclusion or recorded limits). Donations
+are voluntary and irreversible, with no live total or progress bar claimed.
+USDT on **BNB Smart Chain (BEP-20) only**: `0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372` — send only BNB Smart Chain assets to this address;
+other networks/assets will be lost.
 
 ## Why
 
@@ -968,11 +972,21 @@ full schema, then run `python3 scripts/validate.py` and
 ## Support
 
 If this saved you from a surprise bill, a star helps others find it.
+Donate at https://freequota.pages.dev/#support — donations are voluntary and irreversible,
+and no live total or progress bar is claimed. Businesses can take the
+founding sponsorship at https://freequota.pages.dev/sponsor/ (29 USDT for 30 days, always
+labelled; paid placement never affects ranking, inclusion or recorded
+limits).
+
 Donations in USDT on **BNB Smart Chain (BEP-20) only**:
 
 `0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372`
 
-⚠️ Send only BNB Smart Chain assets to this address; other networks will be lost.
+⚠️ Send only BNB Smart Chain assets to this address; other networks/assets will be lost.
+
+Maintained by zorvanx. Built with AI assistance; entries are checked
+against the official pages linked above, and bot-flagged changes are
+re-verified by a human before the recorded limit is updated.
 
 ## License
 
