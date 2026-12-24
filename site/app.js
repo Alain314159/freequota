@@ -80,6 +80,20 @@ function sendEvent(type, extra) {
 }
 let searchZeroTimer = null;
 let searchZeroSentFor = "";
+let searchTimer = null;
+let searchSentFor = "";
+function noteSearch(query) {
+  const q = String(query || "").trim().toLowerCase().slice(0, 80);
+  if (!q || q === searchSentFor) return;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    if (state.loaded && state.q.trim().toLowerCase().slice(0, 80) === q &&
+        searchServices().list.length > 0) {
+      searchSentFor = q;
+      sendEvent("search", { query: q });
+    }
+  }, 1200);
+}
 function noteSearchZero(query) {
   const q = String(query || "").trim().toLowerCase().slice(0, 80);
   if (!q || q === searchZeroSentFor) return;
@@ -1008,6 +1022,7 @@ function render() {
       : `Services (${list.length})`;
   }
   if (!list.length && state.q.trim() && !state.stackOnly) noteSearchZero(state.q);
+  if (list.length && state.q.trim() && !state.stackOnly) noteSearch(state.q);
 
   // Unknown counts, always visible once loaded. Hard intent filters show
   // only confirmed values, so the hidden unknowns are disclosed by name.
@@ -1240,6 +1255,7 @@ function bindSupport() {
       if (!text) { say("Nothing to copy."); return; }
       try {
         await navigator.clipboard.writeText(text);
+        sendEvent(btn.dataset.copy === "amount" ? "copy_amount" : "copy_address");
         say(btn.dataset.copy === "amount"
           ? `Copied ${text} — paste it exactly as the amount in your wallet.`
           : "Address copied. Send only USDT on BNB Smart Chain (BEP-20).");
@@ -1261,6 +1277,7 @@ function bindSupport() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
       exactAmount = data.exact_amount;
+      sendEvent("pledge_created");
       if (addr && data.address) addr.textContent = data.address;
       showAmount();
       say(data.name
@@ -1284,12 +1301,23 @@ function bindSupport() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "not claimed (already named?)");
+      sendEvent("claim_done");
       say(`Claimed — “${data.name}” is on the donors wall. Thank you!`);
       loadDonors();
     } catch (e) { say("Claim failed: " + e.message); }
     finally { claimBtn.disabled = false; }
   });
-  loadDonors();
+  // Donors wall is below the fold: fetch only when support nears viewport,
+  // saving a Worker request on every homepage load that never scrolls there.
+  const support = $("#support");
+  if (support && typeof IntersectionObserver !== "undefined") {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) { io.disconnect(); loadDonors(); }
+    }, { rootMargin: "400px" });
+    io.observe(support);
+  } else {
+    loadDonors();
+  }
 }
 
 async function loadDonors() {
@@ -1380,6 +1408,18 @@ function init() {
   bindControls(); // listeners before fetch: typing during load is kept
   syncCompareStackUi();
   sendEvent("pageview");
+  // Footer "Support" links on every generated page land on /#support;
+  // count that arrival, plus in-page support/sponsor/star clicks.
+  if (location.hash === "#support") sendEvent("support_click");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    if (href === "#support" || href === "/#support") sendEvent("support_click");
+    else if (href === "/sponsor/") sendEvent("sponsor_click");
+    else if (href === "https://github.com/Alain314159/freequota" &&
+             a.closest && a.closest("#support")) sendEvent("star_click");
+  });
   load();
 }
 

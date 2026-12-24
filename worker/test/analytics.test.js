@@ -23,6 +23,10 @@ test("validateEvent", () => {
   assert.deepEqual(validateEvent({ type: "pageview", path: "/" }), { type: "pageview", key: "/" });
   assert.deepEqual(validateEvent({ type: "search_zero", query: "Foo Bar" }),
     { type: "search_zero", key: "foo bar" });
+  assert.deepEqual(validateEvent({ type: "copy_address", path: "/?x=1" }),
+    { type: "copy_address", key: "/" });
+  assert.deepEqual(validateEvent({ type: "sponsor_click", path: "/sponsor/" }),
+    { type: "sponsor_click", key: "/sponsor" });
   assert.ok(validateEvent({ type: "click" }).error);
   assert.ok(validateEvent({ type: "search" }).error);
   assert.ok(validateEvent(null).error);
@@ -76,11 +80,15 @@ test("POST /api/event + GET /api/stats + badge route (fake D1)", async () => {
   assert.equal((await post({ type: "pageview", path: "/" })).status, 200);
   assert.equal((await post({ type: "pageview", path: "/" })).status, 200);
   assert.equal((await post({ type: "search_zero", query: "No Such Thing" })).status, 200);
+  assert.equal((await post({ type: "support_click", path: "/" })).status, 200);
+  assert.equal((await post({ type: "pledge_created", path: "/" })).status, 200);
   assert.equal((await post({ type: "nope" })).status, 400);
 
   const stats = await (await worker.fetch(new Request("https://w/api/stats"), env)).json();
   assert.equal(stats.totals.pageview, 2);
   assert.equal(stats.totals.search_zero, 1);
+  assert.equal(stats.totals.support_click, 1);
+  assert.equal(stats.totals.pledge_created, 1);
   assert.deepEqual(stats.top_zero_searches, [{ key: "no such thing", count: 1 }]);
   assert.equal(stats.daily_pageviews_30d.at(-1).pageviews, 2);
 

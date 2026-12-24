@@ -249,8 +249,9 @@ def write_confidence(scored, today):
         json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
 
     # Subtle standalone page: summary + the entries that most need a
-    # second look. Static HTML (no JS/CSP surface); the card UI can
-    # read confidence.json later without changing this format.
+    # second look. Static HTML plus the aggregate pageview beacon every
+    # other page carries; the card UI can read confidence.json later
+    # without changing this format.
     lowest = sorted(scored, key=lambda s: (s["score"], s["id"] or ""))[:50]
     rows = "\n".join(
         f'<tr><td>{html.escape(str(s["name"]))}</td><td>{s["score"]}</td>'
@@ -261,7 +262,18 @@ def write_confidence(scored, today):
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data confidence — FreeQuota</title></head><body>
+<title>Data confidence — FreeQuota</title>
+<meta name="description" content="How confident is each FreeQuota entry? Scores from field completeness, official sourcing and verification recency, with the entries that most need a second look.">
+<link rel="canonical" href="https://freequota.pages.dev/confidence.html">
+<meta property="og:title" content="Data confidence — FreeQuota">
+<meta property="og:description" content="Per-entry confidence scores for the FreeQuota dataset: completeness, official sourcing and verification recency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freequota.pages.dev/confidence.html">
+<meta property="og:image" content="https://freequota.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freequota.pages.dev/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head><body>
 <h1>Data confidence</h1>
 <p>Every entry is scored at build time (never by hand) from field
 completeness, official sourcing and verification recency.
@@ -273,6 +285,9 @@ Generated {today.isoformat()}. Raw data:
 <table><thead><tr><th>Service</th><th>Score</th><th>Tier</th>
 <th>Verified</th><th>Missing core fields</th></tr></thead>
 <tbody>{rows}</tbody></table>
+<p><a href="/">← FreeQuota</a> · <a href="/methodology/">Methodology</a> ·
+<a href="/#support">♥ Support</a> · <a href="/sponsor/">Sponsor</a></p>
+<script>try{{fetch('https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/event',{{method:'POST',mode:'cors',keepalive:true,headers:{{'Content-Type':'text/plain'}},body:JSON.stringify({{type:'pageview',path:location.pathname}})}}).catch(function(){{}});}}catch(e){{}}</script>
 </body></html>
 """
     (SITE / "confidence.html").write_text(page)

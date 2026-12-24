@@ -1322,6 +1322,20 @@ headers = """/*
   Cache-Control: public, max-age=3600
 /data/*.md
   Cache-Control: public, max-age=3600
+/app.js
+  Cache-Control: public, max-age=300
+/styles.css
+  Cache-Control: public, max-age=300
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/feed.xml
+  Cache-Control: public, max-age=3600
+/llms.txt
+  Cache-Control: public, max-age=3600
+/robots.txt
+  Cache-Control: public, max-age=3600
+/badge/*.svg
+  Cache-Control: public, max-age=604800
 /og.png
   Cache-Control: public, max-age=604800
 /favicon.svg
@@ -1460,7 +1474,8 @@ urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change),
         (BASE + "/services/", latest_verified),
         (BASE + "/best/", latest_verified),
         (BASE + "/data/", latest_verified),
-        (BASE + "/badge/", latest_verified)]
+        (BASE + "/badge/", latest_verified),
+        (BASE + "/confidence.html", latest_verified)]
 urls += [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
 urls += [(f"{BASE}/{slug}/", latest_verified)
          for slug in ("methodology", "about", "sponsor")]

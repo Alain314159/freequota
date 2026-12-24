@@ -34,7 +34,11 @@ export function parseTransferLog(log){
 }
 
 // ---- Analytics (privacy-friendly aggregates: no cookies, no IP, no PII) ----
-export const EVENT_TYPES = new Set(["pageview", "search", "search_zero"]);
+export const EVENT_TYPES = new Set(["pageview", "search", "search_zero",
+  // Conversion funnel (key = path, like pageview): support/sponsor entry,
+  // address/amount copy, pledge created, claim done, GitHub star click.
+  "support_click", "sponsor_click", "copy_address", "copy_amount",
+  "pledge_created", "claim_done", "star_click"]);
 export function normalizePath(raw) {
   let p = String(raw ?? "/").split(/[?#]/)[0].toLowerCase();
   if (!p.startsWith("/")) p = "/" + p;
@@ -49,10 +53,12 @@ export function normalizeQuery(raw) {
   if (!q || /\d{7,}/.test(q)) return null; // PII guard
   return q;
 }
-// Returns {type, key} to count, or {error}. key = path for pageview, query for search*.
+// Returns {type, key} to count, or {error}. key = path for pageview and
+// conversion events, query for search*.
 export function validateEvent(body) {
-  if (!body || !EVENT_TYPES.has(body.type)) return { error: "type must be pageview|search|search_zero" };
-  if (body.type === "pageview") return { type: body.type, key: normalizePath(body.path) };
+  if (!body || !EVENT_TYPES.has(body.type)) return { error: "unknown event type" };
+  if (body.type !== "search" && body.type !== "search_zero")
+    return { type: body.type, key: normalizePath(body.path) };
   const q = normalizeQuery(body.query);
   if (!q) return { error: "query required (normalized, max 60 chars, no PII)" };
   return { type: body.type, key: q };
