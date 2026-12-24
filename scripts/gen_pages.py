@@ -1128,10 +1128,22 @@ it. Recent free-tier cuts and changes are tracked on the
 <p>FreeQuota is free and carries no paywall. If it saved you from a
 surprise bill or a dead free tier, you can support its maintenance:</p>
 {donation_block}
-<p>Businesses can also <a href="/sponsor/">sponsor the radar</a>.</p>"""
+<p>Businesses can also <a href="/sponsor/">sponsor FreeQuota</a>.</p>"""
+
+# Sponsorship is a purchase, not a donation: its payment block must not
+# reuse the "Donations in USDT" wording (same address, different deal).
+sponsor_payment_block = (
+    "<p>Sponsorship payment — <strong>29 USDT on BNB Smart Chain "
+    "(BEP-20) only</strong>:</p>"
+    f"<p><code>{esc(DONATION_ADDRESS)}</code></p>"
+    "<p>⚠️ Send only BNB Smart Chain assets to this address; "
+    "assets sent on other networks will be lost. Do not pay until your "
+    "sponsorship has been accepted in the GitHub issue (step 2 below).</p>"
+)
 
 sponsor_body = f"""<h1>Sponsor FreeQuota</h1>
-<p class="sub">Founding sponsorship: <strong>29 USDT for 30 days</strong>.</p>
+<p class="sub">Founding sponsorship: <strong>29 USDT for 30 days</strong>,
+one exclusive slot.</p>
 <p>FreeQuota is a verified directory of {len(services)} AI and
 developer services ({free_count} with a real free tier; dataset last
 verified {latest_verified}), checked against official pages and watched
@@ -1139,25 +1151,87 @@ daily by a bot where those pages can be fetched. The dataset is open on
 <a href="{GITHUB}">GitHub</a> (MIT) — see the
 <a href="/methodology/">methodology</a>.
 Sponsorship keeps that verification work going.</p>
-<h2>What sponsorship is — and is not</h2>
+<p><strong>Current status: the founding slot is available.</strong> There
+is no current sponsor; when one is running, their name and period are
+listed here, and past founding sponsors stay in the archive below.</p>
+<h2>What you get</h2>
 <ul>
-<li>A founding sponsorship costs <strong>29 USDT for 30 days</strong>,
-paid in USDT on BNB Smart Chain (BEP-20) to the address below.</li>
-<li>Sponsored placement is always <strong>clearly labelled</strong> as
-sponsored.</li>
-<li><strong>Paid placement never affects ranking.</strong> It does not
-change a service's position in any list, its recorded limits, its
-free-tier status, or how it is verified. Rankings follow the
+<li><strong>One exclusive slot.</strong> Only one sponsor runs at a time —
+no rotation, no second advertiser on the page.</li>
+<li>A <strong>text card clearly labelled “Sponsored”</strong> (your name,
+up to 40 characters; one factual tagline, up to 90 characters; one link)
+on the <a href="/">homepage</a>, the <a href="/es/">Spanish homepage</a>,
+and all six category pages under <a href="/best/">/best/</a>. The card
+sits outside the service lists, never inside them, and its link carries
+<code>rel="sponsored nofollow noopener"</code> — no SEO or link value is
+being sold.</li>
+<li>One line naming you as founding sponsor in the
+<a href="{GITHUB}">GitHub README</a> for the same 30 days.</li>
+<li>A <strong>permanent entry in the founding-sponsor archive</strong> on
+this page (name, link and period), which stays after your 30 days end.</li>
+<li>At the end of the period, a short report of the aggregate pageviews
+recorded for the pages that carried your card, from FreeQuota's
+cookieless analytics. No user data is collected or shared.</li>
+</ul>
+<p>This is a founding sponsorship, not an ad buy: traffic is still small
+and growing, and there is <strong>no guarantee of impressions or
+clicks</strong>. That is why the founding price is 29 USDT. The founding
+price applies to the first three sponsors; each founding sponsor may
+renew consecutive 30-day periods at the same 29 USDT for up to six months
+from their first start date. The current sponsor has first refusal on
+renewal until 7 days before their period ends.</p>
+<h2>What sponsorship never buys</h2>
+<ul>
+<li><strong>Payment never affects ranking.</strong> It does not change a
+service's position in any list, its recorded limits, its free-tier
+status, or how it is verified. Rankings follow the
 <a href="/methodology/">methodology</a> only.</li>
 <li>Sponsorship does not buy inclusion: a service is listed only if it
 belongs in the dataset and can be verified against an official page.</li>
+<li>No preview, delay or veto over dataset changes — if a sponsor's free
+tier is cut during their period, the cut is published the same way and
+at the same speed as anyone else's.</li>
+<li>Your tagline must be factual and checkable on your official page
+(a trial is not a free tier; comparative claims like “best” or “#1” are
+not accepted). Copy is approved before payment, not after.</li>
+</ul>
+<h2>Terms</h2>
+<ul>
+<li>Price: <strong>29 USDT for 30 calendar days</strong>, paid in USDT on
+BNB Smart Chain (BEP-20) only, to the address below.</li>
+<li>Your 30 days start on the day the card goes live, not the day you
+pay. The card goes live within 3 days of payment being confirmed
+on-chain and copy approved.</li>
+<li><strong>If the card is not displayed, you do not pay for it.</strong>
+If we reject your sponsorship, if you cancel before the card goes live,
+or if the card is not live within 7 days of confirmed payment and
+approved copy, the full 29 USDT is refunded to the address that sent it.
+If the card is down or removed during your period through our fault, you
+choose either a day-for-day extension or a pro-rata refund for the days
+not displayed.</li>
+<li>The one exception: if the card is removed because your copy turned
+out to be false and is not corrected within 48 hours of notice, there is
+no refund for the elapsed period.</li>
+<li>An accepted sponsorship is reserved for 48 hours while payment is
+sent; after that the slot is released.</li>
 </ul>
 <h2>How to sponsor</h2>
-<p>Open an issue on <a href="{GITHUB}">GitHub</a> saying you want the
-founding sponsorship, then send 29 USDT (BNB Smart Chain, BEP-20) to:</p>
-{donation_block}
+<ol>
+<li>Open an issue on <a href="{GITHUB}">GitHub</a> with the name, tagline
+and link you want on the card. Do not pay yet.</li>
+<li>Wait for the sponsorship and copy to be accepted in that issue. If it
+is not a fit, you are told before any money moves.</li>
+<li>Send 29 USDT (BNB Smart Chain, BEP-20) to the address below and post
+the transaction hash in the issue.</li>
+<li>The card goes live within 3 days of confirmation, and your 30 days
+start that day.</li>
+</ol>
+{sponsor_payment_block}
+<h2>Founding sponsors</h2>
+<p>No founding sponsor yet — the slot above is open. Current and past
+founding sponsors will be listed here with their periods.</p>
 <p>Not a business? A plain donation to the same address also helps, in any
-amount.</p>"""
+amount — see <a href="/#support">support</a>.</p>"""
 
 # Dataset JSON-LD lives on /about/: the home page and /data/ are
 # hand-maintained (generator must not touch them), so this is the
@@ -1198,7 +1272,7 @@ for slug, title, desc, body in [
      f"FreeQuota tracks {len(services)} services, {free_count} with a real free tier, verified against official pages.",
      about_body),
     ("sponsor", "Sponsor",
-     "Founding sponsorship of FreeQuota: 29 USDT for 30 days. Paid placement never affects ranking.",
+     "Founding sponsorship of FreeQuota: one exclusive labelled slot, 29 USDT for 30 days in USDT (BEP-20). Payment never affects ranking; full refund if the card is not displayed.",
      sponsor_body),
 ]:
     written += write_if_changed(
