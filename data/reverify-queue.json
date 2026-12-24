@@ -181,7 +181,6 @@
    "tier": "medium",
    "source_url": "https://theproofdesk.com/tome-app-review",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -232,7 +231,7 @@
    "staleness": "fresh",
    "confidence": 85,
    "tier": "medium",
-   "source_url": "https://www.alphavantage.co/support/#support",
+   "source_url": "https://www.alphavantage.co/support/",
    "reasons": [
     "missing:card_required,paid_from"
    ]
@@ -364,7 +363,6 @@
    "tier": "medium",
    "source_url": "https://www.chegg.com/",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
