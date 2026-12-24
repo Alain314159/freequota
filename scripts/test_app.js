@@ -1,0 +1,194 @@
+"use strict";
+/* FreeQuota homepage UI tests: search, comparator, Mi Stack, static a11y.
+   Run: node scripts/test_app.js   (no dependencies, uses the real dataset) */
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const app = require(path.join(root, "site", "app.js"));
+const data = JSON.parse(fs.readFileSync(path.join(root, "site", "data", "services.json"), "utf8"));
+app.state.services = data;
+app.state.loaded = true;
+
+let passed = 0;
+function check(name, fn) { fn(); passed++; console.log("ok -", name); }
+function search(q, opts = {}) {
+  Object.assign(app.state, {
+    q, nocard: false, noexpire: false, free: "all", access: "all",
+    cat: "all", use: "all", stackOnly: false, sharedStack: null, stack: [], compare: [],
+  }, opts);
+  return app.searchServices();
+}
+const names = (r, n = 8) => r.list.slice(0, n).map((s) => s.name);
+
+/* ---------- search: task phrases ES/EN ---------- */
+check("placeholder examples all find relevant services", () => {
+  assert.ok(names(search("crear fotos")).some((n) => /image|leonardo|recraft/i.test(n)));
+  assert.strictEqual(names(search("make music"), 1)[0], "Suno");
+  assert.ok(search("code for free").list.every((s) => s.has_free_tier === true));
+  assert.strictEqual(names(search("DeepSeek"), 1)[0], "DeepSeek Chat");
+  assert.ok(search("quitar fondo").list.length >= 5);
+  assert.ok(search("quitar fondo").list.every((s) => /background|erase|photoroom|pixelcut|clipdrop|snapedit|picwish|fal/i.test(s.name + s.tagline)));
+  assert.ok(names(search("transcribir audio")).includes("Deepgram"));
+  assert.ok(search("clonar voz").list.length >= 5);
+  assert.deepStrictEqual(names(search("estudiar inglés"), 2), ["Duolingo", "Memrise"]);
+  assert.ok(search("crear logo").list.length <= 20, "logo search stays focused");
+  assert.ok(names(search("crear logo")).includes("Tailor Brands"));
+});
+check("exact name search wins, typo tolerated", () => {
+  assert.strictEqual(names(search("groq"), 1)[0], "Groq");
+  assert.strictEqual(names(search("midjourney"), 1)[0], "Midjourney");
+  assert.ok(names(search("deepsek")).some((n) => /deepseek/i.test(n)));
+});
+check("generic alternatives no longer flood phrase searches", () => {
+  assert.ok(search("subtitulos automaticos").list.length < 40);
+  assert.ok(search("doblar video").list.length < 25);
+  assert.ok(search("mejorar foto").list.length < 40);
+  assert.ok(search("quitar ruido").list.length < 20);
+  assert.ok(search("redes sociales").list.length < 40);
+  assert.ok(search("analitica").list.length < 60);
+  assert.ok(search("pagina web gratis").list.length < 60);
+  assert.ok(names(search("pagina web gratis")).some((n) => /framer|webflow|durable|10web/i.test(n)));
+  assert.ok(names(search("hacer una app")).some((n) => /v0|bolt|lovable/i.test(n)));
+  assert.ok(search("asistente ia").list.length < 80, "ai/ia is filler next to a real term");
+});
+
+/* ---------- search: hard intent filters ---------- */
+check("no-card intent only shows confirmed no-card", () => {
+  const r = search("llm api gratis sin tarjeta");
+  assert.ok(r.list.length > 0 && r.list.every((s) => s.card_required === false && s.has_free_tier === true));
+  assert.ok(r.hiddenUnknown.card_required > 0, "hidden unknowns disclosed");
+});
+check("card-required intent is the opposite filter, not a text match", () => {
+  const r = search("card required");
+  assert.ok(r.list.length > 0 && r.list.every((s) => s.card_required === true));
+  assert.ok(search("tarjeta").list.length > 0, "tarjeta alone finds card-known services");
+});
+check("never-expires intent ES/EN only shows confirmed never", () => {
+  for (const q of ["never expires", "nunca vence", "sin vencimiento"]) {
+    const r = search(q);
+    assert.ok(r.list.length > 100, q);
+    assert.ok(r.list.every((s) => /never|does not expire|do not expire|no expiry|permanent/i.test(s.expires || "")), q);
+    assert.ok(r.hiddenUnknown.expires > 0, q + " discloses unknown expiry");
+  }
+});
+check("negation intents: watermark, ads, training, commercial", () => {
+  assert.ok(search("imagenes sin marca de agua").list.every((s) => s.watermark_free === false));
+  assert.ok(search("video sin anuncios").list.every((s) => s.ads_free_tier === false));
+  for (const q of ["que no entrene con mis datos", "sin entrenar con mis datos", "does not train on my data"]) {
+    const r = search(q);
+    assert.ok(r.list.length > 0 && r.list.every((s) => s.trains_on_data_free === false), q);
+  }
+  assert.ok(search("uso comercial").list.every((s) => s.commercial_use_free === true));
+  const r = search("imagen comercial sin tarjeta");
+  assert.ok(r.list.every((s) => s.commercial_use_free === true && s.card_required === false));
+});
+check("barato/cheap means free tiers, not the whole directory", () => {
+  assert.ok(search("barato").list.every((s) => s.has_free_tier === true));
+  assert.ok(search("cheap api").list.length < data.length);
+});
+check("content-free queries match nothing instead of everything", () => {
+  for (const q of ["crear", "make", "x", "!!!"]) {
+    assert.strictEqual(search(q).list.length, 0, q);
+    assert.strictEqual(app.parseQuery(q).noMatch, true, q);
+  }
+  assert.strictEqual(search("").list.length, data.length, "empty query lists all");
+  assert.ok(search("gratis").list.length > 100, "gratis alone still lists free tiers");
+  assert.strictEqual(search("xyzzy nonexistent").list.length, 0);
+});
+check("filters combine with search", () => {
+  const r = search("llm", { nocard: true, access: "api" });
+  assert.ok(r.list.every((s) => s.card_required === false && ["api", "both"].includes(s.access_type)));
+  const stack = search("", { stackOnly: true, stack: ["groq", "cerebras"] });
+  assert.deepStrictEqual(stack.list.map((s) => s.id).sort(), ["cerebras", "groq"]);
+});
+
+/* ---------- comparator ---------- */
+check("compare selection caps at MAX_COMPARE and toggles", () => {
+  let list = [];
+  for (const id of ["a", "b", "c", "d"]) list = app.toggleCompare(list, id).list;
+  const full = app.toggleCompare(list, "e");
+  assert.strictEqual(full.full, true);
+  assert.deepStrictEqual(full.list, ["a", "b", "c", "d"]);
+  assert.deepStrictEqual(app.toggleCompare(list, "b").list, ["a", "c", "d"]);
+});
+check("compare rows mark differing values and never invent data", () => {
+  const [a, b] = [data.find((s) => s.id === "groq"), data.find((s) => s.id === "cerebras")];
+  const rows = app.compareRows([a, b]);
+  assert.strictEqual(rows.length, app.COMPARE_ROWS.length);
+  assert.ok(rows.some((r) => r.differs));
+  assert.ok(rows.every((r) => r.values.length === 2 && r.values.every((v) => typeof v === "string" && v.length)));
+  const html = app.compareTableHtml([a, b]);
+  assert.ok(html.includes('scope="col"') && html.includes('scope="row"'));
+  assert.ok(html.includes('aria-label="Remove Groq from comparison"'));
+});
+check("compare checkbox stays focusable when compare is full", () => {
+  app.state.compare = ["a", "b", "c", "d"];
+  const html = app.cardActionsHtml(data.find((s) => s.id === "groq"));
+  assert.ok(!html.includes("disabled"), "no disabled compare checkbox");
+  assert.ok(html.includes('aria-label="Compare Groq"'));
+  app.state.compare = [];
+});
+check("table row links to the internal service page with row header", () => {
+  const html = app.tableRowHtml(data.find((s) => s.id === "groq"));
+  assert.ok(html.includes('<th scope="row"><a href="/services/groq/">Groq</a></th>'));
+});
+
+/* ---------- Mi Stack ---------- */
+check("stack toggle and id-list parsing (dedupe, validate, cap)", () => {
+  assert.deepStrictEqual(app.toggleStack(["groq"], "groq"), []);
+  assert.deepStrictEqual(app.toggleStack([], "groq"), ["groq"]);
+  assert.deepStrictEqual(app.parseIdList("groq, groq, BAD ID!, cerebras,,x"), ["groq", "cerebras", "x"]);
+  assert.strictEqual(app.parseIdList(Array.from({ length: 50 }, (_, i) => "s" + i).join(","), 4).length, 4);
+  assert.deepStrictEqual(app.parseIdList(""), []);
+  assert.deepStrictEqual(app.parseIdList(null), []);
+});
+check("unseen changes: first visit is baseline", () => {
+  const ch = [{ date: "2026-12-24", service_id: "groq", service: "Groq", summary: "cut" }];
+  assert.deepStrictEqual(app.unseenChanges(ch, [], null), []);
+  assert.strictEqual(app.unseenChanges(ch, [], "2026-12-23").length, 1);
+  assert.deepStrictEqual(app.unseenChanges(ch, [app.changeId(ch[0])], "2026-12-23"), []);
+});
+check("empty state inside a stack offers the way out", () => {
+  Object.assign(app.state, { stackOnly: true, sharedStack: null, stack: ["groq"], q: "zzz" });
+  assert.ok(app.emptyHtml().includes("data-stack-off"));
+  Object.assign(app.state, { stackOnly: true, stack: [] });
+  assert.ok(app.emptyHtml().includes("Mi Stack is empty"));
+  app.state.stackOnly = false;
+});
+
+/* ---------- rendering safety ---------- */
+check("card HTML escapes dataset text and only links http(s)", () => {
+  const evil = { ...data[0], name: '<script>alert(1)</script>', tagline: '"><img src=x>',
+    url: "javascript:alert(1)", source_url: "javascript:alert(1)" };
+  const html = app.cardHtml(evil);
+  assert.ok(!html.includes("<script>alert"));
+  assert.ok(!html.includes("javascript:"));
+  assert.strictEqual(app.safeUrl("javascript:alert(1)"), null);
+  assert.strictEqual(app.safeUrl("https://example.com"), "https://example.com/");
+});
+
+/* ---------- static page: mobile + a11y structure ---------- */
+check("index.html: skip link, sticky search outside header, live region, scopes", () => {
+  const html = fs.readFileSync(path.join(root, "site", "index.html"), "utf8");
+  assert.ok(html.includes('class="skip-link" href="#main"'));
+  assert.ok(html.includes('id="main"'));
+  const headerEnd = html.indexOf("</header>");
+  assert.ok(html.indexOf('id="q"') > headerEnd, "search is not inside <header> (sticky would stop)");
+  assert.ok(html.includes('class="wrap search-sticky"'));
+  assert.ok(html.includes('id="results-status"') && html.includes('role="status"'));
+  assert.ok((html.match(/scope="col"/g) || []).length >= 9);
+  assert.ok(html.includes("View as table") && !html.includes("Compare as table"));
+});
+check("styles.css: AA contrast vars, table scroll, sticky compare labels, targets", () => {
+  const css = fs.readFileSync(path.join(root, "site", "styles.css"), "utf8");
+  assert.ok(css.includes("--g500:hsl(222,12%,44%)"), "small gray text reaches 4.5:1");
+  assert.ok(css.includes("--warn:hsl(32,90%,32%)") && css.includes("--good:hsl(152,60%,30%)"));
+  assert.ok(css.includes("#tablewrap{overflow-x:auto"));
+  assert.ok(css.includes('.compare-table th[scope="row"]') && css.includes("position:sticky"));
+  assert.ok(css.includes(".search-sticky{position:sticky"));
+  assert.ok(css.includes("prefers-reduced-motion:reduce"));
+  assert.ok(/\.site-nav a\{[^}]*min-height:44px/.test(css));
+});
+
+console.log(`\n${passed} checks passed (${data.length} services)`);

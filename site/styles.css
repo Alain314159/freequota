@@ -1,4 +1,4 @@
-:root{--g900:hsl(222,30%,12%);--g700:hsl(222,18%,32%);--g500:hsl(222,12%,52%);--g300:hsl(222,14%,80%);--g100:hsl(222,24%,94%);--bg:hsl(222,30%,98%);--card:#fff;--p500:hsl(258,72%,56%);--p700:hsl(258,72%,42%);--p100:hsl(258,80%,95%);--good:hsl(152,60%,36%);--goodbg:hsl(152,60%,93%);--warn:hsl(32,90%,42%);--warnbg:hsl(36,95%,92%);--bad:hsl(4,70%,48%);--badbg:hsl(4,80%,95%)}
+:root{--g900:hsl(222,30%,12%);--g700:hsl(222,18%,32%);--g500:hsl(222,12%,44%);--g300:hsl(222,14%,80%);--g100:hsl(222,24%,94%);--bg:hsl(222,30%,98%);--card:#fff;--p500:hsl(258,72%,56%);--p700:hsl(258,72%,42%);--p100:hsl(258,80%,95%);--good:hsl(152,60%,30%);--goodbg:hsl(152,60%,93%);--warn:hsl(32,90%,32%);--warnbg:hsl(36,95%,92%);--bad:hsl(4,70%,46%);--badbg:hsl(4,80%,95%)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--g900:hsl(222,24%,92%);--g700:hsl(222,14%,78%);--g500:hsl(222,12%,66%);--g300:hsl(222,16%,34%);--g100:hsl(222,20%,18%);--bg:hsl(222,30%,8%);--card:hsl(222,26%,12%);--p500:hsl(258,85%,74%);--p700:hsl(258,85%,80%);--p100:hsl(258,40%,20%);--good:hsl(152,65%,72%);--goodbg:hsl(152,40%,16%);--warn:hsl(36,95%,72%);--warnbg:hsl(36,50%,16%);--bad:hsl(4,85%,76%);--badbg:hsl(4,45%,18%)}}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--g900);line-height:1.5}
 .wrap{max-width:1152px;margin:0 auto;padding:0 16px}
@@ -152,3 +152,40 @@ body:has(.compare-tray:not([hidden])){padding-bottom:120px}
 .support-claim summary{cursor:pointer;font-weight:600;text-align:center}
 .donors-list{list-style:none;padding:0;margin:8px auto;max-width:520px;text-align:left}
 .donors-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--g100);font-size:14px}
+
+/* Product/UX/a11y audit 2026-12-24 */
+/* Skip link: first tab stop jumps past the header to the results. */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:60;background:var(--card);color:var(--p700);font-weight:700;padding:12px 18px;border:2px solid var(--p500);border-radius:999px;transition:top .15s}
+.skip-link:focus{top:12px}
+/* Sticky search: the wrapper is a direct child of <body> (a sticky element
+   inside <header> stops sticking at the header's bottom edge). */
+.search-sticky{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 16px 4px}
+.search-sticky #q{position:static}
+/* Table view: scroll sideways on small screens instead of overflowing. */
+#tablewrap{overflow-x:auto;margin-bottom:32px;border-radius:16px}
+#tablewrap table{min-width:760px;margin-bottom:0}
+/* Side-by-side compare: keep the row labels visible while scrolling. */
+.compare-table th[scope="row"],.compare-table thead th:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--g100)}
+.compare-table thead th:first-child{background:var(--p100)}
+/* Touch targets: nav links and icon buttons reach ~44px. */
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 8px}
+.site-nav .support-link{min-height:44px}
+.icon-btn{min-width:40px;min-height:40px}
+.tray-chip{padding:2px 4px 2px 12px}
+/* Compare tray never covers the whole small screen or the page end. */
+.compare-tray{max-height:calc(100dvh - 24px);overflow-y:auto}
+@media(max-width:640px){
+  body:has(.compare-tray:not([hidden])){padding-bottom:240px}
+  /* 16px form text stops iOS Safari zooming on focus. */
+  .controls select,.controls .chip,.controls .toggle{font-size:16px;flex:1 1 140px;justify-content:center;text-align:center}
+  .controls .toggle{display:inline-flex;align-items:center;gap:8px}
+  .support-name input,.support-custom input,.support-claim input{font-size:16px}
+  .grid{grid-template-columns:minmax(min(320px,100%),1fr)}
+  h2{font-size:26px}
+  .compare-actions .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+header{padding-bottom:8px}

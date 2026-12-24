@@ -251,7 +251,7 @@ const SYN = {
   redactar: ["write", "writing"], texto: ["write", "text", "writing"], text: ["text", "write"],
   ensayo: ["write", "essay", "writing"], essay: ["write", "essay"],
   chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chat", "chatbot"],
-  asistente: ["assistant", "chat", "agents"], assistant: ["assistant", "chat"],
+  asistente: ["assistant"], assistant: ["assistant", "chat"],
   investigar: ["research", "search"], research: ["research", "search"], buscar: ["search", "research"], search: ["search", "research"],
   estudiar: ["study", "education", "learning", "tutor"], study: ["study", "education", "learning"],
   aprender: ["study", "learning", "education"], learn: ["study", "learning", "education"], learning: ["study", "learning"],
@@ -265,24 +265,24 @@ const SYN = {
   logo: ["logo", "logos", "branding"], logos: ["logo", "logos", "branding"],
   marca: ["brand", "branding", "logo"], branding: ["branding", "brand", "logo"],
   agente: ["agents", "agent", "automation"], agentes: ["agents", "agent"], agent: ["agents", "agent"], agents: ["agents", "agent"],
-  automatizar: ["automation", "agents", "workflow"], automation: ["automation", "workflow", "agents"],
-  marketing: ["marketing", "ads"], anuncios: ["marketing", "ads", "advertising"], publicidad: ["marketing", "ads", "advertising"],
+  automatizar: ["automation", "workflow"], automation: ["automation", "workflow"],
+  marketing: ["marketing"], anuncios: ["marketing", "ads", "advertising"], publicidad: ["marketing", "ads", "advertising"],
   ads: ["ads", "marketing", "advertising"],
   presentacion: ["presentations", "presentation", "slides"], presentaciones: ["presentations", "slides"],
   slides: ["presentations", "slides"], diapositivas: ["presentations", "slides"],
   reunion: ["meetings", "meeting", "transcription", "notes"], reuniones: ["meetings", "meeting", "transcription"],
   meeting: ["meetings", "meeting"], meetings: ["meetings", "meeting"],
-  notas: ["notes", "notetaker", "meetings"], notes: ["notes", "notetaker"],
+  notas: ["notes", "notetaker"], notes: ["notes", "notetaker"],
   curriculum: ["resume", "career"], empleo: ["career", "resume", "job"], trabajo: ["career", "job", "resume"],
   job: ["career", "job", "resume"], resume: ["resume", "career"], cv: ["resume", "career"],
-  tienda: ["ecommerce", "store", "shop"], vender: ["ecommerce", "marketing", "store"], shop: ["ecommerce", "shop", "store"],
+  tienda: ["ecommerce", "store", "shop"], vender: ["ecommerce", "store", "shop"], shop: ["ecommerce", "shop", "store"],
   store: ["ecommerce", "store"], ecommerce: ["ecommerce", "store"],
   datos: ["data", "database", "analytics"], data: ["data", "database"],
   database: ["database", "postgres", "sql"], sql: ["database", "sql", "postgres"],
   alojar: ["hosting", "deploy"], hosting: ["hosting", "deploy"], desplegar: ["hosting", "deploy", "deployment"],
   deploy: ["hosting", "deploy", "deployment"],
-  web: ["website", "web", "hosting", "builder"], website: ["website", "web", "builder", "hosting"],
-  pagina: ["website", "web", "builder", "hosting"], sitio: ["website", "web", "hosting"],
+  web: ["website", "web", "builder"], website: ["website", "web", "builder"],
+  pagina: ["website", "web", "builder"], sitio: ["website", "web", "builder"],
   correo: ["email", "mail", "inbox"], email: ["email", "mail"], mail: ["email", "mail"],
   mensajes: ["chat", "email", "messaging"], messages: ["chat", "email", "messaging"],
   salud: ["health", "medical"], health: ["health", "medical"],
@@ -307,17 +307,20 @@ const SYN = {
   pdf: ["pdf", "pdfs", "document", "documents"],
   documento: ["document", "documents", "pdf", "docs"], documentos: ["documents", "document", "pdf"],
   document: ["document", "documents", "pdf"], documents: ["documents", "document"],
-  flashcards: ["flashcards", "spaced repetition", "study"], tarjetas: ["flashcards", "study"],
-  matematicas: ["math", "mathematics", "study"], math: ["math", "mathematics"],
-  tareas: ["homework", "study", "tutor"], homework: ["homework", "study"],
+  flashcards: ["flashcards", "spaced repetition"], tarjetas: ["flashcards", "study"],
+  matematicas: ["math", "mathematics"], math: ["math", "mathematics"],
+  tareas: ["homework"], homework: ["homework", "study"],
   api: ["api"], apis: ["api"],
   ia: ["ai"], ai: ["ai"], llm: ["llm"],
   modelo: ["model", "models", "llm"], modelos: ["models", "model"], model: ["model", "models"], models: ["models", "model"],
   contexto: ["context", "context window"], context: ["context"],
   comercial: ["commercial use", "commercial"], commercial: ["commercial use", "commercial"],
-  privacidad: ["privacy", "training", "no training"], privacy: ["privacy", "training"],
+  privacidad: ["privacy", "no training"], privacy: ["privacy", "no training"],
   entrenan: ["training", "trains on data"], entrenamiento: ["training", "trains on data"], training: ["training", "trains on data"],
-  barato: ["free", "cheap"], cheap: ["free", "cheap"],
+  tarjeta: ["card"], tarjetas: ["card"],
+  grafico: ["design", "graphic"], grafica: ["design", "graphic"], graphic: ["design", "graphic"],
+  generativa: ["ai", "llm"], generative: ["ai", "llm"], app: ["app", "apps"],
+  aplicacion: ["app", "apps"], aplicaciones: ["app", "apps"],
   soporte: ["support", "customer"], support: ["support", "customer"],
   cliente: ["customer", "support", "ecommerce"], clientes: ["customer", "support"],
   redes: ["social", "marketing"], social: ["social", "marketing"],
@@ -329,8 +332,8 @@ const SYN = {
   ocr: ["ocr", "document", "pdf"],
   mapas: ["maps", "map"], maps: ["maps", "map"], map: ["maps", "map"],
   autenticacion: ["auth", "authentication"], auth: ["auth", "authentication"],
-  almacenamiento: ["storage", "database"], storage: ["storage", "database"],
-  analitica: ["analytics", "data"], analytics: ["analytics", "data"],
+  almacenamiento: ["storage"], storage: ["storage"],
+  analitica: ["analytics"], analytics: ["analytics"],
 };
 
 /* Whole task phrases (ES/EN). A matched phrase becomes ONE AND-group whose
@@ -344,13 +347,13 @@ const PHRASES = [
   { re: /\b(transcribir|transcribe|transcripcion de) (un |una |el |la )?(audio|video|reunion|grabacion)\b|\b(pasar|convertir) (audio|voz) a texto\b|\bspeech to text\b|\bvoz a texto\b/,
     alts: ["transcription", "transcribe", "speech-to-text", "stt", "whisper", "transcript"] },
   { re: /\b(texto a voz|convertir texto en voz|leer (en )?voz alta)\b|\btext to speech\b/,
-    alts: ["text-to-speech", "tts", "voiceover", "speech", "voice"] },
+    alts: ["text-to-speech", "tts", "voiceover"] },
   { re: /\b(resumir|resumen de|summarize|summary of) (un |una |el |la )?(pdf|documento|texto|video|articulo)\b/,
-    alts: ["summarize", "summary", "summaries", "summarizer"] },
+    alts: ["pdf summarizer", "summarize pdf", "summarize", "summary", "summaries", "summarizer"] },
   { re: /\b(estudiar|aprender|practicar|study|learn|practice) (el |the )?ingles\b|\benglish (learning|lessons|practice)\b|\blearn english\b/,
     alts: ["language learning", "english lessons", "learn english", "language lessons"] },
   { re: /\b(crear|hacer|disenar|generar|make|create|design|generate) (un |una |a )?logos?\b|\blogo (maker|generator|creator)\b/,
-    alts: ["logo maker", "logo generator", "logo", "logos", "branding"] },
+    alts: ["logo maker", "logo generator", "logo", "logos"] },
   { re: /\b(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)\b|\bimage (generator|generation)\b|\bgenerador de imagenes\b/,
     alts: ["image generator", "images", "image", "photo", "art"] },
   { re: /\bmarca de agua\b|\bwatermark(ed|s)?\b/, alts: ["no watermark", "watermark", "watermarked"] },
@@ -358,25 +361,32 @@ const PHRASES = [
   { re: /\buso comercial\b|\bcommercial use\b/, alts: ["commercial use", "commercial"] },
   { re: /\bbase de datos\b/, alts: ["database", "postgres", "sql"] },
   { re: /\binteligencia artificial\b|\bartificial intelligence\b/, alts: ["ai", "llm", "chat"] },
-  { re: /\bredes sociales\b|\bsocial media\b/, alts: ["social", "marketing", "ads"] },
-  { re: /\batencion al cliente\b|\bcustomer (support|service)\b/, alts: ["support", "customer", "chat"] },
+  { re: /\bredes sociales\b|\bsocial media\b/, alts: ["social media", "social"] },
+  { re: /\b(atencion|soporte) (al|de) cliente\b|\bcustomer (support|service)\b/, alts: ["customer support", "support"] },
   { re: /\bbuscar en (internet|la web)\b|\bweb search\b/, alts: ["search", "research"] },
-  { re: /\b(quitar|eliminar) (el )?ruido\b|\bnoise (cancellation|removal)\b/, alts: ["noise cancellation", "noise", "cleanup", "audio"] },
+  { re: /\b(quitar|eliminar) (el )?ruido\b|\bnoise (cancellation|removal)\b/, alts: ["noise cancellation", "noise", "cleanup"] },
   { re: /\bseparar (voces|instrumentos|pistas)\b|\bstem separation\b|\bvocal removal\b/,
-    alts: ["stem separation", "vocal removal", "stems", "music"] },
+    alts: ["stem separation", "vocal removal", "stems"] },
   { re: /\b(mejorar|enhance|upscale) (una |la |a )?(foto|imagen|photo|image)\b|\bphoto (enhancer|upscaler)\b/,
-    alts: ["enhancer", "upscaler", "enhance", "restoration", "photo editor", "images"] },
+    alts: ["enhancer", "upscaler", "enhance", "restoration", "photo editor"] },
   { re: /\bfoto de perfil\b|\bheadshots?\b/, alts: ["headshot", "headshots", "portrait", "photo"] },
   { re: /\b(cambiar|intercambiar) (la )?cara\b|\bface swap\b/, alts: ["face swap", "face", "photo"] },
   { re: /\b(doblar|traducir) (un |el )?video\b|\bvideo (dubbing|translation)\b/,
-    alts: ["dubbing", "lip-sync", "voice cloning", "translation", "video"] },
+    alts: ["dubbing", "lip-sync", "voice cloning"] },
   { re: /\bsubtitulos automaticos\b|\bauto(matic)? (captions|subtitles)\b/,
-    alts: ["captions", "subtitles", "transcription", "video"] },
+    alts: ["captions", "subtitles", "transcription"] },
   { re: /\bhablar con (una |la )?ia\b|\bchat with ai\b/, alts: ["chat", "assistant", "llm"] },
+  { re: /\b(pagina|sitio) web\b|\bweb ?(page|site)\b|\b(crear|hacer|disenar) (una |un )?(pagina|sitio|web)\b/,
+    alts: ["website builder", "website", "web builder"] },
+  { re: /\b(crear|hacer|construir|build|make|create) (una |un |an? )?apps?\b|\bapp (builder|maker)\b/,
+    alts: ["app builder", "builder"] },
+  { re: /\bdiseno grafico\b|\bgraphic design\b/, alts: ["graphic design", "design", "graphic"] },
+  { re: /\bcontexto (largo|amplio)\b|\blong context\b|\bcontext window\b/,
+    alts: ["context window", "context"] },
 ];
 
 const STOP = new Set(("crear crea hacer haz generar genera disenar disena make create generate para con de del la el los las una uno unos unas que como quiero necesito buscar busca busco " +
-  "the for with and herramienta herramientas tool tools app aplicacion servicio online gratis gratuito gratuita free sin no " +
+  "the for with and herramienta herramientas tool tools servicio gratis gratuito gratuita free sin no online barato barata cheap economico economica " +
   "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about").split(" "));
 const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|build|construir)\b/;
 
@@ -387,11 +397,14 @@ const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|bui
 const INTENT_FILTERS = [
   [/\b(sin marca de agua|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
   [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
-  [/\b(no entren\w+|sin entrenamiento|does ?n['’]?t train|doesnt train|do not train|not train on|no training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
-  [/\b(uso comercial( permitido)?|commercial use( allowed)?)\b/, "commercial_use_free", true],
+  [/\b(no entren\w+|sin entrenar|sin entrenamiento|no (usa|usen|utiliza|utilicen) (mis|tus|sus) datos( para entrenar)?|does ?n['’]?t train|doesnt train|do not train|not train on|no training|without training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
+  [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
   [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
+  [/\b((credit )?card (required|needed)|requiere( una)? tarjeta|tarjeta (requerida|necesaria|de credito requerida))\b/, "card_required", true],
+  [/\b(never expires?|does not expire|do not expire|no expiry|sin vencimiento|nunca (vence|caduca|expira)|no (vence|caduca|expira)|permanent( free)? tier)\b/, "noExpire", true],
 ];
 const INTENT_LABELS = {
+  card_required: "card required",
   watermark_free: "no watermark",
   ads_free_tier: "no ads",
   trains_on_data_free: "does not train on your data",
@@ -401,15 +414,17 @@ const INTENT_LABELS = {
 /* Parse a raw query into AND-groups + intent filters. */
 function parseQuery(q) {
   const raw = norm(q || "").trim();
-  const parsed = { groups: [], freeOnly: false, noCard: false, require: {}, creation: CREATION.test(raw), raw };
+  const parsed = { groups: [], freeOnly: false, noCard: false, noExpire: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
   if (!raw) return parsed;
-  if (/\b(gratis|gratuito|gratuita|gratuits|free)\b/.test(raw)) parsed.freeOnly = true;
+  if (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(raw)) parsed.freeOnly = true;
   let rest = ` ${raw} `;
   // Intent filters first: they consume phrases ("sin marca de agua",
   // "uso comercial") that PHRASES would otherwise turn into text groups.
   for (const [re, key, val] of INTENT_FILTERS) {
     if (re.test(rest)) {
-      if (key) parsed.require[key] = val; else parsed.noCard = true;
+      if (key === "noExpire") parsed.noExpire = true;
+      else if (key) parsed.require[key] = val;
+      else parsed.noCard = true;
       rest = rest.replace(new RegExp(re.source, "g"), " ");
     }
   }
@@ -419,11 +434,18 @@ function parseQuery(q) {
       rest = rest.replace(p.re, " ");
     }
   }
-  for (const tok of tokenize(rest)) {
-    if (tok.length < 2 || STOP.has(tok)) continue;
+  const tokens = tokenize(rest).filter((t) => t.length >= 2 && !STOP.has(t));
+  // "ai"/"ia" is filler in an AI directory when anything else is present
+  // ("agentes ia" must not also require an AI match); alone it still searches.
+  const kept = tokens.length > 1 ? tokens.filter((t) => t !== "ai" && t !== "ia") : tokens;
+  for (const tok of kept) {
     const alts = SYN[tok] || SYN[stem(tok)] || [tok];
     parsed.groups.push({ alts: [...new Set([tok, ...alts])], phrase: false });
   }
+  // A non-empty query with no searchable term and no intent ("crear", "x",
+  // "!!!") matches nothing — never silently list the whole directory.
+  parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.noCard &&
+    !parsed.noExpire && !Object.keys(parsed.require).length;
   return parsed;
 }
 
@@ -444,8 +466,8 @@ function decisionKeywords(s) {
   else kw.push("free tier");
   if (/\bnever\b|does not expire|do not expire|no expiry|permanent/i.test(s.expires || ""))
     kw.push("never expires no expiry permanent sin vencimiento");
-  else if (/trial/i.test(s.expires || "")) kw.push("expires expiry trial vencimiento");
-  else if (s.expires) kw.push("expires expiry vencimiento");
+  else if (/trial/i.test(s.expires || "")) kw.push("expires expiry trial");
+  else if (s.expires) kw.push("expires expiry");
   kw.push(categoryLabel(s.category), accessLabel(s));
   return kw.join(" ");
 }
@@ -543,7 +565,7 @@ function scoreService(s, parsed) {
 
 /* ---------- filtering ---------- */
 const NEVER_RE = /\bnever\b|does not expire|do not expire|no expiry|permanent/i;
-function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false } = {}) {
+function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false, ignoreNoExpire = false } = {}) {
   if (state.stackOnly && !activeStackIds().includes(s.id)) return false;
   if (state.cat !== "all" && s.category !== state.cat) return false;
   if (!ignoreNocard && (state.nocard || parsed.noCard) && s.card_required !== false) return false;
@@ -552,7 +574,7 @@ function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false 
   if (!ignoreRequire) {
     for (const [k, v] of Object.entries(parsed.require || {})) if (s[k] !== v) return false;
   }
-  if (state.noexpire && !NEVER_RE.test(s.expires || "")) return false;
+  if (!ignoreNoExpire && (state.noexpire || parsed.noExpire) && !NEVER_RE.test(s.expires || "")) return false;
   if (state.free === "yes" && s.has_free_tier === false) return false;
   if (state.free === "no" && s.has_free_tier !== false) return false;
   if (parsed.freeOnly && s.has_free_tier !== true) return false;
@@ -575,6 +597,7 @@ function searchServices() {
     const { score, matched, nameBonus } = scoreService(s, parsed);
     scored.push({ s, score, matched, nameBonus });
   }
+  if (parsed.noMatch) return { list: [], rescued: false, base: [], parsed, hiddenUnknown: {} };
   const total = parsed.groups.length;
   const andMatch = (r) => total === 0 || r.matched === total;
   let rescued = false;
@@ -592,9 +615,10 @@ function searchServices() {
   const requireEntries = Object.entries(parsed.require || {});
   const nocardActive = state.nocard || parsed.noCard;
   const hiddenUnknown = {};
-  if (requireEntries.length || nocardActive) {
+  if (requireEntries.length || nocardActive || parsed.noExpire) {
     for (const r of scored) {
-      if (!inPool(r) || !passesFilters(r.s, parsed, { ignoreNocard: true, ignoreRequire: true })) continue;
+      if (!inPool(r) || !passesFilters(r.s, parsed,
+          { ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true })) continue;
       for (const [k] of requireEntries) {
         if ((r.s[k] === null || r.s[k] === undefined) &&
             requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
@@ -605,6 +629,11 @@ function searchServices() {
       if (nocardActive && r.s.card_required !== true && r.s.card_required !== false &&
           requireEntries.every(([k, v]) => r.s[k] === v)) {
         hiddenUnknown.card_required = (hiddenUnknown.card_required || 0) + 1;
+      }
+      if (parsed.noExpire && !r.s.expires &&
+          requireEntries.every(([k, v]) => r.s[k] === v) &&
+          (!nocardActive || r.s.card_required === false)) {
+        hiddenUnknown.expires = (hiddenUnknown.expires || 0) + 1;
       }
     }
   }
@@ -689,9 +718,10 @@ function cardActionsHtml(s) {
       <button type="button" class="star-btn${starred ? " active" : ""}" data-star="${esc(s.id)}"
         aria-pressed="${starred}" aria-label="${starred ? "Remove" : "Add"} ${esc(s.name)} ${starred ? "from" : "to"} Mi Stack"
         title="${starred ? "In Mi Stack" : "Add to Mi Stack"}">${starred ? "★" : "☆"}</button>
-      <label class="compare-check${compareFull ? " disabled" : ""}"
-        title="${compareFull ? `Compare holds up to ${MAX_COMPARE} services` : "Add to side-by-side comparison"}">
-        <input type="checkbox" data-compare="${esc(s.id)}" ${inCompare ? "checked" : ""} ${compareFull ? "disabled" : ""}>
+      <label class="compare-check"
+        title="${compareFull ? `Compare holds up to ${MAX_COMPARE} services — remove one first` : "Add to side-by-side comparison"}">
+        <input type="checkbox" data-compare="${esc(s.id)}" ${inCompare ? "checked" : ""}
+          aria-label="Compare ${esc(s.name)}">
         Compare</label>
     </div>`;
 }
@@ -723,11 +753,10 @@ function cardHtml(s) {
 }
 
 function tableRowHtml(s) {
-  const url = safeUrl(s.url);
   const benchSource = safeUrl(s.benchmark_source_url);
   return `
       <tr>
-        <td>${url ? `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(s.name)}</a>` : esc(s.name)}</td>
+        <th scope="row"><a href="${esc(servicePath(s))}">${esc(s.name)}</a></th>
         <td>${esc(categoryLabel(s.category))}</td>
         <td>${s.has_free_tier === false ? "❌ " : "✅ "}${esc(s.free_tier)}</td>
         <td>${accessLabel(s)}</td>
@@ -751,9 +780,10 @@ function emptyHtml() {
   }
   return `<div class="rescue">
     <h3>No services match</h3>
-    <p>Try a shorter search, one of these examples, or clear the search and filters.</p>
+    <p>Try a shorter search, one of these examples, or clear the search and filters.${state.stackOnly ? " The search is limited to your stack right now." : ""}</p>
     <div class="rescue-actions">
       ${EXAMPLES.map((e) => `<button type="button" class="chip" data-query="${esc(e)}">${esc(e)}</button>`).join("")}
+      ${state.stackOnly ? '<button type="button" class="chip" data-stack-off="1">Show all services</button>' : ""}
       <button type="button" class="chip" data-clear="1">Clear search &amp; filters</button>
     </div>
   </div>`;
@@ -793,7 +823,7 @@ function readUrlState() {
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
   state.compareFromUrl = compare.length > 0;
   state.compareOpen = state.compare.length >= 2;
-  const stack = parseIdList(params.get("stack"));
+  const stack = parseIdList(params.get("stack"), 1000);
   state.sharedStack = stack.length
     ? (state.loaded ? stack.filter((id) => byId(id)) : stack) : null;
   state.stackOnly = !!state.sharedStack;
@@ -808,7 +838,7 @@ function reflectControls() {
   const access = $("#accessfilter"); if (access) access.value = state.access;
   const view = $("#viewtoggle");
   if (view) {
-    view.textContent = state.table ? "View as cards" : "Compare as table";
+    view.textContent = state.table ? "View as cards" : "View as table";
     view.setAttribute("aria-pressed", String(state.table));
   }
 }
@@ -843,11 +873,9 @@ function refreshCardActions() {
     const inCompare = state.compare.includes(box.dataset.compare);
     const full = !inCompare && state.compare.length >= MAX_COMPARE;
     box.checked = inCompare;
-    box.disabled = full;
     const label = box.closest(".compare-check");
     if (label) {
-      label.classList.toggle("disabled", full);
-      label.title = full ? `Compare holds up to ${MAX_COMPARE} services`
+      label.title = full ? `Compare holds up to ${MAX_COMPARE} services — remove one first`
         : "Add to side-by-side comparison";
     }
   });
@@ -861,7 +889,7 @@ function renderStackButton() {
   if (!btn) return;
   const badgeCount = state.stack.length ? newStackChanges().length : state.newChanges.length;
   btn.innerHTML = `★ Mi Stack (${state.stack.length})` +
-    (badgeCount ? ` <span class="stack-badge" title="Changes since your last visit">${badgeCount} new</span>` : "");
+    (badgeCount ? ` <span class="stack-badge" title="Unseen changes since you last checked Mi Stack">${badgeCount} new</span>` : "");
   btn.classList.toggle("active", state.stackOnly);
   btn.setAttribute("aria-pressed", String(state.stackOnly));
 }
@@ -891,7 +919,7 @@ function renderCompareSection() {
   section.hidden = !show;
   if (!show) { section.innerHTML = ""; return; }
   section.innerHTML = `<div class="compare-head-row">
-      <h2>Side-by-side comparison</h2>
+      <h2 tabindex="-1" id="compare-title">Side-by-side comparison</h2>
       <span class="compare-actions">
         <button type="button" class="btn btn-secondary" id="compare-copy">Copy share link</button>
         <button type="button" class="btn btn-secondary" id="compare-clear">Clear comparison</button>
@@ -910,14 +938,14 @@ function renderStackBar() {
   const ids = activeStackIds();
   const fresh = newStackChanges();
   const freshHtml = fresh.length
-    ? `<div class="stack-changes"><strong>Changed since your last visit:</strong><ul>${
+    ? `<div class="stack-changes"><strong>Changed since you last checked Mi Stack:</strong><ul>${
         fresh.map((c) => `<li><strong>${esc(c.date)}</strong> — ${esc(c.service)}: ${esc(c.summary)}</li>`).join("")
       }</ul></div>`
     : (state.newChanges.length
-      ? `<p class="unknown-count">${state.newChanges.length} change${state.newChanges.length === 1 ? "" : "s"} elsewhere in the directory since your last visit — none in this stack.</p>`
+      ? `<p class="unknown-count">${state.newChanges.length} unseen change${state.newChanges.length === 1 ? "" : "s"} elsewhere in the directory — none in this stack.</p>`
       : "");
   bar.innerHTML = `<div class="compare-head-row">
-      <h2>${state.sharedStack ? "Shared stack" : "Mi Stack"} (${ids.length})</h2>
+      <h2 tabindex="-1" id="stack-title">${state.sharedStack ? "Shared stack" : "Mi Stack"} (${ids.length})</h2>
       <span class="compare-actions">
         ${state.sharedStack && ids.length ? '<button type="button" class="btn" id="stack-save-shared">Save to Mi Stack</button>' : ""}
         ${ids.length ? '<button type="button" class="btn btn-secondary" id="stack-copy">Copy share link</button>' : ""}
@@ -1021,6 +1049,13 @@ function render() {
       ? `${state.sharedStack ? "Shared stack" : "Mi Stack"} (${list.length})`
       : `Services (${list.length})`;
   }
+  const status = $("#results-status");
+  if (status) {
+    const msg = list.length
+      ? `${list.length} service${list.length === 1 ? "" : "s"} found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`
+      : `No services found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`;
+    if (status.textContent !== msg) status.textContent = msg;
+  }
   if (!list.length && state.q.trim() && !state.stackOnly) noteSearchZero(state.q);
   if (list.length && state.q.trim() && !state.stackOnly) noteSearch(state.q);
 
@@ -1036,6 +1071,10 @@ function render() {
     if (state.nocard || parsed.noCard) {
       const n = hiddenUnknown.card_required || 0;
       msgs.push(`“No card required” is on: ${n} matching service${n === 1 ? "" : "s"} with unknown card status ${n === 1 ? "is" : "are"} hidden — only confirmed no-card services are shown.`);
+    }
+    if (parsed.noExpire) {
+      const n = hiddenUnknown.expires || 0;
+      msgs.push(`“Never expires” filter: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`);
     }
     if (msgs.length) {
       unknown.textContent = msgs.join(" ");
@@ -1126,7 +1165,7 @@ function bindControls() {
   on("#accessfilter", "change", (e) => { state.access = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#viewtoggle", "click", (e) => {
     state.table = !state.table;
-    e.target.textContent = state.table ? "View as cards" : "Compare as table";
+    e.target.textContent = state.table ? "View as cards" : "View as table";
     e.target.setAttribute("aria-pressed", String(state.table));
     syncUrl(true);
     render();
@@ -1138,14 +1177,29 @@ function bindControls() {
     render();
     syncCompareStackUi();
   });
-  on("#show-more", "click", () => { state.shown += PAGE_SIZE; render(); });
+  on("#show-more", "click", (e) => {
+    state.shown += PAGE_SIZE;
+    render();
+    if (e.target.hidden) { // button gone: land on the last card, not <body>
+      const links = document.querySelectorAll("#grid .card h3 a, #compare tbody th a");
+      if (links.length) links[links.length - 1].focus();
+    }
+  });
   on("#stacktoggle", "click", () => setStackOnly(!state.stackOnly));
   // Compare checkbox on cards (change bubbles; cards are re-rendered).
   document.addEventListener("change", (e) => {
     const box = e.target.closest ? e.target.closest("[data-compare]") : null;
     if (!box) return;
     const { list, full } = toggleCompare(state.compare, box.dataset.compare);
-    if (full) { box.checked = false; return; }
+    if (full) {
+      box.checked = false;
+      const note = $("#search-note");
+      if (note) {
+        note.textContent = `Compare holds up to ${MAX_COMPARE} services — remove one from the tray below, then tick this one.`;
+        note.hidden = false;
+      }
+      return;
+    }
     setCompare(list);
   });
   // Star / tray / compare-section / stack-bar actions (all re-rendered nodes).
@@ -1159,22 +1213,33 @@ function bindControls() {
     if (t.dataset.star) {
       state.stack = toggleStack(state.stack, t.dataset.star);
       lsSet(LS_STACK, JSON.stringify(state.stack));
-      if (state.stackOnly && !state.sharedStack) render(); // card may leave the view
+      if (state.stackOnly && !state.sharedStack) {
+        render(); // card may leave the view; keep keyboard focus somewhere sane
+        const btn = $("#stacktoggle"); if (btn) btn.focus();
+      }
       syncCompareStackUi();
     } else if (t.dataset.compareRemove) {
       setCompare(state.compare.filter((id) => id !== t.dataset.compareRemove));
+      const next = $("#compare-title") || $("#tray-compare") || $("#q");
+      if (next) next.focus();
     } else if (t.dataset.stackOff || t.id === "stack-off") {
       setStackOnly(false);
+      const btn = $("#stacktoggle"); if (btn) btn.focus();
     } else if (t.id === "tray-compare") {
       state.compareOpen = true;
       renderCompareSection();
       const section = $("#compare-section");
-      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduce = typeof matchMedia !== "undefined" &&
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (section) section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      const title = $("#compare-title"); if (title) title.focus({ preventScroll: true });
     } else if (t.id === "tray-clear" || t.id === "compare-clear") {
       setCompare([], { open: false });
+      const q = $("#q"); if (q) q.focus();
     } else if (t.id === "compare-close") {
       state.compareOpen = false;
       renderCompareSection();
+      const btn = $("#tray-compare"); if (btn) btn.focus();
     } else if (t.id === "tray-copy") {
       copyText(shareUrl("compare", state.compare), $("#tray-status"), "Compare link copied.");
     } else if (t.id === "compare-copy") {
@@ -1182,10 +1247,13 @@ function bindControls() {
     } else if (t.id === "stack-copy") {
       copyText(shareUrl("stack", activeStackIds()), $("#stack-status"), "Stack link copied.");
     } else if (t.id === "stack-clear") {
+      if (typeof confirm !== "undefined" &&
+          !confirm(`Clear Mi Stack? This removes all ${state.stack.length} starred services from this browser.`)) return;
       state.stack = [];
       lsSet(LS_STACK, "[]");
       render();
       syncCompareStackUi();
+      const title = $("#stack-title"); if (title) title.focus();
     } else if (t.id === "stack-save-shared") {
       state.stack = [...new Set([...state.stack, ...(state.sharedStack || [])])];
       lsSet(LS_STACK, JSON.stringify(state.stack));
@@ -1199,8 +1267,8 @@ function bindControls() {
   document.addEventListener("click", (e) => {
     const t = e.target.closest ? e.target.closest("[data-query],[data-clear],[data-retry]") : null;
     if (!t) return;
-    if (t.dataset.query) setQuery(t.dataset.query);
-    else if (t.dataset.clear) clearAll();
+    if (t.dataset.query) { setQuery(t.dataset.query); const q = $("#q"); if (q) q.focus(); }
+    else if (t.dataset.clear) { clearAll(); const q = $("#q"); if (q) q.focus(); }
     else if (t.dataset.retry) load();
   });
   // Favicon fallback: hide broken logos (capture phase; error does not bubble).
@@ -1366,7 +1434,10 @@ async function load() {
     // Drop ids that no longer exist (stale shared links / old favorites).
     state.compare = state.compare.filter((id) => byId(id));
     state.stack = state.stack.filter((id) => byId(id));
-    if (state.sharedStack) state.sharedStack = state.sharedStack.filter((id) => byId(id));
+    if (state.sharedStack) {
+      state.sharedStack = state.sharedStack.filter((id) => byId(id));
+      if (!state.sharedStack.length) { state.sharedStack = null; state.stackOnly = false; }
+    }
     if (state.compare.length >= 2 && state.compareOpen === false && state.compareFromUrl) {
       state.compareOpen = true;
     }
@@ -1403,7 +1474,7 @@ async function load() {
 }
 
 function init() {
-  state.stack = parseIdList((lsJson(LS_STACK, []) || []).join(","));
+  state.stack = parseIdList((lsJson(LS_STACK, []) || []).join(","), 1000);
   try { readUrlState(); } catch { /* malformed URL: start clean */ }
   bindControls(); // listeners before fetch: typing during load is kept
   syncCompareStackUi();
@@ -1428,5 +1499,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, cardActionsHtml, COMPARE_ROWS };
+    compareRows, compareTableHtml, cardActionsHtml, COMPARE_ROWS, tableRowHtml, emptyHtml };
 }

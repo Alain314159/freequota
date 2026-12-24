@@ -28,13 +28,19 @@
 <script defer src="app.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to services</a>
 <header>
   <div class="wrap">
     <h1>📡 FreeQuota</h1>
     <p class="sub">Free tiers for AI APIs &amp; developer services — with the <strong>real limits</strong>, whether a card is required, and when they expire. Every entry is verified against the official pricing page and re-checked daily by a bot where the official page can be fetched.</p>
     <p class="meta" id="meta">Loading dataset…</p>
+  </div>
+</header>
+<div class="wrap search-sticky">
+  <input id="q" type="search" placeholder="Search anything: crear fotos, make music, code for free, DeepSeek…" aria-label="Search services" autocomplete="off" enterkeyhint="search">
+</div>
+<div class="wrap">
     <div class="controls">
-      <input id="q" type="search" placeholder="Search anything: crear fotos, make music, code for free, DeepSeek…" aria-label="Search">
       <label class="toggle"><input type="checkbox" id="nocard"> No card required</label>
       <label class="toggle"><input type="checkbox" id="noexpire"> Never expires</label>
       <select id="freefilter" aria-label="Free tier filter">
@@ -48,12 +54,12 @@
         <option value="app">App / web only</option>
         <option value="both">API + app</option>
       </select>
-      <button class="chip" id="viewtoggle" aria-pressed="false">Compare as table</button>
+      <button class="chip" id="viewtoggle" aria-pressed="false">View as table</button>
       <button class="chip" id="stacktoggle" aria-pressed="false" title="Services you starred, saved in this browser">★ Mi Stack (0)</button>
     </div>
-  </div>
-<nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/sponsor/">Sponsor</a> · <a class="support-link" href="#support">♥ Support</a></nav></header>
-<main class="wrap">
+<nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/sponsor/">Sponsor</a> · <a class="support-link" href="#support">♥ Support</a></nav>
+</div>
+<main class="wrap" id="main" tabindex="-1">
   <section id="changes" hidden>
     <h2>Recent changes</h2>
     <ul id="changes-list"></ul>
@@ -62,10 +68,12 @@
   <section id="compare-section" class="compare-section" hidden aria-label="Side-by-side comparison"></section>
   <section>
     <h2 id="results-title">Services</h2>
+    <p id="results-status" class="sr-only" role="status"></p>
     <p id="unknown-count" class="unknown-count" hidden></p>
     <div id="grid" class="grid"></div>
     <div id="tablewrap" hidden><table id="compare">
-      <thead><tr><th>Service</th><th>Topic</th><th>Free tier</th><th>Access</th><th>Card?</th><th>Expires</th><th>Paid from</th><th>Free models</th><th>Benchmark</th></tr></thead>
+      <caption class="sr-only">Services in a table; scroll sideways on small screens</caption>
+      <thead><tr><th scope="col">Service</th><th scope="col">Topic</th><th scope="col">Free tier</th><th scope="col">Access</th><th scope="col">Card?</th><th scope="col">Expires</th><th scope="col">Paid from</th><th scope="col">Free models</th><th scope="col">Benchmark</th></tr></thead>
       <tbody></tbody>
     </table></div>
     <p id="empty" class="empty-state" hidden>No services match. Try a shorter search, or clear the filters above.</p>
