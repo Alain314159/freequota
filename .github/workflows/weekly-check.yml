@@ -434,6 +434,30 @@ jobs:
               --label bot-health --body "$body"
           fi
 
+      - name: Close bot-health issue on a healthy run
+        # Mirror of the flag-budget/coverage auto-close: without this,
+        # a bot-health issue from one bad day stayed open forever
+        # (issue #2, opened 2026-12-18, still open after a week of
+        # green runs). Only a run where validate, check and heartbeat
+        # all succeeded closes it; anything else leaves it open.
+        if: ${{ !cancelled() && steps.validate.outcome == 'success' && steps.check.outcome == 'success' && steps.heartbeat.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --label bot-health --state open \
+            --limit 20 --json number,title \
+            --jq '[.[] | select(.title | contains("bot-health"))][0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" \
+              --body "Resolved on $(date -u +%F): daily free-tier check, validation and heartbeat all succeeded. Run: ${RUN_URL}"
+            gh issue close "$existing"
+            echo "Closed bot-health issue #${existing} (healthy run)"
+          else
+            echo "Bot healthy; no open bot-health issue."
+          fi
+
       - name: Re-fail if the check or heartbeat failed
         if: ${{ !cancelled() && (steps.check.outcome == 'failure' || steps.heartbeat.outcome == 'failure' || steps.validate.outcome == 'failure') }}
         run: |

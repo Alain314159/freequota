@@ -4355,5 +4355,215 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 0,
     "new_hash": "ea8a8655f25955cde754c26a742bd7b18144f835a371d2ae0a390eff5ceb0d6c"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-real-applied",
+    "service_id": "apify",
+    "service": "Apify",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Pricing page redesign; Free still $5 usage/month, no card (official FAQ in diff). Filled paid_from: Starter $19/month ($17 billed annually) from the official plan table.",
+    "new_hash": "0cde10fca3f49c210ef99b08405929750745141ee9306b6e9923acded13d448d"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-real-applied",
+    "service_id": "recall",
+    "service": "Recall",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): New Max plan $38/month billed yearly (frontier-model choice, bulk actions); Free 10 summaries/month and Plus $10 unchanged. Noted Max in entry.",
+    "new_hash": "745db51547d03fb1eb6c0519a1d8fce18b8485e67f742577c9f4c1e8851fc92c"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "poe-app",
+    "service": "Poe",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Currency locale flip GBP->USD only; entry already records $4.17/month billed yearly ($49.99/year).",
+    "new_hash": "fb75f19d339a514cea39c138327746ed65cf707894b66a6d6056b43e8f847488"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "brilliant",
+    "service": "Brilliant",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Prices now render as $20/$16 annual and $40/$32 monthly, exactly the entry updated 2026-12-23.",
+    "new_hash": "9912621b3e2201058b4eceb9c25d227bbe2056d058ed432526c243a8457d8885"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "resume-io",
+    "service": "Resume.io",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Currency locale flip GBP->USD only; entry already records $29.95/4 weeks and $49.95/3 months.",
+    "new_hash": "9133ed6c0e60fac6a091529850768641beb8323d4e987569fe02f8a9adc66b9c"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "kling-ai",
+    "service": "Kling AI",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Blog sidebar headlines churned on the old blog source; official llms.txt still lists Basic free with no monthly credits and Standard $6.99 first month renewing $8.80. Source switched to llms.txt to stop blog-churn flags.",
+    "new_hash": "1caee49cb7fa015394051245fe093144f37e496e4e528eb0680c027c6cddf833"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "chegg",
+    "service": "Chegg Study",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Binary-garbage baseline replaced by readable homepage; official Chegg pages still show prices starting at $15.95/month, no free tier, matching entry.",
+    "new_hash": "ffda9c8dc8b23f3a1c5124ef4ccdfed2f88e23e7ba5c821829c4b6c0b8f1bbce"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "gitlab-ci",
+    "service": "GitLab CI",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Only JSON-LD priceValidUntil dates now render (2027-12-30); Free limits in entry unchanged.",
+    "new_hash": "023fdfeb706da2d679741f4b2e1f530e4da36e8725b8c33d7ca9ef5706aed30e"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "interior-ai",
+    "service": "Interior AI",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Only featurebase image-attachment URLs and shipping transit-time metadata changed; no pricing/free-plan text changed.",
+    "new_hash": "640fe05bf2141af718cc3ebfddb1e1c459acab3dc84650475345a13ddf5b2834"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "openai-api",
+    "service": "OpenAI API",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Promo end dates now render (Ultrafast promo to 2027-02-28, fine-tuning closed to new users from 2026-12-15); entry already records no free tier, pay-as-you-go.",
+    "new_hash": "162c3a39e6473f875f88dd61441672fe516c7156a8aab201715ac1389be004e6"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "openrouter-free",
+    "service": "OpenRouter (free models)",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Free-model token counters and ranking order churned; entry already records rotating :free lineup and 20/min, 50/day limits.",
+    "new_hash": "d5b5d031a9f1244221c583cf6c340041ff1becd0f3cfcf316a8451302552844c"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "quickbooks-online",
+    "service": "QuickBooks Online",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): User counts now render (Free 1 user, then 3/5/25); Free $0, 1 user, no card in entry unchanged.",
+    "new_hash": "0a8ea578d36f632010e5a255d91b4f296182d32d0afd5c46e05fde90fb3d9edd"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "tencent-tokenhub-hunyuan",
+    "service": "Tencent Cloud TokenHub (Hunyuan)",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Binary-garbage diff; official TokenHub billing doc (updated 2026-11-27) still describes pay-as-you-go per-token billing, and the entry's new-user package (claimable until 2026-12-31) was verified 2026-12-18 on the official free-package doc.",
+    "new_hash": "3cd83fa4c24856eb38ad6a422794871de29bc7de4830bec8b042ffbb80e0180b"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "vistacreate",
+    "service": "VistaCreate",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Currency locale flip GBP->USD only; Pro $120/year = $10/month billed yearly as recorded, Free Starter unchanged.",
+    "new_hash": "34bfdcfc7186dabc6e566f6e647252e05b9c54425901ab393a73bf6a6814cfd7"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "weights-and-biases",
+    "service": "Weights & Biases",
+    "flag_date": "2026-12-23",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Binary-garbage diff; official pricing still lists Free up to 5 model seats, 5 GB storage/month, 1 GB Weave ingestion/month, matching entry.",
+    "new_hash": "d47ccf6698349d5067f143cf55c8eb8bf9bc4b205a1278bf476ebaf4320ba876"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "hostinger-ai-builder",
+    "service": "Hostinger AI Builder",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Only JSON-LD priceValidUntil dates now render (2027-12-24); $2.99/month 48-month Premium in entry unchanged.",
+    "new_hash": "576500f4d3b15f37d0766d120478e03d4264142b39c935e7f0204fdfa6c7cd3d"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-real-applied",
+    "service_id": "ovhcloud-ai-endpoints",
+    "service": "OVHcloud AI Endpoints",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): End-of-life dates added; free stable-diffusion-xl-base-v10 is being retired 2027-02-10 (official catalogue). Noted in entry; other EOL models are paid and not in entry.",
+    "new_hash": "1154a74fb8f603f60b500649a1a924cb1d293dbb63d433b0eb3474bdb5d061cb"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "livekit",
+    "service": "LiveKit Cloud",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): 'Free through Jan 31, 2027' is the Custom Evals/observability add-on (then $0.0045/min), not the Build free tier; Build limits in entry unchanged.",
+    "new_hash": "09e436470cc8e19bb58f8455aa29f9dac2148c11653217321932ecc4ee78e766"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "mindstudio",
+    "service": "MindStudio",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): '1 project' now renders in the MindStudio-vs-n8n comparison table as n8n's limit (MindStudio: unlimited projects); Free 1 agent / 1,000 runs in entry unchanged.",
+    "new_hash": "64460b5d6d6a81b120b6376bc0756e84d95a9d3f728987c946000328d9c37831"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "squarespace-ai",
+    "service": "Squarespace AI",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): JSON-LD plan order changed; official pricing still Basic $19/month billed yearly with 10 one-time AI credits, Core $29 with 20/month, 14-day trial, matching entry.",
+    "new_hash": "3300178448ce06b19c4098259f5a9f9dc694e53901789c9578338bf870a5d533"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "tome",
+    "service": "Tome",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (remaining queue): Shutdown date now renders (30 Apr 2025), exactly as recorded; Tome Slides remains shut down.",
+    "new_hash": "c3e41aaa1a0e9ad9f60ffcc1a3f12d84cffae8d2f97c889c3dc4c93de8b8a069"
   }
 ]

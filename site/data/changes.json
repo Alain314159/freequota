@@ -588,5 +588,61 @@
   "service": "StepFun",
   "summary": "{'paid_models': 'Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3 -> Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3; DeepSeek V4.1 Flash'}",
   "source_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "apify",
+  "service": "Apify",
+  "summary": "{'paid_from': 'None -> $19/month Starter ($17/month billed annually)'}",
+  "source_url": "https://apify.com/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "recall",
+  "service": "Recall",
+  "summary": "{'notes': 'Not Recall.ai (meeting-bot API) and not Microsoft Recall. In-app AI chat, smart tags and quizzes require Plus; Free still exposes API/MCP to your own AI tools. -> Not Recall.ai (meeting-bot API) and not Microsoft Recall. In-app AI chat, smart tags and quizzes require Plus; Free still exposes API/MCP to your own AI tools. New Max plan $38/month billed yearly adds frontier-model choice and bulk AI actions (up to 100 items at once); Free and Plus unchanged.'}",
+  "source_url": "https://www.recall.it/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "ovhcloud-ai-endpoints",
+  "service": "OVHcloud AI Endpoints",
+  "summary": "{'notes': 'European provider (France). Free model names from official catalogue as above. Authenticated production use needs an OVHcloud Public Cloud project with a payment method; anonymous/playground access needs no sign-up. -> European provider (France). Free model names from official catalogue as above; stable-diffusion-xl-base-v10 is marked being retired, end of life 2027-02-10. Authenticated production use needs an OVHcloud Public Cloud project with a payment method; anonymous/playground access needs no sign-up.'}",
+  "source_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "kling-ai",
+  "service": "Kling AI",
+  "summary": "{'source_url': 'https://kling.ai/blog/kling-video-3-0-credit-cost-guide -> https://kling.ai/llms.txt'}",
+  "source_url": "https://kling.ai/llms.txt"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "turboscribe",
+  "service": "TurboScribe",
+  "summary": "{'check_url': 'None -> https://turboscribe.ai/u/tools/convert-speech-to-text'}",
+  "source_url": "https://turboscribe.ai/u/tools/convert-speech-to-text"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "turboscribe",
+  "service": "TurboScribe",
+  "summary": "{'notes': 'Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Manual review: pricing page is uncheckable by the automated bot, so this entry is in the weekly manual-review queue. -> Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Primary pricing page is uncheckable by the automated bot; an official secondary page with the same Free pricing block is set as check_url (2026-12-24), manual review until the bot proves it.'}",
+  "source_url": "https://turboscribe.ai/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "mistral-la-plateforme",
+  "service": "Mistral La Plateforme / Studio",
+  "summary": "{'source_url': 'https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits -> https://docs.mistral.ai/admin/billing-usage/usage-limits'}",
+  "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "alpha-vantage",
+  "service": "Alpha Vantage",
+  "summary": "{'source_url': 'https://www.alphavantage.co/support/#support -> https://www.alphavantage.co/support/'}",
+  "source_url": "https://www.alphavantage.co/support/"
  }
 ]

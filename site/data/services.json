@@ -151,7 +151,7 @@
   "card_required": true,
   "expires": null,
   "url": "https://mistral.ai/pricing/",
-  "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
+  "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
   "verified_at": "2026-12-23",
   "notes": "Former free Experiment API tier was removed in early Nov 2026. Free mode itself needs no card; API use requires prepaid credits.",
   "has_free_tier": false,
@@ -2364,11 +2364,11 @@
   "expires": "never",
   "url": "https://apify.com/pricing",
   "source_url": "https://apify.com/pricing",
-  "verified_at": "2026-12-17",
+  "verified_at": "2026-12-24",
   "notes": "Unused $5 does not roll over; runs pause/block when exhausted until next cycle, no pay-as-you-go on Free. No credit card required for the Free plan.",
   "has_free_tier": true,
   "access_type": "api",
-  "paid_from": null,
+  "paid_from": "$19/month Starter ($17/month billed annually)",
   "use_cases": [
    "data"
   ],
@@ -3573,10 +3573,10 @@
   "name": "Kling AI",
   "notes": "Consumer web/app free plan, not API. Free output watermarked, not for commercial use.",
   "paid_from": "$6.99/month first subscription (Standard; renews at $8.80/month)",
-  "source_url": "https://kling.ai/blog/kling-video-3-0-credit-cost-guide",
+  "source_url": "https://kling.ai/llms.txt",
   "tagline": "AI video and image generator by Kuaishou",
   "url": "https://kling.ai",
-  "verified_at": "2026-12-18",
+  "verified_at": "2026-12-24",
   "use_cases": [
    "video"
   ],
@@ -10538,7 +10538,7 @@
   "has_free_tier": true,
   "id": "turboscribe",
   "name": "TurboScribe",
-  "notes": "Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Manual review: pricing page is uncheckable by the automated bot, so this entry is in the weekly manual-review queue.",
+  "notes": "Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Primary pricing page is uncheckable by the automated bot; an official secondary page with the same Free pricing block is set as check_url (2026-12-24), manual review until the bot proves it.",
   "paid_from": "$10/month billed yearly ($20/month monthly)",
   "source_url": "https://turboscribe.ai/pricing",
   "specialty": "specialist",
@@ -10547,7 +10547,8 @@
   "use_cases": [
    "voice"
   ],
-  "verified_at": "2026-12-18"
+  "verified_at": "2026-12-24",
+  "check_url": "https://turboscribe.ai/u/tools/convert-speech-to-text"
  },
  {
   "access_type": "both",
@@ -10777,8 +10778,8 @@
   "expires": null,
   "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
   "source_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
-  "verified_at": "2026-12-17",
-  "notes": "European provider (France). Free model names from official catalogue as above. Authenticated production use needs an OVHcloud Public Cloud project with a payment method; anonymous/playground access needs no sign-up.",
+  "verified_at": "2026-12-24",
+  "notes": "European provider (France). Free model names from official catalogue as above; stable-diffusion-xl-base-v10 is marked being retired, end of life 2027-02-10. Authenticated production use needs an OVHcloud Public Cloud project with a payment method; anonymous/playground access needs no sign-up.",
   "use_cases": [
    "chat",
    "write",
@@ -12217,8 +12218,8 @@
   "expires": "never",
   "url": "https://www.recall.it/pricing",
   "source_url": "https://www.recall.it/pricing",
-  "verified_at": "2026-12-17",
-  "notes": "Not Recall.ai (meeting-bot API) and not Microsoft Recall. In-app AI chat, smart tags and quizzes require Plus; Free still exposes API/MCP to your own AI tools.",
+  "verified_at": "2026-12-24",
+  "notes": "Not Recall.ai (meeting-bot API) and not Microsoft Recall. In-app AI chat, smart tags and quizzes require Plus; Free still exposes API/MCP to your own AI tools. New Max plan $38/month billed yearly adds frontier-model choice and bulk AI actions (up to 100 items at once); Free and Plus unchanged.",
   "use_cases": [
    "productivity",
    "research"
@@ -13869,7 +13870,7 @@
   "name": "Alpha Vantage",
   "notes": "Realtime/15-minute delayed US market data and some endpoints are premium-only. Premium plan prices were not present in extracted official premium-page text, so paid_from is null. Card requirement not stated for the free key.",
   "paid_from": null,
-  "source_url": "https://www.alphavantage.co/support/#support",
+  "source_url": "https://www.alphavantage.co/support/",
   "specialty": "specialist",
   "tagline": "Stock, forex, crypto, commodities and economic indicator data APIs",
   "url": "https://www.alphavantage.co/",
