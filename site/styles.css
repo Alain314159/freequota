@@ -146,6 +146,8 @@ body:has(.compare-tray:not([hidden])){padding-bottom:120px}
 @media(max-width:640px){.compare-tray{bottom:8px;padding:10px}.compare-tray .btn{flex:1 1 auto}.compare-section,.stack-bar{padding:16px 12px}}
 .support-name input,.support-custom input,.support-claim input{font:inherit;width:100%;max-width:420px;padding:10px 14px;margin-top:6px;border:1px solid var(--g300);border-radius:10px;background:var(--card);color:var(--g900);min-height:44px}
 .support-note{font-size:13px;color:var(--g700);max-width:560px;margin:8px auto}
+.support-steps{text-align:left;max-width:560px;margin:0 auto 16px;padding-left:24px;font-size:14px;color:var(--g700)}
+.support-steps li{margin:6px 0}
 .support-claim{margin:14px auto;max-width:560px;text-align:left;font-size:14px}
 .support-claim summary{cursor:pointer;font-weight:600;text-align:center}
 .donors-list{list-style:none;padding:0;margin:8px auto;max-width:520px;text-align:left}

@@ -14,12 +14,18 @@
 <meta property="og:description" content="Verified free tiers for AI APIs & dev services. Real limits, checked for changes daily.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freequota.pages.dev/">
+<meta property="og:image" content="https://freequota.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freequota.pages.dev/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"FreeQuota","url":"https://freequota.pages.dev/","description":"Verified free tiers for AI APIs and developer services."}
 </script>
 <link rel="stylesheet" href="styles.css">
+<link rel="preload" href="data/services.json" as="fetch" crossorigin>
+<script defer src="app.js"></script>
 </head>
 <body>
 <header>
@@ -42,11 +48,11 @@
         <option value="app">App / web only</option>
         <option value="both">API + app</option>
       </select>
-      <button class="chip" id="viewtoggle">Compare as table</button>
+      <button class="chip" id="viewtoggle" aria-pressed="false">Compare as table</button>
       <button class="chip" id="stacktoggle" aria-pressed="false" title="Services you starred, saved in this browser">★ Mi Stack (0)</button>
     </div>
   </div>
-<nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="/sponsor/">Sponsor</a> · <a class="support-link" href="#support">♥ Support</a></nav></header>
+<nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/sponsor/">Sponsor</a> · <a class="support-link" href="#support">♥ Support</a></nav></header>
 <main class="wrap">
   <section id="changes" hidden>
     <h2>Recent changes</h2>
@@ -68,29 +74,36 @@
     <h2 id="support-title">Support the radar</h2>
     <p class="support-lede">FreeQuota is open source and free. If it saved you from a surprise bill or a dead free tier, you can chip in toward keeping the dataset verified and the daily change checks running.</p>
     <p class="support-goal">No live total or progress bar is shown here, so we won't claim a goal is partly funded — every contribution simply helps cover maintenance. Donations are voluntary and irreversible.</p>
+    <ol class="support-steps">
+      <li><strong>Pick an amount</strong> in USDT below.</li>
+      <li><strong>Want your name on the donors wall?</strong> Add a public name and tap “Get my exact amount” — the decimals identify you, and the exact amount is valid for 24 hours. Anonymous? Skip this step.</li>
+      <li><strong>Send USDT (BEP-20 only)</strong> to the address below.</li>
+    </ol>
     <div class="presets" role="group" aria-label="Donation amount in USDT">
-      <button type="button" class="preset" data-amount="3" aria-pressed="false">$3</button>
-      <button type="button" class="preset" data-amount="5" aria-pressed="true">$5</button>
-      <button type="button" class="preset" data-amount="10" aria-pressed="false">$10</button>
-      <button type="button" class="preset" data-amount="25" aria-pressed="false">$25</button>
+      <button type="button" class="preset" data-amount="3" aria-pressed="false">3 USDT</button>
+      <button type="button" class="preset" data-amount="5" aria-pressed="true">5 USDT</button>
+      <button type="button" class="preset" data-amount="10" aria-pressed="false">10 USDT</button>
+      <button type="button" class="preset" data-amount="25" aria-pressed="false">25 USDT</button>
     </div>
-    <p class="support-name"><label>Public name for the donors wall (optional)<br>
-      <input id="donor-name" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Alex — or leave blank to stay anonymous"></label></p>
     <p class="support-custom"><label>Or custom whole amount (USDT, min 1)
       <input id="donor-custom" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="e.g. 7"></label></p>
+    <p class="support-name"><label>Public name for the donors wall (optional)<br>
+      <input id="donor-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. alex_dev — or leave blank to stay anonymous"></label></p>
+    <p class="support-note">Your public name is shown on the donors wall with your amount and a transaction link, permanently. A nickname is fine — do not use a name you want to keep private.</p>
     <p class="support-actions"><button type="button" class="btn" id="pledge-btn">Get my exact amount</button></p>
     <p class="support-send">Send <output id="support-amount">5 USDT</output> to:</p>
-    <p class="support-note" id="pledge-note">With a name, we give you an exact amount whose decimals identify you on the wall. Anonymous? Just send any amount to the address.</p>
+    <p class="support-note" id="pledge-note">With a name, get your exact amount first: its decimals identify you on the wall, and it is valid for 24 hours. Anonymous? Just send any amount to the address.</p>
     <p class="support-address"><code id="addr">0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372</code></p>
+    <p class="support-warning">⚠️ USDT on BNB Smart Chain (BEP-20) only — USDT on Tron/Ethereum or any other asset will be lost and cannot be recovered.</p>
     <p class="support-actions">
       <button type="button" class="btn" data-copy="address">Copy address</button>
       <button type="button" class="btn btn-secondary" data-copy="amount">Copy amount</button>
       <a class="btn btn-secondary" href="https://github.com/Alain314159/freequota">⭐ Star on GitHub</a>
     </p>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-    <p class="support-warning">⚠️ Only USDT on BNB Smart Chain (BEP-20); other networks/assets will be lost.</p>
     <details class="support-claim"><summary>Already donated? Add your name with the transaction hash</summary>
-      <p><label>Public name <input id="claim-name" type="text" maxlength="40" placeholder="Your name"></label></p>
+      <p class="support-note">The name you claim with is shown publicly on the donors wall with the amount and a transaction link, permanently. A nickname is fine.</p>
+      <p><label>Public name <input id="claim-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. alex_dev"></label></p>
       <p><label>Transaction hash <input id="claim-tx" type="text" spellcheck="false" placeholder="0x… (64 hex characters)"></label></p>
       <p><button type="button" class="btn btn-secondary" id="claim-btn">Claim my donation</button></p>
     </details>
@@ -106,7 +119,6 @@
   <p>Star services into <strong>Mi Stack</strong> (saved only in your browser) and tick <strong>Compare</strong> on up to 4 cards for a side-by-side view — both are shareable by link. Visit counts are aggregate only: no cookies, no personal data.</p>
 </footer>
 <div id="compare-tray" class="compare-tray" hidden aria-label="Comparison tray"></div>
-<script src="app.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "aa6c26a72302488187c3aa22e56b210f"}'></script>

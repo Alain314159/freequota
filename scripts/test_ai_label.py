@@ -52,8 +52,8 @@ class DiscardGuards(unittest.TestCase):
     by Gemini (3 in the gate sample) must stay queued."""
 
     def rows(self, *pairs):
-        return [{"service_id": sid, "ai_label": label,
-                 "reason": "r", "priority": 0}
+        return [{"service_id": sid, "new_hash": f"hash-{sid}",
+                 "ai_label": label, "reason": "r", "priority": 0}
                 for sid, label in pairs]
 
     def test_only_proven_noise_dismissed_and_logged(self):
@@ -134,6 +134,70 @@ class Resilience20261223(unittest.TestCase):
         f["omitted_signal"] = True
         self.assertFalse(ai_label.discardable(f, "probable-noise"))
         del f["omitted_signal"]
+        self.assertFalse(ai_label.discardable(f, "probable-noise"))
+
+
+class Audit20261224(unittest.TestCase):
+    """B2 hash keying, B3 empty reason, B4 retry, A1 shutdown."""
+
+    def test_b2_apply_labels_keyed_by_hash_not_service(self):
+        real = flag("svc"); real["new_hash"] = "hash-real"
+        noise = flag("svc"); noise["new_hash"] = "hash-noise"
+        rows = [{"service_id": "svc", "new_hash": "hash-noise",
+                 "ai_label": "probable-noise", "reason": "banner",
+                 "priority": 0}]
+        kept, log, rows = ai_label.apply_labels(
+            [real, noise], rows, "2026-12-24", "m")
+        self.assertEqual([f["new_hash"] for f in kept], ["hash-real"])
+        self.assertEqual([e["new_hash"] for e in log], ["hash-noise"])
+
+    def test_b3_empty_reason_never_cached(self):
+        previous = {"model": "m", "labels": [
+            {"service_id": "a", "new_hash": "h1",
+             "ai_label": "uncertain", "reason": ""},
+            {"service_id": "b", "new_hash": "h2",
+             "ai_label": "probable-noise", "reason": "  "},
+            {"service_id": "c", "new_hash": "h3",
+             "ai_label": "probable-real", "reason": "price moved"}]}
+        cache = ai_label.label_cache(previous, model="m")
+        self.assertEqual(list(cache), [("c", "h3")])
+        self.assertEqual(ai_label.label_cache(previous, model="other"),
+                         {})
+
+    def test_b3_empty_reason_reply_is_batch_failure(self):
+        def transport(prompt):
+            return json.dumps([{"id": "a", "label": "probable-noise",
+                                "reason": ""}])
+        rows = ai_label.label_flags([flag("a")], transport)
+        self.assertEqual(rows[0]["ai_label"], "uncertain")
+        self.assertIn("ai batch failed", rows[0]["reason"])
+
+    def test_b4_retry_once_on_503_and_429_only(self):
+        import urllib.error
+        calls = {"n": 0}
+        def flaky(prompt):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise urllib.error.HTTPError(
+                    "u", 503, "unavailable", None, None)
+            return "ok"
+        slept = []
+        call = ai_label.transport_with_retry(
+            flaky, sleep=slept.append, backoff=0.01)
+        self.assertEqual(call("p"), "ok")
+        self.assertEqual(calls["n"], 2)
+        self.assertEqual(len(slept), 1)
+        calls["n"] = 0
+        def bad_request(prompt):
+            calls["n"] += 1
+            raise urllib.error.HTTPError("u", 400, "bad", None, None)
+        with self.assertRaises(urllib.error.HTTPError):
+            ai_label.transport_with_retry(
+                bad_request, sleep=lambda _: None)("p")
+        self.assertEqual(calls["n"], 1)
+
+    def test_a1_shutdown_never_ai_dismissed(self):
+        f = flag("x", diff="- welcome\n+ acme is shutting down")
         self.assertFalse(ai_label.discardable(f, "probable-noise"))
 
 

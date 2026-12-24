@@ -65,7 +65,7 @@ Safety: source URLs are SSRF-validated (https, no userinfo, host must
 resolve to public IPs; every redirect re-validated). A global deadline
 bounds the run; partial results are saved.
 """
-import argparse, difflib, hashlib, ipaddress, json, os, re, socket, sys, time
+import argparse, difflib, hashlib, ipaddress, json, os, re, socket, sys, time, zlib
 import urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
@@ -144,6 +144,21 @@ DATE_NOISE = [
 ]
 PRICE_HINT = re.compile(r"(\$|€|£|\bfree\b|\bplan\b|per month|/mo\b|credits?|requests?|"
                         r"tokens?|limit|quota|tier|pricing|subscription|trial)", re.I)
+# Shutdown/closure/removal language is a real change by definition
+# (2026-12-24 audit A1): "acme is shutting down soon" used to classify
+# as menu/text-only proof noise and auto-advance/dismiss unreviewed.
+# It vetoes every auto-dismiss/auto-advance path (tier-0 in
+# _change_tier via LIMIT_VETO, triage proof, Gemini dismissal).
+SHUTDOWN_VETO = re.compile(
+    r"(\bshut\w*|\bclosing\b|\bclosure\b|\bdiscontinu\w*|\bsunset\w*|"
+    r"end of life|\bremoved\b|\bremoving\b|no longer|\bdeprecat\w*|"
+    r"\bmigrat\w*|export your data|\bceas\w+\s+operations?\b)", re.I)
+# A date on a deadline line is the signal, not churn (audit A3):
+# "free plan ends 2026-12-31" must not canonicalise equal to a later
+# deadline. Dates elsewhere (updated/as-of/blog) stay noise.
+DEADLINE_LINE = re.compile(
+    r"(\bends?\b|\bdeadline\b|\buntil\b|\bexpir\w*|\bshutdown\b|"
+    r"\bdiscontinu\w*|valid through|\bthrough\b.*\b\d{4}\b)", re.I)
 # Price/limit veto: a line carrying any of this context is never
 # counter-stripped or menu-sorted, however counter-shaped its number
 # looks ("100 users included", "1,000 views per month" are limits,
@@ -158,7 +173,10 @@ LIMIT_VETO = re.compile(
     r"\bseats?\b|\bstorage\b|\bbandwidth\b|\bminutes?\b|\bhours?\b|"
     r"\bgb\b|\btb\b|\bmb\b|\bunlimited\b|\bmonth\b|\bmonthly\b|"
     r"\bannually\b|\byearly\b|per\s+(day|week|month|year|user|seat)|"
-    r"/\s*(mo|day|week|month|year)\b|\busd\b|\beur\b)", re.I)
+    r"/\s*(mo|day|week|month|year)\b|\busd\b|\beur\b|"
+    r"\bshut\w*|\bclosing\b|\bclosure\b|\bdiscontinu\w*|\bsunset\w*|"
+    r"end of life|\bremoved\b|\bremoving\b|no longer|\bdeprecat\w*|"
+    r"\bmigrat\w*|export your data)", re.I)
 _COUNTER_NOUNS = (r"users?|views?|reviews?|ratings?|downloads?|"
                   r"subscribers?|followers?|customers?|members?|"
                   r"visitors?|signups?|installs?|likes?|votes?|"
@@ -295,6 +313,18 @@ def strip_volatile_text(text: str) -> str:
     return "\n".join(out)
 
 
+def is_bare_limit_line(line) -> bool:
+    """Short label line with a small plain number ("100 users"):
+    limit-shaped, never counter noise (audit A3). Shared by
+    canonicalisation, volatile proof and triage."""
+    if not line or len(line.split()) > 3:
+        return False
+    if re.search(r"\b(watching|online|rated|rating)\b", line, re.I):
+        return False  # presence/rating counters, never limits
+    return any(int(n) < 10000 for n in
+               re.findall(r"(?<![\d,.])\d+(?![\d,.])", line))
+
+
 def _clean_line(line: str) -> str:
     """Per-line noise normalization shared by extraction and by the
     canonical comparison of pre-fix snapshots: copyright year/range,
@@ -302,9 +332,15 @@ def _clean_line(line: str) -> str:
     no price/limit veto context."""
     for pat, repl in COPYRIGHT_NOISE:
         line = pat.sub(repl, line)
-    for pat, repl in DATE_NOISE:
-        line = pat.sub(repl, line)
-    if not LIMIT_VETO.search(line):
+    if not DEADLINE_LINE.search(line):
+        for pat, repl in DATE_NOISE:
+            line = pat.sub(repl, line)
+    # Bare short label lines with a small plain number ("100 users"
+    # -> "50 users") are limit-shaped, not churn (audit A3): never
+    # strip that number. Counter churn is a sentence, or a large/
+    # formatted count ("1,240,583 views"), and still strips.
+    short_limit = is_bare_limit_line(line)
+    if not LIMIT_VETO.search(line) and not short_limit:
         for pat, repl in COUNTER_NOISE:
             line = pat.sub(repl, line)
     # Decorative arrows churn (\u2197 -> \u2192) without content change.
@@ -640,6 +676,55 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
 
 _opener = urllib.request.build_opener(SafeRedirect)
 
+_TEXT_CONTENT_TYPES = ("text/html", "text/plain",
+                       "application/xhtml+xml")
+
+
+def binary_ratio(text: str) -> float:
+    """Fraction of control/binary chars (tab/newline/CR excluded)."""
+    if not text:
+        return 0.0
+    bad = sum(1 for ch in text
+              if ch not in "\t\n\r" and not ch.isprintable())
+    return bad / len(text)
+
+
+def looks_binary(text: str) -> bool:
+    # Audit A4: compressed/binary bodies decoded with "ignore" kept
+    # control bytes, became garbage snapshots that churn hashes and
+    # can never prove noise. >1% control chars (or any NUL) is not
+    # page text; treat as fetch failure, snapshot held.
+    return "\x00" in text or binary_ratio(text) > 0.01
+
+
+def _decode_body(raw: bytes, headers) -> str:
+    ctype = (headers.get_content_type()
+             if hasattr(headers, "get_content_type") else None)
+    if ctype and ctype not in _TEXT_CONTENT_TYPES \
+            and not ctype.startswith("text/"):
+        raise ValueError(f"non-text content-type: {ctype}")
+    encoding = (headers.get("Content-Encoding") or "").lower()
+    if "gzip" in encoding or raw[:2] == b"\x1f\x8b":
+        # decompressobj tolerates the MAX_READ_BYTES truncation a
+        # plain gzip.decompress would reject wholesale.
+        raw = zlib.decompressobj(31).decompress(raw, MAX_READ_BYTES)
+    elif "deflate" in encoding:
+        try:
+            raw = zlib.decompressobj().decompress(raw, MAX_READ_BYTES)
+        except zlib.error:
+            raw = zlib.decompressobj(-zlib.MAX_WBITS).decompress(
+                raw, MAX_READ_BYTES)
+    charset = (headers.get_content_charset()
+               if hasattr(headers, "get_content_charset") else None) \
+        or "utf-8"
+    text = raw.decode(charset, "ignore")
+    if looks_binary(text):
+        raise ValueError(
+            f"binary/garbage body: {binary_ratio(text):.1%} "
+            f"control chars (content-type {ctype or 'unknown'})")
+    return text
+
+
 def fetch_html(url: str) -> str:
     reason = validate_url(url)
     if reason:
@@ -647,11 +732,11 @@ def fetch_html(url: str) -> str:
     last = None
     for attempt in range(RETRIES + 1):
         try:
-            req = urllib.request.Request(url, headers=UA)
+            req = urllib.request.Request(
+                url, headers={**UA, "Accept-Encoding": "gzip"})
             with _opener.open(req, timeout=TIMEOUT_SECONDS) as r:
-                charset = r.headers.get_content_charset() or "utf-8"
                 raw = r.read(MAX_READ_BYTES)
-            return raw.decode(charset, "ignore")
+                return _decode_body(raw, r.headers)
         except Exception as e:
             last = e
             if attempt < RETRIES:
@@ -660,6 +745,9 @@ def fetch_html(url: str) -> str:
 
 
 def rejection_reason(text: str) -> str | None:
+    if looks_binary(text):
+        return (f"binary/garbage text: {binary_ratio(text):.1%} "
+                f"control chars; snapshot held")
     if len(text) < MIN_TEXT_CHARS:
         return f"shell page: only {len(text)} chars of visible text"
     lowered = text.lower()
@@ -899,14 +987,24 @@ def classify_change(old_lines, new_lines):
         return "price", stats
     jsonish = any(l.lstrip()[:1] in "{[" or '"@' in l for l in lines)
     if stats["digit_units"]:
-        changed = set()
-        for u in units:
-            changed ^= set((u["old"] or "").split())
-            changed ^= set((u["new"] or "").split())
-        if not jsonish and changed \
-                and (_COUNTER_CONTEXT.search(text)
-                     or _VOLATILE_TOKEN.search(text)) \
-                and all(is_noise_token(t) for t in changed):
+        # Audit A7: counter context must be in the SAME unit as each
+        # changed number. Context anywhere in the diff let a bare
+        # "100"->"50" limit line ride along with ordinary counter
+        # churn ("31,632 users joined") into volatile auto-advance.
+        def unit_is_counter_noise(u):
+            unit_text = " ".join(l for l in (u["old"], u["new"]) if l)
+            changed = (set((u["old"] or "").split())
+                       ^ set((u["new"] or "").split()))
+            if is_bare_limit_line(u["old"]) or \
+                    is_bare_limit_line(u["new"]):
+                return False
+            return bool(changed) and all(
+                is_noise_token(t) for t in changed) and bool(
+                _COUNTER_CONTEXT.search(unit_text)
+                or _VOLATILE_TOKEN.search(unit_text))
+        if not jsonish and all(
+                unit_is_counter_noise(u) for u in units
+                if u["tier"] == 1):
             return "volatile", stats
         return "digit", stats
     # Tier-2 only: no veto/hint language, no digits anywhere.
@@ -1275,7 +1373,10 @@ def prune_pending(pending: list, today: date,
         if not isinstance(entry, dict) or not entry.get("service_id"):
             stats["superseded"] += 1
             continue
-        day = _parse_day(entry.get("date"))
+        # Audit C1: a repeat-same flag the page re-raised yesterday
+        # must not expire on its first-seen date and re-flag as
+        # "new" losing age; expiry runs from last_seen.
+        day = _parse_day(entry.get("last_seen") or entry.get("date"))
         if day is not None and (today - day).days > max_age_days:
             stats["expired"] += 1
             continue
@@ -1284,7 +1385,8 @@ def prune_pending(pending: list, today: date,
             by_service[entry["service_id"]] = entry
         else:
             stats["superseded"] += 1
-            if (entry.get("date") or "") > (prev.get("date") or ""):
+            if (entry.get("last_seen") or entry.get("date") or "") > \
+                    (prev.get("last_seen") or prev.get("date") or ""):
                 by_service[entry["service_id"]] = entry
     kept = list(by_service.values())
     for entry in kept:
@@ -1373,6 +1475,8 @@ def proven_noise_hashes(triage_log):
     for entry in triage_log or []:
         if isinstance(entry, dict) \
                 and entry.get("action") in PROVEN_NOISE_ACTIONS \
+                and not str(entry.get("reason") or "").startswith(
+                    "superseded duplicate or expired") \
                 and entry.get("service_id") and entry.get("new_hash"):
             out.setdefault(entry["service_id"], set()).add(
                 entry["new_hash"])
@@ -1381,6 +1485,94 @@ def proven_noise_hashes(triage_log):
 
 def ai_dismissed_hashes(triage_log):
     return proven_noise_hashes(triage_log)
+
+
+def is_capped_text(text) -> bool:
+    """Audit A5 visibility: extracted text at/near MAX_TEXT_CHARS
+    was truncated at a line boundary; anything past the cut is
+    invisible to the diff. Recorded per snapshot + counted in
+    bot-status instead of silently masking later-page changes."""
+    return bool(text) and len(text) >= int(MAX_TEXT_CHARS * 0.98)
+
+
+def rebaseline_log_entry(today, service_id, service, check_kind,
+                         reason, new_hash):
+    """Audit A6: target-switch / hash-only re-baselines advance the
+    snapshot without review; log them audibly. The action is NOT
+    in PROVEN_NOISE_ACTIONS, so the hash is never suppressed as
+    judged noise."""
+    return {"date": today, "action": "rebaselined-target-switch",
+            "service_id": service_id, "service": service,
+            "flag_date": today, "check_kind": check_kind,
+            "reason": reason, "new_hash": new_hash}
+
+
+def load_triage_log_for_append(path: Path, today: str):
+    """Existing triage log list for appending. A corrupt log is
+    preserved as triage-log.corrupt-<date>.json, never silently
+    replaced (audit C2: audit-history loss)."""
+    if not path.exists():
+        return []
+    try:
+        log = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(log, list):
+            return log
+        raise ValueError("triage log is not a list")
+    except (OSError, ValueError):
+        backup = path.with_name(f"triage-log.corrupt-{today}.json")
+        try:
+            if not backup.exists():
+                path.replace(backup)
+                print(f"warning: corrupt triage log preserved as "
+                      f"{backup.name}; starting a new log")
+        except OSError:
+            pass
+        return []
+
+
+def heartbeat_problems(status, pending, ai_labels, today,
+                       triage_log="__absent__"):
+    """(errors, warnings) cross-checking bot-status against the
+    queue/AI files (audits B1+C2). A killed/timed-out Gemini step
+    leaves ai_label_status missing (check.py rewrites bot-status
+    without ai_* fields) and ai-labels.json stale: that must fail
+    the heartbeat visibly, not pass green in silence. today is the
+    UTC date string. Pure; workflow supplies the parsed files
+    (None when missing/unparseable)."""
+    errors, warnings = [], []
+    if not isinstance(pending, list):
+        errors.append("pending-flags.json missing or not a list")
+    else:
+        for field in ("pending_total", "pending_after_triage"):
+            if isinstance(status.get(field), int) \
+                    and status[field] != len(pending):
+                errors.append(
+                    f"{field}={status[field]} != pending-flags.json "
+                    f"length {len(pending)}")
+    ai_status = status.get("ai_label_status")
+    if not ai_status:
+        errors.append("ai_label_status missing from bot-status: "
+                      "Gemini step died or never ran")
+    if not isinstance(ai_labels, dict):
+        errors.append("ai-labels.json missing or not an object: "
+                      "Gemini step died or never ran")
+    else:
+        generated = str(ai_labels.get("generated_at") or "")[:10]
+        if generated != today:
+            errors.append(
+                f"ai-labels.json is stale: generated_at date "
+                f"{generated or 'missing'} != today {today}")
+        if ai_status and ai_labels.get("status") != ai_status:
+            errors.append(
+                f"ai-labels.json status {ai_labels.get('status')!r} "
+                f"!= bot-status ai_label_status {ai_status!r}")
+    if ai_status in ("skipped-no-key", "partial-failure"):
+        warnings.append(
+            f"ai-label status={ai_status}: Gemini labelling "
+            f"degraded (queue still triaged by rules)")
+    if triage_log != "__absent__" and not isinstance(triage_log, list):
+        errors.append("triage-log.json missing or not a list")
+    return errors, warnings
 
 
 def is_ai_dismissed(dismissed, service_id, digest):
@@ -1570,6 +1762,11 @@ def main(argv=None) -> int:
         if hash_only and old_hash not in (digest, legacy):
             print(f"  = {sid}: hash-only legacy snapshot (no stored "
                   f"text to diff), snapshot re-baselined (no flag)")
+            if not args.baseline and not target_switched:
+                auto_advanced_log.append(rebaseline_log_entry(
+                    today, sid, s.get("name"), check_kind,
+                    "hash-only legacy snapshot re-baselined "
+                    "(no stored text to diff)", digest))
         unchanged = hash_only or old_hash in (digest, legacy) or (
             comparable and bool(old.get("text"))
             and canonical_for_compare(old["text"]) == canonical_for_compare(text)) or (
@@ -1645,6 +1842,13 @@ def main(argv=None) -> int:
                 continue
         elif target_switched:
             target_switches += 1
+            if not args.baseline:
+                auto_advanced_log.append(rebaseline_log_entry(
+                    today, sid, s.get("name"), check_kind,
+                    f"check target switched {old_kind} -> "
+                    f"{check_kind} ({old_checked_url} -> "
+                    f"{checked_url}); snapshot re-baselined "
+                    f"without review", digest))
             print(f"  = {sid}: check target switched "
                   f"{old_kind} -> {check_kind} ({old_checked_url} -> "
                   f"{checked_url}), snapshot re-baselined (no flag)")
@@ -1733,6 +1937,7 @@ def main(argv=None) -> int:
             "source_url": checked_url, "checked_url": checked_url,
             "check_kind": check_kind,
             "extractor_version": EXTRACTOR_VERSION,
+            "text_truncated": is_capped_text(text),
             "text": text, "excerpt": pricing_excerpt(text, 500),
         }
         if not old_hash and not PRICE_HINT.search(text):
@@ -1815,6 +2020,16 @@ def main(argv=None) -> int:
         "coverage_delta": (covered - prev_covered
                            if isinstance(prev_covered, int) else None),
         "stale_snapshot": len(stale_ids), "stale_ids": stale_ids,
+        "capped_snapshots": sum(
+            1 for snap in snapshots.values()
+            if isinstance(snap, dict)
+            and (snap.get("text_truncated")
+                 or is_capped_text(snap.get("text") or ""))),
+        "capped_ids": sorted(
+            sid for sid, snap in snapshots.items()
+            if isinstance(snap, dict)
+            and (snap.get("text_truncated")
+                 or is_capped_text(snap.get("text") or ""))),
         "pending_services": len({p.get("service_id") for p in pending}),
         "uncheckable": len(uncheckable), "pending_total": len(pending),
         "dry_run": dry_run,
@@ -1826,14 +2041,8 @@ def main(argv=None) -> int:
     else:
         # Pending first, then snapshots, status, uncheckable (crash-safe).
         if auto_advanced_log:
-            try:
-                triage_log = json.loads(
-                    (DATA / "triage-log.json").read_text(
-                        encoding="utf-8"))
-                if not isinstance(triage_log, list):
-                    triage_log = []
-            except (OSError, ValueError):
-                triage_log = []
+            triage_log = load_triage_log_for_append(
+                DATA / "triage-log.json", today)
             triage_log.extend(auto_advanced_log)
             atomic_write(DATA / "triage-log.json", triage_log)
         atomic_write(DATA / "pending-flags.json", pending)

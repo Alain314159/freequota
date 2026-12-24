@@ -36,6 +36,8 @@ from the environment only, never printed/stored.
 import json
 import os
 import sys
+import time
+import urllib.error
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -43,7 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ai_backtest  # noqa: E402
-from check import DIFF_FORMAT  # noqa: E402
+from check import DIFF_FORMAT, SHUTDOWN_VETO  # noqa: E402
 from system_improvements import diff_relevance  # noqa: E402
 
 ORDER = {"probable-real": 0, "uncertain": 1, "probable-noise": 2}
@@ -65,6 +67,7 @@ def discardable(flag, ai_label):
         flag.get("diff_truncated") is True
         and flag.get("omitted_signal") is False)
     return (ai_label == "probable-noise"
+            and not SHUTDOWN_VETO.search(diff)
             and flag.get("diff_format") == DIFF_FORMAT
             and complete
             and bool(diff.strip())
@@ -78,16 +81,22 @@ def _priority(flag):
         return 0
 
 
-def label_cache(previous):
+def label_cache(previous, model=None):
     """{(service_id, new_hash): (label, reason)} from a prior
     ai-labels.json payload. Failure/deferred uncertain rows are
-    not cached (they must retry); model judgements are."""
+    not cached (they must retry); model judgements are. Audit B3:
+    empty-reason rows are never cached (they stuck uncertain /
+    dismissed unauditably forever), and a model change invalidates
+    the cache (old judgements are not the new model's)."""
+    if model and (previous or {}).get("model") not in (None, model):
+        return {}
     cache = {}
     for row in (previous or {}).get("labels") or []:
         if not isinstance(row, dict):
             continue
         label, reason = row.get("ai_label"), row.get("reason") or ""
-        if label not in _CACHEABLE or not row.get("new_hash"):
+        if label not in _CACHEABLE or not row.get("new_hash") \
+                or not str(reason).strip():
             continue
         if reason.startswith(("ai batch failed", "deferred",
                               "no exact diff")):
@@ -95,6 +104,24 @@ def label_cache(previous):
         cache[(row.get("service_id"), row["new_hash"])] = (label,
                                                            reason)
     return cache
+
+
+def transport_with_retry(transport, sleep=time.sleep, backoff=2.0):
+    """One retry with backoff on transient Gemini 429/5xx (audit
+    B4: a single 503 cost 10 labels a full day). Other errors
+    (timeouts, 4xx, malformed replies) propagate immediately so
+    per-batch isolation and the step timeout still bound the run."""
+    def call(prompt):
+        try:
+            return transport(prompt)
+        except Exception as e:
+            code = getattr(e, "code", None)
+            if code != 429 and not (isinstance(code, int)
+                                    and 500 <= code < 600):
+                raise
+            sleep(backoff)
+            return transport(prompt)
+    return call
 
 
 def label_flags(flags, transport, batch_size=ai_backtest.BATCH_SIZE,
@@ -133,6 +160,9 @@ def label_flags(flags, transport, batch_size=ai_backtest.BATCH_SIZE,
         try:
             reply = transport(ai_backtest.build_prompt(batch))
             parsed = ai_backtest.parse_ai_reply(reply, batch)
+            if any(not str(reason).strip()
+                   for _label, reason in parsed.values()):
+                raise ValueError("AI reply row with empty reason")
         except Exception as e:  # isolate: other batches still act
             for item in batch:
                 rows.append({
@@ -156,11 +186,17 @@ def label_flags(flags, transport, batch_size=ai_backtest.BATCH_SIZE,
 def apply_labels(flags, rows, today, model):
     """(kept_flags, dismissal_log_entries, rows_with_discarded).
     Pure; no I/O. Dismisses only discardable() proven noise."""
-    by_id = {r["service_id"]: r for r in rows}
+    # Audit B2: key by (service_id, new_hash), never service_id
+    # alone -- two flags for one service must not share a verdict.
+    by_key = {(r["service_id"], r.get("new_hash")): r for r in rows}
+    for row in rows:
+        row["discarded"] = False
     kept, log = [], []
     for flag in flags:
-        row = by_id.get(flag.get("service_id"))
-        if row is not None and discardable(flag, row["ai_label"]):
+        row = by_key.get((flag.get("service_id"),
+                          flag.get("new_hash")))
+        if row is not None and str(row.get("reason") or "").strip() \
+                and discardable(flag, row["ai_label"]):
             row["discarded"] = True
             log.append({
                 "date": today,
@@ -177,8 +213,6 @@ def apply_labels(flags, rows, today, model):
                 "new_hash": flag.get("new_hash"),
             })
         else:
-            if row is not None:
-                row["discarded"] = False
             kept.append(flag)
     return kept, log, rows
 
@@ -247,9 +281,10 @@ def main() -> int:
         previous = {}
     rows = label_flags(
         flags,
-        lambda prompt: ai_backtest.gemini_transport(
-            prompt, model, api_key),
-        cache=label_cache(previous))
+        transport_with_retry(
+            lambda prompt: ai_backtest.gemini_transport(
+                prompt, model, api_key, timeout=60)),
+        cache=label_cache(previous, model=model))
     today = date.today().isoformat()
     kept, dismissals, rows = apply_labels(flags, rows, today, model)
     failed = sum(1 for r in rows

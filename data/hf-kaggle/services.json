@@ -2672,11 +2672,11 @@
     "expires": "never",
     "url": "https://www.daily.co/pricing/video-sdk/",
     "source_url": "https://www.daily.co/pricing/video-sdk/",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-24",
     "notes": "Recording, streaming and transcription billed separately. Card requirement not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$0.004/participant-minute video+audio, $0.00099 audio-only after first 10,000 min/month",
     "use_cases": [
       "meetings",
       "video",
@@ -3138,17 +3138,17 @@
     "access_type": "api",
     "card_required": null,
     "category": "llm-api",
-    "expires": "never",
+    "expires": null,
     "free_tier": "Rotating set of open-weight models priced at $0 per token; referral program gives $10 LLM API credit to both sides",
     "has_free_tier": true,
     "id": "novita-ai",
     "name": "Novita AI",
     "notes": "Free models rotate; evidence from official blog Aug-Oct 2026, December lineup unconfirmed.",
     "paid_from": "pay-as-you-go per token",
-    "source_url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
+    "source_url": "https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/",
     "tagline": "Serverless open-model APIs and GPU cloud",
-    "url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
-    "verified_at": "2026-12-17",
+    "url": "https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "chat",
       "write",
@@ -3206,7 +3206,7 @@
     "access_type": "both",
     "card_required": null,
     "category": "llm-api",
-    "expires": null,
+    "expires": "daily reset",
     "free_tier": "No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits)",
     "has_free_tier": true,
     "id": "venice-ai",
@@ -3216,7 +3216,7 @@
     "source_url": "https://venice.ai/pricing",
     "tagline": "Private/uncensored AI app and API",
     "url": "https://venice.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "chat",
       "write",
@@ -4515,7 +4515,7 @@
   },
   {
     "access_type": "both",
-    "card_required": false,
+    "card_required": true,
     "category": "ai-infra",
     "expires": null,
     "free_tier": "No free tier — official page: no free trial currently; start with $5 credits",
@@ -4527,7 +4527,7 @@
     "source_url": "https://vast.ai/launch-your-gpu",
     "tagline": "GPU rental marketplace, per-second billing",
     "url": "https://vast.ai/launch-your-gpu",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "hosting",
       "data",
@@ -4686,11 +4686,11 @@
     "id": "zilliz-cloud",
     "name": "Zilliz Cloud",
     "notes": "No credit card required on official page.",
-    "paid_from": null,
+    "paid_from": "Standard from $0/month Serverless / $126/month Dedicated",
     "source_url": "https://zilliz.com/pricing",
     "tagline": "Managed Milvus vector database",
     "url": "https://zilliz.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "database",
       "data"
@@ -5956,12 +5956,12 @@
     "free_tier": "Free Basic: 10 rewrites & AI suggestions/day, 3 AI summaries/month, unlimited spelling and grammar checks",
     "has_free_tier": true,
     "access_type": "app",
-    "paid_from": "$6.99/month billed yearly",
+    "paid_from": "$4.89/month billed annually (Advanced, list $6.99; Unlimited $6.99/month billed annually)",
     "card_required": false,
     "expires": "never",
     "url": "https://www.wordtune.com/pricing",
     "source_url": "https://www.wordtune.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "notes": "Advanced is $13.99/month billed monthly; paid plans have a 3-day trial requiring payment details.",
     "use_cases": [
       "write"
@@ -6653,7 +6653,7 @@
     "access_type": "app",
     "paid_from": "$14.50/month billed yearly",
     "card_required": false,
-    "expires": "trial 14 days",
+    "expires": "never",
     "url": "https://www.beautiful.ai/pricing",
     "source_url": "https://www.beautiful.ai/pricing",
     "verified_at": "2026-12-23",
@@ -10117,7 +10117,7 @@
     "id": "klap",
     "name": "Klap",
     "notes": "Basic $29/mo or $14.50/mo billed yearly ($174/yr) for 100 clips/month; Pro $59/mo, Pro+ $189/mo. Prices corroborated by multiple December 2026 reads of the official pricing page; the official page itself could not be fetched in this run (browser rate limit), so treat as slightly less certain.",
-    "paid_from": "$29/mo",
+    "paid_from": "$14.50/mo billed yearly ($174/year, Basic 100 clips/mo) or $29 month-to-month",
     "source_url": "https://klap.app/pricing",
     "specialty": "specialist",
     "tagline": "AI clipping of podcasts/streams into captioned vertical shorts",
@@ -10125,7 +10125,7 @@
     "use_cases": [
       "video"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-24"
   },
   {
     "access_type": "both",
@@ -10845,8 +10845,8 @@
     "card_required": false,
     "expires": "daily reset",
     "url": "https://developers.cloudflare.com/workers-ai",
-    "source_url": "https://developers.cloudflare.com/realtime/realtimekit/ai/transcription",
-    "verified_at": "2026-12-17",
+    "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "verified_at": "2026-12-24",
     "notes": "Distinct from the existing cloudflare-workers entry (compute). Neurons are Cloudflare's GPU-compute unit; per-model Neuron rates vary. Card requirement for Workers Free not stated on the official page read.",
     "use_cases": [
       "chat",
@@ -11299,7 +11299,7 @@
     "access_type": "app",
     "paid_from": "Pro $1/credit after 100 free credits; Core $100/month",
     "card_required": null,
-    "expires": null,
+    "expires": "one-time 100 credits",
     "url": "https://www.greptile.com/pricing",
     "source_url": "https://www.greptile.com/pricing",
     "verified_at": "2026-12-23",
@@ -13807,7 +13807,7 @@
     "id": "locationiq",
     "name": "LocationIQ",
     "notes": "Limited commercial use on Free with a prominent link back to LocationIQ; free-account caching limited to 48 hours. Card requirement not stated on official pricing text checked.",
-    "paid_from": "$49/month (entry paid plans, e.g. Geocoding Lite 10,000 requests/day)",
+    "paid_from": "$45/month billed monthly (Maps Lite, 10,000 map views/day; €49)",
     "source_url": "https://www.locationiq.com/pricing",
     "specialty": "specialist",
     "tagline": "Geocoding, reverse geocoding, autocomplete, routing and maps APIs",
@@ -13816,7 +13816,7 @@
       "maps",
       "data"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-24"
   },
   {
     "access_type": "api",
@@ -13947,8 +13947,8 @@
     "has_free_tier": true,
     "id": "newsapi-org",
     "name": "NewsAPI.org",
-    "notes": "Official terms/pricing FAQ: Developer plan is development-environment only; production use requires a paid subscription. Plan table prices/quotas were not present in extracted official pricing text, so paid_from is null; homepage states no credit card required to start in development.",
-    "paid_from": null,
+    "notes": "Official terms/pricing FAQ: Developer plan is development-environment only; production use requires a paid subscription (Business $449/month billed monthly, 20% discount with yearly billing). Homepage states no credit card required to start in development.",
+    "paid_from": "Business $449/month billed monthly (yearly billing 20% discount)",
     "source_url": "https://newsapi.org/pricing",
     "specialty": "specialist",
     "tagline": "News search and top-headlines REST API over 150,000+ sources",
@@ -13956,7 +13956,7 @@
     "use_cases": [
       "data"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-24"
   },
   {
     "access_type": "api",

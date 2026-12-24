@@ -1,0 +1,30 @@
+# FreeQuota
+
+> Verified directory of free tiers for AI APIs and developer services: 628 services tracked, 462 with a real free tier. Every entry records the concrete limits, whether a card is required and when it expires, verified against the official pricing page (source URL and verification date on every record). Services with no free tier are listed as such; trials are never presented as free tiers. Dataset is MIT-licensed.
+
+## Key pages
+
+- [Search directory](https://freequota.pages.dev/): search all 628 services
+- [All services](https://freequota.pages.dev/services/): every service, by category
+- [Categories](https://freequota.pages.dev/best/): free tiers by category
+- [Free LLM & coding APIs](https://freequota.pages.dev/best/free-llm-apis/)
+- [Free AI image generators](https://freequota.pages.dev/best/free-ai-image-generators/)
+- [Free AI video generators](https://freequota.pages.dev/best/free-ai-video-generators/)
+- [Free AI music generators](https://freequota.pages.dev/best/free-ai-music-generators/)
+- [Free AI writing tools](https://freequota.pages.dev/best/free-ai-writing-tools/)
+- [Free AI chatbots](https://freequota.pages.dev/best/free-ai-chatbots/)
+- [Alternatives](https://freequota.pages.dev/alternatives/): free alternatives to popular services
+- [Compare](https://freequota.pages.dev/compare/): side-by-side free-tier comparisons
+- [Changes](https://freequota.pages.dev/changes/): tracked free-tier cuts and changes
+- [Methodology](https://freequota.pages.dev/methodology/): how verification works
+- [Dataset downloads](https://freequota.pages.dev/data/): JSON and CSV (MIT)
+- [Badge](https://freequota.pages.dev/badge/): embeddable verified-free-tier badge
+- [Español](https://freequota.pages.dev/es/): Spanish landing and category pages
+
+## Data
+
+- [services.json](https://freequota.pages.dev/data/services.json): full dataset
+- [services.csv](https://freequota.pages.dev/data/services.csv): flat table
+- [changes.json](https://freequota.pages.dev/data/changes.json): confirmed changes
+- [RSS feed](https://freequota.pages.dev/feed.xml): free-tier changes
+- [GitHub](https://github.com/Alain314159/freequota): source, dataset history and corrections

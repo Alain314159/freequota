@@ -64,7 +64,8 @@ class Classify(unittest.TestCase):
         self.assertTrue(noise)
 
     def test_no_line_diff_is_noise(self):
-        e = entry(diff_snippet="(no line diff after normalization)")
+        e = entry(diff_snippet="(no line diff after normalization)",
+                  diff_truncated=False)
         noise, _ = triage.classify(e)
         self.assertTrue(noise)
 
@@ -125,7 +126,8 @@ class TriageQueue(unittest.TestCase):
     def test_dismisses_only_noise_and_logs(self):
         pending = [
             entry(service_id="noise",
-                  diff_snippet="(no line diff after normalization)"),
+                  diff_snippet="(no line diff after normalization)",
+                  diff_truncated=False),
             entry(service_id="real", diff_snippet="-$12/month\n+$10/month",
                   old_excerpt="$12/month", new_excerpt="$10/month"),
             entry(service_id="real", date="2026-12-17",
@@ -135,8 +137,11 @@ class TriageQueue(unittest.TestCase):
         kept, log = triage.triage(pending, TODAY)
         self.assertEqual([e["service_id"] for e in kept], ["real"])
         self.assertEqual(len(log), 2)  # noise + superseded duplicate
-        self.assertTrue(all(e["action"] == "auto-dismissed-noise"
-                            for e in log))
+        # Audit A2: the superseded duplicate is queue-pruned
+        # (unreviewed), never proven noise.
+        actions = {e["service_id"]: e["action"] for e in log}
+        self.assertEqual(actions["noise"], "auto-dismissed-noise")
+        self.assertEqual(actions["real"], "queue-pruned")
 
 
 class BotRegressionNoiseAutoDiscard(unittest.TestCase):
@@ -330,15 +335,19 @@ class FullDiffProof20261223(unittest.TestCase):
     def test_truncated_text_only_proof_dismissed(self):
         e = entry(diff_snippet="- banner one\n+ banner two\n"
                                "… (more changes truncated)",
+                  diff_format=check.DIFF_FORMAT,
                   diff_truncated=True, change_class="text-only",
-                  changed_units=40, price_units=0, digit_units=0)
+                  changed_units=40, price_units=0, digit_units=0,
+                  text_units=40)
         is_noise, reason = triage.classify(e)
         self.assertTrue(is_noise, reason)
 
     def test_inconsistent_proof_kept(self):
         e = entry(diff_snippet="- pro $12\n+ pro $14",
+                  diff_format=check.DIFF_FORMAT,
                   diff_truncated=False, change_class="text-only",
-                  changed_units=1, price_units=1, digit_units=0)
+                  changed_units=1, price_units=1, digit_units=0,
+                  text_units=0)
         is_noise, _ = triage.classify(e)
         self.assertFalse(is_noise)
 
@@ -346,6 +355,48 @@ class FullDiffProof20261223(unittest.TestCase):
         e = entry(diff_snippet="- pro $12\n+ pro $14",
                   diff_truncated=False, change_class="price",
                   changed_units=1, price_units=1, digit_units=0)
+        self.assertFalse(triage.classify(e)[0])
+
+
+class Audit20261224(unittest.TestCase):
+    """A1 shutdown veto, A2 queue-pruned, A3 bare limit, A8 proof."""
+
+    def test_a2_expired_flag_logged_queue_pruned_not_noise(self):
+        pending = [entry(service_id="old", date="2026-11-01",
+                         new_hash="h-old")]
+        kept, log = triage.triage(pending, date(2026, 12, 24))
+        self.assertEqual(kept, [])
+        self.assertEqual(log[0]["action"], "queue-pruned")
+        dismissed = check.proven_noise_hashes(log)
+        self.assertFalse(check.is_ai_dismissed(dismissed, "old", "h-old"))
+
+    def test_a1_shutdown_proof_kept(self):
+        e = entry(diff_snippet="- welcome to acme\n"
+                               "+ acme is shutting down, export your data",
+                  diff_format=check.DIFF_FORMAT, diff_truncated=False,
+                  change_class="text-only", changed_units=1,
+                  price_units=0, digit_units=0, text_units=1)
+        self.assertFalse(triage.classify(e)[0])
+
+    def test_a8_proof_missing_stats_kept(self):
+        e = entry(diff_snippet="- banner one\n+ banner two",
+                  change_class="text-only")
+        self.assertFalse(triage.classify(e)[0])
+        e = entry(diff_snippet="- banner one\n+ banner two",
+                  diff_format=check.DIFF_FORMAT, diff_truncated=False,
+                  change_class="text-only", changed_units=5,
+                  price_units=0, digit_units=0, text_units=1)
+        self.assertFalse(triage.classify(e)[0])
+
+    def test_a8_no_diff_truncated_or_unknown_kept(self):
+        for kw in ({"diff_truncated": True}, {}):
+            e = entry(diff_snippet="(no line diff after normalization)",
+                      **kw)
+            self.assertFalse(triage.classify(e)[0], kw)
+
+    def test_a3_bare_user_limit_kept(self):
+        e = entry(diff_snippet="-100 users\n+50 users",
+                  old_excerpt="100 users", new_excerpt="50 users")
         self.assertFalse(triage.classify(e)[0])
 
 

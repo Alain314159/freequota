@@ -211,7 +211,7 @@ function stem(w) {
   if (/ies$/.test(s) && s.length > 4) s = s.slice(0, -3) + "y";
   s = s.replace(/(ingly|edly|ing|ed)$/, "");
   if (s.length > 5) s = s.replace(/(ar|er|ir)$/, ""); // resumir->resum, transcribir->transcrib, estudiar->estudi
-  if (s.length > 4) s = s.replace(/es$/, "");
+  if (s.length > 5) s = s.replace(/es$/, ""); // notes->note (not "not": that matched every "does not")
   if (s.length > 3) s = s.replace(/s$/, "");
   if (s.length > 4) s = s.replace(/[aeo]$/, ""); // resume->resum, image->imag, musica->music, fondo->fond
   return s.length >= 3 ? s : w;
@@ -296,8 +296,8 @@ const SYN = {
   flashcards: ["flashcards", "spaced repetition", "study"], tarjetas: ["flashcards", "study"],
   matematicas: ["math", "mathematics", "study"], math: ["math", "mathematics"],
   tareas: ["homework", "study", "tutor"], homework: ["homework", "study"],
-  api: ["api", "llm-api"], apis: ["api", "llm-api"],
-  ia: ["ai", "llm"], ai: ["ai", "llm"], llm: ["llm", "ai", "chat"],
+  api: ["api"], apis: ["api"],
+  ia: ["ai"], ai: ["ai"], llm: ["llm"],
   modelo: ["model", "models", "llm"], modelos: ["models", "model"], model: ["model", "models"], models: ["models", "model"],
   contexto: ["context", "context window"], context: ["context"],
   comercial: ["commercial use", "commercial"], commercial: ["commercial use", "commercial"],
@@ -323,7 +323,8 @@ const SYN = {
    alternatives may match, so "quitar fondo" does not require both words. */
 const PHRASES = [
   { re: /\b(quitar|eliminar|borrar|remover|sacar) (el |la )?fondo\b|\b(remove|erase|delete) (the )?background\b|\bbackground (remover|removal)\b/,
-    alts: ["background remover", "background removal", "remove background", "background", "erase bg"] },
+    // no bare "background" alt: it matched background jobs / background music
+    alts: ["background remover", "background removal", "remove background", "erase bg"] },
   { re: /\b(clonar|clonacion de|clona) (mi |la )?voz\b|\bvoice (clone|cloning)\b|\bclone (my |a )?voice\b/,
     alts: ["voice cloning", "voice clone", "cloning", "clone"] },
   { re: /\b(transcribir|transcribe|transcripcion de) (un |una |el |la )?(audio|video|reunion|grabacion)\b|\b(pasar|convertir) (audio|voz) a texto\b|\bspeech to text\b|\bvoz a texto\b/,
@@ -365,21 +366,45 @@ const STOP = new Set(("crear crea hacer haz generar genera disenar disena make c
   "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about").split(" "));
 const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|build|construir)\b/;
 
+/* Negation/decision intents are hard filters on CONFIRMED dataset values,
+   never text matches: "no entrenan" must not return services that train.
+   [pattern, field, required value]; field null = the no-card filter.
+   Unknown values are hidden and counted in the UI note (see render). */
+const INTENT_FILTERS = [
+  [/\b(sin marca de agua|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
+  [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
+  [/\b(no entren\w+|sin entrenamiento|does ?n['’]?t train|doesnt train|do not train|not train on|no training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
+  [/\b(uso comercial( permitido)?|commercial use( allowed)?)\b/, "commercial_use_free", true],
+  [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
+];
+const INTENT_LABELS = {
+  watermark_free: "no watermark",
+  ads_free_tier: "no ads",
+  trains_on_data_free: "does not train on your data",
+  commercial_use_free: "commercial use allowed",
+};
+
 /* Parse a raw query into AND-groups + intent filters. */
 function parseQuery(q) {
   const raw = norm(q || "").trim();
-  const parsed = { groups: [], freeOnly: false, noCard: false, creation: CREATION.test(raw), raw };
+  const parsed = { groups: [], freeOnly: false, noCard: false, require: {}, creation: CREATION.test(raw), raw };
   if (!raw) return parsed;
   if (/\b(gratis|gratuito|gratuita|gratuits|free)\b/.test(raw)) parsed.freeOnly = true;
-  if (/\b(sin tarjeta|no card|no credit card|sin tarjeta de credito)\b/.test(raw)) parsed.noCard = true;
   let rest = ` ${raw} `;
+  // Intent filters first: they consume phrases ("sin marca de agua",
+  // "uso comercial") that PHRASES would otherwise turn into text groups.
+  for (const [re, key, val] of INTENT_FILTERS) {
+    if (re.test(rest)) {
+      if (key) parsed.require[key] = val; else parsed.noCard = true;
+      rest = rest.replace(new RegExp(re.source, "g"), " ");
+    }
+  }
   for (const p of PHRASES) {
     if (p.re.test(rest)) {
       if (p.alts) parsed.groups.push({ alts: p.alts, phrase: true });
       rest = rest.replace(p.re, " ");
     }
   }
-  rest = rest.replace(/\b(sin tarjeta( de credito)?|no (credit )?card)\b/g, " ");
   for (const tok of tokenize(rest)) {
     if (tok.length < 2 || STOP.has(tok)) continue;
     const alts = SYN[tok] || SYN[stem(tok)] || [tok];
@@ -403,9 +428,10 @@ function decisionKeywords(s) {
   if (s.card_required === true) kw.push("card required credit card");
   if (s.has_free_tier === false) kw.push("no free tier paid only");
   else kw.push("free tier");
-  if (/\bnever\b|does not expire|no expiry|permanent/i.test(s.expires || ""))
+  if (/\bnever\b|does not expire|do not expire|no expiry|permanent/i.test(s.expires || ""))
     kw.push("never expires no expiry permanent sin vencimiento");
-  else if (s.expires) kw.push("expires expiry trial vencimiento");
+  else if (/trial/i.test(s.expires || "")) kw.push("expires expiry trial vencimiento");
+  else if (s.expires) kw.push("expires expiry vencimiento");
   kw.push(categoryLabel(s.category), accessLabel(s));
   return kw.join(" ");
 }
@@ -420,7 +446,9 @@ function indexService(s) {
     use: fieldIndex([...(s.use_cases || []), s.category || "", s.access_type || "", s.specialty || ""].join(" ")),
     tagline: fieldIndex(s.tagline || ""),
     decision: fieldIndex(decisionKeywords(s)),
-    text: fieldIndex([s.free_tier, s.notes, s.decision_notes, s.free_models, s.paid_models,
+    // notes/decision_notes are deliberately NOT indexed: body text made
+    // "notas" match 340/628 services. They still render on cards/compare.
+    text: fieldIndex([s.free_tier, s.free_models, s.paid_models,
       s.best_for, s.benchmark, s.regions, s.paid_from, s.expires, s.context_window,
       s.quality_tier].filter(Boolean).join(" ")),
   };
@@ -448,16 +476,19 @@ function altScore(idx, alt) {
   if (altStems.length > 1) { // phrase alternative
     const needle = ` ${altStems.join(" ")} `;
     for (const [field, w] of PHRASE_W) if (idx[field].stemStr.includes(needle)) best = Math.max(best, w);
-    // partial: every stem present somewhere in tagline/name still counts, lower
-    if (!best && altStems.every((t) => idx.tagline.set.has(t) || idx.name.set.has(t))) best = 40;
+    // partial: every stem present in the tagline still counts, lower.
+    // Name is excluded: "face swap" must not match Hugging Face + "swap".
+    if (!best && altStems.every((t) => idx.tagline.set.has(t))) best = 40;
     return best;
   }
   const a = altStems[0];
   for (const [field, w] of FIELD_W) {
     const f = idx[field];
     if (f.set.has(a)) { best = Math.max(best, w); continue; }
-    if (a.length >= 4 && f.list.some((t) => t.length >= 4 && t.startsWith(a))) { best = Math.max(best, w * 0.75); continue; }
-    if (field === "name" && a.length >= 3 && f.str.includes(a)) { best = Math.max(best, w * 0.7); continue; }
+    // Prefix only for longer stems, and name matching only at a token start:
+    // "arte" must not hit Cartesia, "mapas" must not hit LlamaParse.
+    if (a.length >= 5 && f.list.some((t) => t.length > a.length && t.startsWith(a))) { best = Math.max(best, w * 0.75); continue; }
+    if (field === "name" && a.length >= 4 && f.list.some((t) => t.startsWith(a))) { best = Math.max(best, w * 0.7); continue; }
     if (a.length >= 5 && (field === "name" || field === "tagline" || field === "use") &&
         f.list.some((t) => edit1(a, t))) best = Math.max(best, w * 0.5);
   }
@@ -481,25 +512,32 @@ function scoreService(s, parsed) {
     if (gs > 0) matched++;
     score += gs;
   }
+  let nameBonus = 0;
   if (parsed.raw) {
     const nameNorm = norm(s.name || "");
     const qNorm = parsed.raw.replace(/\b(gratis|free)\b/g, "").trim();
-    if (qNorm && nameNorm === qNorm) score += 1000;
-    else if (qNorm.length >= 3 && nameNorm.startsWith(qNorm)) score += 500;
-    else if (qNorm.length >= 3 && nameNorm.includes(qNorm)) score += 300;
+    if (qNorm && nameNorm === qNorm) nameBonus = 1000;
+    else if (qNorm.length >= 3 && nameNorm.startsWith(qNorm)) nameBonus = 500;
+    else if (qNorm.length >= 3 && nameNorm.includes(qNorm)) nameBonus = 300;
+    score += nameBonus;
     if (parsed.creation && /\b(generat|maker|creator|builder|generador)/.test(idx.tagline.str + " " + idx.name.str)) score += 18;
   }
-  if (s.has_free_tier !== false) score += 6;          // small: free first, never beats relevance
+  if (s.has_free_tier !== false) score += 6;          // small nudge within the free bucket
   if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
-  return { score, matched };
+  return { score, matched, nameBonus };
 }
 
 /* ---------- filtering ---------- */
 const NEVER_RE = /\bnever\b|does not expire|do not expire|no expiry|permanent/i;
-function passesFilters(s, parsed, { ignoreNocard = false } = {}) {
+function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false } = {}) {
   if (state.stackOnly && !activeStackIds().includes(s.id)) return false;
   if (state.cat !== "all" && s.category !== state.cat) return false;
   if (!ignoreNocard && (state.nocard || parsed.noCard) && s.card_required !== false) return false;
+  // Hard intent filters: only the confirmed required value passes;
+  // the opposite value and unknown are both excluded (unknowns counted).
+  if (!ignoreRequire) {
+    for (const [k, v] of Object.entries(parsed.require || {})) if (s[k] !== v) return false;
+  }
   if (state.noexpire && !NEVER_RE.test(s.expires || "")) return false;
   if (state.free === "yes" && s.has_free_tier === false) return false;
   if (state.free === "no" && s.has_free_tier !== false) return false;
@@ -512,14 +550,16 @@ function passesFilters(s, parsed, { ignoreNocard = false } = {}) {
   return true;
 }
 
-/* Returns { list, rescued, base } — base ignores the no-card filter so the
-   hidden unknown-card count can be reported honestly. */
+/* Returns { list, rescued, base, hiddenUnknown } — base ignores the no-card
+   filter so the hidden unknown-card count can be reported honestly;
+   hiddenUnknown counts services hidden only because a hard intent value
+   (no-card / require) is unknown, per field, for the disclosure note. */
 function searchServices() {
   const parsed = parseQuery(state.q);
   const scored = [];
   for (const s of state.services) {
-    const { score, matched } = scoreService(s, parsed);
-    scored.push({ s, score, matched });
+    const { score, matched, nameBonus } = scoreService(s, parsed);
+    scored.push({ s, score, matched, nameBonus });
   }
   const total = parsed.groups.length;
   const andMatch = (r) => total === 0 || r.matched === total;
@@ -529,11 +569,41 @@ function searchServices() {
     pool = scored.filter((r) => r.matched > 0 && passesFilters(r.s, parsed));
     rescued = pool.length > 0;
   }
+  const inPool = (r) => (rescued ? r.matched > 0 : andMatch(r));
   const basePool = scored.filter((r) =>
-    (rescued ? r.matched > 0 : andMatch(r)) && passesFilters(r.s, parsed, { ignoreNocard: true }));
-  const rank = (a, b) => (rescued ? (b.matched - a.matched) * 1000 : 0) + b.score - a.score;
+    inPool(r) && passesFilters(r.s, parsed, { ignoreNocard: true }));
+  // Hidden unknowns, per field: services that pass everything else and are
+  // hidden only because that one hard-intent value is unknown (a confirmed
+  // opposite value, or another unknown intent, is not counted here).
+  const requireEntries = Object.entries(parsed.require || {});
+  const nocardActive = state.nocard || parsed.noCard;
+  const hiddenUnknown = {};
+  if (requireEntries.length || nocardActive) {
+    for (const r of scored) {
+      if (!inPool(r) || !passesFilters(r.s, parsed, { ignoreNocard: true, ignoreRequire: true })) continue;
+      for (const [k] of requireEntries) {
+        if ((r.s[k] === null || r.s[k] === undefined) &&
+            requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
+            (!nocardActive || r.s.card_required === false)) {
+          hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
+        }
+      }
+      if (nocardActive && r.s.card_required !== true && r.s.card_required !== false &&
+          requireEntries.every(([k, v]) => r.s[k] === v)) {
+        hiddenUnknown.card_required = (hiddenUnknown.card_required || 0) + 1;
+      }
+    }
+  }
+  // Free tiers first: no-free services stay listed but below every free
+  // match, unless the query is the service's own name (exact/starts-with),
+  // so searching "midjourney" still finds Midjourney first.
+  const bucket = (r) => (r.s.has_free_tier === false && r.nameBonus < 500 ? 0 : 1);
+  const rank = (a, b) =>
+    (rescued ? (b.matched - a.matched) * 10000 : 0) +
+    (bucket(b) - bucket(a)) * 10000 +
+    b.score - a.score;
   pool.sort(rank);
-  return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed };
+  return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown };
 }
 
 /* ---------- cards ---------- */
@@ -676,15 +746,57 @@ function emptyHtml() {
 }
 
 /* ---------- compare / Mi Stack UI sync ---------- */
-function syncUrl() {
+/* Search + filter state lives in the URL (?q=&nocard=1&free=yes&...) so a
+   search can be shared, refreshed and restored with Back/Forward.
+   Typing uses replaceState (no history spam per keystroke); discrete
+   changes (filters, view, clear, example chips) push a history entry. */
+function syncUrl(push = false) {
   try {
     const url = new URL(location.href);
-    if (state.compare.length) url.searchParams.set("compare", state.compare.join(","));
-    else url.searchParams.delete("compare");
-    if (state.sharedStack) url.searchParams.set("stack", state.sharedStack.join(","));
-    else url.searchParams.delete("stack");
-    history.replaceState(null, "", url);
+    const set = (k, v) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
+    set("q", state.q.trim());
+    set("nocard", state.nocard ? "1" : "");
+    set("noexpire", state.noexpire ? "1" : "");
+    set("free", state.free !== "all" ? state.free : "");
+    set("access", state.access !== "all" ? state.access : "");
+    set("view", state.table ? "table" : "");
+    set("compare", state.compare.length ? state.compare.join(",") : "");
+    set("stack", state.sharedStack ? state.sharedStack.join(",") : "");
+    if (push) history.pushState(null, "", url);
+    else history.replaceState(null, "", url);
   } catch { /* URL sync is best-effort */ }
+}
+/* Read search/filter/compare/stack state from the URL (load + popstate). */
+function readUrlState() {
+  const params = new URLSearchParams(location.search);
+  state.q = params.get("q") || "";
+  state.nocard = params.get("nocard") === "1";
+  state.noexpire = params.get("noexpire") === "1";
+  state.free = ["yes", "no"].includes(params.get("free")) ? params.get("free") : "all";
+  state.access = ["api", "app", "both"].includes(params.get("access")) ? params.get("access") : "all";
+  state.table = params.get("view") === "table";
+  const compare = parseIdList(params.get("compare"), MAX_COMPARE);
+  state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
+  state.compareFromUrl = compare.length > 0;
+  state.compareOpen = state.compare.length >= 2;
+  const stack = parseIdList(params.get("stack"));
+  state.sharedStack = stack.length
+    ? (state.loaded ? stack.filter((id) => byId(id)) : stack) : null;
+  state.stackOnly = !!state.sharedStack;
+  state.shown = PAGE_SIZE;
+}
+/* Reflect state into the controls (load from URL + Back/Forward). */
+function reflectControls() {
+  const q = $("#q"); if (q && q.value !== state.q) q.value = state.q;
+  const nocard = $("#nocard"); if (nocard) nocard.checked = state.nocard;
+  const noexpire = $("#noexpire"); if (noexpire) noexpire.checked = state.noexpire;
+  const free = $("#freefilter"); if (free) free.value = state.free;
+  const access = $("#accessfilter"); if (access) access.value = state.access;
+  const view = $("#viewtoggle");
+  if (view) {
+    view.textContent = state.table ? "View as cards" : "Compare as table";
+    view.setAttribute("aria-pressed", String(state.table));
+  }
 }
 function shareUrl(param, ids) {
   const url = new URL(location.href);
@@ -888,7 +1000,7 @@ function render() {
     if (more) more.hidden = true;
     return;
   }
-  const { list, rescued, base, parsed } = searchServices();
+  const { list, rescued, base, parsed, hiddenUnknown } = searchServices();
   const visible = list.slice(0, state.shown);
   if ($("#results-title")) {
     $("#results-title").textContent = state.stackOnly
@@ -897,11 +1009,21 @@ function render() {
   }
   if (!list.length && state.q.trim() && !state.stackOnly) noteSearchZero(state.q);
 
-  // Unknown-card count, always visible once loaded.
+  // Unknown counts, always visible once loaded. Hard intent filters show
+  // only confirmed values, so the hidden unknowns are disclosed by name.
   if (unknown) {
     const unknownCount = base.filter((s) => s.card_required !== true && s.card_required !== false).length;
-    if ((state.nocard || parsed.noCard) && base.length) {
-      unknown.textContent = `“No card required” is on: ${unknownCount} matching service${unknownCount === 1 ? "" : "s"} with unknown card status ${unknownCount === 1 ? "is" : "are"} hidden — only confirmed no-card services are shown.`;
+    const msgs = [];
+    for (const k of Object.keys(parsed.require || {})) {
+      const n = hiddenUnknown[k] || 0;
+      msgs.push(`“${INTENT_LABELS[k] || k}” filter: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`);
+    }
+    if (state.nocard || parsed.noCard) {
+      const n = hiddenUnknown.card_required || 0;
+      msgs.push(`“No card required” is on: ${n} matching service${n === 1 ? "" : "s"} with unknown card status ${n === 1 ? "is" : "are"} hidden — only confirmed no-card services are shown.`);
+    }
+    if (msgs.length) {
+      unknown.textContent = msgs.join(" ");
       unknown.hidden = false;
     } else if (base.length) {
       unknown.textContent = `Card requirement is unknown for ${unknownCount} of the ${base.length} matching services.`;
@@ -939,15 +1061,12 @@ function render() {
 }
 
 function clearAll() {
-  state.stackOnly = false; state.sharedStack = null; syncUrl();
+  state.stackOnly = false; state.sharedStack = null;
   state.q = ""; state.nocard = false; state.noexpire = false;
   state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all";
   state.shown = PAGE_SIZE;
-  const q = $("#q"); if (q) q.value = "";
-  const nocard = $("#nocard"); if (nocard) nocard.checked = false;
-  const noexpire = $("#noexpire"); if (noexpire) noexpire.checked = false;
-  const free = $("#freefilter"); if (free) free.value = "all";
-  const access = $("#accessfilter"); if (access) access.value = "all";
+  reflectControls();
+  syncUrl(true);
   render();
   syncCompareStackUi();
 }
@@ -955,6 +1074,7 @@ function setQuery(value) {
   state.q = value;
   state.shown = PAGE_SIZE;
   const q = $("#q"); if (q) q.value = value;
+  syncUrl(true);
   render();
 }
 
@@ -969,26 +1089,39 @@ function bindControls() {
     const opt = accessSel.querySelector('option[value="api"]');
     if (opt) opt.textContent = "API (incl. API + app)";
   }
+  reflectControls(); // URL state (init/readUrlState) wins over markup defaults
   let timer = null;
+  let urlTimer = null;
   const q = $("#q");
   if (q) {
-    state.q = q.value || ""; // keep anything typed before/without JS data
+    if (!state.q) state.q = q.value || ""; // keep anything typed before/without JS data
     q.addEventListener("input", (e) => {
       state.q = e.target.value; // recorded immediately, even while loading
       state.shown = PAGE_SIZE;
       clearTimeout(timer);
       timer = setTimeout(render, 150); // debounce re-render
+      clearTimeout(urlTimer);
+      urlTimer = setTimeout(() => syncUrl(), 300); // replaceState while typing
     });
   }
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
-  on("#nocard", "change", (e) => { state.nocard = e.target.checked; state.shown = PAGE_SIZE; render(); });
-  on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; state.shown = PAGE_SIZE; render(); });
-  on("#freefilter", "change", (e) => { state.free = e.target.value; state.shown = PAGE_SIZE; render(); });
-  on("#accessfilter", "change", (e) => { state.access = e.target.value; state.shown = PAGE_SIZE; render(); });
+  on("#nocard", "change", (e) => { state.nocard = e.target.checked; state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#freefilter", "change", (e) => { state.free = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#accessfilter", "change", (e) => { state.access = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#viewtoggle", "click", (e) => {
     state.table = !state.table;
     e.target.textContent = state.table ? "View as cards" : "Compare as table";
+    e.target.setAttribute("aria-pressed", String(state.table));
+    syncUrl(true);
     render();
+  });
+  // Back/Forward: restore search, filters, compare and shared stack.
+  window.addEventListener("popstate", () => {
+    try { readUrlState(); } catch { return; }
+    reflectControls();
+    render();
+    syncCompareStackUi();
   });
   on("#show-more", "click", () => { state.shown += PAGE_SIZE; render(); });
   on("#stacktoggle", "click", () => setStackOnly(!state.stackOnly));
@@ -1077,9 +1210,16 @@ function bindSupport() {
     const c = customIn && customIn.value.trim();
     return c ? c : amount;
   };
+  const named = () => !!(nameIn && nameIn.value.trim());
   const showAmount = () => {
-    if (amountOut) amountOut.textContent = (exactAmount || chosen()) + " USDT";
+    if (!amountOut) return;
+    // A named donor must never see the round amount as the final amount:
+    // only the pledged exact amount (with identifying decimals) is final.
+    amountOut.textContent = exactAmount
+      ? exactAmount + " USDT"
+      : named() ? chosen() + " USDT + your identifying decimals" : chosen() + " USDT";
   };
+  if (nameIn) nameIn.addEventListener("input", () => { exactAmount = null; showAmount(); });
   document.querySelectorAll(".preset[data-amount]").forEach((btn) => {
     btn.addEventListener("click", () => {
       amount = btn.dataset.amount; exactAmount = null;
@@ -1092,6 +1232,10 @@ function bindSupport() {
   if (customIn) customIn.addEventListener("input", () => { exactAmount = null; showAmount(); });
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
+      if (btn.dataset.copy === "amount" && named() && !exactAmount) {
+        say("Tap “Get my exact amount” first — sending the round amount will not put your name on the donors wall automatically.");
+        return;
+      }
       const text = btn.dataset.copy === "amount" ? (exactAmount || chosen()) : (addr ? addr.textContent.trim() : "");
       if (!text) { say("Nothing to copy."); return; }
       try {
@@ -1172,6 +1316,11 @@ async function loadDonors() {
 async function load() {
   state.loadError = false;
   render();
+  // changes.json downloads in parallel with services.json, not after it;
+  // its failure is independent and never blocks the directory.
+  const changesPromise = fetch("data/changes.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
   try {
     const res = await fetch("data/services.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1205,9 +1354,7 @@ async function load() {
     return;
   }
   try {
-    const res = await fetch("data/changes.json");
-    if (!res.ok) return;
-    const ch = await res.json();
+    const ch = await changesPromise;
     if (!Array.isArray(ch)) return;
     state.changes = ch;
     const lastVisit = lsGet(LS_LAST_VISIT);
@@ -1229,20 +1376,7 @@ async function load() {
 
 function init() {
   state.stack = parseIdList((lsJson(LS_STACK, []) || []).join(","));
-  try {
-    const params = new URLSearchParams(location.search);
-    const compare = parseIdList(params.get("compare"), MAX_COMPARE);
-    if (compare.length) {
-      state.compare = compare;
-      state.compareFromUrl = true;
-      state.compareOpen = compare.length >= 2;
-    }
-    const stack = parseIdList(params.get("stack"));
-    if (stack.length) {
-      state.sharedStack = stack;
-      state.stackOnly = true;
-    }
-  } catch { /* malformed URL: start clean */ }
+  try { readUrlState(); } catch { /* malformed URL: start clean */ }
   bindControls(); // listeners before fetch: typing during load is kept
   syncCompareStackUi();
   sendEvent("pageview");

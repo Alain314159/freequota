@@ -18,7 +18,8 @@ proves the change is volatile noise:
   a review/rating counter;
 * the flag is a superseded duplicate (a newer flag for the same
   service exists) or expired (>30 days; the snapshot is still held,
-  so a still-changed page re-flags fresh);
+  so a still-changed page re-flags fresh) -- logged queue-pruned,
+  never as proven noise, so its hash is never suppressed;
 * the stored full-diff proof (change_class from
   check.classify_change, computed before snippet capping) shows a
   volatile/menu/reorder/text-only change with zero price/digit
@@ -48,7 +49,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import (PROOF_NOISE_CLASSES, canonical_for_compare,  # noqa: E402
+from check import (DIFF_FORMAT, PROOF_NOISE_CLASSES, SHUTDOWN_VETO,  # noqa: E402
+                   canonical_for_compare, is_bare_limit_line,
                    is_noise_token as _is_noise_token, prune_pending)
 from system_improvements import diff_relevance, relevance_reasons  # noqa: E402
 
@@ -81,7 +83,10 @@ PRICE_TOKEN = re.compile(
     r"\bgb\b|\btb\b|\bmb\b|\bunlimited\b|\bmonth\b|\bmonthly\b|"
     r"\bannually\b|\byearly\b|\brequired\b|"
     r"per\s+(day|week|month|year|user|seat)|"
-    r"/\s*(mo|day|week|month|year)\b|\busd\b|\beur\b)", re.I)
+    r"/\s*(mo|day|week|month|year)\b|\busd\b|\beur\b|"
+    r"\bshut\w*|\bclosing\b|\bclosure\b|\bdiscontinu\w*|\bsunset\w*|"
+    r"end of life|\bremoved\b|no longer|\bdeprecat\w*|\bmigrat\w*|"
+    r"export your data)", re.I)
 
 
 def _changed_tokens(entry):
@@ -127,11 +132,26 @@ def classify(entry):
     # block it -- the deadlock that regrew the queue to 143 on
     # 2026-12-23. Cross-check the unit stats so a corrupt/inconsistent
     # proof never dismisses a signal-bearing flag.
+    # Audit A1: shutdown/closure/removal text is never auto-dismissed,
+    # whatever proof class a pre-fix flag carries.
+    evidence_text = entry.get("diff_snippet") or " ".join(
+        [entry.get("old_excerpt") or "", entry.get("new_excerpt") or ""])
+    if SHUTDOWN_VETO.search(evidence_text):
+        return False, "shutdown/closure/removal language; keeping"
     change_class = entry.get("change_class")
     if change_class in PROOF_NOISE_CLASSES:
-        if entry.get("price_units") or entry.get("digit_units"):
-            return False, (f"change_class={change_class} contradicts "
-                           f"signal unit stats; keeping")
+        # Audit A8: proof stats must be present, exact ints and
+        # internally consistent; missing fields (None) used to pass.
+        stats = [entry.get(k) for k in
+                 ("changed_units", "price_units", "digit_units",
+                  "text_units")]
+        if entry.get("diff_format") != DIFF_FORMAT or not all(
+                isinstance(v, int) and not isinstance(v, bool)
+                for v in stats) or stats[1] != 0 or stats[2] != 0 \
+                or stats[0] != stats[1] + stats[2] + stats[3] \
+                or stats[0] <= 0:
+            return False, (f"change_class={change_class} proof stats "
+                           f"missing/inconsistent; keeping")
         return True, (f"full-diff proof: {change_class}-only change "
                       f"({entry.get('changed_units')} units, no "
                       f"price/digit signal)")
@@ -144,6 +164,9 @@ def classify(entry):
     diff_text = entry.get("diff_snippet") or ""
     if diff_text.startswith("(no line diff") or \
             diff_text.startswith("(no token diff"):
+        if entry.get("diff_truncated") is not False:
+            return False, ("no-diff diff without proven completeness; "
+                           "keeping")
         return True, "stored diff shows no change after normalization"
     if minus or plus:
         if truncated:
@@ -170,7 +193,9 @@ def classify(entry):
         # the diff lines vetoes the counter-noise path, and the diff
         # must actually show counter/date context -- a context-free
         # number change proves nothing and stays pending.
-        if diff_changed and not PRICE_TOKEN.search(diff_text_all) \
+        if diff_changed and not any(
+                is_bare_limit_line(l) for l in minus + plus) \
+                and not PRICE_TOKEN.search(diff_text_all) \
                 and (COUNTER_CONTEXT.search(diff_text_all)
                      or VOLATILE_TOKEN.search(diff_text_all)) \
                 and all(_is_noise_token(t) for t in diff_changed):
@@ -199,8 +224,13 @@ def triage(pending, today):
     log = []
     for entry in pending:
         if isinstance(entry, dict) and id(entry) not in kept_ids:
-            log.append(_log_entry(entry, today,
-                                  "superseded duplicate or expired flag"))
+            # Audit A2: prune drops are UNREVIEWED, not proven noise.
+            # Logging them auto-dismissed-noise made check.py suppress
+            # the hash and advance the snapshot past unreviewed text.
+            log.append(_log_entry(
+                entry, today,
+                "superseded duplicate or expired flag",
+                action="queue-pruned"))
     still_pending = []
     for entry in kept:
         is_noise, reason = classify(entry)
@@ -212,10 +242,10 @@ def triage(pending, today):
     return still_pending, log
 
 
-def _log_entry(entry, today, reason):
+def _log_entry(entry, today, reason, action="auto-dismissed-noise"):
     return {
         "date": today.isoformat(),
-        "action": "auto-dismissed-noise",
+        "action": action,
         "service_id": entry.get("service_id"),
         "service": entry.get("service"),
         "flag_date": entry.get("date"),

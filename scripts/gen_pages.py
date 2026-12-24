@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Generate the static service/hub/alternatives/compare/Spanish/change/info
-pages, RSS, sitemap, _headers and 404.html for FreeQuota from data/*.json.
+pages, RSS, sitemap, _headers, 404.html, llms.txt, robots.txt, favicon.svg
+and og.png for FreeQuota from data/*.json.
 
 Run from anywhere:  python3 scripts/gen_pages.py
-Only writes under site/ (generated pages + feed.xml + sitemap.xml +
-_headers + 404.html). Never touches site/index.html, app.js or styles.css.
+Only writes under site/ (generated pages/assets + feed.xml + sitemap.xml +
+_headers + 404.html), and prunes stale generated page directories.
+Never touches site/index.html, app.js or styles.css.
 """
+import hashlib
 import html
+import io
 import json
 import re
+import shutil
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -75,8 +80,73 @@ def write_if_changed(path, content):
 
 written = 0
 
+# Aggregate pageview beacon for generated pages, mirroring site/app.js
+# sendEvent("pageview"): POST {type, path} as text/plain (CORS-simple, no
+# preflight) to the existing Worker. Aggregate only — no cookies, no PII,
+# no query string. CSP connect-src already allows the Worker origin.
+PAGEVIEW_BEACON = (
+    "<script>try{fetch('https://free-tier-radar-donations.tienda-ul5r2q."
+    "workers.dev/api/event',{method:'POST',mode:'cors',keepalive:true,"
+    "headers:{'Content-Type':'text/plain'},body:JSON.stringify("
+    "{type:'pageview',path:location.pathname})}).catch(function(){});}"
+    "catch(e){}</script>"
+)
 
-def page(title, desc, body, path, lang="en", alternates=()):
+# One support ask in the value path (conversion D2); donations never rank.
+SUPPORT_LINE = (
+    '<p>Saved you a dead free tier? <a href="/#support">♥ Support '
+    "FreeQuota</a> — donations never affect ranking.</p>"
+)
+SUPPORT_LINE_ES = (
+    '<p>¿Te ahorró un nivel gratuito muerto? <a href="/#support">'
+    "♥ Apoyar FreeQuota</a> — las donaciones nunca afectan la "
+    "clasificación.</p>"
+)
+
+
+def json_ld_script(blocks):
+    """Serialize JSON-LD block(s); escape </ so data can never break out."""
+    if not blocks:
+        return ""
+    if isinstance(blocks, dict):
+        blocks = [blocks]
+    return "".join(
+        '<script type="application/ld+json">'
+        + json.dumps(b, ensure_ascii=False, separators=(",", ":"))
+        .replace("</", "<\\/")
+        + "</script>"
+        for b in blocks
+    )
+
+
+def breadcrumb_ld(items):
+    """items: [(name, path-or-None)] root-first, last is current page."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name,
+             **({"item": BASE + p} if p else {})}
+            for i, (name, p) in enumerate(items)
+        ],
+    }
+
+
+def item_list_ld(name, services_list):
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": name,
+        "numberOfItems": len(services_list),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": s["name"],
+             "url": f"{BASE}/services/{s['id']}/"}
+            for i, s in enumerate(services_list)
+        ],
+    }
+
+
+def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
     """Full HTML page with canonical + Open Graph + Twitter meta.
 
     `alternates` is a sequence of (hreflang, path) pairs for the same page
@@ -106,17 +176,31 @@ def page(title, desc, body, path, lang="en", alternates=()):
             switcher = f' <span style="float:right">{links}</span>'
     if lang == "es":
         footer = (
-            'Verificado en las páginas oficiales · <a href="/methodology/">Metodología</a> '
+            'Verificado en las páginas oficiales · <a href="/services/">Servicios</a> '
+            '· <a href="/best/">Categorías</a> '
+            '· <a href="/alternatives/">Alternativas</a> '
+            '· <a href="/compare/">Comparar</a> '
+            '· <a href="/data/">Datos</a> · <a href="/badge/">Insignia</a> '
+            '· <a href="/methodology/">Metodología</a> '
             '· <a href="/about/">Acerca de</a> · <a href="/sponsor/">Patrocinar</a> '
+            '· <a href="/#support">♥ Apoyar</a> '
             '· <a href="/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
+            '· <a href="/" hreflang="en" lang="en">English</a> '
             f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
         )
         home = "/es/"
     else:
         footer = (
-            'Verified against official pages · <a href="/methodology/">Methodology</a> '
+            'Verified against official pages · <a href="/services/">All services</a> '
+            '· <a href="/best/">Categories</a> '
+            '· <a href="/alternatives/">Alternatives</a> '
+            '· <a href="/compare/">Compare</a> '
+            '· <a href="/data/">Dataset</a> · <a href="/badge/">Badge</a> '
+            '· <a href="/methodology/">Methodology</a> '
             '· <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> '
+            '· <a href="/#support">♥ Support</a> '
             '· <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> '
+            '· <a href="/es/" hreflang="es" lang="es">Español</a> '
             f'· <a href="{GITHUB}">Dataset on GitHub (MIT)</a>'
         )
         home = "/"
@@ -124,21 +208,28 @@ def page(title, desc, body, path, lang="en", alternates=()):
 <html lang="{esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | FreeQuota</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#171221">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="{esc(url)}">{hreflang}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:site_name" content="FreeQuota">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{BASE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeQuota — verified free tiers for AI APIs and developer services">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{BASE}/og.png">
 <link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css"></head>
+{json_ld_script(json_ld)}<link rel="stylesheet" href="/styles.css"></head>
 <body><div class="wrap"><header style="padding:24px 0"><a href="{home}">← FreeQuota</a>{switcher}</header>
 {body}
 <footer>{footer}</footer>
-</div></body></html>
+</div>{PAGEVIEW_BEACON}</body></html>
 """
 
 
@@ -244,7 +335,7 @@ def breadcrumb(s):
     if slug:
         middle = f'<a href="/best/{slug}/">{esc(HUBS[slug][1])}</a>'
     else:
-        middle = esc(category_label(s.get("category")))
+        middle = '<a href="/services/">All services</a>'
     return (
         '<nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;'
         'list-style:none;padding:0;margin:0 0 12px;flex-wrap:wrap">'
@@ -432,11 +523,23 @@ for s in services:
         + f"<h1>{esc(h1)}</h1><p class='sub'>{esc(s.get('tagline'))}</p>"
         + banner + table
         + f"<p>{' · '.join(source_bits)}</p>"
+        + SUPPORT_LINE
         + alt_html
     )
+    hub_slug = service_hub.get(s["id"])
+    crumb_items = [("Home", "/")]
+    if hub_slug:
+        crumb_items.append((HUBS[hub_slug][1], f"/best/{hub_slug}/"))
+    else:
+        crumb_items.append(("All services", "/services/"))
+    crumb_items.append((s["name"], None))
+    # Short descriptions get a factual suffix (perf-seo #10).
+    if len(desc) < 70:
+        desc += " Card required, expiry and official source on FreeQuota."
     written += write_if_changed(
         SITE / "services" / s["id"] / "index.html",
-        page(title, desc, body, f"/services/{s['id']}/"),
+        page(title, desc, body, f"/services/{s['id']}/",
+             json_ld=breadcrumb_ld(crumb_items)),
     )
 
 # ---------------------------------------------------------------- hub pages
@@ -467,6 +570,7 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     )
     if paid_items:
         body += "<h2>No free tier</h2>" + "".join(hub_row(s) for s in paid_items)
+    body += SUPPORT_LINE
     desc = (
         f"{len(free_items)} verified free options: "
         + ", ".join(s["name"] for s in free_items[:5])
@@ -474,8 +578,75 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     written += write_if_changed(
         SITE / "best" / slug / "index.html",
         page(title, desc, body, f"/best/{slug}/",
-             alternates=(("en", f"/best/{slug}/"), ("es", f"/es/best/{slug}/"))),
+             alternates=(("en", f"/best/{slug}/"), ("es", f"/es/best/{slug}/")),
+             json_ld=[breadcrumb_ld([("Home", "/"), ("Categories", "/best/"),
+                                     (title, None)]),
+                      item_list_ld(title, items)]),
     )
+
+# ------------------------------------------------------- index pages
+# /services/ links every service statically (132 were orphans reachable
+# only via the JS home grid + sitemap); /best/ indexes the hubs.
+free_total = sum(1 for s in services if s.get("has_free_tier"))
+by_category = {}
+for s in services:
+    by_category.setdefault(s.get("category") or "other", []).append(s)
+services_index_body = (
+    "<h1>All services</h1>"
+    f"<p class='sub'>All {len(services)} services tracked by FreeQuota "
+    f"({free_total} with a real free tier, "
+    f"{len(services) - free_total} honestly listed with none), grouped "
+    "by category and verified against official pages.</p>"
+    '<form action="/" method="get" role="search">'
+    '<label>Search the directory <input type="search" name="q" '
+    'placeholder="e.g. free LLM API, image generator"></label> '
+    '<button type="submit">Search</button></form>'
+)
+for category in sorted(by_category, key=lambda c: category_label(c).lower()):
+    members = sorted(by_category[category], key=lambda s: s["name"].lower())
+    services_index_body += (
+        f"<h2>{esc(category_label(category))} ({len(members)})</h2><ul>"
+        + "".join(
+            f"<li><a href=\"/services/{esc(s['id'])}/\">{esc(s['name'])}</a>"
+            f" — {'free tier' if s.get('has_free_tier') else 'no free tier'}"
+            "</li>"
+            for s in members
+        )
+        + "</ul>"
+    )
+services_index_body += SUPPORT_LINE
+written += write_if_changed(
+    SITE / "services" / "index.html",
+    page("All services",
+         f"All {len(services)} AI and developer services tracked by "
+         f"FreeQuota, {free_total} with a verified free tier.",
+         services_index_body, "/services/",
+         json_ld=breadcrumb_ld([("Home", "/"), ("All services", None)])),
+)
+
+best_index_body = (
+    "<h1>Free tiers by category</h1>"
+    "<p class='sub'>Verified free options by category, free tiers first "
+    "and ranked by recorded quality.</p>"
+    + "".join(
+        f"<div class='change'><a href='/best/{slug}/'>"
+        f"<b>{esc(HUBS[slug][1])}</b></a> — "
+        f"{sum(1 for s in hub_items[slug] if s.get('has_free_tier'))} "
+        "services with a real free tier</div>"
+        for slug in HUBS
+    )
+    + '<p>Looking for something else? Browse <a href="/services/">all '
+      f"{len(services)} services</a>.</p>"
+    + SUPPORT_LINE
+)
+written += write_if_changed(
+    SITE / "best" / "index.html",
+    page("Free tiers by category",
+         "Verified free LLM APIs, AI image, video, music, writing and "
+         "chatbot options, ranked free-first.",
+         best_index_body, "/best/",
+         json_ld=breadcrumb_ld([("Home", "/"), ("Categories", None)])),
+)
 
 # ------------------------------------------------------- alternatives pages
 def service_row(s, note=""):
@@ -527,6 +698,7 @@ for s in TOP_ALTERNATIVES:
           f"{esc(s['name'])} free-tier details</a></p>"
         + (f"<h2>Compare {esc(s['name'])}</h2><ul>{compare_links}</ul>"
            if compare_links else "")
+        + SUPPORT_LINE
     )
     desc = (
         f"{len(free_alts)} alternatives to {s['name']} with a free tier: "
@@ -535,7 +707,11 @@ for s in TOP_ALTERNATIVES:
     written += write_if_changed(
         SITE / "alternatives" / s["id"] / "index.html",
         page(f"Alternatives to {s['name']}", desc, body,
-             f"/alternatives/{s['id']}/"),
+             f"/alternatives/{s['id']}/",
+             json_ld=[breadcrumb_ld(
+                 [("Home", "/"), ("Alternatives", "/alternatives/"),
+                  (s["name"], None)]),
+                 item_list_ld(f"Alternatives to {s['name']}", alts)]),
     )
     alt_index_rows.append(
         f"<div class='change'><a href='/alternatives/{esc(s['id'])}/'>"
@@ -552,7 +728,7 @@ written += write_if_changed(
         "<h1>Free alternatives to popular services</h1>"
         "<p class='sub'>Closest matches from the dataset for the services "
         "people most often look for alternatives to, free tiers first.</p>"
-        + "".join(alt_index_rows),
+        + "".join(alt_index_rows) + SUPPORT_LINE,
         "/alternatives/",
     ),
 )
@@ -629,6 +805,7 @@ for a_id, b_id in COMPARE_PAIRS:
         f"<table><tr><th></th><th>{esc(a['name'])}</th>"
         f"<th>{esc(b['name'])}</th></tr>{''.join(rows)}</table>"
         f"<p>{compare_links(a)}</p><p>{compare_links(b)}</p>"
+        + SUPPORT_LINE
     )
     desc = (
         f"{a['name']} vs {b['name']}: free tier, card required, expiry, "
@@ -637,7 +814,10 @@ for a_id, b_id in COMPARE_PAIRS:
     written += write_if_changed(
         SITE / "compare" / compare_slug(a_id, b_id) / "index.html",
         page(f"{a['name']} vs {b['name']}", desc, body,
-             f"/compare/{compare_slug(a_id, b_id)}/"),
+             f"/compare/{compare_slug(a_id, b_id)}/",
+             json_ld=breadcrumb_ld(
+                 [("Home", "/"), ("Compare", "/compare/"),
+                  (f"{a['name']} vs {b['name']}", None)])),
     )
     compare_index_rows.append(
         f"<div class='change'><a href='/compare/{compare_slug(a_id, b_id)}/'>"
@@ -654,7 +834,7 @@ written += write_if_changed(
         "<h1>Compare free tiers side by side</h1>"
         "<p class='sub'>Factual comparisons from the dataset — limits, "
         "card required, expiry and models, with no declared winner.</p>"
-        + "".join(compare_index_rows),
+        + "".join(compare_index_rows) + SUPPORT_LINE,
         "/compare/",
     ),
 )
@@ -695,6 +875,11 @@ es_landing_body = (
     "nivel gratuito. Cada dato se verifica en la página oficial del "
     "servicio, con los límites concretos, si pide tarjeta y cuándo vence.</p>"
     + ES_DATA_NOTE
+    + '<form action="/" method="get" role="search">'
+      '<label>Buscar en el directorio (buscador en inglés) '
+      '<input type="search" name="q" placeholder="p. ej. crear fotos, '
+      'make music, code for free"></label> '
+      '<button type="submit">Buscar</button></form>'
     + "<h2>Explorar por categoría</h2>" + es_hub_rows
     + "<h2>Más en FreeQuota (en inglés)</h2><ul>"
       "<li><a href=\"/\">Directorio completo y buscador</a></li>"
@@ -710,6 +895,7 @@ es_landing_body = (
       "no dice algo, el dato dice «no consta» en lugar de inventarlo. "
       "Confirma siempre en la página oficial antes de depender de un "
       "nivel gratuito.</p>"
+    + SUPPORT_LINE_ES
 )
 written += write_if_changed(
     SITE / "es" / "index.html",
@@ -753,6 +939,7 @@ for slug in HUBS:
     if paid_items:
         body += "<h2>Sin nivel gratuito</h2>" + "".join(
             hub_row_es(s) for s in paid_items)
+    body += SUPPORT_LINE_ES
     desc = (
         f"{len(free_items)} opciones gratuitas verificadas: "
         + ", ".join(s["name"] for s in free_items[:5])
@@ -808,21 +995,26 @@ changes_body = (
     "<p class='sub'>Tracked free-tier changes, newest first. "
     "Subscribe via <a href='/feed.xml'>RSS</a>.</p>"
     + "".join(change_rows)
+    + SUPPORT_LINE
 )
 written += write_if_changed(
     SITE / "changes" / "index.html",
-    page("Free tier changes 2026",
+    page(f"Free tier changes {datetime.now(timezone.utc).year}",
          "Tracked free-tier cuts and changes, newest first, with sources.",
          changes_body, "/changes/"),
 )
 
 
 def rfc822(date_str):
+    # Cap at today: announced future changes (e.g. a shutdown dated next
+    # week) must not publish with a future pubDate, which readers hide.
     try:
         dt = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
     except (ValueError, TypeError):
         dt = datetime.now(timezone.utc)
-    return format_datetime(dt)
+    today = datetime.now(timezone.utc).replace(
+        hour=0, minute=0, second=0, microsecond=0)
+    return format_datetime(min(dt, today))
 
 
 rss_items = []
@@ -833,7 +1025,12 @@ for c in sorted_changes:
     description = summary
     if safe_https_url(c.get("source_url")):
         description += f" Source: {safe_https_url(c['source_url'])}"
-    guid = re.sub(r"[^a-z0-9]+", "-", f"{c.get('date')}-{c.get('service')}".lower()).strip("-")
+    # GUID must be unique per entry: same-day same-service changes used to
+    # collide (date+service only), so append a short summary hash.
+    digest = hashlib.sha1(
+        f"{c.get('date')}|{c.get('service')}|{summary}|{link}".encode()
+    ).hexdigest()[:8]
+    guid = re.sub(r"[^a-z0-9]+", "-", f"{c.get('date')}-{c.get('service')}".lower()).strip("-") + "-" + digest
     rss_items.append(
         "<item>"
         f"<title>{xml_escape(str(c.get('service') or ''))}: {xml_escape(summary)}</title>"
@@ -851,6 +1048,7 @@ feed = (
     f"<link>{BASE}/changes/</link>"
     f'<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>'
     "<description>Tracked free-tier cuts and changes, verified against official pages.</description>"
+    "<language>en</language><ttl>1440</ttl>"
     f"<lastBuildDate>{last_build}</lastBuildDate>"
     + "".join(rss_items)
     + "</channel></rss>\n"
@@ -859,6 +1057,7 @@ written += write_if_changed(SITE / "feed.xml", feed)
 
 # ---------------------------------------------------------------- static pages
 free_count = sum(1 for s in services if s.get("has_free_tier"))
+latest_verified = max((s.get("verified_at") or "" for s in services), default="")
 donation_block = (
     "<p>Donations in USDT on <strong>BNB Smart Chain (BEP-20) only</strong>:</p>"
     f"<p><code>{esc(DONATION_ADDRESS)}</code></p>"
@@ -934,8 +1133,11 @@ surprise bill or a dead free tier, you can support its maintenance:</p>
 sponsor_body = f"""<h1>Sponsor FreeQuota</h1>
 <p class="sub">Founding sponsorship: <strong>29 USDT for 30 days</strong>.</p>
 <p>FreeQuota is a verified directory of {len(services)} AI and
-developer services, checked against official pages and watched daily
-by a bot where those pages can be fetched.
+developer services ({free_count} with a real free tier; dataset last
+verified {latest_verified}), checked against official pages and watched
+daily by a bot where those pages can be fetched. The dataset is open on
+<a href="{GITHUB}">GitHub</a> (MIT) — see the
+<a href="/methodology/">methodology</a>.
 Sponsorship keeps that verification work going.</p>
 <h2>What sponsorship is — and is not</h2>
 <ul>
@@ -957,6 +1159,37 @@ founding sponsorship, then send 29 USDT (BNB Smart Chain, BEP-20) to:</p>
 <p>Not a business? A plain donation to the same address also helps, in any
 amount.</p>"""
 
+# Dataset JSON-LD lives on /about/: the home page and /data/ are
+# hand-maintained (generator must not touch them), so this is the
+# generator-controlled page that can carry it for Dataset Search.
+# No ratings/offers — none exist.
+dataset_ld = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "FreeQuota: verified free tiers of AI APIs and developer services",
+    "description": (
+        f"Free-tier limits, card requirements, expiry, free/paid models "
+        f"and benchmarks for {len(services)} AI APIs and developer "
+        f"services ({free_count} with a real free tier), each verified "
+        "against the official pricing page with source URL and "
+        "verification date on every record."
+    ),
+    "url": BASE + "/data/",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": True,
+    "creator": {"@type": "Organization", "name": "FreeQuota",
+                "url": BASE + "/"},
+    "keywords": ["free tier", "AI APIs", "developer services",
+                 "SaaS pricing", "no credit card"],
+    **({"dateModified": latest_verified} if latest_verified else {}),
+    "distribution": [
+        {"@type": "DataDownload", "encodingFormat": "application/json",
+         "contentUrl": BASE + "/data/services.json"},
+        {"@type": "DataDownload", "encodingFormat": "text/csv",
+         "contentUrl": BASE + "/data/services.csv"},
+    ],
+}
+
 for slug, title, desc, body in [
     ("methodology", "Methodology",
      "How FreeQuota verifies free tiers against official pages, what the daily bot flags, and how ranking works.",
@@ -969,19 +1202,23 @@ for slug, title, desc, body in [
      sponsor_body),
 ]:
     written += write_if_changed(
-        SITE / slug / "index.html", page(title, desc, body, f"/{slug}/")
+        SITE / slug / "index.html",
+        page(title, desc, body, f"/{slug}/",
+             json_ld=dataset_ld if slug == "about" else None),
     )
 
 # ---------------------------------------------------------------- 404 + headers
-not_found = """<!DOCTYPE html>
+not_found = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Not found | FreeQuota</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#171221">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css"></head>
 <body><div class="wrap" style="text-align:center;padding:64px 16px">
 <h1>404</h1><p class="sub">That page does not exist.</p>
-<p><a href="/">← Back to FreeQuota</a> · <a href="/changes/">Recent free-tier changes</a></p>
-</div></body></html>
+<p><a href="/">← Back to FreeQuota</a> · <a href="/services/">All services</a> · <a href="/changes/">Recent free-tier changes</a></p>
+</div>{PAGEVIEW_BEACON}</body></html>
 """
 written += write_if_changed(SITE / "404.html", not_found)
 
@@ -993,22 +1230,163 @@ written += write_if_changed(SITE / "404.html", not_found)
 # Must keep the Cloudflare Web Analytics beacon and the donations/
 # analytics Worker allowances: regenerating without them silently
 # breaks analytics and donation claims on the next CI run.
+# script-src keeps 'unsafe-inline': generated pages carry the inline
+# aggregate pageview beacon (and index.html its JSON-LD). HSTS without
+# includeSubDomains/preload — this is a pages.dev subdomain.
+# /data/ caching is narrowed to the data files so the /data/ HTML page
+# revalidates like every other page instead of caching for an hour.
 headers = """/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google.com https://*.gstatic.com https://free-tier-radar-donations.tienda-ul5r2q.workers.dev; connect-src 'self' https://free-tier-radar-donations.tienda-ul5r2q.workers.dev https://cloudflareinsights.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-/data/*
+/data/*.json
   Cache-Control: public, max-age=3600
+/data/*.csv
+  Cache-Control: public, max-age=3600
+/data/*.md
+  Cache-Control: public, max-age=3600
+/og.png
+  Cache-Control: public, max-age=604800
+/favicon.svg
+  Cache-Control: public, max-age=604800
 """
 written += write_if_changed(SITE / "_headers", headers)
 
+# ---------------------------------------------------------------- assets
+written += write_if_changed(
+    SITE / "favicon.svg",
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
+    "<rect width='100' height='100' rx='20' fill='#171221'/>"
+    "<text x='50' y='72' font-size='58' text-anchor='middle'>📡</text>"
+    "</svg>\n",
+)
+written += write_if_changed(
+    SITE / "robots.txt",
+    f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n",
+)
+
+llms_lines = [
+    "# FreeQuota",
+    "",
+    f"> Verified directory of free tiers for AI APIs and developer "
+    f"services: {len(services)} services tracked, {free_count} with a "
+    "real free tier. Every entry records the concrete limits, whether a "
+    "card is required and when it expires, verified against the "
+    "official pricing page (source URL and verification date on every "
+    "record). Services with no free tier are listed as such; trials are "
+    "never presented as free tiers. Dataset is MIT-licensed.",
+    "",
+    "## Key pages",
+    "",
+    f"- [Search directory]({BASE}/): search all {len(services)} services",
+    f"- [All services]({BASE}/services/): every service, by category",
+    f"- [Categories]({BASE}/best/): free tiers by category",
+]
+llms_lines += [
+    f"- [{HUBS[slug][1]}]({BASE}/best/{slug}/)" for slug in HUBS
+]
+llms_lines += [
+    f"- [Alternatives]({BASE}/alternatives/): free alternatives to "
+    "popular services",
+    f"- [Compare]({BASE}/compare/): side-by-side free-tier comparisons",
+    f"- [Changes]({BASE}/changes/): tracked free-tier cuts and changes",
+    f"- [Methodology]({BASE}/methodology/): how verification works",
+    f"- [Dataset downloads]({BASE}/data/): JSON and CSV (MIT)",
+    f"- [Badge]({BASE}/badge/): embeddable verified-free-tier badge",
+    f"- [Español]({BASE}/es/): Spanish landing and category pages",
+    "",
+    "## Data",
+    "",
+    f"- [services.json]({BASE}/data/services.json): full dataset",
+    f"- [services.csv]({BASE}/data/services.csv): flat table",
+    f"- [changes.json]({BASE}/data/changes.json): confirmed changes",
+    f"- [RSS feed]({BASE}/feed.xml): free-tier changes",
+    f"- [GitHub]({GITHUB}): source, dataset history and corrections",
+    "",
+]
+written += write_if_changed(SITE / "llms.txt", "\n".join(llms_lines))
+
+
+def write_og_png():
+    """One static 1200x630 og:image, branded text only. PIL optional:
+    without it the og:image tags point at a missing file, so warn loudly
+    instead of failing the whole generation."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print("WARNING: PIL unavailable, site/og.png not generated")
+        return 0
+    img = Image.new("RGB", (1200, 630), (23, 18, 33))  # #171221
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, 1200, 14], fill=(124, 58, 237))
+    font_paths = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    ]
+    regular_paths = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+    ]
+
+    def load(paths, size):
+        for p in paths:
+            try:
+                return ImageFont.truetype(p, size)
+            except OSError:
+                continue
+        return ImageFont.load_default()
+
+    draw.text((80, 150), "FreeQuota", font=load(font_paths, 110),
+              fill=(255, 255, 255))
+    draw.text((84, 300), "Verified free tiers for AI APIs",
+              font=load(regular_paths, 52), fill=(216, 207, 235))
+    draw.text((84, 372), "& developer services",
+              font=load(regular_paths, 52), fill=(216, 207, 235))
+    draw.text((84, 480),
+              f"{len(services)} services · real limits · card required? · expiry",
+              font=load(regular_paths, 34), fill=(167, 139, 250))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", optimize=True)
+    data = buf.getvalue()
+    path = SITE / "og.png"
+    if not path.exists() or path.read_bytes() != data:
+        path.write_bytes(data)
+        return 1
+    return 0
+
+
+written += write_og_png()
+
+# ---------------------------------------------------------------- prune
+# write_if_changed alone leaves removed/renamed services deployed and
+# indexable forever; delete generated page dirs no longer expected.
+pruned = 0
+for parent, expected in [
+    (SITE / "services", {s["id"] for s in services}),
+    (SITE / "alternatives", {s["id"] for s in TOP_ALTERNATIVES}),
+    (SITE / "compare", {compare_slug(a, b) for a, b in COMPARE_PAIRS}),
+    (SITE / "best", set(HUBS)),
+    (SITE / "es" / "best", set(HUBS)),
+]:
+    if not parent.is_dir():
+        continue
+    for child in sorted(parent.iterdir()):
+        if child.is_dir() and child.name not in expected:
+            shutil.rmtree(child)
+            pruned += 1
+            print(f"pruned stale page dir: {child.relative_to(ROOT)}")
+
 # ---------------------------------------------------------------- sitemap
-latest_verified = max((s.get("verified_at") or "" for s in services), default="")
 _today = datetime.now(timezone.utc).date().isoformat()
 latest_change = min(max((c.get("date") or "" for c in changes), default=latest_verified), _today)
-urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change)]
+urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change),
+        (BASE + "/services/", latest_verified),
+        (BASE + "/best/", latest_verified),
+        (BASE + "/data/", latest_verified),
+        (BASE + "/badge/", latest_verified)]
 urls += [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
 urls += [(f"{BASE}/{slug}/", latest_verified)
          for slug in ("methodology", "about", "sponsor")]
@@ -1043,5 +1421,6 @@ print(
                for slug in HUBS)
     + f" alternatives={len(TOP_ALTERNATIVES)}+index compare={len(COMPARE_PAIRS)}+index"
     + f" es=1+{len(HUBS)}hubs"
-    + f" changes={len(sorted_changes)} sitemap_urls={len(urls)} files_written={written}"
+    + f" changes={len(sorted_changes)} sitemap_urls={len(urls)}"
+    + f" files_written={written} pruned={pruned}"
 )

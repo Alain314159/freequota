@@ -172,10 +172,28 @@ jobs:
                   != status["flagged_today"]):
               print("::error::flagged split does not add up to flagged_today")
               sys.exit(1)
-          if status.get("ai_label_status") in ("skipped-no-key",
-                                               "partial-failure"):
-              print(f"::warning::ai-label status={status['ai_label_status']}: "
-                    "Gemini labelling degraded (queue still triaged by rules)")
+          # B1/C2: a killed/timed-out Gemini step must fail visibly,
+          # not pass green with stale ai-labels. Cross-check queue
+          # and AI files against bot-status (check.heartbeat_problems).
+          import sys as _sys
+          _sys.path.insert(0, "scripts")
+          from check import heartbeat_problems
+          def _load(name):
+              try:
+                  return json.loads(Path(name).read_text())
+              except Exception:
+                  return None
+          _errors, _warnings = heartbeat_problems(
+              status, _load("data/pending-flags.json"),
+              _load("data/ai-labels.json"),
+              now.date().isoformat(),
+              triage_log=_load("data/triage-log.json"))
+          for _w in _warnings:
+              print(f"::warning::{_w}")
+          if _errors:
+              for _e in _errors:
+                  print(f"::error::heartbeat cross-check: {_e}")
+              sys.exit(1)
           if status["checked"] != status["selected"]:
               print(f"::error::checked {status['checked']} != selected {status['selected']}")
               sys.exit(1)

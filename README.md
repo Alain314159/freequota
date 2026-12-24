@@ -10,7 +10,7 @@ re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
 📰 **Changes:** https://freequota.pages.dev/changes/ · **En español:** https://freequota.pages.dev/es/ · **Methodology:** https://freequota.pages.dev/methodology/  
-📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-23)  
+📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-24)  
 🤖 **Bot coverage:** 610 primary + 17 secondary = 627/628 entries have an automated check. Primary means the
 bot hashes the official pricing/source page; secondary means that page blocks
 the bot, so it hashes a secondary official page instead (`check_url`: docs,
@@ -322,7 +322,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [RunPod](https://www.runpod.io/pricing) 🚫 no free tier | No free tier — prepaid credits only | ❔ | unknown | [official](https://docs.runpod.io/accounts-billing/billing) |
 | [SaladCloud](https://salad.com/pricing/) 🚫 no free tier | No free tier — official FAQ: no free trial; pay-as-you-go per second | ❔ | unknown | [official](https://salad.com/pricing/) |
 | [TensorDock](https://tensordock.com/) 🚫 no free tier | No free tier — pay-as-you-go from prepaid balance; deposit from $5 | ⚠️ yes | unknown | [official](https://console.tensordock.com/faq) |
-| [Vast.ai](https://vast.ai/launch-your-gpu) 🚫 no free tier | No free tier — official page: no free trial currently; start with $5 credits | ✅ no | unknown | [official](https://vast.ai/launch-your-gpu) |
+| [Vast.ai](https://vast.ai/launch-your-gpu) 🚫 no free tier | No free tier — official page: no free trial currently; start with $5 credits | ⚠️ yes | unknown | [official](https://vast.ai/launch-your-gpu) |
 
 ## ai-legal
 
@@ -703,7 +703,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Baidu Qianfan (ERNIE API)](https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya) 🚫 no free tier | No ongoing free tier; new users get a CNY 20 voucher after real-name verification, valid 1 month | ❔ | CNY 20 new-user voucher, 1 month | [official](https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya) |
 | [Cerebras Inference](https://www.cerebras.ai/pricing) 🚫 no free tier | No permanent free tier. One-time $5 Free Trial credit after adding a verified payment method, expires 30 days after grant; trial limits: gpt-oss-120b 5 RPM, 30K uncached TPM, 90K total TPM, 1M tokens/hour and 1M tokens/day; inkling-2-small 15 RPM, 30K uncached TPM, 150K total TPM, 1M tokens/hour and 1M tokens/day; qwen-3.8-27b 300 RPM, 150K uncached TPM, 750K total TPM, no hourly/daily token caps | ⚠️ yes | 30 days after credit is granted/activated | [official](https://inference-docs.cerebras.ai/support/rate-limits) |
 | [Chutes](https://chutes.ai/pricing/) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://chutes.ai/pricing/) |
-| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai) | 10,000 Neurons per day at no charge on Workers Free and Workers Paid plans | ✅ no | daily reset | [official](https://developers.cloudflare.com/realtime/realtimekit/ai/transcription) |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai) | 10,000 Neurons per day at no charge on Workers Free and Workers Paid plans | ✅ no | daily reset | [official](https://developers.cloudflare.com/workers-ai/platform/pricing/) |
 | [Cohere](https://docs.cohere.com/docs/rate-limits) | Free trial key: 1,000 API calls/month; Chat 20 req/min per model, Rerank 10 req/min, Embed 2,000 text inputs/min | ❔ | monthly reset | [official](https://docs.cohere.com/docs/rate-limits) |
 | [DeepInfra](https://deepinfra.com/pricing) 🚫 no free tier | No free tier; add a card or pre-pay to start | ⚠️ yes | unknown | [official](https://deepinfra.com/pricing) |
 | [DeepSeek API](https://api-docs.deepseek.com/quick_start/pricing/) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://api-docs.deepseek.com/quick_start/pricing/) |
@@ -724,7 +724,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Mistral La Plateforme / Studio](https://mistral.ai/pricing/) 🚫 no free tier | No free API usage: Free mode monthly allowance for Vibe/Studio only; API requests fail HTTP 402 until prepaid credits or Pro/Max/Team plan (Max = 5x Pro usage in Vibe and API; Pro/Max Vibe has weekly limit) | ⚠️ yes | unknown | [official](https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits) |
 | [Moonshot Kimi API](https://platform.kimi.ai/docs/pricing/limits) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://platform.kimi.ai/docs/pricing/limits) |
 | [Nebius AI Studio (Token Factory)](https://dev.nebius.com/builders) | Free Builder Program membership with $25 Token Factory credit (plus $25 AI Cloud and partner credits) | ✅ no | $25 credit, 90 days from issuance | [official](https://nebius.com/builders-terms-and-conditions) |
-| [Novita AI](https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/) | Rotating set of open-weight models priced at $0 per token; referral program gives $10 LLM API credit to both sides | ❔ | never | [official](https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/) |
+| [Novita AI](https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/) | Rotating set of open-weight models priced at $0 per token; referral program gives $10 LLM API credit to both sides | ❔ | unknown | [official](https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/) |
 | [NVIDIA NIM / build.nvidia.com](https://build.nvidia.com/ibm) | All models free to prototype with; free tier up to 40 requests/min for most models, no per-token billing; personal limit shown in dashboard | ✅ no | unknown | [official](https://build.nvidia.com/ibm) |
 | [OpenAI API](https://platform.openai.com/pricing) 🚫 no free tier | No free tier | ⚠️ yes | unknown | [official](https://developers.openai.com/api/docs/pricing) |
 | [OpenRouter (free models)](https://openrouter.ai/collections/free-models) | :free models: 20 requests/min and 50 requests/day (failed attempts count toward daily cap); 1,000 requests/day after buying $10 of credits in total (higher cap starts at $9 to absorb top-up fees) | ✅ no | daily reset | [official](https://openrouter.ai/collections/free-models) |
@@ -740,7 +740,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Tencent Cloud TokenHub (Hunyuan)](https://console.cloud.tencent.com/tokenhub/models) 🚫 no free tier | New-user package: 1M free tokens per language model, claimable until 2026-12-31, valid 1 year from claim | ❔ | Free package claimable until 2026-12-31; tokens valid 1 year | [official](https://cloud.tencent.com/document/product/1729/97731) |
 | [Together AI](https://docs.together.ai/docs/administration/billing) 🚫 no free tier | No free trial or standing free tier. First credit purchase minimum $15 per organization before API key creation; prepaid credits do not expire | ⚠️ yes | unknown | [official](https://docs.together.ai/docs/administration/billing) |
 | [Upstage Solar API](https://console.upstage.ai/docs/models/solar-pro-4) 🚫 no free tier | No free API tier; free Playground chat with Solar Pro 4, no API key needed | ❔ | unknown | [official](https://console.upstage.ai/docs/models/solar-pro-4) |
-| [Venice AI](https://venice.ai/pricing) | No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits) | ❔ | unknown | [official](https://venice.ai/pricing) |
+| [Venice AI](https://venice.ai/pricing) | No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits) | ❔ | daily reset | [official](https://venice.ai/pricing) |
 | [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/pricing) | $5/month in free credits for free-tier-eligible models (subset of catalogue, rate-limited); monthly free credit stops once credits are purchased | ⚠️ yes | monthly reset | [official](https://vercel.com/docs/ai-gateway/pricing) |
 | [Volcano Engine Ark (Doubao API)](https://www.volcengine.com/docs/82379/1544106) 🚫 no free tier | 500,000 free inference tokens per base model (one-off, opt-in free-tokens mode) | ❔ | unknown | [official](https://www.volcengine.com/docs/82379/1544106) |
 | [xAI Grok API](https://docs.grok.com/developers/pricing) 🚫 no free tier | No free tier | ❔ | unknown | [official](https://docs.grok.com/developers/pricing) |

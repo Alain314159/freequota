@@ -3,7 +3,9 @@
 
 Run: python3 scripts/test_check.py
 """
+import gzip
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -813,6 +815,135 @@ class QueueRegrowth20261223(unittest.TestCase):
                          "repeat_changed")
         self.assertEqual(e3["first_flagged"], "2026-12-21")
         self.assertGreaterEqual(e3["reflags"], 2)
+
+
+class Audit20261224(unittest.TestCase):
+    """Bot-queue audit fixes A1/A2/A3/A4/A5/A6/A7/B1/C1/C2."""
+
+    def classify(self, old, new):
+        return check.classify_change(
+            check._canonical_lines(old), check._canonical_lines(new))[0]
+
+    def test_a1_shutdown_never_proof_noise(self):
+        self.assertNotIn(self.classify(
+            "acme is shutting down soon", "acme is shutting down now"),
+            check.PROOF_NOISE_CLASSES)
+        self.assertNotIn(self.classify(
+            "welcome to acme\nexport your data anytime",
+            "acme is shutting down\nexport your data anytime"),
+            check.PROOF_NOISE_CLASSES)
+        self.assertNotIn(self.classify(
+            "feature available for everyone",
+            "feature removed for everyone"),
+            check.PROOF_NOISE_CLASSES)
+
+    def test_a3_deadline_dates_not_canonicalised_away(self):
+        self.assertNotEqual(
+            check.canonical_for_compare("free plan ends 2026-12-31"),
+            check.canonical_for_compare("free plan ends 2027-06-30"))
+        # Non-deadline date churn still strips.
+        self.assertEqual(
+            check.canonical_for_compare("updated 2026-01-01 blog post"),
+            check.canonical_for_compare("updated 2026-12-01 blog post"))
+
+    def test_a3_bare_user_limit_not_stripped_or_volatile(self):
+        self.assertNotEqual(check.canonical_for_compare("100 users"),
+                            check.canonical_for_compare("50 users"))
+        self.assertEqual(self.classify("100 users", "50 users"), "digit")
+        # Large formatted counter still canonicalises away.
+        self.assertEqual(
+            check.canonical_for_compare("1,240,583 views"),
+            check.canonical_for_compare("1,298,110 views"))
+
+    def test_a7_volatile_needs_counter_context_per_unit(self):
+        cls, _ = check.classify_change(
+            ["100", "31,632 users joined"],
+            ["50", "31,700 users joined"])
+        self.assertEqual(cls, "digit")
+        cls, _ = check.classify_change(
+            ["31,632 users joined"], ["31,700 users joined"])
+        self.assertEqual(cls, "volatile")
+
+    def test_a4_binary_and_gzip_bodies(self):
+        from email.message import Message
+        garbage = "x" * 300 + "\x01\x02\x03" * 50
+        self.assertIsNotNone(check.rejection_reason(garbage))
+        h = Message(); h["Content-Type"] = "text/html; charset=utf-8"
+        h["Content-Encoding"] = "gzip"
+        self.assertEqual(
+            check._decode_body(gzip.compress(b"<p>Free plan</p>"), h),
+            "<p>Free plan</p>")
+        h2 = Message(); h2["Content-Type"] = "application/octet-stream"
+        with self.assertRaises(ValueError):
+            check._decode_body(b"\x00\x01\x02" * 100, h2)
+        h3 = Message(); h3["Content-Type"] = "text/html"
+        with self.assertRaises(ValueError):
+            check._decode_body(bytes(range(256)) * 4, h3)
+
+    def test_a2_pruned_hash_never_suppressed(self):
+        log = [{"action": "queue-pruned", "service_id": "a",
+                "new_hash": "h1",
+                "reason": "superseded duplicate or expired flag"},
+               {"action": "auto-dismissed-noise", "service_id": "b",
+                "new_hash": "h2",
+                "reason": "superseded duplicate or expired flag"}]
+        dismissed = check.proven_noise_hashes(log)
+        self.assertFalse(check.is_ai_dismissed(dismissed, "a", "h1"))
+        self.assertFalse(check.is_ai_dismissed(dismissed, "b", "h2"))
+
+    def test_c1_repeat_same_expires_from_last_seen(self):
+        pending = [{"service_id": "a", "date": "2026-11-01",
+                    "last_seen": "2026-12-23", "new_hash": "h1",
+                    "diff_snippet": "- x\n+ y"}]
+        kept, stats = check.prune_pending(pending, date(2026, 12, 24))
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(stats["expired"], 0)
+        pending[0]["last_seen"] = "2026-11-20"
+        kept, stats = check.prune_pending(pending, date(2026, 12, 24))
+        self.assertEqual(len(kept), 0)
+        self.assertEqual(stats["expired"], 1)
+
+    def test_b1_c2_heartbeat_cross_checks(self):
+        status = {"pending_total": 1, "pending_after_triage": 1,
+                  "ai_label_status": "ok"}
+        labels = {"generated_at": "2026-12-24T07:00:00+00:00",
+                  "status": "ok", "labels": []}
+        errors, _ = check.heartbeat_problems(
+            status, [{"service_id": "a"}], labels, "2026-12-24",
+            triage_log=[])
+        self.assertEqual(errors, [])
+        # Stale ai-labels (killed Gemini step) fails visibly.
+        stale = dict(labels, generated_at="2026-12-23T07:00:00+00:00")
+        errors, _ = check.heartbeat_problems(
+            status, [{"service_id": "a"}], stale, "2026-12-24")
+        self.assertTrue(any("stale" in e for e in errors))
+        # Missing ai status / labels fails, never green silence.
+        errors, _ = check.heartbeat_problems(
+            {"pending_total": 0}, [], None, "2026-12-24")
+        self.assertGreaterEqual(len(errors), 2)
+        # Queue count mismatch fails.
+        errors, _ = check.heartbeat_problems(
+            status, [], labels, "2026-12-24")
+        self.assertTrue(any("pending" in e for e in errors))
+
+    def test_a5_a6_c2_visibility_helpers(self):
+        self.assertTrue(check.is_capped_text(
+            "x" * check.MAX_TEXT_CHARS))
+        self.assertFalse(check.is_capped_text("short page"))
+        entry = check.rebaseline_log_entry(
+            "2026-12-24", "a", "A", "primary", "target switched", "h9")
+        self.assertNotIn(entry["action"], check.PROVEN_NOISE_ACTIONS)
+        self.assertFalse(check.is_ai_dismissed(
+            check.proven_noise_hashes([entry]), "a", "h9"))
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "triage-log.json"
+            path.write_text("{corrupt", encoding="utf-8")
+            self.assertEqual(
+                check.load_triage_log_for_append(path, "2026-12-24"),
+                [])
+            self.assertTrue(
+                (Path(td) / "triage-log.corrupt-2026-12-24.json")
+                .exists())
 
 
 if __name__ == "__main__":
