@@ -508,7 +508,6 @@
    "tier": "medium",
    "source_url": "https://www.erase.bg/pricing",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },

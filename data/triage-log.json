@@ -4308,5 +4308,52 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 4,
     "new_hash": "bf13326bd0816824d80d9c9c6e52cc4e26199fe9c1e82988141a651a2488bc65"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "auto-dismissed-noise",
+    "service_id": "semantic-scholar",
+    "service": "Semantic Scholar",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "full-diff proof: text-only-only change (3 units, no price/digit signal)",
+    "diff_relevance": 0,
+    "new_hash": "895708c8fd3b2f0f0bf8bd542b12b56785a5ea7851675b55a5d2e6542e28fb26"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "ai-dismissed-noise",
+    "service_id": "fal-ai",
+    "service": "fal.ai",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "Only blog titles, reading times, and article lists changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 18,
+    "new_hash": "81bd2b1f27a2a9dd76b196d3d2b37192054efcb3239b699eb28d1c72f997a002"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "ai-dismissed-noise",
+    "service_id": "google-stitch",
+    "service": "Google Stitch",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "Counter increment noise.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 8,
+    "new_hash": "3da5399a5a89d0a942b3fdb735590fab0802110dd9f6d118183a6f1499e954f4"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "ai-dismissed-noise",
+    "service_id": "intercom-fin",
+    "service": "Intercom Fin",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "Text wording changed from apply to claim offer; no pricing or limits changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 0,
+    "new_hash": "ea8a8655f25955cde754c26a742bd7b18144f835a371d2ae0a390eff5ceb0d6c"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T13:22:43.322946+00:00",
+  "generated_at": "2026-12-24T13:57:42.559652+00:00",
   "model": "gemini-2.5-flash",
   "shadow_mode": false,
   "status": "ok",
@@ -15,26 +15,35 @@
       "discarded": false
     },
     {
-      "service_id": "krea-ai",
-      "new_hash": "0ff3a24b49d021002b277f18f4ab70bd1257c6bcfa63b4ce5d6795b558b8a186",
+      "service_id": "recall",
+      "new_hash": "745db51547d03fb1eb6c0519a1d8fce18b8485e67f742577c9f4c1e8851fc92c",
       "ai_label": "probable-real",
-      "reason": "Feature and tier limitations changed, including seat counts and model access.",
-      "priority": 28,
+      "reason": "Added new max pricing plan and tier details.",
+      "priority": 42,
+      "discarded": false
+    },
+    {
+      "service_id": "poe-app",
+      "new_hash": "fb75f19d339a514cea39c138327746ed65cf707894b66a6d6056b43e8f847488",
+      "ai_label": "probable-real",
+      "reason": "Changed currency from GBP to USD across subscription prices.",
+      "priority": 36,
       "discarded": false
     },
     {
       "service_id": "brilliant",
       "new_hash": "9912621b3e2201058b4eceb9c25d227bbe2056d058ed432526c243a8457d8885",
+      "priority": 24,
       "ai_label": "probable-real",
       "reason": "Subscription prices increased across multiple plans.",
-      "priority": 24,
+      "cached": true,
       "discarded": false
     },
     {
-      "service_id": "erase-bg",
-      "new_hash": "12a45babd9d8ab5ebd8cd40ca893b14a9373f6ea5da83ffcf290ea49eb90bdea",
+      "service_id": "resume-io",
+      "new_hash": "9133ed6c0e60fac6a091529850768641beb8323d4e987569fe02f8a9adc66b9c",
       "ai_label": "probable-real",
-      "reason": "Credit and billing prices changed.",
+      "reason": "Changed trial renewal price currency from GBP to USD.",
       "priority": 24,
       "discarded": false
     },
@@ -48,14 +57,6 @@
       "discarded": false
     },
     {
-      "service_id": "openrouter-free",
-      "new_hash": "2e11f5de3eed6b8c40731b108afb3cb0d4516535d50418e2a055ed204117fe81",
-      "ai_label": "probable-real",
-      "reason": "Free model token counts and model availability lists changed.",
-      "priority": 12,
-      "discarded": false
-    },
-    {
       "service_id": "quickbooks-online",
       "new_hash": "0a8ea578d36f632010e5a255d91b4f296182d32d0afd5c46e05fde90fb3d9edd",
       "priority": 12,
@@ -65,43 +66,38 @@
       "discarded": false
     },
     {
-      "service_id": "buffer",
-      "new_hash": "5cb032101d7926a74f3d8694a8ff45867e07bbdddbcfc70d0dc0c0e26e7867eb",
+      "service_id": "vistacreate",
+      "new_hash": "34bfdcfc7186dabc6e566f6e647252e05b9c54425901ab393a73bf6a6814cfd7",
       "ai_label": "probable-real",
-      "reason": "Plan features and user account limits were updated.",
-      "priority": 10,
+      "reason": "Changed subscription currency from GBP to USD.",
+      "priority": 12,
       "discarded": false
     },
     {
       "service_id": "livekit",
       "new_hash": "09e436470cc8e19bb58f8455aa29f9dac2148c11653217321932ecc4ee78e766",
+      "priority": 4,
       "ai_label": "probable-real",
       "reason": "Specific expiration dates for free tier availability were added.",
-      "priority": 4,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "mindstudio",
       "new_hash": "64460b5d6d6a81b120b6376bc0756e84d95a9d3f728987c946000328d9c37831",
+      "priority": 4,
       "ai_label": "probable-real",
       "reason": "Project limit or counter value changed.",
-      "priority": 4,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "tome",
       "new_hash": "c3e41aaa1a0e9ad9f60ffcc1a3f12d84cffae8d2f97c889c3dc4c93de8b8a069",
+      "priority": 4,
       "ai_label": "probable-real",
       "reason": "Service shutdown date added.",
-      "priority": 4,
-      "discarded": false
-    },
-    {
-      "service_id": "brevo",
-      "new_hash": "3883b942980d8a9cb9f1f5b27050b846ef254bf34137b26041a2e88561b07015",
-      "ai_label": "probable-real",
-      "reason": "Feature list changes with plan limits and support options.",
-      "priority": 0,
+      "cached": true,
       "discarded": false
     },
     {
@@ -123,18 +119,18 @@
       "discarded": false
     },
     {
-      "service_id": "squarespace-ai",
-      "new_hash": "0dc9a86152f21286706e5de3d0d359aea2882172cefc448bf07d7dfcdb7bc9c8",
-      "ai_label": "uncertain",
-      "reason": "Diff is truncated, showing price rearranging with truncation.",
-      "priority": 4,
+      "service_id": "kling-ai",
+      "new_hash": "1caee49cb7fa015394051245fe093144f37e496e4e528eb0680c027c6cddf833",
+      "ai_label": "probable-noise",
+      "reason": "Only blog post titles and navigation links changed.",
+      "priority": 20,
       "discarded": false
     },
     {
       "service_id": "fal-ai",
-      "new_hash": "c9ad3e51e8e28de0cd5819cdcb36775c842649fa62baefc2c434274781b1daa6",
+      "new_hash": "81bd2b1f27a2a9dd76b196d3d2b37192054efcb3239b699eb28d1c72f997a002",
       "ai_label": "probable-noise",
-      "reason": "Only blog post titles, read times, and article text changed.",
+      "reason": "Only blog titles, reading times, and article lists changed.",
       "priority": 18,
       "discarded": true
     },
@@ -158,18 +154,26 @@
     },
     {
       "service_id": "interior-ai",
-      "new_hash": "bb75a7774b5eb16113390a4af6be83ce6225b38c39f1d92ddf363a9f564c29bd",
+      "new_hash": "640fe05bf2141af718cc3ebfddb1e1c459acab3dc84650475345a13ddf5b2834",
       "ai_label": "probable-noise",
-      "reason": "Image attachment URLs and minor metadata values changed.",
+      "reason": "Only image attachments, JSON metadata, and documentation text changed.",
       "priority": 12,
       "discarded": false
     },
     {
-      "service_id": "kling-ai",
-      "new_hash": "b00f438ddcb5ef1f7bbdee5d0e38540a7ee81c50c59b835cd2427fa868be9fe9",
+      "service_id": "openrouter-free",
+      "new_hash": "d5b5d031a9f1244221c583cf6c340041ff1becd0f3cfcf316a8451302552844c",
       "ai_label": "probable-noise",
-      "reason": "Only article titles and blog headlines changed.",
+      "reason": "Only token usage stats and free model reordering changed.",
       "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "google-stitch",
+      "new_hash": "3da5399a5a89d0a942b3fdb735590fab0802110dd9f6d118183a6f1499e954f4",
+      "ai_label": "probable-noise",
+      "reason": "Counter increment noise.",
+      "priority": 8,
       "discarded": true
     },
     {
@@ -191,11 +195,19 @@
       "discarded": false
     },
     {
-      "service_id": "memrise",
-      "new_hash": "bf13326bd0816824d80d9c9c6e52cc4e26199fe9c1e82988141a651a2488bc65",
+      "service_id": "squarespace-ai",
+      "new_hash": "3300178448ce06b19c4098259f5a9f9dc694e53901789c9578338bf870a5d533",
       "ai_label": "probable-noise",
-      "reason": "Only related app names and recommendations reordered or changed.",
+      "reason": "Only rearranged billing terms and button labels.",
       "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "intercom-fin",
+      "new_hash": "ea8a8655f25955cde754c26a742bd7b18144f835a371d2ae0a390eff5ceb0d6c",
+      "ai_label": "probable-noise",
+      "reason": "Text wording changed from apply to claim offer; no pricing or limits changed.",
+      "priority": 0,
       "discarded": true
     }
   ]
