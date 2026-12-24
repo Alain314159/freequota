@@ -1,16 +1,17 @@
 {
-  "generated_at": "2026-12-23T17:57:35.961606+00:00",
+  "generated_at": "2026-12-24T13:11:08.007255+00:00",
   "model": "gemini-2.5-flash",
   "shadow_mode": false,
-  "status": "partial-failure",
+  "status": "capped",
   "note": "Probable-noise with a complete exact diff (or truncated with no omitted signal) is dismissed and logged; real/uncertain/legacy flags stay queued. Never edits services data.",
   "labels": [
     {
       "service_id": "apify",
       "new_hash": "0cde10fca3f49c210ef99b08405929750745141ee9306b6e9923acded13d448d",
+      "priority": 66,
       "ai_label": "probable-real",
       "reason": "Changed pricing, plan names, limits, and free usage terms.",
-      "priority": 66,
+      "cached": true,
       "discarded": false
     },
     {
@@ -23,36 +24,116 @@
       "discarded": false
     },
     {
-      "service_id": "emergent",
-      "new_hash": "eec2401437af11b064dd1eb436f20236cee9ab33db553710f4c09d451083999c",
-      "priority": 60,
+      "service_id": "photoroom",
+      "new_hash": "3673c076d4ea3587fe237acac7a7e544af334196c70d59182b9e60744a963987",
       "ai_label": "probable-real",
-      "reason": "Changed trial offer to $1 for 7 days and modified credit limits.",
-      "cached": true,
+      "reason": "AI credit allocations and annual pricing changed across multiple plans.",
+      "priority": 66,
       "discarded": false
     },
     {
-      "service_id": "google-jules",
-      "new_hash": "730c479bb2046273860bdefaeec90a177d1a8bf55c7f4d814af26ae2c6a14c6f",
+      "service_id": "emergent",
+      "new_hash": "dadf0024ff1d9a471f095cad04ebef21f34bda25ee52fe89e9aee57610574a44",
       "ai_label": "probable-real",
-      "reason": "Task limits and plan comparisons changed.",
+      "reason": "Credit amounts, trial offers, and pricing structure changed.",
+      "priority": 60,
+      "discarded": false
+    },
+    {
+      "service_id": "tome",
+      "new_hash": "3d19a732c2f51607e2c3e99dccd8f74e4c585b65208a4c765111bfb4f24010f5",
+      "ai_label": "probable-real",
+      "reason": "Service closure date added, confirming shutdown.",
+      "priority": 58,
+      "discarded": false
+    },
+    {
+      "service_id": "presentations-ai",
+      "new_hash": "6948b6ccc44c458a0891309822e26ab09679e93891863146653ec3356710b0a6",
+      "ai_label": "probable-real",
+      "reason": "Annual credit quotas and slide limits changed significantly.",
+      "priority": 54,
+      "discarded": false
+    },
+    {
+      "service_id": "stepfun",
+      "new_hash": "a2829a7ff0569562a4406ddfc1037990e684d2a140e9c7760541e222603ac846",
+      "ai_label": "probable-real",
+      "reason": "Added pricing and peak/off-peak billing rates for new models.",
+      "priority": 45,
+      "discarded": false
+    },
+    {
+      "service_id": "riverside",
+      "new_hash": "be64a71ff245b3fc3725f5d21d1f796cf78b0536fdf769505dfadca8689047d0",
+      "ai_label": "probable-real",
+      "reason": "Subscription plan prices and discount percentages changed.",
+      "priority": 44,
+      "discarded": false
+    },
+    {
+      "service_id": "mubert",
+      "new_hash": "5ab61dc396259a58706b11fca6559a95d5be2808e077df5c5a197d264399cf0b",
+      "ai_label": "probable-real",
+      "reason": "Song allowances, promo pricing, and plan limits changed.",
       "priority": 42,
       "discarded": false
     },
     {
-      "service_id": "faceapp",
-      "new_hash": "a5feee240634737a248d995b54de93dd2965322773c20f9c044567e82d026d6a",
+      "service_id": "ollama-cloud",
+      "new_hash": "a0e81e2854290ff19513f93c62905b0c99b9e041fe957a10203d71ccf58f0f9c",
       "ai_label": "probable-real",
-      "reason": "App size, version, and pricing options changed.",
+      "reason": "Added pricing rates for a new model.",
+      "priority": 40,
+      "discarded": false
+    },
+    {
+      "service_id": "windsurf",
+      "new_hash": "3a1a70a9a5c6b3fd1a51b407f47acdac7edeef54ea923ff3a57c601b1f1ba9d8",
+      "ai_label": "probable-real",
+      "reason": "Added new free tier offer and cloud credit details.",
+      "priority": 40,
+      "discarded": false
+    },
+    {
+      "service_id": "deepinfra",
+      "new_hash": "9e4ba4b8412895a246092ee71ba88028f040b3a7653ade015add7e92c6e5bbbf",
+      "ai_label": "probable-real",
+      "reason": "Model pricing and discount percentages changed.",
+      "priority": 36,
+      "discarded": false
+    },
+    {
+      "service_id": "faceapp",
+      "new_hash": "947f83199d0766221a376ac8f4abbd3aecb1e7355df66e43c89bfcfb63ffa1c3",
+      "ai_label": "probable-real",
+      "reason": "Pricing and product offerings changed (pro to credit pack).",
+      "priority": 36,
+      "discarded": false
+    },
+    {
+      "service_id": "poe-app",
+      "new_hash": "f91b839c02d300e0c05a4ce2b396ecc3f848024e4dd3c2e0e76f4a3626a9bcdd",
+      "ai_label": "probable-real",
+      "reason": "Currency changed from USD to GBP across subscription plans.",
       "priority": 36,
       "discarded": false
     },
     {
       "service_id": "novita-ai",
       "new_hash": "3f0be5540e29d58e62aeb6325f9552049400beb1dd36a370bd93ee52d71f496d",
+      "priority": 34,
       "ai_label": "probable-real",
       "reason": "Free API key guidelines and tier descriptions updated.",
-      "priority": 34,
+      "cached": true,
+      "discarded": false
+    },
+    {
+      "service_id": "speechify",
+      "new_hash": "a622c78169e94045b8f4b866923092d239c075ac2052444da7bd8e591123eb63",
+      "ai_label": "probable-real",
+      "reason": "Monthly cost phrasing and breakdown updated.",
+      "priority": 30,
       "discarded": false
     },
     {
@@ -65,27 +146,51 @@
       "discarded": false
     },
     {
-      "service_id": "mubert",
-      "new_hash": "8368f9ffc8bbdd65816ca05b36416cca48c89a7c52096b27bb4d154639e87b4e",
+      "service_id": "intercom-fin",
+      "new_hash": "2db762c3ad10909c510495aed44c453ff937ddbf4ffb4cb4aac7db3c02a2faf7",
       "ai_label": "probable-real",
-      "reason": "Song allowances, track lengths, and plan features changed.",
-      "priority": 26,
-      "discarded": false
-    },
-    {
-      "service_id": "brilliant",
-      "new_hash": "9912621b3e2201058b4eceb9c25d227bbe2056d058ed432526c243a8457d8885",
-      "ai_label": "probable-real",
-      "reason": "Monthly subscription prices increased across plans.",
+      "reason": "Startup discount percentage and monthly pricing changed.",
       "priority": 24,
       "discarded": false
     },
     {
-      "service_id": "jina-ai",
-      "new_hash": "3b296285b64a75833a0b5a3dc022c8e1bf316dcd0505bcf35404be6687834a7a",
+      "service_id": "render",
+      "new_hash": "d4431ed642fc6182e62fbcd86724f2601d7918750c8bec0a040dc73941d021d8",
       "ai_label": "probable-real",
-      "reason": "Token limits, rate limits, and pricing details updated.",
-      "priority": 14,
+      "reason": "Added promotional credit offer for new customers.",
+      "priority": 24,
+      "discarded": false
+    },
+    {
+      "service_id": "resume-io",
+      "new_hash": "6dd333038eeb89c1f7faeaa38bd482612849be808d60bdb51c1bbc2d3ef96fe8",
+      "ai_label": "probable-real",
+      "reason": "Currency changed from USD to GBP for subscription renewal.",
+      "priority": 24,
+      "discarded": false
+    },
+    {
+      "service_id": "heygen",
+      "new_hash": "166e2cc108c5efb2ab535a2a7082585a25b68def9cae6191034ba1ff9f3a452a",
+      "ai_label": "probable-real",
+      "reason": "Credit costs, clip counts, and video option pricing limits updated.",
+      "priority": 20,
+      "discarded": false
+    },
+    {
+      "service_id": "runware",
+      "new_hash": "1052b65c3ab6b4d0ae7783c4bbc3fcc7ebe413f89d792c9cadd093661940536b",
+      "ai_label": "probable-real",
+      "reason": "Per-second pricing decreased with a discount added.",
+      "priority": 20,
+      "discarded": false
+    },
+    {
+      "service_id": "opencode",
+      "new_hash": "10b5a357e609349b5e88791b939150e471f528e7914a618cf2eb3c2a6f8a7214",
+      "ai_label": "probable-real",
+      "reason": "Free tier model version updated from hy4 to hy4.1.",
+      "priority": 17,
       "discarded": false
     },
     {
@@ -98,6 +203,254 @@
       "discarded": false
     },
     {
+      "service_id": "dify",
+      "new_hash": "a76b2f4adeaf1f93eda0605f0f3090ab7b7b2f5f113a6ef39757c72f834d9f1b",
+      "ai_label": "probable-real",
+      "reason": "Team member limits added or changed.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "imagekit",
+      "new_hash": "d0c56609793a9e2fccbf7615cdc6fc46d92a8c7739157bcad1a130a9986ed989",
+      "ai_label": "probable-real",
+      "reason": "User limits updated.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "interior-ai",
+      "new_hash": "2d2f5f430d190176a4d925402e309081f5e410ebd0df1e139862e18ddbb91ba7",
+      "ai_label": "probable-real",
+      "reason": "Quantitative value max limit changed.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "later",
+      "new_hash": "7ca49c8f55f34a275b4540dcbd8d77d14da075043a0d3ca285617cd4d0b53d51",
+      "ai_label": "probable-real",
+      "reason": "User limits updated.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "mailchimp",
+      "new_hash": "90e55aa14b54a74e78ab1f856248470b755fd2026cc3b2d5a2a064f74802e001",
+      "ai_label": "probable-real",
+      "reason": "Starting price changed to zero.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "murf",
+      "new_hash": "a5ccb7020e964883b6a289c2008e05a3cfb39fa61a5aac73676e3e43ebe681af",
+      "ai_label": "probable-real",
+      "reason": "Project limits updated.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "neuronwriter",
+      "new_hash": "354559594bdc0dfbfd7dc44d4555f92c7fc30df10e93854b0e33817651807b6a",
+      "ai_label": "probable-real",
+      "reason": "Changed project limit counts across plans.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "openai-api",
+      "new_hash": "162c3a39e6473f875f88dd61441672fe516c7156a8aab201715ac1389be004e6",
+      "ai_label": "probable-real",
+      "reason": "Updated promotional pricing end dates and deadlines.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "openai-codex",
+      "new_hash": "588ec4e9ccc941a3675cc8edae2aa7d27288bc79d6083cad77e438e93c7cd3d7",
+      "ai_label": "probable-real",
+      "reason": "Updated pricing promotion dates and hosting schedules.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "openrouter-free",
+      "new_hash": "3bc280ab097f040014337922c39d3a33b67db97fb715a2b8f8e83c409fa295a1",
+      "ai_label": "probable-real",
+      "reason": "Added and removed free models and token metrics.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "opper-ai",
+      "new_hash": "f1f1ccf367f88e8b215d7ed6a4ec1a3f102723c29c53a99aeec975519488d6c1",
+      "ai_label": "probable-real",
+      "reason": "Added explicit project limit numbers.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "prismic",
+      "new_hash": "8a41641639e2da3fa1f627e2a8fdec3957aad1b00d2d81c15a5f9a948e417ddf",
+      "ai_label": "probable-real",
+      "reason": "Changed user seat limits across tiers.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "quickbooks-online",
+      "new_hash": "0a8ea578d36f632010e5a255d91b4f296182d32d0afd5c46e05fde90fb3d9edd",
+      "ai_label": "probable-real",
+      "reason": "Added explicit user counts to plans.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "se-ranking",
+      "new_hash": "6b05d2d744346de052eec04be2fe643d5199ed5c48729540f0bea2eac9a8eb49",
+      "ai_label": "probable-real",
+      "reason": "Added project limit numbers to features.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "semrush",
+      "new_hash": "c964a8565e82360035da9c07a37175b74c1dac3f5a145d8e99aca2251eff2f23",
+      "ai_label": "probable-real",
+      "reason": "Added website limit numbers to features.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "upstash",
+      "new_hash": "4d93d9d8b30ad69c95607413b61d2688b24eeb8ddc03e6f06306c509c48370c0",
+      "ai_label": "probable-real",
+      "reason": "Ops/sec numeric limits changed across plans.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "vistacreate",
+      "new_hash": "66ff712d7013fe5cde405cb6f20d2d9654765d1e0759bccae706c9a074d239da",
+      "ai_label": "probable-real",
+      "reason": "Currency changed from USD to GBP.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "circleback",
+      "new_hash": "30f60cd2f7d584cb76907dd238b94063df7f4b8938d299726d59a52c2649b0b0",
+      "ai_label": "probable-real",
+      "reason": "Team limits added/changed.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "dorik",
+      "new_hash": "13bc042ead3c74e0af4c941cc05ae64898824fbac84f457bb93281ad83d2a8fb",
+      "ai_label": "probable-real",
+      "reason": "Website limit counters explicitly updated.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "growthbook",
+      "new_hash": "546651507d7f0f575366bffa1c6cf11c5d710f23cb831e25fd6bbdd83cf205f2",
+      "ai_label": "probable-real",
+      "reason": "Changed project limits from unspecified to specific numbers.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "lex",
+      "new_hash": "4d1f1d312b487f2a0ea02b6d642c84375fc34a821309d43e34862d3ef2fa4553",
+      "ai_label": "probable-real",
+      "reason": "Added specific shutdown dates for the service.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "mem",
+      "new_hash": "1f136a7fc78763d61d84c5107a416c7f4ac96624e7b56cfc36dff03b09220868",
+      "ai_label": "probable-real",
+      "reason": "Added exact shutdown and read-only dates.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "opus-clip",
+      "new_hash": "e5c544f56852d6253e98800525767855e45a2a93087b9c4e0de99891bee28e6f",
+      "ai_label": "probable-real",
+      "reason": "Font limit increased from 2 to 5.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "otter-ai",
+      "new_hash": "7246044d562da83415d1769d1215df3538dd0a4d634e6e6d96c88216d947692b",
+      "ai_label": "probable-real",
+      "reason": "User limits added or changed with explicit numbers.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "pictory",
+      "new_hash": "0bbfa82cad12d9b153ac86fb0b02fdc6e3635f2bd46fe49da7b8ab8f7905125c",
+      "ai_label": "probable-real",
+      "reason": "Added seat/user limits.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "rezi",
+      "new_hash": "cc07333230c56aac32d0bd96b77e0f8c0b574570f88670ef7013a8861aad0da9",
+      "ai_label": "probable-real",
+      "reason": "Added download limits.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "tactiq",
+      "new_hash": "b5ae6a4799929d14087f47f16d15cd49b0642b82b0240f52438a2a66b6b48590",
+      "ai_label": "probable-real",
+      "reason": "Added user seat limits.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "venngage",
+      "new_hash": "cc74c36fbba5142e23f1a3eaa4cd2f3bac86b075e04aa297b61030793fab0619",
+      "ai_label": "probable-real",
+      "reason": "Added member limits.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "jina-ai",
+      "new_hash": "1757cd38a508ecb987d5f4f99b97e0cf8aa51ff1536713bfc84a88d39c1b5b1a",
+      "ai_label": "probable-real",
+      "reason": "Token allowances and rate limits changed.",
+      "priority": 6,
+      "discarded": false
+    },
+    {
+      "service_id": "10web",
+      "new_hash": "3782919415cb0e547fc57bcb4619455b31463a590c84238178d39cd1790a9ab9",
+      "ai_label": "probable-real",
+      "reason": "Visitor limit count added.",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "activepieces",
+      "new_hash": "6761fbcad0cd81fb57d72502df25a8dde2d2284fc9ff330aa836a54ee4924292",
+      "ai_label": "probable-real",
+      "reason": "Added user limit.",
+      "priority": 4,
+      "discarded": false
+    },
+    {
       "service_id": "nomic-atlas",
       "new_hash": "1317946fa7ac3c742e9aa9058c4eda6972425221fe3905c1ccd441c3b9d0a233",
       "priority": 40,
@@ -107,43 +460,10 @@
       "discarded": false
     },
     {
-      "service_id": "chegg",
-      "new_hash": "e9516ff60ed09f6868ef1228e4febf2c70f27f167ab979915870f49c535b65a3",
-      "priority": 12,
-      "ai_label": "uncertain",
-      "reason": "Diff is binary or unreadable garbage text.",
-      "cached": true,
-      "discarded": false
-    },
-    {
-      "service_id": "kling-ai",
-      "new_hash": "0f635fc3634a94e55b43fdea1defb47aafa04ba42a656315e4ba8de241f7ab54",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "midjourney",
-      "new_hash": "1b9006e012ba77ee05e6a81e938062c7313c7325d601af14ce693e076263bb25",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "openrouter-free",
-      "new_hash": "89865476c46a21771d5e2baa1d5802f056fca7e4820e26aa899407718a4574bf",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
-    },
-    {
       "service_id": "tencent-tokenhub-hunyuan",
       "new_hash": "3cd83fa4c24856eb38ad6a422794871de29bc7de4830bec8b042ffbb80e0180b",
       "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "reason": "Truncated binary diff with insufficient context.",
       "priority": 12,
       "discarded": false
     },
@@ -151,55 +471,423 @@
       "service_id": "weights-and-biases",
       "new_hash": "d47ccf6698349d5067f143cf55c8eb8bf9bc4b205a1278bf476ebaf4320ba876",
       "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "reason": "Truncated binary diff with unreadable output.",
       "priority": 12,
       "discarded": false
     },
     {
-      "service_id": "elevenlabs",
-      "new_hash": "7fca0a900e1f9fa7d6e6346300a963d3b411a3d23f5161b701dcd2b5d188941b",
+      "service_id": "squarespace-ai",
+      "new_hash": "68f9bf045c466dcea34cc73e756bc4891347bae6dc14051c7f6710f300e6b48f",
       "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "reason": "Truncated diff with price structure changes.",
       "priority": 8,
       "discarded": false
     },
     {
-      "service_id": "opus-clip",
-      "new_hash": "e5c544f56852d6253e98800525767855e45a2a93087b9c4e0de99891bee28e6f",
+      "service_id": "amazon-q-developer",
+      "new_hash": "eb28e93df1eed6470c9406bdf7e20b2adda34bb8dd4171d0b6d775d89dc0d13b",
       "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 8,
-      "discarded": false
-    },
-    {
-      "service_id": "jasper",
-      "new_hash": "26604737a0317129036556a39bb4e0619ef880b00fe9141fd128bc7b5a71fc24",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "reason": "deferred: per-run label cap",
       "priority": 4,
       "discarded": false
     },
     {
-      "service_id": "squarespace-ai",
-      "new_hash": "6575ff3b90ff62b34114fc9a036d0525acfd7fba35acefef806b086109453997",
+      "service_id": "asana-ai",
+      "new_hash": "f1feadf280060a70f506dfcc50f9dd908be78cd81030202bdb0a3ae64ce1e6dc",
       "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "auth0",
+      "new_hash": "2b365db32a0a6a64ba6a10c5245b6340255341c3c6dd781c44357d94f47d2641",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "baseten",
+      "new_hash": "10aeb08b790234c25efa7eaf5f78dee9a7183364f80b3e3f2e4752c4f49b2f55",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "beehiiv",
+      "new_hash": "6d29c00fd3ba719da8ac2ddf63472807a323395b852ce86dcf3f29de0e750bec",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "buffer",
+      "new_hash": "1e27475dab3cd0565a6512f6689e420a6e8d1ab2e9828fe45f89dfd1c27ce1ef",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "bugsnag",
+      "new_hash": "ed94c8ca3878d3db540e8ed514fcc74fc1e2eb1fc0da5dbad786cdf7ae8d31d3",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "cal-com",
+      "new_hash": "93259c2f60aff65eaf08a5c2c7f398d7c197b11ee1d3ae7fdb0b02f9ce38d9a5",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "chatbase",
+      "new_hash": "ef77db99f378825cc9b11949745aeef9133b48e325ac73716e322023000d7532",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "chatgpt-app",
+      "new_hash": "3e94bd99ff18fef9f3d5b0f4e69679a1bbae174ee6a5046c7f5cfbbfb2835f5b",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "clerk",
+      "new_hash": "8c20eb26bab438c56a8c63b205454599a30f3dd0486aab91c57b9f7fe2e65c69",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "cline",
+      "new_hash": "716290d765436be8b679894a9281f81ed32f7c39fb3abefe43144834f6e96890",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "cloudflare-workers",
+      "new_hash": "18d69bfe6e8af92fc3c2e59581fb8a5528a4fc208e91c64aff5504ba3582807b",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "colossyan",
+      "new_hash": "b3dead969edf187035c32819ecc45d2a11ccbad28a2cd0de17799f6495a40f06",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "doppler",
+      "new_hash": "ded7c24d84cdd85b0ae259944cbd90d5f2a57074957a9270b55af98447cc9a77",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "fathom",
+      "new_hash": "ae1fb71dd7411f2552b4190a71014e589a6fd631b7000859a9c241e3ebbcaaaa",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "fliki",
+      "new_hash": "9d7f37e4856c7ecf4afa8a083044ec6861c3f90b550e9e408bfd984a898da3c4",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "greptile",
+      "new_hash": "f1e14b0a29a8b4ccb0bd2374b5289da3e0772c0c94ebcc6bb6fb642cdcd5ebc0",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "hailuo-minimax",
+      "new_hash": "96e26b8b479bf8df1c389fbff30d8874725362f624a3f73b33502a08d422e0f4",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "helicone",
+      "new_hash": "96620a63e5e654b9877d64729f5e644e22258d2a29cf6dbc7855075bcddf9f94",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "ifttt-ai",
+      "new_hash": "d634231758bd8a028b3ddbfd1d1d253d17c0b82d916a37b454fb1de712ee6181",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "inception-labs-mercury",
+      "new_hash": "9b3a4c057bc1b1863fcbd31242342ad239fad6f10de8cf1480c5a59cee791f82",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "jasper",
+      "new_hash": "5499c8002e906a95427245d2c4c0250b372f036d63873cf8578992e1480a79d3",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "langfuse-cloud",
+      "new_hash": "a6fe5d003f14c735a7fb7f084776819820b67a0b25bacd00a02011f730f96db3",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "livekit",
+      "new_hash": "09e436470cc8e19bb58f8455aa29f9dac2148c11653217321932ecc4ee78e766",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "llamaparse",
+      "new_hash": "ded5a774d5fa784d0ba0729db363412659543dc05d1eb5614f1e519123c2b82b",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "maptiler",
+      "new_hash": "8d0dba01faec6c3a1762868be58576a552cdfbedd582d436e344dfd0c72b3201",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "memrise",
+      "new_hash": "834fca56d949ce98c500a3ac5a5535489d5a33a61a6be8bcbb8b30cd9fce48f3",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "mindstudio",
+      "new_hash": "64460b5d6d6a81b120b6376bc0756e84d95a9d3f728987c946000328d9c37831",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "mixedbread",
+      "new_hash": "7ad991a80ed9e9c3d510b8480f221147b6de429e9d6e9f90321b33d6f46b41e4",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "modal",
+      "new_hash": "72f9a9371e0d1fdd316cd4a72bc434571fa6b8ec85f2b0b8058508270cdf1326",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "piktochart",
+      "new_hash": "847f5fefd9ba6662fde3d6c25f414dc67c6ecff34de3710b5cb7b217ccc05931",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "pinecone",
+      "new_hash": "04f828add1a1b6d068e0c8a876e47383cbf4ed567dbd4014d1df60376282340b",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "posthog",
+      "new_hash": "d1158d3f04b9de1abcaea8af11e0b586c0f47a341a3d1183f2634cdf5fdb1e8e",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "prime-intellect",
+      "new_hash": "092feec0ab97e27d12857ca104cca186069175964bac9b3d1d3e96d5f412cf99",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "reclaim-ai",
+      "new_hash": "908905e182fd3b2cee09d3059a9d77ee53338d1bc648a95a6da9b64c0ca51fbc",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "rime",
+      "new_hash": "ec17fc2a398f36aa853f160d47a4e0b490f442ddfa49cf607172ec6605da603e",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "sourcegraph-cody",
+      "new_hash": "20ae6d883085bd51585727b6c7d1e5c553165267b9c79a88f62fcf17e9d814e6",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "stackai",
+      "new_hash": "8f9ebe4cb2dc97b2f76af2d9da432e338dc0c0ec84fb597326e32419d7d4783d",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "tidb-cloud",
+      "new_hash": "fc5826c75ed804b86b340c091e6474a752f99da53492e132407270bfcc19e426",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "todoist-ai",
+      "new_hash": "0702b110d40265291781863f6bd4fbc09970d230960d810489714c9f02815e63",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "trigger-dev",
+      "new_hash": "7f14d2fc52555f894170cdc78940eecd340ecfdb1c5dd538bb704fc7704644ff",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "uizard",
+      "new_hash": "ee9c5d12d590e73f4b6113874e7f89a1a787fd0b22c476084b90f361e2ef1688",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "umami-cloud",
+      "new_hash": "0e7374ce810f4c0c8600505f78efac17bb7df2553de7a352f7274fc59d41cd78",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "uptimerobot",
+      "new_hash": "a3bc689e609062f6594c143a7390e8599081c9549b5aecd63fcbe3f5bbee0fee",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "webflow",
+      "new_hash": "d454cfa6ccd270823ba64f38dc5fb7541f34c67baf53d841fc47bd83f389333e",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "writer",
+      "new_hash": "b8d4d65d2074821a23d3a3291a7fe38e38cccfd60ce744e0abc22364deb29e86",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "zapier",
+      "new_hash": "e7b426f32caf92aa7fcaebc54a2ada0f1e8723e566f069bfba2e2d7edb3869d8",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "zilliz-cloud",
+      "new_hash": "613e8ff105807007d06a74b10490d0dcb05ba91151d1f169252f96682a0dcc9a",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
       "priority": 4,
       "discarded": false
     },
     {
       "service_id": "bardeen",
-      "new_hash": "310d6fd80aaded1f8c84095404a5f04f5fe92f5e47e5efe901552509c52e176e",
+      "new_hash": "0175a602475663ba8bf61ae18e577988bc3050cd3e475770f959ff1810c366a0",
       "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "reason": "deferred: per-run label cap",
       "priority": 0,
       "discarded": false
     },
     {
-      "service_id": "baseten",
-      "new_hash": "8a36ba370c2def0501fb408472434baddec7f3dbdd8fbf3e9eaedc6b60390a29",
+      "service_id": "fish-audio",
+      "new_hash": "182372713a58e57befa64509440c1fb8769a90073b489a8aee3e16d90dbff794",
       "ai_label": "uncertain",
-      "reason": "",
+      "reason": "deferred: per-run label cap",
       "priority": 0,
       "discarded": false
     },
@@ -207,33 +895,72 @@
       "service_id": "fotor",
       "new_hash": "755232ef35b6bc3a8c5fc954c368b771d4e59e502b1a8bb43cd3a32aaeb71c2e",
       "ai_label": "uncertain",
-      "reason": "",
+      "reason": "deferred: per-run label cap",
+      "priority": 0,
+      "discarded": false
+    },
+    {
+      "service_id": "hyperbolic",
+      "new_hash": "371a8ad96868b78e1fe779f71b8ac894a6375ac86cc1f485a269611a4e5b406f",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 0,
+      "discarded": false
+    },
+    {
+      "service_id": "ideogram",
+      "new_hash": "8221acf34fa9ca4bfd793a43247b12edbcb5439f7a8593c196bbe1be48ae9492",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 0,
+      "discarded": false
+    },
+    {
+      "service_id": "lumen5",
+      "new_hash": "463e3df16c2b80819d6885df063de3017a731bad7263c5c35dec21174002fc2e",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 0,
+      "discarded": false
+    },
+    {
+      "service_id": "meetgeek",
+      "new_hash": "588a3c018919220ffa4110f0690176b8dd4e44b21e30072df8357a63ef059622",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
       "priority": 0,
       "discarded": false
     },
     {
       "service_id": "perplexity-app",
-      "new_hash": "76d20cb1c70b5b01258f1acd9ee0fb1e74b17697e53f52fa975345ba43db6e49",
+      "new_hash": "17331d944e2791c598315cd9c5518cce28e85206df36c4d1597e1026d239cf97",
       "ai_label": "uncertain",
-      "reason": "",
+      "reason": "deferred: per-run label cap",
       "priority": 0,
       "discarded": false
     },
     {
-      "service_id": "tome",
-      "new_hash": "ba88784b1f8a55a64ae93e8f9d11f96c2e427f72cf53c9d899664de142f359ee",
-      "ai_label": "probable-noise",
-      "reason": "Only blog/review title changes and unrelated article mentions.",
-      "priority": 58,
-      "discarded": true
+      "service_id": "submagic",
+      "new_hash": "ba55277efe2be6768e350219314420eaa590c640381ef4caeb9f3fe9ef436564",
+      "ai_label": "uncertain",
+      "reason": "deferred: per-run label cap",
+      "priority": 0,
+      "discarded": false
     },
     {
-      "service_id": "resume-io",
-      "new_hash": "9133ed6c0e60fac6a091529850768641beb8323d4e987569fe02f8a9adc66b9c",
-      "priority": 40,
+      "service_id": "brevo",
+      "new_hash": "dc9daa70f5044b43e2ccbfa0dd61dc2941e212c75a14a31f81b920a92046c8ad",
       "ai_label": "probable-noise",
-      "reason": "Cookie banner text removed, truncated.",
-      "cached": true,
+      "reason": "Only added website footer links and navigation items.",
+      "priority": 40,
+      "discarded": false
+    },
+    {
+      "service_id": "moises",
+      "new_hash": "3ddc8f9625289d8e0faae82315bd923555899fa66d249c18666d60da7120c234",
+      "ai_label": "probable-noise",
+      "reason": "Only marketing text and feature descriptions updated.",
+      "priority": 38,
       "discarded": false
     },
     {
@@ -246,27 +973,203 @@
       "discarded": false
     },
     {
-      "service_id": "fal-ai",
-      "new_hash": "c4f32a22533d42829bafcb948eae4939464826d0c7a5cf87fdb58c1fae18d709",
+      "service_id": "voicemod",
+      "new_hash": "b8f8ddcdd7efcd94d861cf68a0542b225987ec8667a4046209c39fa0d1417df4",
       "ai_label": "probable-noise",
-      "reason": "Only blog post titles and reading times changed.",
+      "reason": "Page content update with marketing text; no pricing or limits changed.",
+      "priority": 20,
+      "discarded": false
+    },
+    {
+      "service_id": "fal-ai",
+      "new_hash": "a6c5a1a7180db30b23d6887eb4f945df32fe8677a861e7691e07bcd1f5583313",
+      "ai_label": "probable-noise",
+      "reason": "Article titles and read times changed; no pricing or limits changed.",
       "priority": 18,
       "discarded": true
     },
     {
-      "service_id": "granola",
-      "new_hash": "b6173e90f522e526926b86911bd3f2a6f782460121e401223af45004ece78337",
+      "service_id": "adcreative-ai",
+      "new_hash": "1c3fdf2c64aae5cff839701fc18e1d8964b23808f1fc98ca522f3f3ff0f02d9f",
       "ai_label": "probable-noise",
-      "reason": "Only embedded tweet statuses and social proof text changed.",
+      "reason": "Volatile user counters updated.",
       "priority": 12,
       "discarded": true
     },
     {
-      "service_id": "cloudinary",
-      "new_hash": "1cbf7539cd7db4fd2eeb3189f84a894ea6135634a7a66a95f9550f94d0d8426f",
+      "service_id": "aws-bedrock",
+      "new_hash": "cd8be079f7687fca3211a0846c242e805104ccf5ac42a00369376260f4e26bf6",
       "ai_label": "probable-noise",
-      "reason": "",
-      "priority": 0,
+      "reason": "Missing date placeholders filled in for promotional pricing schedules.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "brainly",
+      "new_hash": "74ab3dd0718ec271fecfd27ff8641755da8559208962bd8831bb8ea24712171d",
+      "ai_label": "probable-noise",
+      "reason": "Status page incident logs updated.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "chegg",
+      "new_hash": "ffda9c8dc8b23f3a1c5124ef4ccdfed2f88e23e7ba5c821829c4b6c0b8f1bbce",
+      "ai_label": "probable-noise",
+      "reason": "Marketing copy and UI elements updated; no pricing changed.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "cockroachdb-cloud",
+      "new_hash": "5f39f2d7003bcaad6b7e69bfada4409b0b87c5677386faa2d068c809091144a2",
+      "ai_label": "probable-noise",
+      "reason": "Missing effective dates filled in for existing pricing terms.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "coingecko-api",
+      "new_hash": "9de93f5d2649a0231e08135212f3704222dfc62802bf38dc9edf3fbe0e2cb508",
+      "ai_label": "probable-noise",
+      "reason": "Volatile cryptocurrency prices and historical API date updated.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "descript-app",
+      "new_hash": "d48de15b8c9810332642382a186a7e344a4d9a65b6e43994a07bbd180c066219",
+      "ai_label": "probable-noise",
+      "reason": "Internal tracking breadcrumbs and schema updated.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "genspark",
+      "new_hash": "5bc8126f1e21897ed9d7f13c2826123a726fffe08775981b82b1447b83305176",
+      "ai_label": "probable-noise",
+      "reason": "Only dates and deadlines updated.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "gitlab-ci",
+      "new_hash": "023fdfeb706da2d679741f4b2e1f530e4da36e8725b8c33d7ca9ef5706aed30e",
+      "ai_label": "probable-noise",
+      "reason": "Only price validity dates updated.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "gitlab-duo",
+      "new_hash": "023fdfeb706da2d679741f4b2e1f530e4da36e8725b8c33d7ca9ef5706aed30e",
+      "ai_label": "probable-noise",
+      "reason": "Only price validity dates updated.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "google-stitch",
+      "new_hash": "058dc811b9333db2cd8271136a18d326840633ff83cb22a22460fb1ea09e414c",
+      "ai_label": "probable-noise",
+      "reason": "Volatile counters or metrics changed.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "scaleway-generative-apis",
+      "new_hash": "1db12aaed87d5fd934c0b46b42538a4ac8b89a82e2d7ece87f8e5a991a0223d7",
+      "ai_label": "probable-noise",
+      "reason": "Only added date formatting parameters.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "vista-social",
+      "new_hash": "3a3a0e9fcdad2e098d7bd97324be630b54cacbe26c4ec19d201f88fd7efb17bf",
+      "ai_label": "probable-noise",
+      "reason": "Only date ranges updated.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "deepgram",
+      "new_hash": "0b4369d09781d12418ae42897326c2faf3351a065c238d7a9f461a43d424052a",
+      "ai_label": "probable-noise",
+      "reason": "Only pricevaliduntil dates updated.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "dora-ai",
+      "new_hash": "a4d4c17a8e792b32f3c9c6f147952d0958bb536c2417896dbb9574ed0dd64288",
+      "ai_label": "probable-noise",
+      "reason": "Only software version numbers changed.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "elevenlabs",
+      "new_hash": "7fca0a900e1f9fa7d6e6346300a963d3b411a3d23f5161b701dcd2b5d188941b",
+      "ai_label": "probable-noise",
+      "reason": "Only promo end date updated.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "hostinger-ai-builder",
+      "new_hash": "576500f4d3b15f37d0766d120478e03d4264142b39c935e7f0204fdfa6c7cd3d",
+      "ai_label": "probable-noise",
+      "reason": "Added price valid until dates only, no price change.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "kling-ai",
+      "new_hash": "c18748bd92819851ce47e69f7a5fd4de7489cbfe1b7eee6ab9ed349499d67a13",
+      "ai_label": "probable-noise",
+      "reason": "Blog post titles and promotional text changed.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "mailerlite",
+      "new_hash": "88d93bd62c1cdb1c880059bb349fd8b48ab3fac666e01f3ef5fb50b2e7735ac9",
+      "ai_label": "probable-noise",
+      "reason": "Updated last modified date and historical text only.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "mindee",
+      "new_hash": "b633ecac95dbf5a0162a309e2bbfda2498ad8384152b8c076ba03fbea628cd98",
+      "ai_label": "probable-noise",
+      "reason": "Review counters and ratings updated.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "ovhcloud-ai-endpoints",
+      "new_hash": "1154a74fb8f603f60b500649a1a924cb1d293dbb63d433b0eb3474bdb5d061cb",
+      "ai_label": "probable-noise",
+      "reason": "Added end-of-life dates for specific models.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "tensor-art",
+      "new_hash": "4019b821381d2e14f76c2b097ddd3450205f7eb3e6972e0c266cbaecb83d9b73",
+      "ai_label": "probable-noise",
+      "reason": "Social counter changes (stars/forks).",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "wix-ai",
+      "new_hash": "51983377bda0ea2e15b17448e2d56f8d85f90e4f24c347b8c8e307560f5b0d37",
+      "ai_label": "probable-noise",
+      "reason": "App count and customer care formatting updates.",
+      "priority": 8,
       "discarded": true
     }
   ]
