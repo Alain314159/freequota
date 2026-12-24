@@ -25,7 +25,6 @@
    "tier": "medium",
    "source_url": "https://www.bugsnag.com/pricing/",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -143,7 +142,6 @@
    "tier": "medium",
    "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
    "reasons": [
-    "pending-bot-flag",
     "missing:card_required,expires,paid_from"
    ]
   },
@@ -182,20 +180,6 @@
    "confidence": 80,
    "tier": "medium",
    "source_url": "https://theproofdesk.com/tome-app-review",
-   "reasons": [
-    "pending-bot-flag",
-    "missing:card_required,expires,paid_from"
-   ]
-  },
-  {
-   "id": "umami-cloud",
-   "name": "Umami Cloud",
-   "verified_at": "2026-12-17",
-   "age_days": 7,
-   "staleness": "fresh",
-   "confidence": 80,
-   "tier": "medium",
-   "source_url": "https://umami.is/pricing",
    "reasons": [
     "pending-bot-flag",
     "missing:card_required,expires,paid_from"
@@ -328,20 +312,6 @@
    "tier": "medium",
    "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
    "reasons": [
-    "missing:card_required,paid_from"
-   ]
-  },
-  {
-   "id": "bardeen",
-   "name": "Bardeen",
-   "verified_at": "2026-12-17",
-   "age_days": 7,
-   "staleness": "fresh",
-   "confidence": 85,
-   "tier": "medium",
-   "source_url": "https://www.bardeen.ai/pricing",
-   "reasons": [
-    "pending-bot-flag",
     "missing:card_required,paid_from"
    ]
   },
@@ -538,6 +508,7 @@
    "tier": "medium",
    "source_url": "https://www.erase.bg/pricing",
    "reasons": [
+    "pending-bot-flag",
     "missing:card_required,expires"
    ]
   },
@@ -656,6 +627,32 @@
    "source_url": "https://www.harvey.ai/",
    "reasons": [
     "missing:card_required,expires,paid_from"
+   ]
+  },
+  {
+   "id": "headshotpro",
+   "name": "HeadshotPro",
+   "verified_at": "2026-12-17",
+   "age_days": 7,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://www.headshotpro.com/docs/individual/billing/credits-and-pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "healthchecks-io",
+   "name": "Healthchecks.io",
+   "verified_at": "2026-12-17",
+   "age_days": 7,
+   "staleness": "fresh",
+   "confidence": 85,
+   "tier": "medium",
+   "source_url": "https://healthchecks.io/pricing/",
+   "reasons": [
+    "missing:card_required,expires"
    ]
   }
  ]

@@ -2,8 +2,8 @@
  "generated_at": "2026-12-24",
  "method": "completeness(40)+source(30)+recency(30); see data/IMPROVEMENTS.md",
  "tiers": {
-  "high": 509,
-  "medium": 119
+  "high": 510,
+  "medium": 118
  },
  "entries": {
   "google-gemini-api": {
@@ -697,8 +697,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-18",
-   "age_days": 6
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "auth0": {
    "score": 95,
@@ -753,20 +753,19 @@
    "age_days": 7
   },
   "umami-cloud": {
-   "score": 80,
+   "score": 85,
    "tier": "medium",
    "factors": {
-    "completeness": 25,
+    "completeness": 30,
     "source": 25,
     "recency": 30
    },
    "missing_core_fields": [
     "card_required",
-    "expires",
-    "paid_from"
+    "expires"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 7
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "ably": {
    "score": 90,
@@ -1129,18 +1128,16 @@
    "age_days": 6
   },
   "maptiler": {
-   "score": 90,
+   "score": 95,
    "tier": "high",
    "factors": {
-    "completeness": 35,
+    "completeness": 40,
     "source": 25,
     "recency": 30
    },
-   "missing_core_fields": [
-    "paid_from"
-   ],
-   "verified_at": "2026-12-17",
-   "age_days": 7
+   "missing_core_fields": [],
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "openrouteservice": {
    "score": 85,
@@ -1681,8 +1678,8 @@
     "card_required",
     "expires"
    ],
-   "verified_at": "2026-12-19",
-   "age_days": 5
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "siliconflow": {
    "score": 90,
@@ -2087,18 +2084,16 @@
    "age_days": 7
   },
   "windsurf": {
-   "score": 95,
+   "score": 100,
    "tier": "high",
    "factors": {
-    "completeness": 35,
+    "completeness": 40,
     "source": 30,
     "recency": 30
    },
-   "missing_core_fields": [
-    "card_required"
-   ],
-   "verified_at": "2026-12-17",
-   "age_days": 7
+   "missing_core_fields": [],
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "github-copilot-free": {
    "score": 100,
@@ -3764,8 +3759,8 @@
     "recency": 30
    },
    "missing_core_fields": [],
-   "verified_at": "2026-12-17",
-   "age_days": 7
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "adobe-firefly": {
    "score": 95,
@@ -4355,19 +4350,18 @@
    "age_days": 7
   },
   "bardeen": {
-   "score": 85,
-   "tier": "medium",
+   "score": 90,
+   "tier": "high",
    "factors": {
-    "completeness": 30,
+    "completeness": 35,
     "source": 25,
     "recency": 30
    },
    "missing_core_fields": [
-    "card_required",
-    "paid_from"
+    "card_required"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 7
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "axiom-ai-browser": {
    "score": 95,
@@ -6499,8 +6493,8 @@
    "missing_core_fields": [
     "expires"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 7
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "openhands": {
    "score": 85,
@@ -7069,8 +7063,8 @@
    "missing_core_fields": [
     "expires"
    ],
-   "verified_at": "2026-12-17",
-   "age_days": 7
+   "verified_at": "2026-12-24",
+   "age_days": 0
   },
   "slidebean": {
    "score": 95,
