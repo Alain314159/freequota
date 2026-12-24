@@ -1,0 +1,525 @@
+[
+ {
+  "flag": {
+   "service_id": "emergent",
+   "service": "Emergent",
+   "date": "2026-12-24",
+   "source_url": "https://emergent.sh/ai-app-builder",
+   "checked_url": "https://emergent.sh/ai-app-builder",
+   "check_kind": "primary",
+   "diff_snippet": "- how a former cook built an astrology and tarot platform earning \u20ac1,000+ a month on emergent\n- 10 free monthly credits\n+ 10 free credits\n- $20 / month\n+ then renews at $20 / month\n+ $1 for 7 days\n+ trial offer\n- save $36\n+ save $32\n- 100 credits per month\n- purchase extra credits as needed\n+ 100 monthly credits\n+ unlimited apps\n+ email support\n+ plan mode\n+ ability to buy additional credits\n- priority customer support\n+ unlimited collaborators\n+ 24\u00d77 real time support\n+ one free deployment\n- mistral vs qwen: which open-weight ai offers better value?\n+ what is claude sonnet 5.6? features, specs and uses\n- claude sonnet 4.6 vs gemini 3.1 pro: which has the edge?\n+ what is claude opus 5.6? features, specs and uses\n- sol vs luna: gpt-6.2 vs gpt-6 compared (2026)\n+ 7 best claude opus 5.6 alternatives in 2026\n+ b2b case study\n+ b2b case study\n- b2b case study\n- how a truck parts salesman with no math or coding background turned tree(3) into a live color generator app\n- b2b case study\n- 1m context window\n+ e-3 agent\n- one-to-one comparisons\n+ llm's\n- one-to-one comparisons\n+ llm's\n- one-to-one comparisons\n+ alternatives and competitors\n- how to make a video ad for your app with emergent's video agent\n+ how to make a travel website and answer every trip inquiry\n- how to build a car rental website with online booking\n+ how to create an insurance website in plain language\n- how to build a law firm website with a consultation form\n+ how to build a dental website for nervous patients\n+ how a french agency founder built a regional business directory and client websites on emergent\n+ how a non-technical beauty social coach builds his websites on emergent\n- unlock all core platform features\n- build elegant web and mobile experiences\n- instant access to the most advanced models\n- one-click llm integration\n+ ability to build web and mobile apps\n+ import projects from github\n+ access to premium models\n- build web & mobile apps\n- private project hosting\n- fork tasks\n- create custom ai agents\n- high-performance computing\n- system prompt edit\n- ultra thinking\n+ access to video generation model",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 60,
+   "relevance_reasons": [
+    "limit",
+    "trial",
+    "per month",
+    "3 amount(s) changed",
+    "11 number(s) changed"
+   ],
+   "new_hash": "dadf0024ff1d9a471f095cad04ebef21f34bda25ee52fe89e9aee57610574a44"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "emergent",
+   "name": "Emergent",
+   "free_tier": "Free plan ($0/month): 10 free monthly credits, core platform features, web and mobile building; no credit card required. Deploying/publishing an app requires a paid plan",
+   "has_free_tier": true,
+   "paid_from": "Standard $20/month",
+   "card_required": false,
+   "expires": null,
+   "notes": "Standard includes 100 credits/month; Pro is $200/month with 750 credits. Note: some help-center summaries describe the 10 free credits as first-day only, while the official pricing section says monthly.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://emergent.sh/ai-app-builder",
+   "url": "https://emergent.sh/ai-app-builder"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "ollama-cloud",
+   "service": "Ollama Cloud",
+   "date": "2026-12-24",
+   "source_url": "https://ollama.com/pricing",
+   "checked_url": "https://ollama.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ $0.19\n+ $0.025\n+ $0.63\n+ nemotron-3.5-super",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 40,
+   "relevance_reasons": [
+    "no baseline excerpt to diff"
+   ],
+   "new_hash": "a0e81e2854290ff19513f93c62905b0c99b9e041fe957a10203d71ccf58f0f9c"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "ollama-cloud",
+   "name": "Ollama Cloud",
+   "free_tier": "No free tier for cloud models \u2014 $0 subscription but every cloud request paid per token from purchased credits",
+   "has_free_tier": false,
+   "paid_from": "pay-as-you-go per token, no included credits",
+   "card_required": null,
+   "expires": null,
+   "notes": "Local models free on own hardware, not cloud. Earlier starter-credit free plan no longer listed.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://ollama.com/pricing",
+   "url": "https://ollama.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "speechify",
+   "service": "Speechify",
+   "date": "2026-12-24",
+   "source_url": "https://speechify.com/pricing",
+   "checked_url": "https://speechify.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 {\"@type\": \"answer\", \"text\": \"<p class=\\\"mb-5\\\">premium is $29 a month, or $139 a year when you pay annually. that works out to a little under $12 a month, about 60% less than paying monthly.</p>\"}, \"name\": \"how much does \u2026\n+ \u2026 {\"@type\": \"answer\", \"text\": \"<p class=\\\"mb-5\\\">speechify premium costs about $11.58 a month, billed yearly at $139. that\u2019s about 60% less than paying month to month. you see the monthly price at checkout.</p>\"}, \"name\": \"how much does \u2026\n- premium is $29 a month, or $139 a year when you pay annually. that works out to a little under $12 a month, about 60% less than paying monthly.\n+ speechify premium costs about $11.58 a month, billed yearly at $139. that\u2019s about 60% less than paying month to month. you see the monthly price at checkout.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 30,
+   "relevance_reasons": [
+    "price",
+    "3 amount(s) changed"
+   ],
+   "new_hash": "a622c78169e94045b8f4b866923092d239c075ac2052444da7bd8e591123eb63"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "speechify",
+   "name": "Speechify",
+   "free_tier": "Free reader: 10 basic (robotic) voices, speeds up to 1.5x; Studio Free: 600 credits, no downloads/commercial use; API Free: 500,000 characters/month",
+   "has_free_tier": true,
+   "paid_from": "$139/year",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Premium reader is $29/month billed monthly. API paid plans from $10/month; Simba 3.5 free allowance drops to 250K characters.",
+   "free_models": "Basic reader voices; Simba 3.5 via free API allowance",
+   "paid_models": "Premium reader voices; Studio voices",
+   "verified_at": "2026-12-17",
+   "source_url": "https://speechify.com/pricing",
+   "url": "https://speechify.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "opencode",
+   "service": "OpenCode",
+   "date": "2026-12-24",
+   "source_url": "https://opencode.ai/docs/console/models",
+   "checked_url": "https://opencode.ai/docs/console/models",
+   "check_kind": "primary",
+   "diff_snippet": "- hy4 flash free\n+ hy4.1 flash free\n- subq savant 1.4 free\n- subq-savant-1.4-free\n- hy4 flash free\n+ hy4.1 flash free\n- free\n- subq savant 1.4 free\n- hy4 flash free is free on opencode for a limited time. its provider follows a zero-retention policy and does not use your data for model training.\n+ hy4.1 flash free is free on opencode for a limited time. its provider follows a zero-retention policy and does not use your data for model training.\n- subq savant 1.4 free is free on opencode for a limited time, with its own daily request limit. its provider does not use your data for model training.\n- subq savant 1.4 free: not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.\n- https://opencode.ai/inference/openai/v1/chat/completions\n- gemini 3.8 flash, gemini 3.7 flash, and gemini 3.6 flash: the 50% discount applies through .\n+ gemini 3.8 flash, gemini 3.7 flash, and gemini 3.6 flash: the 50% discount applies through december 31, 2026.\n- jev 1.16: the 50% discount applies through .\n+ jev 1.16: the 50% discount applies through december 31, 2026.\n- @ai-sdk/openai-compatible",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 17,
+   "relevance_reasons": [
+    "requests",
+    "5 number(s) changed"
+   ],
+   "new_hash": "10b5a357e609349b5e88791b939150e471f528e7914a618cf2eb3c2a6f8a7214"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "opencode",
+   "name": "OpenCode",
+   "free_tier": "100% free to use with a set of free models and no account needed; the free model roster rotates and no official quota is published",
+   "has_free_tier": true,
+   "paid_from": "OpenCode Go $10/month",
+   "card_required": false,
+   "expires": null,
+   "notes": "Free models require the OpenCode client. Go Plus is $40/month; Console pay-as-you-go credits also exist.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://opencode.ai/docs/console/models",
+   "url": "https://opencode.ai"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "imagekit",
+   "service": "ImageKit",
+   "date": "2026-12-24",
+   "source_url": "https://imagekit.io/plans/",
+   "checked_url": "https://imagekit.io/plans/",
+   "check_kind": "primary",
+   "diff_snippet": "- users\n+ 2 users\n- users\n+ 3 users\n- users\n+ 5 users\n- users\n+ 2 users\n- users\n+ 3 users\n- users\n+ 5 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "d0c56609793a9e2fccbf7615cdc6fc46d92a8c7739157bcad1a130a9986ed989"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "imagekit",
+   "name": "ImageKit",
+   "free_tier": "Forever Free: 20 GB bandwidth/month, 3 GB DAM storage (fixed), 2 users, 500 video processing units/month, 650 extension units/month, 500 purge requests/month",
+   "has_free_tier": true,
+   "paid_from": "$9/month (Lite)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Card requirement not stated on the official plans page. Monthly limits are hard caps on Free; no custom domain.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://imagekit.io/plans/",
+   "url": "https://imagekit.io/plans/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "openrouter-free",
+   "service": "OpenRouter (free models)",
+   "date": "2026-12-24",
+   "source_url": "https://openrouter.ai/collections/free-models",
+   "checked_url": "https://openrouter.ai/collections/free-models",
+   "check_kind": "primary",
+   "diff_snippet": "+ openrouter universe 2026 : your year in tokens.\n- \u2026 top models are nemotron 3 ultra (free), nemotron 3.5 super vl (free), and decider v1.3 \u2026\n+ \u2026 top models are nemotron 3.5 super vl (free), nemotron 3 ultra (free), and decider v1.3 \u2026\n- \u2026 \"itemlistelement\": [{\"@type\": \"listitem\", \"item\": \"https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free\", \"name\": \"nvidia: nemotron 3 ultra (free)\", \"position\": 1}, {\"@type\": \"listitem\", \"item\": \"https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free\", \"name\": \"nvidia: nemotron 3.5 super vl (free)\", \"position\": 2}, {\"@type\": \u2026\n+ \u2026 \"itemlistelement\": [{\"@type\": \"listitem\", \"item\": \"https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free\", \"name\": \"nvidia: nemotron 3.5 super vl (free)\", \"position\": 1}, {\"@type\": \"listitem\", \"item\": \"https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free\", \"name\": \"nvidia: nemotron 3 ultra (free)\", \"position\": 2}, {\"@type\": \u2026\n- \u2026 top models are nemotron 3 ultra (free), nemotron 3.5 super vl (free), and decider v1.3 \u2026\n+ \u2026 top models are nemotron 3.5 super vl (free), nemotron 3 ultra (free), and decider v1.3 \u2026\n+ nvidia: nemotron 3.5 super vl (free) nemotron 3.5 super vl (free)\n+ 4.37t tokens\n+ nvidia nemotron 3.5 super vl is \u2026 \u2026 \u2026 from nvidia, with 12b active parameters out of 120b total. it takes \u2026 \u2026 \u2026 mamba-transformer architecture with multi-token prediction and supports a 1m-token context. typical uses include document intelligence, web \u2026 \u2026 \u2026 or given a token budget.\n+ $0 /m input tokens $0 /m output tokens\n- 3.81t tokens\n+ 2.1t tokens\n- nvidia: nemotron 3.5 super vl (free) nemotron 3.5 super vl (free)\n- 3.43t tokens\n- nvidia nemotron 3.5 super vl is \u2026 \u2026 \u2026 from nvidia, with 12b active parameters out of 120b total. it takes \u2026 \u2026 \u2026 mamba-transformer architecture with multi-token prediction and supports a 1m-token context. typical uses include document intelligence, web \u2026 \u2026 \u2026 or given a token budget.\n- $0 /m input tokens $0 /m output tokens\n- 1.19t tokens\n+ 1.29t tokens\n- 722b tokens\n+ 674b tokens\n- 483b tokens\n+ 597b tokens\n- 393b tokens\n+ 460b tokens\n- 230b tokens\n+ 233b tokens\n- scaledown: toolcall fast (free) toolcall fast (free)\n- 78b tokens\n- \u2026 input capped at 100k tokens so it responds \u2026\n+ langchain: raven-1 (free) raven-1 (free)\n+ 171b tokens\n+ raven-1 is langchain's trajectory \u2026 \u2026 \u2026 multiple-choice (up to 16 options), and scored (up to 10 levels) questions about \u2026\n+ $0 /m input tokens $0 /m output tokens\n+ z.ai: glm 5.3 (free) glm 5.3 (free)\n+ 154b tokens\n+ glm-5.3 is a large-scale \u2026 \u2026 \u2026 agent tasks. it supports text input and output with a 1m-token context window, and improves on glm-5.2 in coding and \u2026 \u2026 \u2026 between performance and token efficiency. reasoning is \u2026 \u2026 \u2026 high , and max are supported; max is the default.\n- 70.9b tokens\n+ 137b tokens\n- z.ai: glm 5.3 (free) glm 5.3 (free)\n- 69.1b tokens\n- glm-5.3 is a large-scale \u2026 \u2026 \u2026 agent tasks. it supports text input and output with a 1m-token context window, and improves on glm-5.2 in coding and \u2026 \u2026 \u2026 between performance and token efficiency. reasoning is \u2026 \u2026 \u2026 high , and max are supported; max is the default.\n- $0 /m input tokens $0 /m output tokens\n- 65.6b tokens\n+ 89.3b tokens\n- langchain: raven-1 (free) raven-1 (free)\n- 23b tokens\n- raven-1 is langchain's trajectory \u2026 \u2026 \u2026 multiple-choice (up to 16 options), and scored (up to 10 levels) questions about \u2026\n+ particle ai: particle-1 (free) particle-1 (free)\n+ 63.3b tokens\n+ particle-1 is a token-efficient agentic coding model \u2026 \u2026 \u2026 post-trained on deepseek v4.1 flash. it is \u2026 \u2026 \u2026 reasoning and tool-call tokens while keeping accuracy \u2026\n+ $0 /m input tokens $0 /m output tokens\n+ perplexity: decider flash v1.3 (free) decider flash v1.3 (free)\n+ 19.2b tokens\n+ decider flash v1.3 is a decision \u2026 \u2026 \u2026 sibling of decider v1.3 with the same \u2026 \u2026 \u2026 in a single request: the probability of \u2026 \u2026 \u2026 , up to 255 options), or a \u2026\n- 12.9b tokens\n+ 8.2b tokens\n- 11.8b tokens\n+ 1.04b tokens\n- 2.01b tokens\n- 1.13b tokens\n+ 691m tokens\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "35 number(s) changed"
+   ],
+   "new_hash": "3bc280ab097f040014337922c39d3a33b67db97fb715a2b8f8e83c409fa295a1"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "openrouter-free",
+   "name": "OpenRouter (free models)",
+   "free_tier": ":free models: 20 requests/min and 50 requests/day (failed attempts count toward daily cap); 1,000 requests/day after buying $10 of credits in total (higher cap starts at $9 to absorb top-up fees)",
+   "has_free_tier": true,
+   "paid_from": "Pay-as-you-go credits at provider list price + 5.5% fee on credit purchases, no minimum spend",
+   "card_required": false,
+   "expires": "daily reset",
+   "notes": "Daily counter resets at UTC midnight and failed attempts count. Free model lineup changes frequently.",
+   "free_models": "openrouter/free router; google/gemma-4-31b-it:free; nvidia/nemotron-3-ultra-550b-a55b:free; Rotating :free variants (list changes often)",
+   "paid_models": "400+ routed models from OpenAI, Anthropic, Google, Meta, DeepSeek, Qwen and others",
+   "verified_at": "2026-12-18",
+   "source_url": "https://openrouter.ai/collections/free-models",
+   "url": "https://openrouter.ai/collections/free-models"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "vistacreate",
+   "service": "VistaCreate",
+   "date": "2026-12-24",
+   "source_url": "https://create.vista.com/plans/",
+   "checked_url": "https://create.vista.com/plans/",
+   "check_kind": "primary",
+   "diff_snippet": "- usd /mo\n+ gbp /mo\n- pro annual subscription is free for 14 days, then $120 usd per year, billed upfront. renews automatically each year until canceled. cancel anytime in account settings or by contacting support.\n+ pro annual subscription is free for 14 days, then \u00a3120 gbp per year, billed upfront. renews automatically each year until canceled. cancel anytime in account settings or by contacting support.\n- usd /mo\n+ gbp /mo\n- usd /mo\n+ gbp /mo",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "1 amount(s) changed",
+    "1 number(s) changed"
+   ],
+   "new_hash": "66ff712d7013fe5cde405cb6f20d2d9654765d1e0759bccae706c9a074d239da"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "vistacreate",
+   "name": "VistaCreate",
+   "free_tier": "Free Starter with no time limit: 1 seat, 100K+ templates, 1M+ photos/videos/vectors, 1 brand kit, 10 GB project storage",
+   "has_free_tier": true,
+   "paid_from": "$10/month billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Pro is $13/month billed monthly, covers up to 10 seats and is where AI-powered tools, background removal and HD downloads sit; 14-day Pro trial needs payment details.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://create.vista.com/plans/",
+   "url": "https://create.vista.com/plans/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "mem",
+   "service": "Mem",
+   "date": "2026-12-24",
+   "source_url": "https://get.mem.ai/pricing",
+   "checked_url": "https://get.mem.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- notes become read-only on . you can still read and export them until mem shuts down on .\n+ notes become read-only on december 18, 2026. you can still read and export them until mem shuts down on january 15, 2027.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "1f136a7fc78763d61d84c5107a416c7f4ac96624e7b56cfc36dff03b09220868"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "mem",
+   "name": "Mem",
+   "free_tier": "No free tier for new users: Mem is winding down, no new paid subscriptions, notes read-only from 2026-12-18 and shutdown 2027-01-15",
+   "has_free_tier": false,
+   "paid_from": null,
+   "card_required": null,
+   "expires": "shuts down 2027-01-15",
+   "notes": "Existing users can read/export notes until shutdown.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://get.mem.ai/pricing",
+   "url": "https://get.mem.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "venngage",
+   "service": "Venngage",
+   "date": "2026-12-24",
+   "source_url": "https://venngage.com/pricing",
+   "checked_url": "https://venngage.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- minimum members\n+ minimum 10 members\n+ with 3+ members\n+ with 3+ members\n+ with 3+ members\n+ team onboarding\n- team onboarding\n- with members",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "cc74c36fbba5142e23f1a3eaa4cd2f3bac86b075e04aa297b61030793fab0619"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "venngage",
+   "name": "Venngage",
+   "free_tier": "Free: 5 designs, 80 daily AI credits (up to 2,400/month), 6 image uploads, public link sharing only, no downloads",
+   "has_free_tier": true,
+   "paid_from": "$10/month billed yearly",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Premium is $19/month billed monthly (unlimited designs, PNG export, 160 daily AI credits); brand kits and PDF/PowerPoint export are on Business ($24/user/month billed yearly). Card requirement not stated on official pricing page.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://venngage.com/pricing",
+   "url": "https://venngage.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "beehiiv",
+   "service": "beehiiv",
+   "date": "2026-12-24",
+   "source_url": "https://www.beehiiv.com/blog/beehiiv-pricing-2026",
+   "checked_url": "https://www.beehiiv.com/blog/beehiiv-pricing-2026",
+   "check_kind": "primary",
+   "diff_snippet": "- first, if you\u2019re already a customer, nothing changes until your first renewal on or after . if you're on an annual plan, you keep your current price until your term renews.\n+ first, if you\u2019re already a customer, nothing changes until your first renewal on or after november 1, 2026. if you're on an annual plan, you keep your current price until your term renews.\n- new pricing takes effect for new beehiiv customers starting . if you're an existing customer, nothing changes until your first renewal on or after .\n+ new pricing takes effect for new beehiiv customers starting october 1, 2026 . if you're an existing customer, nothing changes until your first renewal on or after november 1, 2026 .\n- like every other change in this update, your new tier won't be billed until your first renewal on or after , and you can of course remove subscribers to reduce your subscriber tier. learn more about managing your subscribers here .\n+ like every other change in this update, your new tier won't be billed until your first renewal on or after november 1, 2026, and you can of course remove subscribers to reduce your subscriber tier. learn more about managing your subscribers here .",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "6d29c00fd3ba719da8ac2ddf63472807a323395b852ce86dcf3f29de0e750bec"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "beehiiv",
+   "name": "beehiiv",
+   "free_tier": "Free (formerly Launch): up to 2,500 subscribers, unlimited sends, website and podcast included, 1 publication/seat",
+   "has_free_tier": true,
+   "paid_from": "$59/month Lite at up to 1,000 subscribers ($49/month billed annually)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Plans renamed Oct 2026: Launch->Free, Scale->Lite, Max->Pro. Lite entry price corroborated by multiple Dec 2026 reads of the official pricing page; price scales with subscribers. Paid subscriptions/ad network/automations start on Lite. Card requirement for Free not stated on official pages read.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.beehiiv.com/blog/beehiiv-pricing-2026",
+   "url": "https://www.beehiiv.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "cloudflare-workers",
+   "service": "Cloudflare Workers",
+   "date": "2026-12-24",
+   "source_url": "https://developers.cloudflare.com/workers/platform/pricing",
+   "checked_url": "https://developers.cloudflare.com/workers/platform/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- this pricing applies starting . existing enterprise customers retain their contract terms until renewal. refer to existing customers for details.\n+ this pricing applies starting december 1, 2026. existing enterprise customers retain their contract terms until renewal. refer to existing customers for details.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "18d69bfe6e8af92fc3c2e59581fb8a5528a4fc208e91c64aff5504ba3582807b"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "cloudflare-workers",
+   "name": "Cloudflare Workers",
+   "free_tier": "100,000 requests/day, 10 ms CPU time per invocation, 128 MB memory, 50 subrequests/request, up to 100 Workers; static asset requests free and unlimited; Vectorize free: 30M queried vector dimensions/month, 5M stored, 100 indexes",
+   "has_free_tier": true,
+   "paid_from": "$5/month",
+   "card_required": false,
+   "expires": "daily reset",
+   "notes": "Daily cap resets at 00:00 UTC and is shared with Pages Functions. Card requirement not stated on the pricing page checked.",
+   "verified_at": "2026-12-23",
+   "source_url": "https://developers.cloudflare.com/workers/platform/pricing",
+   "url": "https://developers.cloudflare.com/workers/platform/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "ifttt-ai",
+   "service": "IFTTT",
+   "date": "2026-12-24",
+   "source_url": "https://ifttt.ai/plans",
+   "checked_url": "https://ifttt.ai/plans",
+   "check_kind": "primary",
+   "diff_snippet": "- downloads\n+ 10m+ downloads",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "d634231758bd8a028b3ddbfd1d1d253d17c0b82d916a37b454fb1de712ee6181"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "ifttt-ai",
+   "name": "IFTTT",
+   "free_tier": "Free: unlimited Applets, all services/features including AI steps and MCP, 1,000 credits/month, hourly polling",
+   "has_free_tier": true,
+   "paid_from": "$4.99/mo (Starter, 5,000 credits/mo)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Oct 2026 change: Applet caps removed on all plans, replaced by monthly credits; Starter was $2.99 in Nov listings.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://ifttt.ai/plans",
+   "url": "https://ifttt.ai/plans"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "mindstudio",
+   "service": "MindStudio",
+   "date": "2026-12-24",
+   "source_url": "https://mindstudio.ai/pricing",
+   "checked_url": "https://mindstudio.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- project\n+ 1 project",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "64460b5d6d6a81b120b6376bc0756e84d95a9d3f728987c946000328d9c37831"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "mindstudio",
+   "name": "MindStudio",
+   "free_tier": "Free $0/mo plus AI usage: 1 agent, 1,000 runs/month, 200+ models via service router with no API keys required, or bring your own keys",
+   "has_free_tier": true,
+   "paid_from": "$20/mo ($16/mo billed yearly) for Individual, plus AI usage at provider rates",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Model usage bills on top of every plan including Free, so Free is not fully $0 in practice. Pricing page now leads with Remy ($99/mo after trial) and lists this builder as Legacy MindStudio.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://mindstudio.ai/pricing",
+   "url": "https://mindstudio.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "rime",
+   "service": "Rime",
+   "date": "2026-12-24",
+   "source_url": "https://www.rime.ai/pricing",
+   "checked_url": "https://www.rime.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- yes. rime stt is free on every plan through . from november 20 it is $0.002 per minute on flex and $0.0016 on scale, metered by audio duration. concurrency limits still apply during the free period.\n+ yes. rime stt is free on every plan through november 19, 2026. from november 20 it is $0.002 per minute on flex and $0.0016 on scale, metered by audio duration. concurrency limits still apply during the free period.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "ec17fc2a398f36aa853f160d47a4e0b490f442ddfa49cf607172ec6605da603e"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "rime",
+   "name": "Rime",
+   "free_tier": "Free: $50 of usage every month across Prism, Mist v3, Coda v2 and Rime STT, no card required",
+   "has_free_tier": true,
+   "paid_from": "Pay as you go from $0.002/min (STT); TTS from $0.030/min",
+   "card_required": false,
+   "expires": "Free usage renews monthly; does not roll over",
+   "notes": "Flex is pay-as-you-go with no monthly fee: Mist v3 $0.030/min, Coda v2 $0.050/min, Prism $0.080/min, Rime STT $0.002/min (STT was free until 2026-11-19). Scale is $100/mo prepaid credit at 20% off rates.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.rime.ai/pricing",
+   "url": "https://www.rime.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "uptimerobot",
+   "service": "UptimeRobot",
+   "date": "2026-12-24",
+   "source_url": "https://uptimerobot.com/pricing/",
+   "checked_url": "https://uptimerobot.com/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- reviews on\n+ 284+ reviews on",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "a3bc689e609062f6594c143a7390e8599081c9549b5aecd63fcbe3f5bbee0fee"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "uptimerobot",
+   "name": "UptimeRobot",
+   "free_tier": "50 monitors, 5-minute monitoring interval, basic status pages, 5 integrations",
+   "has_free_tier": true,
+   "paid_from": "$144/year (Solo)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Official pricing says No credit card required; official comparison pages call it a lifetime free plan. No login/notify seats on Free.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://uptimerobot.com/pricing/",
+   "url": "https://uptimerobot.com/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "hyperbolic",
+   "service": "Hyperbolic",
+   "date": "2026-12-24",
+   "source_url": "https://www.hyperbolic.ai/docs/faq/account-billing",
+   "checked_url": "https://www.hyperbolic.ai/docs/faq/account-billing",
+   "check_kind": "primary",
+   "diff_snippet": "- {\"@context\": \"https://schema.org\", \"@graph\": [{\"@id\": \"https://hyperbolic.ai/#organization\", \"@type\": \"organization\", \"name\": \"hyperbolic labs\", \"url\": \"https://hyperbolic.ai\"}, {\"@id\": \"https://hyperbolic.ai/docs#websi\u2026i/docs\"}, {\"@id\": \"https://hyperbolic.ai/docs/faq/account-billing#webpage\", \"@type\": \"webpage\", \"breadcrumb\": {\"@id\": \"https://hyperbolic.ai/docs/faq/account-billing#breadcrumb\"}, \"description\": \"answers about signing \u2026\n+ {\"@context\": \"https://schema.org\", \"@graph\": [{\"@id\": \"https://www.hyperbolic.ai/#organization\", \"@type\": \"organization\", \"name\": \"hyperbolic labs\", \"url\": \"https://www.hyperbolic.ai\"}, {\"@id\": \"https://www.hyperbolic.a\u2026, {\"@id\": \"https://www.hyperbolic.ai/docs/faq/account-billing#webpage\", \"@type\": \"webpage\", \"breadcrumb\": {\"@id\": \"https://www.hyperbolic.ai/docs/faq/account-billing#breadcrumb\"}, \"description\": \"answers about signing \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "371a8ad96868b78e1fe779f71b8ac894a6375ac86cc1f485a269611a4e5b406f"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "hyperbolic",
+   "name": "Hyperbolic",
+   "free_tier": "No free tier; $1 credit for phone verification, spendable only once balance reaches $5",
+   "has_free_tier": false,
+   "paid_from": "pay-as-you-go, $5 minimum deposit by card",
+   "card_required": true,
+   "expires": null,
+   "notes": "Phone verification adds $1 credit but $5 minimum balance required to use Inference.",
+   "free_models": "None (no free tier)",
+   "paid_models": "DeepSeek V4 Flash 0731 / V4.1 Flash; GLM 5.3 / 5.3 Flash; Kimi K3; MiniMax M3; MiMo-V2.6-Flash; Nemotron 3 Ultra; Step 5 Preview",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.hyperbolic.ai/docs/faq/account-billing",
+   "url": "https://www.hyperbolic.ai/docs/faq/account-billing"
+  }
+ }
+]

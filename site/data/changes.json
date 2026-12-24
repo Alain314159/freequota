@@ -1,529 +1,592 @@
 [
-  {
-    "date": "2026-12-19",
-    "service": "Poe",
-    "service_id": "poe-app",
-    "summary": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
-    "source_url": "https://poe.com/subscription_plans"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Vizard",
-    "service_id": "vizard",
-    "summary": "Watermark applies to Agent, not Clipping, on Free.",
-    "source_url": "https://vizard.ai/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Framer",
-    "service_id": "framer",
-    "summary": "500 AI credits are monthly (not one-time/unstated); free bandwidth is 5 GB. Wording already in old excerpt, entry had not caught up.",
-    "source_url": "https://www.framer.com/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Fly.io",
-    "service_id": "fly-io",
-    "summary": "Removed the discontinued one-time $30 Sprites credit from free_tier and notes; rest of Free plan verified unchanged on official page.",
-    "source_url": "https://docs.fly.io/about/free-plan"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "AI/ML API (AIMLAPI)",
-    "service_id": "aiml-api",
-    "summary": "Set expires to 12-month inactivity expiry and correct notes.",
-    "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Kiro (AWS)",
-    "service_id": "kiro",
-    "summary": "Add Claude Haiku 4.5 to free tier/models.",
-    "source_url": "https://kiro.dev/pricing/"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Kittl",
-    "service_id": "kittl",
-    "summary": "Update paid_from only; consider updating notes price history when applying.",
-    "source_url": "https://www.kittl.com/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Fliki",
-    "service_id": "fliki",
-    "summary": "Update free_tier minutes only; paid_from unchanged.",
-    "source_url": "https://fliki.ai/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Hostinger AI Builder",
-    "service_id": "hostinger-ai-builder",
-    "summary": "paid_from $1.99/month -> $2.99/month (48-month term, renews $10.99/month); verified live 2026-12-19. Free/trial 250 credits unchanged.",
-    "source_url": "https://www.hostinger.com/horizons-ai"
-  },
-  {
-    "date": "2026-12-18",
-    "service": "Redfin",
-    "service_id": "redfin",
-    "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
-    "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
-  },
-  {
-    "date": "2026-12-18",
-    "service": "Tencent Cloud TokenHub (Hunyuan)",
-    "service_id": "tencent-tokenhub-hunyuan",
-    "summary": "New-user free package verified on official doc (1M tokens per language model, claimable until 2026-12-31, valid 1 year); unverified USD balance-freeze claim removed.",
-    "source_url": "https://cloud.tencent.com/document/product/1823/130053"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Framer",
-    "service_id": "framer",
-    "summary": "Resolve 500-credit period ambiguity and add verified Free limits; paid_from unchanged (not in fetched FAQ).",
-    "source_url": "https://www.framer.com/pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Cerebras Inference",
-    "service_id": "cerebras",
-    "summary": "Add verified payment method requirement and 30-day credit expiry.",
-    "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Northflank",
-    "service_id": "northflank",
-    "summary": "Add payment-method requirement; fill paid_from.",
-    "source_url": "https://northflank.com/pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Hyperbolic",
-    "service_id": "hyperbolic",
-    "summary": "Note $1 phone-verification credit and $5 minimum.",
-    "source_url": "https://www.hyperbolic.ai/docs/faq/account-billing"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "AI21",
-    "service_id": "ai21",
-    "summary": "Add 3-month expiry.",
-    "source_url": "https://docs.ai21.com/docs/usage-cost"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Inception Labs Mercury",
-    "service_id": "inception-labs-mercury",
-    "summary": "Add wind-down deadline 2026-12-28 to free-tier text.",
-    "source_url": "https://docs.inceptionlabs.ai/get-started"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Playground AI",
-    "service_id": "playground-ai",
-    "summary": "Free plan now explicitly includes a commercial license (not in current entry); entry paid clarified as $12/mo billed yearly vs $15 monthly. Free limits unchanged.",
-    "source_url": "https://Playground.com/blog/best-ai-design-tools-print-on-demand"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Cline",
-    "service_id": "cline",
-    "summary": "Cline joining Replit: new account sign-ups closed, free-model access now existing-accounts-only and time-limited to Jan 15, 2027; ClinePass no longer purchasable by new users.",
-    "source_url": "https://docs.cline.bot/getting-started/free-models"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "OpenRouter (free models)",
-    "service_id": "openrouter-free",
-    "summary": "Add $9 effective threshold and failed attempts counting toward daily cap.",
-    "source_url": "https://openrouter.ai/collections/free-models"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Bing Image Creator",
-    "service_id": "bing-image-creator",
-    "summary": "Fast-mode free creations cut from 15/day to 10; standard mode now stated unlimited (200 prompts/24h cap no longer shown on official page).",
-    "source_url": "https://www.bing.com/create"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Fly.io",
-    "service_id": "fly-io",
-    "summary": "Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance.",
-    "source_url": "https://docs.fly.io/about/free-plan"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Cerebras Inference",
-    "service_id": "cerebras",
-    "summary": "Cerebras Free Trial rate-limit table now also lists inkling-2-small (15 RPM, 1M tokens/day) and much higher qwen-3.8-27b trial limits (300 RPM, no daily token cap), alongside gpt-oss-120b.",
-    "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Apify",
-    "service_id": "apify",
-    "summary": "Apify: Free plan confirmed to require no credit card ($5 of usage/month, renews monthly, unchanged).",
-    "source_url": "https://apify.com/pricing"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Lovable",
-    "service_id": "lovable",
-    "summary": "Lovable Free also includes 1 connector credit/month, 10 simulator credits/week and a daily chat allowance; Pro now verified from $25/month billed monthly or $21/month billed yearly.",
-    "source_url": "https://docs.lovable.dev/introduction/subscription-plans"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Browserbase",
-    "service_id": "browserbase",
-    "summary": "Browserbase Free limits expanded (15-minute sessions, 1,000 Search/Fetch calls monthly) and Developer plan added at $20 with 100 browser hours/month.",
-    "source_url": "https://docs.browserbase.com/account/billing/plans"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "E2B",
-    "service_id": "e2b",
-    "summary": "E2B Pro pricing added: $150/month base price plus usage-based compute, with Hobby still $0 and a one-time $100 credit.",
-    "source_url": "https://docs.e2b.dev/billing"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Portkey",
-    "service_id": "portkey",
-    "summary": "Portkey paid pricing clarified: Pro is $49/month for 100K requests/month, while Dev remains free at 10K requests/month with 3-day retention.",
-    "source_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison"
-  },
-  {
-    "date": "2026-12-17",
-    "service": "Klaviyo",
-    "service_id": "klaviyo",
-    "summary": "Klaviyo's free plan now lists $10/month of Composer usage (previously $5-$10 depending on the page) alongside 250 active profiles and 500 emails/month, and adds starter allowances the directory did not record: Reviews for 50 orders/month, Customer Agent for 10 resolutions/month and Helpdesk for 10 tickets/month.",
-    "source_url": "https://www.klaviyo.com/pricing"
-  },
-  {
-    "date": "2026-12-18",
-    "service": "Mem",
-    "summary": "Going read-only; shutting down 2027-01-15.",
-    "source_url": "https://get.mem.ai/"
-  },
-  {
-    "date": "2026-10-31",
-    "service": "Visily",
-    "summary": "Shut down.",
-    "source_url": "https://www.visily.ai/"
-  },
-  {
-    "date": "2026-09-30",
-    "service": "Youper",
-    "summary": "Shut down.",
-    "source_url": "https://www.youper.ai/"
-  },
-  {
-    "date": "2026-09-01",
-    "service": "Relay.app",
-    "summary": "Shut down.",
-    "source_url": "https://www.relay.app/"
-  },
-  {
-    "date": "2026-07-01",
-    "service": "Gumloop",
-    "summary": "Free 5,000 credits/month removed.",
-    "source_url": "https://www.gumloop.com/pricing"
-  },
-  {
-    "date": "2026-12-28",
-    "service": "Inception Mercury API",
-    "summary": "API shutting down after 2026-12-28.",
-    "source_url": "https://www.inceptionlabs.ai/"
-  },
-  {
-    "date": "2026-12-22",
-    "service": "Chroma Cloud",
-    "summary": "Cloud service closing; reads until 2026-12-22.",
-    "source_url": "https://www.trychroma.com/pricing"
-  },
-  {
-    "date": "2026-11-23",
-    "service": "StepFun",
-    "summary": "Free offer ended.",
-    "source_url": "https://platform.stepfun.com/"
-  },
-  {
-    "date": "2026-08-04",
-    "service": "You.com",
-    "summary": "Free chat removed.",
-    "source_url": "https://you.com/pricing"
-  },
-  {
-    "date": "2026-12-10",
-    "service": "Stability AI",
-    "summary": "Image APIs retired.",
-    "source_url": "https://platform.stability.ai/pricing"
-  },
-  {
-    "date": "2026-12-01",
-    "service": "Remove.bg",
-    "summary": "Standalone service closed.",
-    "source_url": "https://www.remove.bg/pricing"
-  },
-  {
-    "date": "2026-11-26",
-    "service": "Ideogram",
-    "summary": "Zero free credits for new accounts.",
-    "source_url": "https://ideogram.ai/manage-api"
-  },
-  {
-    "date": "2026-11-16",
-    "service": "Lemon Squeezy",
-    "summary": "Closed to new stores; processing ends 2027-03-31.",
-    "source_url": "https://www.lemonsqueezy.com/pricing"
-  },
-  {
-    "date": "2026-09-01",
-    "service": "CockroachDB",
-    "summary": "Free Cloud tier ended for new organizations.",
-    "source_url": "https://www.cockroachlabs.com/pricing/"
-  },
-  {
-    "date": "2026-07-01",
-    "service": "Strapi Cloud",
-    "summary": "Free plan sunset; signups stopped, projects deleted 2026-09-01.",
-    "source_url": "https://strapi.io/pricing-cloud"
-  },
-  {
-    "date": "2026-02-01",
-    "service": "Koyeb",
-    "summary": "Free Starter plan closed to new users.",
-    "source_url": "https://www.koyeb.com/pricing"
-  },
-  {
-    "date": "2026-12-14",
-    "service": "Groq",
-    "summary": "Free tier cut: main chat models 1,000 → 100 requests/day (30 → 10 RPM).",
-    "source_url": "https://console.groq.com/docs/rate-limits"
-  },
-  {
-    "date": "2026-11-01",
-    "service": "Mistral",
-    "summary": "Free Experiment API tier removed; Free mode no longer includes API usage.",
-    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
-  },
-  {
-    "date": "2026-11-01",
-    "service": "Hugging Face",
-    "summary": "Free monthly inference credit removed; free accounts now get none.",
-    "source_url": "https://huggingface.co/docs/inference-providers/pricing"
-  },
-  {
-    "date": "2026-08-01",
-    "service": "Algolia",
-    "summary": "Free plan included records cut 1,000,000 → 50,000.",
-    "source_url": "https://www.algolia.com/pricing/free-plan"
-  },
-  {
-    "date": "2026-07-30",
-    "service": "GitHub Models",
-    "summary": "Fully retired: playground, catalog and inference API shut down.",
-    "source_url": "https://docs.github.com/en/github-models"
-  },
-  {
-    "date": "2026-04-14",
-    "service": "Netlify",
-    "summary": "Bandwidth/compute credit rates doubled, halving what 300 free credits buy.",
-    "source_url": "https://www.netlify.com/changelog/tag/billing/"
-  },
-  {
-    "date": "2026-02-03",
-    "service": "Firebase",
-    "summary": "Cloud Storage removed from the free Spark plan; Blaze required.",
-    "source_url": "https://firebase.google.com/pricing"
-  },
-  {
-    "date": "2026-02-01",
-    "service": "Brave Search API",
-    "summary": "Free 2,000 queries/month plan removed; replaced by $5/month credit, card required.",
-    "source_url": "https://api-dashboard.search.brave.com/documentation/pricing"
-  },
-  {
-    "date": "2026-02-05",
-    "service": "Clerk",
-    "summary": "Free tier raised: 10,000 → 50,000 monthly retained users.",
-    "source_url": "https://clerk.com/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Writesonic",
-    "summary": "Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged.",
-    "source_url": "https://writesonic.com/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Twelve Data",
-    "summary": "Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated.",
-    "source_url": "https://twelvedata.com/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Brilliant",
-    "summary": "Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff.",
-    "source_url": "https://brilliant.org/subscribe/"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Hostinger AI Builder",
-    "summary": "Free trial credits rose from 250 (entry) to 500; paid price unchanged.",
-    "source_url": "https://www.hostinger.com/horizons-ai"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Inworld AI",
-    "summary": "Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page.",
-    "source_url": "https://inworld.ai/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "Lindy",
-    "summary": "Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo.",
-    "source_url": "https://www.lindy.ai/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "LiveKit Cloud",
-    "summary": "Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page.",
-    "source_url": "https://livekit.com/pricing"
-  },
-  {
-    "date": "2026-12-19",
-    "service": "RunPod",
-    "summary": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
-    "source_url": "https://docs.runpod.io/accounts-billing/billing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "sentry",
-    "service": "Sentry",
-    "summary": "Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier).",
-    "source_url": "https://sentry.io/pricing/"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "chatbase",
-    "service": "Chatbase",
-    "summary": "Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn).",
-    "source_url": "https://www.chatbase.com/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "hootsuite",
-    "service": "Hootsuite",
-    "summary": "Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits.",
-    "source_url": "https://www.hootsuite.com/plans"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "mistral-la-plateforme",
-    "service": "Mistral La Plateforme / Studio",
-    "summary": "Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan.",
-    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "cloudflare-workers",
-    "service": "Cloudflare Workers",
-    "summary": "Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory).",
-    "source_url": "https://developers.cloudflare.com/workers/platform/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "google-antigravity",
-    "service": "Google Antigravity",
-    "summary": "Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier ",
-    "source_url": "https://antigravity.google/pricing/"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "rezi",
-    "service": "Rezi",
-    "summary": "Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status.",
-    "source_url": "https://www.rezi.ai/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "gumloop",
-    "service": "Gumloop",
-    "summary": "{'free_tier': 'No free tier; 14-day Pro trial, card required -> No free tier or Pro trial listed; Enterprise custom pricing only (Book a demo)', 'paid_from': '$37/mo (Pro, 20,000 credits/mo) -> Enterprise custom pricing', 'expires': 'trial 14 days -> none listed'}",
-    "source_url": "https://www.gumloop.com/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "beautiful-ai",
-    "service": "Beautiful.ai",
-    "summary": "{'free_tier': 'No free tier; 14-day trial card required -> Free: try with 50 slides free, no credit card; 14-day Pro/Team trial also offered', 'card_required': 'true -> false for 50-slide free tier (trial terms to confirm)', 'has_free_tier': 'false -> true (50 slides free)', 'notes': 'One-off month ",
-    "source_url": "https://www.beautiful.ai/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "storyblok",
-    "service": "Storyblok",
-    "summary": "{'free_tier': 'Starter: 1 space, 1 seat included (max 2), 100,000 API requests/mo, 100 GB traffic/mo, 2 locales, 20,000 stories, 2,000 assets -> same Starter limits plus 25,000 AI credits/month'}",
-    "source_url": "https://www.storyblok.com/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "lindy",
-    "service": "Lindy",
-    "summary": "{'free_tier': 'No free tier; $50 in credits valid 7 days -> No free tier; eligible new workspace owners can start a 7-day trial (credits/price/billing terms shown at checkout)', 'expires': 'trial credits 7 days -> 7-day trial; billing starts after trial unless cancelled if paid checkout completed'}",
-    "source_url": "https://www.lindy.ai/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "greptile",
-    "service": "Greptile",
-    "summary": "{'free_tier': 'Starter free: 1 active developer, 50 free credits/month, unlimited repositories -> Start with 100 free credits, then pay-as-you-go $1/credit (Pro); Core $100/month unlimited lite reviews', 'paid_from': 'Pro $1/credit -> Pro $1/credit after 100 free credits; Core $100/month'}",
-    "source_url": "https://www.greptile.com/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "alibaba-qwen-model-studio",
-    "service": "Alibaba Qwen / DashScope (Model Studio)",
-    "summary": "{'notes': 'peak/off-peak undefined in entry -> peak hours now Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8; all other times incl. weekends/holidays off-peak (was 08:00-22:00 daily)'}",
-    "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "brilliant",
-    "service": "Brilliant",
-    "summary": "{'paid_from': 'Premium $15/month billed annually ($180/year; $12/month holiday discount) -> Premium $20/month billed annually ($16/month discounted); monthly $40 ($32 discounted)'}",
-    "source_url": "https://brilliant.org/subscribe/"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "firecrawl",
-    "service": "Firecrawl",
-    "summary": "{'free_tier': 'Free $0: 1,000 credits/month, 2 concurrent -> same, plus optional pay-as-you-go top-ups on free (single-team accounts): 2,500 credits per $5 increment', 'paid_from': 'null -> Hobby $19/month billed monthly or $16/month billed annually, now 15,000 credits/month (was 5,000)'}",
-    "source_url": "https://www.firecrawl.dev/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "ideogram",
-    "service": "Ideogram",
-    "summary": "{'paid_from': 'pay-as-you-go from $10, or $20/month Plus ($15 billed yearly) -> pay-as-you-go from $10, or $20/month Plus ($16/month billed yearly, $192/year); Pro $48/month billed yearly ($576/year), new Max $99/month billed yearly ($125 monthly), Team $24/user/month billed yearly'}",
-    "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "sitegpt",
-    "service": "SiteGPT",
-    "summary": "{'free_tier': 'No free tier; 7-day free trial, credit card required -> same, trial includes 4,000 messages on every plan (advanced message counts as 10)'}",
-    "source_url": "https://sitegpt.ai/pricing"
-  },
-  {
-    "date": "2026-12-23",
-    "service_id": "reface",
-    "service": "Reface",
-    "summary": "{'notes': 'pack tokens never expire (implied) -> pack tokens expire 12 months after purchase, spent after plan tokens'}",
-    "source_url": "https://reface.ai/unboring/pricing"
-  }
+ {
+  "date": "2026-12-19",
+  "service": "Poe",
+  "service_id": "poe-app",
+  "summary": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
+  "source_url": "https://poe.com/subscription_plans"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Vizard",
+  "service_id": "vizard",
+  "summary": "Watermark applies to Agent, not Clipping, on Free.",
+  "source_url": "https://vizard.ai/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Framer",
+  "service_id": "framer",
+  "summary": "500 AI credits are monthly (not one-time/unstated); free bandwidth is 5 GB. Wording already in old excerpt, entry had not caught up.",
+  "source_url": "https://www.framer.com/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Fly.io",
+  "service_id": "fly-io",
+  "summary": "Removed the discontinued one-time $30 Sprites credit from free_tier and notes; rest of Free plan verified unchanged on official page.",
+  "source_url": "https://docs.fly.io/about/free-plan"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "AI/ML API (AIMLAPI)",
+  "service_id": "aiml-api",
+  "summary": "Set expires to 12-month inactivity expiry and correct notes.",
+  "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Kiro (AWS)",
+  "service_id": "kiro",
+  "summary": "Add Claude Haiku 4.5 to free tier/models.",
+  "source_url": "https://kiro.dev/pricing/"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Kittl",
+  "service_id": "kittl",
+  "summary": "Update paid_from only; consider updating notes price history when applying.",
+  "source_url": "https://www.kittl.com/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Fliki",
+  "service_id": "fliki",
+  "summary": "Update free_tier minutes only; paid_from unchanged.",
+  "source_url": "https://fliki.ai/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Hostinger AI Builder",
+  "service_id": "hostinger-ai-builder",
+  "summary": "paid_from $1.99/month -> $2.99/month (48-month term, renews $10.99/month); verified live 2026-12-19. Free/trial 250 credits unchanged.",
+  "source_url": "https://www.hostinger.com/horizons-ai"
+ },
+ {
+  "date": "2026-12-18",
+  "service": "Redfin",
+  "service_id": "redfin",
+  "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
+  "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
+ },
+ {
+  "date": "2026-12-18",
+  "service": "Tencent Cloud TokenHub (Hunyuan)",
+  "service_id": "tencent-tokenhub-hunyuan",
+  "summary": "New-user free package verified on official doc (1M tokens per language model, claimable until 2026-12-31, valid 1 year); unverified USD balance-freeze claim removed.",
+  "source_url": "https://cloud.tencent.com/document/product/1823/130053"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Framer",
+  "service_id": "framer",
+  "summary": "Resolve 500-credit period ambiguity and add verified Free limits; paid_from unchanged (not in fetched FAQ).",
+  "source_url": "https://www.framer.com/pricing"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Cerebras Inference",
+  "service_id": "cerebras",
+  "summary": "Add verified payment method requirement and 30-day credit expiry.",
+  "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Northflank",
+  "service_id": "northflank",
+  "summary": "Add payment-method requirement; fill paid_from.",
+  "source_url": "https://northflank.com/pricing"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Hyperbolic",
+  "service_id": "hyperbolic",
+  "summary": "Note $1 phone-verification credit and $5 minimum.",
+  "source_url": "https://www.hyperbolic.ai/docs/faq/account-billing"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "AI21",
+  "service_id": "ai21",
+  "summary": "Add 3-month expiry.",
+  "source_url": "https://docs.ai21.com/docs/usage-cost"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Inception Labs Mercury",
+  "service_id": "inception-labs-mercury",
+  "summary": "Add wind-down deadline 2026-12-28 to free-tier text.",
+  "source_url": "https://docs.inceptionlabs.ai/get-started"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Playground AI",
+  "service_id": "playground-ai",
+  "summary": "Free plan now explicitly includes a commercial license (not in current entry); entry paid clarified as $12/mo billed yearly vs $15 monthly. Free limits unchanged.",
+  "source_url": "https://Playground.com/blog/best-ai-design-tools-print-on-demand"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Cline",
+  "service_id": "cline",
+  "summary": "Cline joining Replit: new account sign-ups closed, free-model access now existing-accounts-only and time-limited to Jan 15, 2027; ClinePass no longer purchasable by new users.",
+  "source_url": "https://docs.cline.bot/getting-started/free-models"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "OpenRouter (free models)",
+  "service_id": "openrouter-free",
+  "summary": "Add $9 effective threshold and failed attempts counting toward daily cap.",
+  "source_url": "https://openrouter.ai/collections/free-models"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Bing Image Creator",
+  "service_id": "bing-image-creator",
+  "summary": "Fast-mode free creations cut from 15/day to 10; standard mode now stated unlimited (200 prompts/24h cap no longer shown on official page).",
+  "source_url": "https://www.bing.com/create"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Fly.io",
+  "service_id": "fly-io",
+  "summary": "Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance.",
+  "source_url": "https://docs.fly.io/about/free-plan"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Cerebras Inference",
+  "service_id": "cerebras",
+  "summary": "Cerebras Free Trial rate-limit table now also lists inkling-2-small (15 RPM, 1M tokens/day) and much higher qwen-3.8-27b trial limits (300 RPM, no daily token cap), alongside gpt-oss-120b.",
+  "source_url": "https://inference-docs.cerebras.ai/support/rate-limits"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Apify",
+  "service_id": "apify",
+  "summary": "Apify: Free plan confirmed to require no credit card ($5 of usage/month, renews monthly, unchanged).",
+  "source_url": "https://apify.com/pricing"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Lovable",
+  "service_id": "lovable",
+  "summary": "Lovable Free also includes 1 connector credit/month, 10 simulator credits/week and a daily chat allowance; Pro now verified from $25/month billed monthly or $21/month billed yearly.",
+  "source_url": "https://docs.lovable.dev/introduction/subscription-plans"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Browserbase",
+  "service_id": "browserbase",
+  "summary": "Browserbase Free limits expanded (15-minute sessions, 1,000 Search/Fetch calls monthly) and Developer plan added at $20 with 100 browser hours/month.",
+  "source_url": "https://docs.browserbase.com/account/billing/plans"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "E2B",
+  "service_id": "e2b",
+  "summary": "E2B Pro pricing added: $150/month base price plus usage-based compute, with Hobby still $0 and a one-time $100 credit.",
+  "source_url": "https://docs.e2b.dev/billing"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Portkey",
+  "service_id": "portkey",
+  "summary": "Portkey paid pricing clarified: Pro is $49/month for 100K requests/month, while Dev remains free at 10K requests/month with 3-day retention.",
+  "source_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison"
+ },
+ {
+  "date": "2026-12-17",
+  "service": "Klaviyo",
+  "service_id": "klaviyo",
+  "summary": "Klaviyo's free plan now lists $10/month of Composer usage (previously $5-$10 depending on the page) alongside 250 active profiles and 500 emails/month, and adds starter allowances the directory did not record: Reviews for 50 orders/month, Customer Agent for 10 resolutions/month and Helpdesk for 10 tickets/month.",
+  "source_url": "https://www.klaviyo.com/pricing"
+ },
+ {
+  "date": "2026-12-18",
+  "service": "Mem",
+  "summary": "Going read-only; shutting down 2027-01-15.",
+  "source_url": "https://get.mem.ai/"
+ },
+ {
+  "date": "2026-10-31",
+  "service": "Visily",
+  "summary": "Shut down.",
+  "source_url": "https://www.visily.ai/"
+ },
+ {
+  "date": "2026-09-30",
+  "service": "Youper",
+  "summary": "Shut down.",
+  "source_url": "https://www.youper.ai/"
+ },
+ {
+  "date": "2026-09-01",
+  "service": "Relay.app",
+  "summary": "Shut down.",
+  "source_url": "https://www.relay.app/"
+ },
+ {
+  "date": "2026-07-01",
+  "service": "Gumloop",
+  "summary": "Free 5,000 credits/month removed.",
+  "source_url": "https://www.gumloop.com/pricing"
+ },
+ {
+  "date": "2026-12-28",
+  "service": "Inception Mercury API",
+  "summary": "API shutting down after 2026-12-28.",
+  "source_url": "https://www.inceptionlabs.ai/"
+ },
+ {
+  "date": "2026-12-22",
+  "service": "Chroma Cloud",
+  "summary": "Cloud service closing; reads until 2026-12-22.",
+  "source_url": "https://www.trychroma.com/pricing"
+ },
+ {
+  "date": "2026-11-23",
+  "service": "StepFun",
+  "summary": "Free offer ended.",
+  "source_url": "https://platform.stepfun.com/"
+ },
+ {
+  "date": "2026-08-04",
+  "service": "You.com",
+  "summary": "Free chat removed.",
+  "source_url": "https://you.com/pricing"
+ },
+ {
+  "date": "2026-12-10",
+  "service": "Stability AI",
+  "summary": "Image APIs retired.",
+  "source_url": "https://platform.stability.ai/pricing"
+ },
+ {
+  "date": "2026-12-01",
+  "service": "Remove.bg",
+  "summary": "Standalone service closed.",
+  "source_url": "https://www.remove.bg/pricing"
+ },
+ {
+  "date": "2026-11-26",
+  "service": "Ideogram",
+  "summary": "Zero free credits for new accounts.",
+  "source_url": "https://ideogram.ai/manage-api"
+ },
+ {
+  "date": "2026-11-16",
+  "service": "Lemon Squeezy",
+  "summary": "Closed to new stores; processing ends 2027-03-31.",
+  "source_url": "https://www.lemonsqueezy.com/pricing"
+ },
+ {
+  "date": "2026-09-01",
+  "service": "CockroachDB",
+  "summary": "Free Cloud tier ended for new organizations.",
+  "source_url": "https://www.cockroachlabs.com/pricing/"
+ },
+ {
+  "date": "2026-07-01",
+  "service": "Strapi Cloud",
+  "summary": "Free plan sunset; signups stopped, projects deleted 2026-09-01.",
+  "source_url": "https://strapi.io/pricing-cloud"
+ },
+ {
+  "date": "2026-02-01",
+  "service": "Koyeb",
+  "summary": "Free Starter plan closed to new users.",
+  "source_url": "https://www.koyeb.com/pricing"
+ },
+ {
+  "date": "2026-12-14",
+  "service": "Groq",
+  "summary": "Free tier cut: main chat models 1,000 → 100 requests/day (30 → 10 RPM).",
+  "source_url": "https://console.groq.com/docs/rate-limits"
+ },
+ {
+  "date": "2026-11-01",
+  "service": "Mistral",
+  "summary": "Free Experiment API tier removed; Free mode no longer includes API usage.",
+  "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+ },
+ {
+  "date": "2026-11-01",
+  "service": "Hugging Face",
+  "summary": "Free monthly inference credit removed; free accounts now get none.",
+  "source_url": "https://huggingface.co/docs/inference-providers/pricing"
+ },
+ {
+  "date": "2026-08-01",
+  "service": "Algolia",
+  "summary": "Free plan included records cut 1,000,000 → 50,000.",
+  "source_url": "https://www.algolia.com/pricing/free-plan"
+ },
+ {
+  "date": "2026-07-30",
+  "service": "GitHub Models",
+  "summary": "Fully retired: playground, catalog and inference API shut down.",
+  "source_url": "https://docs.github.com/en/github-models"
+ },
+ {
+  "date": "2026-04-14",
+  "service": "Netlify",
+  "summary": "Bandwidth/compute credit rates doubled, halving what 300 free credits buy.",
+  "source_url": "https://www.netlify.com/changelog/tag/billing/"
+ },
+ {
+  "date": "2026-02-03",
+  "service": "Firebase",
+  "summary": "Cloud Storage removed from the free Spark plan; Blaze required.",
+  "source_url": "https://firebase.google.com/pricing"
+ },
+ {
+  "date": "2026-02-01",
+  "service": "Brave Search API",
+  "summary": "Free 2,000 queries/month plan removed; replaced by $5/month credit, card required.",
+  "source_url": "https://api-dashboard.search.brave.com/documentation/pricing"
+ },
+ {
+  "date": "2026-02-05",
+  "service": "Clerk",
+  "summary": "Free tier raised: 10,000 → 50,000 monthly retained users.",
+  "source_url": "https://clerk.com/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Writesonic",
+  "summary": "Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged.",
+  "source_url": "https://writesonic.com/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Twelve Data",
+  "summary": "Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated.",
+  "source_url": "https://twelvedata.com/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Brilliant",
+  "summary": "Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff.",
+  "source_url": "https://brilliant.org/subscribe/"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Hostinger AI Builder",
+  "summary": "Free trial credits rose from 250 (entry) to 500; paid price unchanged.",
+  "source_url": "https://www.hostinger.com/horizons-ai"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Inworld AI",
+  "summary": "Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page.",
+  "source_url": "https://inworld.ai/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "Lindy",
+  "summary": "Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo.",
+  "source_url": "https://www.lindy.ai/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "LiveKit Cloud",
+  "summary": "Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page.",
+  "source_url": "https://livekit.com/pricing"
+ },
+ {
+  "date": "2026-12-19",
+  "service": "RunPod",
+  "summary": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
+  "source_url": "https://docs.runpod.io/accounts-billing/billing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "sentry",
+  "service": "Sentry",
+  "summary": "Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier).",
+  "source_url": "https://sentry.io/pricing/"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "chatbase",
+  "service": "Chatbase",
+  "summary": "Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn).",
+  "source_url": "https://www.chatbase.com/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "hootsuite",
+  "service": "Hootsuite",
+  "summary": "Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits.",
+  "source_url": "https://www.hootsuite.com/plans"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "mistral-la-plateforme",
+  "service": "Mistral La Plateforme / Studio",
+  "summary": "Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan.",
+  "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "cloudflare-workers",
+  "service": "Cloudflare Workers",
+  "summary": "Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory).",
+  "source_url": "https://developers.cloudflare.com/workers/platform/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "google-antigravity",
+  "service": "Google Antigravity",
+  "summary": "Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier ",
+  "source_url": "https://antigravity.google/pricing/"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "rezi",
+  "service": "Rezi",
+  "summary": "Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status.",
+  "source_url": "https://www.rezi.ai/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "gumloop",
+  "service": "Gumloop",
+  "summary": "{'free_tier': 'No free tier; 14-day Pro trial, card required -> No free tier or Pro trial listed; Enterprise custom pricing only (Book a demo)', 'paid_from': '$37/mo (Pro, 20,000 credits/mo) -> Enterprise custom pricing', 'expires': 'trial 14 days -> none listed'}",
+  "source_url": "https://www.gumloop.com/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "beautiful-ai",
+  "service": "Beautiful.ai",
+  "summary": "{'free_tier': 'No free tier; 14-day trial card required -> Free: try with 50 slides free, no credit card; 14-day Pro/Team trial also offered', 'card_required': 'true -> false for 50-slide free tier (trial terms to confirm)', 'has_free_tier': 'false -> true (50 slides free)', 'notes': 'One-off month ",
+  "source_url": "https://www.beautiful.ai/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "storyblok",
+  "service": "Storyblok",
+  "summary": "{'free_tier': 'Starter: 1 space, 1 seat included (max 2), 100,000 API requests/mo, 100 GB traffic/mo, 2 locales, 20,000 stories, 2,000 assets -> same Starter limits plus 25,000 AI credits/month'}",
+  "source_url": "https://www.storyblok.com/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "lindy",
+  "service": "Lindy",
+  "summary": "{'free_tier': 'No free tier; $50 in credits valid 7 days -> No free tier; eligible new workspace owners can start a 7-day trial (credits/price/billing terms shown at checkout)', 'expires': 'trial credits 7 days -> 7-day trial; billing starts after trial unless cancelled if paid checkout completed'}",
+  "source_url": "https://www.lindy.ai/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "greptile",
+  "service": "Greptile",
+  "summary": "{'free_tier': 'Starter free: 1 active developer, 50 free credits/month, unlimited repositories -> Start with 100 free credits, then pay-as-you-go $1/credit (Pro); Core $100/month unlimited lite reviews', 'paid_from': 'Pro $1/credit -> Pro $1/credit after 100 free credits; Core $100/month'}",
+  "source_url": "https://www.greptile.com/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "alibaba-qwen-model-studio",
+  "service": "Alibaba Qwen / DashScope (Model Studio)",
+  "summary": "{'notes': 'peak/off-peak undefined in entry -> peak hours now Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8; all other times incl. weekends/holidays off-peak (was 08:00-22:00 daily)'}",
+  "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "brilliant",
+  "service": "Brilliant",
+  "summary": "{'paid_from': 'Premium $15/month billed annually ($180/year; $12/month holiday discount) -> Premium $20/month billed annually ($16/month discounted); monthly $40 ($32 discounted)'}",
+  "source_url": "https://brilliant.org/subscribe/"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "firecrawl",
+  "service": "Firecrawl",
+  "summary": "{'free_tier': 'Free $0: 1,000 credits/month, 2 concurrent -> same, plus optional pay-as-you-go top-ups on free (single-team accounts): 2,500 credits per $5 increment', 'paid_from': 'null -> Hobby $19/month billed monthly or $16/month billed annually, now 15,000 credits/month (was 5,000)'}",
+  "source_url": "https://www.firecrawl.dev/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "ideogram",
+  "service": "Ideogram",
+  "summary": "{'paid_from': 'pay-as-you-go from $10, or $20/month Plus ($15 billed yearly) -> pay-as-you-go from $10, or $20/month Plus ($16/month billed yearly, $192/year); Pro $48/month billed yearly ($576/year), new Max $99/month billed yearly ($125 monthly), Team $24/user/month billed yearly'}",
+  "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "sitegpt",
+  "service": "SiteGPT",
+  "summary": "{'free_tier': 'No free tier; 7-day free trial, credit card required -> same, trial includes 4,000 messages on every plan (advanced message counts as 10)'}",
+  "source_url": "https://sitegpt.ai/pricing"
+ },
+ {
+  "date": "2026-12-23",
+  "service_id": "reface",
+  "service": "Reface",
+  "summary": "{'notes': 'pack tokens never expire (implied) -> pack tokens expire 12 months after purchase, spent after plan tokens'}",
+  "source_url": "https://reface.ai/unboring/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "bardeen",
+  "service": "Bardeen",
+  "summary": "{'notes': 'Paid entry conflicting in Dec 2026 sources ($10/mo vs $99/mo Starter); verify before relying. -> Official pricing page lists Basic at $10/month billed monthly; you always get 100 credits for free and unused credits expire at the end of each billing period.', 'paid_from': 'None -> $10/month (Basic, billed monthly)'}",
+  "source_url": "https://www.bardeen.ai/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "clerk",
+  "service": "Clerk",
+  "summary": "{'free_tier': 'Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations; custom domain; fixed 7-day session lifetime; 1-day log retention -> Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations (up to 20 members per organization); custom domain; fixed 7-day session lifetime; 1-day log retention'}",
+  "source_url": "https://clerk.com/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "maptiler",
+  "service": "MapTiler",
+  "summary": "{'paid_from': 'None -> $30/month (Flex)'}",
+  "source_url": "https://www.maptiler.com/cloud/pricing/"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "umami-cloud",
+  "service": "Umami Cloud",
+  "summary": "{'paid_from': 'None -> $20/month (Pro)'}",
+  "source_url": "https://umami.is/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "emergent",
+  "service": "Emergent",
+  "summary": "{'notes': 'Standard includes 100 credits/month; Pro is $200/month with 750 credits. Note: some help-center summaries describe the 10 free credits as first-day only, while the official pricing section says monthly. -> Standard includes 100 credits/month and is currently offered as a $1 7-day trial, then renews at $20/month; Pro is $200/month with 750 credits. Note: some help-center summaries describe the 10 free credits as first-day only, while the official pricing section says monthly.'}",
+  "source_url": "https://emergent.sh/ai-app-builder"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "windsurf",
+  "service": "Windsurf (Devin Desktop)",
+  "summary": "{'card_required': 'None -> False', 'free_tier': 'Free $0: light quota to code with agents (size unpublished), limited models, unlimited inline edits and Tab completions. No Devin Cloud sessions. -> Free $0: light quota to code with agents (size unpublished), limited models, unlimited inline edits and Tab completions. Separate free offer with ChatGPT Free: $0, no card needed, $200 Devin Cloud credit for 30 days, access to Devin Bots, requires connected GitHub.'}",
+  "source_url": "https://devin.ai/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "picsart",
+  "service": "Picsart",
+  "summary": "{'paid_from': 'Pro $10.50/month billed yearly ($15 monthly), 500 AI credits/month -> Pro $7.35/month billed yearly ($15 monthly), 500 AI credits/month'}",
+  "source_url": "https://picsart.com/pricing"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "presentations-ai",
+  "service": "Presentations.AI",
+  "summary": "{'free_tier': 'Free Starter: up to 400 credits (200 on sign-up, 400 with a work email), about 40 slides at 10 credits/slide, no card needed -> Free Starter: 200 credits, about 20 slides at 10 credits/slide, no card needed; PowerPoint export with each slide as an image', 'notes': 'Basic $84/year (4,000 credits/year); Pro $20/month billed yearly. Uncertain: pricing table vs FAQ conflict on whether free Starter can export to PowerPoint, and whether free credits renew. -> Standard $84/year (4,000 credits/year); Pro $240/year (16,000 credits/year); Gold $1,200/year (60,000 shared credits, unlimited seats). Paid plans export native editable PowerPoint. Uncertain whether free credits renew.'}",
+  "source_url": "https://presentations.ai"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "stepfun",
+  "service": "StepFun",
+  "summary": "{'paid_models': 'Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3 -> Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3; DeepSeek V4.1 Flash'}",
+  "source_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+ }
 ]

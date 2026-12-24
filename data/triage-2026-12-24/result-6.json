@@ -1,0 +1,133 @@
+[
+ {
+  "service_id": "presentations-ai",
+  "verdict": "real",
+  "reason": "Free Starter now stated as 200 credits/about 20 slides (not up to 400 with work email); Basic renamed Standard, Pro/Gold annual credits clarified, and Starter PowerPoint export is image-per-slide while paid export is native editable.",
+  "evidence_url": "https://presentations.ai",
+  "evidence_quote": "The Starter plan is free: 200 credits, about 20 slides and no credit card.",
+  "edits": {
+   "free_tier": "Free Starter: 200 credits, about 20 slides at 10 credits/slide, no card needed; PowerPoint export with each slide as an image",
+   "notes": "Standard $84/year (4,000 credits/year); Pro $240/year (16,000 credits/year); Gold $1,200/year (60,000 shared credits, unlimited seats). Paid plans export native editable PowerPoint. Uncertain whether free credits renew."
+  }
+ },
+ {
+  "service_id": "moises",
+  "verdict": "noise",
+  "reason": "Page rewrite rewords same free limit: 5 tracks/month, 5 min each, first minute lyrics view.",
+  "evidence_url": "https://moises.ai/features/ai-audio-transcription/",
+  "evidence_quote": "up to 5 tracks a month, each up to 5 minutes long",
+  "edits": {}
+ },
+ {
+  "service_id": "intercom-fin",
+  "verdict": "noise",
+  "reason": "Only startup Early Stage discount changed 96% to 93% (example $65/mo); entry does not claim that discount and Fin $0.99/outcome, $19 seat, 14-day no-card trial unchanged.",
+  "evidence_url": "https://www.intercom.com/pricing",
+  "evidence_quote": "Startups save 93% with Early Stage",
+  "edits": {}
+ },
+ {
+  "service_id": "chegg",
+  "verdict": "uncertain",
+  "reason": "Homepage fetch shows marketing only, no price/free-tier terms; diff is truncated binary-to-marketing and search result for $15.95 is stale (147 days), so current paid_from cannot be verified officially.",
+  "evidence_url": "https://www.chegg.com/",
+  "evidence_quote": "Sign up today",
+  "edits": {}
+ },
+ {
+  "service_id": "later",
+  "verdict": "noise",
+  "reason": "Numbers now extracted are paid-plan user counts (Starter 1, Growth 2, Scale 4); Starter $18.75/mo yearly, 30 posts/profile, 5 AI credits unchanged, free plan still not on pricing page.",
+  "evidence_url": "https://later.com/pricing",
+  "evidence_quote": "Schedule up to 30 posts per profile",
+  "edits": {}
+ },
+ {
+  "service_id": "prismic",
+  "verdict": "noise",
+  "reason": "User counts now extracted match entry: Free 1 user, Starter $10/mo; free locales/API/CDN limits unchanged.",
+  "evidence_url": "https://prismic.io/pricing",
+  "evidence_quote": "1 user",
+  "edits": {}
+ },
+ {
+  "service_id": "circleback",
+  "verdict": "noise",
+  "reason": "Team counts now extracted match entry: Free 2 teams, Pro 5 teams, 30-day history; Pro pricing implied $15/seat/mo yearly unchanged.",
+  "evidence_url": "https://circleback.ai/pricing",
+  "evidence_quote": "2 teams",
+  "edits": {}
+ },
+ {
+  "service_id": "otter-ai",
+  "verdict": "noise",
+  "reason": "1/5 user numbers are integration limits; Basic 300 min, 30 min/conversation, 3 lifetime imports, 20 AI Chat queries unchanged.",
+  "evidence_url": "https://otter.ai/pricing",
+  "evidence_quote": "300 minutes per user",
+  "edits": {}
+ },
+ {
+  "service_id": "10web",
+  "verdict": "noise",
+  "reason": "Sole diff change clarifies an extra-visitors add-on unit (10k); no change to free credits/project or AI Starter price in entry. Official fetch was rate-limited, classification rests on complete non-truncated diff.",
+  "evidence_url": "https://10web.io/pricing",
+  "evidence_quote": "extra 10k visitors",
+  "edits": {}
+ },
+ {
+  "service_id": "bugsnag",
+  "verdict": "noise",
+  "reason": "Sole diff change extracts '1 user', matching current free tier. Official fetch was rate-limited, classification rests on complete diff.",
+  "evidence_url": "https://www.bugsnag.com/pricing/",
+  "evidence_quote": "1 user",
+  "edits": {}
+ },
+ {
+  "service_id": "doppler",
+  "verdict": "noise",
+  "reason": "'50 users' is ROI calculator default; Developer free for 3 users, $8/additional, Team $21/user unchanged.",
+  "evidence_url": "https://www.doppler.com/pricing",
+  "evidence_quote": "Free for 3 users",
+  "edits": {}
+ },
+ {
+  "service_id": "jasper",
+  "verdict": "noise",
+  "reason": "Diff is navigation/marketing copy reordering with no pricing/trial/card change signal. Official fetch was rate-limited, classification rests on diff with omitted_signal false.",
+  "evidence_url": "https://www.jasper.ai/pricing",
+  "evidence_quote": "jasper connects your team, context, and ai agents in one, intelligent workspace.",
+  "edits": {}
+ },
+ {
+  "service_id": "modal",
+  "verdict": "noise",
+  "reason": "Wording only: three users becomes 3 users, matching 3 workspace seats; no credit/price change. Official fetch was rate-limited, classification rests on complete diff.",
+  "evidence_url": "https://modal.com/pricing",
+  "evidence_quote": "plan allows up to 3 users in a workspace",
+  "edits": {}
+ },
+ {
+  "service_id": "stackai",
+  "verdict": "noise",
+  "reason": "Sole diff extracts '2 projects', matching current free tier. Official fetch was rate-limited, classification rests on complete diff.",
+  "evidence_url": "https://www.stackai.com/pricing",
+  "evidence_quote": "2 projects",
+  "edits": {}
+ },
+ {
+  "service_id": "writer",
+  "verdict": "noise",
+  "reason": "Sole diff extracts 'for 1 team' twice; does not contradict 14-day Starter trial up to 5 users, no card, no published price. Official fetch was rate-limited, classification rests on complete diff.",
+  "evidence_url": "https://writer.com/plans/",
+  "evidence_quote": "for 1 team",
+  "edits": {}
+ },
+ {
+  "service_id": "lumen5",
+  "verdict": "noise",
+  "reason": "Same Shutterstock editorial media line moved/reordered only; no free/paid limit change. Official fetch was rate-limited, classification rests on complete diff.",
+  "evidence_url": "https://lumen5.com/pricing/",
+  "evidence_quote": "check shutterstock editorial media",
+  "edits": {}
+ }
+]

@@ -1,0 +1,522 @@
+[
+ {
+  "flag": {
+   "service_id": "presentations-ai",
+   "service": "Presentations.AI",
+   "date": "2026-12-24",
+   "source_url": "https://presentations.ai",
+   "checked_url": "https://presentations.ai",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 govindaraj\"}, {\"@type\": \"person\", \"name\": \"ezhilkumar r\"}], \"foundingdate\": \"\", \"foundinglocation\": {\"@type\": \"place\", \"name\": \u2026\n+ \u2026 govindaraj\"}, {\"@type\": \"person\", \"name\": \"ezhilkumar\"}], \"foundingdate\": \"2018-01-01\", \"foundinglocation\": {\"@type\": \"place\", \"name\": \u2026\n- \u2026 \"offer\", \"availability\": \"https://schema.org/instock\", \"description\": \"8,000 credits per year, billed annually. includes powerpoint export and \u2026\n+ \u2026 \"offer\", \"availability\": \"https://schema.org/instock\", \"description\": \"4,000 credits a year (up to 400 slides), for one person who builds presen\u2026er\", \"availability\": \"https://schema.org/instock\", \"description\": \"4,000 credits a year (up to 400 slides), for one person who builds presentation\u2026offer\", \"availability\": \"https://schema.org/instock\", \"description\": \"16,000 credits a year (up to 1,600 slides). includes powerpoint export and \u2026\n- login try for free\n- high-quality ai presentations in minutes\n+ no credit card required.\n- presentations.ai is an ai presentation platform that turns ideas, documents, and urls into professional slide decks in minutes. it automatically applies your brand, helps create compelling content, and exports directly to powerpoint, making it effortless to go from concept to presentation-ready deck.\n- a pitch-focused version of the maker, pre-loaded with the slide order and narrative investors expect - problem, solution, market, traction, and the ask.\n+ prepare investor presentations using your business plan, market information and financial data. get the slide order investors expect: problem, solution, market, traction and the ask.\n- you spend hours building slides. but the room still asks, \u201cwhat\u2019s the point?\u201d you have wasted time focusing on design instead of outcomes.\n- updating a monthly report means ten open tabs, copy-pasted numbers, and the quiet fear that something is wrong.\n- try for free\n- try for free\n- connect your master to salesforce, hubspot, google sheets, tableau, looker, databox, mixpanel, postgresql, mysql, snowflake, and 50+ more. set a schedule - daily, weekly, or monthly. when your data changes, the deck changes with it.\n- take your best sales proposal. drop in a new prospect's company, industry, pain points, and relevant context. get a tailored version in minutes - without touching the slide structure or redesigning anything.\n- feed in your data. get back hundreds of decks - each with the right client name, logo, numbers, and narrative. one source, unlimited outputs.\n+ organize the information around the audience and the decisions the presentation needs to support.\n+ share a link, save a pdf or, on a paid plan, export an editable file and keep working in your usual presentation software.\n+ 4 pricing and terms needs source\n+ the same decks come back every month and every quarter.\n+ customer reviews, monthly management reports and sales account updates require current information, even when their underlying structure remains familiar.\n+ monthly management report october 2026\n+ revenue on plan\n+ $3.8m revenue\n+ $11.2m pipeline\n+ $3.8m $4.2m\n+ $11.2m $12.6m\n+ revenue ahead of plan\n+ use relevant project and company information to support subsequent presentation assignments, subject to the available context-management capabilities.\n- create investor pitch decks in minutes. keep your financial projections and traction data fresh for every fundraising meeting without manual updates.\n- generate personalized proposals for every prospect instantly. impress clients with pricing and deal data that's always up to date.\n- generate personalized proposals for every prospect instantly, and connect your crm to ensure pricing and data are always up-to-date.\n+ build investor pitch decks, fundraising presentations and company updates from your business plan and financial information.\n+ support presentation creation across teams with company branding and connected business information.\n+ api pricing and credits are separate from subscription plans.\n- $0\n+ 01\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 54,
+   "relevance_reasons": [
+    "limit",
+    "credit card",
+    "5 amount(s) changed",
+    "8 number(s) changed"
+   ],
+   "new_hash": "6948b6ccc44c458a0891309822e26ab09679e93891863146653ec3356710b0a6"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "presentations-ai",
+   "name": "Presentations.AI",
+   "free_tier": "Free Starter: up to 400 credits (200 on sign-up, 400 with a work email), about 40 slides at 10 credits/slide, no card needed",
+   "has_free_tier": true,
+   "paid_from": "$7/month billed yearly",
+   "card_required": false,
+   "expires": null,
+   "notes": "Basic $84/year (4,000 credits/year); Pro $20/month billed yearly. Uncertain: pricing table vs FAQ conflict on whether free Starter can export to PowerPoint, and whether free credits renew.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://presentations.ai",
+   "url": "https://presentations.ai"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "moises",
+   "service": "Moises",
+   "date": "2026-12-24",
+   "source_url": "https://moises.ai/features/ai-audio-transcription/",
+   "checked_url": "https://moises.ai/features/ai-audio-transcription/",
+   "check_kind": "primary",
+   "diff_snippet": "- start free\n+ try audio transcription free\n- start free today.\n- moises offers a free tier that allows users to upload up to 5 tracks per month, with a maximum length of 5 minutes per track. moises will transcribe the entire song, but free users can only view the first minute of audio. for unlimited transcription, you\u2019ll need to upgrade your plan.\n- moises supports a wide range of file types for both audio and video, including:\n+ moises supports a wide range of audio and video formats.\n+ upload your first song free and read along with the lyrics.\n+ try audio transcription free\n+ yes, you can transcribe songs on the free plan: up to 5 tracks a month, each up to 5 minutes long. moises transcribes the whole song, and free accounts can view the lyrics for the first minute. upgrade your plan for unlimited transcription.\n+ \u2026 web or desktop. free to try on \u2026 \u2026 \u2026 [\"english\"], \"contacttype\": \"sales support\", \"email\": \"contact@moises.ai\"}, \"name\": \u2026\n- 1. choose your favorite song and upload it\n- 2. select your preferred separation type\n- 3. lyrics display on your screen\n- instructor for drumeo; drum teacher with over 2 million subscribers on youtube\n- slipknot drummer. voted best metal drummer of 2024 by modern drummer magazine and drumeo website as the best metal drummer of 2022\n- mp3\n- ac3\n- mp4\n- m4v\n- m4r\n- m4a\n+ \u201cit's a product that i've waited for my whole life. it would have made my life a lot easier if moises had been around for 15, 10 years.\u201d\n+ multi-instrumentalist and 5x grammy winner\n+ audio: mp3, wav, flac, aiff, aifc, aac, ac3, ogg, wma, m4a, m4r\n+ video: mp4, m4v, mov, mkv, flv, mpeg, webm\n- ai audio transcription: convert audio & music to text\n- ai audio transcription - the easiest way to transcribe all your songs.\n- discover a smarter way to transcribe lyrics in multiple languages accurately and quickly, powered by artificial intelligence.\n- try it now!\n- download on the app store get it on google play download desktop app\n- how to convert audio & music to text\n- upload any song from your library or any public url. multiple audio and video formats are supported.\n- inside your song, click on the lyrics button in the bottom left corner. once you open the lyrics transcription, select the language of your song, then press the button \u201ctranscribe lyrics\u201d.\n- you can combine lyrics with chords for the ultimate practice experience.\n- unlock the power of your voice and creativity.\n- get started with ai lyrics transcription today!\n- casey cooper\n- travis dykes\n- founder of pier music co. bassist, arranger, producer, and teacher\n+ audio transcription: transcribe song lyrics, synced to music | moises\n+ transcribe song lyrics\n+ audio transcription\n+ get the lyrics to any song, lined up with the track. read along as it plays, with the chords above each line.\n+ add a song\n+ download moises\n+ how it works\n+ lyrics straight from the song\n+ open moises\n+ upload an audio or video file from your device, from dropbox, or from google drive. you can also record straight into the app.\n+ get the words back\n+ moises writes out the lyrics and times them to the music, word by word, so the screen keeps up with the song.\n+ read along, and edit as you go\n+ open the lyrics and follow them as the song plays. spot a wrong word? fix it on moises web or desktop.\n+ synced lyrics\n+ keep playing while you read\n+ the words move with the song, line by line, from the first bar to the last. your place in the track is on screen the whole way through, so you never get lost when singing or playing along.\n+ lyric editing\n+ edit a line once, and it stays\n+ moises writes the first version, and the rest is yours to set. fix a word on web or desktop, set where the lines break, or ask moi to adjust the lyrics. your changes sync across your devices.\n+ capture your own lyrics\n+ transcribe an idea from voice recorder\n+ the song and the lyrics, on one screen\n+ upload a track. hit play. follow along.\n+ the lyrics sit below the chords\n+ charlie puth\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 38,
+   "relevance_reasons": [
+    "free tier",
+    "free plan",
+    "per month",
+    "7 number(s) changed"
+   ],
+   "new_hash": "3ddc8f9625289d8e0faae82315bd923555899fa66d249c18666d60da7120c234"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "moises",
+   "name": "Moises",
+   "free_tier": "Free: up to 5 track uploads/month, max 5 minutes per track, 2-stem or 4-stem separation; chord/lyrics view limited to the first minute",
+   "has_free_tier": true,
+   "paid_from": "$5.99/month",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Full pricing table is behind login and prices vary by region; $5.99/mo US starting price is from Moises' own Studio launch announcement. Free export rights are limited per terms.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://moises.ai/features/ai-audio-transcription/",
+   "url": "https://moises.ai/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "intercom-fin",
+   "service": "Intercom Fin",
+   "date": "2026-12-24",
+   "source_url": "https://www.intercom.com/pricing",
+   "checked_url": "https://www.intercom.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- startups get 96% off . under $10m raised and 15 employees or fewer? apply now .\n+ startups get 93% off . under $10m raised and 15 employees or fewer? apply now .\n- with this would be just $30/mo. apply now .\n+ with this would be just $65/mo. apply now .\n- startups save 96% with early stage\n+ startups save 93% with early stage",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 24,
+   "relevance_reasons": [
+    "2 amount(s) changed",
+    "2 number(s) changed"
+   ],
+   "new_hash": "2db762c3ad10909c510495aed44c453ff937ddbf4ffb4cb4aac7db3c02a2faf7"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "intercom-fin",
+   "name": "Intercom Fin",
+   "free_tier": "No free tier; 14-day free trial, no card required; Fin priced per outcome on paid plans",
+   "has_free_tier": false,
+   "paid_from": "Fin $0.99/outcome plus helpdesk seats from $19/seat/mo billed annually",
+   "card_required": false,
+   "expires": "trial 14 days",
+   "notes": "Fin can run on external helpdesks at $0.99/outcome with a minimum monthly commitment.",
+   "free_models": "None; 14-day trial only",
+   "paid_models": "Intercom Apex 2.0 for answers, Apex Flash 2.0 for voice, Apex for Procedures",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.intercom.com/pricing",
+   "url": "https://www.intercom.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "chegg",
+   "service": "Chegg Study",
+   "date": "2026-12-24",
+   "source_url": "https://www.chegg.com/",
+   "checked_url": "https://www.chegg.com/",
+   "check_kind": "primary",
+   "diff_snippet": "- \b\u0000\u0000\u0000\u0000\u0000\u0000\u0003\u073dkw80\u00152gw!\u0010-n*\u05c9\u04cah} \u0012ple>9u\u0000hpl/}sn,\u0012\u0000q)\u0000b]_n~zsgd^fh\u0005m\u0567$\u0016,\u0016yd\u0015noe4\u000ey $x\u03e3iq%fq5b\u00ed ml\\\u0006_y [x\u00115r\u00164ea\u0012,\u0010vcof\u00162&27v @\u05de]la }t\u0011\u022f0\u01b0\u001a8$# \u0016x>ifjmqb\u00f5\u2026\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003\u073dkw80\u00152gw!\u0010-n*\u05c9\u04cah} \u0012ple>9u\u0000hpl/}sn,\u0012\u0000q)\u0000b]_n~zsgd^fh\u0005m\u0567$\u0016,\u0016yd\u0015noe4\u000ey $x\u03e3iq%fq5b\u00ed ml\\\u0006_y [x\u00115r\u00164ea\u0012,\u0010vcof\u00162&27v @\u05de]la }t\u0011\u022f0\u01b0\u001a8$# \u0016x>ifjmqb\u00f5\u2026~\u0016\u0013+ < \u0002czvs+5\u00b1\u05570\b\u0003\u0011x7\u001a~\u000ekss oczzpy\u071e\u0003 fm\u0000fk={8`w898 \u00038 5\u03ef:.f-@0 f!\u0012\u0625\ufa91\u0010lm\u0215\u0002\\)p]\u03c6 < 9~:\u0018=h\u0014\u0014*\\\u0015w(\u0005e1\uda6e\udee8s\u0004zx,\u0004%\u03b2\u01a8]ch\u000f_\u000f65qns y:\u0003\u000fquvcrzoxt\\ \u0019f ay\u0013gtu \u2026 \u2026 \u2026 y{{\u0005\u0010w*\u0002 gs\u05cdi\u000f\u45c2`n\u0007?@a\u0012y\u0267l\u0006 x p\u000e\u007fv.$;\u0000}#9fcf?lf+l(\u0017\u02e3 r2\u0013)\u0007~7=iatr z\u0016\u001b-\u0617\"w`=oz^zp \u0014d\u00a8|>\u0573 \u0007\u05cd\u0006_31\u03f5\uc49cj \u0004\u0000v\u026fos$\u0017%r k\u0007-r\u000f>zsv,8\\\u03242c m\u001al\u000f-\u0017ta\u000eaeyck\u008f\"\u035c\u000e\u0364t\u2026\u2026 y{{\u0005\u0010w*\u0002 gs\u05cdi\u000f\u45c2`n\u0007?@a\u0012y\u0267l\u0006 x p\u000e\u007fv.$;\u0000}#9fcf?lf+l(\u0017\u02e3 r2\u0013)\u0007~7=iatr z\u0016\u001b-\u0617\"w`=oz^zp \u0014d\u00a8|>\u0573 \u0007\u05cd\u0006_31\u03f5\uc49cj \u0004\u0000v\u026fos$\u0017%r k\u0007-r\u000f>zsv,8\\\u03242c m\u001al\u000f-\u0017ta\u000eaeyck\u008f\"\u035c\u000e\u0364t\u2026\u0005p8\u001awq\u0014l\u0003cn >u\u0000jjms3q%855uoj/z3\u007f\u04f5v\u0576:o\u000f\u0003\u0016,e _\u007f .\u0000h\u0576#m\u0015s\u0004& \u001a /uf6\u075b\u0002 z8kf0g+\u02de}sq08ecxvxk\u0016 mf| \u01fd\u0003`\\0%ggg\u0000:'mn(\u001b\u0097]w wr\u0000~m\u0000 aib@@\u0006]ps\u0101\u0010'feiey\bj\u001a\u0017 da!\u0010 \u2026\n+ chegg - get 24/7 homework help | study support across 50+ subjects\n+ 2. ^ chegg survey fielded between april 23-25, 2023 with customers who \u2026 \u2026 \u2026 study pack in q1 and q2 2023. respondent base (n=94) among approximately 44,000 invites. individual results \u2026 \u2026 \u2026 responses (up to 500,000 respondents) total entered \u2026 \u2026 \u2026 drawing to win 1 of 3,500 e-gift cards.\n+ 24/7. all in one place. the hard stuff, made easier.\n+ 100m+\n+ 90%\n+ 60%\n+ 1. ^ data according to the center for research on college transitions research report. published april 2023.\n+ skip to main content\n+ study\n+ expert proofreading\n+ homework and math help\n+ plagiarism detection\n+ study planner\n+ start now start now done loading\n+ internships\n+ auto-apply in one click\n+ connections made for you\n+ custom applications\n+ roles matched to your resume\n+ start now start now done loading\n+ join now join now done loading\n+ skip to end of key stats slider\n+ right answers\n+ expert-verified solutions covers everything from basic math to advanced chemistry & beyond.\n+ better grades\n+ of customers say they get better grades when they use chegg to understand their coursework.\n+ more pay\n+ of graduates with internship experience have a higher starting salary than those without.\n+ end of key stats slider\n+ \"this automated everything for me it found the right jobs for me, even drafted my note and even found alumni from my school.\"\n+ internships user\n+ learn more learn more done loading\n+ \"i could not imagine life as a student without chegg.\"\n+ mandy, studying biology\n+ learn more learn more done loading\n+ study\n+ understand your toughest subjects with step-by-step solutions and expert-verified answers. here to give you the confidence to own the grade.\n+ learn more learn more done loading\n+ internships\n+ find the right roles for you with a completely automated process that tailors your resume, auto-applies and tracks your progress.\n+ learn more learn more done loading\n+ sign up today\n+ unlock access to all the resources for you to make the most out of your semester.\n+ join now join now done loading\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "27 number(s) changed"
+   ],
+   "new_hash": "ffda9c8dc8b23f3a1c5124ef4ccdfed2f88e23e7ba5c821829c4b6c0b8f1bbce"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "chegg",
+   "name": "Chegg Study",
+   "free_tier": "No free tier; cheapest entry Chegg Study $15.95/month",
+   "has_free_tier": false,
+   "paid_from": "$15.95/month",
+   "card_required": null,
+   "expires": null,
+   "notes": "Expert Q&A service ended 18 Mar 2026; now solution library + AI help.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.chegg.com/",
+   "url": "https://www.chegg.com/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "later",
+   "service": "Later",
+   "date": "2026-12-24",
+   "source_url": "https://later.com/pricing",
+   "checked_url": "https://later.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- user\n+ 1 user\n- users\n+ 2 users\n- users\n+ 4 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "7ca49c8f55f34a275b4540dcbd8d77d14da075043a0d3ca285617cd4d0b53d51"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "later",
+   "name": "Later",
+   "free_tier": "Free plan (in help centre, not on pricing page): limited scheduling, reported 12 posts/profile/month, 1 YouTube Short/month, calendar visibility 2 weeks back/ahead, Link in Bio, introductory analytics, no AI credits",
+   "has_free_tier": true,
+   "paid_from": "Starter $18.75/month billed yearly ($25 monthly), 30 posts/profile/month, 5 AI credits/month",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Uncertain exact free post limit; Free plan is effectively hidden from pricing page. Paid plans have a 14-day card-required trial.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://later.com/pricing",
+   "url": "https://later.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "prismic",
+   "service": "Prismic",
+   "date": "2026-12-24",
+   "source_url": "https://prismic.io/pricing",
+   "checked_url": "https://prismic.io/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- user\n+ 1 user\n- users\n+ 3 users\n- users\n+ 7 users\n- users\n+ 25 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "4 number(s) changed"
+   ],
+   "new_hash": "8a41641639e2da3fa1f627e2a8fdec3957aad1b00d2d81c15a5f9a948e417ddf"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "prismic",
+   "name": "Prismic",
+   "free_tier": "Free per repository: 1 user, 2 locales, unlimited documents/types/assets, 4 million API calls/month, 100 GB CDN bandwidth/month, no overages",
+   "has_free_tier": true,
+   "paid_from": "$10/month Starter per repository, paid annually",
+   "card_required": null,
+   "expires": null,
+   "notes": "Exceeding the free allowance automatically locks the project. Visual Page Builder, GraphQL and Migration API included on Free. Card requirement not stated on the pricing page read.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://prismic.io/pricing",
+   "url": "https://prismic.io/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "circleback",
+   "service": "Circleback",
+   "date": "2026-12-24",
+   "source_url": "https://circleback.ai/pricing",
+   "checked_url": "https://circleback.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- teams\n+ 2 teams\n- teams\n+ 5 teams",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "30f60cd2f7d584cb76907dd238b94063df7f4b8938d299726d59a52c2649b0b0"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "circleback",
+   "name": "Circleback",
+   "free_tier": "Free: unlimited online and in-person meetings and members, AI notes/action items, speaker-labeled transcripts, Ask Circleback, limited automations, API/MCP/CLI access, 2 teams, 30-day meeting and recording history",
+   "has_free_tier": true,
+   "paid_from": "$15/user/mo billed annually (Pro; $18 monthly)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Official pricing page extraction did not state a card requirement, so card_required is null. Older meetings are locked by the 30-day history limit on Free.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://circleback.ai/pricing",
+   "url": "https://circleback.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "otter-ai",
+   "service": "Otter.ai",
+   "date": "2026-12-24",
+   "source_url": "https://otter.ai/pricing",
+   "checked_url": "https://otter.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- user\n+ 1 user\n- users\n+ 5 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "7246044d562da83415d1769d1215df3538dd0a4d634e6e6d96c88216d947692b"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "otter-ai",
+   "name": "Otter.ai",
+   "free_tier": "Basic plan free: 300 transcription minutes/user/month, 30 minutes max per conversation, 3 lifetime file imports, 20 AI Chat queries/month.",
+   "has_free_tier": true,
+   "paid_from": "$8.33/user/month billed yearly",
+   "card_required": false,
+   "expires": "Monthly minutes do not roll over",
+   "notes": "Consumer web/app free plan; API/webhooks are paid-tier features.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://otter.ai/pricing",
+   "url": "https://otter.ai"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "10web",
+   "service": "10Web",
+   "date": "2026-12-24",
+   "source_url": "https://10web.io/pricing",
+   "checked_url": "https://10web.io/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- extra visitors\n+ extra 10k visitors",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "3782919415cb0e547fc57bcb4619455b31463a590c84238178d39cd1790a9ab9"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "10web",
+   "name": "10Web",
+   "free_tier": "Free plan: 5 AI credits/day up to 30/month, 1 project on a 10Web subdomain, 7% store transaction fee",
+   "has_free_tier": true,
+   "paid_from": "AI Starter $14/month billed yearly ($20 monthly), 100 AI credits/month",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Recent change: early Nov 2026 checks showed trial-only (3 days, 5 credits); Dec 6 2026 pricing checks show a standing Free plan.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://10web.io/pricing",
+   "url": "https://10web.io/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "bugsnag",
+   "service": "Bugsnag",
+   "date": "2026-12-24",
+   "source_url": "https://www.bugsnag.com/pricing/",
+   "checked_url": "https://www.bugsnag.com/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- user\n+ 1 user",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "ed94c8ca3878d3db540e8ed514fcc74fc1e2eb1fc0da5dbad786cdf7ae8d31d3"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "bugsnag",
+   "name": "Bugsnag",
+   "free_tier": "1 user, 7,500 events/month, 1M spans/month, 7-day data retention, 50+ platforms",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": null,
+   "expires": null,
+   "notes": "Card requirement/expiry not stated on official pricing page text extracted (plan cards are script-rendered); limits cross-checked against Dec 2026 reads of the same official page. 14-day Enterprise trial also offered.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.bugsnag.com/pricing/",
+   "url": "https://www.bugsnag.com/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "doppler",
+   "service": "Doppler",
+   "date": "2026-12-24",
+   "source_url": "https://www.doppler.com/pricing",
+   "checked_url": "https://www.doppler.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- users\n+ 50 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "ded7c24d84cdd85b0ae259944cbd90d5f2a57074957a9270b55af98447cc9a77"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "doppler",
+   "name": "Doppler",
+   "free_tier": "Developer plan free for 3 users ($8/mo per additional user): 10 projects, 4 environments, 10 configs/environment, 5 config syncs, 50 service tokens, 3 days activity logs",
+   "has_free_tier": true,
+   "paid_from": "$8/month per additional user on Developer (first 3 free); Team $21/month per user",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Card requirement not stated on pricing page checked.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://www.doppler.com/pricing",
+   "url": "https://www.doppler.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "jasper",
+   "service": "Jasper",
+   "date": "2026-12-24",
+   "source_url": "https://www.jasper.ai/pricing",
+   "checked_url": "https://www.jasper.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ our friendly customer support team is ready to help with any issue.\n- get support\n- contact & support\n- get support\n- contact support\n- unlock the full potential of jasper through stories, tools, and expert guidance built for marketers.\n+ marketers' #1 resource for ai content tips, education, and strategy.\n- the state of ai in marketing 2026\n+ company\n- company\n- canvas\n- from advanced language models to context-aware intelligence and intuitive agents, jasper\u2019s rich product experience is designed to meet marketers where they work\u2014so they can customize ai for how they work.\n+ jasper connects your team, context, and ai agents in one, intelligent workspace.\n+ agents\n+ purpose-built agents that execute end-to-end marketing workflows.\n+ context\n+ jasper turns your brand knowledge into context that governs every output.\n+ extensibility\n+ data, integrations and mcp keep your content and jasper always connected.\n+ interfaces\n+ scale content operations with speed, precision, and control.\n+ llm optimized\n+ run your marketing on the best ai models, governed and on-brand.\n+ trust, security & reliability\n+ jasper delivers enterprise-ready security, governance, and compliance.\n+ deployment\n+ new\n+ our forward deployed experts help identify where ai can add value and build the workflows to get you there.\n+ solutions\n+ solutions by use case\n- win the new front door of search\n- measure how your brand performs across every major ai answer engine, prioritize the actions that matter, and ship brand-governed content at scale.\n- learn more\n- strategy\n- new\n- forward deployed experts who build, connect, and scale the ai workflows your marketing team runs on.\n- find where ai can do the highest-value work\n- build the first workflows with your team\n- leave a system your team can run and extend\n- context\n- jasper iq turns your brand, products, and audiences into context that governs every output.\n- brand iq\n- brand voice\n- product iq\n- style guide\n- visual guidelines\n- knowledge\n- agents\n- purpose-built agents that execute end-to-end marketing workflows\n- geo\n- research\n- translation\n- new\n- translation\n- view all agents\n- solutions\n- all solutions\n- canvas\n- ai solutions for every kind of marketer, use case or industry.\n- solutions by use case\n- scale seo, personalization, and campaigns and more\u2014driving faster, smarter marketing growth.\n- geo & ai optimization\n- monitor citation rates, identify content gaps, and generate governed content that ai will actually cite.\n+ prioritize the actions that matter.\n- create content that ranks, drives traffic & strengthens authority at scale.\n+ create content that ranks and drives traffic.\n+ campaigns\n+ launch more campaigns, fast and on-brand.\n- empower your team to target specific accounts, contacts, leads, and opportunities.\n- campaigns\n- transform briefs, insights, & channel requirements into on-brand campaign content.\n+ turn user data into scalable personalization.\n+ financial services\n+ healthcare & life sciences\n+ media & communications\n+ professional services\n+ retail & consumer goods\n+ solutions by industry\n+ technology\n- financial services\n- healthcare & life sciences\n- solutions by industry\n+ see all solutions\n- technology\n- media & entertainment\n- professional services\n- retail & consumer goods\n+ company\n+ about jasper\n+ our vision, mission, and impact.\n+ join the fastest growing ai platform for marketing.\n+ newsroom\n+ everything journalists, partners, and other humans need to tell the jasper story.\n+ legal information\n+ all of jasper\u2019s policies and agreements in one convenient place.\n- all resources\n- canvas\n- find tips, advice, and practical use cases to advance your ai marketing strategy.\n- diagnostics & tools\n- get your geo score\n- get your brand score\n+ resource library\n- discover\n+ find ebooks, reports, and more to advance your ai marketing strategy.\n+ jasper helps customers transform how they work.\n- learn\n- courses\n- explore jasper workflows\n- faq & help articles\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "5499c8002e906a95427245d2c4c0250b372f036d63873cf8578992e1480a79d3"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "jasper",
+   "name": "Jasper",
+   "free_tier": "No free tier; 7-day free trial of Pro (1 seat, 2 Brand Voices, 5 Knowledge assets), then Pro from $59/month billed yearly",
+   "has_free_tier": false,
+   "paid_from": "$59/month billed yearly",
+   "card_required": true,
+   "expires": "trial 7 days",
+   "notes": "Trial requires a card and auto-charges unless cancelled. API is Business-only (custom).",
+   "paid_models": "GPT-6 Sol and GPT-6 Luna (Agent Studio); Claude Opus 5.5 (Agent Studio); Unnamed routed models in Chat",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.jasper.ai/pricing",
+   "url": "https://www.jasper.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "modal",
+   "service": "Modal",
+   "date": "2026-12-24",
+   "source_url": "https://modal.com/pricing",
+   "checked_url": "https://modal.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 plan allows up to three users in a workspace. \u2026\n+ \u2026 plan allows up to 3 users in a workspace. \u2026\n- \u2026 i add more than three team members on the \u2026\n+ \u2026 i add more than 3 team members on the \u2026\n+ get started contact sales\n- get started contact sales\n- gpu tasks\n+ gpu",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "72f9a9371e0d1fdd316cd4a72bc434571fa6b8ec85f2b0b8058508270cdf1326"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "modal",
+   "name": "Modal",
+   "free_tier": "Starter $0/month plus compute: $30/month free compute credits, 3 workspace seats, 250 containers, 10 GPU concurrency, 1 TiB/month free egress",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": true,
+   "expires": "never",
+   "notes": "Credits cover compute only; Model API tokens are billed from the first request since 1 Sep 2026. Payment method on file reported as required in billing docs.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://modal.com/pricing",
+   "url": "https://modal.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "stackai",
+   "service": "StackAI",
+   "date": "2026-12-24",
+   "source_url": "https://www.stackai.com/pricing",
+   "checked_url": "https://www.stackai.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- projects\n+ 2 projects",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "8f9ebe4cb2dc97b2f76af2d9da432e338dc0c0ec84fb597326e32419d7d4783d"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "stackai",
+   "name": "StackAI",
+   "free_tier": "Free $0/mo: 500 runs/month, 2 projects, 1 seat, community support on Discord",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": null,
+   "expires": "never",
+   "notes": "No published self-serve paid tier: only Free and custom-priced Enterprise (SSO, on-prem/VPC, dedicated infrastructure). Acquired by Asana in 2026.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.stackai.com/pricing",
+   "url": "https://www.stackai.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "writer",
+   "service": "WRITER",
+   "date": "2026-12-24",
+   "source_url": "https://writer.com/plans/",
+   "checked_url": "https://writer.com/plans/",
+   "check_kind": "primary",
+   "diff_snippet": "- for team\n+ for 1 team\n- for team\n+ for 1 team",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "b8d4d65d2074821a23d3a3291a7fe38e38cccfd60ce744e0abc22364deb29e86"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "writer",
+   "name": "WRITER",
+   "free_tier": "No free tier; 14-day free trial of Starter (up to 5 users, 5 Playbooks, 3 active connectors), no credit card required",
+   "has_free_tier": false,
+   "paid_from": null,
+   "card_required": false,
+   "expires": "trial 14 days",
+   "notes": "Official plans page publishes no dollar price: Starter is per-seat monthly/annual with fixed credit limits, Enterprise is contact-sales. Third-party $29/$39 per seat figures are not on the official page, so paid_from is null. API access included (expanded rate limits on Enterprise).",
+   "verified_at": "2026-12-17",
+   "source_url": "https://writer.com/plans/",
+   "url": "https://writer.com/plans/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "lumen5",
+   "service": "Lumen5",
+   "date": "2026-12-24",
+   "source_url": "https://lumen5.com/pricing/",
+   "checked_url": "https://lumen5.com/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "+ check shutterstock editorial media\n- check shutterstock editorial media",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "463e3df16c2b80819d6885df063de3017a731bad7263c5c35dec21174002fc2e"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "lumen5",
+   "name": "Lumen5",
+   "free_tier": "Free $0/forever: 5 videos/month, max 2-minute videos, 720p, Lumen5 branded outro, 2 AI voiceover minutes",
+   "has_free_tier": true,
+   "paid_from": "$19/mo billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Basic $19/mo billed yearly: unlimited videos up to 10 minutes, no Lumen5 branding. Official pricing FAQ: sign up free without payment details; card only required to upgrade. Free plan includes no AI animation minutes.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://lumen5.com/pricing/",
+   "url": "https://lumen5.com/pricing/"
+  }
+ }
+]

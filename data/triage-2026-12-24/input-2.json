@@ -1,0 +1,531 @@
+[
+ {
+  "flag": {
+   "service_id": "crisp-ai",
+   "service": "Crisp AI (Hugo)",
+   "date": "2026-12-23",
+   "source_url": "https://help.crisp.chat/en/article/how-does-hugo-ai-pricing-and-billing-works-h78hkv/",
+   "checked_url": "https://help.crisp.chat/en/article/how-does-hugo-ai-pricing-and-billing-works-h78hkv/",
+   "check_kind": "primary",
+   "diff_snippet": "- how does hugo ai pricing and billing works | crisp knowledge base\n+ how do hugo ai pricing and billing work | crisp knowledge base\n- how does hugo ai pricing and billing works\n+ how do hugo ai pricing and billing work\n- learn how hugo credits, usage, and pay-as-you-go billing work in crisp.\n- hugo is crisp's ai agent , designed to handle customer conversations while keeping billing predictable. hugo is included by default starting from the mini plan, so you do not need a separate subscription to get started.\n- included hugo credits\n- each paid crisp plan includes a monthly amount of hugo credits , expressed as a usd usage value. these credits are used when hugo processes conversations, tests, and other ai-powered actions.\n- included monthly hugo credits by plan:\n- free no included hugo credits\n- mini $5 of hugo credits\n- essentials $25 of hugo credits\n- plus $75 of hugo credits\n- credits reset every billing cycle, currently on the 4th of the month .\n- hugo usage during a trial also consumes credits. testing, training, and playground usage can still use paid ai models, even before your workspace becomes a paid subscription.\n- check your remaining credits\n+ check usage and remaining credits\n- to review your current credit balance, go to crisp , then open ai agent agent billing .\n- if you recently ended a trial or switched to a paid plan, included credits may appear after the billing charge is processed. this can take about 1 to 2 hours after the charge goes through.\n- hugo credits are token-based . the more context hugo needs to read and the more detailed the conversation becomes, the more credits are consumed.\n- message length longer customer messages and replies use more tokens\n- language complexity some languages and requests can require more tokens\n- on average, a full hugo-handled conversation costs around $0.05 to $0.10 usd , but this remains only an estimate. your real cost depends on your setup, the model selected, and the type of conversations hugo handles.\n- this walkthrough explains which parts of your hugo setup can increase credit usage and how to reduce costs without hurting customer support quality.\n- shorter replies usually consume fewer tokens. review your hugo instructions and ask hugo to be direct, structured, and concise where appropriate.\n- by default, once included hugo credits are consumed, hugo stops answering automatically and incoming conversations are escalated to human operators until credits become available again.\n- to let hugo continue answering beyond included credits, enable pay-as-you-go from crisp in ai agent billing pay as you go .\n- continue using hugo after included credits are consumed\n- set billing limits\n- if your workspace is still in a trial period, pay-as-you-go may remain unavailable until the trial ends.\n- how do i add more hugo credits?\n- go to crisp , then open ai agent billing pay as you go and enable pay-as-you-go . additional hugo usage will then be billed according to the limits you configure.\n- are workflows counted in hugo pricing?\n- no. workflows are not billed as hugo usage and do not consume hugo credits. if you previously used a legacy magicreply (deprecated) workflow block, it keeps its own workflow behavior and does not turn the whole workflow into hugo usage.\n- what happens when my hugo credits are fully consumed?\n- if pay-as-you-go is disabled, hugo stops answering automatically. new conversations are escalated to human operators until credits reset or additional usage is enabled.\n- why did my credit balance not refresh after upgrading?\n- included credits can take about 1 to 2 hours to appear after the subscription charge is processed. if the balance still does not refresh, send a test message in ai agent evaluate playground to refresh the billing display.\n+ check which ai activity uses your workspace\u2019s credits, how to allow extra spend, and when a conversation reaches its own budget.\n+ understand what uses credits\n- how hugo billing works\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 66,
+   "relevance_reasons": [
+    "deprecated",
+    "limit",
+    "trial",
+    "tokens",
+    "requests",
+    "5 amount(s) changed",
+    "3 number(s) changed"
+   ],
+   "new_hash": "1a3a3e1a51d4b815d9523e92dfc31e8cd41233f183965cf4ad413ecac11075d9"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "crisp-ai",
+   "name": "Crisp AI (Hugo)",
+   "free_tier": "Free plan: 2 seats, SDKs included; no Hugo AI credits included on Free",
+   "has_free_tier": true,
+   "paid_from": "$45/workspace/mo (Mini, includes $5 Hugo credits/mo)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "14-day all-features trial, no card. AI agent credits start on Mini.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://help.crisp.chat/en/article/how-does-hugo-ai-pricing-and-billing-works-h78hkv/",
+   "url": "https://help.crisp.chat/en/article/how-does-hugo-ai-pricing-and-billing-works-h78hkv/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "brevo",
+   "service": "Brevo",
+   "date": "2026-12-24",
+   "source_url": "https://www.brevo.com/features/email-api/",
+   "checked_url": "https://www.brevo.com/features/email-api/",
+   "check_kind": "primary",
+   "diff_snippet": "+ free smtp server\n+ migrate from mailchimp\n+ product\n+ email marketing\n+ email mcp\n+ transactional email\n+ wallet\n+ enterprise solution\n+ all features\n+ integrations\n+ gdpr\n+ security\n+ product updates\n+ compare\n+ brevo vs constant contact\n+ brevo vs hubspot\n+ brevo vs klaviyo\n+ brevo vs mailchimp\n+ bulk email service\n+ email marketing platforms\n+ hubspot alternatives\n+ mailchimp alternatives\n+ brevo reviews\n+ resources\n+ help center\n+ platform status\n+ community\n+ glossary\n+ email templates\n+ ebooks & webinars\n+ developers\n+ tools & calculators\n+ partners\n+ all partner programs\n+ affiliates\n+ agency partners\n+ find an expert\n+ integration partners\n+ startups & vcs\n+ company\n+ about us\n+ contact us\n+ leadership\n+ press\n+ acceptable use policy\n+ b corp\n+ carbon footprint\n+ cookie settings\n+ facts about brevo\n+ legal notice\n+ non profits\n+ responsible disclosure\n+ terms of service",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 40,
+   "relevance_reasons": [
+    "no baseline excerpt to diff"
+   ],
+   "new_hash": "dc9daa70f5044b43e2ccbfa0dd61dc2941e212c75a14a31f81b920a92046c8ad"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "brevo",
+   "name": "Brevo",
+   "free_tier": "300 email sends/day; storage for up to 100,000 contacts; 1 marketing seat; marketing automation up to 2,000 contacts",
+   "has_free_tier": true,
+   "paid_from": "$9/month",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Officially free forever, no time limit. Daily cap is the binding constraint. Official email-API page; FAQ states the free-plan daily limit.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://www.brevo.com/features/email-api/",
+   "url": "https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "novita-ai",
+   "service": "Novita AI",
+   "date": "2026-12-23",
+   "source_url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
+   "checked_url": "https://blogs.novita.ai/are-there-any-open-source-llm-api-keys-available/",
+   "check_kind": "primary",
+   "diff_snippet": "- are there free open-source llm api keys in 2026? yes, but not all stay free - novita\n+ how to get a free llm api key without a credit card - novita\n- \u2026 \"author\": {\"@id\": \"https://novita.ai/#organization\"}, \"description\": \"looking for a free open-source llm api key? see which providers offer permanent free tiers, monthly credits, or self-hosted access instead of a fully free hosted api.\", \"headline\": \"are there free open-source llm api keys in 2026? yes, but not all stay free\", \"inlanguage\": \"en-us\", \"ispartof\": {\"@id\": \u2026\n+ \u2026 \"author\": {\"@id\": \"https://novita.ai/#organization\"}, \"description\": \"get a free llm api key through openrouter or google ai studio. check verification requirements and quota limits, then run a short request with curl.\", \"headline\": \"how to get a free llm api key without a credit card\", \"inlanguage\": \"en-us\", \"ispartof\": {\"@id\": \u2026\n- yes \u2014 several providers give you a free api key to call open-source llms, but \u201cfree\u201d splits into three very different deals: a permanent free tier\u2026yes \u2014 several providers give you a free api key to call open-source llms, but \u201cfree\u201d splits into three very different deals: a permanent free tier\u2026hich bucket they fall into, so you can pick based on how long you actually need free access rather than getting surprised by a bill in week three.\n+ for a first api call without entering a card, start with openrouter free if you\u2019re flexible about the model, or google ai studio if you want to te\u2026for a first api call without entering a card, start with openrouter free if you\u2019re flexible about the model, or google ai studio if you want to te\u2026 billing tier and the model\u2019s free-tier availability. the easiest mistake is to create a free key and then copy a paid model id from a quickstart.\n- the short answer: yes, with three kinds of \u201cfree\u201d\n+ choose a free api for your first request\n- free form 1: permanent free-tier llm apis (rate-limited, never expire)\n+ gemini api free tier\n+ short text request\n+ test\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": null,
+   "priority": 34,
+   "relevance_reasons": [
+    "quota",
+    "credits",
+    "credit card",
+    "billing",
+    "1 number(s) changed"
+   ],
+   "new_hash": "3f0be5540e29d58e62aeb6325f9552049400beb1dd36a370bd93ee52d71f496d"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "novita-ai",
+   "name": "Novita AI",
+   "free_tier": "Rotating set of open-weight models priced at $0 per token; referral program gives $10 LLM API credit to both sides",
+   "has_free_tier": true,
+   "paid_from": "pay-as-you-go per token",
+   "card_required": null,
+   "expires": null,
+   "notes": "Free models rotate; evidence from official blog Aug-Oct 2026, December lineup unconfirmed.",
+   "free_models": "Apodex 1.1 Mini (listed free, Nov 2026); Rotating $0 open-weight models",
+   "paid_models": "DeepSeek V4.1 Flash / V4 Pro; GLM 5.3 / 5.3 Flash; Kimi K3 / K3.1 Pro; Qwen3.8 Max; Ling 3.0 Flash",
+   "verified_at": "2026-12-24",
+   "source_url": "https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/",
+   "url": "https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "runware",
+   "service": "Runware",
+   "date": "2026-12-24",
+   "source_url": "https://runware.ai/pricing",
+   "checked_url": "https://runware.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- $0 . 12 / second\n+ $0.12 $0 . 09 / second \u00b7 save ~ 25 %",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 20,
+   "relevance_reasons": [
+    "1 amount(s) changed",
+    "3 number(s) changed"
+   ],
+   "new_hash": "1052b65c3ab6b4d0ae7783c4bbc3fcc7ebe413f89d792c9cadd093661940536b"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "runware",
+   "name": "Runware",
+   "free_tier": "$2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+   "has_free_tier": true,
+   "paid_from": "pay-as-you-go per generation",
+   "card_required": null,
+   "expires": null,
+   "notes": "One-time trial credit, business-email signups only. Credit expiry not stated.",
+   "free_models": "Model catalog via $2 credit (business-email signups)",
+   "paid_models": "Ideogram 4.6; Seedream 5.5; Kling Image 4.0; FLUX family; Seedance video; 300+ priced models",
+   "verified_at": "2026-12-19",
+   "source_url": "https://runware.ai/pricing",
+   "url": "https://runware.ai"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "gitlab-ci",
+   "service": "GitLab CI",
+   "date": "2026-12-24",
+   "source_url": "https://about.gitlab.com/pricing",
+   "checked_url": "https://about.gitlab.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"0.00\", \"pricecurrency\": \"usd\", \"pricevaliduntil\": \".000z\"}, {\"@type\": \"offer\", \"availability\": \"https://schema.org/instock\", \u2026\n+ \u2026 \"0.00\", \"pricecurrency\": \"usd\", \"pricevaliduntil\": \"2027-12-30t00:00:00.000z\"}, {\"@type\": \"offer\", \"availability\": \"https://schema.org/instock\", \u2026\n- \u2026 user per month\"}, \"pricevaliduntil\": \".000z\", \"url\": \"https://about.gitlab.com/pricing/premium/\"}, {\"@type\": \"offer\", \u2026\n+ \u2026 user per month\"}, \"pricevaliduntil\": \"2027-12-30t00:00:00.000z\", \"url\": \"https://about.gitlab.com/pricing/premium/\"}, {\"@type\": \"offer\", \u2026\n- \u2026 information\", \"pricecurrency\": \"usd\"}, \"pricevaliduntil\": \".000z\", \"url\": \"https://about.gitlab.com/pricing/ultimate/\"}]}, {\"@context\": \"https://schema.org\", \u2026\n+ \u2026 information\", \"pricecurrency\": \"usd\"}, \"pricevaliduntil\": \"2027-12-30t00:00:00.000z\", \"url\": \"https://about.gitlab.com/pricing/ultimate/\"}]}, {\"@context\": \"https://schema.org\", \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "5 number(s) changed"
+   ],
+   "new_hash": "023fdfeb706da2d679741f4b2e1f530e4da36e8725b8c33d7ca9ef5706aed30e"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "gitlab-ci",
+   "name": "GitLab CI",
+   "free_tier": "GitLab.com Free: 400 compute minutes/month per top-level group on GitLab-hosted runners (card/debit verification required to use hosted runners on Free; not required with your own runners); 5 users per private top-level group; 10 GiB storage per project; self-hosted runners unlimited",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": true,
+   "expires": "never",
+   "notes": "No card to sign up, but card verification is required to use GitLab.com shared/hosted runners. Official pricing page was blocked to the fetcher; figures corroborated by multiple Dec 2026 sources citing it.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://about.gitlab.com/pricing",
+   "url": "https://about.gitlab.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "openai-api",
+   "service": "OpenAI API",
+   "date": "2026-12-24",
+   "source_url": "https://developers.openai.com/api/docs/pricing",
+   "checked_url": "https://developers.openai.com/api/docs/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ migrate from agent builder\n+ migrate from evals\n+ migration guide\n- migrate from agent builder\n- migrate from evals\n- migration guide\n+ migration guide\n- migration guide\n+ migrate to gpt-live\n- migrate to gpt-live\n+ migrate custom gpts to plugins\n- migrate custom gpts to plugins\n- promotional ultrafast pricing for gpt-6.2 astra and sol ends (pacific time). starting march 1, ultrafast costs 6\u00d7 the standard rate for these models.\n+ promotional ultrafast pricing for gpt-6.2 astra and sol ends february 28, 2027 (pacific time). starting march 1, ultrafast costs 6\u00d7 the standard rate for these models.\n- for gpt-6.3 astra for law, promotional pricing is available through .\n+ for gpt-6.3 astra for law, promotional pricing is available through march 31, 2027.\n- for gpt-6 astra for law, gpt-6.2 astra for law, gpt-6 rosalind, and the healthcare model configurations listed here, promotional pricing is available at least through .\n+ for gpt-6 astra for law, gpt-6.2 astra for law, gpt-6 rosalind, and the healthcare model configurations listed here, promotional pricing is available at least through december 31, 2026.\n- fine-tuning is closed to new users. starting , you can\u2019t submit new self-serve fine-tuning jobs. fine-tuned models remain available for inference until their base models shut down. deprecation timeline .\n+ fine-tuning is closed to new users. starting december 15, 2026, you can\u2019t submit new self-serve fine-tuning jobs. fine-tuned models remain available for inference until their base models shut down. deprecation timeline .\n+ legacy apis\n+ openai crawlers\n+ supported countries\n+ terms and policies\n- legacy apis\n- openai crawlers\n- supported countries\n- terms and policies\n+ prompt engineering\n+ prompt generation\n- prompt engineering\n- prompt generation\n+ managing sessions\n- managing sessions\n- security & privacy\n+ security & privacy\n+ skill controls\n- skill controls",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "162c3a39e6473f875f88dd61441672fe516c7156a8aab201715ac1389be004e6"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "openai-api",
+   "name": "OpenAI API",
+   "free_tier": "No free tier",
+   "has_free_tier": false,
+   "paid_from": "pay-as-you-go per token, e.g. gpt-6-luna $0.10 input / $0.50 output per 1M tokens",
+   "card_required": true,
+   "expires": null,
+   "notes": "Official pricing lists only paid per-token rates; no signup credit or free allowance published. Developer docs pricing page replacing the JS-shell platform pricing page.",
+   "free_models": null,
+   "paid_models": "GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra",
+   "verified_at": "2026-12-19",
+   "source_url": "https://developers.openai.com/api/docs/pricing",
+   "url": "https://platform.openai.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "tencent-tokenhub-hunyuan",
+   "service": "Tencent Cloud TokenHub (Hunyuan)",
+   "date": "2026-12-23",
+   "source_url": "https://cloud.tencent.com/document/product/1729/97731",
+   "checked_url": "https://cloud.tencent.com/document/product/1729/97731",
+   "check_kind": "primary",
+   "diff_snippet": "- \b\u0000\u0000\u0000\u0000\u0000\u0000\u0003}{{\u001b\u0575s 4'/6j`is(>i\u07914\u001a1\u001a1i'@c\u0012\b\u0004 \u0016b($@!$\u0001|s,_+h$krq\u0633zk{}\u000f?6 0\u0013vw=\u0018\u04af\u0007geux\u0017|?_\u0011'\u067a\u001bv u/#\u0014z|fo^i\u0015g\u0002\u007f+\u0469{e13w~\u0010zwjlu 9r\u0015*6n\u0015hrnuvfqu2nq \u000ex\u0018o>\"]\u04d5`\u2026\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003}{{\u001b\u0575s 4'/6j`is(>i\u07914\u001a1\u001a1i'@c\u0012\b\u0004 \u0016b($@!$\u0001|s,_+h$krq\u0633zk{}\u000f?6 0\u0013vw=\u0018\u04af\u0007geux\u0017|?_\u0011'\u067a\u001bv u/#\u0014z|fo^i\u0015g\u0002\u007f+\u0469{e13w~\u0010zwjlu 9r\u0015*6n\u0015hrnuvfqu2nq \u000ex\u0018o>\"]\u04d5`\u20267\u0017m\u000fmavg\u0795\\vh\u06d5'~+ < 4\u0017\\\u0019|h \u0096\u0721m sns#_ \u0579$.s+b7(wrsn[\u0016ugn\u000e \u0579o\u001b>9+?%k\u0004w\bhe[s}a1;\"!ua\u0019z}_y l{dkrs\u0000\u05b9at@_di\u0012yn\u059fhi 8e0@a,k1i h\bq \u314ev*s>i}\u0017 ?8m:>|\u0017c\ba\u00189{ ?~s\n+ \b\u0000\u0000\u0000\u0000\u0000\u0000\u0003}{\u001b\u0559w b\u001bff7:\u0002nf f\u001ay#f#;y\u00024$@bz\bo) ]($\uc7f2k\u001333\u001a\u0252- \u015fs\\=3\u0007 |wt j{~znys^:l\u04ed|1/\\ \u0011\\ zye pqjx\u0013:b9n(z9e\u0018\u031e\u0007 /__its ogvixta}\u0583\u07ee^t\u0628\u0011r\u01dd(u[\\r3]~t |kv?~qi}\u2026\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003}{\u001b\u0559w b\u001bff7:\u0002nf f\u001ay#f#;y\u00024$@bz\bo) ]($\uc7f2k\u001333\u001a\u0252- \u015fs\\=3\u0007 |wt j{~znys^:l\u04ed|1/\\ \u0011\\ zye pqjx\u0013:b9n(z9e\u0018\u031e\u0007 /__its ogvixta}\u0583\u07ee^t\u0628\u0011r\u01dd(u[\\r3]~t |kv?~qi}\u2026\u0004\u0018xlg\u0015 z`y\u0015'>\u001bzz s.}>y\u0004a cg.b /\u0017~ls=*$\u03ef~y\u0366u`^\u000f\u007f9\u0012.(sa\u000e\u0005\u0014\u0018yxw cfvy\"p\u034e'\u079d\u007ft1 < 39q b>>wh\u0018`\u035eks\u0760k`\b3\u007f [\u0579g al\u0011fy2)\u0004l\u0019ro>s \u000eicoupx8oz s-t9.0|\u0002# {d :7\u045fk(\b\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "8 number(s) changed"
+   ],
+   "new_hash": "3cd83fa4c24856eb38ad6a422794871de29bc7de4830bec8b042ffbb80e0180b"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "tencent-tokenhub-hunyuan",
+   "name": "Tencent Cloud TokenHub (Hunyuan)",
+   "free_tier": "New-user package: 1M free tokens per language model, claimable until 2026-12-31, valid 1 year from claim",
+   "has_free_tier": false,
+   "paid_from": "pay-as-you-go per token, e.g. Hunyuan-a13b CNY 0.5 input / CNY 2 output per 1M tokens",
+   "card_required": null,
+   "expires": "Free package claimable until 2026-12-31; tokens valid 1 year",
+   "notes": "Chinese provider. One-off trial package, so has_free_tier=false. Real-name verification required on Tencent Cloud. Free models include Hunyuan/Hy, DeepSeek, Kimi, GLM and MiniMax language models per official TokenHub docs. Terms verified 2026-12-18 on official TokenHub free-package doc (cloud.tencent.com/document/product/1823/130053); earlier USD balance-freeze claim not found there and removed.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://cloud.tencent.com/document/product/1729/97731",
+   "url": "https://console.cloud.tencent.com/tokenhub/models"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "hostinger-ai-builder",
+   "service": "Hostinger AI Builder",
+   "date": "2026-12-24",
+   "source_url": "https://www.hostinger.com/horizons-ai",
+   "checked_url": "https://www.hostinger.com/horizons-ai",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 2.99, \"pricecurrency\": \"usd\", \"pricevaliduntil\": \"\", \"url\": \"https://www.hostinger.com/horizons-ai\"}, {\"@id\": \"https://www.hostinger.com/horizons-ai#unlimited\", \u2026\n+ \u2026 2.99, \"pricecurrency\": \"usd\", \"pricevaliduntil\": \"2027-12-24\", \"url\": \"https://www.hostinger.com/horizons-ai\"}, {\"@id\": \"https://www.hostinger.com/horizons-ai#unlimited\", \u2026\n- \u2026 3.99, \"pricecurrency\": \"usd\", \"pricevaliduntil\": \"\", \"url\": \"https://www.hostinger.com/horizons-ai\"}, {\"@id\": \"https://www.hostinger.com/horizons-ai#cloud-economy\", \u2026\n+ \u2026 3.99, \"pricecurrency\": \"usd\", \"pricevaliduntil\": \"2027-12-24\", \"url\": \"https://www.hostinger.com/horizons-ai\"}, {\"@id\": \"https://www.hostinger.com/horizons-ai#cloud-economy\", \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "576500f4d3b15f37d0766d120478e03d4264142b39c935e7f0204fdfa6c7cd3d"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "hostinger-ai-builder",
+   "name": "Hostinger AI Builder",
+   "free_tier": "Trial only: no standing free plan; both building modes can be tested free with 500 free Hostinger credits to start; publishing requires a paid hosting plan",
+   "has_free_tier": false,
+   "paid_from": "Premium hosting $2.99/month on a 48-month term (promotional, renews at $10.99/month)",
+   "card_required": false,
+   "expires": null,
+   "notes": "Trial duration not confirmed on current official page (older checks said 14 days); promotional hosting prices vary by date/region.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://www.hostinger.com/horizons-ai",
+   "url": "https://www.hostinger.com/horizons-ai"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "squarespace-ai",
+   "service": "Squarespace AI",
+   "date": "2026-12-24",
+   "source_url": "https://www.squarespace.com/pricing",
+   "checked_url": "https://www.squarespace.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"us\"}], \"name\": \"plus \u2014 annually\", \"price\": \"588.00\", \"pricecurrency\": \u2026\n+ \u2026 \"us\"}], \"name\": \"plus \u2014 monthly\", \"price\": \"65.00\", \"pricecurrency\": \"usd\", \"pricespecification\": {\"@type\": \"unitpricespecification\", \"billingdu\u2026\u2026 \"us\"}], \"name\": \"plus \u2014 monthly\", \"price\": \"65.00\", \"pricecurrency\": \"usd\", \"pricespecification\": {\"@type\": \"unitpricespecification\", \"billingdu\u2026ategory\": \"subscription\", \"eligibleregion\": [{\"@type\": \"country\", \"name\": \"us\"}], \"name\": \"plus \u2014 annually\", \"price\": \"588.00\", \"pricecurrency\": \u2026\n- get started\n- get started\n- get started\n- get started\n- get started\n- get started\n- get started\n- get started\n- get started\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 8,
+   "relevance_reasons": [
+    "billing",
+    "1 number(s) changed"
+   ],
+   "new_hash": "68f9bf045c466dcea34cc73e756bc4891347bae6dc14051c7f6710f300e6b48f"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "squarespace-ai",
+   "name": "Squarespace AI",
+   "free_tier": "Trial only: no free plan; every site starts with a 14-day free trial, no card required, publishing requires a paid plan. Paid Basic includes only 10 one-time AI credits",
+   "has_free_tier": false,
+   "paid_from": "Basic $19/month billed yearly ($25 monthly); Core $29/month billed yearly with 20 AI credits/month",
+   "card_required": false,
+   "expires": "trial 14 days",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.squarespace.com/pricing",
+   "url": "https://www.squarespace.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "auth0",
+   "service": "Auth0",
+   "date": "2026-12-24",
+   "source_url": "https://auth0.com/pricing",
+   "checked_url": "https://auth0.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- organizations\n+ 5 organizations",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "2b365db32a0a6a64ba6a10c5245b6340255341c3c6dd781c44357d94f47d2641"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "auth0",
+   "name": "Auth0",
+   "free_tier": "Free: up to 25,000 monthly active users; 1 tenant; 3 admins; unlimited social connections; passwordless and passkeys; 5 organizations; 1,000 machine-to-machine authentications; 1-day log retention; 1 custom domain (credit-card verification required for custom domains)",
+   "has_free_tier": true,
+   "paid_from": "$35/month (Essentials)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "No card to sign up, but credit-card verification is required for the custom domain.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://auth0.com/pricing",
+   "url": "https://auth0.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "clerk",
+   "service": "Clerk",
+   "date": "2026-12-24",
+   "source_url": "https://clerk.com/pricing",
+   "checked_url": "https://clerk.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- members\n+ 20 members",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "8c20eb26bab438c56a8c63b205454599a30f3dd0486aab91c57b9f7fe2e65c69"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "clerk",
+   "name": "Clerk",
+   "free_tier": "Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations; custom domain; fixed 7-day session lifetime; 1-day log retention",
+   "has_free_tier": true,
+   "paid_from": "$20/month billed annually (Pro)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Free tier raised 10,000 to 50,000 MRU on 2026-02-05. MFA/passkeys/enterprise SSO are paid features.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://clerk.com/pricing",
+   "url": "https://clerk.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "hailuo-minimax",
+   "service": "Hailuo AI (MiniMax)",
+   "date": "2026-12-24",
+   "source_url": "https://hailuoai.video/doc/payment-policy.html",
+   "checked_url": "https://hailuoai.video/doc/payment-policy.html",
+   "check_kind": "primary",
+   "diff_snippet": "- new user benefits: new users who register an account on or after will receive a one-time welcome package of free credits. these credits will expire three days after being granted. this offer is limited to one package per user.\n+ new user benefits: new users who register an account on or after june 18, 2025 will receive a one-time welcome package of free credits. these credits will expire three days after being granted. this offer is limited to one package per user.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "96e26b8b479bf8df1c389fbff30d8874725362f624a3f73b33502a08d422e0f4"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "hailuo-minimax",
+   "name": "Hailuo AI (MiniMax)",
+   "free_tier": "Trial only: Free plan with 0 monthly credits; new users receive a one-time welcome package of free credits (amount not published in official terms), watermarked downloads.",
+   "has_free_tier": true,
+   "paid_from": "$14.99/month Standard",
+   "card_required": false,
+   "expires": "Welcome credits expire 3 days after being granted",
+   "notes": "Consumer web app, not API. One welcome package per user.",
+   "free_models": "Hailuo-series models",
+   "paid_models": "MiniMax H3; Veo 3.1; Sora 2",
+   "verified_at": "2026-12-17",
+   "source_url": "https://hailuoai.video/doc/payment-policy.html",
+   "url": "https://hailuoai.video"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "maptiler",
+   "service": "MapTiler",
+   "date": "2026-12-24",
+   "source_url": "https://www.maptiler.com/cloud/pricing/",
+   "checked_url": "https://www.maptiler.com/cloud/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- team members\n+ 3 team members\n- team members\n+ 3 team members",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "8d0dba01faec6c3a1762868be58576a552cdfbedd582d436e344dfd0c72b3201"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "maptiler",
+   "name": "MapTiler",
+   "free_tier": "5,000 sessions/mo, 1,000 search sessions/mo, 2,000 3D sessions/mo, 100,000 API requests/mo, 5 GB storage (1 file), 5 custom styles, 1 API key",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": false,
+   "expires": "never",
+   "notes": "Testing/personal/non-commercial use only; MapTiler logo on map; no extra usage on Free.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.maptiler.com/cloud/pricing/",
+   "url": "https://www.maptiler.com/cloud/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "prime-intellect",
+   "service": "Prime Intellect",
+   "date": "2026-12-24",
+   "source_url": "https://docs.primeintellect.ai/sandboxes/overview",
+   "checked_url": "https://docs.primeintellect.ai/sandboxes/overview",
+   "check_kind": "primary",
+   "diff_snippet": "- sandboxes are billed while running. for our new launch, these rates are valid through :\n+ sandboxes are billed while running. for our new launch, these rates are valid through december 22, 2026:",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "092feec0ab97e27d12857ca104cca186069175964bac9b3d1d3e96d5f412cf99"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "prime-intellect",
+   "name": "Prime Intellect",
+   "free_tier": "No free tier \u2014 prepaid wallet, no signup credits found",
+   "has_free_tier": false,
+   "paid_from": "sandboxes from $0.02/vCPU/hr, no minimum spend",
+   "card_required": null,
+   "expires": null,
+   "notes": "Runs admitted against wallet balance.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://docs.primeintellect.ai/sandboxes/overview",
+   "url": "https://www.primeintellect.ai/compute"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "uizard",
+   "service": "Uizard",
+   "date": "2026-12-24",
+   "source_url": "https://uizard.io/pricing",
+   "checked_url": "https://uizard.io/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- projects\n+ 2 projects",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "ee9c5d12d590e73f4b6113874e7f89a1a787fd0b22c476084b90f361e2ef1688"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "uizard",
+   "name": "Uizard",
+   "free_tier": "Free plan: 3 AI generations/month, 2 projects, 5 screens per project, 400 components per organization, 10 templates, 1x exports, unlimited viewers/commenters",
+   "has_free_tier": true,
+   "paid_from": "Pro $12/creator/month billed yearly ($19 monthly)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Help-centre wording has mentioned 2 Autodesigner generations/month vs 3 AI generations/month on pricing.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://uizard.io/pricing",
+   "url": "https://uizard.io/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "fish-audio",
+   "service": "Fish Audio",
+   "date": "2026-12-24",
+   "source_url": "https://fish.audio/plan/",
+   "checked_url": "https://fish.audio/plan/",
+   "check_kind": "primary",
+   "diff_snippet": "- premium subscribers can use verified voices (that you own) for commercial purposes. free plan users can only use generated content for personal, non-commercial projects. please review our terms of service for detailed usage rights.\n+ yes, on a paid plan, if you have the rights to the voice. every paid plan includes a commercial license for the audio you make. a plan doesn't give you rights to a voice someone else made: use your own voices, or make sure the voice's owner allows it. audio made on the free plan is for personal, non-commercial projects only. see our terms of service for details.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "182372713a58e57befa64509440c1fb8769a90073b489a8aee3e16d90dbff794"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "fish-audio",
+   "name": "Fish Audio",
+   "free_tier": "Free Tier: 8,000 credits/month (up to about 7 minutes of generation), up to 500 characters per generation, 3 public voice slots, no credit card needed",
+   "has_free_tier": true,
+   "paid_from": "$15/month",
+   "card_required": false,
+   "expires": "Monthly credits reset each month; unused credits/minutes do not roll over",
+   "notes": "Pricing page card and FAQ conflict on free commercial use; FAQ says free output is personal/non-commercial only, so treat free as non-commercial. Plus shown at $15/mo (annual/promo pricing varies). API billed separately; an s2.1-pro-free API model is listed at $0 under fair use.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://fish.audio/plan/",
+   "url": "https://fish.audio/plan/"
+  }
+ }
+]

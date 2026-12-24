@@ -1,0 +1,525 @@
+[
+ {
+  "flag": {
+   "service_id": "riverside",
+   "service": "Riverside",
+   "date": "2026-12-24",
+   "source_url": "https://riverside.com/pricing",
+   "checked_url": "https://riverside.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- up to 20% off yearly plans\n+ up to 31% off yearly plans\n- it appears you\u2019re viewing the page in the staging environment, so the information shown may not be up to date. to view the most accurate and up-to-date version, please visit the pricing page on the official website.\n+ we couldn't load current prices. please refresh the page.\n+ $35\n+ $24\n+ $45\n+ $34\n+ $99\n+ $79\n- $29 $24 /mo\n+ $35 $24 /mo\n- $39 $34 /mo\n+ $45 $34 /mo\n- \u2026 saves you up to 20% - pro drops from $29 to $24/month, grow from $39 to $34, and webinar \u2026\n+ \u2026 saves you up to 31%: pro drops from $35 to $24/month, grow from $45 to $34, and webinar \u2026",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 44,
+   "relevance_reasons": [
+    "pricing",
+    "price",
+    "6 amount(s) changed",
+    "2 number(s) changed"
+   ],
+   "new_hash": "be64a71ff245b3fc3725f5d21d1f796cf78b0536fdf769505dfadca8689047d0"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "riverside",
+   "name": "Riverside",
+   "free_tier": "No free tier (free plan replaced by trial in 2026); 14-day free trial with card required, then Pro from $24/month billed yearly",
+   "has_free_tier": false,
+   "paid_from": "$24/month billed yearly",
+   "card_required": true,
+   "expires": "trial 14 days",
+   "notes": "Uncertain/conflicting: legacy riverside.fm page and hidden pricing-page code still mention a $0 tier, and monthly Pro reads conflict ($29 vs $35); current pricing page lists no free plan.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://riverside.com/pricing",
+   "url": "https://riverside.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "faceapp",
+   "service": "FaceApp",
+   "date": "2026-12-24",
+   "source_url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+   "checked_url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 technology that sincerely deserves stars if you\u2019re interested \u2026\n+ \u2026 technology that sincerely deserves 5 stars if you\u2019re interested \u2026\n- \u2026 technology that sincerely deserves stars if you\u2019re interested \u2026\n+ \u2026 technology that sincerely deserves 5 stars if you\u2019re interested \u2026\n- 170.7 mb\n+ 173.1 mb\n- faceapp pro $20.00\n+ credit pack 500 $5.00\n- #80\n+ #92\n- 170.7\n+ 173.1\n- 27.0.1\n+ 27.0.2\n+ 27.0.1 dec 14\n- 26.0.0 jan 28\n- version 27.0.1\n+ version 27.0.2\n+ faceapp helps you perfect your selfies effortlessly \u2014 and we\u2019ve just made it even smoother. we\u2019ve fine-tuned editing performance and enhanced stability, making your favorite features faster and easier to use. update now and keep your selfies fresh and naturally stunning! thanks for choosing faceapp! \u2013 the faceapp team\n- faceapp helps you perfect your selfies effortlessly \u2014 and we\u2019ve just made it even smoother. we\u2019ve fine-tuned editing performance and enhanced stability, making your favorite features faster and easier to use. update now and keep your selfies fresh and naturally stunning! thanks for choosing faceapp! \u2013 the faceapp team",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 36,
+   "relevance_reasons": [
+    "credit",
+    "2 amount(s) changed",
+    "13 number(s) changed"
+   ],
+   "new_hash": "947f83199d0766221a376ac8f4abbd3aecb1e7355df66e43c89bfcfb63ffa1c3"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "faceapp",
+   "name": "FaceApp",
+   "free_tier": "Free download with a limited set of filters; watermarked saves, all filters/tools need PRO",
+   "has_free_tier": true,
+   "paid_from": "FaceApp PRO in-app only; US App Store lists PRO purchases at $10-$100 without labelling billing periods",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Uncertain: no public web pricing; PRO monthly/yearly prices are shown only inside the app and vary by country. PRO removes watermark; personal use only per terms.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+   "url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "resume-io",
+   "service": "Resume.io",
+   "date": "2026-12-24",
+   "source_url": "https://resume.io/pricing",
+   "checked_url": "https://resume.io/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- after 7 days, auto-renews to $29.95 billed every 4 weeks\n+ after 7 days, auto-renews to \u00a319.95 billed every 4 weeks\n- auto-renews to $49.95 billed every 3 months\n+ auto-renews to \u00a349.95 billed every 3 months\n- cookies improve your experience\n- we use cookies to make our website work better. they improve your experience and help with our advertising and analysis. by agreeing, you accept that your data may be shared with our colleagues in the usa. you can reject cookie permission at any time, just send an email to privacy@resume.io . please see our cookie policy for more detail.\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": false,
+   "priority": 24,
+   "relevance_reasons": [
+    "2 amount(s) changed",
+    "2 number(s) changed"
+   ],
+   "new_hash": "6dd333038eeb89c1f7faeaa38bd482612849be808d60bdb51c1bbc2d3ef96fe8"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "resume-io",
+   "name": "Resume.io",
+   "free_tier": "Free: 1 resume, TXT download only (PDF free in one template per reports)",
+   "has_free_tier": true,
+   "paid_from": "$29.95/4 weeks after $2.95 7-day trial; $49.95/3 months",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Trial requires card and auto-renews every 4 weeks.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://resume.io/pricing",
+   "url": "https://resume.io/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "descript-app",
+   "service": "Descript free",
+   "date": "2026-12-24",
+   "source_url": "https://www.descript.com/pricing",
+   "checked_url": "https://www.descript.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 1}, {\"@type\": \"listitem\", \"item\": \"https://www.descript.com/sanity-experiment-internal\", \"name\": \"sanity experiment internal\", \"position\": 2}, {\u2026nal/live\", \"name\": \"live\", \"position\": 3}, {\"@type\": \"listitem\", \"item\": \"https://www.descript.com/sanity-experiment-internal/live/~pricing\", \"nam\u2026age%22%2c0%5d%5d\", \"name\": \"%5b%5b%22marketing experiment 2026 09 01 pricing aa%22%2c%22treatment%22%2c2%2c%22page%22%2c0%5d%5d\", \"position\": 6}]}\n+ \u2026 1}, {\"@type\": \"listitem\", \"item\": \"https://www.descript.com/pricing\", \"name\": \"pricing\", \"position\": 2}]}\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "10 number(s) changed"
+   ],
+   "new_hash": "d48de15b8c9810332642382a186a7e344a4d9a65b6e43994a07bbd180c066219"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "descript-app",
+   "name": "Descript free",
+   "free_tier": "Free $0: 1 media hour/month, 100 AI credits one-time, 720p export with watermark, limited AI tools",
+   "has_free_tier": true,
+   "paid_from": "$16/person/month Hobbyist",
+   "card_required": false,
+   "expires": "never",
+   "notes": "No credit card needed to sign up.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://www.descript.com/pricing",
+   "url": "https://www.descript.com"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "murf",
+   "service": "Murf",
+   "date": "2026-12-24",
+   "source_url": "https://murf.ai/pricing",
+   "checked_url": "https://murf.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- projects\n+ 10 projects\n- projects\n+ 100 projects\n- projects\n+ 500 projects",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "a5ccb7020e964883b6a289c2008e05a3cfb39fa61a5aac73676e3e43ebe681af"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "murf",
+   "name": "Murf",
+   "free_tier": "Free Studio: 10 minutes of voice generation, 10 projects, no downloads, no commercial rights; API trial includes $10 free credit, no card",
+   "has_free_tier": true,
+   "paid_from": "$19/month billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Creator is $29/month billed monthly (24 voice hours/year on yearly billing). API from $0.01/1,000 characters.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://murf.ai/pricing",
+   "url": "https://murf.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "se-ranking",
+   "service": "SE Ranking",
+   "date": "2026-12-24",
+   "source_url": "https://seranking.com/subscription.html",
+   "checked_url": "https://seranking.com/subscription.html",
+   "check_kind": "primary",
+   "diff_snippet": "- projects\n+ 30 projects\n+ 50 projects\n+ 100 projects",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "6b05d2d744346de052eec04be2fe643d5199ed5c48729540f0bea2eac9a8eb49"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "se-ranking",
+   "name": "SE Ranking",
+   "free_tier": "No free tier; 14-day free trial (up to 10 projects, 750 tracked keywords/day, 20 AI prompts/day, 100K API credits), no credit card required; some free daily tool checks without an account",
+   "has_free_tier": false,
+   "paid_from": "$129/month Core ($103.20/month billed annually)",
+   "card_required": false,
+   "expires": "trial 14 days",
+   "notes": "Growth $279/month ($223.20 annually); Enterprise custom. API/MCP access included from Core; standalone API pricing also sold separately.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://seranking.com/subscription.html",
+   "url": "https://seranking.com/subscription.html"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "dorik",
+   "service": "Dorik",
+   "date": "2026-12-24",
+   "source_url": "https://dorik.com/pricing",
+   "checked_url": "https://dorik.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- personal (website)\n+ personal (1 website)\n- business (websites)\n+ business (3 websites)",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "13bc042ead3c74e0af4c941cc05ae64898824fbac84f457bb93281ad83d2a8fb"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "dorik",
+   "name": "Dorik",
+   "free_tier": "No free plan; 7-day free trial with full access, then a paid plan is required to keep the site online",
+   "has_free_tier": false,
+   "paid_from": "$20.75/month billed yearly",
+   "card_required": null,
+   "expires": "trial 7 days",
+   "notes": "Essential is $29/month billed monthly; lifetime Personal $249 one-time. Uncertain: older pages still describe a free plan / start for free, but current pricing page shows only the trial; card requirement for trial conflicting in reports.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://dorik.com/pricing",
+   "url": "https://dorik.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "pictory",
+   "service": "Pictory",
+   "date": "2026-12-24",
+   "source_url": "https://pictory.ai/pricing/",
+   "checked_url": "https://pictory.ai/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- user\n+ 1 user\n- users\n+ 3+ users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "0bbfa82cad12d9b153ac86fb0b02fdc6e3635f2bd46fe49da7b8ab8f7905125c"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "pictory",
+   "name": "Pictory",
+   "free_tier": "No free tier; 14-day free trial with 300 credits (up to ~10 min), 3 projects, 720p with branding, then Starter from $25/month billed yearly",
+   "has_free_tier": false,
+   "paid_from": "$25/month billed yearly",
+   "card_required": false,
+   "expires": "trial 14 days",
+   "notes": "Trial needs no credit card per Dec 2026 reads of the official page.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://pictory.ai/pricing/",
+   "url": "https://pictory.ai/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "amazon-q-developer",
+   "service": "Amazon Q Developer",
+   "date": "2026-12-24",
+   "source_url": "https://aws.amazon.com/q/developer/pricing",
+   "checked_url": "https://aws.amazon.com/q/developer/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- daily users:\n+ daily users: 10",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "eb28e93df1eed6470c9406bdf7e20b2adda34bb8dd4171d0b6d775d89dc0d13b"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "amazon-q-developer",
+   "name": "Amazon Q Developer",
+   "free_tier": "Perpetual Free Tier: 50 chat/agentic interactions/month in IDE, autocomplete and CLI completions, 1,000 LOC/month code transformation, 10 agent code-generation tasks.",
+   "has_free_tier": true,
+   "paid_from": "Pro $19/user/month",
+   "card_required": null,
+   "expires": "never",
+   "notes": "AWS announced end of support for Q Developer IDE plugins 2027-04-30.",
+   "free_models": "Claude Sonnet models via Amazon Bedrock",
+   "paid_models": "Claude models, including Opus 4.5 on Pro; newest models are Kiro-only",
+   "verified_at": "2026-12-17",
+   "source_url": "https://aws.amazon.com/q/developer/pricing",
+   "url": "https://aws.amazon.com/q/developer/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "chatbase",
+   "service": "Chatbase",
+   "date": "2026-12-24",
+   "source_url": "https://www.chatbase.com/pricing",
+   "checked_url": "https://www.chatbase.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- members\n+ 2 members\n- members\n+ 2 members\n- members\n+ 2 members",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "ef77db99f378825cc9b11949745aeef9133b48e325ac73716e322023000d7532"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "chatbase",
+   "name": "Chatbase",
+   "free_tier": "No free tier; 7-day trial on self-serve plans, card required (Hobby trial capped at 500 message credits)",
+   "has_free_tier": false,
+   "paid_from": "$32/mo billed yearly (Hobby, 700 message credits/mo)",
+   "card_required": true,
+   "expires": "trial 7 days",
+   "notes": "2026 cut: former free plan (50 message credits/mo) removed. Generate images Action uses 6 message credits per image created or edited.",
+   "free_models": "None; 7-day trial only, card required",
+   "paid_models": "Auto, GPT-6 Luna/Sol/Terra, Claude 5.5 Haiku/Sonnet/Opus, Gemini, DeepSeek, Mistral, Kimi, GLM, Grok and others at 1-5 credits per request",
+   "verified_at": "2026-12-23",
+   "source_url": "https://www.chatbase.com/pricing",
+   "url": "https://www.chatbase.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "fliki",
+   "service": "Fliki",
+   "date": "2026-12-24",
+   "source_url": "https://fliki.ai/pricing",
+   "checked_url": "https://fliki.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- users worldwide\n+ 14m+ users worldwide",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "9d7f37e4856c7ecf4afa8a083044ec6861c3f90b550e9e408bfd984a898da3c4"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "fliki",
+   "name": "Fliki",
+   "free_tier": "Free: 3 credits/month, 300 voices, 3 minutes of 720p video/month with watermark (or up to 12 minutes of voiceover), no commercial rights",
+   "has_free_tier": true,
+   "paid_from": "$21/month billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Standard is $28/month billed monthly (180 credits/month); API access is Premium-only.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://fliki.ai/pricing",
+   "url": "https://fliki.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "livekit",
+   "service": "LiveKit Cloud",
+   "date": "2026-12-24",
+   "source_url": "https://livekit.com/pricing",
+   "checked_url": "https://livekit.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- free through\n+ free through jan 31, 2027\n- free through\n+ free through jan 31, 2027\n- free through\n+ free through jan 31, 2027",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "09e436470cc8e19bb58f8455aa29f9dac2148c11653217321932ecc4ee78e766"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "livekit",
+   "name": "LiveKit Cloud",
+   "free_tier": "Build free: 5,000 WebRTC participant-minutes/month, 1,000 agent session minutes/month, 50 GB downstream data, 100 concurrent connections, 5 concurrent agent sessions, $2.50 inference credits",
+   "has_free_tier": true,
+   "paid_from": "$50/month (Ship)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Hard cap on Build (no overage billing). Card requirement not confirmed on fetched official pricing text, so null. Server is open source (Apache 2.0) to self-host.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://livekit.com/pricing",
+   "url": "https://livekit.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "pinecone",
+   "service": "Pinecone",
+   "date": "2026-12-24",
+   "source_url": "https://www.pinecone.io/pricing/",
+   "checked_url": "https://www.pinecone.io/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- promo: twice the included embedding tokens through\n+ promo: twice the included embedding tokens through dec 31, 2026\n- promo: twice the included embedding tokens through\n+ promo: twice the included embedding tokens through dec 31, 2026\n- promo: twice the included embedding tokens through\n+ promo: twice the included embedding tokens through dec 31, 2026\n- promo: twice the included embedding tokens through\n+ promo: twice the included embedding tokens through dec 31, 2026\n- promo: doubled to 20m through\n+ promo: doubled to 20m through dec 31, 2026\n- promo: doubled to 10m through\n+ promo: doubled to 10m through dec 31, 2026\n- promo: doubled to 20m through\n+ promo: doubled to 20m through dec 31, 2026\n- promo: doubled to 10m through\n+ promo: doubled to 10m through dec 31, 2026\n- promo: doubled to 20m through\n+ promo: doubled to 20m through dec 31, 2026\n- promo: doubled to 10m through\n+ promo: doubled to 10m through dec 31, 2026\n- promo: doubled to 20m through\n+ promo: doubled to 20m through dec 31, 2026\n- promo: doubled to 10m through\n+ promo: doubled to 10m through dec 31, 2026\n- promo: doubled to 20m through\n+ promo: doubled to 20m through dec 31, 2026\n- promo: doubled to 10m through\n+ promo: doubled to 10m through dec 31, 2026\n- promo: doubled to 20m through\n+ promo: doubled to 20m through dec 31, 2026",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "04f828add1a1b6d068e0c8a876e47383cbf4ed567dbd4014d1df60376282340b"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "pinecone",
+   "name": "Pinecone",
+   "free_tier": "Starter (free): up to 2 GB storage, 2M write units/month, 1M read units/month, 1 GB egress/month, up to 5 indexes, 100 namespaces/index, 1 project, up to 2 users; 5M embedding tokens/month per included model and 500 rerank requests/month",
+   "has_free_tier": true,
+   "paid_from": "$20/month flat (Builder)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "AWS us-east-1 only on Starter. Usage past monthly allowances is blocked until reset or upgrade.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://www.pinecone.io/pricing/",
+   "url": "https://www.pinecone.io/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "todoist-ai",
+   "service": "Todoist",
+   "date": "2026-12-24",
+   "source_url": "https://todoist.com/pricing",
+   "checked_url": "https://todoist.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- team projects\n+ 5 team projects",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "0702b110d40265291781863f6bd4fbc09970d230960d810489714c9f02815e63"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "todoist-ai",
+   "name": "Todoist",
+   "free_tier": "Beginner free: 5 personal + 5 team projects, 3 filter views, 1 connected calendar, 5 MB uploads, 10 AI task-capture sessions/month (Ramble + Task Capture Assist combined)",
+   "has_free_tier": true,
+   "paid_from": "$5/mo billed yearly (Pro)",
+   "card_required": null,
+   "expires": "never",
+   "verified_at": "2026-12-17",
+   "source_url": "https://todoist.com/pricing",
+   "url": "https://todoist.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "zilliz-cloud",
+   "service": "Zilliz Cloud",
+   "date": "2026-12-24",
+   "source_url": "https://zilliz.com/pricing",
+   "checked_url": "https://zilliz.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- organization\n+ 1 organization\n- organization\n+ 1 organization\n- organization\n+ 1 organization\n+ data processing\n+ data management\n- data management\n- data processing",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "613e8ff105807007d06a74b10490d0dcb05ba91151d1f169252f96682a0dcc9a"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "zilliz-cloud",
+   "name": "Zilliz Cloud",
+   "free_tier": "Free $0: 5GB storage, 2.5M vCUs/month, up to 5 collections",
+   "has_free_tier": true,
+   "paid_from": "Standard from $0/month Serverless / $126/month Dedicated",
+   "card_required": false,
+   "expires": "Never (monthly vCU allowance)",
+   "notes": "No credit card required on official page.",
+   "free_models": "Managed Milvus cluster (bring your own embeddings)",
+   "paid_models": "Standard Serverless / Dedicated; Enterprise Dedicated; Business Critical",
+   "verified_at": "2026-12-24",
+   "source_url": "https://zilliz.com/pricing",
+   "url": "https://zilliz.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "perplexity-app",
+   "service": "Perplexity free",
+   "date": "2026-12-24",
+   "source_url": "https://docs.perplexity.ai/llms.txt",
+   "checked_url": "https://docs.perplexity.ai/llms.txt",
+   "check_kind": "secondary",
+   "diff_snippet": "- \u2026 iso 639-1 language codes. - [search domain filter](https://docs.perplexity.ai/docs/search/filters/domain-filter.md): \u2026\n+ \u2026 iso 639-1 language codes. - [search location filter](https://docs.perplexity.ai/docs/search/filters/location-filter.md): return search api results near a place with latitude and longitude coordinates, or more relevant to a country with a country code. - [search domain filter](https://docs.perplexity.ai/docs/search/filters/domain-filter.md): \u2026\n- \u2026 responses return a 404. - [list agent response \u2026\n+ \u2026 responses return a 404. with `stream=true` and a valid `starting_after`, the api returns an sse stream. - [list agent response \u2026\n- \u2026 for its terminal stat\u2026 - [retrieve child agent](https://docs.perplexity.ai/api-reference/agent-agent-get.md): \u2026\n+ \u2026 for its terminal stat\u2026 - [create browser live view link](https://docs.perplexity.ai/api-reference/agent-browser-live-view-post.md): returns a li\u2026wer page. the viewer page shows the browser of response `{id}` while the request runs. send your api key and no body. each call returns a new link\u2026the browser. the api does not make sure that the respons\u2026 - [retrieve child agent](https://docs.perplexity.ai/api-reference/agent-agent-get.md): \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "17331d944e2791c598315cd9c5518cce28e85206df36c4d1597e1026d239cf97"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "perplexity-app",
+   "name": "Perplexity free",
+   "free_tier": "Practically unlimited basic searches; 3 Pro Searches/day; 1 Research query/month; no advanced model choice or image generation",
+   "has_free_tier": true,
+   "paid_from": "$10/month Education Pro (SheerID-verified students/teachers); Pro $17/month billed annually",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Help table updated 2026-12-14. Help Center plan comparison (slug form; bare ID 404s). Secondary check added 2026-12-17 (official docs/status/org signal; primary pricing page not fetchable from bot egress).",
+   "free_models": "Basic models, automatic selection",
+   "paid_models": "GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon, Grok 4.7, Kimi K3, GLM 5.3",
+   "verified_at": "2026-12-18",
+   "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+   "url": "https://www.perplexity.ai"
+  }
+ }
+]

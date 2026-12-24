@@ -1,0 +1,526 @@
+[
+ {
+  "flag": {
+   "service_id": "tome",
+   "service": "Tome",
+   "date": "2026-12-24",
+   "source_url": "https://theproofdesk.com/tome-app-review",
+   "checked_url": "https://theproofdesk.com/tome-app-review",
+   "check_kind": "primary",
+   "diff_snippet": "- status: discontinued. tome slides closed on .\n+ status: discontinued. tome slides closed on april 30, 2025.\n- meshy turns a sentence or a photo into a textured, game-ready 3d model in about a minute. here is what the credits actually buy and where the geometry still breaks.\n- rytr review 2026: 9 dollars a month and its real limits\n- rytr stayed cheap while every rival moved upmarket. unlimited costs 9 dollars a month, the free tier gives 10,000 characters, and long-form output is still the weak spot.\n- genspark review 2026: plans, credits, media studio and the real costs\n- genspark review for november 2026: what plus ($24.99) and pro ($249.99) buy, how credits burn, the new media studio, the 2027 chat caps and the 72-hour refund window.\n- meshy review: ai 3d models from a text prompt or photo\n+ lightfield is a crm, not a slide maker. if you came looking for tome to build decks, lightfield is not its replacement, and nothing from your old tome account carried over to it.\n- systeme.io: what you need to know about the tool\n- systeme is the only tool you need to launch your online business. is a combination of an e-commerce platform and a complete online marketing suite \u2013 with a strong focus on selling online courses and webinars.\n- all artificial intelligence articles",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 58,
+   "relevance_reasons": [
+    "limit",
+    "credit",
+    "credits",
+    "free tier",
+    "2 amount(s) changed",
+    "5 number(s) changed"
+   ],
+   "new_hash": "3d19a732c2f51607e2c3e99dccd8f74e4c585b65208a4c765111bfb4f24010f5"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "tome",
+   "name": "Tome",
+   "free_tier": "No free tier: Tome Slides shut down on 30 Apr 2025, files deleted, tome.app offline; nothing to sign up for",
+   "has_free_tier": false,
+   "paid_from": null,
+   "card_required": null,
+   "expires": null,
+   "notes": "Founders moved to Lightfield (AI CRM). Beware unrelated tomeapp.ai using the name.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://theproofdesk.com/tome-app-review",
+   "url": "https://tome.app/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "windsurf",
+   "service": "Windsurf (Devin Desktop)",
+   "date": "2026-12-24",
+   "source_url": "https://devin.ai/pricing",
+   "checked_url": "https://devin.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ free offer\n+ free with chatgpt free\n+ $0 \u00b7 no card needed\n+ devin powered by chatgpt plan\n+ $200 cloud credit for 30 days\n+ use your chatgpt plan\n+ view offer\n+ access to devin bots\n+ requires connected github\n+ standard linux machine",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 40,
+   "relevance_reasons": [
+    "no baseline excerpt to diff"
+   ],
+   "new_hash": "3a1a70a9a5c6b3fd1a51b407f47acdac7edeef54ea923ff3a57c601b1f1ba9d8"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "windsurf",
+   "name": "Windsurf (Devin Desktop)",
+   "free_tier": "Free $0: light quota to code with agents (size unpublished), limited models, unlimited inline edits and Tab completions. No Devin Cloud sessions.",
+   "has_free_tier": true,
+   "paid_from": "Pro $20/month",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Windsurf became Devin Desktop 2026-06-02.",
+   "free_models": "Limited models; Devin docs name SWE-1.6 for the free tier",
+   "paid_models": "Frontier models from OpenAI, Anthropic, Google and SpaceXAI, plus Cognition SWE models",
+   "verified_at": "2026-12-17",
+   "source_url": "https://devin.ai/pricing",
+   "url": "https://devin.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "picsart",
+   "service": "Picsart",
+   "date": "2026-12-23",
+   "source_url": "https://picsart.com/pricing",
+   "checked_url": "https://picsart.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- seedance 2.6 & more unlimited\n+ 50% off ultra yearly + seedance 2.6, happywan & more* unlimited\n- with 50% off ultra yearly 7 days of seedance 2.6 & 2.5 \u00b7 happywan \u00b7 nano banana pro & 3 \u00b7 grok imagine 2.0 \u00b7 gpt image 2.6 \u00b7 kling image 4.0 \u00b7 flux 3.1. includes mcp & cli. terms apply.\n+ + 30 days of unlimited firegoat with every plan *7 days of unlimited seedance 2.6, flash & 2.5 \u00b7 happywan \u00b7 nano banana pro & 3 \u00b7 grok imagine 2.0 \u00b7 gpt image 2.6 \u00b7 kling image 4.0 \u00b7 flux 3.1. includes mcp & cli. terms apply.\n- $ 15 $ 10.5 /mo\n+ $ 15 $ 7.35 /mo\n- you save $54 with yearly\n+ you save $91.81 with yearly\n- you save $54 with yearly\n+ you save $91.81 with yearly\n+ free generations\n+ firegoat unlimited \u2022 15s \u2022 1080p\n- seedance 2.6 unlimited \u2022 10s \u2022 720p\n+ seedance 2.6 unlimited \u2022 30s \u2022 720p\n+ seedance 2.6 flash unlimited \u2022 30s \u2022 720p\n+ firegoat unlimited \u2022 15s \u2022 1080p\n+ seedance 2.6 flash bytedance reference input audio 1080p fast generation seedance 2.6 flash bytedance fast video generation, editing and extension up to 30s at 1080p with audio and reference inputs. reference input audio 1080p fast generation\n+ topaz precision upscale topaz photoreal image generation topaz precision upscale topaz upscales photos, art and text images with precision models, up to 32,000 px per side. photoreal image generation\n+ picsart firegoat 1.0 picsart reference input audio video generation picsart firegoat 1.0 picsart video with sound up to 15s from text, start and end frames, or image, video and voice references. reference input audio video generation\n+ picsart firegoat 1.0 turbo picsart reference input audio fast generation picsart firegoat 1.0 turbo picsart faster video with sound up to 15s from text, frames, or image, video and voice references. reference input audio fast generation\n+ magi-2 sand ai reference input audio 1080p magi-2 sand ai video up to 30s at 1080p with audio, from text, start/end frames or references. reference input audio 1080p\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": null,
+   "priority": 28,
+   "relevance_reasons": [
+    "2 amount(s) changed",
+    "8 number(s) changed"
+   ],
+   "new_hash": "e9264fb5d11b8b6ca7cca63489db8843e9046989e6486e4a0fb53a83af5907d4"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "picsart",
+   "name": "Picsart",
+   "free_tier": "Free plan: standard photo/video editing tools, selection of templates/fonts/stickers, 100 MB cloud storage; AI credits were listed as 5/week in earlier 2026 plan data but no number is published in Dec 2026 checks",
+   "has_free_tier": true,
+   "paid_from": "Pro $10.50/month billed yearly ($15 monthly), 500 AI credits/month",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Uncertain: free AI credit number disappeared from pricing page in Dec 2026 checks.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://picsart.com/pricing",
+   "url": "https://picsart.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "neon",
+   "service": "Neon",
+   "date": "2026-12-23",
+   "source_url": "https://neon.com/docs/introduction/plans",
+   "checked_url": "https://neon.com/docs/introduction/plans",
+   "check_kind": "primary",
+   "diff_snippet": "- just launched: set up spending limits for your organizations\n+ neon realtime now supports query-driven sync: build live views over large datasets without loading it all upfront\n+ free during beta\n- \u2026 usage. the free plan is limited to 1 gb of postgres storage per project, and to 20 gb in total across all your projects. these two limits are enforced independently: the total postgres storage across all your free projects can't exceed 20 gb, even though each project is also individually capped at 1 gb. this limit applies to \u2026\n+ \u2026 usage. the free plan includes 1 gb of postgres storage per project, up to 20 gb total across all your projects. the 1 gb limit is enforced on ea\u2026\u2026 usage. the free plan includes 1 gb of postgres storage per project, up to 20 gb total across all your projects. the 1 gb limit is enforced on ea\u2026ng branches deleted during the current billing period. you can see these warnings while your branches still accept writes. this limit applies to \u2026\n- \u2026 its own free allowance.\n+ \u2026 its own free allowance. if you reach the limit, see reduce your storage to free space.\n+ the logs page and the telemetry data behind it, including postgres logs , are free during the beta on every plan. neon plans to charge for telemetry data after the beta and will announce pricing before charges start. neon keeps the last 30 days of logs.\n- \u2026 other projects aren't affected. exceeding the 1 gb per-project storage cap, or the 20 gb total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. branch creation fails once \u2026\n+ \u2026 other projects aren't affected. when a project reaches the 1 gb per-project storage cap, or your projects reach the 20 gb total cap, operations that need more space, such as inserts, updates, and index builds, fail until you free space or upgrade. deletes, truncate, and dropping tables still work, so you can free space. see reduce your storage. branch creation fails once \u2026\n- \u2026 other projects aren't affected. exceeding the 1 gb per-project storage cap, or the 20 gb total cap across all your projects, causes operations that increase storage (inserts, updates, and deletes) to fail until you free space or upgrade. branch creation fails once \u2026\n+ \u2026 other projects aren't affected. when a project reaches the 1 gb per-project storage cap, or your projects reach the 20 gb total cap, operations that need more space, such as inserts, updates, and index builds, fail until you free space or upgrade. deletes, truncate , and dropping tables still work, so you can free space. see reduce your storage . branch creation fails once \u2026\n- \u2026 in the neon console). launch has no minimum \u2026\n+ \u2026 in the neon console). if the project is in a vercel-managed organization, you change the plan in vercel and pay through your vercel invoice instead. see managing & billing . in a neon-managed organization, launch has no minimum \u2026\n+ in a vercel-managed organization, vercel manages your neon subscription, so you change the plan in vercel. on the billing page, click manage neon subscription to open the integration in vercel. see managing & billing .\n+ metrics/logs export\n+ not available\n+ logs\n- metrics/logs export\n+ logs\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 14,
+   "relevance_reasons": [
+    "pricing",
+    "billing",
+    "1 number(s) changed"
+   ],
+   "new_hash": "87ed11529ba95ca58c60d5d801855fc32482e9a0c324650453e5a1f6e22ceaa8"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "neon",
+   "name": "Neon",
+   "free_tier": "100 projects; 100 CU-hours compute per project/month (autoscaling up to 2 CU / 8 GB RAM); 1 GB Postgres storage per project, 20 GB account total; 5 GB public network transfer per project/month; 10 branches per project; auth up to 60k MAU per project; 5 GB object storage per project",
+   "has_free_tier": true,
+   "paid_from": "pay-as-you-go, no minimum monthly fee (Launch)",
+   "card_required": false,
+   "expires": "monthly reset",
+   "notes": "Scale-to-zero after 5 min idle cannot be disabled on Free. Free tier was raised in 2026 vs Aug 2025 limits. Card requirement not stated on the plans page checked.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://neon.com/docs/introduction/plans",
+   "url": "https://neon.com/docs/introduction/plans"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "interior-ai",
+   "service": "Interior AI",
+   "date": "2026-12-24",
+   "source_url": "https://interiorai.com/pricing",
+   "checked_url": "https://interiorai.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"quantitativevalue\", \"minvalue\": \"0\", \"maxvalue\": \"64\", \"unitcode\": \"sec\" } } \u2026\n+ \u2026 \"quantitativevalue\", \"minvalue\": \"0\", \"maxvalue\": \"99\", \"unitcode\": \"sec\" } } \u2026\n- \u2026 and mirrored doors\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/679917130566c48dbe390593/01a28a41-f90d-7e25-986f-0d40f19879\u2026d40f1987905/b64u-mdfhmjhhndetzjhjyy03nmiylwe3ywytmtiwm2vlyjyxmgjj.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u2026a6469f3a6bd4b7160542c620f0c08a\\\" data-featurebase-content-filename=\\\"01a28a41-f8cc-76b2-a7af-1203eeb610bc\\\"><figcaption>the original room before \u2026\n+ \u2026 and mirrored doors\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/679917130566c48dbe390593/01a28a41-f90d-7e25-986f-0d40f19879\u2026d40f1987905/b64u-mdfhmjhhndetzjhjyy03nmiylwe3ywytmtiwm2vlyjyxmgjj.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u2026f2a6fd9313af39b29ffcf6c438c61c\\\" data-featurebase-content-filename=\\\"01a28a41-f8cc-76b2-a7af-1203eeb610bc\\\"><figcaption>the original room before \u2026\n- \u2026 and mirrored doors\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/67991724f49c6c86bb06c502/01a28a42-0030-78e7-9888-4a7859d567\u2026a7859d5675a/b64u-mdfhmjhhndetzmy3ys03odzmlwexn2qtmjfjm2i5mdm3mdq5.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u2026ec94deb00ea3c7f671e62e9d52d817\\\" data-featurebase-content-filename=\\\"01a28a41-ff7a-786f-a17d-21c3b9037049\\\"><figcaption>the original room before \u2026\n+ \u2026 and mirrored doors\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/67991724f49c6c86bb06c502/01a28a42-0030-78e7-9888-4a7859d567\u2026a7859d5675a/b64u-mdfhmjhhndetzmy3ys03odzmlwexn2qtmjfjm2i5mdm3mdq5.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u20267f73fb7ac0093e7faedf9dd789d631\\\" data-featurebase-content-filename=\\\"01a28a41-ff7a-786f-a17d-21c3b9037049\\\"><figcaption>the original room before \u2026\n- \u2026 and mirrored doors\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/6b255138271877a8e755cd29/01a28a42-036e-7dab-97cd-3b3864bb4e\u2026b3864bb4e95/b64u-mdfhmjhhnditmdmymy03yjk4lwi0ytetnwe4zjgyoddhmdvh.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u202601a16f571f696c99413367b7ca8f8c\\\" data-featurebase-content-filename=\\\"01a28a42-0323-7b98-b4a1-5a8f8287a05a\\\"><figcaption>the original room before \u2026\n+ \u2026 and mirrored doors\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/6b255138271877a8e755cd29/01a28a42-036e-7dab-97cd-3b3864bb4e\u2026b3864bb4e95/b64u-mdfhmjhhnditmdmymy03yjk4lwi0ytetnwe4zjgyoddhmdvh.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u2026972910d18e1f619dc776093e17a4d8\\\" data-featurebase-content-filename=\\\"01a28a42-0323-7b98-b4a1-5a8f8287a05a\\\"><figcaption>the original room before \u2026\n- \u2026 and geometric art\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/6b25513c271877a8e755cf3e/01a28a21-0feb-73c8-bffb-68c5af4bc33\u20268c5af4bc339/b64u-mdfhmjhhmjetmgzhyi03zdq2lwe1zjutmjzmzdqzn2u2zmzk.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u20260bc4aaecdf74fbb0c9122cc758f8d775a\\\" data-featurebase-content-filename=\\\"01a28a21-0fab-7d46-a5f5-26fd437e6ffd\\\"><figcaption>the teal sofa anchors \u2026\n+ \u2026 and geometric art\\\" data-featurebase-content-key=\\\"664b930574fca5a6a65f307c/article/6b25513c271877a8e755cf3e/01a28a21-0feb-73c8-bffb-68c5af4bc33\u20268c5af4bc339/b64u-mdfhmjhhmjetmgzhyi03zdq2lwe1zjutmjzmzdqzn2u2zmzk.jpeg\\\" src=\\\"https://664b930574fca5a6a65f307c.featurebase-attachments.com/c/arti\u2026795e2a24417eab046076fa820b0580ea0\\\" data-featurebase-content-filename=\\\"01a28a21-0fab-7d46-a5f5-26fd437e6ffd\\\"><figcaption>the teal sofa anchors \u2026\n- create a 3d world from a photo\n- start with a room photo that shows more than one wall. a view across a corner gives you recognizable features to follow when the camera moves.\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "35 number(s) changed"
+   ],
+   "new_hash": "2d2f5f430d190176a4d925402e309081f5e410ebd0df1e139862e18ddbb91ba7"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "interior-ai",
+   "name": "Interior AI",
+   "free_tier": "No free plan or free trial listed",
+   "has_free_tier": false,
+   "paid_from": "$49/month Pro (1,000 designs/month) or $349 billed yearly",
+   "card_required": null,
+   "expires": null,
+   "notes": "All plans include a commercial use licence; FAQ rules out refunds. Login details arrive after payment.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://interiorai.com/pricing",
+   "url": "https://interiorai.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "opper-ai",
+   "service": "Opper AI",
+   "date": "2026-12-24",
+   "source_url": "https://opper.ai/pricing",
+   "checked_url": "https://opper.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 zero data retention.\", \"foundingdate\": \"\", \"hascredential\": {\"@type\": \"educationaloccupationalcredential\", \"credentialcategory\": \u2026\n+ \u2026 zero data retention.\", \"foundingdate\": \"2023-08-29\", \"hascredential\": {\"@type\": \"educationaloccupationalcredential\", \"credentialcategory\": \u2026\n- project\n+ 1 project\n- project\n+ 1 project",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "f1f1ccf367f88e8b215d7ed6a4ec1a3f102723c29c53a99aeec975519488d6c1"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "opper-ai",
+   "name": "Opper AI",
+   "free_tier": "Free models work in the playground and API with no credit card (e.g. gemini/gemma-4-31b named as a free model in official docs)",
+   "has_free_tier": true,
+   "paid_from": "pay-as-you-go credits at provider token rates with no markup + 3% fee on credit purchases (5.5% with Control Plane); no minimum",
+   "card_required": false,
+   "expires": null,
+   "notes": "European gateway hosted in AWS Stockholm. Free model catalogue not fully enumerated on the pricing page; gemma-4-31b is the free model named in official docs.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://opper.ai/pricing",
+   "url": "https://opper.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "weights-and-biases",
+   "service": "Weights & Biases",
+   "date": "2026-12-23",
+   "source_url": "https://wandb.ai/site/privately-hosted-pricing/",
+   "checked_url": "https://wandb.ai/site/privately-hosted-pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- \b\u0000\u0000\u0000\u0000\u0000\u0000\u0003r\u0736(;; r%\u0019\u78a5o\u0109od%\u0014h39$cr4t`:#w:op \u0014@n\u0385\u0019e\u0002fn\u0000\u007f}\u066a\u007f 0g\u0007\u0001&&b~ c-f[@4ni[\u0491`\u001a[n a \u0018-\u000fm*vsk_!w7xjh\u001a!g\u001a4 3\u00119ph\u0017.t#!\u0340i\u0201`\u000e2#rsl ^?y}enz_1m\u03d0\u0011 4-\u0019\u0309i+,\u0005^z\u2026\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003r\u0736(;; r%\u0019\u78a5o\u0109od%\u0014h39$cr4t`:#w:op \u0014@n\u0385\u0019e\u0002fn\u0000\u007f}\u066a\u007f 0g\u0007\u0001&&b~ c-f[@4ni[\u0491`\u001a[n a \u0018-\u000fm*vsk_!w7xjh\u001a!g\u001a4 3\u00119ph\u0017.t#!\u0340i\u0201`\u000e2#rsl ^?y}enz_1m\u03d0\u0011 4-\u0019\u0309i+,\u0005^z\u2026\u04a11c\u001a .j\u001b)c3\u001b\u00af\u0002e@)|=6oc\u000e\u0017 \u03b5?\u001a1w\u0007w\u0005_'\u000f\u00e5\u0004ese n st8>da\u0010];1=\u0016\u007fxww\u0016~?i\u0016u \u001bq5cf0b mnn\u000f5#\u0010\u00140\u0010xzz\u0015 \u0017y 3a\u001a[&\u03bc\u0007o\u000f{lq>\u0004'\u0006, ~ \u00139r\ud8f9\udf7b\u000eqs-@\u001b!\u0691\"\u0014z \u0002\u0318`~a\u0019h{~0 \u00061\u00118 \u2026\n+ \b\u0000\u0000\u0000\u0000\u0000\u0000\u0003v\u06f60wv\u0001uvk+\u0011%e?q\u06b45nvhpbb,iyv\u0004_\b\u0013g8 x'uese1\b \u0006\u0000\u0018+v\u001b\u0007?3=\u0017\u000f059=d\u0016!.cp\u007f\u0350\u000f:\u00df?g\u00e8\u07023tzxec!pmg\u007fz04\u007fz+ce h2 mt\u0011(a}\u0004.2o\u000f \u0013 \u00e9;\u07a8\u07df\u031civ'ks\\\u0006km;\u0010 \u0019@m^t ^3 n\u2026\u0004~ed{\u001b8sns\u0003z\u0003k5\u0001 -_ez4\u4a6em%\u0006\u0012\u0015c\u0011+ o\"\ud0b3\u00179\u0006\u0005]gpu\u00014, kx(\u00046@\u0014z*\u00027\u00053n \u0001\u0013a\u0080\u0475\\c,\u0003h @o\u000ex$efm\u0019*4r6ago k;on\u000f\u0234h&8~,n2t}c\u02eac' ) \u0007%\u07cdk&_:20p& \u00151\u0018\u0000 3 7en\u0011=eo*\u001ag2\u0007\u0017\u0001x\u20261c\u001a .j\u001b)c3\u001b\u00af\u0002e@)|=6oc\u000e\u0017 \u03b5?\u001a1w\u0007w\u0005_'\u000f\u00e5\u0004ese n st8:da\u0010];\u0011=\u0016\u007fxww\u0016~?i\u0016u \u001bq5cf0b mnn\u000f5#\u0010\u00140\u0010xzz\u0015 \u0017y 3a\u001a[&\u03bc\u0007o\u000f{lq>\u0004'\u000e\u0007, ~ \u00139r\ud8f9\udf7b\u000eqs-@\u001b!\u0691\"\u0014z \u0002\u0318`~a\u0019h{~0 \u00061\u00118 \u2026\n+ ld9 8+a\b c} %8\ucbb3\u0004:\u0013n\u0000kn\u001aa\"/z\u001a `y`\u047dvkp` t,\u0005\u000f|;`ad,#\u0013cn'\u0013{b\u074c\u0003d6;\u06a1\u0007&\u000fif&: q\u0010\u0019\u0207wgy!k\u0018_|f:'y'\u0007\u0012l)8bkbwqp \u000fbszq`8\u01ba\u0235\u0585\u000f>\u057bii\u00015\u00bdlo\u000etjx-\b < \u0012xu\u0004)6]lhu th\u035eb>qn\u2026th\u035eb>qn\u0013iu#paow\u00e4&\u0005si\u0004 < >:\u000ey \"!\u04d9\u0005p^2\u0013bijhy\u0205x\u0017n\b\u001b %\u0015qyfw\u007f rv}@\u0006ke~yb\u0007\u0001 m\u03c1 b&3\u0011k\u0016-#_$v\u0571\u0013 _y\u04310bb5\u01b40 4\u001b\u0005\u0001\u0013o @j \u0002\\\u0722\u0015\u0002j69='k\b\u0012syo*i\u0013_t-*zp0oe\u0004\u0347\u0015k\u027e,%us5c\u2026\u06c9#*\u01d2z3~fn7\u0016\u00133o\u2c65t! \u001aa y\\\u0010\u001a ^7$\u001b\u07bb)\u02b9\u0007h\u0006; fvh)ptzd&p\u0589qtbn\beg ~\u05d7]mm &b^\u0003\u0005\u00157\u0013\u00183sa\u0018\u06fbx\u01c1&l{g\u0018\u0012\u0002 q[ciq>\u0019vsi2\u047bt\u04ede_j5\u0766~\u001ag}@wv\u0016\u0010s|l/[\u0657- g]$atq\u000fy\bh>a\"y\u03db\u0007 &0@b \u0000\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "9 number(s) changed"
+   ],
+   "new_hash": "d47ccf6698349d5067f143cf55c8eb8bf9bc4b205a1278bf476ebaf4320ba876"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "weights-and-biases",
+   "name": "Weights & Biases",
+   "free_tier": "Free: up to 5 model seats, 5 GB storage/month, 1 GB Weave data ingestion/month, experiment tracking, registry, tracing and evals",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": null,
+   "expires": "never",
+   "notes": "Now sold through CoreWeave Forge; pricing page may redirect there.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://wandb.ai/site/privately-hosted-pricing/",
+   "url": "https://wandb.ai/site/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "opus-clip",
+   "service": "Opus Clip",
+   "date": "2026-12-23",
+   "source_url": "https://www.opus.pro/pricing",
+   "checked_url": "https://www.opus.pro/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- up to 2 fonts\n+ up to 5 fonts\n- up to 2 fonts\n+ up to 5 fonts",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "e5c544f56852d6253e98800525767855e45a2a93087b9c4e0de99891bee28e6f"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "opus-clip",
+   "name": "Opus Clip",
+   "free_tier": "Free Forever: 60 credits/month (1 credit = 1 minute of source video), up to 1080p, watermark, no editing, clips exportable for 3 days",
+   "has_free_tier": true,
+   "paid_from": "$15/month",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Starter $15/month is monthly-billing only; Pro is $29/month or $14.50 billed yearly.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.opus.pro/pricing",
+   "url": "https://www.opus.pro/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "jina-ai",
+   "service": "Jina AI",
+   "date": "2026-12-24",
+   "source_url": "https://jina.ai/reader",
+   "checked_url": "https://jina.ai/reader",
+   "check_kind": "primary",
+   "diff_snippet": "- speed rate limit\n+ rate limit raise issue faq\n- enter your jina api key to access a higher rate limit. for latest rate limit information, please refer to the table below. open_in_new learn more\n+ enter your jina api key to access a higher rate limit. for latest rate limit information, please refer to the table below. learn more\n- uses jina-ocr-v1 to convert images to markdown, delivering high-quality results on pages and documents with complex structure and content. costs 40\u00d7 more tokens! open_in_new learn more\n+ uses jina-ocr-v1 to convert images to markdown, delivering high-quality results on pages and documents with complex structure and content. costs 40\u00d7 more tokens. learn more\n- our api server can forward your custom cookie settings when accessing the url, which is useful for pages requiring extra authentication. note that requests with cookies will not be cached. open_in_new learn more\n+ our api server can forward your custom cookie settings when accessing the url, which is useful for pages requiring extra authentication. note that requests with cookies will not be cached. learn more\n- available tokens\n- yes, reader natively supports pdf reading. it's compatible with most pdfs, including those with many images, and it's lightning fast! combined with an llm, you can easily build a chatpdf or document analysis ai in no time.\n- the best part? it's free!\n- reader api is available for free and offers flexible rate limit and pricing. built on a scalable infrastructure, it offers high accessibility, concurrency, and reliability. we strive to be your preferred grounding solution for your llms.\n+ free to use\n+ use it without an api key, or add one for a higher rate limit. every new api key comes with 10m free tokens.\n- w/ free api key key\n+ w/ free api key\n- don't panic! every new api key comes with 10m free tokens!\n- curl https://r.jina.ai/https://example.com \\ -h \"authorization: bearer $jina_api_key\" \\ -h \"x-return-format: markdown\"\n+ curl https://r.jina.ai/https://www.apple.com \\ -h \"authorization: bearer $jina_api_key \" \\ -h \"x-return-format: markdown\"\n- the easiest way to access all of our products. top-up tokens as you go.\n- top up this api key with more tokens\n+ top up this api key\n+ one api key for all our products. top up tokens as you go.\n- non-us (eur)\n+ please enter the correct api key to top up.\n+ us non-us (eur) non-us (usd)\n+ toy experiment 10 million tokens free non-commercial use only (cc-by-nc).\n+ tokens valid for:\n- w/ free api key key\n+ w/ free api key\n- auto top-up on low token balance\n- recommended for uninterrupted service in production. when your token balance drops below the set threshold, we will automatically recharge your saved payment method for the last purchased package, until the threshold is met.\n- info we introduced a new pricing model on may 6th, 2025. if you enabled auto-recharge before this date, you'll continue to pay the old price (the one when you purchased). the new pricing only applies if you modify your auto-recharge settings or purchase a new api key.\n+ turned on before may 6, 2025? you keep the old price until you change these settings or buy a new key.\n- speed rate limit\n+ rate limit\n- w/ free api key key\n+ w/ free api key\n- rate limit\n- free api key\n- trending_up 5000 rpm\n+ 5,000 rpm\n- trending_up 1000 rpm\n+ 1,000 rpm\n- convert text/images to fixed-length vectors\n+ 100 rpm\n- block\n+ 100,000 tpm\n- 100 rpm & 100,000 tpm\n+ 500 rpm\n- 500 rpm & 2,000,000 tpm\n+ 2,000,000 tpm\n- trending_up 5,000 rpm & 50,000,000 tpm\n+ 5,000 rpm\n- ssid_chart\n+ 50,000,000 tpm\n- rank documents by query\n+ 100 rpm\n- block\n+ 100,000 tpm\n- 100 rpm & 100,000 tpm\n+ 500 rpm\n- 500 rpm & 2,000,000 tpm\n+ 2,000,000 tpm\n- trending_up 5,000 rpm & 50,000,000 tpm\n+ 5,000 rpm\n- ssid_chart\n+ 50,000,000 tpm\n- trending_up 5000 rpm\n+ 5,000 rpm\n- trending_up 1000 rpm\n+ 1,000 rpm\n- convert text/images to fixed-length vectors\n+ 100 rpm\n- block\n+ 100,000 tpm\n- 100 rpm & 100,000 tpm\n+ 500 rpm\n- globe_book\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 6,
+   "relevance_reasons": [
+    "pricing"
+   ],
+   "new_hash": "1757cd38a508ecb987d5f4f99b97e0cf8aa51ff1536713bfc84a88d39c1b5b1a"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "jina-ai",
+   "name": "Jina AI",
+   "free_tier": "10M free tokens with each new API key (non-commercial use); Reader 20 req/min without a key, 500 req/min with free key; Search 100 req/min; Embeddings/Reranker free key 100 req/min and 100K tokens/min",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": false,
+   "expires": null,
+   "notes": "Official page blocked the text fetcher; figures corroborated by multiple Dec 2026 checks quoting Jina's Reader page. Free tokens do not refill monthly.",
+   "free_models": "Reader (r.jina.ai); Search (s.jina.ai); jina-embeddings-v5; jina-reranker-v3.5",
+   "paid_models": "Reader; Search; jina-embeddings-v5; jina-reranker-v3.5; Classifier / Segmenter",
+   "verified_at": "2026-12-19",
+   "source_url": "https://jina.ai/reader",
+   "url": "https://jina.ai/reader"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "buffer",
+   "service": "Buffer",
+   "date": "2026-12-24",
+   "source_url": "https://buffer.com/pricing",
+   "checked_url": "https://buffer.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- user account\n+ 1 user account\n+ 1 user account\n- user account",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "1e27475dab3cd0565a6512f6689e420a6e8d1ab2e9828fe45f89dfd1c27ce1ef"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "buffer",
+   "name": "Buffer",
+   "free_tier": "Free forever: up to 3 channels, 10 scheduled posts/channel at a time, 100 ideas, 1 user, AI Assistant, Insights, community inbox; API access with 5 keys and 1,000 requests/channel/month up to 3,000",
+   "has_free_tier": true,
+   "paid_from": "Essentials $5/channel/month billed yearly ($6 monthly)",
+   "card_required": false,
+   "expires": "never",
+   "verified_at": "2026-12-17",
+   "source_url": "https://buffer.com/pricing",
+   "url": "https://buffer.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "colossyan",
+   "service": "Colossyan",
+   "date": "2026-12-24",
+   "source_url": "https://www.colossyan.com/pricing",
+   "checked_url": "https://www.colossyan.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 - translate videos into over 120 languages\", \"brand kits - \u2026\n+ \u2026 - translate videos into 88 languages\", \"brand kits - \u2026\n- colossyan supports 120+ languages. avatar narration, on-screen text, and interactive elements localize together in a single workflow, with lip-sync in every language. explore our full avatar library .\n+ colossyan supports voices in 120+ languages and translation into 88. avatar narration, on-screen text, and interactive elements localize together in a single workflow, with lip-sync in every language. explore our full avatar library .\n- yes. enterprise plans include a dedicated onboarding specialist who audits content from synthesia , heygen , articulate , or camtasia and plans the migration. most teams are productive within their first week. see how colossyan compares to other platforms .\n+ yes. enterprise plans include a dedicated onboarding specialist who audits content from synthesia , heygen , articulate , camtasia , or vyond and plans the migration. most teams are productive within their first week. see how colossyan compares to other platforms .",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "b3dead969edf187035c32819ecc45d2a11ccbad28a2cd0de17799f6495a40f06"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "colossyan",
+   "name": "Colossyan",
+   "free_tier": "Free Starter: 20 NEO avatar minutes/month + 0.5 NEO2 minutes/month, 1 editor, 15 auto-translations/month, watermark, no SCORM",
+   "has_free_tier": true,
+   "paid_from": "$59/month billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Professional is $89/month billed monthly.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.colossyan.com/pricing",
+   "url": "https://www.colossyan.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "inception-labs-mercury",
+   "service": "Inception Labs Mercury",
+   "date": "2026-12-24",
+   "source_url": "https://docs.inceptionlabs.ai/get-started",
+   "checked_url": "https://docs.inceptionlabs.ai/get-started",
+   "check_kind": "primary",
+   "diff_snippet": "- the mercury api is winding down. it remains fully available through ; after that date you will no longer have access to the service or to any data submitted to the platform. read what this means and what to do\n+ the mercury api is winding down. it remains fully available through december 28, 2026 ; after that date you will no longer have access to the service or to any data submitted to the platform. read what this means and what to do\n- \u2026 \\ -h \"authorization: bearer $inception_api_key\" \\ -d '{ \"model\": \u2026\n+ \u2026 \\ -h \"authorization: bearer $inception_api_key \" \\ -d '{ \"model\": \u2026\n- \u2026 ) response = client.chat.completions.create( model= \"inception:mercury-3\" , messages=[{ \"role\" : \"user\" , \u2026\n+ \u2026 ) response = client.chat.completions.create( model = \"inception:mercury-3\" , messages = [{ \"role\" : \"user\" , \u2026\n- \u2026 a diffusion model?\" }], max_tokens=8192 ) print(response.choices[0].message.content)\n+ \u2026 a diffusion model?\" }], max_tokens = 8192 ) print (response.choices[ 0 ].message.content)\n- export inception_api_key= \"your_api_key_here\"\n+ export inception_api_key = \"your_api_key_here\"",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "9b3a4c057bc1b1863fcbd31242342ad239fad6f10de8cf1480c5a59cee791f82"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "inception-labs-mercury",
+   "name": "Inception Labs Mercury",
+   "free_tier": "100 million free tokens per new account, shared across models \u2014 Mercury API winding down, available only through 2026-12-28",
+   "has_free_tier": true,
+   "paid_from": "pay-as-you-go after free tokens",
+   "card_required": false,
+   "expires": "Mercury API winding down, fully available only through 2026-12-28",
+   "notes": "No payment details required. API stops being served after 2026-12-28 \u2014 short-lived.",
+   "free_models": "Mercury family via 100M free tokens per new account",
+   "paid_models": "Mercury 3; Mercury 2.5; Mercury 2 / Edit 2; Mercury Voice (enterprise); Mercury Decide",
+   "verified_at": "2026-12-19",
+   "source_url": "https://docs.inceptionlabs.ai/get-started",
+   "url": "https://docs.inceptionlabs.ai/get-started"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "mixedbread",
+   "service": "Mixedbread",
+   "date": "2026-12-24",
+   "source_url": "https://www.mixedbread.com/pricing",
+   "checked_url": "https://www.mixedbread.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- stores\n+ 3 stores",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "7ad991a80ed9e9c3d510b8480f221147b6de429e9d6e9f90321b33d6f46b41e4"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "mixedbread",
+   "name": "Mixedbread",
+   "free_tier": "Starter free plan with $5 one-time credits, 3 workspace users, 3 stores",
+   "has_free_tier": true,
+   "paid_from": "$20/month Scale (includes $20/month credits, then pay-as-you-go)",
+   "card_required": false,
+   "expires": null,
+   "notes": "Free credits are one-time, not monthly. Official pricing: Starter free, $5 one-time credits, no card required; usage billed per token/query/storage on all plans.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.mixedbread.com/pricing",
+   "url": "https://www.mixedbread.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "sourcegraph-cody",
+   "service": "Sourcegraph Cody",
+   "date": "2026-12-24",
+   "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
+   "checked_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
+   "check_kind": "primary",
+   "diff_snippet": "- your access to cody free will continue until , at which point it will be discontinued.\n+ your access to cody free will continue until july 23, 2025 , at which point it will be discontinued.\n- your access to cody pro will continue until , at which point it will be discontinued.\n+ your access to cody pro will continue until july 23, 2025 , at which point it will be discontinued.\n- existing enterprise starter workspaces will retain cody access until , after which cody will be removed.\n+ existing enterprise starter workspaces will retain cody access until july 23, 2025 , after which cody will be removed.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "20ae6d883085bd51585727b6c7d1e5c553165267b9c79a88f62fcf17e9d814e6"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "sourcegraph-cody",
+   "name": "Sourcegraph Cody",
+   "free_tier": "No free tier",
+   "has_free_tier": false,
+   "paid_from": null,
+   "card_required": null,
+   "expires": null,
+   "notes": "Cody Free/Pro discontinued 2025-07-23; enterprise only. Successor is Amp.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
+   "url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "webflow",
+   "service": "Webflow",
+   "date": "2026-12-24",
+   "source_url": "https://webflow.com/pricing",
+   "checked_url": "https://webflow.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- teams\n+ 2 teams\n- teams\n+ 2 teams",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "d454cfa6ccd270823ba64f38dc5fb7541f34c67baf53d841fc47bd83f389333e"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "webflow",
+   "name": "Webflow",
+   "free_tier": "Free Starter: webflow.io domain, 2 static pages, 50 CMS items, 1 GB bandwidth, 50 form submissions, Webflow AI included; Starter Workspace adds 2 staging sites and 200 AI credits",
+   "has_free_tier": true,
+   "paid_from": "Basic $15/month billed yearly ($25 monthly)",
+   "card_required": false,
+   "expires": "never",
+   "verified_at": "2026-12-17",
+   "source_url": "https://webflow.com/pricing",
+   "url": "https://webflow.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "ideogram",
+   "service": "Ideogram",
+   "date": "2026-12-24",
+   "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+   "checked_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+   "check_kind": "primary",
+   "diff_snippet": "- in a team workspace, members see only their credits in that team. team owners also see wallet & billing (the team's billing) and add credits , which opens the member list so they can top up members' credits. see subscription teams .\n+ on a team plan, members see only their own credits in that team, in settings general . team owners also see wallet & billing (the team's billing) and add credits , which opens the member list so they can top up members' credits. see subscription teams .\n- layerize text, the vectorizer and apps such as ad resizer;\n+ layerize text, vectorize image and apps such as ad resizer;",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "8221acf34fa9ca4bfd793a43247b12edbcb5439f7a8593c196bbe1be48ae9492"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "ideogram",
+   "name": "Ideogram",
+   "free_tier": "No free tier for new accounts: new accounts without a creator badge start with zero free credits (browsing only).",
+   "has_free_tier": false,
+   "paid_from": "pay-as-you-go from $10, or $20/month Plus ($16/month billed yearly); Pro $48/month billed yearly, Max $99/month billed yearly, Team $24/user/month billed yearly",
+   "card_required": null,
+   "expires": null,
+   "notes": "Legacy exception: accounts created before 2026-11-26 keep 30 credits/week; creator badge holders get 250/500/1,250 per week. Weekly credits cannot be used via API. New accounts start with zero free credits, so free_models is null for new users (models listed previously are paid/legacy only).",
+   "free_models": null,
+   "paid_models": "Ideogram 4.6; Ideogram Vector; Partner models",
+   "verified_at": "2026-12-23",
+   "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+   "url": "https://ideogram.ai"
+  }
+ }
+]

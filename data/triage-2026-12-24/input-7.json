@@ -1,0 +1,521 @@
+[
+ {
+  "flag": {
+   "service_id": "stepfun",
+   "service": "StepFun",
+   "date": "2026-12-24",
+   "source_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "checked_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 prompt caching for details.\n+ \u2026 prompt caching for details. deepseek-v4.1-flash is billed at separate off-peak and peak rates. all other models use one all-day rate. peak hours are monday to friday, 01:00\u201304:00 and 06:00\u201310:00 utc, excluding chinese public holidays. all other times are off-peak.\n+ 1m tokens\n+ $0.15\n+ $0.003\n+ $0.60\n+ 1m tokens\n+ $0.30\n+ $0.006\n+ $1.20\n+ deepseek-v4.1-flash\n+ deepseek-v4.1-flash\n+ billing period\n+ all day\n+ all day\n+ all day\n+ off-peak\n+ peak",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 45,
+   "relevance_reasons": [
+    "tokens",
+    "billing",
+    "6 amount(s) changed",
+    "7 number(s) changed"
+   ],
+   "new_hash": "a2829a7ff0569562a4406ddfc1037990e684d2a140e9c7760541e222603ac846"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "stepfun",
+   "name": "StepFun",
+   "free_tier": "No free tier",
+   "has_free_tier": false,
+   "paid_from": "pay-as-you-go per token, e.g. step-3.5-flash $0.10 input / $0.30 output per 1M tokens; identity verification required",
+   "card_required": null,
+   "expires": null,
+   "notes": "Limited-time free offer ended 2026-11-23. No signup free credit on official pricing page.",
+   "free_models": "None (no free tier)",
+   "paid_models": "Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3",
+   "verified_at": "2026-12-19",
+   "source_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "deepinfra",
+   "service": "DeepInfra",
+   "date": "2026-12-24",
+   "source_url": "https://deepinfra.com/pricing",
+   "checked_url": "https://deepinfra.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- $0.20 / $0.006 cached $0.098 / $0.0029 cached\n+ $0.098 / $0.0029 cached\n- $0.60 $0.294\n+ $0.294\n- $0.20 / $0.006 cached $0.098 / $0.0029 cached\n+ $0.098 / $0.0029 cached\n- $0.60 $0.294\n+ $0.294\n- $0.20 / $0.006 cached $0.14 / $0.0042 cached\n+ $0.14 / $0.0042 cached\n- $0.60 $0.42\n+ $0.42\n- $0.44 / $0.014 cached $0.2156 / $0.0069 cached\n+ $0.2156 / $0.0069 cached\n- $1.32 $0.6468\n+ $0.6468\n- $0.20 / $0.006 cached $0.098 / $0.0029 cached\n+ $0.098 / $0.0029 cached\n- $0.60 $0.294\n+ $0.294\n- $0.20 / $0.006 cached $0.098 / $0.0029 cached\n+ $0.098 / $0.0029 cached\n- $0.60 $0.294\n+ $0.294\n- $0.20 / $0.006 cached $0.14 / $0.0042 cached\n+ $0.14 / $0.0042 cached\n- $0.60 $0.42\n+ $0.42\n- $0.44 / $0.014 cached $0.2156 / $0.0069 cached\n+ $0.2156 / $0.0069 cached\n- $1.32 $0.6468\n+ $0.6468\n- $0.90 / $0.20 cached $0.5625 / $0.125 cached\n+ $0.5625 / $0.125 cached\n- $4.00 $2.50\n+ $2.50\n+ $1.19 / $0.221 cached\n+ $3.74\n- $0.75 / $0.14 cached $0.5625 / $0.105 cached\n+ $0.5625 / $0.105 cached\n- $2.40 $1.80\n+ $1.80\n- $0.90 / $0.20 cached $0.5625 / $0.125 cached\n+ $0.5625 / $0.125 cached\n- $4.00 $2.50\n+ $2.50\n+ $1.19 / $0.221 cached\n+ $3.74\n- $0.75 / $0.14 cached $0.5625 / $0.105 cached\n+ $0.5625 / $0.105 cached\n- $2.40 $1.80\n+ $1.80\n- $0.20 / $0.05 cached $0.15 / $0.0375 cached\n+ $0.15 / $0.0375 cached\n- $2.50 $1.875\n+ $1.875\n- $0.20 / $0.05 cached $0.15 / $0.0375 cached\n+ $0.15 / $0.0375 cached\n- $2.50 $1.875\n+ $1.875\n- deepseek-v4.1-flash-1214 51% off\n+ deepseek-v4.1-flash-1214\n- deepseek-v4.1-flash-1017 51% off\n+ deepseek-v4.1-flash-1017\n- deepseek-v4.1-flash 30% off\n+ deepseek-v4.1-flash\n- deepseek-v4-flash-vision-exp 51% off\n+ deepseek-v4-flash-vision-exp\n- deepseek-v4.1-flash-1214 51% off\n+ deepseek-v4.1-flash-1214\n- deepseek-v4.1-flash-1017 51% off\n+ deepseek-v4.1-flash-1017\n- deepseek-v4.1-flash 30% off\n+ deepseek-v4.1-flash\n- deepseek-v4-flash-vision-exp 51% off\n+ deepseek-v4-flash-vision-exp\n- glm-5.3 38% off\n+ glm-5.3\n- glm-5.2 25% off\n+ glm-5.4\n+ 976k\n+ glm-5.2\n- glm-5.3 38% off\n+ glm-5.3\n- glm-5.2 25% off\n+ glm-5.4\n+ 976k\n+ glm-5.2\n- qwen3.8-27b 25% off\n+ qwen3.8-27b\n- qwen3.8-27b 25% off\n+ qwen3.8-27b\n- meta-models / muse-glimmer-1.5-30b prunaai / p-image-2 wan-ai / happywan nvidia / nvidia-nemotron-3.5-decision-8b-nvfp4 deepseek-ai / deepseek-v4.1-flash-1214\n+ tencent / hy4.1-flash zai-org / glm-5.4 meta-models / muse-glimmer-1.5-30b prunaai / p-image-2 wan-ai / happywan\n- deepseek-ai / deepseek-v4-pro-0813 tencent / hy4 xiaomimimo / mimo-v2.6-pro deepseek-ai / deepseek-v4.1-flash-1017 black-forest-labs / flux-2-klein-9b\n+ tencent / hy4 qwen / qwen4-35b-a3b deepseek-ai / deepseek-v4-pro-0813 nvidia / nvidia-nemotron-3-super-120b-a12b tencent / hy4.1-flash\n+ view more\n+ view more",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 36,
+   "relevance_reasons": [
+    "14 amount(s) changed",
+    "15 number(s) changed"
+   ],
+   "new_hash": "9e4ba4b8412895a246092ee71ba88028f040b3a7653ade015add7e92c6e5bbbf"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "deepinfra",
+   "name": "DeepInfra",
+   "free_tier": "No free tier; add a card or pre-pay to start",
+   "has_free_tier": false,
+   "paid_from": "pay-as-you-go per token, e.g. Meta-Llama-3.1-8B-Instruct-Turbo $0.02 input / $0.04 output per 1M tokens; DeepSeek-V4-Flash-0731 $0.06 / $0.18",
+   "card_required": true,
+   "expires": null,
+   "notes": "Official pricing page: 'To get started, add a card or pre-pay.' Pre-paid accounts draw down balance; invoiced accounts billed monthly.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://deepinfra.com/pricing",
+   "url": "https://deepinfra.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "render",
+   "service": "Render",
+   "date": "2026-12-24",
+   "source_url": "https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses",
+   "checked_url": "https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses",
+   "check_kind": "primary",
+   "diff_snippet": "+ happy holidays! new customers get $15 in render credits.\n- introducing render sandboxes: a computer for every agent.\n- learn more\n+ to set up render with an ai agent, fetch https://render.com/agents.md.\n+ claim now",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 24,
+   "relevance_reasons": [
+    "credit",
+    "credits",
+    "1 amount(s) changed"
+   ],
+   "new_hash": "d4431ed642fc6182e62fbcd86724f2601d7918750c8bec0a040dc73941d021d8"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "render",
+   "name": "Render",
+   "free_tier": "Hobby workspace $0: 5 GB outbound bandwidth/month, 500 build pipeline minutes/month, up to 25 services; 750 free instance hours/workspace/month; free web service 512 MB RAM/0.1 CPU; free Postgres 1 GB; free Key Value 25 MB; free static sites",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": false,
+   "expires": "Free Postgres expires 30 days after creation, with a 14-day grace period to upgrade before deletion",
+   "notes": "Free web services spin down after 15 minutes without inbound traffic, ~1 minute to wake. No payment required for free resources.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses",
+   "url": "https://render.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "cockroachdb-cloud",
+   "service": "CockroachDB Cloud (Cockroach Continuum)",
+   "date": "2026-12-24",
+   "source_url": "https://www.cockroachlabs.com/pricing.md",
+   "checked_url": "https://www.cockroachlabs.com/pricing.md",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 cockroach continuum rates, effective . updated: machine_readable: https://www.cockroachlabs.com/pricing.json --- # \u2026\n+ \u2026 cockroach continuum rates, effective 2026-09-15. updated: 2026-11-20 machine_readable: https://www.cockroachlabs.com/pricing.json --- # \u2026\n- \u2026 and in pricing.json, effective . data transfer rates are \u2026\n+ \u2026 and in pricing.json, effective september 15, 2026. data transfer rates are \u2026\n- \u2026 organization was created before , it keeps its [existing \u2026\n+ \u2026 organization was created before september 15, 2026, it keeps its [existing \u2026\n- \u2026 byoc, the date is , when continuum became available \u2026\n+ \u2026 byoc, the date is november 16, 2026, when continuum became available \u2026\n- \u2026 - organizations created before keep their [existing plan \u2026\n+ \u2026 - organizations created before september 15, 2026 keep their [existing plan \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "6 number(s) changed"
+   ],
+   "new_hash": "5f39f2d7003bcaad6b7e69bfada4409b0b87c5677386faa2d068c809091144a2"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "cockroachdb-cloud",
+   "name": "CockroachDB Cloud (Cockroach Continuum)",
+   "free_tier": "No permanent free tier for new organizations (since Sep 15, 2026): $400 in free trial credits for the first 30 days on Cockroach Continuum",
+   "has_free_tier": false,
+   "paid_from": "Standard from $0.092/vCPU-hour (AWS us-east-1) plus storage/backups/transfer",
+   "card_required": false,
+   "expires": "30-day trial ($400 credits) for new organizations",
+   "notes": "Legacy Basic plan (50M RUs + 10 GiB free/month) only remains for pre-Sep 15, 2026 clusters. Standard trial needs no credit card; Mission Critical does. After trial, without a payment method the cluster pauses. Self-hosted CockroachDB is free for businesses under $10M annual revenue.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.cockroachlabs.com/pricing.md",
+   "url": "https://www.cockroachlabs.com/pricing.md"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "mailchimp",
+   "service": "Mailchimp",
+   "date": "2026-12-24",
+   "source_url": "https://mailchimp.com/pricing/marketing/",
+   "checked_url": "https://mailchimp.com/pricing/marketing/",
+   "check_kind": "primary",
+   "diff_snippet": "- then, starts at $20 /month\u2020 per month\u2020\n+ then, starts at 0 /month\u2020 per month\u2020\n- contact sales\n+ contact sales",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "1 amount(s) changed",
+    "1 number(s) changed"
+   ],
+   "new_hash": "90e55aa14b54a74e78ab1f856248470b755fd2026cc3b2d5a2a064f74802e001"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "mailchimp",
+   "name": "Mailchimp",
+   "free_tier": "250 contacts, max 500 email sends/month or 250/day",
+   "has_free_tier": true,
+   "paid_from": "$13/month",
+   "card_required": null,
+   "expires": "monthly reset",
+   "notes": "Card requirement for the Free plan itself not stated on pricing page read (no-card wording there covers the paid-plan trial). Sending pauses if contact/send limit is exceeded.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://mailchimp.com/pricing/marketing/",
+   "url": "https://mailchimp.com/pricing/marketing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "quickbooks-online",
+   "service": "QuickBooks Online",
+   "date": "2026-12-24",
+   "source_url": "https://quickbooks.intuit.com/pricing/",
+   "checked_url": "https://quickbooks.intuit.com/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- user\n+ 1 user\n- user\n+ 1 user\n- users\n+ 3 users\n- users\n+ 5 users\n- users\n+ 25 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "4 number(s) changed"
+   ],
+   "new_hash": "0a8ea578d36f632010e5a255d91b4f296182d32d0afd5c46e05fde90fb3d9edd"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "quickbooks-online",
+   "name": "QuickBooks Online",
+   "free_tier": "Free $0 plan: 1 user, 2 invoices/month, 1 bank connection, no accountant access; AI mainly on paid plans",
+   "has_free_tier": true,
+   "paid_from": "Lite $20/month; Simple Start $38/month",
+   "card_required": false,
+   "expires": "never",
+   "notes": "30-day trial of paid plans also offered; promos vary.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://quickbooks.intuit.com/pricing/",
+   "url": "https://quickbooks.intuit.com/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "deepgram",
+   "service": "Deepgram",
+   "date": "2026-12-24",
+   "source_url": "https://deepgram.com/pricing",
+   "checked_url": "https://deepgram.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"\"}, {\"@type\": \"offer\", \"category\": \"growth\", \u2026\n+ \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"2027-02-13\"}, {\"@type\": \"offer\", \"category\": \"growth\", \u2026\n- \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"\"}, {\"@type\": \"offer\", \"category\": \"pay \u2026\n+ \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"2027-02-13\"}, {\"@type\": \"offer\", \"category\": \"pay \u2026\n- \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"\"}, {\"@type\": \"offer\", \"category\": \"growth\", \u2026\n+ \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"2027-02-13\"}, {\"@type\": \"offer\", \"category\": \"growth\", \u2026\n- \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"\"}, {\"@type\": \"offer\", \"category\": \"pay \u2026\n+ \u2026 \"min\", \"unittext\": \"minute\"}, \"pricevaliduntil\": \"2027-02-13\"}, {\"@type\": \"offer\", \"category\": \"pay \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "0b4369d09781d12418ae42897326c2faf3351a065c238d7a9f461a43d424052a"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "deepgram",
+   "name": "Deepgram",
+   "free_tier": "$200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
+   "has_free_tier": true,
+   "paid_from": "Pay-as-you-go after $200 free credit, no minimums (e.g. Nova-3 $0.0048/min)",
+   "card_required": false,
+   "expires": "Free credit does not expire",
+   "notes": "One-time credit, not a recurring monthly tier. No minimums.",
+   "free_models": "Nova-3; Flux STT; Aura-2 TTS",
+   "verified_at": "2026-12-18",
+   "source_url": "https://deepgram.com/pricing",
+   "url": "https://deepgram.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "ovhcloud-ai-endpoints",
+   "service": "OVHcloud AI Endpoints",
+   "date": "2026-12-24",
+   "source_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+   "checked_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+   "check_kind": "primary",
+   "diff_snippet": "- end of life on try this model\n+ end of life on feb 10, 2027 try this model\n- end of life on try this model\n+ end of life on feb 10, 2027 try this model\n- end of life on try this model\n+ end of life on jan 21, 2027 try this model\n- end of life on try this model\n+ end of life on feb 10, 2027 try this model\n- end of life on try this model\n+ end of life on feb 10, 2027 try this model",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "1154a74fb8f603f60b500649a1a924cb1d293dbb63d433b0eb3474bdb5d061cb"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "ovhcloud-ai-endpoints",
+   "name": "OVHcloud AI Endpoints",
+   "free_tier": "Free models in the catalogue (Olala-v1.0-mini-7A1B, Olala-v1.0-summarise, Olala-v1.0-translate, stable-diffusion-xl-base-v10, NVIDIA Riva TTS voices); catalogue/playground usable with no sign-up",
+   "has_free_tier": true,
+   "paid_from": "pay-as-you-go per token, e.g. gpt-oss-20b $0.05 input / $0.18 output per 1M tokens; Qwen3.5-9B $0.12 / $0.18",
+   "card_required": false,
+   "expires": null,
+   "notes": "European provider (France). Free model names from official catalogue as above. Authenticated production use needs an OVHcloud Public Cloud project with a payment method; anonymous/playground access needs no sign-up.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+   "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "activepieces",
+   "service": "Activepieces",
+   "date": "2026-12-24",
+   "source_url": "https://www.activepieces.com/pricing",
+   "checked_url": "https://www.activepieces.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- users\n+ 25 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "6761fbcad0cd81fb57d72502df25a8dde2d2284fc9ff330aa836a54ee4924292"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "activepieces",
+   "name": "Activepieces",
+   "free_tier": "1,000 credits/month, unlimited flows, up to 5 users, chat-to-automation, agents, tables, MCPs and API access; free forever, no card",
+   "has_free_tier": true,
+   "paid_from": "$20/mo flat (Plus, 10,000 credits/month)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "One credit covers a whole run regardless of steps; AI steps on included models cost extra based on model cost, each agent tool call is 1 credit. Self-hostable Community Edition also available.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.activepieces.com/pricing",
+   "url": "https://www.activepieces.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "cal-com",
+   "service": "Cal.com",
+   "date": "2026-12-24",
+   "source_url": "https://cal.com/pricing",
+   "checked_url": "https://cal.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- user\n+ 1 user",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "93259c2f60aff65eaf08a5c2c7f398d7c197b11ee1d3ae7fdb0b02f9ce38d9a5"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "cal-com",
+   "name": "Cal.com",
+   "free_tier": "Individuals: 1 user, unlimited booking links and calendar connections, unlimited meetings, Stripe/PayPal payments, 100+ app integrations",
+   "has_free_tier": true,
+   "paid_from": "$12/user/month billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Team features (round-robin, collective, routing forms, branding removal) require paid Teams plan. SMS/WhatsApp messaging uses paid credits.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://cal.com/pricing",
+   "url": "https://cal.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "fathom",
+   "service": "Fathom",
+   "date": "2026-12-24",
+   "source_url": "https://www.fathom.ai/pricing",
+   "checked_url": "https://www.fathom.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- (user min)\n+ (2 user min)\n- (user min)\n+ (2 user min)\n- (user min)\n+ (2 user min)",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "ae1fb71dd7411f2552b4190a71014e589a6fd631b7000859a9c241e3ebbcaaaa"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "fathom",
+   "name": "Fathom",
+   "free_tier": "Free forever: unlimited recordings and transcriptions, instant AI summaries, clips, playlists and search; API keys/webhooks included",
+   "has_free_tier": true,
+   "paid_from": "$16/user/mo billed annually (Premium)",
+   "card_required": false,
+   "expires": "never",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.fathom.ai/pricing",
+   "url": "https://www.fathom.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "langfuse-cloud",
+   "service": "Langfuse Cloud",
+   "date": "2026-12-24",
+   "source_url": "https://langfuse.com/pricing",
+   "checked_url": "https://langfuse.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- users\n+ 2 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "a6fe5d003f14c735a7fb7f084776819820b67a0b25bacd00a02011f730f96db3"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "langfuse-cloud",
+   "name": "Langfuse Cloud",
+   "free_tier": "Hobby: 50k units/month, 30 days data access, 2 users, all platform features with limits, 1,000 ingestion requests/min",
+   "has_free_tier": true,
+   "paid_from": "$29/month (Core)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "No pay-as-you-go overage on Hobby; upgrade required past 50k units.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://langfuse.com/pricing",
+   "url": "https://langfuse.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "piktochart",
+   "service": "Piktochart",
+   "date": "2026-12-24",
+   "source_url": "https://piktochart.com/pricing/",
+   "checked_url": "https://piktochart.com/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "+ 101+ team members\n+ personalized onboarding program\n- personalized onboarding program\n- team members",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "847f5fefd9ba6662fde3d6c25f414dc67c6ecff34de3710b5cb7b217ccc05931"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "piktochart",
+   "name": "Piktochart",
+   "free_tier": "Free forever: 60 AI credits, 2 PNG downloads, 1 GB uploads, 1 visual folder, up to 4 members",
+   "has_free_tier": true,
+   "paid_from": "$10/member/month billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Pro is $15/member/month billed monthly (unlimited PNG downloads, 500 AI credits); PDF/PowerPoint export starts on Business ($17/member/month billed yearly).",
+   "verified_at": "2026-12-17",
+   "source_url": "https://piktochart.com/pricing/",
+   "url": "https://piktochart.com/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "tidb-cloud",
+   "service": "TiDB Cloud Starter",
+   "date": "2026-12-24",
+   "source_url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
+   "checked_url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 tidb cloud serverless, effective . before it was renamed \u2026\n+ \u2026 tidb cloud serverless, effective august 12, 2025. before it was renamed \u2026",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "fc5826c75ed804b86b340c091e6474a752f99da53492e132407270bfcc19e426"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "tidb-cloud",
+   "name": "TiDB Cloud Starter",
+   "free_tier": "Always-free quota for up to 5 Starter instances per organization; each instance: 5 GiB row storage + 5 GiB columnar storage + 50 million Request Units/month",
+   "has_free_tier": true,
+   "paid_from": "Pay-as-you-go beyond the free quota once a spending limit is set",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Formerly TiDB Cloud Serverless (renamed Aug 12, 2025). At the free quota, new connections are denied and existing ones throttled until the monthly reset or a spending limit is set; free-plan memory per query limited to 256 MiB. A card is needed to create more than 5 instances or set a spending limit; signup card requirement not stated in the FAQ read.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
+   "url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "zapier",
+   "service": "Zapier",
+   "date": "2026-12-24",
+   "source_url": "https://zapier.com/pricing",
+   "checked_url": "https://zapier.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- users\n+ 25 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "e7b426f32caf92aa7fcaebc54a2ada0f1e8723e566f069bfba2e2d7edb3869d8"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "zapier",
+   "name": "Zapier",
+   "free_tier": "100 tasks/month, 1 user, unlimited Zaps/Tables/Forms assets (Tables up to 2,500 records, Forms up to 10 form project pages)",
+   "has_free_tier": true,
+   "paid_from": "$19.99/month billed annually (Professional)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Replacement for Pipedream: its Free plan is now development-only for Connect/production and Workflows/String shut down 2027-03-31. Zapier pricing says Free forever; new accounts also get a 14-day Professional trial, no card required. Forms ARE included in Free: official help lists unlimited tables and forms, 2,500 table records and 10 form pages on the Free plan.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://zapier.com/pricing",
+   "url": "https://zapier.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "meetgeek",
+   "service": "MeetGeek",
+   "date": "2026-12-24",
+   "source_url": "https://meetgeek.ai/pricing",
+   "checked_url": "https://meetgeek.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- connect your meetings to chatgpt, claude, mistral, dust, cursor, vs code or any other mcp-compatible tool, or build your own integration with the api. chatgpt needs a paid chatgpt plan. api and mcp limits: 100 requests a day on basic and pro, 100 requests a minute on business and enterprise.\n+ connect your meetings to chatgpt, claude, mistral, dust, cursor, vs code or any other mcp-compatible tool, or build your own integration with the api. api and mcp limits: 100 requests a day on basic and pro, 100 requests a minute on business and enterprise.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "588a3c018919220ffa4110f0690176b8dd4e44b21e30072df8357a63ef059622"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "meetgeek",
+   "name": "MeetGeek",
+   "free_tier": "Basic free forever: 3 hours of transcription/month, recordings up to 2 hours, 3 months transcript storage, 1 month audio storage, AI summary per meeting, AI Chat/search, bot or bot-free recording, uploads, API and MCP access",
+   "has_free_tier": true,
+   "paid_from": "$9.99/user/mo billed yearly (Pro; $15.99 monthly)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "No-card statement is on MeetGeek's official AI-agent instructions page; downloads/exports require a paid plan.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://meetgeek.ai/pricing",
+   "url": "https://meetgeek.ai/pricing"
+  }
+ }
+]

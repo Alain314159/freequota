@@ -1,0 +1,557 @@
+[
+ {
+  "flag": {
+   "service_id": "apify",
+   "service": "Apify",
+   "date": "2026-12-23",
+   "source_url": "https://apify.com/pricing",
+   "checked_url": "https://apify.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ x402, mpp, and card payments\n+ agents can now pay for actor runs with x402, mpp, or a card\n- startup, university, or nonprofit? apply for up to 50% off\n- pick an example actor and a monthly volume to estimate pricing.*\n- don't see your actor? every actor in apify store shows its pricing\n- 10,000 instagram posts a month\n- prices drop on bigger plans: $2.70 to $1.50 per 1,000 posts with instagram scraper\n- free\n- $23/mo\n- $19 plan + pay as you go\n+ $19 starter plan + pay as you go\n- $199/mo\n- $999/mo\n- *estimates use monthly billing and current actor prices, and assume you raise your spending limit . run start fees and add-ons are extra.\n- compare every rate and limit\n+ every actor in apify store uses one of these pricing models.\n+ 10,000 results until $100\n+ pay as you go $19 set your limit\n+ $2.30 for 1,000 results - pay per event\n+ example: instagram scraper on the starter plan. costs vary by actor run.\n+ pay as you go $19 set your limit\n+ platform usage, $0.2 per cu - pay per usage\n+ example: website content crawler on the starter plan. costs vary by actor run.\n+ pay as you go $19 set your limit\n+ $1 for 1,000 results - pay per event\n+ example: google trends scraper on the starter plan. costs vary by actor run.\n+ enjoy $500 worth of free usage to build your own actors and ai agents along with other benefits for 6 months.\n+ $5 / run\n+ add to plan\n+ $1 / gb\n+ add to plan\n+ from $0.6 / ip\n+ add to plan\n+ $150 / hour\n+ personal training support or guidance to help you use the platform, optimize actors, and achieve specific goals.\n+ add to plan\n- on scale for 6 months, for startups under $5m in funding.\n- on starter, scale, or business for up to 4 months, for students and researchers.\n- on any paid plan for 6 months, for registered nonprofits and ngos.\n- extend your plan with add-ons\n- add to plan\n- $5 / run\n- add to plan\n- $1 / gb\n- add to plan\n- from $0.6 / ip\n- add to plan\n- $150 / hour\n- building and publishing your own actors? the creator plan is $1 /mo, with $500 of usage for your first 6 months. it runs only universal actors from apify store.\n- see the creator plan\n- \u2026 \"<p>yes. the <a href=\\\"/pricing\\\">free plan</a> includes $5 of usage every month and needs no credit card. it covers most \u2026 \u2026 \u2026 platform, with lower limits. apify proxy on free works only inside the platform.</p>\\n<p>if you&#39;d like a demo of apify&#39;s custom solutions, <a \u2026 \u2026 \u2026 try apify for free?\"}, {\"@type\": \"question\", \"acceptedanswer\": \u2026 \u2026 \u2026 \"text\": \"<p>each paid plan includes a set amount of usage every month. on annual billing, \u2026 \u2026 \u2026 get the whole year&#39;s usage upfront. your spending limit starts at that \u2026 \u2026 \u2026 starts with your plan&#39;s full amount again.</p>\"}, \u2026 \u2026 \u2026 \"<p>pick the lowest-priced plan that has the \u2026 \u2026 \u2026 pay only the price difference.</p>\"}, \"name\": \"which plan should i choose?\"}, \u2026 \u2026 \u2026 store use pay-per-event pricing, so you pay \u2026 \u2026 \u2026 instead: compute units, storage, proxies, and data \u2026 \u2026 \u2026 one of two pricing models, and its \u2026\n- yes. the free plan includes $5 of usage every month and needs no credit card. it covers most of the platform, with lower limits. apify proxy on free works only inside the platform.\n- if you'd like a demo of apify's custom solutions, contact us .\n+ if you'd like a free demo of apify's custom solutions, please contact us .\n- each paid plan includes a set amount of usage every month. on annual billing, you get the whole year's usage upfront. your spending limit starts at that amount, and runs stop when you reach it.\n- to pay as you go, raise the limit in apify console under billing > limits . the highest limit you can set, including the plan price:\n- starter: $100 a month\n- scale: $1,000 a month\n- business: $5,000 a month\n- need a higher limit? contact support .\n- usage past your included amount is billed at your plan's prices. on free, the $5 limit is fixed.\n- both draw on the usage included in your plan. for the full breakdown, see apify store in the docs.\n- 500 5,000,000\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 66,
+   "relevance_reasons": [
+    "credit",
+    "free plan",
+    "credit card",
+    "price",
+    "billing",
+    "10 amount(s) changed",
+    "6 number(s) changed"
+   ],
+   "new_hash": "0cde10fca3f49c210ef99b08405929750745141ee9306b6e9923acded13d448d"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "apify",
+   "name": "Apify",
+   "free_tier": "Free plan: $5 of prepaid platform usage/month, $0.20/compute unit, 16 GB Actor RAM, 5 concurrent runs, community support",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": false,
+   "expires": "never",
+   "notes": "Unused $5 does not roll over; runs pause/block when exhausted until next cycle, no pay-as-you-go on Free. No credit card required for the Free plan.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://apify.com/pricing",
+   "url": "https://apify.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "mubert",
+   "service": "Mubert",
+   "date": "2026-12-24",
+   "source_url": "https://mubert.com/render/pricing",
+   "checked_url": "https://mubert.com/render/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"offer\", \"category\": \"subscription\", \"description\": \"non-commercial\", \"name\": \"ambassador (monthly)\", \"price\": \u2026\n+ \u2026 \"offer\", \"category\": \"subscription\", \"description\": \"explore & experiment\", \"name\": \"ambassador (monthly)\", \"price\": \u2026\n- \u2026 \"offer\", \"category\": \"subscription\", \"description\": \"non-commercial\", \"name\": \"creator (monthly)\", \"price\": \u2026\n+ \u2026 \"offer\", \"category\": \"subscription\", \"description\": \"create music\", \"name\": \"creator (monthly)\", \"price\": \u2026\n- \u2026 \"offer\", \"category\": \"subscription\", \"description\": \"non-commercial\", \"name\": \"creator (yearly)\", \"price\": \u2026\n+ \u2026 \"offer\", \"category\": \"subscription\", \"description\": \"create music\", \"name\": \"creator (yearly)\", \"price\": \u2026\n+ christmas sale up to 43% off up to 43% off annual plans for your first year get the deal\n- chat2music ai v2 limited\n- track editor trial\n+ mubert air radio \u00b7 unlimited\n+ track editor trial\n- $ 11 . 67 /mo $ 14\n- / month billed $140\n+ $ 9.33 /mo $ 14 - 33 %\n+ / month billed $112 for the first year\n+ up to 65 songs/mo\n+ up to 2 min\n- track editor trial\n+ mubert air radio \u00b7 unlimited\n+ track editor trial\n- $ 32 . 49 /mo $ 39\n- / month billed $390\n+ $ 26 /mo $ 39 - 33 %\n+ / month billed $312 for the first year\n+ up to 200 songs/mo\n+ up to 3 min\n+ mubert air radio \u00b7 unlimited\n- $ 62 . 50 /mo $ 89\n- / month billed $750\n+ $ 50 /mo $ 89 - 43 %\n+ / month billed $600 for the first year\n+ up to 500 songs/mo\n+ up to 4 min\n+ mubert air radio \u00b7 unlimited\n- $ 14 $ 11 . 67 /mo\n+ $ 9.33 /mo $ 14 - 33 %\n- $ 39 $ 32 . 49 /mo\n+ $ 26 /mo $ 39 - 33 %\n- $ 89 $ 62 . 50 /mo\n+ $ 50 /mo $ 89 - 43 %\n- limits & workflow\n+ not included\n+ included\n+ not included\n+ included\n+ not included\n+ included\n+ not included\n+ included\n+ not included\n+ included\n+ song allowance / month\n+ not included\n+ up to 65 songs\n+ up to 200 songs\n+ up to 500 songs\n+ max song length\n+ not included\n+ up to 2 min\n+ up to 3 min\n+ up to 4 min\n+ not included\n+ included\n- generations / month\n+ tracks gens / month\n- generations / day\n- 30 min/day\n- no daily limit\n- music downloads / month\n- included, unlimited\n- not included\n- included\n- max generated track length\n+ max track length\n- not included\n- included\n- included\n- not included\n- included\n- not included\n+ music downloads / month\n+ included, unlimited\n+ not included\n+ included\n+ included\n+ included\n+ not included\n+ included\n+ not included\n- included\n- not included\n- audio processing / month\n- 20 min/month\n- 200 min/month\n- 600 min/month\n- 1,400 min/month\n- max uploaded audio length\n- included\n- 24 hours\n- included\n+ audio processing / month\n+ 20 min/month\n+ 200 min/month\n+ 600 min/month\n+ 1,400 min/month\n+ max uploaded audio length\n+ included\n+ not included\n+ included\n+ 24 hours\n+ included\n+ included\n+ included\n+ included, unlimited\n+ 3 trial checks\n+ 50 checks / mo\n+ 250 checks / mo\n+ 1,000 checks / mo\n- $ 14 $ 11 . 67 /mo\n+ $ 9.33 /mo $ 14 - 33 %\n- $ 39 $ 32 . 49 /mo\n+ $ 26 /mo $ 39 - 33 %\n- $ 89 $ 62 . 50 /mo\n+ $ 50 /mo $ 89 - 43 %\n- \u2026 rights you need. free lets you try \u2026 \u2026 \u2026 creator adds higher limits and wav exports. \u2026 \u2026 \u2026 audio, compare processing minutes and maximum file length; publishing \u2026\n- creator includes 100 generations, 50 music downloads and 10 editor trial versions per month, with generated tracks up to 10 minutes. it also includes 200 audio-processing minutes, uploaded files up to 20 minutes and four-stem separation.\n- pro includes 500 generations, unlimited music downloads, generated tracks up to 25 minutes, the full track editor, 600 processing minutes, uploaded files up to 30 minutes and six-stem separation. both plans include wav exports. pro also adds monetization and digital-ad rights for mubert-generated music.\n- ultra increases monthly generations to 1,000 and audio processing to 1,400 minutes. both generated tracks and uploaded files can be up to 60 minutes long. it also adds rights for client and agency work and music in finished apps or games.\n- christmas sale december 24 only how to join\n- 50\n- mp3\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 42,
+   "relevance_reasons": [
+    "per month",
+    "6 amount(s) changed",
+    "22 number(s) changed"
+   ],
+   "new_hash": "5ab61dc396259a58706b11fca6559a95d5be2808e077df5c5a197d264399cf0b"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "mubert",
+   "name": "Mubert",
+   "free_tier": "Free Ambassador: 25 tracks/month, 5 MP3 downloads/month, audible watermark, attribution required, non-commercial only",
+   "has_free_tier": true,
+   "paid_from": "$14/month",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Creator is non-commercial; commercial use starts on Pro at $39/month. API is priced separately.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://mubert.com/render/pricing",
+   "url": "https://mubert.com/render/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "poe-app",
+   "service": "Poe",
+   "date": "2026-12-24",
+   "source_url": "https://poe.com/subscription_plans",
+   "checked_url": "https://poe.com/subscription_plans",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 subscription plans starting at $4.17/month. get up to 8.3 \u2026\n+ \u2026 subscription plans starting at \u00a34.17/month. get up to 8.3 \u2026\n- $49.99/year\n+ \u00a349.99/year\n- ( $4.17/month )\n+ ( \u00a34.17/month )\n- $199.99/year\n+ \u00a3199.99/year\n- ( $16.67/month )\n+ ( \u00a316.67/month )\n- $499.99/year\n+ \u00a3499.99/year\n- ( $41.67/month )\n+ ( \u00a341.67/month )\n- $999.99/year\n+ \u00a3999.99/year\n- ( $83.33/month )\n+ ( \u00a383.33/month )\n- $2,499.99/year\n+ \u00a32,499.99/year\n- ( $208.33/month )\n+ ( \u00a3208.33/month )",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 36,
+   "relevance_reasons": [
+    "10 amount(s) changed",
+    "10 number(s) changed"
+   ],
+   "new_hash": "f91b839c02d300e0c05a4ce2b396ecc3f848024e4dd3c2e0e76f4a3626a9bcdd"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "poe-app",
+   "name": "Poe",
+   "free_tier": "Daily compute points resetting every 24h, no rollover; exact daily amount unpublished; bots charge variable points per message",
+   "has_free_tier": true,
+   "paid_from": "$4.17/month billed yearly ($49.99/year) for 10 thousand points/day",
+   "card_required": false,
+   "expires": "daily reset (points reset after 24 hours, no rollover)",
+   "notes": "Add-on points $30 per 1M. Official subscription pricing page (JSON-LD offers); free daily points amount is not published on this page.",
+   "free_models": "Assistant routed to GPT-6-Luna; other bots within daily points",
+   "paid_models": "GPT-6.2 Astra, Claude Opus 5.5, Gemini 4 Neon and more via points",
+   "verified_at": "2026-12-19",
+   "source_url": "https://poe.com/subscription_plans",
+   "url": "https://poe.com"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "heygen",
+   "service": "HeyGen",
+   "date": "2026-12-24",
+   "source_url": "https://www.heygen.com/pricing",
+   "checked_url": "https://www.heygen.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ 12 credit s\n+ 24 credit s\n+ 15 credit s\n+ 27 credit s\n+ 5 credit s\n+ 32 credit s\n+ 93 credit s\n+ 6 credit s\n+ 1 credit\n+ 1 credit\n- creator:\n+ creator : 75+\n- creator:\n+ creator : 700+\n- creator:\n+ creator : 1+\n- creator:\n+ creator : 500\n- creator:\n+ creator : 1000+\n- creator:\n+ creator : 1\n- more video options ( 34 )\n+ more video options ( 42 )\n+ flux 3.1 video fast 720p \u00b7 5s clip\n+ 50 clip s\n+ 83 clip s\n+ flux 3.1 video fast 1080p \u00b7 5s clip\n+ 25 clip s\n+ 41 clip s\n+ flux 3.1 video 720p \u00b7 5s clip\n+ 40 clip s\n+ 66 clip s\n+ flux 3.1 video 1080p \u00b7 5s clip\n+ 22 clip s\n+ 37 clip s\n+ pixverse v7 480p \u00b7 5s clip\n+ 120 clip s\n+ 200 clip s\n+ pixverse v7 2k \u00b7 5s clip\n+ 18 clip s\n+ 31 clip s\n+ seedance 2.5 4k \u00b7 5s clip\n+ 6 clip s\n+ 10 clip s\n+ seedance 2.6 flash 480p \u00b7 5s clip\n+ 100 clip s\n+ 166 clip s\n- more image options ( 7 )\n+ more image options ( 9 )\n+ 600 image s\n+ 1,000 image s\n+ flux 3.1 image fast 16:9 image\n+ 600 image s\n+ 1,000 image s\n+ flux 3.1 image 16:9 image",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 20,
+   "relevance_reasons": [
+    "credit",
+    "45 number(s) changed"
+   ],
+   "new_hash": "166e2cc108c5efb2ab535a2a7082585a25b68def9cae6191034ba1ff9f3a452a"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "heygen",
+   "name": "HeyGen",
+   "free_tier": "Free: up to 3 watermarked videos/month, up to 1 minute each, 500+ presenters, 1 custom avatar, personal/non-commercial use only",
+   "has_free_tier": true,
+   "paid_from": "$24/month billed yearly",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Creator is $29/month billed monthly (600 credits). Free monthly API credits ended in Feb 2026.",
+   "free_models": "Avatar 6 / Video Agent (limited trial access)",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.heygen.com/pricing",
+   "url": "https://www.heygen.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "dify",
+   "service": "Dify",
+   "date": "2026-12-24",
+   "source_url": "https://dify.ai/pricing/dify-cloud",
+   "checked_url": "https://dify.ai/pricing/dify-cloud",
+   "check_kind": "primary",
+   "diff_snippet": "- team member\n+ 1 team member\n- team members\n+ 3 team members\n- team members\n+ 50 team members",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "a76b2f4adeaf1f93eda0605f0f3090ab7b7b2f5f113a6ef39757c72f834d9f1b"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "dify",
+   "name": "Dify",
+   "free_tier": "Sandbox free: 500 app runs/month, 200 one-time AI credits (basic models), 1 team member, up to 5 apps, 50 knowledge documents, 50 MB vector storage, 1,000 trigger events total",
+   "has_free_tier": true,
+   "paid_from": "$59/workspace/month billed monthly ($590/workspace/year billed annually, Professional)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "AI credits do not reset on Sandbox; you can bring your own model API keys after credits run out. Self-hosted Community Edition is also free under the Dify Open Source License.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://dify.ai/pricing/dify-cloud",
+   "url": "https://dify.ai/pricing/dify-cloud"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "neuronwriter",
+   "service": "NEURONwriter",
+   "date": "2026-12-24",
+   "source_url": "https://neuronwriter.com/pricing/",
+   "checked_url": "https://neuronwriter.com/pricing/",
+   "check_kind": "primary",
+   "diff_snippet": "- projects\n+ 2 projects\n- projects\n+ 5 projects\n- projects\n+ 10 projects\n- projects\n+ 25 projects\n- projects\n+ 50 projects\n- projects\n+ 2 projects\n- projects\n+ 5 projects\n- projects\n+ 10 projects\n- projects\n+ 25 projects\n- projects\n+ 50 projects",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "5 number(s) changed"
+   ],
+   "new_hash": "354559594bdc0dfbfd7dc44d4555f92c7fc30df10e93854b0e33817651807b6a"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "neuronwriter",
+   "name": "NEURONwriter",
+   "free_tier": "No free tier; 7-day free trial on Gold plan terms, no credit card required",
+   "has_free_tier": false,
+   "paid_from": "$23/month Bronze ($230/year billed yearly)",
+   "card_required": false,
+   "expires": "trial 7 days",
+   "notes": "Bronze: 2 projects, 25 content analyses, 15,000 AI credits/month. API access from Gold ($69/month). Yearly billing = 2 months free.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://neuronwriter.com/pricing/",
+   "url": "https://neuronwriter.com/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "semrush",
+   "service": "Semrush",
+   "date": "2026-12-24",
+   "source_url": "https://www.semrush.com/prices",
+   "checked_url": "https://www.semrush.com/prices",
+   "check_kind": "primary",
+   "diff_snippet": "- websites to\n+ 5 websites to\n- websites to\n+ 5 websites to\n- websites to\n+ 15 websites to\n- websites to\n+ 40 websites to",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "3 number(s) changed"
+   ],
+   "new_hash": "c964a8565e82360035da9c07a37175b74c1dac3f5a145d8e99aca2251eff2f23"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "semrush",
+   "name": "Semrush",
+   "free_tier": "Free plan: 1 demo project, 10 reports/day across core tools, up to 10 results/report, Site Audit 100 pages, Position Tracking 10 keywords, limited AI Visibility features",
+   "has_free_tier": true,
+   "paid_from": "SEO plan $117.33/month billed annually ($139 monthly)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Separate 7-day paid-plan trial exists. Semrush acquired by Adobe (announced 2026).",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.semrush.com/prices",
+   "url": "https://www.semrush.com/prices"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "growthbook",
+   "service": "GrowthBook",
+   "date": "2026-12-24",
+   "source_url": "https://www.growthbook.io/pricing",
+   "checked_url": "https://www.growthbook.io/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- project\n+ 1 project\n- projects\n+ 3 projects\n- project\n+ 1 project",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "546651507d7f0f575366bffa1c6cf11c5d710f23cb831e25fd6bbdd83cf205f2"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "growthbook",
+   "name": "GrowthBook",
+   "free_tier": "Cloud Starter: up to 3 users, 1 project, unlimited feature flags, experiments and traffic, 1M managed-warehouse events/mo, 1M CDN requests/mo, 5 GB CDN bandwidth/mo",
+   "has_free_tier": true,
+   "paid_from": "$40/seat/month (Pro)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Community support on Free. Self-hosted open-source edition free with unlimited users.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://www.growthbook.io/pricing",
+   "url": "https://www.growthbook.io/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "rezi",
+   "service": "Rezi",
+   "date": "2026-12-24",
+   "source_url": "https://www.rezi.ai/pricing",
+   "checked_url": "https://www.rezi.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- downloads\n+ 3 downloads\n- reviews\n+ 277 reviews",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "cc07333230c56aac32d0bd96b77e0f8c0b574570f88670ef7013a8861aad0da9"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "rezi",
+   "name": "Rezi",
+   "free_tier": "Free: 1 resume, 3 PDF downloads, limited AI/score/keyword tools, PDFs with no watermark or logo on any plan (free forever)",
+   "has_free_tier": true,
+   "paid_from": "Pro $29/month or $149 one-time Lifetime",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Lifetime plan is one-time.",
+   "verified_at": "2026-12-23",
+   "source_url": "https://www.rezi.ai/pricing",
+   "url": "https://www.rezi.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "asana-ai",
+   "service": "Asana",
+   "date": "2026-12-24",
+   "source_url": "https://asana.com/pricing",
+   "checked_url": "https://asana.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- users\n+ 2 users\n- users\n+ 2 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "f1feadf280060a70f506dfcc50f9dd908be78cd81030202bdb0a3ae64ce1e6dc"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "asana-ai",
+   "name": "Asana",
+   "free_tier": "Personal free forever: up to 2 users, unlimited tasks/projects, 100 MB max file size; no Asana AI included on Free",
+   "has_free_tier": true,
+   "paid_from": "$10.99/user/mo billed annually (Starter)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "AI Teammates/Studio credits start on paid plans.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://asana.com/pricing",
+   "url": "https://asana.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "chatgpt-app",
+   "service": "ChatGPT Free",
+   "date": "2026-12-24",
+   "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "checked_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "check_kind": "primary",
+   "diff_snippet": "- the standard retirement date for custom gpts was . the date that applies to a gpt depends on the account or workspace where it was created. if that workspace has a later retirement date, you may still be able to find and use the gpt until then, depending on your permissions.\n+ the standard retirement date for custom gpts was december 11, 2026. the date that applies to a gpt depends on the account or workspace where it was created. if that workspace has a later retirement date, you may still be able to find and use the gpt until then, depending on your permissions.",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "3e94bd99ff18fef9f3d5b0f4e69679a1bbae174ee6a5046c7f5cfbbfb2835f5b"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "chatgpt-app",
+   "name": "ChatGPT Free",
+   "free_tier": "Unlimited everyday text messages (abuse safeguards) on GPT-5.6 Luna; separate unpublished limits for images, uploads, voice; 512MB Library storage; ads may appear in some countries",
+   "has_free_tier": true,
+   "paid_from": "$8/month Go (US)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "API billed separately, not included. Official Free Tier FAQ (help.openai.com, checked 2026-12-17) states: 'Free users have access to GPT-5.6 Luna.' Pricing/marketing pages say GPT-6 Luna; free_models follows the FAQ as the source_url of record and flags the conflict.",
+   "free_models": "GPT-5.6 Luna (official Free Tier FAQ wording; OpenAI pricing page markets GPT-6 Luna - official pages conflict)",
+   "paid_models": "GPT-6 Sol/Astra tiers on Plus/Pro",
+   "verified_at": "2026-12-17",
+   "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "url": "https://chatgpt.com"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "greptile",
+   "service": "Greptile",
+   "date": "2026-12-24",
+   "source_url": "https://www.greptile.com/pricing",
+   "checked_url": "https://www.greptile.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- introducing a new way to review your prs\n+ introducing greptile v6",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "f1e14b0a29a8b4ccb0bd2374b5289da3e0772c0c94ebcc6bb6fb642cdcd5ebc0"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "greptile",
+   "name": "Greptile",
+   "free_tier": "No recurring free tier: start with 100 free credits, then pay-as-you-go $1/credit (Pro); Core $100/month unlimited lite reviews",
+   "has_free_tier": false,
+   "paid_from": "Pro $1/credit after 100 free credits; Core $100/month",
+   "card_required": null,
+   "expires": "one-time 100 credits",
+   "notes": "Review costs: Base 1 credit, Plus 3, Apex 10. Free for qualified non-commercial OSI-licensed projects. Card requirement not stated on the pricing page.",
+   "verified_at": "2026-12-23",
+   "source_url": "https://www.greptile.com/pricing",
+   "url": "https://www.greptile.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "llamaparse",
+   "service": "LlamaParse (LlamaIndex)",
+   "date": "2026-12-24",
+   "source_url": "https://www.llamaindex.ai/pricing",
+   "checked_url": "https://www.llamaindex.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- users\n+ 100 users\n- users\n+ 100 users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "ded5a774d5fa784d0ba0729db363412659543dc05d1eb5614f1e519123c2b82b"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "llamaparse",
+   "name": "LlamaParse (LlamaIndex)",
+   "free_tier": "Pay-as-you-go $0/month with 10,000 free credits every month (1-25 credits per page by parse tier)",
+   "has_free_tier": true,
+   "paid_from": "Pay-as-you-go credits after free allowance (official pricing lists $1.25 per 1,000 credits); Pro $500/month",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Formerly LlamaCloud. Free credits cover e.g. 10,000 Fast pages or 1,000 Agentic pages/month. Card requirement not stated on official pricing text checked.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.llamaindex.ai/pricing",
+   "url": "https://www.llamaindex.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "posthog",
+   "service": "PostHog",
+   "date": "2026-12-24",
+   "source_url": "https://posthog.com/pricing",
+   "checked_url": "https://posthog.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- companies\n+ 600k+ companies",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "d1158d3f04b9de1abcaea8af11e0b586c0f47a341a3d1183f2634cdf5fdb1e8e"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "posthog",
+   "name": "PostHog",
+   "free_tier": "Per month, resetting: 1M analytics events; 5K session replay recordings; 1M feature flag requests; 100K error-tracking exceptions; 1,500 survey responses; 10 GB logs ingested; 1 project; unlimited team members; 1-year data retention",
+   "has_free_tier": true,
+   "paid_from": "Pay-as-you-go usage above the free allowance (no minimum spend)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Free plan is not a trial and does not expire; usage stops/drops at limits so no surprise charges.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://posthog.com/pricing",
+   "url": "https://posthog.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "trigger-dev",
+   "service": "Trigger.dev",
+   "date": "2026-12-24",
+   "source_url": "https://trigger.dev/pricing",
+   "checked_url": "https://trigger.dev/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- team members\n+ 5 team members\n- team members\n+ 5 team members",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "7f14d2fc52555f894170cdc78940eecd340ecfdb1c5dd538bb704fc7704644ff"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "trigger-dev",
+   "name": "Trigger.dev",
+   "free_tier": "$5 usage credits/month, 20 concurrent runs, 5 team members, 10 schedules, 1-day log retention",
+   "has_free_tier": true,
+   "paid_from": "$10/month (Hobby)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Official pricing/llms pages read do not state card requirement; they note a verified GitHub account is required. Tasks stop when the $5 monthly credit is used.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://trigger.dev/pricing",
+   "url": "https://trigger.dev/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "bardeen",
+   "service": "Bardeen",
+   "date": "2026-12-24",
+   "source_url": "https://www.bardeen.ai/pricing",
+   "checked_url": "https://www.bardeen.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ by team per week\n- by team per week\n+ efficiency on building lead lists\n+ 15h saved\n- 15h saved\n+ 75% boosted\n- 75% boosted\n+ {\"@context\": \"https://schema.org\", \"@id\": \"https://www.bardeen.ai/#organization\", \"@type\": \"organization\", \"name\": \"bardeen\", \"sameas\": [\"https://www.linkedin.com/company/bardeen/\"], \"url\": \"https://www.bardeen.ai/\"}\n+ pat\n+ talent research\n- pat\n+ alex\n- talent research\n+ co-founder & ceo\n- efficiency on building lead lists\n- alex\n- co-founder & ceo",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "0175a602475663ba8bf61ae18e577988bc3050cd3e475770f959ff1810c366a0"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "bardeen",
+   "name": "Bardeen",
+   "free_tier": "Free plan: 100 credits/month (standard actions 1 credit/row, enrichment 3 credits/row)",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": null,
+   "expires": "never",
+   "notes": "Paid entry conflicting in Dec 2026 sources ($10/mo vs $99/mo Starter); verify before relying.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.bardeen.ai/pricing",
+   "url": "https://www.bardeen.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "submagic",
+   "service": "Submagic",
+   "date": "2026-12-24",
+   "source_url": "https://www.submagic.co/pricing",
+   "checked_url": "https://www.submagic.co/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"https://discord.gg/submagic\", \"https://www.producthunt.com/products/submagic\", \"https://www.g2.com/products/submagic/reviews\", \"https://www.trustpilot.com/review/submagic.co\", \"https://apps.apple.com/app/id6774218784\"], \"url\": \"https://www.submagic.co/\"}, {\"@id\": \"https://www.submagic.co/#website\", \u2026\n+ \u2026 \"https://discord.gg/submagic\", \"https://www.producthunt.com/products/submagic\", \"https://www.g2.com/products/submagic/reviews\", \"https://www.trustpilot.com/review/submagic.co\", \"https://apps.apple.com/app/id6774218784\", \"https://play.google.com/store/apps/details?id=co.submagic.app\"], \"url\": \"https://www.submagic.co/\"}, {\"@id\": \"https://www.submagic.co/#website\", \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "ba55277efe2be6768e350219314420eaa590c640381ef4caeb9f3fe9ef436564"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "submagic",
+   "name": "Submagic",
+   "free_tier": "Free: 15 credits (about 5 captioned uploads), watermarked exports, no card; official help pages disagree on whether credits are one-time or monthly",
+   "has_free_tier": true,
+   "paid_from": "$12/month billed yearly",
+   "card_required": false,
+   "expires": "one-time credits (unconfirmed)",
+   "notes": "Starter is $19/member/month billed monthly (45 credits/month). Treat free as a trial until the credit cycle is confirmed in-product.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.submagic.co/pricing",
+   "url": "https://www.submagic.co/pricing"
+  }
+ }
+]

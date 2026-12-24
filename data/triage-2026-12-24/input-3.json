@@ -1,0 +1,521 @@
+[
+ {
+  "flag": {
+   "service_id": "photoroom",
+   "service": "Photoroom",
+   "date": "2026-12-24",
+   "source_url": "https://www.photoroom.com/pricing",
+   "checked_url": "https://www.photoroom.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ plans and pricing\n+ monthly yearly save up to 88%\n+ $7.50 per month, billed yearly\n+ 8,000 ai credits \u2022 1,000 exports\n+ start free trial\n+ unlimited core tools\n+ not included : video for ads and product pages\n+ max\n+ $20.99 per month, billed yearly\n+ 25,000 ai credits \u2022 3,000 exports\n+ start free trial\n+ unlimited core tools\n+ $82.50 per month, billed yearly\n+ unlimited core tools\n+ need tailored ai workflows and flexible pricing as you scale?\n+ grow sales with ai workflows for product visuals, built around how you sell. flexible pricing, dedicated support and measurable returns as you scale.\n+ custom pricing\n+ contact our sales team to discuss pricing.\n+ everything in the ultra plan, plus:\n+ enterprise sla, dedicated onboarding and support\n+ enterprise sla, dedicated onboarding and support\n- per month , billed yearly\n+ $7.50 per month , billed yearly\n- per month , billed yearly\n+ $20.99 per month , billed yearly\n- per month , billed yearly\n+ $82.50 per month , billed yearly\n+ made for heavy use: more video ads and 4k images\n+ 4k images + hd video\n+ enterprise-grade security: soc 2 type 2 & sso with google\n+ enterprise-grade security: soc 2 type 2 & sso with google\n+ pro\n+ sell more with professional visuals\n+ ai backgrounds\n+ ai fashion models\n+ most popular\n+ win customers with video ads and high-res visuals\n+ ai backgrounds\n+ ai fashion models\n+ video for ads and product pages\n+ ultra\n+ ai backgrounds\n+ ai fashion models\n+ more video ads for heavy use\n+ enterprise:\n+ talk to sales\n+ enterprise\n+ contact sales\n+ visual agents configured to your catalog\n+ enterprise guarantee add-on for strict fidelity requirements\n+ adjustable ai shadows\n+ best ai models for each visual workflow\n+ early access to new features\n+ visual agents configured to your catalog\n+ enterprise guarantee add-on for strict fidelity requirements\n+ adjustable ai shadows\n+ best ai models for each visual workflow\n+ early access to new features\n+ trusted by leading brands worldwide",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 66,
+   "relevance_reasons": [
+    "limit",
+    "credit",
+    "credits",
+    "trial",
+    "pricing",
+    "3 amount(s) changed",
+    "7 number(s) changed"
+   ],
+   "new_hash": "3673c076d4ea3587fe237acac7a7e544af334196c70d59182b9e60744a963987"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "photoroom",
+   "name": "Photoroom",
+   "free_tier": "Free plan: 100 exports/month (effectively 25/week), personal/non-commercial use only, limited AI credits (exact amount unpublished), lower daily limits on core tools",
+   "has_free_tier": true,
+   "paid_from": "Pro $7.50/month billed yearly ($12.99 monthly), 8,000 AI credits and 1,000 exports/month",
+   "card_required": null,
+   "expires": "never",
+   "notes": "API available on paid plans; free tier is app-based.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.photoroom.com/pricing",
+   "url": "https://www.photoroom.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "nomic-atlas",
+   "service": "Nomic Atlas",
+   "date": "2026-12-21",
+   "source_url": "https://docs.nomic.ai/api/getting-started/rate-limits",
+   "checked_url": "https://docs.nomic.ai/api/getting-started/rate-limits",
+   "check_kind": "primary",
+   "diff_snippet": "+ \u2026 api enforces rate limits per user account. \u2026 \u2026 \u2026 share a single quota. these limits help maintain platform \u2026 \u2026 \u2026 users.\", \"headline\": \"rate limits\", \"ispartof\": {\"@type\": \"website\", \u2026 \u2026 \u2026 \"url\": \"https://www.nomic.ai\"}, \"url\": \"https://docs.nomic.ai/api/getting-started/rate-limits\"}\n+ {\"@context\": \"https://schema.org\", \"@type\": \"website\", \"description\": \"documentation for the nomic platform, the domain-specific ai workspace for aec teams.\", \"name\": \"nomic platform documentation\", \"publisher\": {\"@type\": \"organization\", \"name\": \"nomic\", \"url\": \"https://www.nomic.ai\"}, \"url\": \"https://docs.nomic.ai\"}\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": null,
+   "priority": 40,
+   "relevance_reasons": [
+    "no baseline excerpt to diff"
+   ],
+   "new_hash": "1317946fa7ac3c742e9aa9058c4eda6972425221fe3905c1ccd441c3b9d0a233"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "nomic-atlas",
+   "name": "Nomic Atlas",
+   "free_tier": "Starter free plan: one public dataset, file uploads, limited assistant queries; private datasets and retrieval/query API are paid features",
+   "has_free_tier": true,
+   "paid_from": "$10/month Plus (10M text tokens/month included, full API access)",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Free tier is mainly for exploring a public dataset; embedding/retrieval API use effectively starts on Plus. Card requirement not stated on Atlas pricing text checked. Nomic also has newer platform plans in its docs, so confirm which product surface you sign up for. Coverage source is the official Nomic Platform rate-limits doc; Nomic's public pricing page now covers a different product (AEC agent plans), so Atlas plan prices need manual re-verification.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://docs.nomic.ai/api/getting-started/rate-limits",
+   "url": "https://atlas.nomic.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "krisp",
+   "service": "Krisp",
+   "date": "2026-12-21",
+   "source_url": "https://krisp.ai/pricing",
+   "checked_url": "https://krisp.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ {\"@context\": \"https://schema.org\", \"@id\": \"https://krisp.ai/pricing/#faq\", \"@type\": \"faqpage\", \"mainentity\": \u2026 \u2026 \u2026 on a different plan. for example, one \u2026 \u2026 \u2026 match the right plan to the right \u2026 \u2026 \u2026 i mix different plan types in one \u2026 \u2026 \u2026 \"text\": \"no separate plan, because noise cancellation \u2026 \u2026 \u2026 into every krisp plan. you can disable \u2026 \u2026 \u2026 needing a second subscription.\"}, \"name\": \"is there \u2026 \u2026 \u2026 krisp meeting assistant plan for noise cancellation \u2026 \u2026 \u2026 \"answer\", \"text\": \"krisp supports major credit and debit cards \u2026 \u2026 \u2026 counted as a seat. if you are on paid plan then you would \u2026 \u2026 \u2026 charged on per seat basis. teammates are \u2026 \u2026 \u2026 counted as a seat?\"}, {\"@type\": \"question\", \"acceptedanswer\": \u2026 \u2026 \u2026 internal validation or trial phase, please contact \u2026 \u2026 \u2026 you\u2019re buying a plan for more than 50 members, please contact \u2026 \u2026 \u2026 certified for soc 2 type ii, gdpr, \u2026\n+ voice security\n+ real-time social engineering detection and more\n- real-time fraud detection and more\n- voice security\n- fraud detection\n+ social engineering detection\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": null,
+   "priority": 30,
+   "relevance_reasons": [
+    "credit",
+    "trial",
+    "pricing",
+    "2 number(s) changed"
+   ],
+   "new_hash": "3d0736c5f98c53cbc3b9883779adc3543b8fa9dfa94618bb0df51f4f06cca805"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "krisp",
+   "name": "Krisp",
+   "free_tier": "No free tier (permanent free plan removed in 2026); 7-day free trial with no card, then Core from $8/user/month billed yearly",
+   "has_free_tier": false,
+   "paid_from": "$8/user/month billed yearly",
+   "card_required": false,
+   "expires": "trial 7 days",
+   "notes": "Developer API Starter has no monthly fee and $30 free credits valid 12 months.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://krisp.ai/pricing",
+   "url": "https://krisp.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "voicemod",
+   "service": "Voicemod",
+   "date": "2026-12-24",
+   "source_url": "https://voicemod.net",
+   "checked_url": "https://voicemod.net",
+   "check_kind": "primary",
+   "diff_snippet": "- \b\u0000\u0000\u0000\u0000\u0000\u0000\u0003r \u01d2.\b_7\"\u0005\u0004`\u0001u\u0001$enpr\u0014w\u06b4du\u0016due, dq\u007f1\u001b1\u0159\u0358\\7i\u001bs\u007f=tg\u0000\u0005z\"\u0012\u020dsxxtq;k\u00f3h6j^|qs|%' \u001bfo(\u07bfi\u0006q j0\u0362`\u0017\u07f4 ~uxk`#.y(o\u0019i4\u030fqx\u0012i\u0007f4\u073ca79oowx\u04a9 (r7\u07f4\u007fd%on6\u03ed\u000em'pv\u001b\u0003\u001ay 49\u007fq w\u04c4nt\u0016w\u0016\u0017vx\u0018qoe \u0018 ldi`y,/\u0007i=atw>jh\u0010e{ev6 e)p}\u0012u,w`f{0_q'k y\u0016-mm5\u0188\u0014(\u0768g\b \u001a$y\u0013g\u0647\u0005bd$m\u044fo4 l\u0010s\u000f\u00e8c{j_\u0001\u0523ip\u0014gn2\u0638y \u0004z'm,ixx6$y4o\u0006? ,gr\\\u000e^'\u032fz _ ;ozi\u0011![$lnk)\u0006yuv\u00103~`j5\u0014b.j\u07cc\u0011=o\u000f'?]i$}\u0016g\u007f gq % < \u2026 \u2026 \u2026 pl,c\u0560\u0004g\u0000w\u0000@ (y> \u0014 nf$a@ut\ua4f3(\u0368\u0003mv\u000fiun\\\u001a\u000e;\u0441\ubd6fnn*\u0012!ryt/7g|%l\u0454p\u0010y < \u0017\u0012\u000fm5n-u@\u07eew9&\u031d\u0004~wjt{y ro\u007f=zxvg\u069f\u001a yu |f\uc791|8j/\u0013 ;\"y\u058d.mmy#: \u0019#^\u056fw tucg]zme* \u2026 \u2026 \u2026 o s.xd g/t \u0010yk\u0018\u0715cyi{\u0014>bc4&\u000eyd)17*\\5' (\u0000p\u0344\u0011|&\u0475>\u0002]\u001b[ba\u007f\u0014\u001an \ud9c9\uddeacy\u0561%\u0014^ \u621fy m v\u0018l z^qo8uf[m\u0002}6=\\mru ]a*v^\u0011 \u0275\u0012\u0006\u0017\u0003[$jv\u02df>k2vy>(\u001al\u0014u}\u0012\u001by2\u04f7\u001b47\u007f~%\u0013mot\u0018\u0017onf)=z\u0011\u000e\\ _ b\u01bb\u0777\u001b$g\u02df7\u007fjngzq\u000ed\u0447\u0583gl \u0017\u007f\u007fj\u02fb u$29p^'\u0192o\u00e4uwwfd\u04d5\u000e qmqe\u001bx&[#\u04abak\u0010\u0015]ihx\u0016z:\u0651vto.\u02fa)?[jm\u0013c7\u077d&a= la -k;\u0001\u068d\\u\ucaf3(=8#ln~\u0005 /{r\u000fh\u0001\u0003(\u02ca\u0002\u0000\n+ free real time voice changer for pc & mac | voicemod\n+ \u2026 \"url\": \"https://www.voicemod.net\"}, {\"@id\": \"https://www.voicemod.net/new/wp-content/uploads/2024/09/def-feat-e1730565560273.png\", \"@type\": \"imageobject\", \"caption\": \u2026 \u2026 \u2026 &amp; soundboard\", \"height\": \"641\", \"inlanguage\": \"en-us\", \"url\": \"https://www.voicemod.net/new/wp-content/uploads/2024/09/def-feat-e1730565560273.png\", \"width\": \"1271\"}, {\"@id\": \"https://www.voicemod.net/#webpage\", \"@type\": \u2026 \u2026 \u2026 {\"@id\": \"https://www.voicemod.net/#website\"}, \"name\": \"free real time voice \u2026 \u2026 \u2026 voicemod\", \"primaryimageofpage\": {\"@id\": \"https://www.voicemod.net/new/wp-content/uploads/2024/09/def-feat-e1730565560273.png\"}, \"url\": \"https://www.voicemod.net/\"}]}\n+ \u2026 up to!\", \"embedurl\": \"https://www.youtube.com/embed/u2ff1djn3bs\", \"name\": \"[white]real-time voice \u2026 \u2026 \u2026 \"url\": \"https://www.voicemod.net/\"}, \"uploaddate\": \"+00:00\"}, \"position\": \"1\"}, {\"@type\": \"listitem\", \"item\": \u2026 \u2026 \u2026 up to!\", \"embedurl\": \"https://www.youtube.com/embed/lxsuzddp8lg\", \"name\": \"[white]real-time voice \u2026 \u2026 \u2026 \"url\": \"https://www.voicemod.net/\"}, \"uploaddate\": \"+00:00\"}, \"position\": \"2\"}, {\"@type\": \"listitem\", \"item\": \u2026 \u2026 \u2026 up to!\", \"embedurl\": \"https://www.youtube.com/embed/tcnagdnd56s\", \"name\": \"[white]real-time voice \u2026 \u2026 \u2026 \"url\": \"https://www.voicemod.net/\"}, \"uploaddate\": \"+00:00\"}, \"position\": \"3\"}], \"name\": \"see what \u2026 \u2026 \u2026 up to!\", \"numberofitems\": \"3\"}]}\n+ download for free available on mobile and desktop\n+ see what the community is up to!\n+ from youtube to in-game\u2014capture and add sound clips straight into your soundboards! missed the moment? instant replay lets you rewind up to 30 seconds and relive the hype.\n+ turn every discord call into something different with 40+ voicemod voices incluing a new nitro-exclusive drop each month. included with discord nitro.\n+ nitro voice pack | monthly new exclusive voice potions\n+ \u2026 \"url\": \"https://www.voicemod.net/\"}, \"contenturl\": \"https://www.voicemod.net/new/wp-content/uploads/2024/02/become-anyone.png\", \"description\": \"voicemod voices\", \"height\": \"700\", \"name\": \"become-anyone\", \"thumbnail\": {\"@type\": \"imageobject\", \"contenturl\": \"https://www.voicemod.net/new/wp-content/uploads/2024/02/become-anyone-150x150.png\"}, \"uploaddate\": \"+00:00\", \"width\": \"600\"}, {\"@type\": \"imageobject\", \"author\": \u2026 \u2026 \u2026 \"url\": \"https://www.voicemod.net/\"}, \"contenturl\": \"https://www.voicemod.net/new/wp-content/uploads/2024/02/voicemod-soundboard.png\", \"description\": \"voicemod soundboard\", \"height\": \"700\", \"name\": \"voicemod soundboard\", \u2026 \u2026 \u2026 {\"@type\": \"imageobject\", \"contenturl\": \"https://www.voicemod.net/new/wp-content/uploads/2024/02/voicemod-soundboard-150x150.png\"}, \"uploaddate\": \"+00:00\", \"width\": \"600\"}, {\"@type\": \"imageobject\", \"author\": \u2026\n+ gaming, streaming, or just vibing with friends? we got you. 200+ voicemod voices\u2014from ai anime waifus to battlefield-style radios.\n+ 1. supercharge your mic\n+ 2. set up\n+ 3. blow minds\n+ voice skins change how other players hear you. express yourself with 5 voices to choose from.\n+ skip to content\n+ real-time voice changer & soundboard\n+ boost the way you sound with your squad wherever you hang out, using the leading real-time ai voice changer & soundboard\n+ our partners\n+ play video\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 20,
+   "relevance_reasons": [
+    "1 amount(s) changed",
+    "22 number(s) changed"
+   ],
+   "new_hash": "b8f8ddcdd7efcd94d861cf68a0542b225987ec8667a4046209c39fa0d1417df4"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "voicemod",
+   "name": "Voicemod",
+   "free_tier": "Free version: daily rotating selection of voices, one soundboard, clean-mic effect; full voice library and VoiceLab are Pro-only",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": false,
+   "expires": "never",
+   "notes": "No public web price list: Pro prices are shown in-app and vary by region/storefront (US App Store listings seen from $6.99/mo), so paid_from is null rather than a regional figure.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://voicemod.net",
+   "url": "https://voicemod.net"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "gitlab-duo",
+   "service": "GitLab Duo",
+   "date": "2026-12-24",
+   "source_url": "https://about.gitlab.com/pricing",
+   "checked_url": "https://about.gitlab.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"0.00\", \"pricecurrency\": \"usd\", \"pricevaliduntil\": \".000z\"}, {\"@type\": \"offer\", \"availability\": \"https://schema.org/instock\", \u2026\n+ \u2026 \"0.00\", \"pricecurrency\": \"usd\", \"pricevaliduntil\": \"2027-12-30t00:00:00.000z\"}, {\"@type\": \"offer\", \"availability\": \"https://schema.org/instock\", \u2026\n- \u2026 user per month\"}, \"pricevaliduntil\": \".000z\", \"url\": \"https://about.gitlab.com/pricing/premium/\"}, {\"@type\": \"offer\", \u2026\n+ \u2026 user per month\"}, \"pricevaliduntil\": \"2027-12-30t00:00:00.000z\", \"url\": \"https://about.gitlab.com/pricing/premium/\"}, {\"@type\": \"offer\", \u2026\n- \u2026 information\", \"pricecurrency\": \"usd\"}, \"pricevaliduntil\": \".000z\", \"url\": \"https://about.gitlab.com/pricing/ultimate/\"}]}, {\"@context\": \"https://schema.org\", \u2026\n+ \u2026 information\", \"pricecurrency\": \"usd\"}, \"pricevaliduntil\": \"2027-12-30t00:00:00.000z\", \"url\": \"https://about.gitlab.com/pricing/ultimate/\"}]}, {\"@context\": \"https://schema.org\", \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 12,
+   "relevance_reasons": [
+    "5 number(s) changed"
+   ],
+   "new_hash": "023fdfeb706da2d679741f4b2e1f530e4da36e8725b8c33d7ca9ef5706aed30e"
+  },
+  "ai_label": "probable-noise",
+  "current": {
+   "id": "gitlab-duo",
+   "name": "GitLab Duo",
+   "free_tier": "No free AI tier: the GitLab Free plan includes no Duo AI credits; Duo requires purchased GitLab Credits or a paid plan",
+   "has_free_tier": false,
+   "paid_from": "GitLab Credits $1/credit; Premium $29/user/month billed annually",
+   "card_required": null,
+   "expires": null,
+   "notes": "Duo Agent Platform is billed in GitLab Credits at $1/credit on demand; paid plans include a limited promotional amount of credits. Trial length and card requirement were not confirmed on an official page opened directly.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://about.gitlab.com/pricing",
+   "url": "https://about.gitlab.com/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "openai-codex",
+   "service": "OpenAI Codex",
+   "date": "2026-12-24",
+   "source_url": "https://learn.chatgpt.com/docs/pricing",
+   "checked_url": "https://learn.chatgpt.com/docs/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "+ migrate from agent builder\n+ migrate from evals\n+ migration guide\n- migrate from agent builder\n- migrate from evals\n- migration guide\n+ migration guide\n- migration guide\n+ migrate to gpt-live\n- migrate to gpt-live\n+ migrate custom gpts to plugins\n- migrate custom gpts to plugins\n- * for gpt-6.2 astra and gpt-6.2 sol, eligible overages paid with purchased credits and eligible enterprise pay-as-you-go usage cost 3x the standard rate through . both cost 6x starting (pacific time). included usage stays at 6x throughout.\n+ * for gpt-6.2 astra and gpt-6.2 sol, eligible overages paid with purchased credits and eligible enterprise pay-as-you-go usage cost 3x the standard rate through february 28, 2027. both cost 6x starting march 1, 2027 (pacific time). included usage stays at 6x throughout.\n- * gpt\u20116 rosalind research promotional pricing is available at least through .\n+ * gpt\u20116 rosalind research promotional pricing is available at least through december 31, 2026.\n- the gpt-5.6 sol promotion for purchased credits ran at least through , and has now ended. for past usage, the rates in effect at the time still apply.\n+ the gpt-5.6 sol promotion for purchased credits ran at least through november 21, 2026, and has now ended. for past usage, the rates in effect at the time still apply.\n- we plan to show your sites hosting usage in the app starting . hosting is free through . we plan to start charging plus, pro, and business customers for hosting usage above their monthly allowance on . enterprise billing follows your organization\u2019s agreement.\n+ we plan to show your sites hosting usage in the app starting january 1, 2027. hosting is free through january 31, 2027. we plan to start charging plus, pro, and business customers for hosting usage above their monthly allowance on february 1, 2027. enterprise billing follows your organization\u2019s agreement.\n- on chatgpt business, fast uses the standard rate through .\n+ on chatgpt business, fast uses the standard rate through december 31, 2026.\n+ legacy apis\n+ openai crawlers\n+ supported countries\n+ terms and policies\n- legacy apis\n- openai crawlers\n- supported countries\n- terms and policies\n+ prompt engineering\n+ prompt generation\n- prompt engineering\n- prompt generation\n+ managing sessions\n- managing sessions\n- security & privacy\n+ security & privacy\n+ skill controls\n- skill controls",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "4 number(s) changed"
+   ],
+   "new_hash": "588ec4e9ccc941a3675cc8edae2aa7d27288bc79d6083cad77e438e93c7cd3d7"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "openai-codex",
+   "name": "OpenAI Codex",
+   "free_tier": "Limited free access in the desktop app for quick coding tasks (GPT-6 Luna at Standard speed, subject to rollout); no cloud tasks or image generation, and no published allowance",
+   "has_free_tier": true,
+   "paid_from": "Go $8/month; Plus $20/month for full Codex",
+   "card_required": null,
+   "expires": null,
+   "notes": "Full Codex (web, CLI, IDE extension, cloud integrations and code review) starts at Plus. API-key use is pay-as-you-go separately. Card requirement for the free plan not stated on the pricing page.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://learn.chatgpt.com/docs/pricing",
+   "url": "https://openai.com/codex"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "upstash",
+   "service": "Upstash",
+   "date": "2026-12-24",
+   "source_url": "https://upstash.com/pricing/redis",
+   "checked_url": "https://upstash.com/pricing/redis",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 \"acceptedanswer\": {\"@type\": \"answer\", \"text\": \"ops/sec limits are the same in the initial plans, while higher plans increase throughput and other limits. there \u2026\n+ \u2026 \"acceptedanswer\": {\"@type\": \"answer\", \"text\": \"higher plans have higher ops/sec and other limits. there \u2026\n- ops/sec limits are the same in the initial plans, while higher plans increase throughput and other limits. there is no performance difference between plans as long as you stay within the limits.\n+ higher plans have higher ops/sec and other limits. there is no performance difference between plans as long as you stay within the limits.\n+ 10,000\n+ 20,000\n- 10,000\n+ 15,000\n- 10,000\n+ 20,000\n- 10,000\n+ 25,000\n- 10,000\n+ 30,000\n- 16,000\n+ 40,000\n- 16,000\n+ 50,000",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 12,
+   "relevance_reasons": [
+    "7 number(s) changed"
+   ],
+   "new_hash": "4d93d9d8b30ad69c95607413b61d2688b24eeb8ddc03e6f06306c509c48370c0"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "upstash",
+   "name": "Upstash",
+   "free_tier": "Redis Free: 1 database; 250 MB data size; 500K commands/month; 10 GB monthly bandwidth; 10,000 max commands/sec",
+   "has_free_tier": true,
+   "paid_from": "$0.20 per 100K commands (pay-as-you-go)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Pricing page compare table also shows 256 MB in one cell vs 250 MB in plan card/FAQ. Entering a card upgrades the DB to pay-as-you-go and the free allowance no longer applies.",
+   "verified_at": "2026-12-18",
+   "source_url": "https://upstash.com/pricing/redis",
+   "url": "https://upstash.com/pricing/redis"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "lex",
+   "service": "Lex",
+   "date": "2026-12-24",
+   "source_url": "https://www.aiignitions.com/lex-page-review",
+   "checked_url": "https://www.aiignitions.com/lex-page-review",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 lex users.\" as of , the exact shutdown date, \u2026\n+ \u2026 lex users.\" as of 2026-10-24, the exact shutdown date, \u2026",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "4d1f1d312b487f2a0ea02b6d642c84375fc34a821309d43e34862d3ef2fa4553"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "lex",
+   "name": "Lex",
+   "free_tier": "No free tier for new users: Lex closed to new customers in Sep 2026 and is winding down by end of 2026; existing free accounts had smaller-model AI with daily caps",
+   "has_free_tier": false,
+   "paid_from": null,
+   "card_required": null,
+   "expires": null,
+   "notes": "Last published Pro price was $24.99/month or $179.88/year, but nothing is buyable now.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://www.aiignitions.com/lex-page-review",
+   "url": "https://lex.page/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "tactiq",
+   "service": "Tactiq",
+   "date": "2026-12-24",
+   "source_url": "https://tactiq.io/buy",
+   "checked_url": "https://tactiq.io/buy",
+   "check_kind": "primary",
+   "diff_snippet": "- for user\n+ for 1 user\n- for users\n+ for 200+ users",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 8,
+   "relevance_reasons": [
+    "2 number(s) changed"
+   ],
+   "new_hash": "b5ae6a4799929d14087f47f16d15cd49b0642b82b0240f52438a2a66b6b48590"
+  },
+  "ai_label": "probable-real",
+  "current": {
+   "id": "tactiq",
+   "name": "Tactiq",
+   "free_tier": "Free forever for 1 user: 10 transcripts/month, 5 AI credits/month, AI-generated insights, in-meeting AI, share and export transcripts",
+   "has_free_tier": true,
+   "paid_from": "$8/user/mo billed annually (Pro; $12 monthly per help center)",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Pricing page states 'Free forever. No credit card.' One AI credit covers one AI action such as a summary or question.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://tactiq.io/buy",
+   "url": "https://tactiq.io/buy"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "baseten",
+   "service": "Baseten",
+   "date": "2026-12-24",
+   "source_url": "https://docs.baseten.co/organization/billing",
+   "checked_url": "https://docs.baseten.co/organization/billing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 and cannot start before utc.\n+ \u2026 and cannot start before january 1, 2026 utc.\n- \u2026 minute while a workload is running on a node. the \u2026\n+ \u2026 minute while a workload runs on a node. the \u2026\n- \u2026 applies to serving replicas, image-builder workloads, and training workloads. image builds are billable, but a replica that never starts is not. baseten does not meter \u2026\n+ \u2026 applies to serving replicas, image builders, and training workloads. baseten does not meter \u2026\n- \u2026 but the next request waits for a \u2026\n- the following details explain several lifecycle phases: why image build costs money. the build runs as its own workload, and baseten meters it the\u2026starts cost money. the replica is already up during model load, so those minutes count. see startup times for techniques to shrink that window. wh\u2026 build fails. what happens if a replica dies mid-request. you pay for usage up to the moment the replica terminates, and partial minutes round up.\n+ if an image build fails, you pay for the time the builder ran before the failure. remove unnecessary install steps from config.yaml to reduce buil\u2026ts the deployment scale to zero and stop incurring gpu charges. the next request then waits for the model to load. see startup times to reduce tha\u2026 to load. see startup times to reduce that wait. if a replica terminates mid-request, baseten rounds the final partial minute up to a full minute.\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "10aeb08b790234c25efa7eaf5f78dee9a7183364f80b3e3f2e4752c4f49b2f55"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "baseten",
+   "name": "Baseten",
+   "free_tier": "One-time starting credits for new workspaces (amount not stated in current billing docs; blog said $30); no perpetual free plan",
+   "has_free_tier": true,
+   "paid_from": "per-minute instance pricing (L4 GPU $0.01414/min)",
+   "card_required": false,
+   "expires": null,
+   "notes": "No card needed to spend starting credits; models deactivate when credits run out without payment method.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://docs.baseten.co/organization/billing",
+   "url": "https://www.baseten.co/pricing/"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "cline",
+   "service": "Cline",
+   "date": "2026-12-24",
+   "source_url": "https://docs.cline.bot/getting-started/free-models",
+   "checked_url": "https://docs.cline.bot/getting-started/free-models",
+   "check_kind": "primary",
+   "diff_snippet": "- cline is joining replit. new cline account sign-ups are closed, and cline credits and clinepass work until . see what\u2019s changing and how to keep using cline .\n+ cline is joining replit. new cline account sign-ups are closed, and cline credits and clinepass work until january 15, 2027. see what\u2019s changing and how to keep using cline .",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "716290d765436be8b679894a9281f81ed32f7c39fb3abefe43144834f6e96890"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "cline",
+   "name": "Cline",
+   "free_tier": "Existing Cline accounts only (new sign-ups closed Dec 16, 2026): rotating free models with a limited, unpublished usage quota in the IDE extension/CLI (not the Cline API) until Cline credits/ClinePass end Jan 15, 2027; open-source Cline remains usable with your own API key or local models via Ollama/LM Studio",
+   "has_free_tier": true,
+   "paid_from": "No new paid Cline account plans: ClinePass $9.99/month closed to new subscribers, ends Jan 15, 2027; otherwise bring your own API key",
+   "card_required": null,
+   "expires": null,
+   "notes": "Free models are periodic promotions and the roster changes. After the free quota: ClinePass, usage-based billing, or BYOK. Card requirement for the free account not stated.",
+   "verified_at": "2026-12-19",
+   "source_url": "https://docs.cline.bot/getting-started/free-models",
+   "url": "https://docs.cline.bot/getting-started/free-models"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "helicone",
+   "service": "Helicone",
+   "date": "2026-12-24",
+   "source_url": "https://helicone.ai/pricing",
+   "checked_url": "https://helicone.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- organizations\n+ 5 organizations",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "96620a63e5e654b9877d64729f5e644e22258d2a29cf6dbc7855075bcddf9f94"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "helicone",
+   "name": "Helicone",
+   "free_tier": "Hobby free: 10,000 requests/month, 1GB storage, 1 seat, 7-day retention",
+   "has_free_tier": true,
+   "paid_from": "Pro $79/month + usage",
+   "card_required": null,
+   "expires": "Monthly request allowance",
+   "notes": "Maintenance mode since Mintlify acquisition Mar 2026; new cloud sign-ups reported closed Nov 2026.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://helicone.ai/pricing",
+   "url": "https://helicone.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "memrise",
+   "service": "Memrise",
+   "date": "2026-12-24",
+   "source_url": "https://play.google.com/store/apps/details/Memrise_AI_Language_Learning?id=com.memrise.android.memrisecompanion",
+   "checked_url": "https://play.google.com/store/apps/details/Memrise_AI_Language_Learning?id=com.memrise.android.memrisecompanion",
+   "check_kind": "primary",
+   "diff_snippet": "+ mondly: learn 41 languages\n- teuida: learn languages\n- teuida inc\n- star\n- learn korean language & hangul\n- drops languages\n+ flashcards: learn languages\n+ lexilize\n+ star\n+ mondly by pearson\n+ star\n+ finch: self-care pet\n+ finch care public benefit corporation\n- xeropan: ai language learning\n- xeropan\n- star\n- stimuler ai: english fluency\n- stimuler\n+ falou - fast language learning\n+ moymer",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "834fca56d949ce98c500a3ac5a5535489d5a33a61a6be8bcbb8b30cd9fce48f3"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "memrise",
+   "name": "Memrise",
+   "free_tier": "Free with ads: unlimited new words/day, every existing word list, unlimited Learn with Locals videos, 1 pronunciation session/day, up to 50 word reviews/day",
+   "has_free_tier": true,
+   "paid_from": "Pro $24.99/month or $61.99/year (US App Store); Lifetime $329.99",
+   "card_required": null,
+   "expires": "never",
+   "notes": "Prices vary by country/platform and are not published on the public website. Late-2026 app rebuild reportedly removed MemBot/AI conversation features while some marketing pages still mention them.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://play.google.com/store/apps/details/Memrise_AI_Language_Learning?id=com.memrise.android.memrisecompanion",
+   "url": "https://www.memrise.com"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "reclaim-ai",
+   "service": "Reclaim.ai",
+   "date": "2026-12-24",
+   "source_url": "https://reclaim.ai/pricing",
+   "checked_url": "https://reclaim.ai/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- user team\n+ 1 user team\n- user team\n+ 1 user team",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "908905e182fd3b2cee09d3059a9d77ee53338d1bc648a95a6da9b64c0ca51fbc"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "reclaim-ai",
+   "name": "Reclaim.ai",
+   "free_tier": "Lite free forever for 1 user: 1-week scheduling range, 2 connected calendars, 1 Calendar Sync, 1 Scheduling Link, 5 AI Agents, limited AI Assistant",
+   "has_free_tier": true,
+   "paid_from": "$10/seat/mo billed yearly (Starter)",
+   "card_required": null,
+   "expires": "never",
+   "verified_at": "2026-12-17",
+   "source_url": "https://reclaim.ai/pricing",
+   "url": "https://reclaim.ai/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "umami-cloud",
+   "service": "Umami Cloud",
+   "date": "2026-12-24",
+   "source_url": "https://umami.is/pricing",
+   "checked_url": "https://umami.is/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- website\n+ 1 website",
+   "diff_truncated": false,
+   "omitted_signal": false,
+   "priority": 4,
+   "relevance_reasons": [
+    "1 number(s) changed"
+   ],
+   "new_hash": "0e7374ce810f4c0c8600505f78efac17bb7df2553de7a352f7274fc59d41cd78"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "umami-cloud",
+   "name": "Umami Cloud",
+   "free_tier": "Hobby: up to 100k events/month, 1 website, 6-month data retention, community support",
+   "has_free_tier": true,
+   "paid_from": null,
+   "card_required": null,
+   "expires": null,
+   "notes": "Card requirement/expiry not stated on official pricing page read. Open-source Umami can also be self-hosted free. 14-day trial applies to paid plans, not Hobby.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://umami.is/pricing",
+   "url": "https://umami.is/pricing"
+  }
+ },
+ {
+  "flag": {
+   "service_id": "fotor",
+   "service": "Fotor",
+   "date": "2026-12-23",
+   "source_url": "https://www.fotor.com/pricing",
+   "checked_url": "https://www.fotor.com/pricing",
+   "check_kind": "primary",
+   "diff_snippet": "- \u2026 remove text from video. see all ai video \u2026\n+ \u2026 remove text from video. youtube to tiktok new convert youtube videos into viral tiktoks. youtube shorts maker new create engaging youtube shorts with ai. tiktok clip maker turn long videos into tiktok clips. long to s\u2026 seconds. video repurposing repurpose existing videos for social media. highlight video maker extract key moments into highlight reels. youtube to instagram convert youtube videos for instagram reels. see all ai video \u2026\n\u2026 (more changes truncated)",
+   "diff_truncated": true,
+   "omitted_signal": true,
+   "priority": 0,
+   "relevance_reasons": [],
+   "new_hash": "755232ef35b6bc3a8c5fc954c368b771d4e59e502b1a8bb43cd3a32aaeb71c2e"
+  },
+  "ai_label": "uncertain",
+  "current": {
+   "id": "fotor",
+   "name": "Fotor",
+   "free_tier": "Free Basic: basic editing/templates/collages, limited free credits (exact amount unpublished), 50 AI Agent chats, 512 MB storage, normal-quality exports, 1 concurrent generation, no commercial use",
+   "has_free_tier": true,
+   "paid_from": "Pro about $3.33/month billed yearly ($39.99/year; $8.99 monthly), 100 credits/month",
+   "card_required": false,
+   "expires": "never",
+   "notes": "Uncertain free credit amount: tests conflict (9 credits at signup vs zero, earned via Reward Center). Promotional prices vary.",
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.fotor.com/pricing",
+   "url": "https://www.fotor.com/pricing"
+  }
+ }
+]
