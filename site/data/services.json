@@ -10538,7 +10538,7 @@
   "has_free_tier": true,
   "id": "turboscribe",
   "name": "TurboScribe",
-  "notes": "Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Primary pricing page is uncheckable by the automated bot; an official secondary page with the same Free pricing block is set as check_url (2026-12-24), manual review until the bot proves it.",
+  "notes": "Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Manual review: pricing page is uncheckable by the automated bot (an official secondary page was tried as check_url on 2026-12-24 and was also blocked), so this entry is in the weekly manual-review queue.",
   "paid_from": "$10/month billed yearly ($20/month monthly)",
   "source_url": "https://turboscribe.ai/pricing",
   "specialty": "specialist",
@@ -10547,8 +10547,7 @@
   "use_cases": [
    "voice"
   ],
-  "verified_at": "2026-12-24",
-  "check_url": "https://turboscribe.ai/u/tools/convert-speech-to-text"
+  "verified_at": "2026-12-24"
  },
  {
   "access_type": "both",

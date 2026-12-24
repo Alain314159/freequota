@@ -644,5 +644,12 @@
   "service": "Alpha Vantage",
   "summary": "{'source_url': 'https://www.alphavantage.co/support/#support -> https://www.alphavantage.co/support/'}",
   "source_url": "https://www.alphavantage.co/support/"
+ },
+ {
+  "date": "2026-12-24",
+  "service_id": "turboscribe",
+  "service": "TurboScribe",
+  "summary": "{'check_url': 'https://turboscribe.ai/u/tools/convert-speech-to-text -> removed (dispatch run 51641893664 still could not fetch it; coverage stayed 627/628)'}",
+  "source_url": "https://turboscribe.ai/pricing"
  }
 ]

@@ -4752,5 +4752,95 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 0,
     "new_hash": "af9de2310024c9e01efc6ca5112eb22cbe8323f982d5eade28ba2b5bd8306d19"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "intercom-fin",
+    "service": "Intercom Fin",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Startup-offer discount changed 96%->93% off (example $30->$65/mo); entry records Fin $0.99/outcome and seats from $19, no startup offer, unchanged.",
+    "new_hash": "d7953d7f772a69c15fe39b89946cd73c80bda175e04c9e5972bc2cf2a2c0e92f"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "google-stitch",
+    "service": "Google Stitch",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Forum thread counters incremented (234->236 etc.); daily credit allowance in entry unchanged.",
+    "new_hash": "25667edeba09165006e5a580e2ebadcb237163cbf900f38d51d195aebc29d5e6"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "interior-ai",
+    "service": "Interior AI",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Featurebase image-attachment URLs churned again; no pricing/free-plan text changed.",
+    "new_hash": "52abcbca12cbd624be2960c7eff76b49a3516bf6b7155f02b8343cf5bf0981a0"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "mailchimp",
+    "service": "Mailchimp",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Standard plan price now renders (starts at $20/month after trial, was rendering 0); Essentials low price $13 and Free 250 contacts/500 sends in entry unchanged.",
+    "new_hash": "810831b2a5a51bd95fc99ba2cf6a9fcee2e79db09a1fef5c1a151663070cbb59"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "openrouter-free",
+    "service": "OpenRouter (free models)",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Free-model token counters/ranking churned again; rotating :free lineup and limits in entry unchanged.",
+    "new_hash": "2e80dfd7a025b701ea2d88c100b0bb7f69f45f0a7f668c0da57766fd4ff74795"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "runware",
+    "service": "Runware",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Model catalog grew 461->462 priced models (Bria RMBG 3.0 added) with per-image example prices; $2 business-email free credit in entry unchanged.",
+    "new_hash": "934e47689ff29a9672116df3fbc5c2bc0301eac8073b587c8966b4c37f790803"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "scaleway-generative-apis",
+    "service": "Scaleway Generative APIs",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Only the docs-content commit hash in the GitHub page header changed; FAQ content and first-1M-tokens allowance unchanged.",
+    "new_hash": "4c2702427c63fdbe486ec141da20de0eb8518ef3e627aa1af72db6848da06fa1"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "buffer",
+    "service": "Buffer",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. Headline copy changed to 'flexible pricing for everyone'; Free limits and Essentials $5/channel/month billed yearly in entry unchanged.",
+    "new_hash": "5cb032101d7926a74f3d8694a8ff45867e07bbdddbcfc70d0dc0c0e26e7867eb"
+  },
+  {
+    "date": "2026-12-24",
+    "action": "manual-noise",
+    "service_id": "squarespace-ai",
+    "service": "Squarespace AI",
+    "flag_date": "2026-12-24",
+    "check_kind": "primary",
+    "reason": "human triage 2026-12-24 (post-dispatch queue): noise. JSON-LD plan order churned again; Basic $19/month billed yearly, Core $29, 14-day trial in entry unchanged (verified on official pricing today).",
+    "new_hash": "a366bb3d1b924224238073ead8f6ea9b1bfab70257b8b552bb1f4b9c30d64fb1"
   }
 ]
