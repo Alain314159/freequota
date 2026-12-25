@@ -1,135 +1,239 @@
 {
-  "generated_at": "2026-12-24T18:17:06.937950+00:00",
+  "generated_at": "2026-12-25T13:51:55.731840+00:00",
   "model": "gemini-2.5-flash",
   "shadow_mode": false,
   "status": "ok",
   "note": "Probable-noise with a complete exact diff (or truncated with no omitted signal) is dismissed and logged; real/uncertain/legacy flags stay queued. Never edits services data.",
   "labels": [
     {
-      "service_id": "intercom-fin",
-      "new_hash": "d7953d7f772a69c15fe39b89946cd73c80bda175e04c9e5972bc2cf2a2c0e92f",
+      "service_id": "chromatic",
+      "new_hash": "a00552b3d9d8129b41ecf6c1d0dfd60a381c8df3469ee39e2ef8c776f887b9df",
       "ai_label": "probable-real",
-      "reason": "Startup offer discount percentage and monthly pricing changed.",
-      "priority": 24,
+      "reason": "Snapshot prices and effective snapshot limits changed.",
+      "priority": 42,
       "discarded": false
     },
     {
-      "service_id": "google-stitch",
-      "new_hash": "25667edeba09165006e5a580e2ebadcb237163cbf900f38d51d195aebc29d5e6",
+      "service_id": "hedra",
+      "new_hash": "8f6584b9f5f159470b7f4acb86ad3edf7df920bc7887dee79c892b5d509bd898",
       "ai_label": "probable-real",
-      "reason": "Numeric counters changed indicating a limit or metric shift.",
-      "priority": 12,
+      "reason": "New credit allowances and pricing tiers added.",
+      "priority": 40,
       "discarded": false
     },
     {
-      "service_id": "mailchimp",
-      "new_hash": "810831b2a5a51bd95fc99ba2cf6a9fcee2e79db09a1fef5c1a151663070cbb59",
+      "service_id": "muse",
+      "new_hash": "1be112535bf9b552da5eea157d0d47cad948bb92103c642710c3232ea1426f40",
       "ai_label": "probable-real",
-      "reason": "Monthly starting price increased from 0 to $20.",
-      "priority": 12,
+      "reason": "New power and maximum subscription plans added.",
+      "priority": 40,
       "discarded": false
     },
     {
-      "service_id": "runware",
-      "new_hash": "934e47689ff29a9672116df3fbc5c2bc0301eac8073b587c8966b4c37f790803",
+      "service_id": "mubert",
+      "new_hash": "8fbc81aaaa51b1a44c259c18fcbfc8f9eec4117e29a40f4d7ed4aab43ca659d0",
       "ai_label": "probable-real",
-      "reason": "Image pricing changed from $0.02 to $0.018 per image.",
-      "priority": 12,
+      "reason": "Annual plan prices and monthly discounts updated.",
+      "priority": 36,
       "discarded": false
     },
     {
-      "service_id": "buffer",
-      "new_hash": "5cb032101d7926a74f3d8694a8ff45867e07bbdddbcfc70d0dc0c0e26e7867eb",
+      "service_id": "vercel",
+      "new_hash": "267bd99ee0e1d22663e92a7ee3f3ae8b75456098b4d1acd0055f34b0a292c94d",
       "ai_label": "probable-real",
-      "reason": "Marketing copy shift indicating pricing model flexibility change.",
-      "priority": 6,
+      "reason": "Token pass pricing and usage limits modified.",
+      "priority": 34,
       "discarded": false
-    },
-    {
-      "service_id": "squarespace-ai",
-      "new_hash": "a366bb3d1b924224238073ead8f6ea9b1bfab70257b8b552bb1f4b9c30d64fb1",
-      "ai_label": "probable-real",
-      "reason": "Monthly to annual price changes and restructuring.",
-      "priority": 4,
-      "discarded": false
-    },
-    {
-      "service_id": "scaleway-generative-apis",
-      "new_hash": "4c2702427c63fdbe486ec141da20de0eb8518ef3e627aa1af72db6848da06fa1",
-      "ai_label": "uncertain",
-      "reason": "Diff only shows file path changes without content.",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "genspark",
-      "new_hash": "10481acd0ef33f3ec2eaafaf2db00ee5899fe7669afc638bd7f1c0ae1d58c023",
-      "ai_label": "probable-noise",
-      "reason": "Only FAQ and support article text changes occurred.",
-      "priority": 30,
-      "discarded": true
-    },
-    {
-      "service_id": "fal-ai",
-      "new_hash": "ad0e9904c207b58ffb3eb959f1e7ccbfefbc8e6c5a20bf036bcba35265f232c5",
-      "ai_label": "probable-noise",
-      "reason": "Blog titles, reading times, and links changed.",
-      "priority": 18,
-      "discarded": true
     },
     {
       "service_id": "deepinfra",
-      "new_hash": "9a8a36bec990c3de813acffee4eccae67805a2a5cecb7e38273c057f47482cae",
-      "ai_label": "probable-noise",
-      "reason": "Model version names and lists reordered or updated.",
+      "new_hash": "635cdf5b3af7a515f5e149d4f7a615cefaa32241a3dfbf0abf9d03b3a4d5a17c",
+      "ai_label": "probable-real",
+      "reason": "Model pricing and model list options updated.",
       "priority": 12,
-      "discarded": true
-    },
-    {
-      "service_id": "granola",
-      "new_hash": "0a7ce8fe97d7c6039784a450a90c1a12743ffe551697332cae1bec540c00a656",
-      "ai_label": "probable-noise",
-      "reason": "Tweet embeds, timestamps, and social proof counters changed.",
-      "priority": 12,
-      "discarded": true
+      "discarded": false
     },
     {
       "service_id": "interior-ai",
-      "new_hash": "52abcbca12cbd624be2960c7eff76b49a3516bf6b7155f02b8343cf5bf0981a0",
-      "ai_label": "probable-noise",
-      "reason": "Image attachments and featurebase content keys updated.",
+      "new_hash": "719f884a805a4e56228b8439feaf654359275eea4dd84eec42c98c381bffc9c8",
+      "ai_label": "probable-real",
+      "reason": "Changed quantitative limit value from 64 to 40 seconds.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "memrise",
+      "new_hash": "2ee5e89601babd51c10ef5d1bda7bc0ee0f27d763936c50c5d36cb300111f155",
+      "ai_label": "probable-real",
+      "reason": "List of included plans and apps changed.",
       "priority": 12,
       "discarded": false
     },
     {
       "service_id": "openrouter-free",
-      "new_hash": "2e80dfd7a025b701ea2d88c100b0bb7f69f45f0a7f668c0da57766fd4ff74795",
-      "ai_label": "probable-noise",
-      "reason": "Model token usage stats and list reordering without price changes.",
+      "new_hash": "7f867cc05762138c127fd1deb44de279509b812527cbae79a0b51196872ed872",
+      "ai_label": "probable-real",
+      "reason": "Free model tokens and model lists updated.",
       "priority": 12,
       "discarded": false
     },
     {
-      "service_id": "photoroom",
-      "new_hash": "5a700d822ffccd3bac598897eb68096cb9e43767ba208ae5e2171d0b285a11b2",
-      "ai_label": "probable-noise",
-      "reason": "Only minor punctuation changes and feature inclusions/exclusions formatting.",
+      "service_id": "capcut-app",
+      "new_hash": "f16d8db1c01d0918209e5e54aaf44c3787cf8debff7bfbf48646f7237879f87d",
+      "ai_label": "probable-real",
+      "reason": "Subscription price increased from 12.49 to 28.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "pika",
+      "new_hash": "fe228507e80ae1f21c75e12e0f625113069bc0f480a184f1f721c63572b7baf6",
+      "ai_label": "probable-real",
+      "reason": "Changed free period expiration date.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "ramp",
+      "new_hash": "71a3f5291af1e3226a9d4f022ddbed67d64b6b517bd19141dc2057c278a1f658",
+      "ai_label": "probable-real",
+      "reason": "Investment account percentage rate changed.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "vercel-ai-gateway",
+      "new_hash": "dc9ed5f9c831d5f2cf65fe9a2e8cc6fb31d06c97f3cbd3b128773c4f3275628a",
+      "ai_label": "probable-real",
+      "reason": "Added credit purchasing and auto-reload settings.",
       "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "zilliz-cloud",
+      "new_hash": "ab26c8cfd1965ef845c701f55d10249ec91457619511f39e1c502f64fe17da14",
+      "ai_label": "probable-real",
+      "reason": "Free trial buttons removed.",
+      "priority": 0,
+      "discarded": false
+    },
+    {
+      "service_id": "squarespace-ai",
+      "new_hash": "7d6c57e02c989d387737cdf78e8814474fb92141d213d36bad2fb64896d1d342",
+      "ai_label": "uncertain",
+      "reason": "Truncated diff with price changes.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "vista-social",
+      "new_hash": "d588f3242ac3a570a328ec626f26ae052b5a400d99f08dd0addc9db7d383cd71",
+      "ai_label": "uncertain",
+      "reason": "Truncated feature description diff.",
+      "priority": 4,
+      "discarded": false
+    },
+    {
+      "service_id": "brevo",
+      "new_hash": "3883b942980d8a9cb9f1f5b27050b846ef254bf34137b26041a2e88561b07015",
+      "ai_label": "uncertain",
+      "reason": "Truncated diff with feature reordering and additions.",
+      "priority": 0,
+      "discarded": false
+    },
+    {
+      "service_id": "fal-ai",
+      "new_hash": "fc5cb32b58d36bf0b64836c1a2edad7380c3b4a482af8d11fbbf2c3c50267ba9",
+      "ai_label": "probable-noise",
+      "reason": "Only blog posts, article titles, and read times changed.",
+      "priority": 18,
       "discarded": true
     },
     {
-      "service_id": "descript-app",
-      "new_hash": "e87d56ab09f6f37f1c7cd89d6a14343eca2068b73cb569c1cf0592bb6d2e9a64",
+      "service_id": "crisp-ai",
+      "new_hash": "c34cd1cff360f476541b7d75754941056a144604c744038d728db1e7c6324c20",
       "ai_label": "probable-noise",
-      "reason": "Internal experimentation variant name change only.",
+      "reason": "Only article title formatting and wording changed.",
+      "priority": 16,
+      "discarded": true
+    },
+    {
+      "service_id": "fish-audio",
+      "new_hash": "50c34b38c40633fd005548fea72a2b69b5a1be9ce00985f0678d597939f892aa",
+      "ai_label": "probable-noise",
+      "reason": "Only license terms text updated, no prices or limits changed.",
+      "priority": 14,
+      "discarded": true
+    },
+    {
+      "service_id": "coingecko-api",
+      "new_hash": "15127364829c059f66ce0cadade1b3cfeaa896a3617fe92cb800a15da85da987",
+      "ai_label": "probable-noise",
+      "reason": "Only volatile market prices and historical API date changed.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "google-stitch",
+      "new_hash": "e95ffe47cc99708d898aea62b5127ea999b20578b23b15e2dc53be7e40a84706",
+      "ai_label": "probable-noise",
+      "reason": "Only volatile counter numbers changed.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "planner-5d",
+      "new_hash": "5a07719a5822418cf8616dc5b634f980f564526926c42c91f5ea4a8d6dc14f5c",
+      "ai_label": "probable-noise",
+      "reason": "Currency changed from INR to USD, values are equivalent.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "deepseek-api",
+      "new_hash": "96a6be04c62e2e07ab91df52b686bc8bdcf30751455cddda3d689cf653eb6942",
+      "ai_label": "probable-noise",
+      "reason": "Updated feature descriptions and documentation links.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "e2b",
+      "new_hash": "e9bbe34a4aa547aee7a7c2eee8032893a6299ea90f1e430082fa6c03ae05e056",
+      "ai_label": "probable-noise",
+      "reason": "Code snippet whitespace formatting change only.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "hostinger-ai-builder",
+      "new_hash": "3d67356fcc248b88bcb2f30987c715f5863a645685fbaeb9763d914339b5ffdf",
+      "ai_label": "probable-noise",
+      "reason": "Only price validity expiration date updated.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "picsart",
+      "new_hash": "97e6b6520fd6f34f47be88ce9c6593eab764289bcc0b00d9993c1454fdf8c48d",
+      "ai_label": "probable-noise",
+      "reason": "Feature description text updated without changing limits.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "notion-ai-app",
+      "new_hash": "48adc9a2ddf4369b0662b2534c8b4655a55d557f5d477d53c6e9d0d12e5979df",
+      "ai_label": "probable-noise",
+      "reason": "Only wording changes regarding workspace upgrades.",
       "priority": 0,
       "discarded": true
     },
     {
-      "service_id": "memrise",
-      "new_hash": "af9de2310024c9e01efc6ca5112eb22cbe8323f982d5eade28ba2b5bd8306d19",
+      "service_id": "sitegpt",
+      "new_hash": "7748dc131b685eaac387eece83130b5d3496a67d920c650d4860eeaca813050b",
       "ai_label": "probable-noise",
-      "reason": "Marketing tagline updates and unrelated app name changes.",
+      "reason": "Added commas to numerical price formatting ($3108 to $3,108).",
       "priority": 0,
       "discarded": true
     }
