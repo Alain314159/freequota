@@ -1,239 +1,281 @@
 {
-  "generated_at": "2026-12-25T13:51:55.731840+00:00",
+  "generated_at": "2026-12-26T13:08:58.945776+00:00",
   "model": "gemini-2.5-flash",
   "shadow_mode": false,
   "status": "ok",
   "note": "Probable-noise with a complete exact diff (or truncated with no omitted signal) is dismissed and logged; real/uncertain/legacy flags stay queued. Never edits services data.",
   "labels": [
     {
+      "service_id": "apify",
+      "new_hash": "cacc864bc25cb5c576925f579045bbf34c69cba17f537e7998286be6425ebb94",
+      "ai_label": "probable-real",
+      "reason": "Changed pricing structure, introduced new plan rates and limits.",
+      "priority": 66,
+      "discarded": false
+    },
+    {
       "service_id": "chromatic",
       "new_hash": "a00552b3d9d8129b41ecf6c1d0dfd60a381c8df3469ee39e2ef8c776f887b9df",
+      "priority": 42,
       "ai_label": "probable-real",
       "reason": "Snapshot prices and effective snapshot limits changed.",
-      "priority": 42,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "hedra",
       "new_hash": "8f6584b9f5f159470b7f4acb86ad3edf7df920bc7887dee79c892b5d509bd898",
+      "priority": 40,
       "ai_label": "probable-real",
       "reason": "New credit allowances and pricing tiers added.",
-      "priority": 40,
+      "cached": true,
       "discarded": false
     },
     {
-      "service_id": "muse",
-      "new_hash": "1be112535bf9b552da5eea157d0d47cad948bb92103c642710c3232ea1426f40",
+      "service_id": "openalex",
+      "new_hash": "2b95a978e5bcdbceda11a98534e67f53bf51aae9acf554c20d9d3177797360d1",
       "ai_label": "probable-real",
-      "reason": "New power and maximum subscription plans added.",
+      "reason": "Added pricing details and call limits per 1,000 references.",
       "priority": 40,
       "discarded": false
     },
     {
       "service_id": "mubert",
       "new_hash": "8fbc81aaaa51b1a44c259c18fcbfc8f9eec4117e29a40f4d7ed4aab43ca659d0",
+      "priority": 36,
       "ai_label": "probable-real",
       "reason": "Annual plan prices and monthly discounts updated.",
-      "priority": 36,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "vercel",
       "new_hash": "267bd99ee0e1d22663e92a7ee3f3ae8b75456098b4d1acd0055f34b0a292c94d",
+      "priority": 34,
       "ai_label": "probable-real",
       "reason": "Token pass pricing and usage limits modified.",
-      "priority": 34,
+      "cached": true,
       "discarded": false
     },
     {
-      "service_id": "deepinfra",
-      "new_hash": "635cdf5b3af7a515f5e149d4f7a615cefaa32241a3dfbf0abf9d03b3a4d5a17c",
+      "service_id": "krea-ai",
+      "new_hash": "0ff3a24b49d021002b277f18f4ab70bd1257c6bcfa63b4ce5d6795b558b8a186",
       "ai_label": "probable-real",
-      "reason": "Model pricing and model list options updated.",
+      "reason": "Modified feature tiers, seat counts, and plan limits.",
+      "priority": 28,
+      "discarded": false
+    },
+    {
+      "service_id": "faceapp",
+      "new_hash": "b5934854f26b039c1b75fef7aee2b1ffd341c63a27bfefd5fd1ee1d1cf202af3",
+      "ai_label": "probable-real",
+      "reason": "Pro plan price increased from $60.00 to $100.00.",
+      "priority": 24,
+      "discarded": false
+    },
+    {
+      "service_id": "speechify",
+      "new_hash": "4b89dba25493d812801d8ea6196483cad460c1da8541c394218b7460ce9d304c",
+      "ai_label": "probable-real",
+      "reason": "Removed monthly pricing tier for premium plan, leaving yearly.",
+      "priority": 24,
+      "discarded": false
+    },
+    {
+      "service_id": "picsart",
+      "new_hash": "14307ee5fbbd9f1ee242e14651996e03a07532d18e1881356b5b230104534aaa",
+      "ai_label": "probable-real",
+      "reason": "Added unlimited generation resolution/duration limits.",
+      "priority": 22,
+      "discarded": false
+    },
+    {
+      "service_id": "heygen",
+      "new_hash": "0d6695ccfaf89a142dcfd1c584803c56d644582e43e372d4924050ce1d316a73",
+      "ai_label": "probable-real",
+      "reason": "Credit and clip quotas changed across plans.",
       "priority": 12,
       "discarded": false
     },
     {
       "service_id": "interior-ai",
-      "new_hash": "719f884a805a4e56228b8439feaf654359275eea4dd84eec42c98c381bffc9c8",
+      "new_hash": "e45ca2c6a0d3123128003e8c183d480f4cf28dc7e8ebc1246a8fefa552d67eb9",
       "ai_label": "probable-real",
-      "reason": "Changed quantitative limit value from 64 to 40 seconds.",
+      "reason": "Quantitative value max limit changed from 64 to 22 sec.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "magnific",
+      "new_hash": "8b2472841fac0bb86f44e6864f0eb680bd31c69ffe44ee8698980bd398ddca93",
+      "ai_label": "probable-real",
+      "reason": "Free relax mode and model credit costs modified.",
       "priority": 12,
       "discarded": false
     },
     {
       "service_id": "memrise",
       "new_hash": "2ee5e89601babd51c10ef5d1bda7bc0ee0f27d763936c50c5d36cb300111f155",
+      "priority": 12,
       "ai_label": "probable-real",
       "reason": "List of included plans and apps changed.",
-      "priority": 12,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "openrouter-free",
-      "new_hash": "7f867cc05762138c127fd1deb44de279509b812527cbae79a0b51196872ed872",
+      "new_hash": "0f66f582a3b32ec236cc8f801226e197fd1033e9950570e6d943fc339d8b0f65",
       "ai_label": "probable-real",
-      "reason": "Free model tokens and model lists updated.",
+      "reason": "Free model tokens and free model list updated.",
       "priority": 12,
       "discarded": false
     },
     {
       "service_id": "capcut-app",
       "new_hash": "f16d8db1c01d0918209e5e54aaf44c3787cf8debff7bfbf48646f7237879f87d",
+      "priority": 8,
       "ai_label": "probable-real",
       "reason": "Subscription price increased from 12.49 to 28.",
-      "priority": 8,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "pika",
       "new_hash": "fe228507e80ae1f21c75e12e0f625113069bc0f480a184f1f721c63572b7baf6",
+      "priority": 8,
       "ai_label": "probable-real",
       "reason": "Changed free period expiration date.",
-      "priority": 8,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "ramp",
-      "new_hash": "71a3f5291af1e3226a9d4f022ddbed67d64b6b517bd19141dc2057c278a1f658",
+      "new_hash": "73b2e48b6d31c165e0f658d877c61335874a95c9976d2993f2ea3a08fdcf2ae0",
       "ai_label": "probable-real",
-      "reason": "Investment account percentage rate changed.",
+      "reason": "Investment account yield percentage changed from 4.89% to 4.85%.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "squarespace-ai",
+      "new_hash": "ebe64a48227ccf24769308c655d2dd9bffca4d94470a53e85331114bcb9c125e",
+      "ai_label": "probable-real",
+      "reason": "Plan pricing structure and annual/monthly rates modified.",
       "priority": 8,
       "discarded": false
     },
     {
       "service_id": "vercel-ai-gateway",
       "new_hash": "dc9ed5f9c831d5f2cf65fe9a2e8cc6fb31d06c97f3cbd3b128773c4f3275628a",
+      "priority": 4,
       "ai_label": "probable-real",
       "reason": "Added credit purchasing and auto-reload settings.",
-      "priority": 4,
+      "cached": true,
+      "discarded": false
+    },
+    {
+      "service_id": "softr",
+      "new_hash": "703c205e62bfaaf1f57123ba8273cc9216e448dbe4721f7dcc2f73b88d6e12b0",
+      "ai_label": "probable-real",
+      "reason": "Plan limits and extra app user availability rules changed.",
+      "priority": 0,
       "discarded": false
     },
     {
       "service_id": "zilliz-cloud",
       "new_hash": "ab26c8cfd1965ef845c701f55d10249ec91457619511f39e1c502f64fe17da14",
+      "priority": 0,
       "ai_label": "probable-real",
       "reason": "Free trial buttons removed.",
-      "priority": 0,
-      "discarded": false
-    },
-    {
-      "service_id": "squarespace-ai",
-      "new_hash": "7d6c57e02c989d387737cdf78e8814474fb92141d213d36bad2fb64896d1d342",
-      "ai_label": "uncertain",
-      "reason": "Truncated diff with price changes.",
-      "priority": 8,
+      "cached": true,
       "discarded": false
     },
     {
       "service_id": "vista-social",
       "new_hash": "d588f3242ac3a570a328ec626f26ae052b5a400d99f08dd0addc9db7d383cd71",
+      "priority": 4,
       "ai_label": "uncertain",
       "reason": "Truncated feature description diff.",
-      "priority": 4,
+      "cached": true,
       "discarded": false
     },
     {
-      "service_id": "brevo",
-      "new_hash": "3883b942980d8a9cb9f1f5b27050b846ef254bf34137b26041a2e88561b07015",
-      "ai_label": "uncertain",
-      "reason": "Truncated diff with feature reordering and additions.",
-      "priority": 0,
-      "discarded": false
+      "service_id": "cloudflare-workers",
+      "new_hash": "f1cd0e275731ba15ae42cd161997448f0e60bb1d849af54397518c64ae4b6f84",
+      "ai_label": "probable-noise",
+      "reason": "Reworded vector calculation example without altering limits.",
+      "priority": 20,
+      "discarded": true
     },
     {
       "service_id": "fal-ai",
-      "new_hash": "fc5cb32b58d36bf0b64836c1a2edad7380c3b4a482af8d11fbbf2c3c50267ba9",
+      "new_hash": "17a8d62e3f47932b79c9035d18008763428ffa90c6ac1c28466cff5777a33bf9",
       "ai_label": "probable-noise",
-      "reason": "Only blog posts, article titles, and read times changed.",
+      "reason": "Blog posts and article titles changed, no pricing impact.",
       "priority": 18,
       "discarded": true
     },
     {
-      "service_id": "crisp-ai",
-      "new_hash": "c34cd1cff360f476541b7d75754941056a144604c744038d728db1e7c6324c20",
-      "ai_label": "probable-noise",
-      "reason": "Only article title formatting and wording changed.",
-      "priority": 16,
-      "discarded": true
-    },
-    {
-      "service_id": "fish-audio",
-      "new_hash": "50c34b38c40633fd005548fea72a2b69b5a1be9ce00985f0678d597939f892aa",
-      "ai_label": "probable-noise",
-      "reason": "Only license terms text updated, no prices or limits changed.",
-      "priority": 14,
-      "discarded": true
-    },
-    {
       "service_id": "coingecko-api",
-      "new_hash": "15127364829c059f66ce0cadade1b3cfeaa896a3617fe92cb800a15da85da987",
+      "new_hash": "12e9b39ac78a1794c3057c8296e0e79cd734c6a2078408046779b39fa4868a8e",
       "ai_label": "probable-noise",
-      "reason": "Only volatile market prices and historical API date changed.",
+      "reason": "Volatile crypto market prices and date parameters updated.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "deepinfra",
+      "new_hash": "3932d458fedba5ead585ba7f5e5da5dc20a1a2010dc0b22ceeea5caadd693fbf",
+      "ai_label": "probable-noise",
+      "reason": "AI model names added and removed from model list.",
       "priority": 12,
       "discarded": true
     },
     {
       "service_id": "google-stitch",
-      "new_hash": "e95ffe47cc99708d898aea62b5127ea999b20578b23b15e2dc53be7e40a84706",
+      "new_hash": "de93df681c074a2f31c514a7eb0274490fb8944658cfed0977bdec32447a49d8",
       "ai_label": "probable-noise",
-      "reason": "Only volatile counter numbers changed.",
+      "reason": "Only changing numbers/counters with no pricing context.",
       "priority": 12,
       "discarded": true
     },
     {
-      "service_id": "planner-5d",
-      "new_hash": "5a07719a5822418cf8616dc5b634f980f564526926c42c91f5ea4a8d6dc14f5c",
+      "service_id": "dora-ai",
+      "new_hash": "8770aaba00e6b5fed5929e9fb64c1e194fe058bb6aae76245c2afdaac64d7efa",
       "ai_label": "probable-noise",
-      "reason": "Currency changed from INR to USD, values are equivalent.",
-      "priority": 12,
-      "discarded": true
-    },
-    {
-      "service_id": "deepseek-api",
-      "new_hash": "96a6be04c62e2e07ab91df52b686bc8bdcf30751455cddda3d689cf653eb6942",
-      "ai_label": "probable-noise",
-      "reason": "Updated feature descriptions and documentation links.",
-      "priority": 8,
-      "discarded": true
-    },
-    {
-      "service_id": "e2b",
-      "new_hash": "e9bbe34a4aa547aee7a7c2eee8032893a6299ea90f1e430082fa6c03ae05e056",
-      "ai_label": "probable-noise",
-      "reason": "Code snippet whitespace formatting change only.",
+      "reason": "Svelte version counter update only.",
       "priority": 8,
       "discarded": true
     },
     {
       "service_id": "hostinger-ai-builder",
-      "new_hash": "3d67356fcc248b88bcb2f30987c715f5863a645685fbaeb9763d914339b5ffdf",
+      "new_hash": "b7f138c804a0e84bc69feb6d473d01f476df46c017cde4ffbad4288016667977",
       "ai_label": "probable-noise",
-      "reason": "Only price validity expiration date updated.",
+      "reason": "Only pricevaliduntil dates updated.",
       "priority": 8,
       "discarded": false
     },
     {
-      "service_id": "picsart",
-      "new_hash": "97e6b6520fd6f34f47be88ce9c6593eab764289bcc0b00d9993c1454fdf8c48d",
+      "service_id": "playht",
+      "new_hash": "95b39efe7f0b62cc80c39f47bc47e82e1aba4a5fe4bd48aa348f79222c8d9a7c",
       "ai_label": "probable-noise",
-      "reason": "Feature description text updated without changing limits.",
+      "reason": "Issue/PR counters changed, no pricing impact.",
       "priority": 8,
       "discarded": true
     },
     {
-      "service_id": "notion-ai-app",
-      "new_hash": "48adc9a2ddf4369b0662b2534c8b4655a55d557f5d477d53c6e9d0d12e5979df",
+      "service_id": "ollama-cloud",
+      "new_hash": "140aed3f91a87857acbeec96a0ab10d64a9930f1d49c932a1c141268cd083556",
       "ai_label": "probable-noise",
-      "reason": "Only wording changes regarding workspace upgrades.",
-      "priority": 0,
+      "reason": "Only minor grammar and punctuation changes.",
+      "priority": 6,
       "discarded": true
     },
     {
-      "service_id": "sitegpt",
-      "new_hash": "7748dc131b685eaac387eece83130b5d3496a67d920c650d4860eeaca813050b",
+      "service_id": "inception-labs-mercury",
+      "new_hash": "b0ec6a550fc8344123b885c965eb90b612707e3858daf85c41cf5b9c541e8879",
       "ai_label": "probable-noise",
-      "reason": "Added commas to numerical price formatting ($3108 to $3,108).",
+      "reason": "Only code formatting and spacing changes.",
       "priority": 0,
       "discarded": true
     }
