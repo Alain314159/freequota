@@ -5231,5 +5231,152 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 0,
     "new_hash": "b0ec6a550fc8344123b885c965eb90b612707e3858daf85c41cf5b9c541e8879"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "auto-advanced-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-27",
+    "check_kind": "secondary",
+    "reason": "full-diff proof: volatile-only change",
+    "new_hash": "5d546bfd8753f8c4fc2a39bb7af2c0dc6ebc01091334e52c8359ace1a66b2a2b"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "auto-advanced-noise",
+    "service_id": "quizlet",
+    "service": "Quizlet",
+    "flag_date": "2026-12-27",
+    "check_kind": "secondary",
+    "reason": "full-diff proof: volatile-only change",
+    "new_hash": "563baf3363ae0421f6cde8a8338ace1a552f2f7502438af2ec90e888bfad7dc4"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "auto-advanced-noise",
+    "service_id": "fitbod",
+    "service": "Fitbod",
+    "flag_date": "2026-12-27",
+    "check_kind": "secondary",
+    "reason": "full-diff proof: volatile-only change",
+    "new_hash": "958e9724657a6f9b213bc3e2df178182e8dd57db637287a2b7e4dd6564da1d36"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "rebaselined-target-switch",
+    "service_id": "redfin",
+    "service": "Redfin",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "hash-only legacy snapshot re-baselined (no stored text to diff)",
+    "new_hash": "ceceaf878300941f7faf6495b5d65e821ffd0a21a131e304013142e908ba9cc0"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "auto-dismissed-noise",
+    "service_id": "semantic-scholar",
+    "service": "Semantic Scholar",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "full-diff proof: text-only-only change (3 units, no price/digit signal)",
+    "diff_relevance": 0,
+    "new_hash": "0691c2350647f64a698669199f244050cb12b06728a68c2bd021843f63892bbc"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "fal-ai",
+    "service": "fal.ai",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "Blog posts, guides, and reading times updated, no pricing changes.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 18,
+    "new_hash": "f53286f285928232de79ae87e8d4f778bd92f6a52e736c6bffa8be06c8c0504c"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "brainly",
+    "service": "Brainly",
+    "flag_date": "2026-12-27",
+    "check_kind": "secondary",
+    "reason": "Status page incident timestamps updated.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "682cd08e1465e9dbcb9bb2738db5f03dd6d5b5cc28da4f3b257fddc5f680b6b4"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "coingecko-api",
+    "service": "CoinGecko API",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "Cryptocurrency market prices and historical dates updated.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "8043425742fe15c7568d8a6b88d118677c4c8c983c484163682d0587d874ea2e"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "deepinfra",
+    "service": "DeepInfra",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "Model names and versions updated in the list.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "fed8bb6dbff15228fe6755b5bf8d2cc9bbcbded8624b7ba25ffa3567c89f19a9"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "dora-ai",
+    "service": "Dora AI",
+    "flag_date": "2026-12-27",
+    "check_kind": "secondary",
+    "reason": "Only volatile package or issue counters changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "1190b2d7196ed347250abf88851965ac2faf114308f377af2e51714b046a60ba"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "google-stitch",
+    "service": "Google Stitch",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "Only changing numerical counters or IDs.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "f7fecd33be8aa94514ec0b6ad277985a3b00d942459410f69b33c769623c7df3"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "memrise",
+    "service": "Memrise",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "Reordered and updated list of app mentions and titles.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "c3b4bdf5a91962c17c92b975fbc76ab86490f6a67fbd98de9208b0c88692d59f"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "ai-dismissed-noise",
+    "service_id": "manus",
+    "service": "Manus",
+    "flag_date": "2026-12-27",
+    "check_kind": "primary",
+    "reason": "Only help article titles changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 0,
+    "new_hash": "4ccb2552ff9aa5ceab934191ee2325292438c27bc6af4308a36d685e1f31b969"
   }
 ]
