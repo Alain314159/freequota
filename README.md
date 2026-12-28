@@ -10,7 +10,7 @@ re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
 📰 **Changes:** https://freequota.pages.dev/changes/ · **En español:** https://freequota.pages.dev/es/ · **Methodology:** https://freequota.pages.dev/methodology/  
-📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-24)  
+📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-27)  
 🤖 **Bot coverage:** 610 primary + 17 secondary = 627/628 entries have an automated check. Primary means the
 bot hashes the official pricing/source page; secondary means that page blocks
 the bot, so it hashes a secondary official page instead (`check_url`: docs,
@@ -914,7 +914,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 
 | Service | Free tier | Card? | Expires | Source |
 |---|---|---|---|---|
-| [Chromatic](https://www.chromatic.com/pricing) | Free: 5,000 billed snapshots/month (equivalent to 25,000 TurboSnaps), Chrome only, unlimited projects, users and collaborators | ✅ no | never | [official](https://hpe.chromatic.com/pricing) |
+| [Chromatic](https://www.chromatic.com/pricing) | Free: 5,000 billed snapshots/month (about 9,000 effective snapshots with TurboSnap), Chrome only, unlimited projects, users and collaborators | ✅ no | never | [official](https://hpe.chromatic.com/pricing) |
 | [Codecov](https://about.codecov.io/pricing/) | Developer free: 1 user for private repos, 250 private repo uploads/month, unlimited public repo uploads, unlimited public/private repositories | ❔ | never | [official](https://about.codecov.io/pricing/) |
 
 ## translation
