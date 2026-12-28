@@ -5973,5 +5973,25 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 12,
     "new_hash": "e58ca0d88b6c420c7d0baa48351b786c752590c357fde037a61e74f1313dce28"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "wolfram-alpha",
+    "service": "Wolfram|Alpha",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Geo currency rotation / ranking churn; dataset USD figures match official.",
+    "new_hash": "22b882ab5a9d73b1d261987c7f2c32ce18dd279861879308e05daef8ba270f09"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "openrouter-free",
+    "service": "OpenRouter (free models)",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Geo currency rotation / ranking churn; dataset USD figures match official.",
+    "new_hash": "07dfc9ccbd506e110c1e19a5beb598f641f3ca52a4b9c71608d7073a86e10f09"
   }
 ]
