@@ -1,40 +1,200 @@
 {
-  "generated_at": "2026-12-28T00:27:56.001724+00:00",
+  "generated_at": "2026-12-28T16:45:02.999305+00:00",
   "model": "gemini-2.5-flash",
   "shadow_mode": false,
   "status": "ok",
   "note": "Probable-noise with a complete exact diff (or truncated with no omitted signal) is dismissed and logged; real/uncertain/legacy flags stay queued. Never edits services data.",
   "labels": [
     {
-      "service_id": "wolfram-alpha",
-      "new_hash": "22b882ab5a9d73b1d261987c7f2c32ce18dd279861879308e05daef8ba270f09",
+      "service_id": "daytona",
+      "new_hash": "2c436e63f48eab97cc6271b9d7af489b539f20d174ef38fe91b965eaf8c7632e",
       "ai_label": "probable-real",
-      "reason": "Currency changed from Euros to Dollars with adjusted amounts.",
+      "reason": "Compute pricing, free credits, and tier limits changed.",
+      "priority": 66,
+      "discarded": false
+    },
+    {
+      "service_id": "krisp",
+      "new_hash": "a60f972f3403370d928ac45590ecb74200da0a458961f9dadb554a9e68e34e57",
+      "ai_label": "probable-real",
+      "reason": "Plan prices, feature inclusions, and API rates changed.",
+      "priority": 52,
+      "discarded": false
+    },
+    {
+      "service_id": "fish-audio",
+      "new_hash": "3ea34ad9e8895597616127beedf57046735b5fdf7ad2263c26351649cf9df047",
+      "ai_label": "probable-real",
+      "reason": "Promotional discounts and billed yearly prices changed.",
+      "priority": 46,
+      "discarded": false
+    },
+    {
+      "service_id": "runware",
+      "new_hash": "d9e6b0f58974764553954a242cdcd0107acd4a675a09f5b6ad8f1bebee342e0a",
+      "ai_label": "probable-real",
+      "reason": "Token input prices and model counts changed.",
       "priority": 36,
       "discarded": false
     },
     {
-      "service_id": "openrouter-free",
-      "new_hash": "07dfc9ccbd506e110c1e19a5beb598f641f3ca52a4b9c71608d7073a86e10f09",
+      "service_id": "picsart",
+      "new_hash": "774b405dd6a330cc28da89ba931be2bf5546c2e420c9213b3c648949b6e07960",
       "ai_label": "probable-real",
-      "reason": "Free models added and token usage stats changed.",
+      "reason": "Discount percentages, savings amounts, and video limits changed.",
+      "priority": 28,
+      "discarded": false
+    },
+    {
+      "service_id": "erase-bg",
+      "new_hash": "074af69af3033c8d7106bd6dd89f333f3cbd3d4da15f7ff676890a05d8ede4e3",
+      "ai_label": "probable-real",
+      "reason": "Credit prices and billing amounts increased.",
+      "priority": 24,
+      "discarded": false
+    },
+    {
+      "service_id": "higgsfield",
+      "new_hash": "c3c22b01c6006ba539226a6fa53e6c133ebb930d31fcf5f2cb5b09a2c586b147",
+      "ai_label": "probable-real",
+      "reason": "Model limits or duration changed from 10 min to 8 min.",
+      "priority": 14,
+      "discarded": false
+    },
+    {
+      "service_id": "openrouter-free",
+      "new_hash": "1617de8c6c067e1c142637e6c4608ab893177a926a11da03a3e58e7bf86dfc44",
+      "ai_label": "probable-real",
+      "reason": "Free model availability and token lists added or modified.",
       "priority": 12,
       "discarded": false
     },
     {
-      "service_id": "fal-ai",
-      "new_hash": "334d8099402e997cb5a904e020fe77c57a97619998f95fc72be9723fc6dcdf8e",
+      "service_id": "ramp",
+      "new_hash": "a9481c786a8761e8624f1a63e118c1a45729e3651894b8d8b64df7129f9d675c",
+      "ai_label": "probable-real",
+      "reason": "Yield percentage changed from 4.86% to 4.88%.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "scrapingbee",
+      "new_hash": "103d5f8829583673cd72000140baeb4144694e76c2acf8da81bf47a24905d0df",
+      "ai_label": "probable-real",
+      "reason": "API credits quota changed from 250,000 to 300,000.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "e2b",
+      "new_hash": "3ff349438ad6d15415bdf1b89b55c28cf29f64ec50d22f8433e0384633f8dab0",
+      "ai_label": "uncertain",
+      "reason": "Diff is heavily truncated with no clear pricing changes visible.",
+      "priority": 40,
+      "discarded": false
+    },
+    {
+      "service_id": "tome",
+      "new_hash": "69d9ba461a7a7a9db9fc8342853f405327f06dd75c6a1499d36160630c511ef5",
       "ai_label": "probable-noise",
-      "reason": "Only blog titles, reading times, authors, and article lists changed.",
-      "priority": 18,
+      "reason": "Only blog post titles and promotional text changed.",
+      "priority": 58,
       "discarded": true
     },
     {
-      "service_id": "memrise",
-      "new_hash": "e58ca0d88b6c420c7d0baa48351b786c752590c357fde037a61e74f1313dce28",
+      "service_id": "fireflies-ai",
+      "new_hash": "ba8b18a6c9bd11f94ed57e8ca6c1c389f4df088f2ad2d2e7e1232592db44ba47",
       "ai_label": "probable-noise",
-      "reason": "Only marketing text, promotional dates, and app recommendations changed.",
+      "reason": "Only reordered feature descriptions and text.",
+      "priority": 50,
+      "discarded": true
+    },
+    {
+      "service_id": "deepinfra",
+      "new_hash": "51360794e12518f359638a42b4ca95003a7d4f0d0b3d161766cdd7b0e9366b52",
+      "ai_label": "probable-noise",
+      "reason": "Model list reordering and unchanged pricing values.",
       "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "emergent",
+      "new_hash": "af84500b0a73510d5b773950e98c4cf457233c30ce16d7ba0ad2163b8b84d893",
+      "ai_label": "probable-noise",
+      "reason": "Blog titles and category text changes only.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "fal-ai",
+      "new_hash": "4e78f1c361abee535ede4769086d09f774822ca8c943c7adb47fea8cd8b14601",
+      "ai_label": "probable-noise",
+      "reason": "Article titles, read times, and author name changes.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "google-stitch",
+      "new_hash": "30c4b428976d8defd4af8edbce599fa1e8a83788d30254f55ccbb7f94c8950e7",
+      "ai_label": "probable-noise",
+      "reason": "Forum stats counters and comments change; no pricing limits changed.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "interior-ai",
+      "new_hash": "70fdec1953774b98c7a0847c38008d67b429fe4fb3b8f7f47f5f69cf3b046aa3",
+      "ai_label": "probable-noise",
+      "reason": "Minor animation seconds and image URL/alt text updates.",
+      "priority": 12,
+      "discarded": false
+    },
+    {
+      "service_id": "memrise",
+      "new_hash": "ba9ba6eab8be426a51503f1892dd1ac8e2eaa3c4db46eb55cb617b86701d4a43",
+      "ai_label": "probable-noise",
+      "reason": "App recommendations list reordered and updated.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "scaleway-generative-apis",
+      "new_hash": "076f3dd69e30b822d52c395737bee08127afcf843b1529f13951b05d588a37a3",
+      "ai_label": "probable-noise",
+      "reason": "Documentation commit hash update.",
+      "priority": 12,
+      "discarded": true
+    },
+    {
+      "service_id": "dora-ai",
+      "new_hash": "36ea8e888d5a084281439e00972e92d01f2e42b1f7eb9e1695b96cb019dce676",
+      "ai_label": "probable-noise",
+      "reason": "Svelte version bump and topic tags reordering.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "faceapp",
+      "new_hash": "37143da11bced849f0b79895d3302a266d84a040de32078f0fff25bddcf4c23e",
+      "ai_label": "probable-noise",
+      "reason": "Featured app rankings and category labels reordered.",
+      "priority": 8,
+      "discarded": true
+    },
+    {
+      "service_id": "hostinger-ai-builder",
+      "new_hash": "e1eb8bd0b33353bdd725dd37586241dd434f8d0f9ce928995a7815db35c2cbd3",
+      "ai_label": "probable-noise",
+      "reason": "Only date changes in pricevaliduntil fields.",
+      "priority": 8,
+      "discarded": false
+    },
+    {
+      "service_id": "pinecone",
+      "new_hash": "71547abca939959fc61846b564ac501c8ec2eeebcdde3836a21c8d5cdbe7fe92",
+      "ai_label": "probable-noise",
+      "reason": "Only text descriptions and date updated, no prices changed.",
+      "priority": 0,
       "discarded": true
     }
   ]
