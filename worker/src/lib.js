@@ -80,3 +80,121 @@ export function serviceBadge(entry) { // entry: {name, free, verified_at} | unde
     ? { status: 200, svg: badgeSvg("free tier", `verified ${entry.verified_at || ""}`.trim(), "#2ea44f") }
     : { status: 200, svg: badgeSvg("free tier", "none", "#c0392b") };
 }
+
+// ---- On-chain verification: quorum + confirmations, fail closed ----
+// A single RPC answer is never trusted: at least RPC_QUORUM independent
+// endpoints must agree on the receipt (status, block hash, transfers),
+// the block at that height must still carry the same hash on those
+// endpoints (canonical, not a fork), and at least RPC_QUORUM of them must
+// see the block buried under MIN_CONFIRMATIONS blocks (same depth the
+// poller waits for). Anything else is a retryable "not yet", never a
+// positive: no false positives from one lying/lagging/reorged endpoint.
+export const MIN_CONFIRMATIONS = 30;
+export const RPC_QUORUM = 2;
+export const SPONSOR_AMOUNT_MICRO = 29 * 1000000; // 29 USDT exactly
+export const SPONSOR_PERIOD_DAYS = 30;
+export const SPONSOR_RESERVE_MS = 48 * 3600e3; // slot held while paying
+
+export function transferSignature(transfers) {
+  return [...transfers]
+    .sort((a, b) => a.log_index - b.log_index)
+    .map(p => [String(p.tx_hash).toLowerCase(), p.log_index, p.block_number,
+      String(p.from_addr).toLowerCase(), p.amount_micro].join(":"))
+    .join("|");
+}
+
+// observations: one per RPC endpoint, {endpoint, head, receipt, blockHash}
+// where receipt is the raw eth_getTransactionReceipt result (or null) and
+// blockHash is the hash of eth_getBlockByNumber(receipt.blockNumber) on the
+// same endpoint. Failed endpoints are simply absent/null fields.
+export function decideQuorum(observations, { minConfirmations = MIN_CONFIRMATIONS, quorum = RPC_QUORUM } = {}) {
+  const obs = (observations || []).filter(Boolean);
+  const successful = [], failed = [], noTransfer = [];
+  let notFound = 0;
+  for (const o of obs) {
+    if (!o.receipt) { if (o.head != null) notFound++; continue; }
+    const r = o.receipt;
+    const blockNumber = parseInt(r.blockNumber, 16);
+    const blockHash = String(r.blockHash || "").toLowerCase();
+    // Canonical check: the block now at that height must be the receipt's
+    // block. Missing/mismatched hash = fork or unverifiable = ignore.
+    if (!Number.isInteger(blockNumber) || !blockHash ||
+        String(o.blockHash || "").toLowerCase() !== blockHash) continue;
+    if (r.status !== "0x1") { failed.push(blockHash); continue; }
+    const transfers = (r.logs || []).map(parseTransferLog).filter(Boolean);
+    if (!transfers.length) { noTransfer.push(blockHash); continue; }
+    successful.push({ blockNumber, blockHash, transfers,
+      confirmations: o.head == null ? -1 : o.head - blockNumber,
+      signature: blockHash + "|" + transferSignature(transfers) });
+  }
+  const groups = new Map();
+  for (const s of successful) groups.set(s.signature, [...(groups.get(s.signature) || []), s]);
+  const best = [...groups.values()].sort((a, b) => b.length - a.length)[0];
+  if (best && best.length >= quorum) {
+    const confs = best.map(s => s.confirmations).sort((a, b) => b - a);
+    const guaranteed = confs[quorum - 1]; // depth the quorum itself sees
+    if (guaranteed >= minConfirmations)
+      return { ok: true, transfers: best[0].transfers, block_number: best[0].blockNumber,
+        block_hash: best[0].blockHash, confirmations: guaranteed, agreeing: best.length };
+    return { ok: false, reason: "insufficient_confirmations",
+      confirmations: Math.max(0, guaranteed), required: minConfirmations, agreeing: best.length };
+  }
+  // Definitive negatives only on quorum agreement with no contrary
+  // successful observation; every ambiguity stays a retryable no_quorum.
+  if (!successful.length) {
+    const agree = arr => arr.length >= quorum &&
+      arr.filter(h => h === arr[0]).length >= quorum;
+    if (agree(failed)) return { ok: false, reason: "failed", agreeing: failed.length };
+    if (agree(noTransfer)) return { ok: false, reason: "no_transfer", agreeing: noTransfer.length };
+    if (notFound >= quorum && !failed.length && !noTransfer.length)
+      return { ok: false, reason: "not_found", agreeing: notFound };
+  }
+  return { ok: false, reason: "no_quorum", agreeing: best ? best.length : 0 };
+}
+
+// Sponsor payment = exactly one USDT transfer to the address, exactly
+// 29 USDT. A pledge-style suffix amount, a short payment, or extra
+// transfers in the same tx are not a sponsor payment (manual review).
+export function sponsorPaymentCheck(transfers) {
+  if (!transfers || transfers.length !== 1)
+    return { ok: false, error: "sponsor payment must be a single USDT transfer" };
+  if (transfers[0].amount_micro !== SPONSOR_AMOUNT_MICRO)
+    return { ok: false, error: "sponsor payment must be exactly 29 USDT" };
+  return { ok: true, transfer: transfers[0] };
+}
+
+// Copy is accepted manually before registration; this only enforces the
+// published shape (name <= 40, tagline <= 90, one https link).
+export function validateSponsorCopy({ name, tagline, link } = {}) {
+  const f = filterName(name);
+  if (!f.ok || !f.name) return { ok: false, error: f.error || "sponsor name required" };
+  const t = String(tagline ?? "").normalize("NFKC").trim().replace(/\s+/g, " ");
+  if (!t || t.length > 90) return { ok: false, error: "tagline required (max 90)" };
+  if (/https?:|www\.|@|<|>|\b[a-z0-9-]+\.(com|net|org|io|xyz|top|example|dev|app|co)\b/i.test(t)) return { ok: false, error: "links not allowed in tagline" };
+  let url;
+  try { url = new URL(String(link ?? "")); } catch { return { ok: false, error: "link must be a valid https URL" }; }
+  if (url.protocol !== "https:" || url.username || url.password)
+    return { ok: false, error: "link must be a valid https URL" };
+  return { ok: true, name: f.name, tagline: t, link: url.href };
+}
+
+// Effective sponsor state at `now`: an unpaid reservation past its 48 h
+// hold and a live period past its end no longer block the slot.
+export function sponsorEffectiveStatus(row, now) {
+  if (!row) return null;
+  if (row.status === "accepted" && row.reserved_until != null && now > row.reserved_until)
+    return "reservation_expired";
+  if (row.status === "live" && row.ends_at != null && now > row.ends_at) return "ended";
+  return row.status;
+}
+export function sponsorBlocksSlot(row, now) {
+  return ["accepted", "paid", "live"].includes(sponsorEffectiveStatus(row, now));
+}
+
+export function timingSafeEqualStr(a, b) {
+  const x = String(a ?? ""), y = String(b ?? "");
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++)
+    diff |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  return diff === 0 && x.length > 0;
+}
