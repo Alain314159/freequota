@@ -1,169 +1,40 @@
 {
-  "generated_at": "2026-12-28T00:24:29.411655+00:00",
+  "generated_at": "2026-12-28T00:27:56.001724+00:00",
   "model": "gemini-2.5-flash",
   "shadow_mode": false,
   "status": "ok",
   "note": "Probable-noise with a complete exact diff (or truncated with no omitted signal) is dismissed and logged; real/uncertain/legacy flags stay queued. Never edits services data.",
   "labels": [
     {
-      "service_id": "brilliant",
-      "new_hash": "a99a9862bc30713ae47e510b0afbd380cc3bd1b2f507d235eeeb01e95782be8d",
+      "service_id": "wolfram-alpha",
+      "new_hash": "22b882ab5a9d73b1d261987c7f2c32ce18dd279861879308e05daef8ba270f09",
       "ai_label": "probable-real",
-      "reason": "Subscription prices changed from 14/35 to 15/30.",
-      "priority": 28,
-      "discarded": false
-    },
-    {
-      "service_id": "erase-bg",
-      "new_hash": "12a45babd9d8ab5ebd8cd40ca893b14a9373f6ea5da83ffcf290ea49eb90bdea",
-      "ai_label": "probable-real",
-      "reason": "Credit and plan pricing values changed.",
-      "priority": 24,
-      "discarded": false
-    },
-    {
-      "service_id": "deepinfra",
-      "new_hash": "59d346d55b77cc6b4ba22823be07fac6df987e858a2a41fe20562b93a64218ae",
-      "ai_label": "probable-real",
-      "reason": "AI model pricing and available models changed.",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "jina-ai",
-      "new_hash": "c14b15f76a90f5fc350939183dd8f9455fab292493691eb75eab46c060fc3fb6",
-      "ai_label": "probable-real",
-      "reason": "Free API key token limits and request rates changed.",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "magnific",
-      "new_hash": "8b2472841fac0bb86f44e6864f0eb680bd31c69ffe44ee8698980bd398ddca93",
-      "priority": 12,
-      "ai_label": "probable-real",
-      "reason": "Free relax mode and model credit costs modified.",
-      "cached": true,
+      "reason": "Currency changed from Euros to Dollars with adjusted amounts.",
+      "priority": 36,
       "discarded": false
     },
     {
       "service_id": "openrouter-free",
-      "new_hash": "2e76ef7a3811a3ccdfe98f533c8f9860b7c6d69760fd90cf77a2918d7cf18465",
+      "new_hash": "07dfc9ccbd506e110c1e19a5beb598f641f3ca52a4b9c71608d7073a86e10f09",
       "ai_label": "probable-real",
-      "reason": "Token counts and free models list changed.",
+      "reason": "Free models added and token usage stats changed.",
       "priority": 12,
       "discarded": false
-    },
-    {
-      "service_id": "wolfram-alpha",
-      "new_hash": "001e9da6daf94d7ac153c3e1fa4eaba87cceb2b8841ca3f8f80b4da641459b15",
-      "ai_label": "probable-real",
-      "reason": "Prices changed from Euros to British Pounds.",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "ramp",
-      "new_hash": "b8225607b527875c514155f7a52a2d557c1adf4e31e321a703b4a3ad95cec3ae",
-      "ai_label": "probable-real",
-      "reason": "Investment account yield percentage changed from 4.89% to 4.86%.",
-      "priority": 8,
-      "discarded": false
-    },
-    {
-      "service_id": "interior-ai",
-      "new_hash": "dfa2fa7e5567a6c9694f2c589902b9e776962422a599573aec51f56791b4d04c",
-      "ai_label": "uncertain",
-      "reason": "Time limit changed but diff ends with truncation.",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "squarespace-ai",
-      "new_hash": "7d6c57e02c989d387737cdf78e8814474fb92141d213d36bad2fb64896d1d342",
-      "ai_label": "uncertain",
-      "reason": "Truncated diff with reordered subscription pricing structure.",
-      "priority": 8,
-      "discarded": false
-    },
-    {
-      "service_id": "brainly",
-      "new_hash": "ee7136fa97b458dec798b20733ece9ac7ba52ed4b37792f895f5e54e4f02db8a",
-      "ai_label": "probable-noise",
-      "reason": "Incident status logs changed, no pricing or limits updated.",
-      "priority": 40,
-      "discarded": true
-    },
-    {
-      "service_id": "contentful",
-      "new_hash": "015475454910787142fa55eda348b8ac806e6f81bb740f49ac38183e37557c86",
-      "ai_label": "probable-noise",
-      "reason": "Status page incident updates changed, no pricing or limits.",
-      "priority": 40,
-      "discarded": true
     },
     {
       "service_id": "fal-ai",
-      "new_hash": "df4ed7aae15ae2cc7051fe6516a3eefe098fe0329da2fa80835bb148f6f85df1",
+      "new_hash": "334d8099402e997cb5a904e020fe77c57a97619998f95fc72be9723fc6dcdf8e",
       "ai_label": "probable-noise",
-      "reason": "Blog article text and reading times changed, no pricing.",
-      "priority": 28,
-      "discarded": true
-    },
-    {
-      "service_id": "coingecko-api",
-      "new_hash": "4c408e3ba33a76363a0500e191edbd1539f4731a04a76a8b015dd3d6b0bac69c",
-      "ai_label": "probable-noise",
-      "reason": "Cryptocurrency price data and date parameters changed.",
-      "priority": 12,
-      "discarded": true
-    },
-    {
-      "service_id": "dora-ai",
-      "new_hash": "412e124243d8578a6deaa251ad3786d91af7c3b6b5e8bc48a328a19a71a5d1a4",
-      "ai_label": "probable-noise",
-      "reason": "GitHub stats/counters changed.",
-      "priority": 12,
-      "discarded": true
-    },
-    {
-      "service_id": "google-stitch",
-      "new_hash": "5689e45c75edbce7ffcfe7de4623ca5b6e7876cb4242dae5d3a726c552e6bceb",
-      "ai_label": "probable-noise",
-      "reason": "Volatile counter values changed.",
-      "priority": 12,
+      "reason": "Only blog titles, reading times, authors, and article lists changed.",
+      "priority": 18,
       "discarded": true
     },
     {
       "service_id": "memrise",
-      "new_hash": "c7c10d5793d8e4d541d4cd2c657f7cefa216012907884e00fcd7162a14898647",
+      "new_hash": "e58ca0d88b6c420c7d0baa48351b786c752590c357fde037a61e74f1313dce28",
       "ai_label": "probable-noise",
-      "reason": "Only app descriptions, promotional challenge text, and related apps updated.",
+      "reason": "Only marketing text, promotional dates, and app recommendations changed.",
       "priority": 12,
-      "discarded": true
-    },
-    {
-      "service_id": "vista-social",
-      "new_hash": "a9c49414419bb7a42dfde1e9e3271eff06352be9d1a47f6ea6f3a4ee67a4a4da",
-      "ai_label": "probable-noise",
-      "reason": "Feature descriptions and text reworded without price changes.",
-      "priority": 4,
-      "discarded": false
-    },
-    {
-      "service_id": "brevo",
-      "new_hash": "3883b942980d8a9cb9f1f5b27050b846ef254bf34137b26041a2e88561b07015",
-      "ai_label": "probable-noise",
-      "reason": "Feature list reordered and reformatted without price changes.",
-      "priority": 0,
-      "discarded": false
-    },
-    {
-      "service_id": "getimg-ai",
-      "new_hash": "0716612783c3bdc53f62c1eba69e00235c304e5128deac84320a6dd103d81880",
-      "ai_label": "probable-noise",
-      "reason": "Holiday promo text updated to New Year offer with same discount.",
-      "priority": 0,
       "discarded": true
     }
   ]

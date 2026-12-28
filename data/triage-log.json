@@ -5938,5 +5938,40 @@
     "check_kind": "primary",
     "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
     "new_hash": "3883b942980d8a9cb9f1f5b27050b846ef254bf34137b26041a2e88561b07015"
+  },
+  {
+    "date": "2026-12-28",
+    "action": "auto-dismissed-noise",
+    "service_id": "semantic-scholar",
+    "service": "Semantic Scholar",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "full-diff proof: text-only-only change (3 units, no price/digit signal)",
+    "diff_relevance": 0,
+    "new_hash": "4bd35e93699b2e1f504f6741322346371d7d259006ba4d66d8f0137f76575f8a"
+  },
+  {
+    "date": "2026-12-28",
+    "action": "ai-dismissed-noise",
+    "service_id": "fal-ai",
+    "service": "fal.ai",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Only blog titles, reading times, authors, and article lists changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 18,
+    "new_hash": "334d8099402e997cb5a904e020fe77c57a97619998f95fc72be9723fc6dcdf8e"
+  },
+  {
+    "date": "2026-12-28",
+    "action": "ai-dismissed-noise",
+    "service_id": "memrise",
+    "service": "Memrise",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Only marketing text, promotional dates, and app recommendations changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 12,
+    "new_hash": "e58ca0d88b6c420c7d0baa48351b786c752590c357fde037a61e74f1313dce28"
   }
 ]
