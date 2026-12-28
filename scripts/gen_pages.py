@@ -993,7 +993,9 @@ for c in sorted_changes:
 changes_body = (
     "<h1>Free tier changes &amp; cuts</h1>"
     "<p class='sub'>Tracked free-tier changes, newest first. "
-    "Subscribe via <a href='/feed.xml'>RSS</a>.</p>"
+    "Subscribe via <a href='/feed.xml'>RSS</a>. See also the "
+    "<a href='/changes/2026/'>2026 recap</a> and "
+    "<a href='/statistics/'>free-tier statistics</a>.</p>"
     + "".join(change_rows)
     + SUPPORT_LINE
 )
@@ -1002,6 +1004,173 @@ written += write_if_changed(
     page(f"Free tier changes {datetime.now(timezone.utc).year}",
          "Tracked free-tier cuts and changes, newest first, with sources.",
          changes_body, "/changes/"),
+)
+
+
+# ------------------------------------------------- statistics + 2026 recap
+# SEO pages computed from the dataset itself: every number below is
+# derived at generation time, with denominators stated wherever a field
+# is only recorded for part of the dataset (unknown is never counted
+# as "no").
+def pct(part, whole):
+    return f"{100 * part / whole:.0f}%" if whole else "—"
+
+
+_free = [s for s in services if s.get("has_free_tier")]
+_no_card = sum(1 for s in _free if s.get("card_required") is False)
+_card = sum(1 for s in _free if s.get("card_required") is True)
+_card_unknown = len(_free) - _no_card - _card
+_never_expires = sum(1 for s in _free if s.get("expires") == "never")
+_trains_known = [s for s in _free if s.get("trains_on_data_free") is not None]
+_trains_yes = sum(1 for s in _trains_known if s["trains_on_data_free"])
+_ads_known = [s for s in _free if s.get("ads_free_tier") is not None]
+_ads_yes = sum(1 for s in _ads_known if s["ads_free_tier"])
+_access = {}
+for s in _free:
+    _access[s.get("access_type") or "unknown"] = (
+        _access.get(s.get("access_type") or "unknown", 0) + 1)
+_cat_rows = []
+for category in sorted(by_category, key=lambda c: -len(by_category[c]))[:15]:
+    members = by_category[category]
+    free_n = sum(1 for s in members if s.get("has_free_tier"))
+    _cat_rows.append(
+        f"<tr><td>{esc(category_label(category))}</td><td>{len(members)}</td>"
+        f"<td>{free_n}</td><td>{pct(free_n, len(members))}</td></tr>")
+_changes_2026 = [c for c in changes if (c.get("date") or "").startswith("2026")]
+_verified_dates = sorted(s.get("verified_at") or "" for s in services
+                         if s.get("verified_at"))
+statistics_body = f"""<h1>Free tier statistics</h1>
+<p class="sub">What {len(services)} tracked AI and developer services
+actually offer for free — computed from the FreeQuota dataset, where
+every entry is verified against the official pricing page.</p>
+<h2>The headline numbers</h2>
+<ul>
+<li><strong>{len(_free)} of {len(services)} services
+({pct(len(_free), len(services))}) have a real free tier.</strong>
+The other {len(services) - len(_free)} are listed honestly as having
+none — a trial or one-time credit is never counted as a free tier.</li>
+<li><strong>No credit card:</strong> {_no_card} free tiers are confirmed
+card-free and {_card} require a card; for {_card_unknown} the official
+page does not say, so FreeQuota records "not stated" instead of
+guessing. Among the {_no_card + _card} where it is stated,
+{pct(_no_card, _no_card + _card)} need no card.</li>
+<li><strong>Expiry:</strong> {_never_expires} free tiers are recorded as
+never expiring; the rest reset, are one-time allowances, carry another
+stated expiry, or state none on the official page.</li>
+<li><strong>Access:</strong> of the {len(_free)} free tiers,
+{_access.get('api', 0)} are API-only, {_access.get('app', 0)} app-only
+and {_access.get('both', 0)} offer both.</li>
+<li><strong>Training on free-tier data:</strong> recorded for
+{len(_trains_known)} free tiers; {_trains_yes} of those
+({pct(_trains_yes, len(_trains_known))}) may train on free-tier
+content.</li>
+<li><strong>Ads:</strong> recorded for {len(_ads_known)} free tiers;
+{_ads_yes} of those show ads on the free plan.</li>
+<li><strong>Change log:</strong> {len(_changes_2026)} confirmed
+free-tier changes tracked in 2026 — see the
+<a href="/changes/2026/">2026 recap</a>.</li>
+</ul>
+<h2>Free tiers by category</h2>
+<p>The 15 largest of {len(by_category)} categories. This is a curated
+directory, not a census of the whole market, so read the shares as
+"of the services FreeQuota tracks".</p>
+<table><thead><tr><th>Category</th><th>Tracked</th><th>With free tier</th>
+<th>Share</th></tr></thead><tbody>{''.join(_cat_rows)}</tbody></table>
+<h2>How to read these numbers</h2>
+<p>Entries were last verified between {_verified_dates[0]} and
+{_verified_dates[-1]} against official pages (source URL and date on
+every <a href="/services/">service page</a>). Where an official page
+does not state a card requirement, expiry or data policy, the dataset
+says so and the statistic above excludes it from the denominator —
+unknown is never counted as "no". The full dataset is downloadable
+(MIT) from the <a href="/data/">dataset page</a>; methodology is on the
+<a href="/methodology/">methodology page</a>.</p>
+{SUPPORT_LINE}"""
+written += write_if_changed(
+    SITE / "statistics" / "index.html",
+    page("Free tier statistics",
+         f"{len(_free)} of {len(services)} tracked services have a real "
+         f"free tier; {_no_card} confirmed card-free. Free-tier "
+         "statistics by category, computed from the verified dataset.",
+         statistics_body, "/statistics/",
+         json_ld=breadcrumb_ld([("Home", "/"),
+                                ("Free tier statistics", None)])),
+)
+
+# 2026 recap: changes.json also holds verification corrections (entries
+# catching up with what an official page already said), which are not
+# 2026 policy changes. Only entries whose summary plainly describes a
+# cut, shutdown or expansion are listed as events; the rest are counted
+# and linked to the full log instead of being dressed up as news.
+_EVENT_RE = re.compile(
+    r"\b(removed|cut|shut|closed|ended|retired|sunset|halving|"
+    r"zero free|winding down|no longer|raised|"
+    r"moved from .* to free)\b", re.I)
+_NOT_EVENT_RE = re.compile(
+    r"^(\{|add |correct|update|set |note|removed the discontinued)|"
+    r"verified on official|expanded in copy|discount ended|"
+    r"no longer published", re.I)
+_events_2026 = sorted(
+    (c for c in _changes_2026
+     if _EVENT_RE.search(c.get("summary") or "")
+     and not _NOT_EVENT_RE.search(c.get("summary") or "")),
+    key=lambda c: (c.get("date") or "", (c.get("service") or "").lower()))
+_months = {}
+for c in _changes_2026:
+    _months[(c.get("date") or "")[:7]] = _months.get((c.get("date") or "")[:7], 0) + 1
+_month_rows = "".join(
+    f"<tr><td>{esc(m)}</td><td>{n}</td></tr>" for m, n in sorted(_months.items()))
+_event_rows = []
+for c in _events_2026:
+    sid = change_service_id(c)
+    name = esc(c.get("service"))
+    if sid:
+        name = f"<a href='/services/{esc(sid)}/'><b>{name}</b></a>"
+    else:
+        name = f"<b>{name}</b>"
+    source = ""
+    if safe_https_url(c.get("source_url")):
+        source = (f" · <a href=\"{esc(safe_https_url(c['source_url']))}\" "
+                  "rel=\"noopener\">source</a>")
+    _event_rows.append(
+        f"<div class='change'><b>{esc(c.get('date'))}</b> · {name} — "
+        f"{esc(c.get('summary') or '')}{source}</div>")
+recap_body = f"""<h1>Free tier changes in 2026: the recap</h1>
+<p class="sub">The documented free-tier cuts, shutdowns and rare
+expansions of 2026, from FreeQuota's change log — each with its
+official source.</p>
+<p>FreeQuota tracked <strong>{len(_changes_2026)} confirmed entries in
+2026</strong> across {len({(c.get('service') or '').lower() for c in _changes_2026})}
+services. Of those, <strong>{len(_events_2026)} describe an actual
+2026 policy event</strong> — a free tier cut, removed, shut down or
+expanded — and are listed below in date order. The remaining
+{len(_changes_2026) - len(_events_2026)} are mostly verification
+corrections from December 2026, when the whole dataset was re-checked
+against official pages and entries caught up with limits that were
+already in force; they are in the <a href="/changes/">full change
+log</a>, not dressed up here as 2026 news.</p>
+<h2>The events</h2>
+{''.join(_event_rows)}
+<h2>Entries by month</h2>
+<table><thead><tr><th>Month</th><th>Tracked entries</th></tr></thead>
+<tbody>{_month_rows}</tbody></table>
+<p>December dominates because that is when full-dataset verification
+ran, not because every free tier changed at once. For the current
+state of any service, see its <a href="/services/">service page</a>;
+for the aggregate picture, see
+<a href="/statistics/">free-tier statistics</a>. New changes are
+published on the <a href="/changes/">changes page</a> and in the
+<a href="/feed.xml">RSS feed</a>.</p>
+{SUPPORT_LINE}"""
+written += write_if_changed(
+    SITE / "changes" / "2026" / "index.html",
+    page("Free tier changes in 2026",
+         f"{len(_events_2026)} documented free-tier cuts, shutdowns and "
+         "expansions in 2026, each with its official source, from "
+         f"{len(_changes_2026)} tracked entries.",
+         recap_body, "/changes/2026/",
+         json_ld=breadcrumb_ld([("Home", "/"), ("Changes", "/changes/"),
+                                ("Free tier changes in 2026", None)])),
 )
 
 
@@ -1121,7 +1290,9 @@ official pages for changes daily where they can be fetched (see the
 coverage split in the <a href="/methodology/">methodology</a>).</p>
 <p>The dataset is open source under the MIT licence on
 <a href="{GITHUB}">GitHub</a>, so anyone can reuse it, audit it or correct
-it. Recent free-tier cuts and changes are tracked on the
+it. Aggregate numbers are on the
+<a href="/statistics/">statistics page</a>. Recent free-tier cuts and
+changes are tracked on the
 <a href="/changes/">changes page</a> and in the
 <a href="/feed.xml">RSS feed</a>.</p>
 <h2>Support</h2>
@@ -1381,6 +1552,8 @@ llms_lines += [
     "popular services",
     f"- [Compare]({BASE}/compare/): side-by-side free-tier comparisons",
     f"- [Changes]({BASE}/changes/): tracked free-tier cuts and changes",
+    f"- [Free tier changes in 2026]({BASE}/changes/2026/): recap of documented cuts, shutdowns and expansions",
+    f"- [Statistics]({BASE}/statistics/): free-tier statistics computed from the dataset",
     f"- [Methodology]({BASE}/methodology/): how verification works",
     f"- [Dataset downloads]({BASE}/data/): JSON and CSV (MIT)",
     f"- [Badge]({BASE}/badge/): embeddable verified-free-tier badge",
@@ -1471,6 +1644,8 @@ for parent, expected in [
 _today = datetime.now(timezone.utc).date().isoformat()
 latest_change = min(max((c.get("date") or "" for c in changes), default=latest_verified), _today)
 urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change),
+        (BASE + "/changes/2026/", latest_change),
+        (BASE + "/statistics/", latest_verified),
         (BASE + "/services/", latest_verified),
         (BASE + "/best/", latest_verified),
         (BASE + "/data/", latest_verified),
