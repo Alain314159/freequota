@@ -5818,5 +5818,125 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 0,
     "new_hash": "0716612783c3bdc53f62c1eba69e00235c304e5128deac84320a6dd103d81880"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "brilliant",
+    "service": "Brilliant",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "a99a9862bc30713ae47e510b0afbd380cc3bd1b2f507d235eeeb01e95782be8d"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "erase-bg",
+    "service": "Erase.bg",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "12a45babd9d8ab5ebd8cd40ca893b14a9373f6ea5da83ffcf290ea49eb90bdea"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "deepinfra",
+    "service": "DeepInfra",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "59d346d55b77cc6b4ba22823be07fac6df987e858a2a41fe20562b93a64218ae"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "interior-ai",
+    "service": "Interior AI",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "dfa2fa7e5567a6c9694f2c589902b9e776962422a599573aec51f56791b4d04c"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "jina-ai",
+    "service": "Jina AI",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "c14b15f76a90f5fc350939183dd8f9455fab292493691eb75eab46c060fc3fb6"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "magnific",
+    "service": "Magnific (formerly Freepik)",
+    "flag_date": "2026-12-26",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "8b2472841fac0bb86f44e6864f0eb680bd31c69ffe44ee8698980bd398ddca93"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "openrouter-free",
+    "service": "OpenRouter (free models)",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "2e76ef7a3811a3ccdfe98f533c8f9860b7c6d69760fd90cf77a2918d7cf18465"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "wolfram-alpha",
+    "service": "Wolfram|Alpha",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "001e9da6daf94d7ac153c3e1fa4eaba87cceb2b8841ca3f8f80b4da641459b15"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "ramp",
+    "service": "Ramp",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "b8225607b527875c514155f7a52a2d557c1adf4e31e321a703b4a3ad95cec3ae"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "squarespace-ai",
+    "service": "Squarespace AI",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "7d6c57e02c989d387737cdf78e8814474fb92141d213d36bad2fb64896d1d342"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "vista-social",
+    "service": "Vista Social",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "a9c49414419bb7a42dfde1e9e3271eff06352be9d1a47f6ea6f3a4ee67a4a4da"
+  },
+  {
+    "date": "2026-12-27",
+    "action": "manual-noise",
+    "service_id": "brevo",
+    "service": "Brevo",
+    "flag_date": "2026-12-28",
+    "check_kind": "primary",
+    "reason": "Triaged vs official 2026-12-27 (second pass): dataset matches; diff promo/geo/copy/ranking churn.",
+    "new_hash": "3883b942980d8a9cb9f1f5b27050b846ef254bf34137b26041a2e88561b07015"
   }
 ]
