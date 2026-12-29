@@ -55,10 +55,16 @@ def call(method, path, secret, body=None, delays=RETRY_401_DELAYS,
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
-        except urllib.error.HTTPError as e:
-            if e.code != 401 or attempt == len(delays):
+        except (urllib.error.HTTPError, urllib.error.URLError,
+                ConnectionError, TimeoutError) as e:
+            # 401 = secret still propagating; connection resets / 5xx
+            # happen while the new Worker version rolls out too (seen
+            # live 2026-12-29). Other 4xx are real errors: no retry.
+            code = getattr(e, "code", None)
+            if (code is not None and code < 500 and code != 401) \
+                    or attempt == len(delays):
                 raise
-            print(f"{path} 401 (secret propagation?), "
+            print(f"{path} {code or type(e).__name__} (rollout?), "
                   f"retry in {delays[attempt]}s")
             sleep(delays[attempt])
 

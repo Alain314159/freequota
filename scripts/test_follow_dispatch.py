@@ -71,13 +71,24 @@ class CallRetry401(unittest.TestCase):
                 fd.call("GET", "/api/service-claim/outbox", "s",
                         delays=(0,), sleep=lambda _: None)
 
-    def test_non_401_not_retried(self):
+    def test_other_4xx_not_retried(self):
         with mock.patch.object(fd.urllib.request, "urlopen",
-                               side_effect=self._http_error(500)) as m:
+                               side_effect=self._http_error(404)) as m:
             with self.assertRaises(urllib.error.HTTPError):
                 fd.call("GET", "/api/follow/outbox", "s",
                         delays=(0, 0), sleep=lambda _: None)
         self.assertEqual(m.call_count, 1)
+
+    def test_connection_reset_retried(self):
+        ok = mock.MagicMock()
+        ok.__enter__.return_value = io.BytesIO(
+            json.dumps({"outbox": []}).encode())
+        with mock.patch.object(
+                fd.urllib.request, "urlopen",
+                side_effect=[ConnectionResetError("closed"), ok]):
+            out = fd.call("GET", "/api/newsletter/outbox", "s",
+                          delays=(0,), sleep=lambda _: None)
+        self.assertEqual(out, {"outbox": []})
 
 
 if __name__ == "__main__":
