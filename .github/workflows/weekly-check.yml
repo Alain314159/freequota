@@ -37,6 +37,8 @@ jobs:
           python3 scripts/test_ai_label.py
           python3 scripts/test_gen_pages_seo.py
           python3 scripts/test_weekly_report.py
+          python3 scripts/test_review_queue.py
+          python3 scripts/observatorio/tests/test_observatorio.py
       - name: Validate dataset schema
         id: validate
         run: python3 scripts/validate.py
@@ -48,14 +50,24 @@ jobs:
         # writes the data/bot-status.json heartbeat.
         id: check
         run: python3 scripts/check.py
-      - name: Triage pending flags (high-confidence noise only)
+      - name: Observatorio (MAIN review queue source, 2026-12-29)
+        # Alain: observatorio principal, bot viejo en sombra.
+        # Full live run, then data/review-queue.json (high/medium
+        # main, mismatch separate). No autopublish ever.
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        run: |
+          python3 scripts/observatorio/run_shadow.py
+          python3 scripts/observatorio/contract.py
+          python3 scripts/review_queue.py
+      - name: Triage pending flags (SHADOW: would-dismiss only)
         # Dismisses only provable noise (incl. stored full-diff
         # change_class proof, valid even when the snippet truncated),
         # logs every dismissal to data/triage-log.json; check.py then
         # advances the snapshot past the exact dismissed text.
         if: ${{ !cancelled() }}
         run: python3 scripts/triage.py
-      - name: Gemini labelling + proven-noise dismissal
+      - name: Gemini labelling (SHADOW: labels only, no dismissal)
         # Gate passed 2026-12-20 (data/GEMINI-GATE-2026-12-20.md):
         # 0/16 real changes labelled noise on two real shadow runs.
         # Dismisses ONLY probable-noise with a complete exact
@@ -257,7 +269,11 @@ jobs:
           for p in data/snapshots.json data/changes.json \
                    data/pending-flags.json data/bot-status.json \
                    data/uncheckable.json data/triage-log.json \
-                   data/ai-labels.json \
+                   data/ai-labels.json data/review-queue.json \
+                   data/bot-shadow-triage.json data/pipeline-mode.json \
+                   scripts/observatorio/data-sombra/estado.json \
+                   scripts/observatorio/data-sombra/golden.json \
+                   scripts/observatorio/data-sombra/registro-senales.json \
                    data/staleness-report.md \
                    data/reverify-queue.json data/alert-digest.md data/weekly-drafts \
                    README.md site; do

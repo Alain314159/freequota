@@ -47,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ai_backtest  # noqa: E402
 from check import DIFF_FORMAT, SHUTDOWN_VETO  # noqa: E402
 from system_improvements import diff_relevance  # noqa: E402
+from pipeline_mode import old_bot_shadow  # noqa: E402
 
 ORDER = {"probable-real": 0, "uncertain": 1, "probable-noise": 2}
 MAX_NEW_LABELS = 80  # 8 batches/run; cache makes steady state ~new flags only
@@ -232,7 +233,7 @@ def _load(path, default):
 
 def _write_state(rows, kept, dismissals, model, status, note):
     out = {"generated_at": datetime.now(timezone.utc).isoformat(),
-           "model": model, "shadow_mode": False, "status": status,
+           "model": model, "shadow_mode": old_bot_shadow(), "status": status,
            "note": note, "labels": rows}
     _atomic_write(DATA / "ai-labels.json", out)
     status_path = DATA / "bot-status.json"
@@ -296,6 +297,13 @@ def main() -> int:
     if failed:
         print(f"::warning::ai-label: {failed} flags in failed "
               f"batches labelled uncertain; other batches acted")
+    if dismissals and old_bot_shadow():
+        # Shadow (2026-12-29): labels only, no dismissal authority.
+        for row in rows:
+            row["would_discard"] = bool(row.get("discarded"))
+            row["discarded"] = False
+        kept, dismissals = flags, []
+        print("ai-label: shadow mode, nothing dismissed")
     if dismissals:
         log_path = DATA / "triage-log.json"
         log = _load(log_path, [])

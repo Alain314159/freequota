@@ -71,6 +71,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pipeline_mode import old_bot_shadow, pipeline_mode  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1647,11 +1649,17 @@ def main(argv=None) -> int:
     # Proven-noise hashes Gemini already dismissed; exact-text
     # suppression only (see ai_dismissed_hashes). Missing/corrupt
     # log = no suppression, never a reason to fail the check.
-    try:
-        ai_dismissed = ai_dismissed_hashes(json.loads(
-            (DATA / "triage-log.json").read_text(encoding="utf-8")))
-    except (OSError, ValueError):
+    shadow = old_bot_shadow()
+    if shadow:
+        # Observatorio-main (2026-12-29): old bot is shadow only --
+        # no dismissal suppression, no auto-advance authority.
         ai_dismissed = {}
+    else:
+        try:
+            ai_dismissed = ai_dismissed_hashes(json.loads(
+                (DATA / "triage-log.json").read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            ai_dismissed = {}
     previous_status = {}
     if (DATA / "bot-status.json").exists():
         try:
@@ -1799,7 +1807,7 @@ def main(argv=None) -> int:
                       f"marked baseline_unverified")
         elif returned_changed and not args.baseline:
             evidence = flag_evidence(prev_primary.get("text", ""), text)
-            if evidence["change_class"] in AUTO_ADVANCE_CLASSES:
+            if not shadow and evidence["change_class"] in AUTO_ADVANCE_CLASSES:
                 ok += 1
                 auto_advanced_noise += 1
                 auto_advanced_log.append({
@@ -1860,7 +1868,7 @@ def main(argv=None) -> int:
                 auto_resolved += before - len(pending)
         elif not unchanged and not args.baseline:
             evidence = flag_evidence(old.get("text", ""), text)
-            if evidence["change_class"] in AUTO_ADVANCE_CLASSES:
+            if not shadow and evidence["change_class"] in AUTO_ADVANCE_CLASSES:
                 # Proven volatile/menu/reorder-only change on the
                 # FULL diff: advance the snapshot instead of
                 # flagging. Holding it would re-flag daily and the
@@ -2033,6 +2041,8 @@ def main(argv=None) -> int:
         "pending_services": len({p.get("service_id") for p in pending}),
         "uncheckable": len(uncheckable), "pending_total": len(pending),
         "dry_run": dry_run,
+        "pipeline_mode": pipeline_mode(),
+        "old_bot_authority": "shadow-none" if shadow else "bot-main",
         "duration_seconds": round(time.monotonic() - started, 1),
     }
     if dry_run:

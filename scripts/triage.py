@@ -53,6 +53,7 @@ from check import (DIFF_FORMAT, PROOF_NOISE_CLASSES, SHUTDOWN_VETO,  # noqa: E40
                    canonical_for_compare, is_bare_limit_line,
                    is_noise_token as _is_noise_token, prune_pending)
 from system_improvements import diff_relevance, relevance_reasons  # noqa: E402
+from pipeline_mode import old_bot_shadow  # noqa: E402
 
 VOLATILE_TOKEN = re.compile(
     r"(reviewcount|ratingcount|ratingvalue|upvotecount|downvotecount|"
@@ -293,6 +294,14 @@ def main(argv=None):
           f"{len(dismissed)} auto-dismissed as noise"
           + (" (dry-run, nothing written)" if args.dry_run else ""))
     if args.dry_run:
+        return 0
+    if old_bot_shadow() and pending_path == DATA / "pending-flags.json":
+        # Shadow (2026-12-29): report would-dismiss, touch nothing.
+        _atomic_write(DATA / "bot-shadow-triage.json", {
+            "date": today.isoformat(), "authority": "shadow-none",
+            "pending": len(pending), "would_keep": len(kept),
+            "would_dismiss": dismissed})
+        print("triage: shadow mode, pending/log untouched")
         return 0
     log = _load(log_path, [])
     log.extend(dismissed)
