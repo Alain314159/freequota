@@ -156,7 +156,7 @@ export function serviceBadge(entry) { // entry: {name, free, verified_at} | unde
   if (!entry) return { status: 404, svg: badgeSvg("free tier", "unknown service", "#999") };
   return entry.free
     ? { status: 200, svg: badgeSvg("free tier", `verified ${entry.verified_at || ""}`.trim(), "#2ea44f") }
-    : { status: 200, svg: badgeSvg("free tier", "none", "#c0392b") };
+    : { status: 200, svg: badgeSvg("free tier", `none · verified ${entry.verified_at || ""}`.trim(), "#c0392b") };
 }
 
 // ---- On-chain verification: quorum + confirmations, fail closed ----

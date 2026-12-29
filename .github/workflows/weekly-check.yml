@@ -36,6 +36,7 @@ jobs:
           python3 scripts/test_ai_backtest.py
           python3 scripts/test_ai_label.py
           python3 scripts/test_gen_pages_seo.py
+          python3 scripts/test_weekly_report.py
       - name: Validate dataset schema
         id: validate
         run: python3 scripts/validate.py
@@ -91,6 +92,16 @@ jobs:
             python3 scripts/system_improvements.py staleness
             python3 scripts/system_improvements.py queue
             echo "Digest skipped: weekly (Monday UTC / manual dispatch only)."
+          fi
+      - name: Weekly changes report draft (Mondays/manual; never auto-published)
+        if: ${{ !cancelled() }}
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$(date -u +%u)" = "1" ]; then
+            python3 scripts/weekly_report.py --latest-completed
+          else
+            echo "Weekly draft skipped: Monday UTC / manual dispatch only."
           fi
       - name: Verify bot heartbeat
         # Runs even if check failed (a failed run must still prove it ran);
@@ -248,7 +259,7 @@ jobs:
                    data/uncheckable.json data/triage-log.json \
                    data/ai-labels.json \
                    data/staleness-report.md \
-                   data/reverify-queue.json data/alert-digest.md \
+                   data/reverify-queue.json data/alert-digest.md data/weekly-drafts \
                    README.md site; do
             if [ -e "$p" ]; then git add -- "$p"; fi
           done

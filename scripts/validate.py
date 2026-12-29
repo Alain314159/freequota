@@ -64,7 +64,7 @@ REQUIRED_FIELDS = (
 )
 OPTIONAL_STRING_FIELDS = (
     "notes", "decision_notes", "free_models", "paid_models",
-    "context_window", "benchmark", "best_for", "regions",
+    "context_window", "benchmark", "best_for", "regions", "over_limit_behavior",
 )
 OPTIONAL_BOOL_FIELDS = (
     "trains_on_data_free", "ads_free_tier", "commercial_use_free",

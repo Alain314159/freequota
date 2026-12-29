@@ -18,6 +18,9 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from urllib.parse import urlparse
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from weekly_report import LABELS as WEEKLY_LABELS, TYPES as WEEKLY_TYPES, reports as weekly_reports, summary_counts, week_id
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -516,10 +519,32 @@ for s in services:
             f"<ul>{items}</ul>{more}</section>"
         )
 
+    card_label = ("Yes — card required" if s.get("card_required") is True
+                  else "No — no card required" if s.get("card_required") is False
+                  else "Unknown — not stated on the official page")
+    over_limit = s.get("over_limit_behavior") or (
+        "Not stated on the official page — FreeQuota does not guess "
+        "whether requests stop, queue, degrade or bill over the limit.")
+    trust = (
+        '<section aria-label="Verified free-tier facts" style="border:1px solid '
+        'currentColor;border-radius:8px;padding:12px 16px;margin:16px 0">'
+        "<h2>Verified facts</h2><ul>"
+        f"<li><strong>Exact free quota:</strong> {esc(s.get('free_tier'))}</li>"
+        f"<li><strong>Card required:</strong> {esc(card_label)}</li>"
+        f"<li><strong>Over the limit:</strong> {esc(over_limit)}</li>"
+        f"<li><strong>Verified:</strong> {esc(s.get('verified_at'))} against the "
+        + (f'<a href="{esc(safe_https_url(s["source_url"]))}" rel="noopener">official source</a>'
+           if safe_https_url(s.get("source_url")) else "official source")
+        + "</li></ul>"
+        f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} free tier '
+        f'verified {esc(s.get("verified_at"))}]'
+        f'(https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg)]'
+        f'({BASE}/services/{esc(s["id"])}/)</code></p></section>'
+    )
     body = (
         breadcrumb(s)
         + f"<h1>{esc(h1)}</h1><p class='sub'>{esc(s.get('tagline'))}</p>"
-        + banner + table
+        + banner + trust + table
         + f"<p>{' · '.join(source_bits)}</p>"
         + SUPPORT_LINE
         + alt_html
@@ -992,7 +1017,8 @@ changes_body = (
     "<h1>Free tier changes &amp; cuts</h1>"
     "<p class='sub'>Tracked free-tier changes, newest first. "
     "Subscribe via <a href='/feed.xml'>RSS</a>. See also the "
-    "<a href='/changes/2026/'>2026 recap</a> and "
+    "<a href='/changes/2026/'>2026 recap</a>, "
+    "<a href='/changes/weekly/'>weekly reports</a> and "
     "<a href='/statistics/'>free-tier statistics</a>.</p>"
     + "".join(change_rows)
     + SUPPORT_LINE
@@ -1004,6 +1030,83 @@ written += write_if_changed(
          changes_body, "/changes/"),
 )
 
+
+
+# ------------------------------------------------------- weekly reports
+# Completed ISO weeks only, from verified published changes (never bot
+# flags). Latest completed week is published even at zero (honest zero);
+# older empty weeks get no page.
+_weekly = weekly_reports(
+    [{**c, "_date": datetime.strptime(c["date"], "%Y-%m-%d").date(),
+      "kind": __import__("weekly_report").classify(c.get("summary") or c.get("change"))}
+     for c in changes if c.get("date")],
+    today=datetime.now(timezone.utc).date())
+weekly_paths = []
+for _mon, _sun, _items in _weekly:
+    _wid = week_id(_mon)
+    _counts = summary_counts(_items)
+    for _lang in ("en", "es"):
+        _labels = WEEKLY_LABELS[_lang]
+        _rows = []
+        for c in _items:
+            sid = change_service_id(c)
+            name = esc(c.get("service"))
+            if sid:
+                name = f"<a href='/services/{esc(sid)}/'><b>{name}</b></a>"
+            else:
+                name = f"<b>{name}</b>"
+            source = ""
+            if safe_https_url(c.get("source_url")):
+                source = (f" · <a href=\"{esc(safe_https_url(c['source_url']))}\" "
+                          f"rel=\"noopener\">{'fuente oficial' if _lang=='es' else 'official source'}</a>")
+            _rows.append(f"<div class='change'><b>{esc(c.get('date'))}</b> · {name} "
+                         f"[{esc(_labels[c['kind']])}] — {esc(c.get('summary') or c.get('change') or '')}{source}</div>")
+        _summary = "".join(f"<li>{esc(_labels[t])}: {_counts[t]}</li>"
+                           for t in WEEKLY_TYPES if _counts[t])
+        if _lang == "es":
+            _body = (f"<h1>Cambios de niveles gratuitos: semana {_wid}</h1>"
+                     f"<p class='sub'>{_mon} a {_sun}. Solo cambios verificados y "
+                     f"publicados, cada uno con su fuente oficial; los avisos del bot "
+                     f"sin revisar nunca se publican aquí. Resúmenes en su texto "
+                     f"original en inglés.</p>"
+                     + (f"<p><strong>{len(_items)} cambios verificados.</strong></p><ul>{_summary}</ul>"
+                        if _items else "<p><strong>Cero cambios verificados esta semana.</strong> "
+                        "Ese es el conteo honesto.</p>")
+                     + "".join(_rows) + SUPPORT_LINE_ES)
+            _path = f"/es/changes/weekly/{_wid}/"
+            _title = f"Cambios semanales {_wid}"
+        else:
+            _body = (f"<h1>Free tier changes: week {_wid}</h1>"
+                     f"<p class='sub'>{_mon} to {_sun}. Verified published changes "
+                     f"only, each with its official source; unreviewed bot flags "
+                     f"are never published here.</p>"
+                     + (f"<p><strong>{len(_items)} verified changes.</strong></p><ul>{_summary}</ul>"
+                        if _items else "<p><strong>Zero verified changes this week.</strong> "
+                        "That is the honest count.</p>")
+                     + "".join(_rows) + SUPPORT_LINE)
+            _path = f"/changes/weekly/{_wid}/"
+            _title = f"Weekly free tier changes {_wid}"
+        weekly_paths.append((_path, _sun.isoformat()))
+        written += write_if_changed(
+            SITE / _path.strip("/") / "index.html",
+            page(_title, f"{len(_items)} verified free-tier changes, {_mon} to {_sun}, with official sources.",
+                 _body, _path, lang=_lang,
+                 alternates=(("en", f"/changes/weekly/{_wid}/"),
+                             ("es", f"/es/changes/weekly/{_wid}/"))))
+for _lang, _path, _title in (("en", "/changes/weekly/", "Weekly free tier change reports"),
+                             ("es", "/es/changes/weekly/", "Informes semanales de cambios")):
+    _links = "".join(
+        f"<li><a href='{'/es' if _lang=='es' else ''}/changes/weekly/{week_id(m)}/'>"
+        f"{week_id(m)} ({m} to {su})</a> — {len(it)} "
+        f"{'cambios verificados' if _lang=='es' else 'verified changes'}</li>"
+        for m, su, it in _weekly)
+    _body = f"<h1>{esc(_title)}</h1><ul>{_links}</ul>" + (SUPPORT_LINE_ES if _lang == "es" else SUPPORT_LINE)
+    weekly_paths.append((_path, _weekly[0][1].isoformat() if _weekly else latest_verified))
+    written += write_if_changed(
+        SITE / _path.strip("/") / "index.html",
+        page(_title, "Weekly verified free-tier change reports with official sources.",
+             _body, _path, lang=_lang,
+             alternates=(("en", "/changes/weekly/"), ("es", "/es/changes/weekly/"))))
 
 # ------------------------------------------------- statistics + 2026 recap
 # SEO pages computed from the dataset itself: every number below is
@@ -1038,6 +1141,7 @@ _changes_2026 = [c for c in changes if (c.get("date") or "").startswith("2026")]
 _verified_dates = sorted(s.get("verified_at") or "" for s in services
                          if s.get("verified_at"))
 statistics_body = f"""<h1>Free tier statistics</h1>
+<p class="sub">As of {datetime.now(timezone.utc).date().isoformat()} (dataset verified {min(_verified_dates) if _verified_dates else ""} to {max(_verified_dates) if _verified_dates else ""}).</p>
 <p class="sub">What {len(services)} tracked AI and developer services
 actually offer for free — computed from the FreeQuota dataset, where
 every entry is verified against the official pricing page.</p>
@@ -1185,6 +1289,16 @@ def rfc822(date_str):
 
 
 rss_items = []
+for _mon, _sun, _items in _weekly:
+    _wid = week_id(_mon)
+    rss_items.append(
+        "<item>"
+        f"<title>Weekly free tier changes {_wid}: {len(_items)} verified</title>"
+        f"<link>{BASE}/changes/weekly/{_wid}/</link>"
+        f"<guid isPermaLink=\"false\">weekly-{_wid}</guid>"
+        f"<pubDate>{rfc822(_sun.isoformat())}</pubDate>"
+        f"<description>{len(_items)} verified published free-tier changes "
+        f"{_mon} to {_sun}, each with its official source.</description></item>")
 for c in sorted_changes:
     sid = change_service_id(c)
     link = f"{BASE}/services/{sid}/" if sid else (safe_https_url(c.get("source_url")) or BASE + "/changes/")
@@ -1874,6 +1988,8 @@ for parent, expected in [
     (SITE / "compare", {compare_slug(a, b) for a, b in COMPARE_PAIRS}),
     (SITE / "best", set(HUBS)),
     (SITE / "es" / "best", set(HUBS)),
+    (SITE / "changes" / "weekly", {week_id(m) for m, _s, _i in _weekly}),
+    (SITE / "es" / "changes" / "weekly", {week_id(m) for m, _s, _i in _weekly}),
 ]:
     if not parent.is_dir():
         continue
@@ -1894,6 +2010,7 @@ urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change),
         (BASE + "/data/", latest_verified),
         (BASE + "/badge/", latest_verified),
         (BASE + "/confidence.html", latest_verified)]
+urls += [(BASE + pth, d) for pth, d in weekly_paths]
 urls += [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
 urls += [(f"{BASE}/{slug}/", latest_verified)
          for slug in ("methodology", "about", "sponsor", "privacy")]

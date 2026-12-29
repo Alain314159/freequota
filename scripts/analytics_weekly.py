@@ -75,6 +75,11 @@ def summarize(stats, today=None):
         "", "## Top searches", *top_lines(stats.get("top_searches", [])),
         "", "## Zero-result searches (fix these first)",
         *top_lines(stats.get("top_zero_searches", [])),
+        "", "## Gap signal (zero searches = missing service/synonym candidates)",
+        *([f"- GAP candidate: {r['key']} ({r['count']}x) - check if a real "
+           f"service/category is missing or a synonym is needed; do not add "
+           f"unverified entries" for r in stats.get("top_zero_searches", [])[:10]]
+          or ["- (no zero-result searches recorded yet)"]),
         "", "## Languages / devices / countries",
         *top_lines(stats.get("languages", []), 5),
         *top_lines(stats.get("devices", []), 5),
