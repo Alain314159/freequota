@@ -125,8 +125,14 @@ test("sponsor: manual acceptance gates registration", async () => {
     { name: "Acme", tagline: "x", link: "https://acme.example" }, admin)).status, 400); // copy not approved
   const ok = await register(e);
   assert.equal(ok.status, 200); assert.ok(ok.data.confirm_token);
-  assert.equal((await register(e, { name: "Other" })).status, 409); // exclusive slot
+  assert.equal(ok.data.founding, true); assert.equal(ok.data.click_guarantee, 50);
+  assert.ok(ok.data.price_locked_until);
+  // 3 rotating slots: two more fit, the fourth is refused.
+  assert.equal((await register(e, { name: "Other" })).status, 200);
+  assert.equal((await register(e, { name: "Third" })).status, 200);
+  assert.equal((await register(e, { name: "Fourth" })).status, 409);
   const st = (await call(e, "/api/sponsor/status")).data;
+  assert.equal(st.slots_total, 3); assert.equal(st.slots_available, 0);
   assert.equal(st.slot_available, false); assert.equal(st.slot_status, "reserved");
   assert.equal(st.current, null); // copy unpublished before live
 });
@@ -156,6 +162,8 @@ test("sponsor: automatic payment confirmation, excluded from donations", async (
   assert.equal(live.data.ends_at, "2027-01-31T00:00:00.000Z");
   const st = (await call(e, "/api/sponsor/status")).data;
   assert.equal(st.slot_status, "live"); assert.equal(st.current.name, "Acme");
+  assert.equal(st.currents.length, 1); assert.equal(st.slots_available, 2);
+  assert.equal(st.current.guarantee.target, 50);
   assert.equal(st.archive.length, 1);
 });
 
@@ -197,7 +205,8 @@ test("poll: pre-registered sponsor hash auto-confirms and is not a donation", as
   assert.equal(r.sponsorsPaid, 1);
   const donors = (await call(e, "/api/donors")).data;
   assert.equal(donors.total_usdt, "3.000000"); assert.equal(donors.donations, 1);
-  assert.equal((await call(e, "/api/sponsor/status")).data.slot_status, "paid_pending_live");
+  const pst = (await call(e, "/api/sponsor/status")).data;
+  assert.equal(pst.slot_status, "reserved"); assert.equal(pst.slots_used, 1);
 });
 
 test("poll: unverifiable transfer aborts without advancing the cursor", async () => {
@@ -213,4 +222,52 @@ test("poll: unverifiable transfer aborts without advancing the cursor", async ()
   addTx(tx, { amount: 1000000 });
   await poll(e);
   assert.equal((await call(e, "/api/donors")).data.total_usdt, "1.000000");
+});
+
+
+test("sponsor: click guarantee dedupes and auto-extends under 50", async () => {
+  const e = env(); const reg = await register(e);
+  const tx = txHash(20); addTx(tx, { amount: 29000000 });
+  await call(e, "/api/sponsor/confirm",
+    { sponsor_id: reg.data.sponsor_id, tx_hash: tx, confirm_token: reg.data.confirm_token });
+  const starts = new Date(Date.now() - 31 * 86400e3).toISOString();
+  await call(e, "/api/sponsor/live", { sponsor_id: reg.data.sponsor_id, starts_at: starts }, admin);
+  // Period already ended with 0 clicks: status grants the free month.
+  let st = (await call(e, "/api/sponsor/status")).data;
+  assert.equal(st.current.guarantee.status, "extension_active");
+  assert.ok(st.current.extension_ends_at > new Date().toISOString());
+  // Clicks dedupe per visitor per day; DNT clicks count anonymously once.
+  const click = (extra, headers = {}) => worker.fetch(new Request("https://w/api/event", {
+    method: "POST", headers: { "Content-Type": "text/plain", ...headers },
+    body: JSON.stringify({ type: "sponsor_card_click",
+      sponsor_id: reg.data.sponsor_id, ...extra }) }), e)
+    .then(async r => ({ status: r.status, data: await r.json() }));
+  const vid = "11111111-2222-4333-8444-555555555555";
+  assert.equal((await click({ consent: true, visitor_id: vid })).data.counted, true);
+  assert.equal((await click({ consent: true, visitor_id: vid })).data.counted, false);
+  assert.equal((await click({ dnt: true }, { "CF-Connecting-IP": "198.51.100.7" })).data.counted, true);
+  assert.equal((await click({ dnt: true }, { "CF-Connecting-IP": "198.51.100.7" })).data.counted, false);
+  const report = await call(e, `/api/sponsor/report?sponsor_id=${reg.data.sponsor_id}`,
+    undefined, admin);
+  assert.equal(report.status, 200);
+  assert.equal(report.data.metrics_daily.filter(m => m.kind === "click")
+    .reduce((a, m) => a + m.count, 0), 2);
+  assert.equal((await call(e, `/api/sponsor/report?sponsor_id=${reg.data.sponsor_id}`)).status, 401);
+});
+
+test("sponsor: 50 clicks met means no extension", async () => {
+  const e = env(); const reg = await register(e);
+  const tx = txHash(21); addTx(tx, { amount: 29000000 });
+  await call(e, "/api/sponsor/confirm",
+    { sponsor_id: reg.data.sponsor_id, tx_hash: tx, confirm_token: reg.data.confirm_token });
+  const startsMs = Date.now() - 31 * 86400e3;
+  await call(e, "/api/sponsor/live",
+    { sponsor_id: reg.data.sponsor_id, starts_at: new Date(startsMs).toISOString() }, admin);
+  e.DB.sqlite.prepare(`INSERT INTO sponsor_metrics_daily(sponsor_id,day,kind,count)
+    VALUES(?,?,?,50)`).run(reg.data.sponsor_id,
+    new Date(startsMs + 86400e3).toISOString().slice(0, 10), "click");
+  const st = (await call(e, "/api/sponsor/status")).data;
+  assert.equal(st.current, null); // ended, guarantee met, no extension
+  assert.equal(st.archive[0].guarantee.status, "met");
+  assert.equal(st.slots_available, 3);
 });

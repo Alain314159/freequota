@@ -22,6 +22,8 @@
 - [Dataset downloads](https://freequota.pages.dev/data/): JSON and CSV (MIT)
 - [Badge](https://freequota.pages.dev/badge/): embeddable verified-free-tier badge
 - [Español](https://freequota.pages.dev/es/): Spanish landing and category pages
+- [Sponsor](https://freequota.pages.dev/sponsor/): 3 rotating founding slots, 29 USDT/30 days, 50-click guarantee; payment never affects ranking
+- [Privacy](https://freequota.pages.dev/privacy/): first-party analytics with consent, retention max 13 months, DNT/opt-out
 
 ## Data
 

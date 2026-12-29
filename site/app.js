@@ -68,14 +68,9 @@ const categoryLabel = (c) => String(c || "service").split("-").map((w) => ACRONY
 /* ---------- analytics: aggregate only, no cookies, no PII, fail silently ---------- */
 function sendEvent(type, extra) {
   try {
-    if (typeof fetch === "undefined" || typeof location === "undefined") return;
-    const body = JSON.stringify(Object.assign(
-      { type, path: location.pathname }, extra || {}));
-    // text/plain keeps it a CORS-simple request (no preflight); body is JSON.
-    fetch(ANALYTICS_URL, {
-      method: "POST", mode: "cors", keepalive: true,
-      headers: { "Content-Type": "text/plain" }, body,
-    }).catch(() => {});
+    // Shared analytics.js owns consent/cookie/session/DNT; without it
+    // (unit tests, blocked script) events are simply not sent.
+    if (typeof window !== "undefined" && window.FQTrack) window.FQTrack(type, extra);
   } catch { /* analytics must never break the page */ }
 }
 let searchZeroTimer = null;
@@ -91,6 +86,8 @@ function noteSearch(query) {
         searchServices().list.length > 0) {
       searchSentFor = q;
       sendEvent("search", { query: q });
+      const n = searchServices().list.length;
+      sendEvent("search_result_bucket", { key: n === 1 ? "1" : n <= 5 ? "2-5" : n <= 20 ? "6-20" : "21+" });
     }
   }, 1200);
 }
@@ -104,6 +101,7 @@ function noteSearchZero(query) {
         searchServices().list.length === 0) {
       searchZeroSentFor = q;
       sendEvent("search_zero", { query: q });
+      sendEvent("search_result_bucket", { key: "0" });
     }
   }, 1200);
 }
@@ -1159,12 +1157,13 @@ function bindControls() {
     });
   }
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
-  on("#nocard", "change", (e) => { state.nocard = e.target.checked; state.shown = PAGE_SIZE; syncUrl(true); render(); });
-  on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; state.shown = PAGE_SIZE; syncUrl(true); render(); });
-  on("#freefilter", "change", (e) => { state.free = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
-  on("#accessfilter", "change", (e) => { state.access = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#nocard", "change", (e) => { state.nocard = e.target.checked; sendEvent("filter_use", { key: "nocard:" + (state.nocard ? "on" : "off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; sendEvent("filter_use", { key: "noexpire:" + (state.noexpire ? "on" : "off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#freefilter", "change", (e) => { state.free = e.target.value; sendEvent("filter_use", { key: "free:" + state.free }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#accessfilter", "change", (e) => { state.access = e.target.value; sendEvent("filter_use", { key: "access:" + state.access }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#viewtoggle", "click", (e) => {
     state.table = !state.table;
+    sendEvent("feature_use", { key: state.table ? "view_table" : "view_cards" });
     e.target.textContent = state.table ? "View as cards" : "View as table";
     e.target.setAttribute("aria-pressed", String(state.table));
     syncUrl(true);
@@ -1178,6 +1177,7 @@ function bindControls() {
     syncCompareStackUi();
   });
   on("#show-more", "click", (e) => {
+    sendEvent("feature_use", { key: "show_more" });
     state.shown += PAGE_SIZE;
     render();
     if (e.target.hidden) { // button gone: land on the last card, not <body>
@@ -1185,12 +1185,13 @@ function bindControls() {
       if (links.length) links[links.length - 1].focus();
     }
   });
-  on("#stacktoggle", "click", () => setStackOnly(!state.stackOnly));
+  on("#stacktoggle", "click", () => { sendEvent("feature_use", { key: "stack_only" }); setStackOnly(!state.stackOnly); });
   // Compare checkbox on cards (change bubbles; cards are re-rendered).
   document.addEventListener("change", (e) => {
     const box = e.target.closest ? e.target.closest("[data-compare]") : null;
     if (!box) return;
-    const { list, full } = toggleCompare(state.compare, box.dataset.compare);
+    const { list, added, full } = toggleCompare(state.compare, box.dataset.compare);
+    if (!full) sendEvent("feature_use", { key: added ? "compare_add" : "compare_remove" });
     if (full) {
       box.checked = false;
       const note = $("#search-note");
@@ -1211,6 +1212,7 @@ function bindControls() {
       : null;
     if (!t) return;
     if (t.dataset.star) {
+      sendEvent("feature_use", { key: state.stack.includes(t.dataset.star) ? "stack_remove" : "stack_add" });
       state.stack = toggleStack(state.stack, t.dataset.star);
       lsSet(LS_STACK, JSON.stringify(state.stack));
       if (state.stackOnly && !state.sharedStack) {
@@ -1241,11 +1243,11 @@ function bindControls() {
       renderCompareSection();
       const btn = $("#tray-compare"); if (btn) btn.focus();
     } else if (t.id === "tray-copy") {
-      copyText(shareUrl("compare", state.compare), $("#tray-status"), "Compare link copied.");
+      sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#tray-status"), "Compare link copied.");
     } else if (t.id === "compare-copy") {
-      copyText(shareUrl("compare", state.compare), $("#compare-status"), "Compare link copied.");
+      sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#compare-status"), "Compare link copied.");
     } else if (t.id === "stack-copy") {
-      copyText(shareUrl("stack", activeStackIds()), $("#stack-status"), "Stack link copied.");
+      sendEvent("feature_use", { key: "share_stack" }); copyText(shareUrl("stack", activeStackIds()), $("#stack-status"), "Stack link copied.");
     } else if (t.id === "stack-clear") {
       if (typeof confirm !== "undefined" &&
           !confirm(`Clear Mi Stack? This removes all ${state.stack.length} starred services from this browser.`)) return;
@@ -1267,8 +1269,8 @@ function bindControls() {
   document.addEventListener("click", (e) => {
     const t = e.target.closest ? e.target.closest("[data-query],[data-clear],[data-retry]") : null;
     if (!t) return;
-    if (t.dataset.query) { setQuery(t.dataset.query); const q = $("#q"); if (q) q.focus(); }
-    else if (t.dataset.clear) { clearAll(); const q = $("#q"); if (q) q.focus(); }
+    if (t.dataset.query) { sendEvent("feature_use", { key: "example_query" }); setQuery(t.dataset.query); const q = $("#q"); if (q) q.focus(); }
+    else if (t.dataset.clear) { sendEvent("feature_use", { key: "clear_filters" }); clearAll(); const q = $("#q"); if (q) q.focus(); }
     else if (t.dataset.retry) load();
   });
   // Favicon fallback: hide broken logos (capture phase; error does not bubble).
@@ -1306,6 +1308,7 @@ function bindSupport() {
   document.querySelectorAll(".preset[data-amount]").forEach((btn) => {
     btn.addEventListener("click", () => {
       amount = btn.dataset.amount; exactAmount = null;
+      sendEvent("donation_preset", { key: amount });
       if (customIn) customIn.value = "";
       document.querySelectorAll(".preset[data-amount]").forEach((b) =>
         b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
@@ -1313,6 +1316,7 @@ function bindSupport() {
     });
   });
   if (customIn) customIn.addEventListener("input", () => { exactAmount = null; showAmount(); });
+  if (customIn) customIn.addEventListener("change", () => sendEvent("donation_preset", { key: "custom" }));
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       if (btn.dataset.copy === "amount" && named() && !exactAmount) {
@@ -1327,7 +1331,7 @@ function bindSupport() {
         say(btn.dataset.copy === "amount"
           ? `Copied ${text} — paste it exactly as the amount in your wallet.`
           : "Address copied. Send only USDT on BNB Smart Chain (BEP-20).");
-      } catch { say("Copy failed in this browser — select the text and copy it manually."); }
+      } catch { sendEvent("error", { key: "copy_error" }); say("Copy failed in this browser — select the text and copy it manually."); }
     });
   });
   const pledgeBtn = $("#pledge-btn");
@@ -1352,6 +1356,7 @@ function bindSupport() {
         ? `Send exactly ${exactAmount} USDT within 24 hours and “${data.name}” appears on the donors wall automatically.`
         : `Send exactly ${exactAmount} USDT within 24 hours. No name given, so it stays anonymous.`);
     } catch (e) {
+      sendEvent("error", { key: "pledge_error" });
       say("Could not get an exact amount (" + e.message + "). You can still donate any amount to the address below; use the transaction-hash claim to add your name after.");
     } finally { pledgeBtn.disabled = false; }
   });
@@ -1372,7 +1377,7 @@ function bindSupport() {
       sendEvent("claim_done");
       say(`Claimed — “${data.name}” is on the donors wall. Thank you!`);
       loadDonors();
-    } catch (e) { say("Claim failed: " + e.message); }
+    } catch (e) { sendEvent("error", { key: "claim_error" }); say("Claim failed: " + e.message); }
     finally { claimBtn.disabled = false; }
   });
   // Donors wall is below the fold: fetch only when support nears viewport,
@@ -1380,7 +1385,7 @@ function bindSupport() {
   const support = $("#support");
   if (support && typeof IntersectionObserver !== "undefined") {
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((en) => en.isIntersecting)) { io.disconnect(); loadDonors(); }
+      if (entries.some((en) => en.isIntersecting)) { io.disconnect(); sendEvent("support_view"); loadDonors(); }
     }, { rootMargin: "400px" });
     io.observe(support);
   } else {
@@ -1406,7 +1411,7 @@ async function loadDonors() {
     const total = $("#donors-total");
     if (total && data.total_usdt) total.textContent = `Total received: ${data.total_usdt} USDT in ${data.donations} donation(s). Thank you!`;
     wall.hidden = false;
-  } catch { /* wall stays hidden; donation address still works */ }
+  } catch { sendEvent("error", { key: "donors_load" }); /* wall stays hidden */ }
 }
 
 async function load() {
@@ -1416,7 +1421,7 @@ async function load() {
   // its failure is independent and never blocks the directory.
   const changesPromise = fetch("data/changes.json")
     .then((res) => (res.ok ? res.json() : null))
-    .catch(() => null);
+    .catch(() => { sendEvent("error", { key: "changes_load" }); return null; });
   try {
     const res = await fetch("data/services.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1445,6 +1450,7 @@ async function load() {
     render();
     syncCompareStackUi();
   } catch (err) {
+    sendEvent("error", { key: "dataset_load" });
     state.loaded = false;
     state.loadError = true;
     const meta = $("#meta");
@@ -1478,19 +1484,6 @@ function init() {
   try { readUrlState(); } catch { /* malformed URL: start clean */ }
   bindControls(); // listeners before fetch: typing during load is kept
   syncCompareStackUi();
-  sendEvent("pageview");
-  // Footer "Support" links on every generated page land on /#support;
-  // count that arrival, plus in-page support/sponsor/star clicks.
-  if (location.hash === "#support") sendEvent("support_click");
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a) return;
-    const href = a.getAttribute("href") || "";
-    if (href === "#support" || href === "/#support") sendEvent("support_click");
-    else if (href === "/sponsor/") sendEvent("sponsor_click");
-    else if (href === "https://github.com/Alain314159/freequota" &&
-             a.closest && a.closest("#support")) sendEvent("star_click");
-  });
   load();
 }
 

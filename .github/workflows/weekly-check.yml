@@ -28,6 +28,7 @@ jobs:
       - name: Unit tests (bot, triage, validation, system improvements)
         run: |
           node scripts/test_app.js
+          node --test worker/test/*.test.js
           python3 scripts/test_check.py
           python3 scripts/test_triage.py
           python3 scripts/test_validate.py

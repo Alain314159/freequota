@@ -80,17 +80,13 @@ def write_if_changed(path, content):
 
 written = 0
 
-# Aggregate pageview beacon for generated pages, mirroring site/app.js
-# sendEvent("pageview"): POST {type, path} as text/plain (CORS-simple, no
-# preflight) to the existing Worker. Aggregate only — no cookies, no PII,
-# no query string. CSP connect-src already allows the Worker origin.
-PAGEVIEW_BEACON = (
-    "<script>try{fetch('https://free-tier-radar-donations.tienda-ul5r2q."
-    "workers.dev/api/event',{method:'POST',mode:'cors',keepalive:true,"
-    "headers:{'Content-Type':'text/plain'},body:JSON.stringify("
-    "{type:'pageview',path:location.pathname})}).catch(function(){});}"
-    "catch(e){}</script>"
-)
+# Shared first-party analytics + rotating sponsor card (site/analytics.js):
+# consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
+PAGEVIEW_BEACON = '<script defer src="/analytics.js"></script>'
+SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
+                'aria-label="Sponsored"></section>')
+SPONSOR_SLOT_ES = ('<section class="sponsor-slot" data-sponsor-slot hidden '
+                   'aria-label="Patrocinado"></section>')
 
 # One support ask in the value path (conversion D2); donations never rank.
 SUPPORT_LINE = (
@@ -182,7 +178,8 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
             '· <a href="/compare/">Comparar</a> '
             '· <a href="/data/">Datos</a> · <a href="/badge/">Insignia</a> '
             '· <a href="/methodology/">Metodología</a> '
-            '· <a href="/about/">Acerca de</a> · <a href="/sponsor/">Patrocinar</a> '
+            '· <a href="/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> '
+            '· <a href="/es/privacy/">Privacidad</a> '
             '· <a href="/#support">♥ Apoyar</a> '
             '· <a href="/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/" hreflang="en" lang="en">English</a> '
@@ -198,6 +195,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
             '· <a href="/data/">Dataset</a> · <a href="/badge/">Badge</a> '
             '· <a href="/methodology/">Methodology</a> '
             '· <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> '
+            '· <a href="/privacy/">Privacy</a> '
             '· <a href="/#support">♥ Support</a> '
             '· <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/es/" hreflang="es" lang="es">Español</a> '
@@ -570,7 +568,7 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     )
     if paid_items:
         body += "<h2>No free tier</h2>" + "".join(hub_row(s) for s in paid_items)
-    body += SUPPORT_LINE
+    body += SPONSOR_SLOT + SUPPORT_LINE
     desc = (
         f"{len(free_items)} verified free options: "
         + ", ".join(s["name"] for s in free_items[:5])
@@ -895,7 +893,7 @@ es_landing_body = (
       "no dice algo, el dato dice «no consta» en lugar de inventarlo. "
       "Confirma siempre en la página oficial antes de depender de un "
       "nivel gratuito.</p>"
-    + SUPPORT_LINE_ES
+    + SPONSOR_SLOT_ES + SUPPORT_LINE_ES
 )
 written += write_if_changed(
     SITE / "es" / "index.html",
@@ -939,7 +937,7 @@ for slug in HUBS:
     if paid_items:
         body += "<h2>Sin nivel gratuito</h2>" + "".join(
             hub_row_es(s) for s in paid_items)
-    body += SUPPORT_LINE_ES
+    body += SPONSOR_SLOT_ES + SUPPORT_LINE_ES
     desc = (
         f"{len(free_items)} opciones gratuitas verificadas: "
         + ", ".join(s["name"] for s in free_items[:5])
@@ -1295,11 +1293,16 @@ it. Aggregate numbers are on the
 changes are tracked on the
 <a href="/changes/">changes page</a> and in the
 <a href="/feed.xml">RSS feed</a>.</p>
-<h2>Support</h2>
-<p>FreeQuota is free and carries no paywall. If it saved you from a
-surprise bill or a dead free tier, you can support its maintenance:</p>
+<h2>Donations</h2>
+<p>FreeQuota is free and carries no paywall. Donations are for anyone, in
+any amount, with an optional public donors wall. If it saved you from a
+surprise bill or a dead free tier, you can chip in:</p>
 {donation_block}
-<p>Businesses can also <a href="/sponsor/">sponsor FreeQuota</a>.</p>"""
+<h2>Sponsorship</h2>
+<p>Sponsorship is separate business support: 3 rotating, clearly labelled
+founding slots at 29 USDT for 30 days with a 50-click guarantee.
+Businesses can <a href="/sponsor/">sponsor FreeQuota</a>; payment never
+affects ranking.</p>"""
 
 # Sponsorship is a purchase, not a donation: its payment block must not
 # reuse the "Donations in USDT" wording (same address, different deal).
@@ -1312,9 +1315,22 @@ sponsor_payment_block = (
     "sponsorship has been accepted in the GitHub issue (step 2 below).</p>"
 )
 
+sponsor_payment_block_es = (
+    "<p>Pago del patrocinio — <strong>29 USDT en BNB Smart Chain "
+    "(BEP-20) únicamente</strong>:</p>"
+    f"<p><code>{esc(DONATION_ADDRESS)}</code></p>"
+    "<p>⚠️ Envía solo activos de BNB Smart Chain a esta dirección; los de "
+    "otras redes se perderán. No pagues hasta que tu patrocinio sea "
+    "aceptado en el issue de GitHub.</p>"
+)
+
 sponsor_body = f"""<h1>Sponsor FreeQuota</h1>
-<p class="sub">Founding sponsorship: <strong>29 USDT for 30 days</strong>,
-one exclusive slot.</p>
+<p class="sub">Founding sponsorship for businesses: <strong>29 USDT for
+30 days</strong>, 3 rotating slots, 50-click guarantee.</p>
+<p><strong>Sponsorship is not a donation.</strong> Donations are for
+anyone, in any amount, with an optional public donors wall — see
+<a href="/#support">donate</a>. Sponsorship is business support with a
+labelled card and the benefits below.</p>
 <p>FreeQuota is a verified directory of {len(services)} AI and
 developer services ({free_count} with a real free tier; dataset last
 verified {latest_verified}), checked against official pages and watched
@@ -1322,35 +1338,41 @@ daily by a bot where those pages can be fetched. The dataset is open on
 <a href="{GITHUB}">GitHub</a> (MIT) — see the
 <a href="/methodology/">methodology</a>.
 Sponsorship keeps that verification work going.</p>
-<p><strong>Current status: the founding slot is available.</strong> There
-is no current sponsor; when one is running, their name and period are
-listed here, and past founding sponsors stay in the archive below.</p>
+<p><strong>Current status: <span data-sponsor-status>checking slots…</span></strong>
+Current and past founding sponsors are listed in the archive below.</p>
 <h2>What you get</h2>
 <ul>
-<li><strong>One exclusive slot.</strong> Only one sponsor runs at a time —
-no rotation, no second advertiser on the page.</li>
-<li>A <strong>text card clearly labelled “Sponsored”</strong> (your name,
-up to 40 characters; one factual tagline, up to 90 characters; one link)
+<li><strong>One of 3 rotating founding slots.</strong> Up to three
+sponsors share the rotation; one labelled card is shown per pageview,
+chosen at random among the live sponsors. No slot is exclusive.</li>
+<li>A <strong>card clearly labelled “Sponsored”</strong> (logo, your name
+up to 40 characters, one factual tagline up to 90 characters, one link)
 on the <a href="/">homepage</a>, the <a href="/es/">Spanish homepage</a>,
-and all six category pages under <a href="/best/">/best/</a>. The card
-sits outside the service lists, never inside them, and its link carries
+and all six category pages under <a href="/best/">/best/</a> and
+<a href="/es/best/free-llm-apis/">/es/best/</a>. The card sits outside the
+service lists, never inside them, and its link carries
 <code>rel="sponsored nofollow noopener"</code> — no SEO or link value is
 being sold.</li>
-<li>One line naming you as founding sponsor in the
-<a href="{GITHUB}">GitHub README</a> for the same 30 days.</li>
-<li>A <strong>permanent entry in the founding-sponsor archive</strong> on
-this page (name, link and period), which stays after your 30 days end.</li>
-<li>At the end of the period, a short report of the aggregate pageviews
-recorded for the pages that carried your card, from FreeQuota's
-cookieless analytics. No user data is collected or shared.</li>
+<li><strong>50-click guarantee:</strong> if your card receives fewer than
+50 counted clicks in your first 30 days, the next 30 days in the same
+slot are free, automatically. Clicks are counted in aggregate,
+deduplicated per visitor per UTC day; no personal data is shared.</li>
+<li>Your <strong>logo and link on this sponsors page</strong> and in the
+<a href="{GITHUB}">GitHub README</a> for the same period, plus a
+<strong>permanent entry in the founding-sponsor archive</strong> below.</li>
+<li>A <strong>mention in the <a href="/changes/">changes</a> feed</strong>
+when your period starts.</li>
+<li>At the end of the period, a <strong>report of aggregate card views,
+clicks and pageviews</strong> for the pages that carried your card, from
+FreeQuota's first-party analytics (see <a href="/privacy/">privacy</a>).
+No user data is collected for sponsors or shared with them.</li>
+<li><strong>Founding price locked for 6 months:</strong> the first three
+sponsors may renew consecutive 30-day periods at the same 29 USDT for up
+to six months from their first start date.</li>
 </ul>
-<p>This is a founding sponsorship, not an ad buy: traffic is still small
-and growing, and there is <strong>no guarantee of impressions or
-clicks</strong>. That is why the founding price is 29 USDT. The founding
-price applies to the first three sponsors; each founding sponsor may
-renew consecutive 30-day periods at the same 29 USDT for up to six months
-from their first start date. The current sponsor has first refusal on
-renewal until 7 days before their period ends.</p>
+<p>Traffic is still small and growing, which is why the founding price is
+29 USDT and why the click guarantee exists: you never pay for a month
+that produced almost no clicks.</p>
 <h2>What sponsorship never buys</h2>
 <ul>
 <li><strong>Payment never affects ranking.</strong> It does not change a
@@ -1373,6 +1395,11 @@ BNB Smart Chain (BEP-20) only, to the address below.</li>
 <li>Your 30 days start on the day the card goes live, not the day you
 pay. The card goes live within 3 days of payment being confirmed
 on-chain and copy approved.</li>
+<li><strong>Click guarantee:</strong> fewer than 50 counted clicks in the
+first 30 days extends the same slot free for the next 30 days,
+automatically; the extension is recorded in the sponsor registry and
+shown in the archive. Counted clicks are deduplicated per visitor per
+UTC day to resist inflation.</li>
 <li><strong>If the card is not displayed, you do not pay for it.</strong>
 If we reject your sponsorship, if you cancel before the card goes live,
 or if the card is not live within 7 days of confirmed payment and
@@ -1388,8 +1415,8 @@ sent; after that the slot is released.</li>
 </ul>
 <h2>How to sponsor</h2>
 <ol>
-<li>Open an issue on <a href="{GITHUB}">GitHub</a> with the name, tagline
-and link you want on the card. Do not pay yet.</li>
+<li>Open an issue on <a href="{GITHUB}/issues/new?title=Sponsorship">GitHub</a> with the name, tagline,
+link and logo you want on the card. Do not pay yet.</li>
 <li>Wait for the sponsorship and copy to be accepted in that issue. If it
 is not a fit, you are told before any money moves.</li>
 <li>Send 29 USDT (BNB Smart Chain, BEP-20) to the address below and post
@@ -1399,10 +1426,207 @@ start that day.</li>
 </ol>
 {sponsor_payment_block}
 <h2>Founding sponsors</h2>
-<p>No founding sponsor yet — the slot above is open. Current and past
-founding sponsors will be listed here with their periods.</p>
-<p>Not a business? A plain donation to the same address also helps, in any
-amount — see <a href="/#support">support</a>.</p>"""
+<div data-sponsor-archive><p>No founding sponsor yet — the slots above are
+open. Current and past founding sponsors will be listed here with their
+periods.</p></div>
+<p>Not a business? <a href="/#support">Donate any amount</a> instead and
+join the donors wall.</p>"""
+
+sponsor_body_es = f"""<h1>Patrocinar FreeQuota</h1>
+<p class="sub">Patrocinio fundador para empresas: <strong>29 USDT por
+30 días</strong>, 3 espacios en rotación, garantía de 50 clics.</p>
+<p><strong>Patrocinar no es donar.</strong> Las donaciones son para
+cualquiera, en cualquier cantidad, con muro público de donantes opcional:
+<a href="/#support">donar</a>. El patrocinio es apoyo de empresa con
+tarjeta etiquetada y los beneficios siguientes.</p>
+<p>FreeQuota es un directorio verificado de {len(services)} servicios de
+IA y para desarrolladores ({free_count} con nivel gratuito real; datos
+verificados por última vez el {latest_verified}), comprobados en las
+páginas oficiales y vigilados a diario por un bot cuando esas páginas se
+pueden descargar. Los datos son abiertos en
+<a href="{GITHUB}">GitHub</a> (MIT).</p>
+<p><strong>Estado actual: <span data-sponsor-status>comprobando
+espacios…</span></strong> Los patrocinadores fundadores actuales y
+pasados aparecen en el archivo de abajo.</p>
+<h2>Qué recibes</h2>
+<ul>
+<li><strong>Uno de 3 espacios fundadores en rotación.</strong> Hasta tres
+patrocinadores comparten la rotación; se muestra una tarjeta etiquetada
+por visita, elegida al azar entre los patrocinadores activos. Ningún
+espacio es exclusivo.</li>
+<li>Una <strong>tarjeta claramente etiquetada «Patrocinado»</strong>
+(logo, nombre hasta 40 caracteres, frase factual hasta 90 caracteres, un
+enlace) en la <a href="/">portada</a>, la <a href="/es/">portada en
+español</a> y las seis páginas de categoría en <a href="/best/">/best/</a>
+y <a href="/es/best/free-llm-apis/">/es/best/</a>. La tarjeta va fuera de
+las listas de servicios y su enlace lleva
+<code>rel="sponsored nofollow noopener"</code>: no se vende valor SEO.</li>
+<li><strong>Garantía de 50 clics:</strong> si tu tarjeta recibe menos de
+50 clics contados en tus primeros 30 días, los siguientes 30 días en el
+mismo espacio son gratis, automáticamente. Los clics se cuentan de forma
+agregada, sin duplicar por visitante y día UTC; no se comparte ningún
+dato personal.</li>
+<li>Tu <strong>logo y enlace en esta página de patrocinadores</strong> y
+en el <a href="{GITHUB}">README de GitHub</a> durante el mismo periodo,
+más una <strong>entrada permanente en el archivo de fundadores</strong>.</li>
+<li>Una <strong>mención en <a href="/changes/">cambios</a></strong> cuando
+empiece tu periodo.</li>
+<li>Al final del periodo, un <strong>informe agregado de vistas, clics y
+visitas</strong> de las páginas que llevaron tu tarjeta, de la analítica
+propia de FreeQuota (ver <a href="/es/privacy/">privacidad</a>). No se
+recogen datos de usuarios para patrocinadores ni se comparten con ellos.</li>
+<li><strong>Precio fundador bloqueado 6 meses:</strong> los tres primeros
+patrocinadores pueden renovar periodos consecutivos de 30 días a los
+mismos 29 USDT hasta seis meses desde su inicio.</li>
+</ul>
+<h2>Qué nunca compra el patrocinio</h2>
+<ul>
+<li><strong>El pago nunca afecta la clasificación</strong>, la inclusión,
+los límites registrados ni la verificación. La clasificación sigue solo la
+metodología.</li>
+<li>Sin vista previa, retraso ni veto sobre cambios de datos: si el nivel
+gratuito de un patrocinador se recorta, se publica igual y a la misma
+velocidad que el de cualquiera.</li>
+<li>Tu frase debe ser factual y comprobable en tu página oficial; el
+texto se aprueba antes del pago.</li>
+</ul>
+<h2>Condiciones</h2>
+<ul>
+<li>Precio: <strong>29 USDT por 30 días naturales</strong>, en USDT en BNB
+Smart Chain (BEP-20) únicamente, a la dirección de abajo.</li>
+<li>Tus 30 días empiezan el día en que la tarjeta sale en vivo, dentro de
+los 3 días tras confirmarse el pago en cadena y aprobarse el texto.</li>
+<li><strong>Garantía de clics:</strong> menos de 50 clics contados en los
+primeros 30 días extiende gratis el mismo espacio otros 30 días,
+automáticamente, y queda registrado.</li>
+<li><strong>Si la tarjeta no se muestra, no pagas por ella.</strong>
+Rechazo, cancelación antes de salir o tarjeta no en vivo en 7 días desde
+pago confirmado y texto aprobado: reembolso completo de los 29 USDT a la
+dirección que los envió. Si la tarjeta cae por culpa nuestra, eliges
+extensión día por día o reembolso prorrateado.</li>
+<li>Excepción: si la tarjeta se retira porque tu texto era falso y no se
+corrige en 48 horas desde el aviso, no hay reembolso del periodo
+transcurrido.</li>
+<li>Un patrocinio aceptado se reserva 48 horas mientras se envía el pago.</li>
+</ul>
+<h2>Cómo patrocinar</h2>
+<ol>
+<li>Abre un issue en <a href="{GITHUB}/issues/new?title=Sponsorship">GitHub</a> con nombre, frase,
+enlace y logo. No pagues todavía.</li>
+<li>Espera la aceptación del patrocinio y del texto en ese issue.</li>
+<li>Envía 29 USDT (BNB Smart Chain, BEP-20) a la dirección de abajo y
+publica el hash de la transacción en el issue.</li>
+<li>La tarjeta sale en vivo en 3 días desde la confirmación y tus 30 días
+empiezan ese día.</li>
+</ol>
+{sponsor_payment_block_es}
+<h2>Patrocinadores fundadores</h2>
+<div data-sponsor-archive><p>Todavía no hay patrocinador fundador: los
+espacios están abiertos. Aquí aparecerán los actuales y pasados con sus
+periodos.</p></div>
+<p>¿No eres una empresa? <a href="/#support">Dona cualquier cantidad</a> y
+únete al muro de donantes.</p>"""
+
+privacy_body = """<h1>Privacy</h1>
+<p class="sub">First-party analytics only. No fingerprinting, no
+cross-site tracking, no data sale or sharing.</p>
+<h2>What is counted</h2>
+<ul>
+<li><strong>Aggregate counters</strong> per UTC day: pageviews by path and
+page type, referrer <em>host only</em> (never the full referring URL),
+primary browser language, coarse viewport bucket (mobile/tablet/desktop),
+country (coarse, from the network edge), searches and zero-result
+searches (normalized text, email/phone-like queries rejected), filter and
+feature use, outbound-link hosts, dataset/badge/GitHub clicks, donation
+and sponsor funnel steps, sponsor card views/clicks, and error types
+(never error messages or stack traces).</li>
+<li><strong>Unique and returning visitors, and sessions</strong>, only if
+you accept analytics: a first-party random cookie ID
+(<code>fq_id</code>, 13 months maximum) and a per-tab session ID. The raw
+IDs are never stored on the server — only salted hashes — and are used
+solely to count uniques today/7/30 days, new vs returning, sessions,
+pages per session and return rate.</li>
+<li><strong>IP addresses are never stored raw.</strong> They are processed
+transiently and only as a salted hash whose salt rotates daily, for rate
+limiting and sponsor-click deduplication.</li>
+</ul>
+<h2>Consent, DNT and opt-out</h2>
+<p>The analytics cookie is set only after you accept the notice. If your
+browser sends Do Not Track, or you decline or opt out, no cookie ID is
+set and no analytics events are recorded for you. Sponsor card clicks
+still count anonymously (daily aggregate with a deduplication hash) so
+the sponsor click guarantee can be honoured. You can opt out at any time:
+<button type="button" class="btn btn-secondary" data-analytics-optout>Turn
+off analytics in this browser</button>
+<span data-analytics-status role="status"></span></p>
+<h2>Retention</h2>
+<p>Analytics data is kept for a <strong>maximum of 13 months</strong>
+(395 days) and then deleted automatically. Search text is kept for a
+maximum of 180 days. Sponsor-click deduplication hashes are deleted
+after 40 days. The consent choice cookie (<code>fq_consent</code>) lasts
+13 months so we do not ask again on every visit.</p>
+<h2>What never happens</h2>
+<ul>
+<li>No fingerprinting, no cross-site tracking, no advertising profiles.</li>
+<li>No sale or sharing of analytics data with third parties; sponsors
+receive only aggregate views/clicks/pageviews for their own card.</li>
+<li>No accounts, names or emails are collected by analytics. Donor names
+are separate: only what a donor chooses to publish on the donors wall.</li>
+</ul>
+<p>Questions or corrections: open an issue on
+<a href="https://github.com/Alain314159/freequota">GitHub</a>.</p>"""
+
+privacy_body_es = """<h1>Privacidad</h1>
+<p class="sub">Solo analítica propia. Sin huella digital, sin rastreo
+entre sitios, sin venta ni cesión de datos.</p>
+<h2>Qué se cuenta</h2>
+<ul>
+<li><strong>Contadores agregados</strong> por día UTC: visitas por ruta y
+tipo de página, <em>solo el dominio</em> de procedencia (nunca la URL
+completa), idioma principal del navegador, tamaño de pantalla grueso
+(móvil/tableta/escritorio), país (grueso, desde el borde de red),
+búsquedas y búsquedas sin resultados (texto normalizado, se rechaza lo
+que parezca correo/teléfono), uso de filtros y funciones, dominios de
+enlaces salientes, clics a datos/insignia/GitHub, pasos del embudo de
+donación y patrocinio, vistas/clics de tarjetas de patrocinador y tipos
+de error (nunca mensajes ni trazas).</li>
+<li><strong>Visitantes únicos y que vuelven, y sesiones</strong>, solo si
+aceptas la analítica: una cookie propia con ID aleatorio
+(<code>fq_id</code>, máximo 13 meses) y un ID de sesión por pestaña. Los
+ID en claro nunca se guardan en el servidor, solo hashes con sal, y se
+usan únicamente para contar únicos hoy/7/30 días, nuevos frente a los que
+vuelven, sesiones, páginas por sesión y tasa de retorno.</li>
+<li><strong>Las IP nunca se guardan en claro.</strong> Se procesan de
+forma transitoria y solo como hash con sal que rota a diario, para
+límites de ritmo y deduplicación de clics de patrocinador.</li>
+</ul>
+<h2>Consentimiento, DNT y exclusión</h2>
+<p>La cookie de analítica solo se crea si aceptas el aviso. Si tu
+navegador envía Do Not Track, o rechazas o te excluyes, no se crea ID ni
+se registran eventos de analítica tuyos. Los clics en tarjetas de
+patrocinador siguen contando de forma anónima (agregado diario con hash
+de deduplicación) para cumplir la garantía de clics. Puedes excluirte en
+cualquier momento:
+<button type="button" class="btn btn-secondary" data-analytics-optout>Desactivar
+la analítica en este navegador</button>
+<span data-analytics-status role="status"></span></p>
+<h2>Retención</h2>
+<p>Los datos de analítica se guardan un <strong>máximo de 13 meses</strong>
+(395 días) y luego se borran automáticamente. El texto de búsqueda, un
+máximo de 180 días. Los hashes de deduplicación de clics se borran a los
+40 días. La cookie de elección (<code>fq_consent</code>) dura 13 meses
+para no preguntar en cada visita.</p>
+<h2>Qué nunca ocurre</h2>
+<ul>
+<li>Sin huella digital, sin rastreo entre sitios, sin perfiles
+publicitarios.</li>
+<li>Sin venta ni cesión de datos de analítica a terceros; los
+patrocinadores reciben solo vistas/clics/visitas agregados de su tarjeta.</li>
+<li>La analítica no recoge cuentas, nombres ni correos. Los nombres de
+donantes son aparte: solo lo que cada donante elige publicar en el muro.</li>
+</ul>
+<p>Dudas o correcciones: abre un issue en
+<a href="https://github.com/Alain314159/freequota">GitHub</a>.</p>"""
 
 # Dataset JSON-LD lives on /about/: the home page and /data/ are
 # hand-maintained (generator must not touch them), so this is the
@@ -1443,14 +1667,32 @@ for slug, title, desc, body in [
      f"FreeQuota tracks {len(services)} services, {free_count} with a real free tier, verified against official pages.",
      about_body),
     ("sponsor", "Sponsor",
-     "Founding sponsorship of FreeQuota: one exclusive labelled slot, 29 USDT for 30 days in USDT (BEP-20). Payment never affects ranking; full refund if the card is not displayed.",
+     "Founding sponsorship of FreeQuota: 3 rotating labelled slots, 29 USDT for 30 days, 50-click guarantee. Payment never affects ranking; full refund if the card is not displayed.",
      sponsor_body),
+    ("privacy", "Privacy",
+     "FreeQuota privacy: first-party analytics with consent, hashed cookie ID, IP never stored raw, retention max 13 months, DNT/opt-out, no fingerprinting or cross-site tracking.",
+     privacy_body),
 ]:
     written += write_if_changed(
         SITE / slug / "index.html",
         page(title, desc, body, f"/{slug}/",
-             json_ld=dataset_ld if slug == "about" else None),
+             json_ld=dataset_ld if slug == "about" else None,
+             alternates=((("en", "/sponsor/"), ("es", "/es/sponsor/")) if slug == "sponsor"
+                         else (("en", "/privacy/"), ("es", "/es/privacy/")) if slug == "privacy"
+                         else ())),
     )
+written += write_if_changed(
+    SITE / "es" / "sponsor" / "index.html",
+    page("Patrocinar", "Patrocinio fundador de FreeQuota: 3 espacios en rotación, 29 USDT por 30 días, garantía de 50 clics. El pago nunca afecta la clasificación.",
+         sponsor_body_es, "/es/sponsor/", lang="es",
+         alternates=(("en", "/sponsor/"), ("es", "/es/sponsor/"))),
+)
+written += write_if_changed(
+    SITE / "es" / "privacy" / "index.html",
+    page("Privacidad", "Privacidad de FreeQuota: analítica propia con consentimiento, ID de cookie con hash, IP nunca en claro, retención máxima 13 meses, DNT/exclusión, sin huella digital.",
+         privacy_body_es, "/es/privacy/", lang="es",
+         alternates=(("en", "/privacy/"), ("es", "/es/privacy/"))),
+)
 
 # ---------------------------------------------------------------- 404 + headers
 not_found = f"""<!DOCTYPE html>
@@ -1472,16 +1714,15 @@ written += write_if_changed(SITE / "404.html", not_found)
 # handler + JSON-LD block in index.html need 'unsafe-inline'; service
 # favicons come from Google's favicon service (www.google.com, served via
 # *.gstatic.com); the header icon is a data: URI.
-# Must keep the Cloudflare Web Analytics beacon and the donations/
-# analytics Worker allowances: regenerating without them silently
-# breaks analytics and donation claims on the next CI run.
+# Must keep the donations/analytics Worker allowances: regenerating
+# without them silently breaks analytics and donation claims.
 # script-src keeps 'unsafe-inline': generated pages carry the inline
 # aggregate pageview beacon (and index.html its JSON-LD). HSTS without
 # includeSubDomains/preload — this is a pages.dev subdomain.
 # /data/ caching is narrowed to the data files so the /data/ HTML page
 # revalidates like every other page instead of caching for an hour.
 headers = """/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google.com https://*.gstatic.com https://free-tier-radar-donations.tienda-ul5r2q.workers.dev; connect-src 'self' https://free-tier-radar-donations.tienda-ul5r2q.workers.dev https://cloudflareinsights.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google.com https://*.gstatic.com https://free-tier-radar-donations.tienda-ul5r2q.workers.dev; connect-src 'self' https://free-tier-radar-donations.tienda-ul5r2q.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -1558,6 +1799,8 @@ llms_lines += [
     f"- [Dataset downloads]({BASE}/data/): JSON and CSV (MIT)",
     f"- [Badge]({BASE}/badge/): embeddable verified-free-tier badge",
     f"- [Español]({BASE}/es/): Spanish landing and category pages",
+    f"- [Sponsor]({BASE}/sponsor/): 3 rotating founding slots, 29 USDT/30 days, 50-click guarantee; payment never affects ranking",
+    f"- [Privacy]({BASE}/privacy/): first-party analytics with consent, retention max 13 months, DNT/opt-out",
     "",
     "## Data",
     "",
@@ -1653,7 +1896,9 @@ urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change),
         (BASE + "/confidence.html", latest_verified)]
 urls += [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
 urls += [(f"{BASE}/{slug}/", latest_verified)
-         for slug in ("methodology", "about", "sponsor")]
+         for slug in ("methodology", "about", "sponsor", "privacy")]
+urls += [(BASE + "/es/sponsor/", latest_verified),
+         (BASE + "/es/privacy/", latest_verified)]
 urls += [(f"{BASE}/services/{s['id']}/", s.get("verified_at") or latest_verified)
          for s in services]
 urls += [(BASE + "/alternatives/", latest_verified)]

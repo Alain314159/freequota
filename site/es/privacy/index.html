@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacidad | FreeQuota</title>
+<meta name="description" content="Privacidad de FreeQuota: analítica propia con consentimiento, ID de cookie con hash, IP nunca en claro, retención máxima 13 meses, DNT/exclusión, sin huella…">
+<meta name="theme-color" content="#171221">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://freequota.pages.dev/es/privacy/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/privacy/"><link rel="alternate" hreflang="es" href="https://freequota.pages.dev/es/privacy/"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/privacy/">
+<meta property="og:title" content="Privacidad">
+<meta property="og:description" content="Privacidad de FreeQuota: analítica propia con consentimiento, ID de cookie con hash, IP nunca en claro, retención máxima 13 meses, DNT/exclusión, sin huella…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freequota.pages.dev/es/privacy/">
+<meta property="og:site_name" content="FreeQuota">
+<meta property="og:image" content="https://freequota.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeQuota — verified free tiers for AI APIs and developer services">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacidad">
+<meta name="twitter:description" content="Privacidad de FreeQuota: analítica propia con consentimiento, ID de cookie con hash, IP nunca en claro, retención máxima 13 meses, DNT/exclusión, sin huella…">
+<meta name="twitter:image" content="https://freequota.pages.dev/og.png">
+<link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap"><header style="padding:24px 0"><a href="/es/">← FreeQuota</a> <span style="float:right"><a href="/privacy/" hreflang="en" lang="en">English</a></span></header>
+<h1>Privacidad</h1>
+<p class="sub">Solo analítica propia. Sin huella digital, sin rastreo
+entre sitios, sin venta ni cesión de datos.</p>
+<h2>Qué se cuenta</h2>
+<ul>
+<li><strong>Contadores agregados</strong> por día UTC: visitas por ruta y
+tipo de página, <em>solo el dominio</em> de procedencia (nunca la URL
+completa), idioma principal del navegador, tamaño de pantalla grueso
+(móvil/tableta/escritorio), país (grueso, desde el borde de red),
+búsquedas y búsquedas sin resultados (texto normalizado, se rechaza lo
+que parezca correo/teléfono), uso de filtros y funciones, dominios de
+enlaces salientes, clics a datos/insignia/GitHub, pasos del embudo de
+donación y patrocinio, vistas/clics de tarjetas de patrocinador y tipos
+de error (nunca mensajes ni trazas).</li>
+<li><strong>Visitantes únicos y que vuelven, y sesiones</strong>, solo si
+aceptas la analítica: una cookie propia con ID aleatorio
+(<code>fq_id</code>, máximo 13 meses) y un ID de sesión por pestaña. Los
+ID en claro nunca se guardan en el servidor, solo hashes con sal, y se
+usan únicamente para contar únicos hoy/7/30 días, nuevos frente a los que
+vuelven, sesiones, páginas por sesión y tasa de retorno.</li>
+<li><strong>Las IP nunca se guardan en claro.</strong> Se procesan de
+forma transitoria y solo como hash con sal que rota a diario, para
+límites de ritmo y deduplicación de clics de patrocinador.</li>
+</ul>
+<h2>Consentimiento, DNT y exclusión</h2>
+<p>La cookie de analítica solo se crea si aceptas el aviso. Si tu
+navegador envía Do Not Track, o rechazas o te excluyes, no se crea ID ni
+se registran eventos de analítica tuyos. Los clics en tarjetas de
+patrocinador siguen contando de forma anónima (agregado diario con hash
+de deduplicación) para cumplir la garantía de clics. Puedes excluirte en
+cualquier momento:
+<button type="button" class="btn btn-secondary" data-analytics-optout>Desactivar
+la analítica en este navegador</button>
+<span data-analytics-status role="status"></span></p>
+<h2>Retención</h2>
+<p>Los datos de analítica se guardan un <strong>máximo de 13 meses</strong>
+(395 días) y luego se borran automáticamente. El texto de búsqueda, un
+máximo de 180 días. Los hashes de deduplicación de clics se borran a los
+40 días. La cookie de elección (<code>fq_consent</code>) dura 13 meses
+para no preguntar en cada visita.</p>
+<h2>Qué nunca ocurre</h2>
+<ul>
+<li>Sin huella digital, sin rastreo entre sitios, sin perfiles
+publicitarios.</li>
+<li>Sin venta ni cesión de datos de analítica a terceros; los
+patrocinadores reciben solo vistas/clics/visitas agregados de su tarjeta.</li>
+<li>La analítica no recoge cuentas, nombres ni correos. Los nombres de
+donantes son aparte: solo lo que cada donante elige publicar en el muro.</li>
+</ul>
+<p>Dudas o correcciones: abre un issue en
+<a href="https://github.com/Alain314159/freequota">GitHub</a>.</p>
+<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/best/">Categorías</a> · <a href="/alternatives/">Alternativas</a> · <a href="/compare/">Comparar</a> · <a href="/data/">Datos</a> · <a href="/badge/">Insignia</a> · <a href="/methodology/">Metodología</a> · <a href="/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/#support">♥ Apoyar</a> · <a href="/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
+</div><script defer src="/analytics.js"></script></body></html>

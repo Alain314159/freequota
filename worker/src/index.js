@@ -1,6 +1,7 @@
 import { ADDR, USDT, TRANSFER, filterName, pledgeAmountMicro, formatMicro, matchesPledge, parseTransferLog,
   validateEvent, serviceBadge, MIN_CONFIRMATIONS, RPC_QUORUM, SPONSOR_AMOUNT_MICRO, SPONSOR_PERIOD_DAYS, SPONSOR_RESERVE_MS,
   decideQuorum, sponsorPaymentCheck, validateSponsorCopy, sponsorEffectiveStatus, sponsorBlocksSlot,
+  SPONSOR_SLOTS, SPONSOR_CLICK_GUARANTEE, SPONSOR_PRICE_LOCK_MONTHS, sponsorGuarantee, addMonthsMs,
   timingSafeEqualStr } from "./lib.js";
 import { BADGE_SERVICES } from "./services-badge.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
@@ -77,7 +78,22 @@ async function ensureSponsors(env) {
     accepted_at INTEGER NOT NULL, reserved_until INTEGER,
     tx_hash TEXT UNIQUE, log_index INTEGER, block_number INTEGER, from_addr TEXT,
     paid_confirmed_at INTEGER, starts_at INTEGER, ends_at INTEGER,
-    confirm_token_hash TEXT)`).run();
+    confirm_token_hash TEXT, logo_url TEXT, founding INTEGER NOT NULL DEFAULT 0,
+    guarantee_target INTEGER NOT NULL DEFAULT 50, price_locked_until INTEGER,
+    extension_starts_at INTEGER, extension_ends_at INTEGER,
+    extension_granted_at INTEGER, extension_reason TEXT)`).run();
+  // Existing deployed tables predate the 3-slot/guarantee model: add the
+  // new columns in place (SQLite has no ADD COLUMN IF NOT EXISTS).
+  const cols = new Set(((await env.DB.prepare("PRAGMA table_info(sponsors)").all()).results || [])
+    .map(r => r.name));
+  for (const [name, ddl] of [["logo_url", "TEXT"], ["founding", "INTEGER NOT NULL DEFAULT 0"],
+      ["guarantee_target", "INTEGER NOT NULL DEFAULT 50"], ["price_locked_until", "INTEGER"],
+      ["extension_starts_at", "INTEGER"], ["extension_ends_at", "INTEGER"],
+      ["extension_granted_at", "INTEGER"], ["extension_reason", "TEXT"]])
+    if (!cols.has(name)) await env.DB.prepare(`ALTER TABLE sponsors ADD COLUMN ${name} ${ddl}`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS sponsor_metrics_daily(
+    sponsor_id INTEGER NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sponsor_id, day, kind))`).run();
   sponsorsReady.add(env.DB);
 }
 function isAdmin(req, env) {
@@ -92,8 +108,57 @@ function adminGate(req, env) {
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 
+const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
+async function sponsorMetric(env, id, kind, fromMs, toMs) {
+  const r = await env.DB.prepare(`SELECT COALESCE(SUM(count),0) c FROM sponsor_metrics_daily
+    WHERE sponsor_id=? AND kind=? AND day>=? AND day<?`)
+    .bind(id, kind, dayOf(fromMs), dayOf(toMs + 86400e3)).all();
+  return r.results?.[0]?.c || 0;
+}
+// Daily buckets cannot split the exact start/end hour; the guarantee
+// counts whole UTC days from the live day through the end day. That is
+// sponsor-favourable at both edges and stated in the terms/report.
+async function firstPeriodClicks(env, row) {
+  if (!row.starts_at || !row.ends_at) return 0;
+  const r = await env.DB.prepare(`SELECT COALESCE(SUM(count),0) c FROM sponsor_metrics_daily
+    WHERE sponsor_id=? AND kind='click' AND day>=? AND day<=?`)
+    .bind(row.id, dayOf(row.starts_at), dayOf(row.ends_at)).all();
+  return r.results?.[0]?.c || 0;
+}
+// Automatic guarantee: a live sponsor under 50 first-period clicks when
+// the period ends gets the next 30 days free, recorded in the row (not
+// just promised in text). Idempotent; runs from cron and status reads.
+async function evaluateSponsorExtensions(env, now = Date.now()) {
+  await ensureSponsors(env);
+  const rows = (await env.DB.prepare("SELECT * FROM sponsors WHERE status='live'").all()).results;
+  let granted = 0;
+  for (const row of rows) {
+    if (!row.ends_at || now <= row.ends_at || row.extension_granted_at) continue;
+    if (await firstPeriodClicks(env, row) >= (row.guarantee_target || SPONSOR_CLICK_GUARANTEE)) continue;
+    const extEnds = row.ends_at + SPONSOR_PERIOD_DAYS * 86400e3;
+    const upd = await env.DB.prepare(`UPDATE sponsors SET extension_starts_at=?, extension_ends_at=?,
+      extension_granted_at=?, extension_reason='click_guarantee' WHERE id=? AND extension_granted_at IS NULL`)
+      .bind(row.ends_at, extEnds, now, row.id).run();
+    granted += upd.meta.changes;
+  }
+  return granted;
+}
+
 export async function poll(env) {
   await ensureSponsors(env);
+  await evaluateSponsorExtensions(env).catch(e => console.error("sponsor extensions", e.message));
+  await ensureAnalytics(env).catch(() => {});
+  // Search text is retained 180 days max; coarse counters are kept.
+  await env.DB.prepare(`DELETE FROM analytics_counters WHERE type IN ('search','search_zero')
+    AND day < date('now','-180 days')`).run().catch(() => {});
+  // Retention max 13 months (395 days) for counters and pseudonymous IDs.
+  for (const sql of [
+    "DELETE FROM analytics_counters WHERE day < date('now','-395 days')",
+    "DELETE FROM analytics_visitor_days WHERE day < date('now','-395 days')",
+    "DELETE FROM analytics_sessions WHERE day < date('now','-395 days')",
+    "DELETE FROM analytics_visitors WHERE last_day < date('now','-395 days')",
+    "DELETE FROM sponsor_click_dedupe WHERE day < date('now','-40 days')",
+  ]) await env.DB.prepare(sql).run().catch(() => {});
   // Quorum head: the height at least RPC_QUORUM endpoints have reached,
   // buried under MIN_CONFIRMATIONS. Fewer than quorum heads = abort
   // without touching the cursor; the next cron retries.
@@ -257,23 +322,29 @@ async function sponsorRegister(req, env) {
   await ensureSponsors(env);
   const now = Date.now();
   const rows = (await env.DB.prepare("SELECT * FROM sponsors ORDER BY id").all()).results;
-  const blocking = rows.find(r => sponsorBlocksSlot(r, now));
-  if (blocking) return json({ error: "slot already taken", status: sponsorEffectiveStatus(blocking, now),
-    sponsor_id: blocking.id }, 409);
+  const blocking = rows.filter(r => sponsorBlocksSlot(r, now));
+  if (blocking.length >= SPONSOR_SLOTS) return json({ error: "all sponsor slots taken",
+    slots_total: SPONSOR_SLOTS, slots_used: blocking.length }, 409);
   if (txHash && rows.some(r => r.tx_hash === txHash))
     return json({ error: "tx hash already registered to another sponsor" }, 409);
   const token = [...crypto.getRandomValues(new Uint8Array(32))]
     .map(x => x.toString(16).padStart(2, "0")).join("");
+  const founding = rows.filter(r => r.status !== "cancelled").length < SPONSOR_SLOTS ? 1 : 0;
+  const priceLockedUntil = founding ? addMonthsMs(now, SPONSOR_PRICE_LOCK_MONTHS) : null;
   const ins = await env.DB.prepare(`INSERT INTO sponsors(name,tagline,link,amount_micro,period_days,
-    status,copy_approved_at,accepted_at,reserved_until,tx_hash,confirm_token_hash)
-    VALUES(?,?,?,?,?,'accepted',?,?,?,?,?)`)
+    status,copy_approved_at,accepted_at,reserved_until,tx_hash,confirm_token_hash,logo_url,
+    founding,guarantee_target,price_locked_until)
+    VALUES(?,?,?,?,?,'accepted',?,?,?,?,?,?,?,?,?)`)
     .bind(copy.name, copy.tagline, copy.link, SPONSOR_AMOUNT_MICRO, SPONSOR_PERIOD_DAYS,
-      now, now, now + SPONSOR_RESERVE_MS, txHash, await sha(token)).run();
+      now, now, now + SPONSOR_RESERVE_MS, txHash, await sha(token), copy.logo_url,
+      founding, SPONSOR_CLICK_GUARANTEE, priceLockedUntil).run();
   return json({ ok: true, sponsor_id: ins.meta.last_row_id, status: "accepted",
     amount_usdt: "29.000000", period_days: SPONSOR_PERIOD_DAYS, address: ADDR,
     network: "BNB Smart Chain (BEP-20)", token: "USDT",
     reserved_until: new Date(now + SPONSOR_RESERVE_MS).toISOString(),
-    confirm_token: token,
+    confirm_token: token, founding: !!founding, slots_total: SPONSOR_SLOTS,
+    click_guarantee: SPONSOR_CLICK_GUARANTEE,
+    price_locked_until: priceLockedUntil ? new Date(priceLockedUntil).toISOString() : null,
     note: "Give confirm_token to the sponsor to submit the payment hash; payment is then verified automatically. Copy stays unpublished until /api/sponsor/live." });
 }
 
@@ -342,8 +413,9 @@ async function sponsorLive(req, env) {
   const starts = body.starts_at ? Date.parse(body.starts_at) : Date.now();
   if (!Number.isFinite(starts)) return json({ error: "bad starts_at" }, 400);
   const ends = starts + sponsor.period_days * 86400e3;
-  await env.DB.prepare("UPDATE sponsors SET status='live', starts_at=?, ends_at=? WHERE id=?")
-    .bind(starts, ends, sponsor.id).run();
+  await env.DB.prepare(`UPDATE sponsors SET status='live', starts_at=?, ends_at=?,
+    guarantee_target=COALESCE(guarantee_target,?) WHERE id=?`)
+    .bind(starts, ends, SPONSOR_CLICK_GUARANTEE, sponsor.id).run();
   return json({ ok: true, sponsor_id: sponsor.id, status: "live",
     starts_at: new Date(starts).toISOString(), ends_at: new Date(ends).toISOString() });
 }
@@ -354,64 +426,193 @@ async function sponsorCancel(req, env) {
   await ensureSponsors(env);
   const sponsor = await env.DB.prepare("SELECT * FROM sponsors WHERE id=?").bind(body.sponsor_id).first();
   if (!sponsor) return json({ error: "sponsor not found" }, 404);
-  if (!["accepted", "paid"].includes(sponsor.status))
-    return json({ error: "only an accepted/paid sponsor can be cancelled", status: sponsor.status }, 409);
+  if (!["accepted", "paid", "live"].includes(sponsor.status))
+    return json({ error: "only an accepted/paid/live sponsor can be cancelled", status: sponsor.status }, 409);
   await env.DB.prepare("UPDATE sponsors SET status='cancelled', confirm_token_hash=NULL WHERE id=?")
     .bind(sponsor.id).run();
   return json({ ok: true, sponsor_id: sponsor.id, status: "cancelled",
     note: "Slot freed. Any refund is sent manually to the paying address." });
 }
 
+async function sponsorPublic(env, row, now) {
+  const clicks = await firstPeriodClicks(env, row);
+  return { id: row.id, name: row.name, tagline: row.tagline, link: row.link,
+    logo_url: row.logo_url || null, founding: !!row.founding,
+    starts_at: row.starts_at ? new Date(row.starts_at).toISOString() : null,
+    ends_at: row.ends_at ? new Date(row.ends_at).toISOString() : null,
+    extension_ends_at: row.extension_ends_at ? new Date(row.extension_ends_at).toISOString() : null,
+    price_locked_until: row.price_locked_until ? new Date(row.price_locked_until).toISOString() : null,
+    guarantee: sponsorGuarantee(row, clicks, now) };
+}
 async function sponsorStatus(env) {
-  await ensureSponsors(env);
+  await evaluateSponsorExtensions(env);
   const now = Date.now();
   const rows = (await env.DB.prepare("SELECT * FROM sponsors ORDER BY id").all()).results;
   const eff = rows.map(r => ({ ...r, effective: sponsorEffectiveStatus(r, now) }));
-  const current = eff.find(r => r.effective === "live");
-  const blocking = eff.find(r => sponsorBlocksSlot(r, now));
-  const pub = r => ({ name: r.name, link: r.link,
-    starts_at: r.starts_at ? new Date(r.starts_at).toISOString() : null,
-    ends_at: r.ends_at ? new Date(r.ends_at).toISOString() : null });
+  const live = eff.filter(r => r.effective === "live");
+  const used = eff.filter(r => sponsorBlocksSlot(r, now)).length;
+  const currents = [];
+  for (const r of live) currents.push(await sponsorPublic(env, r, now));
+  const archive = [];
+  for (const r of eff.filter(r => ["live", "ended"].includes(r.effective)))
+    archive.push(await sponsorPublic(env, r, now));
   return json({
-    slot_available: !blocking,
-    slot_status: current ? "live" : blocking
-      ? (blocking.effective === "paid" ? "paid_pending_live" : "reserved") : "available",
+    slots_total: SPONSOR_SLOTS, slots_used: used,
+    slots_available: Math.max(0, SPONSOR_SLOTS - used),
+    slot_available: used < SPONSOR_SLOTS,
+    slot_status: live.length ? "live" : used ? "reserved" : "available",
+    price_usdt: "29.000000", period_days: SPONSOR_PERIOD_DAYS,
+    click_guarantee: SPONSOR_CLICK_GUARANTEE,
     // Copy is only public once the card is live (or in the archive).
-    current: current ? pub(current) : null,
-    archive: eff.filter(r => r.effective === "live" || r.effective === "ended").map(pub),
+    current: currents[0] || null, currents, archive,
   });
 }
+async function sponsorExtend(req, env) {
+  const gate = adminGate(req, env); if (gate) return gate;
+  const body = await req.json().catch(() => ({}));
+  await ensureSponsors(env);
+  const sponsor = await env.DB.prepare("SELECT * FROM sponsors WHERE id=?").bind(body.sponsor_id).first();
+  if (!sponsor) return json({ error: "sponsor not found" }, 404);
+  const days = Number(body.days ?? SPONSOR_PERIOD_DAYS);
+  if (!Number.isInteger(days) || days < 1 || days > 90) return json({ error: "days must be 1..90" }, 400);
+  const base = Math.max(Date.now(), sponsor.extension_ends_at || sponsor.ends_at || Date.now());
+  const starts = sponsor.extension_starts_at || sponsor.ends_at || Date.now();
+  const ends = base + days * 86400e3;
+  await env.DB.prepare(`UPDATE sponsors SET status='live', extension_starts_at=?, extension_ends_at=?,
+    extension_granted_at=?, extension_reason=? WHERE id=?`)
+    .bind(starts, ends, Date.now(), String(body.reason || "manual").slice(0, 80), sponsor.id).run();
+  return json({ ok: true, sponsor_id: sponsor.id, extension_ends_at: new Date(ends).toISOString() });
+}
+async function sponsorReport(req, env) {
+  const gate = adminGate(req, env); if (gate) return gate;
+  await evaluateSponsorExtensions(env);
+  const id = Number(new URL(req.url).searchParams.get("sponsor_id"));
+  const sponsor = await env.DB.prepare("SELECT * FROM sponsors WHERE id=?").bind(id).first();
+  if (!sponsor) return json({ error: "sponsor not found" }, 404);
+  await ensureAnalytics(env);
+  const metrics = (await env.DB.prepare(`SELECT day,kind,count FROM sponsor_metrics_daily
+    WHERE sponsor_id=? ORDER BY day,kind`).bind(id).all()).results;
+  const from = sponsor.starts_at ? dayOf(sponsor.starts_at) : dayOf(Date.now());
+  const to = dayOf(sponsor.extension_ends_at || sponsor.ends_at || Date.now());
+  const pageviews = (await env.DB.prepare(`SELECT key,SUM(count) c FROM analytics_counters
+    WHERE type='pageview' AND day>=? AND day<=? AND (key='/' OR key='/es' OR key LIKE '/best/%' OR key LIKE '/es/best/%')
+    GROUP BY key ORDER BY c DESC`).bind(from, to).all()).results;
+  const clicks = await firstPeriodClicks(env, sponsor);
+  return json({ sponsor: await sponsorPublic(env, sponsor, Date.now()),
+    metrics_daily: metrics, card_page_pageviews: pageviews,
+    guarantee: sponsorGuarantee(sponsor, clicks, Date.now()),
+    note: "Aggregate only. Clicks are deduplicated per visitor/IP-hash per UTC day; no IP, cookie ID or PII in this report." });
+}
 
-// ---- Analytics: aggregate counters in D1. No cookies/IP/PII stored;
-// rate limiting is in-memory per isolate (hashed IP, minute buckets, pruned).
+// ---- Analytics ----
+// Aggregate counters + pseudonymous unique/session counting.
+// * First-party random cookie ID only after consent (site-side); the raw
+//   ID is never stored, only a salted SHA-256 hash (ANALYTICS_SALT secret).
+// * IP is never stored raw: rate limiting / click dedupe use a salted
+//   hash whose salt rotates daily; dedupe rows are pruned after 40 days.
+// * Country is the coarse CF-IPCountry aggregate only. No fingerprint,
+//   no cross-site tracking, no sale/share. Retention max 13 months
+//   (395 days); search text 180 days. DNT/opt-out: no ID, no counters
+//   (sponsor card clicks still count anonymously for the guarantee).
 const rateBuckets = new Map();
-let analyticsReady = false;
+const analyticsReady = new WeakSet();
 async function ensureAnalytics(env) {
-  if (analyticsReady) return;
+  if (analyticsReady.has(env.DB)) return;
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS analytics_counters(
     day TEXT NOT NULL, type TEXT NOT NULL, key TEXT NOT NULL,
     count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, type, key))`).run();
-  analyticsReady = true;
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS analytics_visitors(
+    visitor_hash TEXT PRIMARY KEY, first_day TEXT NOT NULL, last_day TEXT NOT NULL)`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS analytics_visitor_days(
+    visitor_hash TEXT NOT NULL, day TEXT NOT NULL, pageviews INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY(visitor_hash, day))`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS analytics_sessions(
+    session_hash TEXT NOT NULL, day TEXT NOT NULL, pageviews INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY(session_hash, day))`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS sponsor_click_dedupe(
+    sponsor_id INTEGER NOT NULL, day TEXT NOT NULL, dedupe_hash TEXT NOT NULL,
+    PRIMARY KEY(sponsor_id, day, dedupe_hash))`).run();
+  analyticsReady.add(env.DB);
+}
+const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function visitorHash(env, rawId) {
+  return ID_RE.test(String(rawId || ""))
+    ? sha("visitor:" + (env.ANALYTICS_SALT || "freequota") + ":" + String(rawId).toLowerCase()) : null;
+}
+async function ipHashToday(req, env) {
+  const ip = req.headers.get("CF-Connecting-IP") || "?";
+  return sha("ip:" + (env.ANALYTICS_SALT || env.IP_SALT || "freequota") + ":" +
+    dayOf(Date.now()) + ":" + ip);
+}
+async function countEvent(env, day, type, key) {
+  await env.DB.prepare(`INSERT INTO analytics_counters(day,type,key,count) VALUES(?,?,?,1)
+    ON CONFLICT(day,type,key) DO UPDATE SET count=count+1`).bind(day, type, key).run();
 }
 async function event(req, env) {
   const body = await req.json().catch(() => null); // accepts text/plain JSON (CORS-simple)
   const v = validateEvent(body);
   if (v.error) return json({ error: v.error }, 400);
+  const dnt = req.headers.get("DNT") === "1" || body.dnt === true;
+  const optOut = body.opt_out === true;
   const minute = Math.floor(Date.now() / 60000);
-  const bucketKey = (await sha((req.headers.get("CF-Connecting-IP") || "?") + (env.IP_SALT || "ftr"))) + ":" + minute;
+  const bucketKey = (await ipHashToday(req, env)) + ":" + minute;
   const n = (rateBuckets.get(bucketKey) || 0) + 1;
   if (rateBuckets.size > 5000) for (const k of rateBuckets.keys()) if (!k.endsWith(":" + minute)) rateBuckets.delete(k);
   rateBuckets.set(bucketKey, n);
-  if (n > 60) return json({ error: "rate limited" }, 429);
+  if (n > 120) return json({ error: "rate limited" }, 429);
   await ensureAnalytics(env);
-  const day = new Date().toISOString().slice(0, 10);
-  await env.DB.prepare(`INSERT INTO analytics_counters(day,type,key,count) VALUES(?,?,?,1)
-    ON CONFLICT(day,type,key) DO UPDATE SET count=count+1`).bind(day, v.type, v.key).run();
+  const day = dayOf(Date.now());
+  // Sponsor guarantee clicks/views count even under DNT/opt-out, but
+  // anonymously: daily aggregate + dedupe hash only, nothing else.
+  if (v.type === "sponsor_card_click" || v.type === "sponsor_card_view") {
+    await ensureSponsors(env);
+    await evaluateSponsorExtensions(env);
+    const id = Number(v.key.split(":")[1]);
+    const sponsor = await env.DB.prepare("SELECT * FROM sponsors WHERE id=?").bind(id).first();
+    if (!sponsor || sponsorEffectiveStatus(sponsor, Date.now()) !== "live")
+      return json({ ok: true, ignored: "sponsor not live" });
+    const kind = v.type.endsWith("click") ? "click" : "view";
+    let counted = true;
+    if (kind === "click") {
+      const vh = (!dnt && !optOut) ? await visitorHash(env, body.visitor_id) : null;
+      const dedupe = vh ? "v:" + vh : "i:" + (await ipHashToday(req, env));
+      const ins = await env.DB.prepare(`INSERT OR IGNORE INTO sponsor_click_dedupe
+        (sponsor_id,day,dedupe_hash) VALUES(?,?,?)`).bind(id, day, dedupe).run();
+      counted = ins.meta.changes > 0;
+    }
+    if (counted) {
+      await env.DB.prepare(`INSERT INTO sponsor_metrics_daily(sponsor_id,day,kind,count)
+        VALUES(?,?,?,1) ON CONFLICT(sponsor_id,day,kind) DO UPDATE SET count=count+1`)
+        .bind(id, day, kind).run();
+      if (!dnt && !optOut) await countEvent(env, day, v.type, v.key);
+    }
+    return json({ ok: true, counted });
+  }
+  if (dnt || optOut) return json({ ok: true, ignored: dnt ? "dnt" : "opt_out" });
+  for (const e of v.events) await countEvent(env, day, e.type, e.key);
+  if (v.type === "pageview") {
+    const country = String(req.headers.get("CF-IPCountry") || "XX").toUpperCase();
+    await countEvent(env, day, "country", /^[A-Z]{2}$/.test(country) ? country : "XX");
+    const vh = body.consent === true ? await visitorHash(env, body.visitor_id) : null;
+    if (vh) {
+      await env.DB.prepare(`INSERT INTO analytics_visitors(visitor_hash,first_day,last_day)
+        VALUES(?,?,?) ON CONFLICT(visitor_hash) DO UPDATE SET last_day=excluded.last_day`)
+        .bind(vh, day, day).run();
+      await env.DB.prepare(`INSERT INTO analytics_visitor_days(visitor_hash,day,pageviews)
+        VALUES(?,?,1) ON CONFLICT(visitor_hash,day) DO UPDATE SET pageviews=pageviews+1`)
+        .bind(vh, day).run();
+    }
+    const sh = body.consent === true && ID_RE.test(String(body.session_id || ""))
+      ? await sha("session:" + (env.ANALYTICS_SALT || "freequota") + ":" + body.session_id) : null;
+    if (sh) await env.DB.prepare(`INSERT INTO analytics_sessions(session_hash,day,pageviews)
+      VALUES(?,?,1) ON CONFLICT(session_hash,day) DO UPDATE SET pageviews=pageviews+1`)
+      .bind(sh, day).run();
+  }
   return json({ ok: true });
 }
 async function stats(env) {
   await ensureAnalytics(env);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dayOf(Date.now());
   const totals = (await env.DB.prepare(
     "SELECT type,SUM(count) c FROM analytics_counters GROUP BY type").all()).results;
   const todayRows = (await env.DB.prepare(
@@ -423,14 +624,55 @@ async function stats(env) {
     `SELECT day,SUM(count) c FROM analytics_counters WHERE type='pageview'
      GROUP BY day ORDER BY day DESC LIMIT 30`).all()).results.reverse()
     .map(r => ({ day: r.day, pageviews: r.c }));
+  const windowTotals = async (from, to) => Object.fromEntries(((await env.DB.prepare(
+    `SELECT type,SUM(count) c FROM analytics_counters WHERE day>=? AND day<=? GROUP BY type`)
+    .bind(from, to).all()).results).map(r => [r.type, r.c]));
+  const dAgo = n => dayOf(Date.now() - n * 86400e3);
+  const uniques = async days => {
+    const from = dAgo(days - 1);
+    const row = await env.DB.prepare(`SELECT COUNT(DISTINCT vd.visitor_hash) uniques,
+      COUNT(DISTINCT CASE WHEN v.first_day>=? THEN vd.visitor_hash END) new_visitors
+      FROM analytics_visitor_days vd JOIN analytics_visitors v USING(visitor_hash)
+      WHERE vd.day>=?`).bind(from, from).first();
+    const u = row?.uniques || 0, nw = row?.new_visitors || 0;
+    return { uniques: u, new: nw, returning: u - nw,
+      returning_share: u ? Math.round(1000 * (u - nw) / u) / 10 : null };
+  };
+  const sess = async days => {
+    const row = await env.DB.prepare(`SELECT COUNT(*) sessions,
+      COALESCE(SUM(pageviews),0) pageviews FROM analytics_sessions WHERE day>=?`)
+      .bind(dAgo(days - 1)).first();
+    const n = row?.sessions || 0;
+    return { sessions: n, pageviews: row?.pageviews || 0,
+      pages_per_session: n ? Math.round(100 * (row.pageviews || 0) / n) / 100 : null };
+  };
+  const cohort = await env.DB.prepare(`SELECT COUNT(*) cohort,
+    SUM(CASE WHEN last_day>=? THEN 1 ELSE 0 END) returned FROM analytics_visitors
+    WHERE first_day>=? AND first_day<?`).bind(dAgo(6), dAgo(29), dAgo(6)).first();
   const byType = rows => Object.fromEntries(rows.map(r => [r.type, r.c]));
   return json({ totals: byType(totals), today: { day: today, ...byType(todayRows) },
     top_paths: await top("pageview"), top_searches: await top("search"),
     top_zero_searches: await top("search_zero"), daily_pageviews_30d: daily,
-    privacy: "aggregate counters only; no cookies, IPs or PII stored" });
+    top_referrers: await top("referrer"), languages: await top("language"),
+    page_types: await top("page_type"), devices: await top("device"),
+    countries: await top("country"), filters: await top("filter_use"),
+    outbound_hosts: await top("outbound_click"), errors: await top("error"),
+    features: await top("feature_use"), search_result_buckets: await top("search_result_bucket"),
+    weekly: { last_7d: await windowTotals(dAgo(6), today),
+      previous_7d: await windowTotals(dAgo(13), dAgo(7)) },
+    visitors: { today: await uniques(1), last_7d: await uniques(7), last_30d: await uniques(30),
+      cohort_return_rate_30d: cohort?.cohort
+        ? Math.round(1000 * (cohort.returned || 0) / cohort.cohort) / 10 : null,
+      note: "Consenting visitors only (first-party cookie, hashed ID); DNT/opt-out excluded." },
+    sessions: { today: await sess(1), last_7d: await sess(7), last_30d: await sess(30) },
+    privacy: "First-party cookie ID only with consent, stored hashed; IP never raw (daily-rotating salted hash); country aggregate; no fingerprint/cross-site; retention max 13 months; DNT/opt-out respected." });
 }
-function badge(id) {
+async function badge(id, env) {
   const b = serviceBadge(BADGE_SERVICES[id]);
+  if (env?.DB) { // aggregate badge fetches per service; no IP/ID stored
+    try { await ensureAnalytics(env); await countEvent(env, dayOf(Date.now()), "badge_fetch", id); }
+    catch { /* badge must never break */ }
+  }
   return new Response(b.svg, { status: b.status, headers: { "Content-Type": "image/svg+xml",
     "Cache-Control": "public, max-age=3600", ...CORS } });
 }
@@ -448,6 +690,8 @@ export default {
       if (url.pathname === "/api/sponsor/live" && req.method === "POST") return sponsorLive(req, env);
       if (url.pathname === "/api/sponsor/cancel" && req.method === "POST") return sponsorCancel(req, env);
       if (url.pathname === "/api/sponsor/status" && req.method === "GET") return sponsorStatus(env);
+      if (url.pathname === "/api/sponsor/extend" && req.method === "POST") return sponsorExtend(req, env);
+      if (url.pathname === "/api/sponsor/report" && req.method === "GET") return sponsorReport(req, env);
       if (url.pathname === "/api/donors") {
         await ensureSponsors(env);
         // Sponsor payments never count as donations, even if a row for
@@ -464,7 +708,7 @@ export default {
       if (url.pathname === "/api/event" && req.method === "POST") return event(req, env);
       if (url.pathname === "/api/stats" && req.method === "GET") return stats(env);
       const bm = url.pathname.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);
-      if (bm && req.method === "GET") return badge(bm[1]);
+      if (bm && req.method === "GET") return badge(bm[1], env);
       if (url.pathname === "/api/health") {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });

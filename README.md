@@ -20,10 +20,14 @@ queued for manual review in the weekly `coverage-review` issue. A flagged
 change means the checked page changed and the entry needs human
 re-verification — it does not by itself prove the limit changed.
 
-💛 **Support:** if this saved you from a surprise bill, a star helps others
-find it. Donate at https://freequota.pages.dev/#support or sponsor at https://freequota.pages.dev/sponsor/ (founding sponsorship: 29 USDT for 30 days, always labelled, and paid
-placement never affects ranking, inclusion or recorded limits). Donations
-are voluntary and irreversible, with no live total or progress bar claimed.
+💛 **Donate:** if this saved you from a surprise bill, a star helps others
+find it. Donations (any amount, optional public donors wall) at https://freequota.pages.dev/#support.
+Donations are voluntary and irreversible, with no live total or progress bar claimed.
+🏢 **Sponsor (businesses):** https://freequota.pages.dev/sponsor/ — founding sponsorship is
+separate from donations: 3 rotating labelled slots, 29 USDT for 30 days,
+50-click guarantee (next month free under 50 clicks), logo/link here and
+on the sponsors page, price locked 6 months for founders. Paid placement
+never affects ranking, inclusion or recorded limits.
 USDT on **BNB Smart Chain (BEP-20) only**: `0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372` — send only BNB Smart Chain assets to this address;
 other networks/assets will be lost.
 
@@ -969,14 +973,22 @@ limit. No source, no merge. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
 full schema, then run `python3 scripts/validate.py` and
 `python3 scripts/build_readme.py`.
 
-## Support
+## Donations
 
 If this saved you from a surprise bill, a star helps others find it.
-Donate at https://freequota.pages.dev/#support — donations are voluntary and irreversible,
-and no live total or progress bar is claimed. Businesses can take the
-founding sponsorship at https://freequota.pages.dev/sponsor/ (29 USDT for 30 days, always
-labelled; paid placement never affects ranking, inclusion or recorded
-limits).
+Donate any amount at https://freequota.pages.dev/#support — donations are voluntary and
+irreversible, no live total or progress bar is claimed, and donors can
+join the public donors wall.
+
+## Sponsorship
+
+Sponsorship is separate business support, not a donation: 3 rotating,
+clearly labelled founding slots at https://freequota.pages.dev/sponsor/ (29 USDT for
+30 days, 50-click guarantee with the next month free under 50 clicks,
+logo/link on the sponsors page and here, changes-feed mention,
+aggregate views/clicks report, founding price locked 6 months). Paid
+placement never affects ranking, inclusion or recorded limits.
+
 
 Donations in USDT on **BNB Smart Chain (BEP-20) only**:
 

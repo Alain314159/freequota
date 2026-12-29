@@ -54,6 +54,15 @@ def main() -> None:
         except (OSError, ValueError):
             bot_status = {}
 
+    sponsors_path = ROOT / "data/sponsors.json"
+    sponsors = json.loads(sponsors_path.read_text()) if sponsors_path.exists() else []
+    sponsor_lines = []
+    if sponsors:
+        sponsor_lines = ["## Founding sponsors", ""]
+        for sp in sponsors:
+            logo = f'<img src="{sp["logo_url"]}" alt="{sp["name"]}" height="32"> ' if sp.get("logo_url") else ""
+            sponsor_lines.append(f'{logo}[{sp["name"]}]({sp["link"]}) — {sp.get("period", "")}')
+        sponsor_lines.append("")
     lines = [
         "# 📡 FreeQuota",
         "",
@@ -92,15 +101,19 @@ def main() -> None:
         "change means the checked page changed and the entry needs human",
         "re-verification — it does not by itself prove the limit changed.",
         "",
-        "💛 **Support:** if this saved you from a surprise bill, a star helps others",
-        f"find it. Donate at {SITE_URL}#support or sponsor at {SITE_URL}sponsor/ "
-        "(founding sponsorship: 29 USDT for 30 days, always labelled, and paid",
-        "placement never affects ranking, inclusion or recorded limits). Donations",
-        "are voluntary and irreversible, with no live total or progress bar claimed.",
+        "💛 **Donate:** if this saved you from a surprise bill, a star helps others",
+        f"find it. Donations (any amount, optional public donors wall) at {SITE_URL}#support.",
+        "Donations are voluntary and irreversible, with no live total or progress bar claimed.",
+        f"🏢 **Sponsor (businesses):** {SITE_URL}sponsor/ — founding sponsorship is",
+        "separate from donations: 3 rotating labelled slots, 29 USDT for 30 days,",
+        "50-click guarantee (next month free under 50 clicks), logo/link here and",
+        "on the sponsors page, price locked 6 months for founders. Paid placement",
+        "never affects ranking, inclusion or recorded limits.",
         "USDT on **BNB Smart Chain (BEP-20) only**: "
         f"`{DONATION_ADDRESS}` — send only BNB Smart Chain assets to this address;",
         "other networks/assets will be lost.",
         "",
+        *sponsor_lines,
         "## Why",
         "",
         "Free-tier lists rot fast: limits get cut, cards become mandatory, credits",
@@ -141,14 +154,23 @@ def main() -> None:
         "full schema, then run `python3 scripts/validate.py` and",
         "`python3 scripts/build_readme.py`.",
         "",
-        "## Support",
+        "## Donations",
         "",
         "If this saved you from a surprise bill, a star helps others find it.",
-        f"Donate at {SITE_URL}#support — donations are voluntary and irreversible,",
-        "and no live total or progress bar is claimed. Businesses can take the",
-        f"founding sponsorship at {SITE_URL}sponsor/ (29 USDT for 30 days, always",
-        "labelled; paid placement never affects ranking, inclusion or recorded",
-        "limits).",
+        f"Donate any amount at {SITE_URL}#support — donations are voluntary and",
+        "irreversible, no live total or progress bar is claimed, and donors can",
+        "join the public donors wall.",
+        "",
+        "## Sponsorship",
+        "",
+        "Sponsorship is separate business support, not a donation: 3 rotating,",
+        f"clearly labelled founding slots at {SITE_URL}sponsor/ (29 USDT for",
+        "30 days, 50-click guarantee with the next month free under 50 clicks,",
+        "logo/link on the sponsors page and here, changes-feed mention,",
+        "aggregate views/clicks report, founding price locked 6 months). Paid",
+        "placement never affects ranking, inclusion or recorded limits.",
+        "",
+        *sponsor_lines,
         "",
         "Donations in USDT on **BNB Smart Chain (BEP-20) only**:",
         "",

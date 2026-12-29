@@ -34,11 +34,20 @@ export function parseTransferLog(log){
 }
 
 // ---- Analytics (privacy-friendly aggregates: no cookies, no IP, no PII) ----
+// Stored rows are only (UTC day, type, bounded key, count). Pageviews fan
+// out into coarse dimensions (referrer HOST only, primary language,
+// page type, viewport bucket); no URL query, referrer path, user agent,
+// fingerprint, cookie or IP is stored. Search text is the one free-text
+// key and keeps its PII guards + 180-day pruning in the Worker poller.
 export const EVENT_TYPES = new Set(["pageview", "search", "search_zero",
+  "referrer", "language", "page_type", "device", "filter_use",
+  "search_result_bucket", "feature_use", "outbound_click", "github_click",
+  "dataset_click", "badge_click", "badge_fetch", "error",
   // Conversion funnel (key = path, like pageview): support/sponsor entry,
   // address/amount copy, pledge created, claim done, GitHub star click.
-  "support_click", "sponsor_click", "copy_address", "copy_amount",
-  "pledge_created", "claim_done", "star_click"]);
+  "support_click", "support_view", "donation_preset", "sponsor_click",
+  "sponsor_issue_click", "sponsor_card_view", "sponsor_card_click",
+  "copy_address", "copy_amount", "pledge_created", "claim_done", "star_click"]);
 export function normalizePath(raw) {
   let p = String(raw ?? "/").split(/[?#]/)[0].toLowerCase();
   if (!p.startsWith("/")) p = "/" + p;
@@ -53,15 +62,84 @@ export function normalizeQuery(raw) {
   if (!q || /\d{7,}/.test(q)) return null; // PII guard
   return q;
 }
-// Returns {type, key} to count, or {error}. key = path for pageview and
-// conversion events, query for search*.
+export function normalizeHost(raw) {
+  if (raw == null || String(raw).trim() === "") return "direct";
+  let h = String(raw).trim().toLowerCase();
+  try { if (h.includes("://")) h = new URL(h).hostname; } catch { return "unknown"; }
+  h = h.split(/[/?#:@]/)[0].replace(/^www\./, "").replace(/\.$/, "");
+  if (h === "freequota.pages.dev" || h === "free-tier-radar-9n5.pages.dev") return "internal";
+  return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(h) && h.length <= 80 ? h : "unknown";
+}
+export function normalizeLanguage(raw) {
+  const m = String(raw ?? "").toLowerCase().match(/^[a-z]{2,3}\b/);
+  return m ? m[0] : "unknown";
+}
+export function pageType(rawPath) {
+  const p = normalizePath(rawPath);
+  if (p === "/") return "home";
+  if (p === "/es") return "es_home";
+  if (p.startsWith("/es/best")) return "es_best";
+  if (p.startsWith("/es/sponsor")) return "es_sponsor";
+  if (p.startsWith("/es/")) return "es_other";
+  for (const t of ["services", "best", "alternatives", "compare", "changes",
+    "sponsor", "about", "methodology", "data", "badge", "statistics", "privacy"])
+    if (p === "/" + t || p.startsWith("/" + t + "/"))
+      return t === "services" && p !== "/services" ? "service" : t;
+  if (p === "/404" || p === "/404.html") return "not_found";
+  return "other";
+}
+const ALLOW = {
+  device: new Set(["mobile", "tablet", "desktop", "unknown"]),
+  search_result_bucket: new Set(["0", "1", "2-5", "6-20", "21+"]),
+  feature_use: new Set(["compare_add", "compare_remove", "compare_open",
+    "stack_add", "stack_remove", "stack_only", "share_compare", "share_stack",
+    "show_more", "view_table", "view_cards", "example_query", "clear_filters"]),
+  github_click: new Set(["repo", "issues", "new_issue", "star", "dataset", "other"]),
+  dataset_click: new Set(["page", "json", "csv", "schema", "github"]),
+  badge_click: new Set(["page", "copy_embed", "copy_markdown", "service_badge"]),
+  error: new Set(["dataset_load", "changes_load", "pledge_error", "claim_error",
+    "copy_error", "sponsor_load", "js_error", "donors_load"]),
+  donation_preset: new Set(["3", "5", "10", "25", "custom"]),
+};
+const FILTER_RE = /^(nocard|noexpire):(on|off)$|^(free|access):(all|yes|no|api|app|both)$/;
+function boundedKey(type, body) {
+  const raw = String(body.key ?? body.value ?? "").trim().toLowerCase();
+  if (ALLOW[type]) return ALLOW[type].has(raw) ? raw : null;
+  if (type === "filter_use") return FILTER_RE.test(raw) ? raw : null;
+  if (type === "outbound_click") return normalizeHost(body.host ?? body.key);
+  if (type === "badge_fetch") return /^[a-z0-9][a-z0-9-]{0,80}$/.test(raw) ? raw : null;
+  if (type === "sponsor_card_view" || type === "sponsor_card_click") {
+    const id = Number(body.sponsor_id ?? raw.replace(/^sponsor:/, ""));
+    return Number.isInteger(id) && id > 0 ? "sponsor:" + id : null;
+  }
+  return null;
+}
+// Returns {type, key, events:[{type,key}]} or {error}. A pageview also
+// counts its coarse dimensions; every other event is a single counter.
 export function validateEvent(body) {
   if (!body || !EVENT_TYPES.has(body.type)) return { error: "unknown event type" };
-  if (body.type !== "search" && body.type !== "search_zero")
-    return { type: body.type, key: normalizePath(body.path) };
-  const q = normalizeQuery(body.query);
-  if (!q) return { error: "query required (normalized, max 60 chars, no PII)" };
-  return { type: body.type, key: q };
+  if (body.type === "search" || body.type === "search_zero") {
+    const q = normalizeQuery(body.query);
+    if (!q) return { error: "query required (normalized, max 60 chars, no PII)" };
+    return { type: body.type, key: q, events: [{ type: body.type, key: q }] };
+  }
+  if (body.type === "pageview") {
+    const key = normalizePath(body.path);
+    const events = [{ type: "pageview", key },
+      { type: "referrer", key: normalizeHost(body.referrer_host ?? body.referrer) },
+      { type: "language", key: normalizeLanguage(body.language) },
+      { type: "page_type", key: pageType(key) },
+      { type: "device", key: ALLOW.device.has(body.device) ? body.device : "unknown" }];
+    return { type: "pageview", key, events };
+  }
+  if (ALLOW[body.type] || ["filter_use", "outbound_click", "badge_fetch",
+      "sponsor_card_view", "sponsor_card_click"].includes(body.type)) {
+    const key = boundedKey(body.type, body);
+    if (!key) return { error: "key not allowed for " + body.type };
+    return { type: body.type, key, events: [{ type: body.type, key }] };
+  }
+  const key = normalizePath(body.path);
+  return { type: body.type, key, events: [{ type: body.type, key }] };
 }
 
 // ---- Badge SVG (shields-style, no external deps) ----
@@ -94,6 +172,9 @@ export const RPC_QUORUM = 2;
 export const SPONSOR_AMOUNT_MICRO = 29 * 1000000; // 29 USDT exactly
 export const SPONSOR_PERIOD_DAYS = 30;
 export const SPONSOR_RESERVE_MS = 48 * 3600e3; // slot held while paying
+export const SPONSOR_SLOTS = 3; // rotating founding slots, never exclusive
+export const SPONSOR_CLICK_GUARANTEE = 50; // clicks in first 30 days or next month free
+export const SPONSOR_PRICE_LOCK_MONTHS = 6;
 
 export function transferSignature(transfers) {
   return [...transfers]
@@ -165,7 +246,7 @@ export function sponsorPaymentCheck(transfers) {
 
 // Copy is accepted manually before registration; this only enforces the
 // published shape (name <= 40, tagline <= 90, one https link).
-export function validateSponsorCopy({ name, tagline, link } = {}) {
+export function validateSponsorCopy({ name, tagline, link, logo_url } = {}) {
   const f = filterName(name);
   if (!f.ok || !f.name) return { ok: false, error: f.error || "sponsor name required" };
   const t = String(tagline ?? "").normalize("NFKC").trim().replace(/\s+/g, " ");
@@ -175,7 +256,18 @@ export function validateSponsorCopy({ name, tagline, link } = {}) {
   try { url = new URL(String(link ?? "")); } catch { return { ok: false, error: "link must be a valid https URL" }; }
   if (url.protocol !== "https:" || url.username || url.password)
     return { ok: false, error: "link must be a valid https URL" };
-  return { ok: true, name: f.name, tagline: t, link: url.href };
+  let logo = null;
+  if (logo_url != null && String(logo_url).trim() !== "") {
+    const raw = String(logo_url).trim();
+    if (/^\/sponsors\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp|svg)$/i.test(raw)) logo = raw;
+    else {
+      try { const u = new URL(raw);
+        if (u.protocol !== "https:" || u.username || u.password) throw new Error("bad");
+        logo = u.href;
+      } catch { return { ok: false, error: "logo_url must be https or a same-origin /sponsors/ file" }; }
+    }
+  }
+  return { ok: true, name: f.name, tagline: t, link: url.href, logo_url: logo };
 }
 
 // Effective sponsor state at `now`: an unpaid reservation past its 48 h
@@ -184,11 +276,30 @@ export function sponsorEffectiveStatus(row, now) {
   if (!row) return null;
   if (row.status === "accepted" && row.reserved_until != null && now > row.reserved_until)
     return "reservation_expired";
+  if (row.status === "live" && row.extension_ends_at != null && now <= row.extension_ends_at)
+    return "live";
   if (row.status === "live" && row.ends_at != null && now > row.ends_at) return "ended";
   return row.status;
 }
 export function sponsorBlocksSlot(row, now) {
   return ["accepted", "paid", "live"].includes(sponsorEffectiveStatus(row, now));
+}
+export const sponsorOccupiesSlot = sponsorBlocksSlot;
+// Guarantee state from clicks counted in the FIRST paid period only.
+// Extension clicks never retroactively satisfy the guarantee.
+export function sponsorGuarantee(row, firstPeriodClicks, now) {
+  const target = row?.guarantee_target || SPONSOR_CLICK_GUARANTEE;
+  const clicks = Math.max(0, Number(firstPeriodClicks) || 0);
+  let status = "not_started";
+  if (row?.extension_granted_at) status = now <= row.extension_ends_at ? "extension_active" : "extension_completed";
+  else if (row?.starts_at != null && row?.ends_at && now > row.ends_at)
+    status = clicks >= target ? "met" : "extension_due";
+  else if (row?.starts_at != null) status = clicks >= target ? "met" : "in_progress";
+  return { target, clicks, remaining: Math.max(0, target - clicks), status,
+    extension_ends_at: row?.extension_ends_at ? new Date(row.extension_ends_at).toISOString() : null };
+}
+export function addMonthsMs(ms, months) {
+  const d = new Date(ms); d.setUTCMonth(d.getUTCMonth() + months); return d.getTime();
 }
 
 export function timingSafeEqualStr(a, b) {

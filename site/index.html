@@ -25,6 +25,7 @@
 </script>
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" href="data/services.json" as="fetch" crossorigin>
+<script defer src="analytics.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -60,6 +61,7 @@
 <nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/sponsor/">Sponsor</a> · <a class="support-link" href="#support">♥ Support</a></nav>
 </div>
 <main class="wrap" id="main" tabindex="-1">
+  <section class="sponsor-slot" data-sponsor-slot hidden aria-label="Sponsored"></section>
   <section id="changes" hidden>
     <h2>Recent changes</h2>
     <ul id="changes-list"></ul>
@@ -79,10 +81,10 @@
     <p id="empty" class="empty-state" hidden>No services match. Try a shorter search, or clear the filters above.</p>
   </section>
   <section id="support" class="support" aria-labelledby="support-title">
-    <h2 id="support-title">Support the radar</h2>
-    <p class="support-lede">FreeQuota is open source and free. If it saved you from a surprise bill or a dead free tier, you can chip in toward keeping the dataset verified and the daily change checks running.</p>
+    <h2 id="support-title">Donate to FreeQuota</h2>
+    <p class="support-lede">Donations are for anyone, in any amount, and donors can appear on the public donors wall below. FreeQuota is open source and free; if it saved you from a surprise bill or a dead free tier, you can chip in toward keeping the dataset verified and the daily change checks running.</p>
     <p class="support-goal">No live total or progress bar is shown here, so we won't claim a goal is partly funded — every contribution simply helps cover maintenance. Donations are voluntary and irreversible.</p>
-    <p class="support-note">Running a service? <a href="/sponsor/">Sponsor FreeQuota</a> — one exclusive, clearly labelled founding slot; payment never affects ranking.</p>
+    <p class="support-note">Running a business? Sponsorship is separate from donations: <a href="/sponsor/">sponsor FreeQuota</a> — 3 rotating, clearly labelled founding slots at 29 USDT for 30 days, with a 50-click guarantee; payment never affects ranking.</p>
     <ol class="support-steps">
       <li><strong>Pick an amount</strong> in USDT below.</li>
       <li><strong>Want your name on the donors wall?</strong> Add a public name and tap “Get my exact amount” — the decimals identify you, and the exact amount is valid for 24 hours. Anonymous? Skip this step.</li>
@@ -125,12 +127,8 @@
 </main>
 <footer class="wrap">
   <p>Dataset: <a href="data/services.json">services.json</a> (MIT) · Limits verified against official pages; always confirm before depending on a free tier in production.</p>
-  <p>Star services into <strong>Mi Stack</strong> (saved only in your browser) and tick <strong>Compare</strong> on up to 4 cards for a side-by-side view — both are shareable by link. Visit counts are aggregate only: no cookies, no personal data.</p>
+  <p>Star services into <strong>Mi Stack</strong> (saved only in your browser) and tick <strong>Compare</strong> on up to 4 cards for a side-by-side view — both are shareable by link. Analytics use a first-party random cookie only with your consent to count unique/returning visits; no fingerprinting or cross-site tracking. <a href="/privacy/">Privacy</a>.</p>
 </footer>
 <div id="compare-tray" class="compare-tray" hidden aria-label="Comparison tray"></div>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-  data-cf-beacon='{"token": "aa6c26a72302488187c3aa22e56b210f"}'></script>
-<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
