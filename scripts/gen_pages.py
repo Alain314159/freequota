@@ -28,6 +28,7 @@ SITE = ROOT / "site"
 # TODO(domain): buy freequota.dev and point BASE/canonical/sitemap there; pages.dev stays until then.
 BASE = "https://freequota.pages.dev"
 GITHUB = "https://github.com/Alain314159/freequota"
+WORKER = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev"
 # Donation address: must match site/index.html exactly (checked below).
 DONATION_ADDRESS = "0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372"
 
@@ -539,7 +540,21 @@ for s in services:
         f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} free tier '
         f'verified {esc(s.get("verified_at"))}]'
         f'(https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg)]'
-        f'({BASE}/services/{esc(s["id"])}/)</code></p></section>'
+        f'({BASE}/services/{esc(s["id"])}/)</code></p>'
+        f'<form data-follow-form data-service="{esc(s["id"])}">'
+        f'<p><strong>Follow {esc(s["name"])}</strong> — get an alert only '
+        "when a <em>verified</em> free-tier change is published (before/"
+        "after when stated, official source, date). No newsletter, no "
+        "spam; one-click unsubscribe in every alert.</p>"
+        '<label>Channel <select name="channel">'
+        '<option value="email">Email</option>'
+        '<option value="webhook">Webhook (https)</option></select></label> '
+        '<label>Address <input name="target" required '
+        'placeholder="you@example.com or https://…"></label> '
+        '<label><input type="checkbox" name="consent" required> '
+        "I consent to alerts for this service only</label> "
+        '<button type="submit">Follow</button> '
+        '<span data-follow-status role="status"></span></form></section>'
     )
     body = (
         breadcrumb(s)
@@ -1527,6 +1542,64 @@ no refund for the elapsed period.</li>
 <li>An accepted sponsorship is reserved for 48 hours while payment is
 sent; after that the slot is released.</li>
 </ul>
+<h2>Open inventory (live)</h2>
+<p>Every slot, its state and its dates are public — the same registry
+that renders the card. No hidden inventory, no invented scarcity.</p>
+<div data-sponsor-inventory><p>Loading live inventory…</p></div>
+<h2>Exact slot preview</h2>
+<p>This is the card exactly as visitors see it (example copy, labelled
+Sponsored, outside every service list, on the homepages and the six
+category pages):</p>
+<section class="sponsor-slot" aria-label="Sponsored example">
+<p class="sponsor-label">Sponsored</p>
+<a class="sponsor-card" href="/sponsor/" rel="sponsored nofollow noopener"><strong>Your product (example)</strong><span>One factual tagline, up to 90 characters, checked on your official page.</span></a>
+<p class="sponsor-note">Payment never affects ranking. <a href="/sponsor/">Become a sponsor</a></p>
+</section>
+<h2>Media kit (dated {latest_verified})</h2>
+<ul>
+<li><strong>What it is:</strong> verified directory of {len(services)}
+AI/developer services, {free_count} with a real free tier, each record
+dated and sourced; open dataset (MIT) with DOI, JSON API and MCP for
+agents, EN + ES.</li>
+<li><strong>Audience, honestly:</strong> traffic is still small and
+growing; we do not publish invented reach numbers. Live aggregate
+counters are public in the
+<a href="{WORKER}/api/stats">stats API</a> and the
+<a href="/statistics/">statistics page</a> — check them before paying.</li>
+<li><strong>Surfaces:</strong> one rotating labelled card on the EN/ES
+homepages and the six /best/ category pages, logo+link here and in the
+GitHub README, archive entry, changes-feed mention, end-of-period
+aggregate report.</li>
+<li><strong>Measurement:</strong> first-party aggregate views/clicks,
+clicks deduplicated per visitor per UTC day; no personal data, ever.</li>
+</ul>
+<h2>Price ladder (written triggers)</h2>
+<ul>
+<li><strong>Founding — 29 USDT / 30 days:</strong> the first 3 sponsors,
+price locked for 6 months of consecutive renewals, 50-click guarantee.</li>
+<li><strong>Regular — 49 USDT / 30 days:</strong> starts when the 3
+founding slots have been taken <em>or</em> the site passes 5,000
+pageviews in a calendar month, whichever comes first. Founding sponsors
+keep their locked price; the trigger and date are announced on this
+page before anyone is charged the new price.</li>
+<li>No other paid placement exists. If a new tier is ever added, it is
+written here first, with its trigger, before it is sold.</li>
+</ul>
+<h2>What we never sell</h2>
+<ul>
+<li>Ranking, position, score or “#1” anything — in lists, search,
+alternatives, compare or the API/MCP.</li>
+<li>Inclusion, exclusion, or faster/slower verification of any service;
+basic data updates are never charged to the listed company.</li>
+<li>Preview, delay or veto over a verified change — a sponsor's own
+free-tier cut is published at the same speed as anyone's.</li>
+<li>Link value: every sponsor link is
+<code>rel="sponsored nofollow noopener"</code>; no dofollow, no badge
+pressure, no queue-jumping by badge.</li>
+<li>“Verified” badges without verification, reviews, votes that decide
+publication, reader data, or undisclosed advertising. Trials are never
+labelled as free tiers, paid or not.</li>
+</ul>
 <h2>How to sponsor</h2>
 <ol>
 <li>Open an issue on <a href="{GITHUB}/issues/new?title=Sponsorship">GitHub</a> with the name, tagline,
@@ -1623,6 +1696,65 @@ corrige en 48 horas desde el aviso, no hay reembolso del periodo
 transcurrido.</li>
 <li>Un patrocinio aceptado se reserva 48 horas mientras se envía el pago.</li>
 </ul>
+<h2>Inventario abierto (en vivo)</h2>
+<p>Cada espacio, su estado y sus fechas son públicos: el mismo registro
+que pinta la tarjeta. Sin inventario oculto ni escasez inventada.</p>
+<div data-sponsor-inventory><p>Cargando inventario en vivo…</p></div>
+<h2>Vista previa exacta del espacio</h2>
+<p>Así ve el visitante la tarjeta (texto de ejemplo, etiquetada
+Patrocinado, fuera de toda lista de servicios, en las portadas y las
+seis páginas de categoría):</p>
+<section class="sponsor-slot" aria-label="Ejemplo patrocinado">
+<p class="sponsor-label">Patrocinado</p>
+<a class="sponsor-card" href="/es/sponsor/" rel="sponsored nofollow noopener"><strong>Tu producto (ejemplo)</strong><span>Una frase factual, hasta 90 caracteres, comprobada en tu página oficial.</span></a>
+<p class="sponsor-note">El pago nunca afecta la clasificación. <a href="/es/sponsor/">Patrocinar</a></p>
+</section>
+<h2>Media kit (fechado {latest_verified})</h2>
+<ul>
+<li><strong>Qué es:</strong> directorio verificado de {len(services)}
+servicios de IA/desarrollo, {free_count} con nivel gratuito real, cada
+dato con fecha y fuente; datos abiertos (MIT) con DOI, API JSON y MCP
+para agentes, EN + ES.</li>
+<li><strong>Audiencia, con honestidad:</strong> el tráfico aún es
+pequeño y crece; no publicamos alcance inventado. Los contadores
+agregados en vivo son públicos en la
+<a href="{WORKER}/api/stats">API de estadísticas</a> y la
+<a href="/statistics/">página de estadísticas</a>: míralos antes de pagar.</li>
+<li><strong>Superficies:</strong> una tarjeta etiquetada en rotación en
+las portadas EN/ES y las seis páginas /best/, logo+enlace aquí y en el
+README de GitHub, archivo permanente, mención en cambios e informe
+agregado al final del periodo.</li>
+<li><strong>Medición:</strong> vistas/clics agregados propios, clics
+deduplicados por visitante y día UTC; nunca datos personales.</li>
+</ul>
+<h2>Escalera de precios (disparadores escritos)</h2>
+<ul>
+<li><strong>Fundador — 29 USDT / 30 días:</strong> los 3 primeros
+patrocinadores, precio bloqueado 6 meses de renovaciones seguidas,
+garantía de 50 clics.</li>
+<li><strong>Regular — 49 USDT / 30 días:</strong> empieza cuando los 3
+espacios fundadores se hayan ocupado <em>o</em> la web supere 5.000
+visitas en un mes natural, lo primero que ocurra. Los fundadores
+mantienen su precio bloqueado; el disparador y la fecha se anuncian en
+esta página antes de cobrar el precio nuevo a nadie.</li>
+<li>No existe otra colocación de pago. Si algún día se añade un nivel,
+se escribe aquí primero, con su disparador, antes de venderse.</li>
+</ul>
+<h2>Qué nunca vendemos</h2>
+<ul>
+<li>Clasificación, posición, puntuación ni ningún «n.º 1»: en listas,
+buscador, alternativas, comparador o la API/MCP.</li>
+<li>Inclusión, exclusión, ni verificación más rápida o lenta de ningún
+servicio; actualizar datos básicos nunca se cobra a la empresa listada.</li>
+<li>Vista previa, retraso o veto sobre un cambio verificado: el recorte
+del propio patrocinador se publica a la misma velocidad que el de cualquiera.</li>
+<li>Valor de enlace: todo enlace de patrocinador es
+<code>rel="sponsored nofollow noopener"</code>; sin dofollow, sin
+presión de insignia, sin saltar colas con insignia.</li>
+<li>Insignias «verificado» sin verificar, reseñas, votos que decidan
+publicación, datos de lectores ni publicidad sin etiquetar. Las pruebas
+nunca se etiquetan como nivel gratuito, se pague o no.</li>
+</ul>
 <h2>Cómo patrocinar</h2>
 <ol>
 <li>Abre un issue en <a href="{GITHUB}/issues/new?title=Sponsorship">GitHub</a> con nombre, frase,
@@ -1686,6 +1818,13 @@ after 40 days. The consent choice cookie (<code>fq_consent</code>) lasts
 receive only aggregate views/clicks/pageviews for their own card.</li>
 <li>No accounts, names or emails are collected by analytics. Donor names
 are separate: only what a donor chooses to publish on the donors wall.</li>
+<li><strong>Follow alerts are separate and consent-only:</strong> if you
+follow a service, your email or webhook address is stored only to send
+verified-change alerts for that service, only after double opt-in
+(confirmation link or webhook verification ping). Every alert has a
+one-click unsubscribe that deletes the address immediately. It is never
+used for marketing, never sold or shared, and pending unconfirmed
+follows send nothing.</li>
 </ul>
 <p>Questions or corrections: open an issue on
 <a href="https://github.com/Alain314159/freequota">GitHub</a>.</p>"""
@@ -1738,6 +1877,13 @@ publicitarios.</li>
 patrocinadores reciben solo vistas/clics/visitas agregados de su tarjeta.</li>
 <li>La analítica no recoge cuentas, nombres ni correos. Los nombres de
 donantes son aparte: solo lo que cada donante elige publicar en el muro.</li>
+<li><strong>Las alertas de seguimiento son aparte y solo con
+consentimiento:</strong> si sigues un servicio, tu correo o webhook se
+guarda solo para enviar alertas de cambios verificados de ese servicio,
+solo tras doble confirmación (enlace de confirmación o ping de
+verificación al webhook). Cada alerta lleva baja de un clic que borra
+la dirección al instante. Nunca se usa para marketing, nunca se vende
+ni se comparte, y un seguimiento sin confirmar no envía nada.</li>
 </ul>
 <p>Dudas o correcciones: abre un issue en
 <a href="https://github.com/Alain314159/freequota">GitHub</a>.</p>"""

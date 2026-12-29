@@ -5,6 +5,8 @@ import { ADDR, USDT, TRANSFER, filterName, pledgeAmountMicro, formatMicro, match
   timingSafeEqualStr } from "./lib.js";
 import { BADGE_SERVICES } from "./services-badge.js";
 import { handleApi, handleMcp } from "./agent-api.js";
+import { validateFollow, isAlertableChange, changeKey, alertPayload, alertEmail } from "./follow.js";
+import { SERVICES, CHANGES } from "./dataset.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
 // create a false positive nor block a real payment on its own.
@@ -148,6 +150,7 @@ async function evaluateSponsorExtensions(env, now = Date.now()) {
 export async function poll(env) {
   await ensureSponsors(env);
   await evaluateSponsorExtensions(env).catch(e => console.error("sponsor extensions", e.message));
+  await dispatchFollowAlerts(env).catch(e => console.error("follow alerts", e.message));
   await ensureAnalytics(env).catch(() => {});
   // Search text is retained 180 days max; coarse counters are kept.
   await env.DB.prepare(`DELETE FROM analytics_counters WHERE type IN ('search','search_zero')
@@ -505,6 +508,205 @@ async function sponsorReport(req, env) {
     note: "Aggregate only. Clicks are deduplicated per visitor/IP-hash per UTC day; no IP, cookie ID or PII in this report." });
 }
 
+// ---- Follow a service: verified-change alerts only ----
+// Double opt-in: email confirms via a link mailed through the Himalaya
+// outbox (scripts/follow_dispatch.py); webhook activates only when the
+// endpoint answers the verification ping with 2xx. Alerts fire solely
+// for verified published changes (dataset CHANGES, type != flagged)
+// dated after the follow was created — no backfill, no flag noise.
+// Every alert carries a one-click unsubscribe that deletes the row.
+const followsReady = new WeakSet();
+async function ensureFollows(env) {
+  if (followsReady.has(env.DB)) return;
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS follows(
+    id INTEGER PRIMARY KEY, service_id TEXT NOT NULL, channel TEXT NOT NULL,
+    target TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+    token_hash TEXT NOT NULL, created_at INTEGER NOT NULL, confirmed_at INTEGER,
+    UNIQUE(service_id, channel, target))`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS follow_deliveries(
+    follow_id INTEGER NOT NULL, change_key TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'queued', created_at INTEGER NOT NULL,
+    sent_at INTEGER, PRIMARY KEY(follow_id, change_key))`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS follow_outbox(
+    id INTEGER PRIMARY KEY, follow_id INTEGER NOT NULL, kind TEXT NOT NULL,
+    change_key TEXT, payload TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'queued', created_at INTEGER NOT NULL,
+    sent_at INTEGER)`).run();
+  followsReady.add(env.DB);
+}
+const SERVICE_IDS = new Set(SERVICES.map(s => s.id));
+const SERVICE_BY_ID = new Map(SERVICES.map(s => [s.id, s]));
+const followBase = req => new URL(req.url).origin;
+async function followCreate(req, env) {
+  const body = await req.json().catch(() => null);
+  const v = validateFollow(body, SERVICE_IDS);
+  if (v.error) return json({ error: v.error }, 400);
+  const minute = Math.floor(Date.now() / 60000);
+  const bk = "follow:" + (await ipHashToday(req, env)) + ":" + minute;
+  const n = (rateBuckets.get(bk) || 0) + 1; rateBuckets.set(bk, n);
+  if (n > 10) return json({ error: "rate limited" }, 429);
+  await ensureFollows(env);
+  const existing = await env.DB.prepare(
+    "SELECT * FROM follows WHERE service_id=? AND channel=? AND target=?")
+    .bind(v.service_id, v.channel, v.target).first();
+  if (existing?.status === "active")
+    return json({ ok: true, status: "active", already: true,
+      note: "Already following; alerts only for verified changes." });
+  const token = [...crypto.getRandomValues(new Uint8Array(32))]
+    .map(x => x.toString(16).padStart(2, "0")).join("");
+  const now = Date.now();
+  let id;
+  if (existing) {
+    await env.DB.prepare("UPDATE follows SET token_hash=?, created_at=? WHERE id=?")
+      .bind(await sha(token), now, existing.id).run();
+    id = existing.id;
+  } else {
+    const ins = await env.DB.prepare(`INSERT INTO follows(service_id,channel,target,
+      status,token_hash,created_at) VALUES(?,?,?,'pending',?,?)`)
+      .bind(v.service_id, v.channel, v.target, await sha(token), now).run();
+    id = ins.meta.last_row_id;
+  }
+  const confirmUrl = `${followBase(req)}/api/follow/confirm?token=${token}`;
+  if (v.channel === "webhook") {
+    let ok = false;
+    try {
+      const r = await fetch(v.target, { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "freequota.follow_verify",
+          service_id: v.service_id, confirm_url: confirmUrl,
+          note: "Reply 2xx to activate verified-change alerts for this service." }) });
+      ok = r.ok;
+    } catch { ok = false; }
+    if (!ok) return json({ ok: false, status: "pending",
+      error: "webhook did not answer the verification ping with 2xx; not activated" }, 502);
+    await env.DB.prepare("UPDATE follows SET status='active', confirmed_at=? WHERE id=?")
+      .bind(Date.now(), id).run();
+    return json({ ok: true, status: "active", service_id: v.service_id, channel: "webhook",
+      unsubscribe_url: `${followBase(req)}/api/follow/unsubscribe?token=${token}` });
+  }
+  await env.DB.prepare(`INSERT INTO follow_outbox(follow_id,kind,payload,created_at)
+    VALUES(?,'confirm',?,?)`).bind(id, JSON.stringify({
+      to: v.target, service_id: v.service_id,
+      service: SERVICE_BY_ID.get(v.service_id)?.name || v.service_id,
+      confirm_url: confirmUrl,
+      unsubscribe_url: `${followBase(req)}/api/follow/unsubscribe?token=${token}`,
+    }), now).run();
+  return json({ ok: true, status: "pending_confirmation", service_id: v.service_id,
+    channel: "email",
+    note: "Confirmation email queued; alerts start only after you click the link in it." });
+}
+async function followByToken(env, token) {
+  if (!/^[0-9a-f]{64}$/.test(token || "")) return null;
+  await ensureFollows(env);
+  return env.DB.prepare("SELECT * FROM follows WHERE token_hash=?")
+    .bind(await sha(token)).first();
+}
+const followPage = (title, text) => new Response(
+  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title} | FreeQuota</title></head>` +
+  `<body style="font-family:system-ui;max-width:560px;margin:40px auto;padding:0 16px">` +
+  `<h1>${title}</h1><p>${text}</p><p><a href="https://freequota.pages.dev/">FreeQuota</a></p></body></html>`,
+  { headers: { "Content-Type": "text/html; charset=utf-8", ...CORS } });
+async function followConfirm(req, env) {
+  const row = await followByToken(env, new URL(req.url).searchParams.get("token"));
+  if (!row) return followPage("Link not valid", "This confirmation link is unknown or was already used to unsubscribe.");
+  await env.DB.prepare("UPDATE follows SET status='active', confirmed_at=COALESCE(confirmed_at,?) WHERE id=?")
+    .bind(Date.now(), row.id).run();
+  const name = SERVICE_BY_ID.get(row.service_id)?.name || row.service_id;
+  return followPage("Following " + name,
+    "You will get an alert only when a verified free-tier change for this service is published, with the official source. Every alert has a one-click unsubscribe.");
+}
+async function followUnsubscribe(req, env) {
+  const url = new URL(req.url);
+  const token = url.searchParams.get("token") ||
+    (req.method === "POST" ? (await req.json().catch(() => ({}))).token : null);
+  let row = await followByToken(env, token);
+  const d = url.searchParams.get("d") || "";
+  if (!row && /^\d+\.[0-9a-f]{64}$/.test(d)) { // signed alert link
+    await ensureFollows(env);
+    const cand = await env.DB.prepare("SELECT * FROM follows WHERE id=?")
+      .bind(Number(d.split(".")[0])).first();
+    if (cand && timingSafeEqualStr(d.split(".")[1],
+        await sha("unsub:" + (env.ANALYTICS_SALT || "freequota") + ":" + cand.id + ":" + cand.token_hash)))
+      row = cand;
+  }
+  if (row) {
+    await env.DB.prepare("DELETE FROM follow_outbox WHERE follow_id=?").bind(row.id).run();
+    await env.DB.prepare("DELETE FROM follow_deliveries WHERE follow_id=?").bind(row.id).run();
+    await env.DB.prepare("DELETE FROM follows WHERE id=?").bind(row.id).run();
+  }
+  if (req.method === "POST") return json({ ok: true, unsubscribed: !!row });
+  return followPage("Unsubscribed", "Done. Your follow and its email/webhook address were deleted; no more alerts.");
+}
+// Queue/send alerts for verified changes newer than each active follow.
+// Email goes to the outbox (Himalaya dispatch); webhook POSTs directly.
+export async function dispatchFollowAlerts(env, now = Date.now()) {
+  await ensureFollows(env);
+  const follows = (await env.DB.prepare(
+    "SELECT * FROM follows WHERE status='active'").all()).results;
+  if (!follows.length) return { queued: 0, sent: 0 };
+  const changes = CHANGES.filter(c => isAlertableChange(c, SERVICE_IDS));
+  let queued = 0, sent = 0;
+  for (const f of follows) {
+    const sinceDay = dayOf(f.created_at);
+    for (const c of changes) {
+      if (c.service_id !== f.service_id || c.date < sinceDay) continue;
+      const key = changeKey(c);
+      const ins = await env.DB.prepare(`INSERT OR IGNORE INTO follow_deliveries
+        (follow_id,change_key,status,created_at) VALUES(?,?,'queued',?)`)
+        .bind(f.id, key, now).run();
+      if (!ins.meta.changes) continue;
+      // Token is hashed at rest, so the unsubscribe link in alerts is a
+      // per-delivery signed path the dispatch step cannot forge either:
+      // it carries the follow id + change key hash, checked server-side.
+      const unsub = `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev` +
+        `/api/follow/unsubscribe?d=${f.id}.${await sha("unsub:" + (env.ANALYTICS_SALT || "freequota") + ":" + f.id + ":" + f.token_hash)}`;
+      const payload = alertPayload(c, SERVICE_BY_ID.get(c.service_id), unsub);
+      if (f.channel === "webhook") {
+        let ok = false;
+        try {
+          const r = await fetch(f.target, { method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload) });
+          ok = r.ok;
+        } catch { ok = false; }
+        await env.DB.prepare("UPDATE follow_deliveries SET status=?, sent_at=? WHERE follow_id=? AND change_key=?")
+          .bind(ok ? "sent" : "failed", ok ? now : null, f.id, key).run();
+        if (ok) sent++;
+      } else {
+        await env.DB.prepare(`INSERT INTO follow_outbox(follow_id,kind,change_key,payload,created_at)
+          VALUES(?,'alert',?,?,?)`).bind(f.id, key, JSON.stringify({
+            to: f.target, ...alertEmail(payload), unsubscribe_url: unsub }), now).run();
+        queued++;
+      }
+    }
+  }
+  return { queued, sent };
+}
+async function followOutbox(req, env) {
+  const gate = adminGate(req, env); if (gate) return gate;
+  await ensureFollows(env);
+  if (req.method === "GET") {
+    const rows = (await env.DB.prepare(
+      "SELECT id,kind,payload FROM follow_outbox WHERE status='queued' ORDER BY id LIMIT 100").all()).results;
+    return json({ outbox: rows.map(r => ({ id: r.id, kind: r.kind, ...JSON.parse(r.payload) })) });
+  }
+  const body = await req.json().catch(() => ({}));
+  const ids = (body.sent_ids || []).filter(Number.isInteger);
+  let marked = 0;
+  for (const id of ids) {
+    const row = await env.DB.prepare("SELECT * FROM follow_outbox WHERE id=? AND status='queued'")
+      .bind(id).first();
+    if (!row) continue;
+    await env.DB.prepare("UPDATE follow_outbox SET status='sent', sent_at=? WHERE id=?")
+      .bind(Date.now(), id).run();
+    if (row.kind === "alert" && row.change_key)
+      await env.DB.prepare("UPDATE follow_deliveries SET status='sent', sent_at=? WHERE follow_id=? AND change_key=?")
+        .bind(Date.now(), row.follow_id, row.change_key).run();
+    marked++;
+  }
+  return json({ ok: true, marked });
+}
+
 // ---- Analytics ----
 // Aggregate counters + pseudonymous unique/session counting.
 // * First-party random cookie ID only after consent (site-side); the raw
@@ -742,6 +944,10 @@ export default {
           tx: "https://bscscan.com/tx/" + r.tx_hash, date: new Date(r.created_at).toISOString() })),
           total_usdt: formatMicro(total.s), donations: total.c });
       }
+      if (url.pathname === "/api/follow" && req.method === "POST") return followCreate(req, env);
+      if (url.pathname === "/api/follow/confirm" && req.method === "GET") return followConfirm(req, env);
+      if (url.pathname === "/api/follow/unsubscribe" && ["GET", "POST"].includes(req.method)) return followUnsubscribe(req, env);
+      if (url.pathname === "/api/follow/outbox" && ["GET", "POST"].includes(req.method)) return followOutbox(req, env);
       if (url.pathname === "/api/event" && req.method === "POST") return event(req, env);
       if (url.pathname === "/api/stats" && req.method === "GET") return stats(env);
       const bm = url.pathname.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);

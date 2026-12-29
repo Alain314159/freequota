@@ -147,6 +147,22 @@
           '" rel="sponsored nofollow noopener">' + esc(s.name) + "</a>" + period + "</li>";
       }).join("") + "</ul>";
     });
+    document.querySelectorAll("[data-sponsor-inventory]").forEach(function (box) {
+      if (!data) return;
+      var rows = "";
+      for (var i = 0; i < data.slots_total; i++) {
+        var live = (data.currents || [])[i];
+        rows += "<tr><td>" + (ES ? "Espacio " : "Slot ") + (i + 1) + "</td><td>" +
+          (live ? (ES ? "En vivo: " : "Live: ") + esc(live.name) +
+            " (" + esc((live.starts_at || "").slice(0, 10)) + " – " +
+            esc((live.extension_ends_at || live.ends_at || "").slice(0, 10)) + ")"
+            : i < data.slots_used ? (ES ? "Reservado" : "Reserved")
+            : (ES ? "Abierto" : "Open")) + "</td></tr>";
+      }
+      box.innerHTML = "<table><thead><tr><th>" + (ES ? "Inventario" : "Inventory") +
+        "</th><th>" + (ES ? "Estado (en vivo)" : "Status (live)") +
+        "</th></tr></thead><tbody>" + rows + "</tbody></table>";
+    });
     var status = document.querySelector("[data-sponsor-status]");
     if (status && data) {
       status.textContent = ES
@@ -156,7 +172,7 @@
     sponsorView();
   }
   function loadSponsors() {
-    if (!document.querySelector("[data-sponsor-slot],[data-sponsor-archive],[data-sponsor-status]")) return;
+    if (!document.querySelector("[data-sponsor-slot],[data-sponsor-archive],[data-sponsor-status],[data-sponsor-inventory]")) return;
     fetch(WORKER + "/api/sponsor/status").then(function (r) { return r.json(); })
       .then(renderSponsors).catch(function () { send("error", { key: "sponsor_load" }); });
   }
@@ -196,6 +212,35 @@
     }
   });
   window.addEventListener("error", function () { send("error", { key: "js_error" }); });
+
+  // Follow a service: verified-change alerts (email double opt-in or
+  // webhook). Consent checkbox is required; nothing is sent without it.
+  document.addEventListener("submit", function (e) {
+    var form = e.target.closest ? e.target.closest("[data-follow-form]") : null;
+    if (!form) return;
+    e.preventDefault();
+    var out = form.querySelector("[data-follow-status]");
+    var channel = form.querySelector("[name=channel]").value;
+    var target = form.querySelector("[name=target]").value.trim();
+    var consent = form.querySelector("[name=consent]").checked;
+    if (!consent) { out.textContent = ES ? "Marca el consentimiento primero." : "Tick the consent box first."; return; }
+    out.textContent = ES ? "Enviando…" : "Sending…";
+    fetch(WORKER + "/api/follow", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ service_id: form.dataset.service, channel: channel,
+        target: target, consent: true }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) { out.textContent = res.d.error || "Error"; return; }
+        send("feature_use", { key: "follow_" + channel });
+        out.textContent = res.d.status === "active"
+          ? (ES ? "Activo: alerta solo si cambia de forma verificada. Baja en cada aviso."
+                : "Active: alert only on a verified change. Unsubscribe in every alert.")
+          : (ES ? "Revisa tu correo y confirma: sin ese clic no empieza nada."
+                : "Check your email and confirm: nothing starts without that click.");
+        form.reset();
+      }).catch(function () { out.textContent = ES ? "Error de red, inténtalo otra vez." : "Network error, try again."; });
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { banner(); pageview(); loadSponsors(); });
