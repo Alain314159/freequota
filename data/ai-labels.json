@@ -1,17 +1,19 @@
 {
-  "generated_at": "2026-12-29T15:04:53.408377+00:00",
+  "generated_at": "2026-12-29T21:46:02.643741+00:00",
   "model": "gemini-2.5-flash",
-  "shadow_mode": false,
-  "status": "partial-failure",
+  "shadow_mode": true,
+  "status": "ok",
   "note": "Probable-noise with a complete exact diff (or truncated with no omitted signal) is dismissed and logged; real/uncertain/legacy flags stay queued. Never edits services data.",
   "labels": [
     {
       "service_id": "apify",
       "new_hash": "cacc864bc25cb5c576925f579045bbf34c69cba17f537e7998286be6425ebb94",
+      "priority": 66,
       "ai_label": "probable-real",
       "reason": "Added pricing tiers ($23/mo, $199/mo, $999/mo) and changed limits.",
-      "priority": 66,
-      "discarded": false
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "daytona",
@@ -20,15 +22,18 @@
       "ai_label": "probable-real",
       "reason": "Compute pricing, free credits, and tier limits changed.",
       "cached": true,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "creatify",
       "new_hash": "09b06236907e8b252af2aa7a007d63fd02bd11494b19443cfddaf4f344b80b4f",
+      "priority": 65,
       "ai_label": "probable-real",
       "reason": "API pricing updated, $25 minimum top-up added, ad accounts changed.",
-      "priority": 65,
-      "discarded": false
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "krisp",
@@ -37,15 +42,18 @@
       "ai_label": "probable-real",
       "reason": "Plan prices, feature inclusions, and API rates changed.",
       "cached": true,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "customgpt",
       "new_hash": "c8c4b084f8c433f7644ee410bf223f46715e8ccd5a03b6974fed12d45b37b383",
+      "priority": 50,
       "ai_label": "probable-real",
       "reason": "Replaced free trial with free plan ($0, 2 agents, 500 queries).",
-      "priority": 50,
-      "discarded": false
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "fish-audio",
@@ -54,55 +62,193 @@
       "ai_label": "probable-real",
       "reason": "Promotional discounts and billed yearly prices changed.",
       "cached": true,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "riverside",
       "new_hash": "1c5cf9545ae6389fbaffad5d28a7e0a72a4e7419775b8f84bfda5571d8b63d9d",
+      "priority": 44,
       "ai_label": "probable-real",
       "reason": "Yearly discount changed and plan prices updated.",
-      "priority": 44,
-      "discarded": false
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "avoma",
       "new_hash": "f0c7077bb39238797a4b21c643522c3b397bebd4a30bad5073c01d7887ad0d76",
+      "priority": 42,
       "ai_label": "probable-real",
       "reason": "Seat prices changed ($19 to $29) and free trial references updated.",
-      "priority": 42,
-      "discarded": false
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "muse",
+      "new_hash": "155ccdd140a519b731bb534760a976d55526de7adca4a6c35d4609de4da0087f",
+      "ai_label": "probable-real",
+      "reason": "Added Muse subscription plans, tokens, and pricing ($20/mo and $100/mo).",
+      "priority": 40,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "opencode",
       "new_hash": "0bb9ed4e1c6cbdc904aa4feaff3d8edf98365c8068efff437cdb9ed5624fd43f",
+      "priority": 40,
       "ai_label": "probable-real",
       "reason": "Added new model inference pricing rates.",
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "together-ai",
+      "new_hash": "619963cb029b2b75388e2c6aaa83e8883149ce799b8f8827328285fb5ca15ad2",
+      "ai_label": "probable-real",
+      "reason": "New accounts no longer receive free credits.",
       "priority": 40,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "deepinfra",
-      "new_hash": "6c6548a50b8a5c02b114b3a6fcd4bcc43245731b817886dd4527956fbbed5030",
+      "new_hash": "0e4c2e04d7ea3a1a8b5155b8b97507714731616d3ab7378f5a8a676c94f52e64",
       "ai_label": "probable-real",
-      "reason": "Added cached pricing and discounted model rates.",
+      "reason": "Changed cached prices and discounted specific model endpoints.",
       "priority": 36,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "hostinger-ai-builder",
       "new_hash": "ead8379dbc9d96b4222fe096fb933e70233f7a2ab462d288f61e0ec9448ba102",
+      "priority": 36,
       "ai_label": "probable-real",
       "reason": "Plan prices and promotional discounts changed.",
-      "priority": 36,
-      "discarded": false
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "reface",
       "new_hash": "15a2e2345f2290af2d607297d7b9b4980fc5794bece0ef27ea772fe94b976615",
+      "priority": 36,
       "ai_label": "probable-real",
       "reason": "Pro plan monthly price increased from $17.49 to $19.99.",
+      "cached": true,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "runware",
+      "new_hash": "3746012fb47a9bea708a5723caaef6f73ba52acf059a5a155dc1495aa938e954",
+      "ai_label": "probable-real",
+      "reason": "Added and updated pricing for image generation and token inputs.",
       "priority": 36,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "sambanova-cloud",
+      "new_hash": "685286a150f7b63208cf9dacf0d13f4f9769ebc46acb768a97db294f2d3a6c0f",
+      "ai_label": "probable-real",
+      "reason": "Free tier removed and replaced by mandatory payment method requirement.",
+      "priority": 34,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "coderabbit",
+      "new_hash": "6c4c3e639eb8b37d9b9ef754a74ae19b0ad96469f07a37de46d5d3cb26f98fc9",
+      "ai_label": "probable-real",
+      "reason": "Added 50 carrot credits ($50) free each month for individual developers.",
+      "priority": 28,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "krea-ai",
+      "new_hash": "d543c72c179f593612d194c7c25b23c1ba103a54e74701fb4fadc7fbabbd252a",
+      "ai_label": "probable-real",
+      "reason": "Added credit card requirements, limits, seat counts, and plan features.",
+      "priority": 28,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "erase-bg",
+      "new_hash": "b6a8342ee615fe4a981b989a16e52ac17d749762e5fbc6e0798c02300a7430a2",
+      "ai_label": "probable-real",
+      "reason": "Pricing numbers increased across all listed plans.",
+      "priority": 24,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "venice-ai",
+      "new_hash": "e2ad7f3359861ebcf0a5529c193ea9571d691498b57aff8ae60aade12f42da88",
+      "ai_label": "probable-real",
+      "reason": "Added reasonable-use limits and credit disclaimers to pro text and image limits.",
+      "priority": 16,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "adcreative-ai",
+      "new_hash": "6a558efad1a322fb2b4df21b354261951be864212f78a6bf63139707fe5fa7e7",
+      "ai_label": "probable-real",
+      "reason": "Subscription prices per week/month increased and promotional free months removed.",
+      "priority": 12,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "google-stitch",
+      "new_hash": "d833df75a8ee78e861d841c7917f7b548ffd2c41d606fb174e29913cd8099e44",
+      "ai_label": "probable-real",
+      "reason": "Chat text indicates free tier/credit limits lack a paid plan.",
+      "priority": 12,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "mailerlite",
+      "new_hash": "aaa42552834bfd15438399c93a6b4fc85261ef9a0ce4e9455db08da96b046823",
+      "ai_label": "probable-real",
+      "reason": "Plan features, automation limits, and landing page counts changed.",
+      "priority": 12,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "openrouter-free",
+      "new_hash": "39d0c1fd20ed22ae023155525d2cf1c23f49a820d2875f9ecbffde65d246335f",
+      "ai_label": "probable-real",
+      "reason": "Free model token usage statistics and free tier end dates added.",
+      "priority": 12,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "picsart",
+      "new_hash": "3397c5924e556b308002d3ec25bf5e7403cf30a6dcc910ebfdce2247d2da0127",
+      "ai_label": "probable-real",
+      "reason": "Discount percentages and video generation limits changed.",
+      "priority": 12,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "presentations-ai",
+      "new_hash": "28562542cdcdc0dce63c07fe9df152ba7921f544ff50fcf93d8058fc154447e9",
+      "ai_label": "probable-real",
+      "reason": "Annual credit allowances and slide counts increased for plans.",
+      "priority": 12,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "ramp",
@@ -111,7 +257,8 @@
       "ai_label": "probable-real",
       "reason": "Yield percentage changed from 4.86% to 4.88%.",
       "cached": true,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "scrapingbee",
@@ -120,7 +267,26 @@
       "ai_label": "probable-real",
       "reason": "API credits quota changed from 250,000 to 300,000.",
       "cached": true,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "squarespace-ai",
+      "new_hash": "b8cf54395efcb5d3004dabd911f2ffd60a4f7056136bc0368591f59cfff6b7b4",
+      "ai_label": "probable-real",
+      "reason": "Added monthly pricing option for the plus plan.",
+      "priority": 8,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "rezi",
+      "new_hash": "fbe61efd2fbc824fa95ce71c789bdf91a8bb7260cccce5c2b6f5d2afdbb10386",
+      "ai_label": "probable-real",
+      "reason": "Added free tier mentions and modified download limits per resume.",
+      "priority": 4,
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "e2b",
@@ -129,279 +295,326 @@
       "ai_label": "uncertain",
       "reason": "Diff is heavily truncated with no clear pricing changes visible.",
       "cached": true,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
-      "service_id": "runware",
-      "new_hash": "3746012fb47a9bea708a5723caaef6f73ba52acf059a5a155dc1495aa938e954",
+      "service_id": "vista-social",
+      "new_hash": "ea9051a77934f06a89298c82c2977235f65210d344d2d0ca41522cfc4bcb035d",
       "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 36,
-      "discarded": false
+      "reason": "Diff is truncated with unclear pricing impact.",
+      "priority": 4,
+      "discarded": false,
+      "would_discard": false
     },
     {
-      "service_id": "sambanova-cloud",
-      "new_hash": "685286a150f7b63208cf9dacf0d13f4f9769ebc46acb768a97db294f2d3a6c0f",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 34,
-      "discarded": false
+      "service_id": "warp",
+      "new_hash": "b1b706aa7866dd7874b9a78e018c7ff37c6d7bff7405fd0825fb326018faeefb",
+      "ai_label": "probable-noise",
+      "reason": "Only added 'build a factory' text snippets and removed start today.",
+      "priority": 52,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "tome",
+      "new_hash": "b816c872891e642e0a30dd12245d89daa2b5a72edeea929c56bbab5bb3d87a54",
+      "ai_label": "probable-noise",
+      "reason": "Added article snippets and reviews, no actual Tome pricing changes.",
+      "priority": 42,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "brainly",
+      "new_hash": "4b481553335d493fe654b037f34d115384f236cb08861393c77411b2cfd20c04",
+      "ai_label": "probable-noise",
+      "reason": "Only added an incident status message.",
+      "priority": 40,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "cline",
+      "new_hash": "c8fd65e53d60dc04b57f764a088efbf96fbba04247a12e10840790b8a20eae23",
+      "ai_label": "probable-noise",
+      "reason": "Removed assistant disclaimer text.",
+      "priority": 40,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "planner-5d",
+      "new_hash": "17df30c7eeb4ffc822a527e9a22c4a09cfa1387e1665f5342a826ca764018493",
+      "ai_label": "probable-noise",
+      "reason": "Updated marketing text, feature descriptions, and guides without pricing changes.",
+      "priority": 32,
+      "discarded": false,
+      "would_discard": false
+    },
+    {
+      "service_id": "genspark",
+      "new_hash": "10481acd0ef33f3ec2eaafaf2db00ee5899fe7669afc638bd7f1c0ae1d58c023",
+      "ai_label": "probable-noise",
+      "reason": "Only documentation and FAQ sections were added; no pricing changes.",
+      "priority": 30,
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "ubersuggest",
       "new_hash": "569826a0c62c4adc0ee6f040229e2081f964d1fbe4cc0b96360cbdd1aa1092b7",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Blog titles, dates, and author names changed; no pricing or limits affected.",
       "priority": 30,
-      "discarded": false
-    },
-    {
-      "service_id": "coderabbit",
-      "new_hash": "6c4c3e639eb8b37d9b9ef754a74ae19b0ad96469f07a37de46d5d3cb26f98fc9",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 28,
-      "discarded": false
-    },
-    {
-      "service_id": "krea-ai",
-      "new_hash": "d543c72c179f593612d194c7c25b23c1ba103a54e74701fb4fadc7fbabbd252a",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 28,
-      "discarded": false
-    },
-    {
-      "service_id": "brilliant",
-      "new_hash": "304a16eff6023a20d8a6c44dd0ecc723b11491567e8446424d0e2c811572f37a",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 24,
-      "discarded": false
-    },
-    {
-      "service_id": "memrise",
-      "new_hash": "7638e4de1361dff31558dc676caf15ce6e8949c53c1fcc723d18aa2614fa7b52",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 22,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "fal-ai",
-      "new_hash": "34bdf0564c1dadd7677b31831e1d56703711265f1a2c18effb29d175837c49b2",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 18,
-      "discarded": false
+      "new_hash": "a72c7df789747358476421d42a165abc2e29771590d5ea1409e5c7de684dce03",
+      "ai_label": "probable-noise",
+      "reason": "Read times, article titles, and contact links changed; no pricing modified.",
+      "priority": 24,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "memrise",
+      "new_hash": "4723853be13e9afa3d280d0fbe215b30ee86b9f4ec2b4b47083856d533445b74",
+      "ai_label": "probable-noise",
+      "reason": "Review counts and related app recommendations changed; no pricing modified.",
+      "priority": 22,
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "tensor-art",
       "new_hash": "afcaaad03a7daa850021eb10d8969d50a4a655496bd72c25daf491424b18da44",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "API documentation updates, script additions, and route changes without pricing alterations.",
       "priority": 17,
-      "discarded": false
-    },
-    {
-      "service_id": "venice-ai",
-      "new_hash": "e2ad7f3359861ebcf0a5529c193ea9571d691498b57aff8ae60aade12f42da88",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 16,
-      "discarded": false
-    },
-    {
-      "service_id": "adcreative-ai",
-      "new_hash": "6a558efad1a322fb2b4df21b354261951be864212f78a6bf63139707fe5fa7e7",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "coingecko-api",
       "new_hash": "3076f900df923e60c152404ce0ea14a7b21b01da29e89871979b88f85ac19753",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Only volatile market data and date parameters changed.",
       "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "google-stitch",
-      "new_hash": "0264f0fa65a6e5b5ff17f7d8a48e0f408c49acf2415f59cbeff982a686cae757",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "higgsfield",
       "new_hash": "6893aeb4993a4c1cba579a24b84ce8a4cb0aefaf7d8ac0488682224b30e310d8",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Only article titles and minor duration minutes updated.",
       "priority": 12,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "interior-ai",
-      "new_hash": "892044b5d5fee7787aa86609bbdeb1d51f912c26f7e55c9c8e6b7a390ec04c13",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "new_hash": "67870702fe5f74735ca0468bea54970a7dc3c2c193c66a1cf60347a5422dc164",
+      "ai_label": "probable-noise",
+      "reason": "Only numeric video seconds limit and image links changed.",
       "priority": 12,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
-      "service_id": "mailerlite",
-      "new_hash": "aaa42552834bfd15438399c93a6b4fc85261ef9a0ce4e9455db08da96b046823",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "service_id": "midjourney",
+      "new_hash": "3d2b23bc7c32652845715726ac7b7435ab88891224cc28bf0343cf55a72224d1",
+      "ai_label": "probable-noise",
+      "reason": "Only repository stars/fork counters changed.",
       "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "openrouter-free",
-      "new_hash": "f978b9ee14190cf1cab2a76d16670c6e88657c62698e8572b6b1e76b07b977ae",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "picsart",
-      "new_hash": "3397c5924e556b308002d3ec25bf5e7403cf30a6dcc910ebfdce2247d2da0127",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
-    },
-    {
-      "service_id": "presentations-ai",
-      "new_hash": "28562542cdcdc0dce63c07fe9df152ba7921f544ff50fcf93d8058fc154447e9",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 12,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "scaleway-generative-apis",
-      "new_hash": "c64b30b6330ee417a0b97ca1c88ea8f49cb7a70358f1e633fcec206b94fb7bb5",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "new_hash": "38b5055ddc13baea70c77ca30b59e8e5c57b101bf30d555db3360ffdd5e82417",
+      "ai_label": "probable-noise",
+      "reason": "Only GitHub commit hashes in documentation title changed.",
       "priority": 12,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "meilisearch-cloud",
       "new_hash": "d90a733729ef2496bace27f99255cc7d9f0e4a06728e000edcb48ee343f19e29",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Changed billing frequency phrasing from monthly to hourly, pricing values unchanged.",
       "priority": 10,
-      "discarded": false
+      "discarded": false,
+      "would_discard": false
     },
     {
       "service_id": "dora-ai",
       "new_hash": "b87744a14bbbea50757f4ceb008de8200073250007ee6124018e6fd88902792c",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Only volatile repository counters changed.",
       "priority": 8,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "faceapp",
       "new_hash": "70ece0085240537bf8bfac1f2aa01c08db74fd3af477e7fc2142b9e3a848fcf6",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Only app store ranking numbers and UI text reordered.",
       "priority": 8,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "fitbod",
+      "new_hash": "2f6b9cd01e79cd5eddfe3490497bba6ca15cf30b6096b5fd6415a0fa92abad23",
+      "ai_label": "probable-noise",
+      "reason": "Only repository stats and language lists changed.",
+      "priority": 8,
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "playht",
       "new_hash": "425120df7aca9c565235617d0a74e7355a9addb2b50a5adeb5516c7ebccffc1b",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Only repository fork/star counts changed.",
       "priority": 8,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "predis-ai",
       "new_hash": "4d5597a5a7a05dec14a9e9e0df38262dac909e4871cba0a874948e51f5dffcb7",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Supported languages count and social media labels updated.",
       "priority": 8,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
-      "service_id": "rezi",
-      "new_hash": "fbe61efd2fbc824fa95ce71c789bdf91a8bb7260cccce5c2b6f5d2afdbb10386",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "service_id": "openai-api",
+      "new_hash": "7ed86e2eec2ca667fa6914fd656bc2b64603cf387a58959bc8a0a19b66e5e9cb",
+      "ai_label": "probable-noise",
+      "reason": "Only blog titles and article tags updated.",
       "priority": 4,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
-      "service_id": "squarespace-ai",
-      "new_hash": "065de8021ef5f74023b4b64c8576bcb960338b58afd993aacb79c6a2d559a5f9",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "service_id": "openai-codex",
+      "new_hash": "b711a7e0274964174396b3809dbc515d0e94cda115d5fb905a56cea00cbc1407",
+      "ai_label": "probable-noise",
+      "reason": "Only blog titles and article tags updated.",
       "priority": 4,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
-      "service_id": "vista-social",
-      "new_hash": "a81a4721abc5e96c19fee8823cb773f1ed9d86fc99a994f0f0494b7d8673d8d1",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "service_id": "photoroom",
+      "new_hash": "3673c076d4ea3587fe237acac7a7e544af334196c70d59182b9e60744a963987",
+      "ai_label": "probable-noise",
+      "reason": "Only minor punctuation fixes and feature wording adjustments.",
       "priority": 4,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "chatbase",
       "new_hash": "d5414af88f59cc006cd32fdcdf8c16e5a90d90c70cb4ae9307dd53145bc93b59",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
+      "ai_label": "probable-noise",
+      "reason": "Only terminology change from mission to run.",
       "priority": 0,
-      "discarded": false
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "descript-app",
+      "new_hash": "bb2263b73d054afd0a343c8c1fa99a2030f1b5fc5f9e013fd077e68f42439d0b",
+      "ai_label": "probable-noise",
+      "reason": "Internal A/B testing experiment name change.",
+      "priority": 0,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "google-antigravity",
+      "new_hash": "cbc3759237bb2a803f447102ee09ea578651903b369b162fe3dbd03eb8ec32d6",
+      "ai_label": "probable-noise",
+      "reason": "Changed buy to get for team plans, no price change.",
+      "priority": 0,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "intercom-fin",
+      "new_hash": "2db762c3ad10909c510495aed44c453ff937ddbf4ffb4cb4aac7db3c02a2faf7",
+      "ai_label": "probable-noise",
+      "reason": "Changed call to action text from claim to apply.",
+      "priority": 0,
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "mistral-la-plateforme",
       "new_hash": "3672312bc8da26ef81bcc2736d7defc94fc595d1e43c810efcfc95d2813396c9",
-      "ai_label": "uncertain",
-      "reason": "ai batch failed: HTTP Error 503: Service Unavailable",
-      "priority": 0,
-      "discarded": false
-    },
-    {
-      "service_id": "tome",
-      "new_hash": "1f1a9b4477378443e510aa77322da17a0435638c8ba04d3a9eecd7a674292ee7",
       "ai_label": "probable-noise",
-      "reason": "Blog article title updates and SEO text changes, no pricing/limits modified.",
-      "priority": 42,
-      "discarded": true
+      "reason": "Documentation text update regarding rate limits.",
+      "priority": 0,
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "ngrok",
       "new_hash": "0427eb2fc6c4259aec386ed9d24508446c952cce3a980f3bff25ccefdfc8f91a",
+      "priority": 0,
       "ai_label": "probable-noise",
       "reason": "Text wording tweaks only; no price or limit changed.",
-      "priority": 0,
-      "discarded": true
+      "cached": true,
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "pika",
       "new_hash": "dde97d7b6ded0dd66e6434eef6f4f44ac5321eb328d69fa6aed4d544ae363936",
+      "priority": 0,
       "ai_label": "probable-noise",
       "reason": "Model name formatting change only, values are identical.",
+      "cached": true,
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "quizlet",
+      "new_hash": "c9653b04e46b983db353d5aa1027d9514f9b4b9afc38da9c9e90e6e3abdeee5d",
+      "ai_label": "probable-noise",
+      "reason": "Ui topics and loading text changes.",
       "priority": 0,
-      "discarded": true
+      "discarded": false,
+      "would_discard": true
+    },
+    {
+      "service_id": "semantic-scholar",
+      "new_hash": "5a676c1e21d1bd64d0f1961ac60ccb77995f63d8fe5c5e99d9696b019ea45f39",
+      "ai_label": "probable-noise",
+      "reason": "Unrelated keyword and name changes.",
+      "priority": 0,
+      "discarded": false,
+      "would_discard": true
     },
     {
       "service_id": "softr",
       "new_hash": "bcf05a63a48a9c42c8c760f11dff65b530f65afd173223cafe54fc92179654bc",
+      "priority": 0,
       "ai_label": "probable-noise",
       "reason": "Aggregate rating metadata removed, no pricing or limit affected.",
-      "priority": 0,
-      "discarded": true
+      "cached": true,
+      "discarded": false,
+      "would_discard": true
     }
   ]
 }

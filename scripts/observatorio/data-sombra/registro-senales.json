@@ -866,6 +866,11 @@
   ],
   "supabase": [
     {
+      "kind": "pricing_zone",
+      "url": "https://supabase.com/llms-full.txt",
+      "why": "zona de precios 618886 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://supabase.com/llms-full.txt",
       "why": "último recurso: página completa"
@@ -1123,6 +1128,26 @@
   ],
   "gitlab-ci": [
     {
+      "kind": "rss",
+      "url": "https://about.gitlab.com/releases.xml",
+      "why": "feed descubierto en la página"
+    },
+    {
+      "kind": "changelog",
+      "url": "https://about.gitlab.com/whats-new/",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
+      "kind": "jsonld",
+      "url": "https://about.gitlab.com/pricing",
+      "why": "JSON-LD Offer máquina-legible"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://about.gitlab.com/pricing",
+      "why": "zona de precios 1394 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://about.gitlab.com/pricing",
       "why": "último recurso: página completa"
@@ -1232,6 +1257,11 @@
     }
   ],
   "mixpanel": [
+    {
+      "kind": "pricing_zone",
+      "url": "https://mixpanel.com/m/free-plan/",
+      "why": "zona de precios 2203 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://mixpanel.com/m/free-plan/",
@@ -1783,6 +1813,11 @@
   ],
   "replit": [
     {
+      "kind": "pricing_zone",
+      "url": "https://replit.com/discover/lp",
+      "why": "zona de precios 586 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://replit.com/discover/lp",
       "why": "último recurso: página completa"
@@ -1797,7 +1832,7 @@
     {
       "kind": "pricing_zone",
       "url": "https://leonardo.ai/pricing",
-      "why": "zona de precios 4994 chars"
+      "why": "zona de precios 7946 chars"
     },
     {
       "kind": "secondary_check_url",
@@ -2683,6 +2718,21 @@
   ],
   "zhipu-glm-zai": [
     {
+      "kind": "rss",
+      "url": "https://docs.z.ai/sitemap.xml",
+      "why": "feed descubierto en la página"
+    },
+    {
+      "kind": "changelog",
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "why": "zona de precios 453 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://docs.z.ai/guides/overview/pricing",
       "why": "último recurso: página completa"
@@ -3418,6 +3468,11 @@
   ],
   "tabnine": [
     {
+      "kind": "changelog",
+      "url": "https://www.tricentis.com/blog/category/product-updates",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
       "kind": "full_page",
       "url": "https://www.tabnine.com/contact",
       "why": "último recurso: página completa"
@@ -3670,11 +3725,6 @@
       "kind": "rss",
       "url": "https://trae.ai/rss.xml",
       "why": "feed descubierto en la página"
-    },
-    {
-      "kind": "pricing_zone",
-      "url": "https://www.trae.ai/pricing",
-      "why": "zona de precios 181 chars"
     },
     {
       "kind": "full_page",
@@ -4365,6 +4415,11 @@
   ],
   "gemini-app": [
     {
+      "kind": "pricing_zone",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en",
+      "why": "zona de precios 1500 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://support.google.com/gemini/answer/16275805?hl=en",
       "why": "último recurso: página completa"
@@ -4394,14 +4449,9 @@
   ],
   "perplexity-app": [
     {
-      "kind": "rss",
-      "url": "https://www.perplexity.ai/help-center/sitemap.xml",
-      "why": "feed descubierto en la página"
-    },
-    {
       "kind": "pricing_zone",
       "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
-      "why": "zona de precios 610 chars"
+      "why": "zona de precios 53485 chars"
     },
     {
       "kind": "secondary_check_url",
@@ -4908,6 +4958,16 @@
     }
   ],
   "textcortex": [
+    {
+      "kind": "jsonld",
+      "url": "https://textcortex.com/pricing",
+      "why": "JSON-LD Offer máquina-legible"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://textcortex.com/pricing",
+      "why": "zona de precios 528 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://textcortex.com/pricing",
@@ -5814,6 +5874,11 @@
   ],
   "webflow": [
     {
+      "kind": "pricing_zone",
+      "url": "https://webflow.com/pricing",
+      "why": "zona de precios 2822 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://webflow.com/pricing",
       "why": "último recurso: página completa"
@@ -6717,6 +6782,16 @@
   ],
   "julius-ai": [
     {
+      "kind": "jsonld",
+      "url": "https://julius.ai/pricing",
+      "why": "JSON-LD Offer máquina-legible"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://julius.ai/pricing",
+      "why": "zona de precios 818 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://julius.ai/pricing",
       "why": "último recurso: página completa"
@@ -6831,6 +6906,11 @@
     }
   ],
   "genspark": [
+    {
+      "kind": "pricing_zone",
+      "url": "https://jpw.genspark.ai/helpcenter/membership-plans",
+      "why": "zona de precios 2423 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://jpw.genspark.ai/helpcenter/membership-plans",
@@ -7029,7 +7109,7 @@
     {
       "kind": "pricing_zone",
       "url": "https://www.intercom.com/pricing",
-      "why": "zona de precios 885 chars"
+      "why": "zona de precios 875 chars"
     },
     {
       "kind": "full_page",
@@ -7729,6 +7809,11 @@
   ],
   "teal": [
     {
+      "kind": "pricing_zone",
+      "url": "https://www.tealhq.com/pricing",
+      "why": "zona de precios 856 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://www.tealhq.com/pricing",
       "why": "último recurso: página completa"
@@ -8124,6 +8209,11 @@
   ],
   "lexis-plus-ai": [
     {
+      "kind": "pricing_zone",
+      "url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
+      "why": "zona de precios 489 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
       "why": "último recurso: página completa"
@@ -8157,16 +8247,6 @@
     }
   ],
   "redfin": [
-    {
-      "kind": "rss",
-      "url": "https://www.redfin.com/newest_listings.rss",
-      "why": "feed descubierto en la página"
-    },
-    {
-      "kind": "pricing_zone",
-      "url": "https://www.redfin.com/",
-      "why": "zona de precios 641 chars"
-    },
     {
       "kind": "full_page",
       "url": "https://www.redfin.com/",
@@ -8646,6 +8726,26 @@
   ],
   "ltx-studio": [
     {
+      "kind": "changelog",
+      "url": "https://ltx.io/blog/veo-3-1-release-ltx",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
+      "kind": "changelog",
+      "url": "https://ltx.io/release-notes",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
+      "kind": "jsonld",
+      "url": "https://ltx.io/studio/pricing",
+      "why": "JSON-LD Offer máquina-legible"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://ltx.io/studio/pricing",
+      "why": "zona de precios 742 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://ltx.io/studio/pricing",
       "why": "último recurso: página completa"
@@ -8674,6 +8774,11 @@
     }
   ],
   "google-flow": [
+    {
+      "kind": "pricing_zone",
+      "url": "https://support.google.com/flow/answer/16526234",
+      "why": "zona de precios 4581 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://support.google.com/flow/answer/16526234",
@@ -9641,6 +9746,16 @@
   ],
   "featherless-ai": [
     {
+      "kind": "embedded_json",
+      "url": "https://featherless.ai/pricing",
+      "why": "JSON interno con precios en la página"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://featherless.ai/pricing",
+      "why": "zona de precios 710 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://featherless.ai/pricing",
       "why": "último recurso: página completa"
@@ -9960,6 +10075,21 @@
   ],
   "greptile": [
     {
+      "kind": "changelog",
+      "url": "https://www.greptile.com/changelog",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
+      "kind": "jsonld",
+      "url": "https://www.greptile.com/pricing",
+      "why": "JSON-LD Offer máquina-legible"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://www.greptile.com/pricing",
+      "why": "zona de precios 942 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://www.greptile.com/pricing",
       "why": "último recurso: página completa"
@@ -10142,6 +10272,26 @@
     }
   ],
   "gitlab-duo": [
+    {
+      "kind": "rss",
+      "url": "https://about.gitlab.com/releases.xml",
+      "why": "feed descubierto en la página"
+    },
+    {
+      "kind": "changelog",
+      "url": "https://about.gitlab.com/whats-new/",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
+      "kind": "jsonld",
+      "url": "https://about.gitlab.com/pricing",
+      "why": "JSON-LD Offer máquina-legible"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://about.gitlab.com/pricing",
+      "why": "zona de precios 1394 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://about.gitlab.com/pricing",
@@ -10355,6 +10505,21 @@
   ],
   "ubersuggest": [
     {
+      "kind": "rss",
+      "url": "https://neilpatel.com/blog/is-ubersuggest-worth-it/feed/",
+      "why": "feed descubierto en la página"
+    },
+    {
+      "kind": "changelog",
+      "url": "https://neilpatel.com/marketing-stats/how-often-team-updates-existing-content/",
+      "why": "enlace changelog/releases oficial"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://neilpatel.com/blog/is-ubersuggest-worth-it/",
+      "why": "zona de precios 294 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://neilpatel.com/blog/is-ubersuggest-worth-it/",
       "why": "último recurso: página completa"
@@ -10482,11 +10647,6 @@
   ],
   "kit": [
     {
-      "kind": "pricing_zone",
-      "url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
-      "why": "zona de precios 2983 chars"
-    },
-    {
       "kind": "full_page",
       "url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
       "why": "último recurso: página completa"
@@ -10608,16 +10768,6 @@
     }
   ],
   "tactiq": [
-    {
-      "kind": "jsonld",
-      "url": "https://tactiq.io/buy",
-      "why": "JSON-LD Offer máquina-legible"
-    },
-    {
-      "kind": "pricing_zone",
-      "url": "https://tactiq.io/buy",
-      "why": "zona de precios 713 chars"
-    },
     {
       "kind": "full_page",
       "url": "https://tactiq.io/buy",
@@ -10915,7 +11065,7 @@
     {
       "kind": "pricing_zone",
       "url": "https://www.recall.it/pricing",
-      "why": "zona de precios 656 chars"
+      "why": "zona de precios 547 chars"
     },
     {
       "kind": "full_page",
@@ -11112,6 +11262,11 @@
     }
   ],
   "piktochart": [
+    {
+      "kind": "pricing_zone",
+      "url": "https://piktochart.com/pricing/",
+      "why": "zona de precios 879 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://piktochart.com/pricing/",
@@ -11463,6 +11618,11 @@
     }
   ],
   "gemini-notebook": [
+    {
+      "kind": "pricing_zone",
+      "url": "https://support.google.com/gemininotebook/answer/16213268",
+      "why": "zona de precios 1226 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://support.google.com/gemininotebook/answer/16213268",
@@ -11865,6 +12025,11 @@
     }
   ],
   "koyeb": [
+    {
+      "kind": "pricing_zone",
+      "url": "https://www.koyeb.com/docs/faqs/pricing",
+      "why": "zona de precios 3745 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://www.koyeb.com/docs/faqs/pricing",
@@ -12599,6 +12764,11 @@
   ],
   "coingecko-api": [
     {
+      "kind": "pricing_zone",
+      "url": "https://data.coingecko.com/en/api",
+      "why": "zona de precios 8040 chars"
+    },
+    {
       "kind": "full_page",
       "url": "https://data.coingecko.com/en/api",
       "why": "último recurso: página completa"
@@ -12832,6 +13002,16 @@
     }
   ],
   "facetune": [
+    {
+      "kind": "jsonld",
+      "url": "https://www.facetuneapp.com/pricing",
+      "why": "JSON-LD Offer máquina-legible"
+    },
+    {
+      "kind": "pricing_zone",
+      "url": "https://www.facetuneapp.com/pricing",
+      "why": "zona de precios 2109 chars"
+    },
     {
       "kind": "full_page",
       "url": "https://www.facetuneapp.com/pricing",

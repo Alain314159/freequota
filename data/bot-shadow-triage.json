@@ -1,7 +1,63 @@
 {
   "date": "2026-12-29",
   "authority": "shadow-none",
-  "pending": 45,
-  "would_keep": 45,
-  "would_dismiss": []
+  "pending": 66,
+  "would_keep": 61,
+  "would_dismiss": [
+    {
+      "date": "2026-12-29",
+      "action": "auto-dismissed-noise",
+      "service_id": "brainly",
+      "service": "Brainly",
+      "flag_date": "2026-12-29",
+      "check_kind": "secondary",
+      "reason": "full-diff proof: text-only-only change (1 units, no price/digit signal)",
+      "diff_relevance": 0,
+      "new_hash": "4b481553335d493fe654b037f34d115384f236cb08861393c77411b2cfd20c04"
+    },
+    {
+      "date": "2026-12-29",
+      "action": "auto-dismissed-noise",
+      "service_id": "cline",
+      "service": "Cline",
+      "flag_date": "2026-12-29",
+      "check_kind": "primary",
+      "reason": "full-diff proof: text-only-only change (2 units, no price/digit signal)",
+      "diff_relevance": 0,
+      "new_hash": "c8fd65e53d60dc04b57f764a088efbf96fbba04247a12e10840790b8a20eae23"
+    },
+    {
+      "date": "2026-12-29",
+      "action": "auto-dismissed-noise",
+      "service_id": "google-antigravity",
+      "service": "Google Antigravity",
+      "flag_date": "2026-12-29",
+      "check_kind": "primary",
+      "reason": "full-diff proof: text-only-only change (2 units, no price/digit signal)",
+      "diff_relevance": 0,
+      "new_hash": "cbc3759237bb2a803f447102ee09ea578651903b369b162fe3dbd03eb8ec32d6"
+    },
+    {
+      "date": "2026-12-29",
+      "action": "auto-dismissed-noise",
+      "service_id": "quizlet",
+      "service": "Quizlet",
+      "flag_date": "2026-12-29",
+      "check_kind": "secondary",
+      "reason": "full-diff proof: text-only-only change (4 units, no price/digit signal)",
+      "diff_relevance": 0,
+      "new_hash": "c9653b04e46b983db353d5aa1027d9514f9b4b9afc38da9c9e90e6e3abdeee5d"
+    },
+    {
+      "date": "2026-12-29",
+      "action": "auto-dismissed-noise",
+      "service_id": "semantic-scholar",
+      "service": "Semantic Scholar",
+      "flag_date": "2026-12-29",
+      "check_kind": "primary",
+      "reason": "full-diff proof: text-only-only change (3 units, no price/digit signal)",
+      "diff_relevance": 0,
+      "new_hash": "5a676c1e21d1bd64d0f1961ac60ccb77995f63d8fe5c5e99d9696b019ea45f39"
+    }
+  ]
 }

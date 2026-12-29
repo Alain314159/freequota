@@ -257,6 +257,44 @@
     }
   },
   {
+    "service_id": "weights-and-biases",
+    "why": "failed-today",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": "unknown",
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "openrouteservice",
+    "why": "failed-today",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": "unknown",
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "remini",
+    "why": "failed-today",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 4.99,
+        "currency": "USD",
+        "period": "week",
+        "raw": "$4.99"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
     "service_id": "appwrite-cloud",
     "why": "failed-today",
     "labels": {
@@ -266,6 +304,65 @@
         "currency": "USD",
         "period": "month",
         "raw": "$25"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "volcengine-ark-doubao",
+    "why": "failed-today",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": "unknown",
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "finnhub",
+    "why": "failed-today",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 49.99,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$49.99"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "designs-ai",
+    "why": "failed-today",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 8.3,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$8.30"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "connected-papers",
+    "why": "failed-today",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 6.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$6"
       },
       "card_required": "unknown",
       "trial_days": "unknown",
@@ -289,15 +386,15 @@
     }
   },
   {
-    "service_id": "google-gemini-api",
+    "service_id": "prezi",
     "why": "failed-today",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 10.0,
+        "amount": 9.0,
         "currency": "USD",
-        "period": "unknown",
-        "raw": "$10"
+        "period": "month",
+        "raw": "$9"
       },
       "card_required": false,
       "trial_days": "unknown",
@@ -305,67 +402,30 @@
     }
   },
   {
-    "service_id": "trae",
-    "why": "failed-today",
+    "service_id": "mistral-la-plateforme",
+    "why": "pending-old-bot",
     "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 3.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$3"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "openrouteservice",
-    "why": "failed-today",
-    "labels": {
-      "free_plan_exists": true,
+      "free_plan_exists": false,
       "paid_from": "unknown",
-      "card_required": "unknown",
+      "card_required": true,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "wisecut",
-    "why": "failed-today",
+    "service_id": "together-ai",
+    "why": "pending-old-bot",
     "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 15.75,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$15.75"
-      },
-      "card_required": "unknown",
+      "free_plan_exists": false,
+      "paid_from": "unknown",
+      "card_required": true,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "finnhub",
-    "why": "failed-today",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 49.99,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$49.99"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "volcengine-ark-doubao",
-    "why": "failed-today",
+    "service_id": "tome",
+    "why": "pending-old-bot",
     "labels": {
       "free_plan_exists": false,
       "paid_from": "unknown",
@@ -375,15 +435,15 @@
     }
   },
   {
-    "service_id": "designs-ai",
-    "why": "failed-today",
+    "service_id": "erase-bg",
+    "why": "pending-old-bot",
     "labels": {
       "free_plan_exists": false,
       "paid_from": {
-        "amount": 8.3,
+        "amount": 5.0,
         "currency": "USD",
-        "period": "month",
-        "raw": "$8.30"
+        "period": "unknown",
+        "raw": "$5"
       },
       "card_required": "unknown",
       "trial_days": "unknown",
@@ -391,11 +451,59 @@
     }
   },
   {
-    "service_id": "weights-and-biases",
-    "why": "failed-today",
+    "service_id": "coderabbit",
+    "why": "pending-old-bot",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 1.0,
+        "currency": "USD",
+        "period": "unknown",
+        "raw": "$1"
+      },
+      "card_required": false,
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "openrouter-free",
+    "why": "pending-old-bot",
     "labels": {
       "free_plan_exists": true,
       "paid_from": "unknown",
+      "card_required": false,
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "chatbase",
+    "why": "pending-old-bot",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 32.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$32"
+      },
+      "card_required": true,
+      "trial_days": 7,
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "pika",
+    "why": "pending-old-bot",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 10.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$10"
+      },
       "card_required": "unknown",
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
@@ -418,138 +526,31 @@
     }
   },
   {
-    "service_id": "fish-audio",
+    "service_id": "intercom-fin",
     "why": "pending-old-bot",
     "labels": {
-      "free_plan_exists": true,
+      "free_plan_exists": false,
       "paid_from": {
-        "amount": 15.0,
+        "amount": 0.99,
         "currency": "USD",
-        "period": "month",
-        "raw": "$15"
+        "period": "unknown",
+        "raw": "$0.99"
       },
       "card_required": false,
-      "trial_days": "unknown",
+      "trial_days": 14,
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "apify",
+    "service_id": "warp",
     "why": "pending-old-bot",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 19.0,
+        "amount": 20.0,
         "currency": "USD",
         "period": "month",
-        "raw": "$19"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "dora-ai",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 14.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$14"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "openrouter-free",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": "unknown",
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "creatify",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 15.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$15"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "presentations-ai",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 7.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$7"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "ubersuggest",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 29.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$29"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "picsart",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 7.35,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$7.35"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "tensor-art",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 9.9,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$9.90"
+        "raw": "$20"
       },
       "card_required": "unknown",
       "trial_days": "unknown",
@@ -573,185 +574,8 @@
     }
   },
   {
-    "service_id": "reface",
-    "why": "pending-old-bot",
-    "labels": {
-      "free_plan_exists": false,
-      "paid_from": {
-        "amount": 9.99,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$9.99"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "stackai",
-    "why": "stratum:ai-agents:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": "unknown",
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "tidio-lyro",
-    "why": "stratum:ai-support:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 33.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$33"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "ably",
-    "why": "stratum:chat:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": "unknown",
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "langfuse-cloud",
-    "why": "stratum:observability:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 29.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$29"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "eliseai",
-    "why": "stratum:ai-real-estate:free=False",
-    "labels": {
-      "free_plan_exists": false,
-      "paid_from": "unknown",
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "narakeet",
-    "why": "stratum:speech:free=False",
-    "labels": {
-      "free_plan_exists": false,
-      "paid_from": {
-        "amount": 6.0,
-        "currency": "USD",
-        "period": "unknown",
-        "raw": "$6"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "io-net",
-    "why": "stratum:ai-infra:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 13.99,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$13.99"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "fathom",
-    "why": "stratum:ai-productivity:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 16.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$16"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "polymer-search",
-    "why": "stratum:ai-data:free=False",
-    "labels": {
-      "free_plan_exists": false,
-      "paid_from": {
-        "amount": 5.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$5"
-      },
-      "card_required": false,
-      "trial_days": 7,
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "chatbase",
-    "why": "stratum:ai-support:free=False",
-    "labels": {
-      "free_plan_exists": false,
-      "paid_from": {
-        "amount": 32.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$32"
-      },
-      "card_required": true,
-      "trial_days": 7,
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "scrapingbee",
-    "why": "stratum:scraping:free=False",
-    "labels": {
-      "free_plan_exists": false,
-      "paid_from": {
-        "amount": 19.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$19"
-      },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "calendly",
-    "why": "stratum:scheduling:free=True",
+    "service_id": "nomic-atlas",
+    "why": "stratum:embeddings:free=True",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
@@ -760,44 +584,22 @@
         "period": "month",
         "raw": "$10"
       },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "cocounsel",
-    "why": "stratum:ai-legal:free=False",
-    "labels": {
-      "free_plan_exists": false,
-      "paid_from": "unknown",
       "card_required": "unknown",
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "configcat",
-    "why": "stratum:feature-flags:free=True",
+    "service_id": "amplitude",
+    "why": "stratum:analytics:free=True",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 110.0,
+        "amount": 0.0,
         "currency": "USD",
-        "period": "month",
-        "raw": "$110"
+        "period": "unknown",
+        "raw": "$0"
       },
-      "card_required": false,
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "freeletics",
-    "why": "stratum:ai-health:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": "unknown",
       "card_required": false,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
@@ -820,44 +622,151 @@
     }
   },
   {
-    "service_id": "gumloop",
-    "why": "stratum:ai-agents:free=False",
+    "service_id": "honeycomb",
+    "why": "stratum:observability:free=True",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 150.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$150"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "twilio",
+    "why": "stratum:sms:free=False",
     "labels": {
       "free_plan_exists": false,
       "paid_from": "unknown",
+      "card_required": false,
+      "trial_days": 30,
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "akash-network",
+    "why": "stratum:ai-infra:free=True",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": "unknown",
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "obviously-ai",
+    "why": "stratum:ai-data:free=False",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 125.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$125"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "squarespace-ai",
+    "why": "stratum:ai-ecommerce:free=False",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 19.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$19"
+      },
+      "card_required": false,
+      "trial_days": 14,
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "enhancv",
+    "why": "stratum:ai-resume:free=False",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 39.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$39"
+      },
+      "card_required": false,
+      "trial_days": 7,
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "botpress",
+    "why": "stratum:ai-support:free=True",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 150.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$150"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "cloudflare-r2",
+    "why": "stratum:storage:free=True",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 0.018,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$0.018"
+      },
       "card_required": true,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "scaleway-generative-apis",
-    "why": "stratum:llm-api:free=False",
+    "service_id": "cleanvoice",
+    "why": "stratum:ai-audio:free=False",
     "labels": {
       "free_plan_exists": false,
       "paid_from": {
-        "amount": 0.15,
-        "currency": "EUR",
-        "period": "unknown",
-        "raw": "EUR 0.15"
+        "amount": 11.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$11"
       },
-      "card_required": "unknown",
+      "card_required": false,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "novoresume",
-    "why": "stratum:ai-resume:free=True",
+    "service_id": "languagetool",
+    "why": "stratum:ai-writing:free=True",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 21.99,
+        "amount": 5.83,
         "currency": "USD",
         "period": "month",
-        "raw": "$21.99"
+        "raw": "$5.83"
       },
-      "card_required": "unknown",
+      "card_required": false,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
@@ -879,12 +788,92 @@
     }
   },
   {
-    "service_id": "paddle",
-    "why": "stratum:payments:free=False",
+    "service_id": "imagekit",
+    "why": "stratum:image:free=True",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 9.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$9"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "assemblyai",
+    "why": "stratum:speech:free=False",
     "labels": {
       "free_plan_exists": false,
+      "paid_from": {
+        "amount": 0.15,
+        "currency": "USD",
+        "period": "unknown",
+        "raw": "$0.15"
+      },
+      "card_required": false,
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "google-translate",
+    "why": "stratum:ai-translation:free=True",
+    "labels": {
+      "free_plan_exists": true,
       "paid_from": "unknown",
+      "card_required": false,
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "doppler",
+    "why": "stratum:secrets:free=True",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 8.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$8"
+      },
       "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "donotpay",
+    "why": "stratum:ai-legal:free=False",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 18.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$18"
+      },
+      "card_required": "unknown",
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "koyeb",
+    "why": "stratum:hosting:free=False",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 29.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$29"
+      },
+      "card_required": true,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
@@ -906,15 +895,15 @@
     }
   },
   {
-    "service_id": "stytch",
-    "why": "stratum:auth:free=True",
+    "service_id": "pusher",
+    "why": "stratum:chat:free=True",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 125.0,
+        "amount": 49.0,
         "currency": "USD",
-        "period": "unknown",
-        "raw": "$125"
+        "period": "month",
+        "raw": "$49"
       },
       "card_required": "unknown",
       "trial_days": "unknown",
@@ -922,47 +911,63 @@
     }
   },
   {
-    "service_id": "ideogram",
-    "why": "stratum:image:free=False",
+    "service_id": "scrapingbee",
+    "why": "stratum:scraping:free=False",
     "labels": {
       "free_plan_exists": false,
       "paid_from": {
-        "amount": 10.0,
+        "amount": 19.0,
         "currency": "USD",
         "period": "month",
-        "raw": "$10"
+        "raw": "$19"
       },
-      "card_required": "unknown",
+      "card_required": false,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "adobe-podcast",
-    "why": "stratum:ai-audio:free=True",
+    "service_id": "xero",
+    "why": "stratum:ai-finance:free=False",
     "labels": {
-      "free_plan_exists": true,
+      "free_plan_exists": false,
       "paid_from": {
-        "amount": 19.99,
+        "amount": 27.0,
         "currency": "USD",
         "period": "month",
-        "raw": "$19.99"
+        "raw": "$27"
       },
-      "card_required": "unknown",
+      "card_required": false,
+      "trial_days": 30,
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "axiom-ai-browser",
+    "why": "stratum:ai-agents:free=False",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 29.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$29"
+      },
+      "card_required": false,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "sanity",
-    "why": "stratum:cms:free=True",
+    "service_id": "kagi-search",
+    "why": "stratum:search-api:free=False",
     "labels": {
-      "free_plan_exists": true,
+      "free_plan_exists": false,
       "paid_from": {
-        "amount": 15.0,
+        "amount": 5.0,
         "currency": "USD",
         "period": "month",
-        "raw": "$15"
+        "raw": "$5"
       },
       "card_required": "unknown",
       "trial_days": "unknown",
@@ -986,26 +991,15 @@
     }
   },
   {
-    "service_id": "qdrant-cloud",
-    "why": "stratum:database:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": "unknown",
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "svix",
-    "why": "stratum:queues:free=True",
+    "service_id": "kickresume",
+    "why": "stratum:ai-resume:free=True",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 20.0,
+        "amount": 24.0,
         "currency": "USD",
         "period": "month",
-        "raw": "$20"
+        "raw": "$24"
       },
       "card_required": false,
       "trial_days": "unknown",
@@ -1013,31 +1007,15 @@
     }
   },
   {
-    "service_id": "bitbucket-pipelines",
-    "why": "stratum:ci:free=True",
+    "service_id": "penpot-cloud",
+    "why": "stratum:design:free=True",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 3.65,
+        "amount": 7.0,
         "currency": "USD",
         "period": "month",
-        "raw": "$3.65"
-      },
-      "card_required": "unknown",
-      "trial_days": "unknown",
-      "label_source": "services.json silver labels; unknown where registry is silent"
-    }
-  },
-  {
-    "service_id": "airtable",
-    "why": "stratum:docs:free=True",
-    "labels": {
-      "free_plan_exists": true,
-      "paid_from": {
-        "amount": 20.0,
-        "currency": "USD",
-        "period": "month",
-        "raw": "$20"
+        "raw": "$7"
       },
       "card_required": false,
       "trial_days": "unknown",
@@ -1045,27 +1023,64 @@
     }
   },
   {
-    "service_id": "openweather",
-    "why": "stratum:ai-data:free=True",
+    "service_id": "deepgram",
+    "why": "stratum:speech:free=True",
     "labels": {
       "free_plan_exists": true,
       "paid_from": {
-        "amount": 40.0,
+        "amount": 200.0,
         "currency": "USD",
-        "period": "month",
-        "raw": "$40"
+        "period": "unknown",
+        "raw": "$200"
       },
-      "card_required": "unknown",
+      "card_required": false,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
     }
   },
   {
-    "service_id": "quillbot-app",
-    "why": "stratum:ai-app:free=True",
+    "service_id": "openai-api",
+    "why": "stratum:llm-api:free=False",
+    "labels": {
+      "free_plan_exists": false,
+      "paid_from": {
+        "amount": 0.1,
+        "currency": "USD",
+        "period": "unknown",
+        "raw": "$0.10"
+      },
+      "card_required": true,
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "scraperapi",
+    "why": "stratum:scraping:free=True",
     "labels": {
       "free_plan_exists": true,
-      "paid_from": "unknown",
+      "paid_from": {
+        "amount": 49.0,
+        "currency": "USD",
+        "period": "month",
+        "raw": "$49"
+      },
+      "card_required": false,
+      "trial_days": "unknown",
+      "label_source": "services.json silver labels; unknown where registry is silent"
+    }
+  },
+  {
+    "service_id": "flo",
+    "why": "stratum:ai-health:free=True",
+    "labels": {
+      "free_plan_exists": true,
+      "paid_from": {
+        "amount": 59.99,
+        "currency": "USD",
+        "period": "year",
+        "raw": "$59.99"
+      },
       "card_required": false,
       "trial_days": "unknown",
       "label_source": "services.json silver labels; unknown where registry is silent"
