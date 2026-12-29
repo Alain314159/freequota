@@ -1,6 +1,6 @@
 # 📡 FreeQuota
 
-[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-628-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-628-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25769525.svg)](https://doi.org/10.5281/zenodo.25769525)
 
 **Verified free tiers for AI APIs and developer services** — real limits,
 whether a card is required, and when they expire. Every entry is checked
