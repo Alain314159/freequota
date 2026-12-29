@@ -6164,5 +6164,156 @@
     "model": "gemini-2.5-flash",
     "diff_relevance": 0,
     "new_hash": "71547abca939959fc61846b564ac501c8ec2eeebcdde3836a21c8d5cdbe7fe92"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-advanced-noise",
+    "service_id": "openai-api",
+    "service": "OpenAI API",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "full-diff proof: menu-only change",
+    "new_hash": "73335576b59d4f0d288b86b1f64e583040e70a9aadda0265eb78f5c67394d1bd"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-advanced-noise",
+    "service_id": "midjourney",
+    "service": "Midjourney",
+    "flag_date": "2026-12-29",
+    "check_kind": "secondary",
+    "reason": "full-diff proof: volatile-only change",
+    "new_hash": "d12d23110215e2ef69cd77aaca1f9614d85f95a733de05ce3331dc76655922c4"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-advanced-noise",
+    "service_id": "gamma-app",
+    "service": "Gamma",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "full-diff proof: menu-only change",
+    "new_hash": "376524c74e6b659c2dc2a5882cd12cd6ce991d8d3915ef209f19d4085238f08f"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-advanced-noise",
+    "service_id": "quizlet",
+    "service": "Quizlet",
+    "flag_date": "2026-12-29",
+    "check_kind": "secondary",
+    "reason": "full-diff proof: volatile-only change",
+    "new_hash": "c081b62ec866b6a395163db4bc1c7d322270c3fe9d371cd73f5a604e7db5a9ba"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-advanced-noise",
+    "service_id": "fitbod",
+    "service": "Fitbod",
+    "flag_date": "2026-12-29",
+    "check_kind": "secondary",
+    "reason": "full-diff proof: volatile-only change",
+    "new_hash": "fdbd14801923c4b86bd8115369b640df54afb5566b0ce361658035d029ec81de"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-advanced-noise",
+    "service_id": "openai-codex",
+    "service": "OpenAI Codex",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "full-diff proof: menu-only change",
+    "new_hash": "0bf4d62c42609f52ef693f0457b3eeacc061aedebda86e4fe15b09c4c60ee5e0"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-advanced-noise",
+    "service_id": "replika",
+    "service": "Replika",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "full-diff proof: volatile-only change",
+    "new_hash": "b00c0abefca63405173a6569f97f8c4a06c108e1b16aaadd37ee7680f7bd3a57"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-dismissed-noise",
+    "service_id": "brainly",
+    "service": "Brainly",
+    "flag_date": "2026-12-29",
+    "check_kind": "secondary",
+    "reason": "full-diff proof: text-only-only change (1 units, no price/digit signal)",
+    "diff_relevance": 0,
+    "new_hash": "4b481553335d493fe654b037f34d115384f236cb08861393c77411b2cfd20c04"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-dismissed-noise",
+    "service_id": "google-antigravity",
+    "service": "Google Antigravity",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "full-diff proof: text-only-only change (2 units, no price/digit signal)",
+    "diff_relevance": 0,
+    "new_hash": "cbc3759237bb2a803f447102ee09ea578651903b369b162fe3dbd03eb8ec32d6"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "auto-dismissed-noise",
+    "service_id": "semantic-scholar",
+    "service": "Semantic Scholar",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "full-diff proof: text-only-only change (3 units, no price/digit signal)",
+    "diff_relevance": 0,
+    "new_hash": "891c7100b4a8696e0e6e031daccb8a58f1643b9fd855bcbc33337564fd5d7d47"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "ai-dismissed-noise",
+    "service_id": "tome",
+    "service": "Tome",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "Blog article title updates and SEO text changes, no pricing/limits modified.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 38,
+    "new_hash": "1f1a9b4477378443e510aa77322da17a0435638c8ba04d3a9eecd7a674292ee7"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "ai-dismissed-noise",
+    "service_id": "ngrok",
+    "service": "ngrok",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "Text wording tweaks only; no price or limit changed.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 0,
+    "new_hash": "0427eb2fc6c4259aec386ed9d24508446c952cce3a980f3bff25ccefdfc8f91a"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "ai-dismissed-noise",
+    "service_id": "pika",
+    "service": "Pika",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "Model name formatting change only, values are identical.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 0,
+    "new_hash": "dde97d7b6ded0dd66e6434eef6f4f44ac5321eb328d69fa6aed4d544ae363936"
+  },
+  {
+    "date": "2026-12-29",
+    "action": "ai-dismissed-noise",
+    "service_id": "softr",
+    "service": "Softr",
+    "flag_date": "2026-12-29",
+    "check_kind": "primary",
+    "reason": "Aggregate rating metadata removed, no pricing or limit affected.",
+    "model": "gemini-2.5-flash",
+    "diff_relevance": 0,
+    "new_hash": "bcf05a63a48a9c42c8c760f11dff65b530f65afd173223cafe54fc92179654bc"
   }
 ]
