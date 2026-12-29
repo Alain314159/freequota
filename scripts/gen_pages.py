@@ -29,6 +29,10 @@ SITE = ROOT / "site"
 BASE = "https://freequota.pages.dev"
 GITHUB = "https://github.com/Alain314159/freequota"
 WORKER = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev"
+# Archived dataset (Zenodo, creator zorvanx) + Hugging Face mirror.
+ZENODO_CONCEPT_DOI = "10.5281/zenodo.25769525"
+ZENODO_VERSION_DOI = "10.5281/zenodo.25769526"
+HF_DATASET = "https://huggingface.co/datasets/zorvanx/freequota-free-tiers"
 # Donation address: must match site/index.html exactly (checked below).
 DONATION_ADDRESS = "0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372"
 
@@ -104,6 +108,244 @@ SUPPORT_LINE_ES = (
 )
 
 
+# ------------------------------------------------- newsletter + claim forms
+# Worker-backed forms (double opt-in newsletter; free claim by domain
+# proof). Consent is never pre-checked, the newsletter honeypot field is
+# named "website" (worker rejects filled submissions), and claiming is
+# stated everywhere as free with no ranking/verified effect.
+NEWSLETTER_CONSENT_EN = ("One email a week at most, only when verified "
+                         "free-tier changes were published. Unsubscribe "
+                         "in every issue.")
+NEWSLETTER_CONSENT_ES = ("Un correo por semana como máximo, solo cuando "
+                         "se hayan publicado cambios verificados de "
+                         "niveles gratuitos. Baja en cada número.")
+CLAIM_FREE_EN = ("Claiming is free and does not change ranking, order, "
+                 "scores or the verified free-tier badge.")
+CLAIM_FREE_ES = ("Reclamar es gratis y no cambia la clasificación, el "
+                 "orden, las puntuaciones ni la insignia de nivel "
+                 "gratuito verificado.")
+
+
+def newsletter_form(lang="en"):
+    es = lang == "es"
+    cats = "".join(
+        f'<option value="{esc(c)}">{esc(category_label(c))}</option>'
+        for c in sorted({x.get("category") or "other" for x in services}))
+    consent = NEWSLETTER_CONSENT_ES if es else NEWSLETTER_CONSENT_EN
+    return f"""<form data-newsletter-form data-locale="{lang}">
+<p><label>{'Correo' if es else 'Email'} <input type="email" name="email"
+required autocomplete="email" placeholder="you@example.com"></label></p>
+<p><label>{'Categorías (opcional; vacío = todas)' if es else 'Categories (optional; empty = all)'}
+<select name="categories" multiple size="6">{cats}</select></label></p>
+<p style="display:none" aria-hidden="true"><label>Website
+<input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><label><input type="checkbox" name="consent" required> {esc(consent)}</label></p>
+<p><button type="submit">{'Suscribirme' if es else 'Subscribe'}</button>
+<span data-newsletter-status role="status"></span></p></form>
+<script>
+document.querySelector("[data-newsletter-form]").addEventListener("submit", async function (e) {{
+  e.preventDefault();
+  var f = e.target, st = f.querySelector("[data-newsletter-status]");
+  st.textContent = "{'Enviando…' if es else 'Sending…'}";
+  try {{
+    var r = await fetch("{WORKER}/api/newsletter/subscribe", {{method: "POST",
+      headers: {{"Content-Type": "application/json"}},
+      body: JSON.stringify({{email: f.email.value, consent: f.consent.checked,
+        categories: Array.from(f.categories.selectedOptions).map(function (o) {{ return o.value; }}),
+        locale: f.dataset.locale, website: f.website.value}})}});
+    var d = await r.json();
+    st.textContent = d.note || d.error || ("HTTP " + r.status);
+  }} catch (err) {{ st.textContent = "{'Error de red; inténtalo de nuevo.' if es else 'Network error; please retry.'}"; }}
+}});
+</script>"""
+
+
+def newsletter_body(lang="en"):
+    es = lang == "es"
+    if es:
+        return ("<h1>Boletín semanal de cambios verificados</h1>"
+                "<p class='sub'>Un correo por semana como máximo, y solo "
+                "cuando se hayan publicado cambios verificados de niveles "
+                "gratuitos: cada entrada con su fuente oficial. Sin "
+                "anuncios ni posiciones pagadas. Si una semana no hay "
+                "cambios verificados, no hay correo.</p>"
+                "<p>Doble confirmación: nada empieza hasta que haces clic "
+                "en el enlace del correo de confirmación. Cada número "
+                "lleva baja de un clic que borra tu dirección al instante; "
+                "las solicitudes sin confirmar se borran en 30 días. Ver "
+                "<a href=\"/es/privacy/\">privacidad</a>.</p>"
+                + newsletter_form("es") + SUPPORT_LINE_ES)
+    return ("<h1>Weekly verified-change newsletter</h1>"
+            "<p class='sub'>One email a week at most, and only when "
+            "verified free-tier changes were published — every entry "
+            "with its official source. No ads, no paid placement. A week "
+            "with zero verified changes means zero email.</p>"
+            "<p>Double opt-in: nothing starts until you click the link "
+            "in the confirmation email. Every issue has a one-click "
+            "unsubscribe that deletes your address immediately; "
+            "unconfirmed requests are deleted within 30 days. See "
+            "<a href=\"/privacy/\">privacy</a>.</p>"
+            + newsletter_form("en") + SUPPORT_LINE)
+
+
+def claim_body(lang="en"):
+    es = lang == "es"
+    options = "".join(
+        f'<option value="{esc(x["id"])}">{esc(x["name"])}</option>'
+        for x in sorted(services, key=lambda x: x["name"].lower()))
+    t = {
+        "h1": "Reclama tu ficha (gratis)" if es else "Claim your listing (free)",
+        "sub": ("Si eres dueño de un servicio listado, demuestra el control "
+                "de su propio dominio y consigue la insignia de "
+                "completitud «owner-claimed», un informe del propietario "
+                "y un canal de correcciones revisado por una persona."
+                if es else
+                "If you own a listed service, prove control of its own "
+                "domain and get the owner-claimed completeness badge, an "
+                "owner report and a human-reviewed correction channel."),
+        "free": CLAIM_FREE_ES if es else CLAIM_FREE_EN,
+        "pick": "Servicio" if es else "Service",
+        "filter": "Filtrar servicios" if es else "Filter services",
+        "method": "Método de verificación" if es else "Verification method",
+        "dns": ("Registro DNS TXT en tu dominio" if es else
+                "DNS TXT record on your domain"),
+        "emailm": ("Buzón en el dominio del servicio" if es else
+                   "Inbox on the service domain"),
+        "badge": ("Insignia de completitud o meta en tu web" if es else
+                  "Completeness badge or meta tag on your site"),
+        "contact": ("Correo de contacto (para el método por correo debe "
+                    "estar en el dominio del servicio)" if es else
+                    "Contact email (for the email method it must be on "
+                    "the service domain)"),
+        "domain": ("Dominio (opcional; por defecto el del servicio)"
+                   if es else "Domain (optional; defaults to the service domain)"),
+        "page": ("URL https de la página con la insignia/meta (solo "
+                 "método insignia)" if es else
+                 "https URL of the page carrying the badge/meta (badge "
+                 "method only)"),
+        "consent": ("Acepto recibir solo correo de contacto de la "
+                    "reclamación y de reconfirmación." if es else
+                    "I consent to claim contact + reconfirmation mail only."),
+        "start": "Iniciar reclamación" if es else "Start claim",
+        "verify": "Verificar ahora" if es else "Verify now",
+        "how": ("Cómo funciona: elige el servicio y un método. DNS: añade "
+                "el registro TXT que te damos y pulsa Verificar. Correo: "
+                "te enviamos un enlace a ese buzón del dominio. Insignia: "
+                "pega la insignia o la meta en una página https de tu "
+                "dominio y pulsa Verificar. La insignia dice "
+                "«owner-claimed» solo tras pasar la verificación, nunca "
+                "«verified»: eso sigue siendo la comprobación de "
+                "FreeQuota en tu página oficial. Reconfirmación de un "
+                "clic cada 90 días." if es else
+                "How it works: pick the service and a method. DNS: add "
+                "the TXT record we give you, then press Verify. Email: we "
+                "mail a link to that domain inbox. Badge: embed the badge "
+                "or meta tag on an https page of your domain, then press "
+                "Verify. The badge says owner-claimed only after "
+                "verification passes, never “verified” — that stays "
+                "FreeQuota's own check of your official page. One-click "
+                "reconfirmation every 90 days."),
+    }
+    return f"""<h1>{esc(t['h1'])}</h1>
+<p class="sub">{esc(t['sub'])}</p>
+<p role="note" style="border:2px solid currentColor;border-radius:8px;padding:12px 16px"><strong>{esc(t['free'])}</strong></p>
+<p>{esc(t['how'])}</p>
+<form data-claim-form>
+<p><label>{esc(t['filter'])} <input type="search" data-claim-filter></label></p>
+<p><label>{esc(t['pick'])} <select name="service_id" required>{options}</select></label>
+<span data-claim-status role="status"></span></p>
+<fieldset><legend>{esc(t['method'])}</legend>
+<label><input type="radio" name="method" value="dns_txt" checked> {esc(t['dns'])}</label><br>
+<label><input type="radio" name="method" value="email_domain"> {esc(t['emailm'])}</label><br>
+<label><input type="radio" name="method" value="badge_embed"> {esc(t['badge'])}</label>
+</fieldset>
+<p><label>{esc(t['contact'])} <input type="email" name="contact_email" required autocomplete="email"></label></p>
+<p><label>{esc(t['domain'])} <input name="domain" placeholder="example.com"></label></p>
+<p><label>{esc(t['page'])} <input type="url" name="page_url" placeholder="https://example.com/"></label></p>
+<p><label><input type="checkbox" name="consent" required> {esc(t['consent'])}</label></p>
+<p><button type="submit">{esc(t['start'])}</button></p>
+</form>
+<div data-claim-result role="status"></div>
+<script>
+(function () {{
+  var f = document.querySelector("[data-claim-form]");
+  var out = document.querySelector("[data-claim-result]");
+  var status = f.querySelector("[data-claim-status]");
+  var pending = null;
+  var wanted = new URLSearchParams(location.search).get("service");
+  if (wanted && f.service_id.querySelector('option[value="' + wanted + '"]'))
+    f.service_id.value = wanted;
+  f.querySelector("[data-claim-filter]").addEventListener("input", function (e) {{
+    var q = e.target.value.toLowerCase(), first = null;
+    Array.from(f.service_id.options).forEach(function (o) {{
+      o.hidden = q && o.textContent.toLowerCase().indexOf(q) < 0;
+      if (!o.hidden && !first) first = o;
+    }});
+    if (first) f.service_id.value = first.value;
+  }});
+  function showStatus() {{
+    fetch("{WORKER}/api/service-claim/status?service_id=" + encodeURIComponent(f.service_id.value))
+      .then(function (r) {{ return r.json(); }})
+      .then(function (d) {{
+        status.textContent = d.error || (d.claimed
+          ? "owner-claimed · " + d.completeness.percent + "% complete"
+          : "unclaimed · " + d.completeness.percent + "% complete");
+      }}).catch(function () {{ status.textContent = ""; }});
+  }}
+  f.service_id.addEventListener("change", showStatus); showStatus();
+  function line(text) {{ var p = document.createElement("p"); p.textContent = text; out.appendChild(p); return p; }}
+  function code(text) {{ var pre = document.createElement("pre"); pre.textContent = text; out.appendChild(pre); return pre; }}
+  f.addEventListener("submit", async function (e) {{
+    e.preventDefault(); out.textContent = ""; pending = null;
+    var method = f.querySelector('input[name="method"]:checked').value;
+    var body = {{service_id: f.service_id.value, method: method,
+      contact_email: f.contact_email.value, consent: f.consent.checked}};
+    if (f.domain.value.trim()) body.domain = f.domain.value.trim();
+    if (method === "badge_embed") body.page_url = f.page_url.value.trim();
+    try {{
+      var r = await fetch("{WORKER}/api/service-claim/start", {{method: "POST",
+        headers: {{"Content-Type": "application/json"}}, body: JSON.stringify(body)}});
+      var d = await r.json();
+      if (!r.ok) {{ line(d.error || ("HTTP " + r.status)); return; }}
+      line(d.note); line(d.next);
+      if (method === "dns_txt")
+        code("_freequota-claim." + d.domain + "  TXT  freequota-claim=" + d.token);
+      if (method === "badge_embed" && d.embed) {{
+        code(d.embed.html);
+        code(d.embed.meta.replace("TOKEN_FROM_CLAIM_START", d.token));
+      }}
+      if (d.token) {{
+        pending = d;
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = "{esc(t['verify'])}";
+        b.addEventListener("click", verify);
+        out.appendChild(b);
+      }}
+    }} catch (err) {{ line("Network error; please retry."); }}
+  }});
+  async function verify() {{
+    try {{
+      var r = await fetch("{WORKER}/api/service-claim/verify", {{method: "POST",
+        headers: {{"Content-Type": "application/json"}},
+        body: JSON.stringify({{claim_id: pending.claim_id, token: pending.token}})}});
+      var d = await r.json();
+      if (!r.ok) {{ line(d.error || ("HTTP " + r.status)); return; }}
+      line(d.note);
+      var p = line("Owner token (shown once — save it now): ");
+      var c = document.createElement("code"); c.textContent = d.owner_token; p.appendChild(c);
+      var copy = document.createElement("button");
+      copy.type = "button"; copy.textContent = "Copy owner token";
+      copy.addEventListener("click", function () {{ navigator.clipboard.writeText(d.owner_token); }});
+      out.appendChild(copy);
+      showStatus();
+    }} catch (err) {{ line("Network error; please retry."); }}
+  }}
+}})();
+</script>
+{SUPPORT_LINE_ES if es else SUPPORT_LINE}"""
+
+
+
 def json_ld_script(blocks):
     """Serialize JSON-LD block(s); escape </ so data can never break out."""
     if not blocks:
@@ -146,7 +388,8 @@ def item_list_ld(name, services_list):
     }
 
 
-def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
+def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
+         indexable=True):
     """Full HTML page with canonical + Open Graph + Twitter meta.
 
     `alternates` is a sequence of (hreflang, path) pairs for the same page
@@ -156,6 +399,8 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
     """
     desc = trunc(desc, 160)
     url = BASE + path
+    robots = ("" if indexable else
+              '\n<meta name="robots" content="noindex,follow">')
     hreflang = "".join(
         f'<link rel="alternate" hreflang="{esc(code)}" href="{esc(BASE + alt_path)}">'
         for code, alt_path in alternates
@@ -177,15 +422,17 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
     if lang == "es":
         footer = (
             'Verificado en las páginas oficiales · <a href="/services/">Servicios</a> '
-            '· <a href="/best/">Categorías</a> '
-            '· <a href="/alternatives/">Alternativas</a> '
-            '· <a href="/compare/">Comparar</a> '
-            '· <a href="/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/badge/">Insignia</a> '
-            '· <a href="/methodology/">Metodología</a> '
-            '· <a href="/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> '
+            '· <a href="/es/best/">Categorías</a> '
+            '· <a href="/es/alternatives/">Alternativas</a> '
+            '· <a href="/es/compare/">Comparar</a> '
+            '· <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> '
+            '· <a href="/es/methodology/">Metodología</a> '
+            '· <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> '
+            '· <a href="/es/newsletter/">Boletín semanal</a> '
+            '· <a href="/es/claim/">Reclamar ficha</a> '
             '· <a href="/es/privacy/">Privacidad</a> '
             '· <a href="/#support">♥ Apoyar</a> '
-            '· <a href="/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
+            '· <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/" hreflang="en" lang="en">English</a> '
             f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
         )
@@ -199,6 +446,8 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
             '· <a href="/data/">Dataset</a> · <a href="/developers/">API/MCP</a> · <a href="/badge/">Badge</a> '
             '· <a href="/methodology/">Methodology</a> '
             '· <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> '
+            '· <a href="/newsletter/">Weekly newsletter</a> '
+            '· <a href="/claim/">Claim listing</a> '
             '· <a href="/privacy/">Privacy</a> '
             '· <a href="/#support">♥ Support</a> '
             '· <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> '
@@ -212,7 +461,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#171221">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="{esc(url)}">{hreflang}
+<link rel="canonical" href="{esc(url)}">{hreflang}{robots}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
@@ -409,6 +658,51 @@ def compare_slug(a_id, b_id):
     return f"{a_id}-vs-{b_id}"
 
 
+# ------------------------------------------------------- indexation gate
+# Template-level gate: a generated page is indexable only when it has
+# both demand and density. Demand = the curated lists above (services
+# people actually search alternatives/comparisons for) and the six hub
+# categories; density = enough real dataset content on the page itself.
+# Pages that fail stay published and linked (follow) but carry
+# noindex,follow and are excluded from every sitemap segment, so thin
+# template pages cannot dilute the index. Spanish mirrors inherit the
+# gate of their English counterpart. Thresholds are deliberately below
+# current dense pages and above the thinnest ones (e.g. infra compare
+# pairs with ~11 populated rows vs 17-21 for AI pairs).
+GATE = {
+    "alternatives_min_matches": 8,
+    "alternatives_min_free": 5,
+    "compare_min_rows": 14,
+    "hub_min_free": 8,
+    "weekly_min_changes": 1,
+}
+noindex_paths = set()
+
+
+def gate(path, indexable):
+    """Record the gate decision for `path`; return it for page()."""
+    if not indexable:
+        noindex_paths.add(path)
+    return indexable
+
+
+def alternatives_indexable(s):
+    alts = alternatives(s, limit=12)
+    return (len(alts) >= GATE["alternatives_min_matches"]
+            and sum(1 for a in alts if a.get("has_free_tier"))
+            >= GATE["alternatives_min_free"])
+
+
+def compare_indexable(a, b, populated_rows):
+    return (populated_rows >= GATE["compare_min_rows"]
+            and bool(a.get("verified_at")) and bool(b.get("verified_at")))
+
+
+def hub_indexable(slug):
+    return (sum(1 for s in hub_items[slug] if s.get("has_free_tier"))
+            >= GATE["hub_min_free"])
+
+
 def yes_no(value):
     if value is True:
         return "Yes"
@@ -556,10 +850,27 @@ for s in services:
         '<button type="submit">Follow</button> '
         '<span data-follow-status role="status"></span></form></section>'
     )
+    # Completeness/claim is deliberately a separate section from the
+    # verified-facts box above: owner-claimed (domain proof) must never
+    # blur with verified (FreeQuota's own free-tier check).
+    claim_section = (
+        '<section aria-label="Listing claim" style="border:1px dashed '
+        'currentColor;border-radius:8px;padding:12px 16px;margin:16px 0">'
+        "<h2>Listing completeness</h2>"
+        f'<p><img src="{WORKER}/api/service-claim/badge/{esc(s["id"])}.svg" '
+        f'alt="FreeQuota listing completeness for {esc(s["name"])}" '
+        'height="20"></p>'
+        "<p>This badge reports how complete the listing data is and "
+        "whether the owner has claimed it by proving control of the "
+        "service domain. It is separate from the verified free-tier "
+        "badge above. " + CLAIM_FREE_EN + "</p>"
+        f'<p><a href="/claim/?service={esc(s["id"])}">Claim this '
+        "listing (free)</a></p></section>"
+    )
     body = (
         breadcrumb(s)
         + f"<h1>{esc(h1)}</h1><p class='sub'>{esc(s.get('tagline'))}</p>"
-        + banner + trust + table
+        + banner + trust + claim_section + table
         + f"<p>{' · '.join(source_bits)}</p>"
         + SUPPORT_LINE
         + alt_html
@@ -616,6 +927,7 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     written += write_if_changed(
         SITE / "best" / slug / "index.html",
         page(title, desc, body, f"/best/{slug}/",
+             indexable=gate(f"/best/{slug}/", hub_indexable(slug)),
              alternates=(("en", f"/best/{slug}/"), ("es", f"/es/best/{slug}/")),
              json_ld=[breadcrumb_ld([("Home", "/"), ("Categories", "/best/"),
                                      (title, None)]),
@@ -683,6 +995,7 @@ written += write_if_changed(
          "Verified free LLM APIs, AI image, video, music, writing and "
          "chatbot options, ranked free-first.",
          best_index_body, "/best/",
+         alternates=(("en", "/best/"), ("es", "/es/best/")),
          json_ld=breadcrumb_ld([("Home", "/"), ("Categories", None)])),
 )
 
@@ -746,6 +1059,10 @@ for s in TOP_ALTERNATIVES:
         SITE / "alternatives" / s["id"] / "index.html",
         page(f"Alternatives to {s['name']}", desc, body,
              f"/alternatives/{s['id']}/",
+             indexable=gate(f"/alternatives/{s['id']}/",
+                            alternatives_indexable(s)),
+             alternates=(("en", f"/alternatives/{s['id']}/"),
+                         ("es", f"/es/alternatives/{s['id']}/")),
              json_ld=[breadcrumb_ld(
                  [("Home", "/"), ("Alternatives", "/alternatives/"),
                   (s["name"], None)]),
@@ -768,6 +1085,7 @@ written += write_if_changed(
         "people most often look for alternatives to, free tiers first.</p>"
         + "".join(alt_index_rows) + SUPPORT_LINE,
         "/alternatives/",
+        alternates=(("en", "/alternatives/"), ("es", "/es/alternatives/")),
     ),
 )
 
@@ -853,6 +1171,10 @@ for a_id, b_id in COMPARE_PAIRS:
         SITE / "compare" / compare_slug(a_id, b_id) / "index.html",
         page(f"{a['name']} vs {b['name']}", desc, body,
              f"/compare/{compare_slug(a_id, b_id)}/",
+             indexable=gate(f"/compare/{compare_slug(a_id, b_id)}/",
+                            compare_indexable(a, b, len(rows))),
+             alternates=(("en", f"/compare/{compare_slug(a_id, b_id)}/"),
+                         ("es", f"/es/compare/{compare_slug(a_id, b_id)}/")),
              json_ld=breadcrumb_ld(
                  [("Home", "/"), ("Compare", "/compare/"),
                   (f"{a['name']} vs {b['name']}", None)])),
@@ -874,6 +1196,7 @@ written += write_if_changed(
         "card required, expiry and models, with no declared winner.</p>"
         + "".join(compare_index_rows) + SUPPORT_LINE,
         "/compare/",
+        alternates=(("en", "/compare/"), ("es", "/es/compare/")),
     ),
 )
 
@@ -919,14 +1242,18 @@ es_landing_body = (
       'make music, code for free"></label> '
       '<button type="submit">Buscar</button></form>'
     + "<h2>Explorar por categoría</h2>" + es_hub_rows
-    + "<h2>Más en FreeQuota (en inglés)</h2><ul>"
-      "<li><a href=\"/\">Directorio completo y buscador</a></li>"
-      "<li><a href=\"/alternatives/\">Alternativas gratuitas a servicios "
+    + "<h2>Más en FreeQuota</h2><ul>"
+      "<li><a href=\"/es/best/\">Categorías</a></li>"
+      "<li><a href=\"/es/alternatives/\">Alternativas gratuitas a servicios "
       "populares</a></li>"
-      "<li><a href=\"/compare/\">Comparaciones lado a lado</a></li>"
-      "<li><a href=\"/changes/\">Cambios y recortes de niveles "
+      "<li><a href=\"/es/compare/\">Comparaciones lado a lado</a></li>"
+      "<li><a href=\"/es/changes/\">Cambios y recortes de niveles "
       "gratuitos</a></li>"
-      "<li><a href=\"/methodology/\">Metodología de verificación</a></li>"
+      "<li><a href=\"/es/statistics/\">Estadísticas de niveles gratuitos</a></li>"
+      "<li><a href=\"/es/data/\">Datos descargables (JSON/CSV)</a></li>"
+      "<li><a href=\"/es/badge/\">Insignia verificada</a></li>"
+      "<li><a href=\"/es/methodology/\">Metodología de verificación</a></li>"
+      "<li><a href=\"/\">Directorio completo y buscador (en inglés)</a></li>"
       "</ul>"
       "<p>Un nivel gratuito de verdad no es una prueba temporal ni un "
       "crédito único: aquí se distinguen siempre, y si la página oficial "
@@ -985,9 +1312,207 @@ for slug in HUBS:
     written += write_if_changed(
         SITE / "es" / "best" / slug / "index.html",
         page(HUB_TITLES_ES[slug], desc, body, f"/es/best/{slug}/", lang="es",
+             indexable=gate(f"/es/best/{slug}/", hub_indexable(slug)),
              alternates=(("en", f"/best/{slug}/"),
                          ("es", f"/es/best/{slug}/"))),
     )
+
+# Spanish mirrors of the index/alternatives/compare templates. Chrome and
+# explanation in Spanish; per-service data stays in English and says so
+# (ES_DATA_NOTE), exactly like the Spanish hubs. Same indexation gate.
+written += write_if_changed(
+    SITE / "es" / "best" / "index.html",
+    page("Niveles gratuitos por categoría",
+         "Opciones gratuitas verificadas de LLM, imagen, video, música, "
+         "escritura y chatbots con IA, primero las gratuitas.",
+         "<h1>Niveles gratuitos por categoría</h1>"
+         "<p class='sub'>Opciones gratuitas verificadas por categoría, "
+         "primero los niveles gratuitos y luego por calidad registrada.</p>"
+         + ES_DATA_NOTE + es_hub_rows
+         + f'<p>¿Buscas otra cosa? Mira <a href="/services/">los '
+           f"{len(services)} servicios</a> (fichas en inglés).</p>"
+         + SUPPORT_LINE_ES,
+         "/es/best/", lang="es",
+         alternates=(("en", "/best/"), ("es", "/es/best/")),
+         json_ld=breadcrumb_ld([("Inicio", "/es/"),
+                                ("Categorías", None)])),
+)
+
+
+def service_row_es(s):
+    quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
+    badge = "" if s.get("has_free_tier") else " · <strong>sin nivel gratuito</strong>"
+    return (
+        f"<div class='change'><a href='/services/{esc(s['id'])}/' "
+        f"hreflang='en' lang='en'>"
+        f"<b>{esc(s['name'])}</b></a>{quality}{badge} — "
+        f"{esc(trunc(s.get('free_tier'), 180))} "
+        "<span>(ficha en inglés)</span></div>"
+    )
+
+
+alt_index_rows_es = []
+for s in TOP_ALTERNATIVES:
+    alts = alternatives(s, limit=12)
+    free_alts = [a for a in alts if a.get("has_free_tier")]
+    status = (
+        f"{esc(s['name'])} tiene nivel gratuito: "
+        f"{esc(trunc(s.get('free_tier'), 180))}"
+        if s.get("has_free_tier") else
+        f"{esc(s['name'])} no ofrece actualmente un nivel gratuito"
+        + (f" — {esc(trunc(s.get('free_tier'), 180))}"
+           if s.get("free_tier") else ".")
+    )
+    compare_links_es = "".join(
+        f"<li><a href='/es/compare/{compare_slug(a, b)}/'>"
+        f"{esc(by_id[a]['name'])} frente a {esc(by_id[b]['name'])}</a></li>"
+        for a, b in COMPARE_PAIRS if s["id"] in (a, b)
+    )
+    body = (
+        f"<h1>Alternativas a {esc(s['name'])}</h1>"
+        f"<p class='sub'>{esc(s.get('tagline'))}</p>"
+        f"<p>{status}</p>"
+        + ES_DATA_NOTE
+        + f"<p>Los {len(alts)} servicios siguientes son las coincidencias "
+          "más cercanas en los datos de FreeQuota, por casos de uso "
+          f"compartidos ({esc(', '.join(s.get('use_cases') or []))}) y "
+          f"categoría ({esc(category_label(s.get('category')))}), primero "
+          "los que tienen nivel gratuito real y luego por nivel de "
+          "calidad registrado (frontier, strong, good, basic). Es una "
+          "coincidencia de datos, no una clasificación manual, y el pago "
+          "nunca la afecta. Los límites se verifican en las páginas "
+          "oficiales; confirma siempre en la página oficial antes de "
+          "depender de un nivel gratuito.</p>"
+        + "".join(service_row_es(a) for a in alts)
+        + f"<p><a href='/services/{esc(s['id'])}/' hreflang='en' lang='en'>"
+          f"Detalles del nivel gratuito de {esc(s['name'])} (en inglés)</a></p>"
+        + (f"<h2>Comparar {esc(s['name'])}</h2><ul>{compare_links_es}</ul>"
+           if compare_links_es else "")
+        + SUPPORT_LINE_ES
+    )
+    desc = (
+        f"{len(free_alts)} alternativas a {s['name']} con nivel gratuito: "
+        + ", ".join(a["name"] for a in free_alts[:5])
+    )
+    written += write_if_changed(
+        SITE / "es" / "alternatives" / s["id"] / "index.html",
+        page(f"Alternativas a {s['name']}", desc, body,
+             f"/es/alternatives/{s['id']}/", lang="es",
+             indexable=gate(f"/es/alternatives/{s['id']}/",
+                            alternatives_indexable(s)),
+             alternates=(("en", f"/alternatives/{s['id']}/"),
+                         ("es", f"/es/alternatives/{s['id']}/")),
+             json_ld=[breadcrumb_ld(
+                 [("Inicio", "/es/"), ("Alternativas", "/es/alternatives/"),
+                  (s["name"], None)]),
+                 item_list_ld(f"Alternativas a {s['name']}", alts)]),
+    )
+    alt_index_rows_es.append(
+        f"<div class='change'><a href='/es/alternatives/{esc(s['id'])}/'>"
+        f"<b>Alternativas a {esc(s['name'])}</b></a> — "
+        f"{len(free_alts)} de {len(alts)} coincidencias tienen nivel "
+        "gratuito</div>"
+    )
+
+written += write_if_changed(
+    SITE / "es" / "alternatives" / "index.html",
+    page(
+        "Alternativas gratuitas a servicios populares",
+        "Alternativas con nivel gratuito real a "
+        + ", ".join(s["name"] for s in TOP_ALTERNATIVES[:5]) + " y más.",
+        "<h1>Alternativas gratuitas a servicios populares</h1>"
+        "<p class='sub'>Las coincidencias más cercanas de los datos para "
+        "los servicios a los que más se buscan alternativas, primero los "
+        "niveles gratuitos.</p>"
+        + ES_DATA_NOTE
+        + "".join(alt_index_rows_es) + SUPPORT_LINE_ES,
+        "/es/alternatives/", lang="es",
+        alternates=(("en", "/alternatives/"), ("es", "/es/alternatives/")),
+    ),
+)
+
+COMPARE_LABELS_ES = {
+    "Free tier": "Nivel gratuito", "Card required": "Pide tarjeta",
+    "Expires": "Vence", "Free models": "Modelos gratuitos",
+    "Paid unlocks": "Qué desbloquea el pago", "Paid from": "Pago desde",
+    "Benchmark": "Benchmark", "Quality tier": "Nivel de calidad",
+    "Best for": "Ideal para", "Regions": "Regiones",
+    "Context window": "Ventana de contexto", "Access": "Acceso",
+    "Category": "Categoría", "Use cases": "Casos de uso",
+    "Specialty": "Especialidad",
+    "Commercial use on free tier": "Uso comercial en el nivel gratuito",
+    "Trains on free-tier data": "Entrena con datos del nivel gratuito",
+    "Ads on free tier": "Anuncios en el nivel gratuito",
+    "Watermark on free tier": "Marca de agua en el nivel gratuito",
+    "Notes": "Notas", "Decision notes": "Notas de decisión",
+    "Verified": "Verificado",
+}
+compare_index_rows_es = []
+for a_id, b_id in COMPARE_PAIRS:
+    a, b = by_id[a_id], by_id[b_id]
+    rows = []
+    for label, get in COMPARE_FIELDS:
+        va, vb = get(a), get(b)
+        if va or vb:
+            rows.append(
+                f"<tr><th>{esc(COMPARE_LABELS_ES.get(label, label))}</th>"
+                f"<td>{esc(va or '—')}</td><td>{esc(vb or '—')}</td></tr>"
+            )
+    body = (
+        f"<h1>{esc(a['name'])} frente a {esc(b['name'])}</h1>"
+        f"<p class='sub'>{esc(a.get('tagline'))} — comparado con — "
+        f"{esc(b.get('tagline'))}</p>"
+        + ES_DATA_NOTE
+        + "<p>Lado a lado desde los datos de FreeQuota, verificados en las "
+          "páginas oficiales. Aquí no se declara ningún ganador: cuál te "
+          "conviene depende de los límites, modelos y condiciones que "
+          "necesites; lee las filas que te importen y confirma en la "
+          "página oficial antes de depender de cualquiera de los dos "
+          "niveles gratuitos.</p>"
+        f"<table><tr><th></th><th>{esc(a['name'])}</th>"
+        f"<th>{esc(b['name'])}</th></tr>{''.join(rows)}</table>"
+        f"<p><a href='/services/{esc(a['id'])}/' hreflang='en' lang='en'>"
+        f"{esc(a['name'])} (ficha en inglés)</a> · "
+        f"<a href='/services/{esc(b['id'])}/' hreflang='en' lang='en'>"
+        f"{esc(b['name'])} (ficha en inglés)</a></p>"
+        + SUPPORT_LINE_ES
+    )
+    written += write_if_changed(
+        SITE / "es" / "compare" / compare_slug(a_id, b_id) / "index.html",
+        page(f"{a['name']} frente a {b['name']}",
+             f"{a['name']} frente a {b['name']}: nivel gratuito, tarjeta, "
+             "vencimiento, modelos y límites lado a lado, verificados en "
+             "las páginas oficiales.",
+             body, f"/es/compare/{compare_slug(a_id, b_id)}/", lang="es",
+             indexable=gate(f"/es/compare/{compare_slug(a_id, b_id)}/",
+                            compare_indexable(a, b, len(rows))),
+             alternates=(("en", f"/compare/{compare_slug(a_id, b_id)}/"),
+                         ("es", f"/es/compare/{compare_slug(a_id, b_id)}/")),
+             json_ld=breadcrumb_ld(
+                 [("Inicio", "/es/"), ("Comparar", "/es/compare/"),
+                  (f"{a['name']} frente a {b['name']}", None)])),
+    )
+    compare_index_rows_es.append(
+        f"<div class='change'><a href='/es/compare/{compare_slug(a_id, b_id)}/'>"
+        f"<b>{esc(a['name'])} frente a {esc(b['name'])}</b></a></div>"
+    )
+
+written += write_if_changed(
+    SITE / "es" / "compare" / "index.html",
+    page(
+        "Comparar niveles gratuitos lado a lado",
+        "Comparaciones factuales lado a lado de servicios populares: "
+        + "; ".join(f"{by_id[a]['name']} frente a {by_id[b]['name']}"
+                    for a, b in COMPARE_PAIRS[:3]) + ".",
+        "<h1>Comparar niveles gratuitos lado a lado</h1>"
+        "<p class='sub'>Comparaciones factuales desde los datos: límites, "
+        "tarjeta, vencimiento y modelos, sin ganador declarado.</p>"
+        + ES_DATA_NOTE
+        + "".join(compare_index_rows_es) + SUPPORT_LINE_ES,
+        "/es/compare/", lang="es",
+        alternates=(("en", "/compare/"), ("es", "/es/compare/")),
+    ),
+)
 
 # ---------------------------------------------------------------- changes + RSS
 # Map change entries to service pages by exact/normalised name, with a few
@@ -1042,10 +1567,25 @@ written += write_if_changed(
     SITE / "changes" / "index.html",
     page(f"Free tier changes {datetime.now(timezone.utc).year}",
          "Tracked free-tier cuts and changes, newest first, with sources.",
-         changes_body, "/changes/"),
+         changes_body, "/changes/",
+         alternates=(("en", "/changes/"), ("es", "/es/changes/"))),
 )
 
-
+written += write_if_changed(
+    SITE / "es" / "changes" / "index.html",
+    page(f"Cambios de niveles gratuitos {datetime.now(timezone.utc).year}",
+         "Cambios y recortes de niveles gratuitos seguidos, primero los "
+         "más recientes, con fuentes oficiales.",
+         "<h1>Cambios y recortes de niveles gratuitos</h1>"
+         "<p class='sub'>Cambios seguidos, primero los más recientes. "
+         "Suscríbete por <a href='/feed.xml'>RSS</a>. Ver también los "
+         "<a href='/es/changes/weekly/'>informes semanales</a> y las "
+         "<a href='/es/statistics/'>estadísticas</a>. Los resúmenes de "
+         "cada cambio se muestran en su texto original en inglés.</p>"
+         + "".join(change_rows) + SUPPORT_LINE_ES,
+         "/es/changes/", lang="es",
+         alternates=(("en", "/changes/"), ("es", "/es/changes/"))),
+)
 
 # ------------------------------------------------------- weekly reports
 # Completed ISO weeks only, from verified published changes (never bot
@@ -1106,6 +1646,7 @@ for _mon, _sun, _items in _weekly:
             SITE / _path.strip("/") / "index.html",
             page(_title, f"{len(_items)} verified free-tier changes, {_mon} to {_sun}, with official sources.",
                  _body, _path, lang=_lang,
+                 indexable=gate(_path, len(_items) >= GATE["weekly_min_changes"]),
                  alternates=(("en", f"/changes/weekly/{_wid}/"),
                              ("es", f"/es/changes/weekly/{_wid}/"))))
 for _lang, _path, _title in (("en", "/changes/weekly/", "Weekly free tier change reports"),
@@ -1210,8 +1751,74 @@ written += write_if_changed(
          f"free tier; {_no_card} confirmed card-free. Free-tier "
          "statistics by category, computed from the verified dataset.",
          statistics_body, "/statistics/",
+         alternates=(("en", "/statistics/"), ("es", "/es/statistics/")),
          json_ld=breadcrumb_ld([("Home", "/"),
                                 ("Free tier statistics", None)])),
+)
+
+statistics_body_es = f"""<h1>Estadísticas de niveles gratuitos</h1>
+<p class="sub">A {datetime.now(timezone.utc).date().isoformat()} (datos verificados del {min(_verified_dates) if _verified_dates else ""} al {max(_verified_dates) if _verified_dates else ""}).</p>
+<p class="sub">Lo que {len(services)} servicios de IA y para
+desarrolladores ofrecen de verdad gratis, calculado desde los datos de
+FreeQuota, donde cada entrada se verifica en la página oficial de
+precios.</p>
+<h2>Las cifras principales</h2>
+<ul>
+<li><strong>{len(_free)} de {len(services)} servicios
+({pct(len(_free), len(services))}) tienen un nivel gratuito real.</strong>
+Los otros {len(services) - len(_free)} se listan con honestidad como sin
+nivel gratuito: una prueba o un crédito único nunca cuenta como nivel
+gratuito.</li>
+<li><strong>Sin tarjeta:</strong> {_no_card} niveles gratuitos están
+confirmados sin tarjeta y {_card} la piden; en {_card_unknown} la página
+oficial no lo dice, así que FreeQuota registra «no consta» en lugar de
+adivinar. Entre los {_no_card + _card} donde consta,
+{pct(_no_card, _no_card + _card)} no piden tarjeta.</li>
+<li><strong>Vencimiento:</strong> {_never_expires} niveles gratuitos
+constan como que nunca vencen; el resto se reinicia, es una cantidad
+única, tiene otro vencimiento declarado o la página oficial no declara
+ninguno.</li>
+<li><strong>Acceso:</strong> de los {len(_free)} niveles gratuitos,
+{_access.get('api', 0)} son solo API, {_access.get('app', 0)} solo
+aplicación y {_access.get('both', 0)} ofrecen ambas cosas.</li>
+<li><strong>Entrenamiento con datos del nivel gratuito:</strong>
+registrado en {len(_trains_known)} niveles gratuitos; {_trains_yes} de
+ellos ({pct(_trains_yes, len(_trains_known))}) pueden entrenar con el
+contenido del nivel gratuito.</li>
+<li><strong>Anuncios:</strong> registrado en {len(_ads_known)} niveles
+gratuitos; {_ads_yes} de ellos muestran anuncios en el plan
+gratuito.</li>
+<li><strong>Registro de cambios:</strong> {len(_changes_2026)} cambios
+confirmados seguidos en 2026.</li>
+</ul>
+<h2>Niveles gratuitos por categoría</h2>
+<p>Las 15 categorías más grandes de {len(by_category)} (nombres de
+categoría en inglés, como en los datos). Es un directorio curado, no un
+censo de todo el mercado: lee las proporciones como «de los servicios
+que sigue FreeQuota».</p>
+<table><thead><tr><th>Categoría</th><th>Seguidos</th><th>Con nivel
+gratuito</th><th>Proporción</th></tr></thead>
+<tbody>{''.join(_cat_rows)}</tbody></table>
+<h2>Cómo leer estas cifras</h2>
+<p>Las entradas se verificaron por última vez entre el
+{_verified_dates[0]} y el {_verified_dates[-1]} en las páginas oficiales
+(URL de la fuente y fecha en cada ficha, en inglés). Cuando una página
+oficial no declara tarjeta, vencimiento o política de datos, los datos
+lo dicen y la estadística lo excluye del denominador: lo desconocido
+nunca cuenta como «no». Los datos completos se descargan (MIT) desde la
+<a href="/es/data/">página de datos</a>; la metodología está en la
+<a href="/es/methodology/">página de metodología</a>.</p>
+{SUPPORT_LINE_ES}"""
+written += write_if_changed(
+    SITE / "es" / "statistics" / "index.html",
+    page("Estadísticas de niveles gratuitos",
+         f"{len(_free)} de {len(services)} servicios seguidos tienen un "
+         f"nivel gratuito real; {_no_card} confirmados sin tarjeta. "
+         "Estadísticas por categoría desde los datos verificados.",
+         statistics_body_es, "/es/statistics/", lang="es",
+         alternates=(("en", "/statistics/"), ("es", "/es/statistics/")),
+         json_ld=breadcrumb_ld([("Inicio", "/es/"),
+                                ("Estadísticas de niveles gratuitos", None)])),
 )
 
 # 2026 recap: changes.json also holds verification corrections (entries
@@ -1405,6 +2012,52 @@ page proving the current limit. No official source, no merge. Always
 confirm on the official page before depending on a free tier in
 production.</p>"""
 
+methodology_body_es = f"""<h1>Metodología</h1>
+<p class="sub">Cómo se verifica cada entrada de FreeQuota, y qué hace y
+qué no hace el bot diario.</p>
+<h2>Verificación</h2>
+<ul>
+<li>Cada servicio se comprueba en su <strong>página oficial de precios o
+documentación</strong>: esa página se enlaza como fuente en cada ficha,
+con la fecha de la última verificación.</li>
+<li>Los límites del nivel gratuito se registran como números concretos
+(peticiones, créditos, almacenamiento, puestos), no palabras de
+marketing como «generoso».</li>
+<li>Si pide tarjeta y cuándo vence un nivel gratuito solo se registra
+cuando una página oficial lo declara. Si no lo dice, la entrada dice
+«no consta» en lugar de adivinar.</li>
+<li>Los servicios <strong>sin nivel gratuito</strong> se listan como tal,
+con cualquier prueba o crédito único descrito aparte: una prueba nunca
+se presenta como nivel gratuito.</li>
+<li>La información de benchmarks y modelos solo se muestra donde se
+registró desde una fuente, enlazada en la ficha.</li>
+</ul>
+<h2>El bot diario</h2>
+<p>Un bot vuelve a comprobar a diario las páginas oficiales y calcula el
+hash de su texto visible. Cuando una página de precios bloquea al bot,
+calcula el hash de una página oficial secundaria (documentación,
+registro de cambios, estado o versiones oficiales): una señal más débil,
+contada aparte como cobertura «secundaria». Las entradas sin comprobación
+automática que funcione se ponen en cola para revisión manual en un
+issue semanal de cobertura, en lugar de saltarse en silencio. Cuando una
+página comprobada cambia, el bot <strong>marca el servicio para
+reverificación humana</strong> (las marcas sin revisar no se publican).
+El bot nunca edita límites por sí mismo: un cambio marcado solo se
+publica después de leer el límite nuevo en la página oficial.</p>
+<h2>Clasificación</h2>
+<p>Las páginas de categoría listan primero los servicios con nivel
+gratuito real y luego por nivel de calidad registrado (frontier, strong,
+good). Las alternativas de cada ficha prefieren servicios con nivel
+gratuito en la misma categoría o caso de uso. <strong>El pago nunca
+afecta la clasificación</strong>, la inclusión, los límites ni la
+verificación: ver <a href="/es/sponsor/">patrocinio</a>.</p>
+<h2>Correcciones</h2>
+<p>Los niveles gratuitos cambian constantemente. Si una entrada está mal
+o desactualizada, abre un issue o pull request en
+<a href="{GITHUB}">GitHub</a> con la página oficial que pruebe el límite
+actual. Sin fuente oficial no hay fusión. Confirma siempre en la página
+oficial antes de depender de un nivel gratuito en producción.</p>"""
+
 about_body = f"""<h1>About FreeQuota</h1>
 <p class="sub">A verified directory of free tiers for AI APIs and developer
 services — with the real limits, whether a card is required, and when they
@@ -1432,6 +2085,35 @@ surprise bill or a dead free tier, you can chip in:</p>
 founding slots at 29 USDT for 30 days with a 50-click guarantee.
 Businesses can <a href="/sponsor/">sponsor FreeQuota</a>; payment never
 affects ranking.</p>"""
+
+about_body_es = f"""<h1>Acerca de FreeQuota</h1>
+<p class="sub">Un directorio verificado de niveles gratuitos de APIs de
+IA y servicios para desarrolladores, con los límites reales, si pide
+tarjeta y cuándo vencen.</p>
+<p>Los datos siguen actualmente <strong>{len(services)}
+servicios</strong>, de los cuales <strong>{free_count} tienen un nivel
+gratuito real</strong> y {len(services) - free_count} se listan con
+honestidad como sin nivel gratuito. Cada entrada se verifica en la
+página oficial de precios y un bot vigila a diario las páginas oficiales
+cuando se pueden descargar (ver la
+<a href="/es/methodology/">metodología</a>).</p>
+<p>Los datos son abiertos con licencia MIT en
+<a href="{GITHUB}">GitHub</a>: cualquiera puede reutilizarlos, auditarlos
+o corregirlos. Las cifras agregadas están en la
+<a href="/es/statistics/">página de estadísticas</a> y los recortes y
+cambios recientes en la <a href="/es/changes/">página de cambios</a> y
+en el <a href="/feed.xml">RSS</a>. Las fichas de cada servicio están en
+inglés; el resto de esta sección, en español.</p>
+<h2>Donaciones</h2>
+<p>FreeQuota es gratuito y no tiene muro de pago. Las donaciones son para
+cualquiera, en cualquier cantidad, con muro público de donantes
+opcional. Si te ahorró una factura sorpresa o un nivel gratuito muerto,
+puedes aportar en <a href="/#support">la portada</a>.</p>
+<h2>Patrocinio</h2>
+<p>El patrocinio es apoyo de empresa aparte: 3 espacios fundadores en
+rotación y claramente etiquetados, 29 USDT por 30 días con garantía de
+50 clics. Las empresas pueden <a href="/es/sponsor/">patrocinar
+FreeQuota</a>; el pago nunca afecta la clasificación.</p>"""
 
 # Sponsorship is a purchase, not a donation: its payment block must not
 # reuse the "Donations in USDT" wording (same address, different deal).
@@ -1559,7 +2241,7 @@ category pages):</p>
 <ul>
 <li><strong>What it is:</strong> verified directory of {len(services)}
 AI/developer services, {free_count} with a real free tier, each record
-dated and sourced; open dataset (MIT) with DOI, JSON API and MCP for
+dated and sourced; open dataset (MIT; archived on Zenodo, DOI 10.5281/zenodo.25769525), JSON API and MCP for
 agents, EN + ES.</li>
 <li><strong>Audience, honestly:</strong> traffic is still small and
 growing; we do not publish invented reach numbers. Live aggregate
@@ -1713,7 +2395,7 @@ seis páginas de categoría):</p>
 <ul>
 <li><strong>Qué es:</strong> directorio verificado de {len(services)}
 servicios de IA/desarrollo, {free_count} con nivel gratuito real, cada
-dato con fecha y fuente; datos abiertos (MIT) con DOI, API JSON y MCP
+dato con fecha y fuente; datos abiertos (MIT; archivado en Zenodo, DOI 10.5281/zenodo.25769525), API JSON y MCP
 para agentes, EN + ES.</li>
 <li><strong>Audiencia, con honestidad:</strong> el tráfico aún es
 pequeño y crece; no publicamos alcance inventado. Los contadores
@@ -1825,6 +2507,18 @@ verified-change alerts for that service, only after double opt-in
 one-click unsubscribe that deletes the address immediately. It is never
 used for marketing, never sold or shared, and pending unconfirmed
 follows send nothing.</li>
+<li><strong>Weekly newsletter is separate and consent-only:</strong> your
+email is stored only with your consent, nothing is sent before the
+double-opt-in confirmation click, unconfirmed requests are deleted
+within 30 days, and the one-click unsubscribe in every issue deletes
+your address immediately. No tracking pixels, no ads, never sold or
+shared. Optional category choices are stored with the subscription.</li>
+<li><strong>Claiming a listing:</strong> the contact email is used only
+for claim contact and reconfirmation mail. The claimed domain and
+verification method are public (that is what the owner-claimed badge
+asserts); your contact email is not published. Correction suggestions
+from owners are reviewed by a human against the official source before
+anything changes.</li>
 </ul>
 <p>Questions or corrections: open an issue on
 <a href="https://github.com/Alain314159/freequota">GitHub</a>.</p>"""
@@ -1884,6 +2578,18 @@ solo tras doble confirmación (enlace de confirmación o ping de
 verificación al webhook). Cada alerta lleva baja de un clic que borra
 la dirección al instante. Nunca se usa para marketing, nunca se vende
 ni se comparte, y un seguimiento sin confirmar no envía nada.</li>
+<li><strong>El boletín semanal es aparte y solo con consentimiento:</strong>
+tu correo se guarda solo con tu consentimiento, no se envía nada antes
+del clic de doble confirmación, las solicitudes sin confirmar se borran
+en 30 días y la baja de un clic de cada número borra tu dirección al
+instante. Sin píxeles de rastreo, sin anuncios, nunca se vende ni se
+comparte. Las categorías opcionales se guardan con la suscripción.</li>
+<li><strong>Reclamar una ficha:</strong> el correo de contacto se usa
+solo para contacto de la reclamación y correo de reconfirmación. El
+dominio reclamado y el método de verificación son públicos (eso es lo
+que afirma la insignia «owner-claimed»); tu correo de contacto no se
+publica. Las sugerencias de corrección del propietario las revisa una
+persona contra la fuente oficial antes de que cambie nada.</li>
 </ul>
 <p>Dudas o correcciones: abre un issue en
 <a href="https://github.com/Alain314159/freequota">GitHub</a>.</p>"""
@@ -1904,6 +2610,8 @@ dataset_ld = {
         "verification date on every record."
     ),
     "url": BASE + "/data/",
+    "identifier": "https://doi.org/" + ZENODO_CONCEPT_DOI,
+    "sameAs": ["https://doi.org/" + ZENODO_CONCEPT_DOI, HF_DATASET],
     "license": "https://opensource.org/licenses/MIT",
     "isAccessibleForFree": True,
     "creator": {"@type": "Organization", "name": "FreeQuota",
@@ -2001,9 +2709,7 @@ for slug, title, desc, body in [
         SITE / slug / "index.html",
         page(title, desc, body, f"/{slug}/",
              json_ld=dataset_ld if slug == "about" else None,
-             alternates=((("en", "/sponsor/"), ("es", "/es/sponsor/")) if slug == "sponsor"
-                         else (("en", "/privacy/"), ("es", "/es/privacy/")) if slug == "privacy"
-                         else ())),
+             alternates=(("en", f"/{slug}/"), ("es", f"/es/{slug}/"))),
     )
 written += write_if_changed(
     SITE / "es" / "sponsor" / "index.html",
@@ -2031,6 +2737,288 @@ written += write_if_changed(
          "API JSON y servidor MCP remoto de FreeQuota: niveles gratuitos verificados con fecha y fuente oficial por registro, sin auth.",
          developers_body_es, "/es/developers/", lang="es",
          alternates=(("en", "/developers/"), ("es", "/es/developers/"))),
+)
+
+written += write_if_changed(
+    SITE / "es" / "methodology" / "index.html",
+    page("Metodología",
+         "Cómo verifica FreeQuota los niveles gratuitos en las páginas "
+         "oficiales, qué marca el bot diario y cómo funciona la "
+         "clasificación.",
+         methodology_body_es, "/es/methodology/", lang="es",
+         alternates=(("en", "/methodology/"), ("es", "/es/methodology/"))),
+)
+written += write_if_changed(
+    SITE / "es" / "about" / "index.html",
+    page("Acerca de",
+         f"FreeQuota sigue {len(services)} servicios, {free_count} con "
+         "nivel gratuito real, verificados en las páginas oficiales.",
+         about_body_es, "/es/about/", lang="es",
+         alternates=(("en", "/about/"), ("es", "/es/about/"))),
+)
+
+# Dataset + badge pages are generated (not hand-maintained) so counts and
+# the verification date can never go stale. The dataset is archived on
+# Zenodo (concept DOI 10.5281/zenodo.25769525, version DOI
+# 10.5281/zenodo.25769526, creator zorvanx) and mirrored on Hugging Face
+# (zorvanx/freequota-free-tiers); the Kaggle package in the repo is not
+# claimed as uploaded.
+_badge_example = by_id.get("google-gemini-api", {})
+data_body = f"""<h1>FreeQuota dataset</h1>
+<p class="sub">Every free tier we track, as data you can reuse:
+{len(services)} services ({free_count} with a real free tier,
+{len(services) - free_count} honestly listed with none), verified
+against official pricing pages, latest verification {latest_verified},
+checked for changes daily by a bot. MIT licence; attribution
+appreciated: link back to <a href="{BASE}/">freequota.pages.dev</a>.</p>
+<h2>Downloads</h2>
+<ul>
+<li><a href="/data/services.json"><strong>services.json</strong></a> —
+full dataset ({len(services)} services, all fields).</li>
+<li><a href="/data/services.csv"><strong>services.csv</strong></a> —
+flat table for spreadsheets and pandas.</li>
+<li><a href="/data/changes.json"><strong>changes.json</strong></a> —
+confirmed free-tier changes and cuts.</li>
+<li><a href="/data/schema.md"><strong>schema.md</strong></a> — column
+definitions and fill rates.</li>
+<li><a href="/data/manifest.json"><strong>manifest.json</strong></a> —
+mirror manifest: counts, latest verification date and SHA-256 of every
+mirror file, so any copy can be checked for drift.</li>
+</ul>
+<p>Fields include the real free-tier limits, whether a card is
+required, when it expires, free vs paid models, benchmarks, regions and
+the official source URL for every claim. Empty means unknown — we never
+guess. Source and history:
+<a href="{GITHUB}">github.com/Alain314159/freequota</a>; cite it with
+the <a href="{GITHUB}/blob/main/CITATION.cff">CITATION.cff</a> in the
+repo.</p>
+<h2>Mirrors</h2>
+<ul>
+<li><strong>GitHub</strong> (canonical): <a href="{GITHUB}">{GITHUB}</a></li>
+<li><strong>This site</strong>: JSON/CSV above, regenerated from the
+same source.</li>
+<li><strong>Hugging Face</strong>:
+<a href="{HF_DATASET}">huggingface.co/datasets/zorvanx/freequota-free-tiers</a>
+(dataset card, CSV, JSON), synced from
+<a href="{GITHUB}/tree/main/data/hf-kaggle">data/hf-kaggle</a> in the repo
+by <code>scripts/export_dataset.py</code> (<code>--check</code> reports
+drift without writing). The same folder is the Kaggle package; no Kaggle
+upload is claimed.</li>
+<li><strong>Zenodo</strong>: archived dataset by zorvanx, concept DOI
+<a href="https://doi.org/{ZENODO_CONCEPT_DOI}">{ZENODO_CONCEPT_DOI}</a>
+(always resolves to the latest version; this version:
+<a href="https://doi.org/{ZENODO_VERSION_DOI}">{ZENODO_VERSION_DOI}</a>).
+Cite the concept DOI unless you need the exact version.</li>
+</ul>
+<p>Spotted an error? <a href="{GITHUB}/issues/new">Open an issue</a> with
+the official page that proves it. See also the
+<a href="/developers/">JSON API and MCP server</a> and the
+<a href="/badge/">verified badge</a>.</p>
+{SUPPORT_LINE}"""
+written += write_if_changed(
+    SITE / "data" / "index.html",
+    page("Dataset downloads",
+         f"Download the FreeQuota dataset: {len(services)} AI and "
+         "developer services with verified free-tier limits, card "
+         "requirements, expiry, models and benchmarks. JSON and CSV, MIT.",
+         data_body, "/data/", json_ld=dataset_ld,
+         alternates=(("en", "/data/"), ("es", "/es/data/"))),
+)
+
+data_body_es = f"""<h1>Datos de FreeQuota</h1>
+<p class="sub">Cada nivel gratuito que seguimos, como datos reutilizables:
+{len(services)} servicios ({free_count} con nivel gratuito real,
+{len(services) - free_count} listados con honestidad como sin nivel
+gratuito), verificados en las páginas oficiales de precios, última
+verificación el {latest_verified}, con comprobación diaria de cambios
+por un bot. Licencia MIT; se agradece la atribución enlazando a
+<a href="{BASE}/es/">freequota.pages.dev/es</a>. Los datos en sí están en
+inglés, como se verifican.</p>
+<h2>Descargas</h2>
+<ul>
+<li><a href="/data/services.json"><strong>services.json</strong></a> —
+datos completos ({len(services)} servicios, todos los campos).</li>
+<li><a href="/data/services.csv"><strong>services.csv</strong></a> —
+tabla plana para hojas de cálculo y pandas.</li>
+<li><a href="/data/changes.json"><strong>changes.json</strong></a> —
+cambios y recortes confirmados.</li>
+<li><a href="/data/schema.md"><strong>schema.md</strong></a> —
+definición de columnas y tasas de relleno (en inglés).</li>
+<li><a href="/data/manifest.json"><strong>manifest.json</strong></a> —
+manifiesto de espejos: conteos, fecha de última verificación y SHA-256
+de cada archivo espejo, para detectar copias desactualizadas.</li>
+</ul>
+<p>Los campos incluyen los límites reales, si pide tarjeta, cuándo
+vence, modelos gratuitos y de pago, benchmarks, regiones y la URL
+oficial de cada afirmación. Vacío significa desconocido: nunca se
+adivina. Fuente e historial:
+<a href="{GITHUB}">github.com/Alain314159/freequota</a>; cita con el
+<a href="{GITHUB}/blob/main/CITATION.cff">CITATION.cff</a> del repo.</p>
+<h2>Espejos</h2>
+<ul>
+<li><strong>GitHub</strong> (canónico): <a href="{GITHUB}">{GITHUB}</a></li>
+<li><strong>Esta web</strong>: JSON/CSV de arriba, regenerados desde la
+misma fuente.</li>
+<li><strong>Hugging Face</strong>:
+<a href="{HF_DATASET}">huggingface.co/datasets/zorvanx/freequota-free-tiers</a>
+(tarjeta de datos, CSV, JSON), sincronizado desde
+<a href="{GITHUB}/tree/main/data/hf-kaggle">data/hf-kaggle</a> por
+<code>scripts/export_dataset.py</code> (<code>--check</code> avisa de
+desajustes sin escribir). Esa misma carpeta es el paquete de Kaggle; no
+se afirma ninguna subida a Kaggle.</li>
+<li><strong>Zenodo</strong>: datos archivados por zorvanx, DOI de
+concepto <a href="https://doi.org/{ZENODO_CONCEPT_DOI}">{ZENODO_CONCEPT_DOI}</a>
+(siempre resuelve a la última versión; esta versión:
+<a href="https://doi.org/{ZENODO_VERSION_DOI}">{ZENODO_VERSION_DOI}</a>).
+Cita el DOI de concepto salvo que necesites la versión exacta.</li>
+</ul>
+<p>¿Un error? <a href="{GITHUB}/issues/new">Abre un issue</a> con la
+página oficial que lo pruebe. Ver también la
+<a href="/es/developers/">API JSON y el servidor MCP</a> y la
+<a href="/es/badge/">insignia verificada</a>.</p>
+{SUPPORT_LINE_ES}"""
+written += write_if_changed(
+    SITE / "es" / "data" / "index.html",
+    page("Descarga de datos",
+         f"Descarga los datos de FreeQuota: {len(services)} servicios de "
+         "IA y para desarrolladores con límites gratuitos verificados, "
+         "tarjeta, vencimiento, modelos y benchmarks. JSON y CSV, MIT.",
+         data_body_es, "/es/data/", lang="es",
+         alternates=(("en", "/data/"), ("es", "/es/data/"))),
+)
+
+badge_body = f"""<h1>“Free tier verified” badge</h1>
+<p class="sub">Running a service with a genuine free tier? Show it, with
+the date it was last verified. FreeQuota tracks {len(services)}
+services ({free_count} with a real free tier), latest dataset
+verification {latest_verified}. The badge links to your FreeQuota
+listing, where the limits are checked against your official pricing
+page.</p>
+<h2>Live per-service badge (dated)</h2>
+<p>The live badge shows <strong>your service's own
+<code>verified_at</code> date</strong> from the dataset — the date its
+free tier was last checked against your official page — and turns red
+if the free tier disappears from the dataset. It updates automatically
+when the dataset is re-verified; you never edit the embed. Replace
+<code>google-gemini-api</code> with your service id (the slug in your
+FreeQuota page URL, <code>/services/&lt;id&gt;/</code>). Example
+(verified {_badge_example.get("verified_at", "")}):</p>
+<p><img src="{WORKER}/badge/google-gemini-api.svg"
+alt="free tier badge example"></p>
+<p>Markdown:</p>
+<pre><code>[![Free tier verified by FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
+<p>HTML:</p>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<p>Every service page also carries its own ready-to-copy embed snippet
+with its id and date filled in. A badge is never sold and never affects
+ranking or verification — it only reports what the dataset already
+says, dated.</p>
+<h2>Static badge</h2>
+<p>Undated, for sites that prefer no live request:</p>
+<p><img src="/badge/free-tier-verified.svg"
+alt="free tier: verified by FreeQuota"></p>
+<pre><code>[![Free tier verified by FreeQuota]({BASE}/badge/free-tier-verified.svg)]({BASE}/)</code></pre>
+<pre><code>&lt;a href="{BASE}/"&gt;&lt;img src="{BASE}/badge/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<h2>Not listed yet?</h2>
+<p>If your service is missing or its limits changed, open an issue or PR
+on <a href="{GITHUB}">GitHub</a> — every entry needs an official page
+proving the free tier. The full dataset is free to reuse (MIT) from the
+<a href="/data/">dataset page</a>.</p>
+{SUPPORT_LINE}"""
+written += write_if_changed(
+    SITE / "badge" / "index.html",
+    page("Free tier badge",
+         "Embed a dated badge showing your service's free tier is "
+         "verified by FreeQuota, with its last verification date, or a "
+         "static badge.",
+         badge_body, "/badge/",
+         alternates=(("en", "/badge/"), ("es", "/es/badge/"))),
+)
+
+badge_body_es = f"""<h1>Insignia «nivel gratuito verificado»</h1>
+<p class="sub">¿Tu servicio tiene un nivel gratuito de verdad?
+Muéstralo, con la fecha en que se verificó por última vez. FreeQuota
+sigue {len(services)} servicios ({free_count} con nivel gratuito real),
+última verificación de los datos el {latest_verified}. La insignia
+enlaza a tu ficha en FreeQuota, donde los límites se comprueban en tu
+página oficial de precios.</p>
+<h2>Insignia viva por servicio (con fecha)</h2>
+<p>La insignia viva muestra <strong>la fecha <code>verified_at</code>
+propia de tu servicio</strong> en los datos: la fecha en que su nivel
+gratuito se comprobó por última vez en tu página oficial, y se pone roja
+si el nivel gratuito desaparece de los datos. Se actualiza sola cuando
+los datos se reverifican; nunca editas el código insertado. Sustituye
+<code>google-gemini-api</code> por el id de tu servicio (el slug de tu
+URL en FreeQuota, <code>/services/&lt;id&gt;/</code>). Ejemplo
+(verificado el {_badge_example.get("verified_at", "")}):</p>
+<p><img src="{WORKER}/badge/google-gemini-api.svg"
+alt="ejemplo de insignia de nivel gratuito"></p>
+<p>Markdown:</p>
+<pre><code>[![Nivel gratuito verificado por FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
+<p>HTML:</p>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<p>Cada ficha de servicio lleva también su propio código listo para
+copiar, con su id y su fecha. La insignia nunca se vende y nunca afecta
+la clasificación ni la verificación: solo informa, con fecha, de lo que
+los datos ya dicen.</p>
+<h2>Insignia estática</h2>
+<p>Sin fecha, para webs que prefieren no hacer una petición viva:</p>
+<p><img src="/badge/free-tier-verified.svg"
+alt="nivel gratuito: verificado por FreeQuota"></p>
+<pre><code>[![Nivel gratuito verificado por FreeQuota]({BASE}/badge/free-tier-verified.svg)]({BASE}/es/)</code></pre>
+<pre><code>&lt;a href="{BASE}/es/"&gt;&lt;img src="{BASE}/badge/free-tier-verified.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<h2>¿Todavía no estás en la lista?</h2>
+<p>Si tu servicio falta o sus límites cambiaron, abre un issue o PR en
+<a href="{GITHUB}">GitHub</a>: cada entrada necesita una página oficial
+que pruebe el nivel gratuito. Los datos completos son reutilizables
+(MIT) desde la <a href="/es/data/">página de datos</a>.</p>
+{SUPPORT_LINE_ES}"""
+written += write_if_changed(
+    SITE / "es" / "badge" / "index.html",
+    page("Insignia de nivel gratuito",
+         "Inserta una insignia con fecha que muestra que el nivel "
+         "gratuito de tu servicio está verificado por FreeQuota, con su "
+         "fecha de última verificación, o una insignia estática.",
+         badge_body_es, "/es/badge/", lang="es",
+         alternates=(("en", "/badge/"), ("es", "/es/badge/"))),
+)
+
+written += write_if_changed(
+    SITE / "newsletter" / "index.html",
+    page("Weekly newsletter",
+         "One email a week at most, only when verified free-tier changes "
+         "were published, each with its official source. Double opt-in, "
+         "one-click unsubscribe, no ads.",
+         newsletter_body("en"), "/newsletter/",
+         alternates=(("en", "/newsletter/"), ("es", "/es/newsletter/"))),
+)
+written += write_if_changed(
+    SITE / "es" / "newsletter" / "index.html",
+    page("Boletín semanal",
+         "Un correo por semana como máximo, solo cuando se hayan "
+         "publicado cambios verificados de niveles gratuitos, cada uno "
+         "con su fuente oficial. Doble confirmación, baja de un clic.",
+         newsletter_body("es"), "/es/newsletter/", lang="es",
+         alternates=(("en", "/newsletter/"), ("es", "/es/newsletter/"))),
+)
+written += write_if_changed(
+    SITE / "claim" / "index.html",
+    page("Claim your listing (free)",
+         "Service owners: prove control of your domain (DNS TXT, domain "
+         "inbox or badge embed) for the free owner-claimed completeness "
+         "badge. Claiming never affects ranking or verified status.",
+         claim_body("en"), "/claim/",
+         alternates=(("en", "/claim/"), ("es", "/es/claim/"))),
+)
+written += write_if_changed(
+    SITE / "es" / "claim" / "index.html",
+    page("Reclama tu ficha (gratis)",
+         "Dueños de servicios: demuestra el control de tu dominio (DNS "
+         "TXT, buzón del dominio o insignia) para la insignia gratuita "
+         "«owner-claimed». Reclamar nunca afecta la clasificación ni el "
+         "estado verificado.",
+         claim_body("es"), "/es/claim/", lang="es",
+         alternates=(("en", "/claim/"), ("es", "/es/claim/"))),
 )
 
 # ---------------------------------------------------------------- 404 + headers
@@ -2077,7 +3065,7 @@ headers = """/*
   Cache-Control: public, max-age=300
 /styles.css
   Cache-Control: public, max-age=300
-/sitemap.xml
+/sitemap*.xml
   Cache-Control: public, max-age=3600
 /feed.xml
   Cache-Control: public, max-age=3600
@@ -2139,7 +3127,11 @@ llms_lines += [
     f"- [Methodology]({BASE}/methodology/): how verification works",
     f"- [Dataset downloads]({BASE}/data/): JSON and CSV (MIT)",
     f"- [Badge]({BASE}/badge/): embeddable verified-free-tier badge",
-    f"- [Español]({BASE}/es/): Spanish landing and category pages",
+    f"- [Weekly newsletter]({BASE}/newsletter/): one email a week at most, only with verified changes, double opt-in",
+    f"- [Claim your listing]({BASE}/claim/): free owner claim by domain proof; never affects ranking or verified status",
+    f"- [Zenodo archive](https://doi.org/{ZENODO_CONCEPT_DOI}): archived dataset, concept DOI {ZENODO_CONCEPT_DOI} (version {ZENODO_VERSION_DOI}), creator zorvanx",
+    f"- [Hugging Face dataset]({HF_DATASET}): zorvanx/freequota-free-tiers mirror",
+    f"- [Español]({BASE}/es/): Spanish landing, category, alternatives, compare, changes, statistics, dataset, badge, methodology and about pages (per-service data in English, disclosed)",
     f"- [Sponsor]({BASE}/sponsor/): 3 rotating founding slots, 29 USDT/30 days, 50-click guarantee; payment never affects ranking",
     f"- [Privacy]({BASE}/privacy/): first-party analytics with consent, retention max 13 months, DNT/opt-out",
     "",
@@ -2242,6 +3234,8 @@ for parent, expected in [
     (SITE / "compare", {compare_slug(a, b) for a, b in COMPARE_PAIRS}),
     (SITE / "best", set(HUBS)),
     (SITE / "es" / "best", set(HUBS)),
+    (SITE / "es" / "alternatives", {s["id"] for s in TOP_ALTERNATIVES}),
+    (SITE / "es" / "compare", {compare_slug(a, b) for a, b in COMPARE_PAIRS}),
     (SITE / "changes" / "weekly", {week_id(m) for m, _s, _i in _weekly}),
     (SITE / "es" / "changes" / "weekly", {week_id(m) for m, _s, _i in _weekly}),
 ]:
@@ -2254,43 +3248,78 @@ for parent, expected in [
             print(f"pruned stale page dir: {child.relative_to(ROOT)}")
 
 # ---------------------------------------------------------------- sitemap
+# Segmented by template: sitemap.xml is a sitemap index over
+# sitemap-<segment>.xml urlsets, so indexation per template can be
+# monitored separately. Noindex (gate-failed) pages are in no segment.
 _today = datetime.now(timezone.utc).date().isoformat()
 latest_change = min(max((c.get("date") or "" for c in changes), default=latest_verified), _today)
-urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change),
-        (BASE + "/changes/2026/", latest_change),
-        (BASE + "/statistics/", latest_verified),
-        (BASE + "/services/", latest_verified),
-        (BASE + "/best/", latest_verified),
-        (BASE + "/data/", latest_verified),
-        (BASE + "/badge/", latest_verified),
-        (BASE + "/confidence.html", latest_verified)]
-urls += [(BASE + pth, d) for pth, d in weekly_paths]
-urls += [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
-urls += [(f"{BASE}/{slug}/", latest_verified)
-         for slug in ("methodology", "about", "sponsor", "privacy", "developers")]
-urls += [(BASE + "/es/developers/", latest_verified),
-         (BASE + "/es/sponsor/", latest_verified),
-         (BASE + "/es/privacy/", latest_verified)]
-urls += [(f"{BASE}/services/{s['id']}/", s.get("verified_at") or latest_verified)
-         for s in services]
-urls += [(BASE + "/alternatives/", latest_verified)]
-urls += [(f"{BASE}/alternatives/{s['id']}/", latest_verified)
-         for s in TOP_ALTERNATIVES]
-urls += [(BASE + "/compare/", latest_verified)]
-urls += [(f"{BASE}/compare/{compare_slug(a, b)}/", latest_verified)
-         for a, b in COMPARE_PAIRS]
-urls += [(BASE + "/es/", latest_verified)]
-urls += [(f"{BASE}/es/best/{slug}/", latest_verified) for slug in HUBS]
+segments = {
+    "core": [(BASE + "/", latest_verified),
+             (BASE + "/services/", latest_verified),
+             (BASE + "/data/", latest_verified),
+             (BASE + "/badge/", latest_verified),
+             (BASE + "/confidence.html", latest_verified)]
+            + [(f"{BASE}/{slug}/", latest_verified)
+               for slug in ("methodology", "about", "sponsor", "privacy",
+                            "developers", "newsletter", "claim")],
+    "services": [(f"{BASE}/services/{s['id']}/",
+                  s.get("verified_at") or latest_verified)
+                 for s in services],
+    "hubs": [(BASE + "/best/", latest_verified),
+             (BASE + "/es/best/", latest_verified)]
+            + [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
+            + [(f"{BASE}/es/best/{slug}/", latest_verified)
+               for slug in HUBS],
+    "alternatives": [(BASE + "/alternatives/", latest_verified),
+                     (BASE + "/es/alternatives/", latest_verified)]
+                    + [(f"{BASE}/alternatives/{s['id']}/", latest_verified)
+                       for s in TOP_ALTERNATIVES]
+                    + [(f"{BASE}/es/alternatives/{s['id']}/",
+                        latest_verified) for s in TOP_ALTERNATIVES],
+    "compare": [(BASE + "/compare/", latest_verified),
+                (BASE + "/es/compare/", latest_verified)]
+               + [(f"{BASE}/compare/{compare_slug(a, b)}/", latest_verified)
+                  for a, b in COMPARE_PAIRS]
+               + [(f"{BASE}/es/compare/{compare_slug(a, b)}/",
+                   latest_verified) for a, b in COMPARE_PAIRS],
+    "changes": [(BASE + "/changes/", latest_change),
+                (BASE + "/es/changes/", latest_change),
+                (BASE + "/changes/2026/", latest_change),
+                (BASE + "/statistics/", latest_verified),
+                (BASE + "/es/statistics/", latest_verified)]
+               + [(BASE + pth, d) for pth, d in weekly_paths],
+    "es": [(BASE + "/es/", latest_verified)]
+          + [(f"{BASE}/es/{slug}/", latest_verified)
+             for slug in ("developers", "sponsor", "privacy",
+                          "methodology", "about", "data", "badge",
+                          "newsletter", "claim")],
+}
+urls = []
+for _segment, _segment_urls in segments.items():
+    _kept = [(u, d) for u, d in _segment_urls
+             if u[len(BASE):] not in noindex_paths]
+    urls += _kept
+    _urlset = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(
+            f"<url><loc>{xml_escape(u)}</loc>"
+            + (f"<lastmod>{xml_escape(d)}</lastmod>" if d else "")
+            + "</url>"
+            for u, d in _kept
+        )
+        + "</urlset>\n"
+    )
+    written += write_if_changed(SITE / f"sitemap-{_segment}.xml", _urlset)
 sitemap = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     + "".join(
-        f"<url><loc>{xml_escape(u)}</loc>"
-        + (f"<lastmod>{xml_escape(d)}</lastmod>" if d else "")
-        + "</url>"
-        for u, d in urls
+        f"<sitemap><loc>{BASE}/sitemap-{_segment}.xml</loc>"
+        f"<lastmod>{latest_verified}</lastmod></sitemap>"
+        for _segment in segments
     )
-    + "</urlset>\n"
+    + "</sitemapindex>\n"
 )
 written += write_if_changed(SITE / "sitemap.xml", sitemap)
 
@@ -2303,5 +3332,6 @@ print(
     + f" alternatives={len(TOP_ALTERNATIVES)}+index compare={len(COMPARE_PAIRS)}+index"
     + f" es=1+{len(HUBS)}hubs"
     + f" changes={len(sorted_changes)} sitemap_urls={len(urls)}"
+    + f" noindex_gate={len(noindex_paths)}:{','.join(sorted(noindex_paths))}"
     + f" files_written={written} pruned={pruned}"
 )

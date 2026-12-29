@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for the generated SEO pages: /statistics/ and /changes/2026/.
+"""Tests for generated SEO pages: statistics/recap, indexation gate,
+segmented sitemaps, Spanish coverage, badge/data pages, dataset mirrors.
 
 Run: python3 scripts/test_gen_pages_seo.py
 Regenerates the site first, then checks the pages against numbers
@@ -52,11 +53,25 @@ class SeoPagesTest(unittest.TestCase):
                          self.recap)
         self.assertIn("verification", self.recap)
 
+    @classmethod
+    def sitemap_urls(cls):
+        import re
+        index = (SITE / "sitemap.xml").read_text()
+        assert "<sitemapindex" in index
+        segments = re.findall(r"sitemap-([a-z]+)\.xml", index)
+        urls = {}
+        for segment in segments:
+            text = (SITE / f"sitemap-{segment}.xml").read_text()
+            for loc in re.findall(r"<loc>([^<]+)</loc>", text):
+                assert loc not in urls, f"duplicate sitemap url {loc}"
+                urls[loc] = segment
+        return segments, urls
+
     def test_pages_discoverable(self):
-        sitemap = (SITE / "sitemap.xml").read_text()
+        _segments, urls = self.sitemap_urls()
         llms = (SITE / "llms.txt").read_text()
         for url in ("/statistics/", "/changes/2026/"):
-            self.assertIn(f"https://freequota.pages.dev{url}", sitemap)
+            self.assertIn(f"https://freequota.pages.dev{url}", urls)
             self.assertIn(f"https://freequota.pages.dev{url}", llms)
         changes_page = (SITE / "changes/index.html").read_text()
         self.assertIn('href=\'/changes/2026/\'', changes_page)
@@ -64,6 +79,116 @@ class SeoPagesTest(unittest.TestCase):
         for page in (self.stats, self.recap):
             self.assertIn('rel="canonical"', page)
             self.assertIn("application/ld+json", page)
+
+    def test_indexation_gate_and_segments(self):
+        segments, urls = self.sitemap_urls()
+        self.assertEqual(
+            set(segments),
+            {"core", "services", "hubs", "alternatives", "compare",
+             "changes", "es"})
+        base = "https://freequota.pages.dev"
+        # Dense curated pages are indexable and in their segment.
+        dense = (SITE / "alternatives/chatgpt-app/index.html").read_text()
+        self.assertNotIn("noindex", dense)
+        self.assertEqual(urls[base + "/alternatives/chatgpt-app/"],
+                         "alternatives")
+        self.assertEqual(urls[base + "/best/free-llm-apis/"], "hubs")
+        # Thin compare pairs (few populated rows) are noindex,follow,
+        # still published, and in no sitemap segment — EN and ES alike.
+        for path in ("compare/vercel-vs-netlify",
+                     "compare/supabase-vs-firebase",
+                     "es/compare/vercel-vs-netlify"):
+            page = (SITE / path / "index.html").read_text()
+            self.assertIn('<meta name="robots" content="noindex,follow">',
+                          page, path)
+            self.assertNotIn(f"{base}/{path}/", urls)
+        # Every noindex generated page is absent from all segments.
+        for html_file in SITE.rglob("index.html"):
+            if 'content="noindex' in html_file.read_text():
+                rel = html_file.parent.relative_to(SITE).as_posix()
+                self.assertNotIn(f"{base}/{rel}/", urls, rel)
+
+    def test_spanish_coverage_and_hreflang(self):
+        pairs = ["/best/", "/alternatives/", "/compare/", "/changes/",
+                 "/statistics/", "/data/", "/badge/", "/methodology/",
+                 "/about/", "/alternatives/chatgpt-app/",
+                 "/compare/chatgpt-app-vs-claude-app/"]
+        for path in pairs:
+            es = (SITE / ("es" + path) / "index.html").read_text()
+            en = (SITE / path.strip("/") / "index.html").read_text()
+            self.assertIn('lang="es"', es, path)
+            self.assertIn(f'hreflang="es" href="https://freequota.pages.dev/es{path}"', en, path)
+            self.assertIn(f'hreflang="en" href="https://freequota.pages.dev{path}"', es, path)
+        # Spanish data disclosure stays on templated data pages.
+        es_alt = (SITE / "es/alternatives/chatgpt-app/index.html").read_text()
+        self.assertIn("traducción parcial", es_alt)
+
+    def test_badge_and_data_pages_dated(self):
+        latest = max(s.get("verified_at", "") for s in self.services)
+        badge = (SITE / "badge/index.html").read_text()
+        self.assertIn(latest, badge)
+        self.assertIn("/badge/google-gemini-api.svg", badge)
+        self.assertIn("verified_at", badge)
+        data = (SITE / "data/index.html").read_text()
+        self.assertIn("/data/manifest.json", data)
+        self.assertIn("data/hf-kaggle", data)
+        # Zenodo archive + HF mirror exist and are linked with real DOIs.
+        self.assertIn("10.5281/zenodo.25769525", data)
+        self.assertIn("10.5281/zenodo.25769526", data)
+        self.assertIn("huggingface.co/datasets/zorvanx/freequota-free-tiers", data)
+        self.assertNotIn("No DOI exists yet", data)
+        self.assertTrue((ROOT / ".zenodo.json").exists())
+
+    def test_newsletter_and_claim_pages(self):
+        for path, consent in [
+                ("newsletter/index.html",
+                 "One email a week at most, only when verified"),
+                ("es/newsletter/index.html", "Un correo por semana")]:
+            page = (SITE / path).read_text()
+            self.assertIn(consent, page, path)
+            self.assertIn('name="website"', page, path)  # honeypot
+            # Consent checkbox exists and is never pre-checked.
+            self.assertIn('<input type="checkbox" name="consent" required>',
+                          page, path)
+            self.assertNotIn('name="consent" required checked', page, path)
+            self.assertIn("/api/newsletter/subscribe", page, path)
+        for path in ("claim/index.html", "es/claim/index.html"):
+            page = (SITE / path).read_text()
+            for method in ("dns_txt", "email_domain", "badge_embed"):
+                self.assertIn(method, page, path)
+            self.assertIn('<input type="checkbox" name="consent" required>',
+                          page, path)
+            self.assertIn("/api/service-claim/start", page, path)
+            self.assertIn("/api/service-claim/verify", page, path)
+        claim = (SITE / "claim/index.html").read_text()
+        self.assertIn("Claiming is free and does not change ranking", claim)
+        self.assertIn("owner token", claim.lower())
+        # Service page: completeness badge + claim link, separate section.
+        svc = (SITE / "services/clerk/index.html").read_text()
+        self.assertIn("/api/service-claim/badge/clerk.svg", svc)
+        self.assertIn("/claim/?service=clerk", svc)
+        self.assertIn("Claim this listing (free)", svc)
+        self.assertIn('aria-label="Listing claim"', svc)
+        # Footer + privacy carry both features, EN and ES.
+        self.assertIn('href="/newsletter/"', svc)
+        self.assertIn('href="/claim/"', svc)
+        privacy = (SITE / "privacy/index.html").read_text()
+        self.assertIn("Weekly newsletter is separate", privacy)
+        self.assertIn("Claiming a listing", privacy)
+        privacy_es = (SITE / "es/privacy/index.html").read_text()
+        self.assertIn("boletín semanal es aparte", privacy_es)
+        self.assertIn("Reclamar una ficha", privacy_es)
+
+    def test_dataset_mirrors_in_sync(self):
+        result = subprocess.run(
+            [sys.executable, "scripts/export_dataset.py",
+             "--check", "--no-worker"],
+            cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        manifest = json.loads((SITE / "data/manifest.json").read_text())
+        self.assertEqual(manifest["services"], len(self.services))
+        self.assertIn("site/data/services.csv", manifest["files"])
+        self.assertIn("data/hf-kaggle/services.csv", manifest["files"])
 
 
 if __name__ == "__main__":

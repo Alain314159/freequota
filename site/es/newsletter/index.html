@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boletín semanal | FreeQuota</title>
+<meta name="description" content="Un correo por semana como máximo, solo cuando se hayan publicado cambios verificados de niveles gratuitos, cada uno con su fuente oficial. Doble confirmación…">
+<meta name="theme-color" content="#171221">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://freequota.pages.dev/es/newsletter/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/newsletter/"><link rel="alternate" hreflang="es" href="https://freequota.pages.dev/es/newsletter/"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/newsletter/">
+<meta property="og:title" content="Boletín semanal">
+<meta property="og:description" content="Un correo por semana como máximo, solo cuando se hayan publicado cambios verificados de niveles gratuitos, cada uno con su fuente oficial. Doble confirmación…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freequota.pages.dev/es/newsletter/">
+<meta property="og:site_name" content="FreeQuota">
+<meta property="og:image" content="https://freequota.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeQuota — verified free tiers for AI APIs and developer services">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boletín semanal">
+<meta name="twitter:description" content="Un correo por semana como máximo, solo cuando se hayan publicado cambios verificados de niveles gratuitos, cada uno con su fuente oficial. Doble confirmación…">
+<meta name="twitter:image" content="https://freequota.pages.dev/og.png">
+<link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap"><header style="padding:24px 0"><a href="/es/">← FreeQuota</a> <span style="float:right"><a href="/newsletter/" hreflang="en" lang="en">English</a></span></header>
+<h1>Boletín semanal de cambios verificados</h1><p class='sub'>Un correo por semana como máximo, y solo cuando se hayan publicado cambios verificados de niveles gratuitos: cada entrada con su fuente oficial. Sin anuncios ni posiciones pagadas. Si una semana no hay cambios verificados, no hay correo.</p><p>Doble confirmación: nada empieza hasta que haces clic en el enlace del correo de confirmación. Cada número lleva baja de un clic que borra tu dirección al instante; las solicitudes sin confirmar se borran en 30 días. Ver <a href="/es/privacy/">privacidad</a>.</p><form data-newsletter-form data-locale="es">
+<p><label>Correo <input type="email" name="email"
+required autocomplete="email" placeholder="you@example.com"></label></p>
+<p><label>Categorías (opcional; vacío = todas)
+<select name="categories" multiple size="6"><option value="ai-agents">AI agents</option><option value="ai-app">AI app</option><option value="ai-audio">AI audio</option><option value="ai-coding">AI coding</option><option value="ai-data">AI data</option><option value="ai-design">AI design</option><option value="ai-ecommerce">AI ecommerce</option><option value="ai-education">AI education</option><option value="ai-finance">AI finance</option><option value="ai-health">AI health</option><option value="ai-image-editing">AI image editing</option><option value="ai-infra">AI infra</option><option value="ai-legal">AI legal</option><option value="ai-marketing">AI marketing</option><option value="ai-presentations">AI presentations</option><option value="ai-productivity">AI productivity</option><option value="ai-real-estate">AI real estate</option><option value="ai-resume">AI resume</option><option value="ai-support">AI support</option><option value="ai-translation">AI translation</option><option value="ai-video">AI video</option><option value="ai-writing">AI writing</option><option value="analytics">analytics</option><option value="auth">auth</option><option value="chat">chat</option><option value="ci">CI</option><option value="cms">CMS</option><option value="database">database</option><option value="design">design</option><option value="docs">docs</option><option value="email">email</option><option value="embeddings">embeddings</option><option value="error-tracking">error tracking</option><option value="feature-flags">feature flags</option><option value="forms">forms</option><option value="hosting">hosting</option><option value="image">image</option><option value="llm-api">LLM API</option><option value="maps">maps</option><option value="monitoring">monitoring</option><option value="music-audio">music audio</option><option value="observability">observability</option><option value="ocr">OCR</option><option value="other-dev">other dev</option><option value="payments">payments</option><option value="queues">queues</option><option value="scheduling">scheduling</option><option value="scraping">scraping</option><option value="search-api">search API</option><option value="secrets">secrets</option><option value="security">security</option><option value="sms">SMS</option><option value="speech">speech</option><option value="storage">storage</option><option value="testing">testing</option><option value="translation">translation</option><option value="uptime">uptime</option><option value="video">video</option><option value="workflow-automation">workflow automation</option></select></label></p>
+<p style="display:none" aria-hidden="true"><label>Website
+<input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><label><input type="checkbox" name="consent" required> Un correo por semana como máximo, solo cuando se hayan publicado cambios verificados de niveles gratuitos. Baja en cada número.</label></p>
+<p><button type="submit">Suscribirme</button>
+<span data-newsletter-status role="status"></span></p></form>
+<script>
+document.querySelector("[data-newsletter-form]").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var f = e.target, st = f.querySelector("[data-newsletter-status]");
+  st.textContent = "Enviando…";
+  try {
+    var r = await fetch("https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/newsletter/subscribe", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: f.email.value, consent: f.consent.checked,
+        categories: Array.from(f.categories.selectedOptions).map(function (o) { return o.value; }),
+        locale: f.dataset.locale, website: f.website.value})});
+    var d = await r.json();
+    st.textContent = d.note || d.error || ("HTTP " + r.status);
+  } catch (err) { st.textContent = "Error de red; inténtalo de nuevo."; }
+});
+</script><p>¿Te ahorró un nivel gratuito muerto? <a href="/#support">♥ Apoyar FreeQuota</a> — las donaciones nunca afectan la clasificación.</p>
+<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/es/best/">Categorías</a> · <a href="/es/alternatives/">Alternativas</a> · <a href="/es/compare/">Comparar</a> · <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> · <a href="/es/methodology/">Metodología</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/newsletter/">Boletín semanal</a> · <a href="/es/claim/">Reclamar ficha</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/#support">♥ Apoyar</a> · <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
+</div><script defer src="/analytics.js"></script></body></html>

@@ -7,6 +7,8 @@ import { BADGE_SERVICES } from "./services-badge.js";
 import { handleApi, handleMcp } from "./agent-api.js";
 import { validateFollow, isAlertableChange, changeKey, alertPayload, alertEmail } from "./follow.js";
 import { SERVICES, CHANGES } from "./dataset.js";
+import { handleNewsletter, queueWeeklyIssue } from "./newsletter.js";
+import { handleClaim } from "./claim.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
 // create a false positive nor block a real payment on its own.
@@ -20,7 +22,7 @@ const RPC_ENDPOINTS = [
 // it reports is then verified by receipt quorum before being recorded,
 // so a lying log source cannot create a donation or a paid sponsor.
 const LOGS_ENDPOINT = RPC_ENDPOINTS[1];
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Owner-Token, Authorization, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", ...CORS } });
 async function rpc(url, method, params) {
   const ctl = new AbortController();
@@ -151,6 +153,10 @@ export async function poll(env) {
   await ensureSponsors(env);
   await evaluateSponsorExtensions(env).catch(e => console.error("sponsor extensions", e.message));
   await dispatchFollowAlerts(env).catch(e => console.error("follow alerts", e.message));
+  // Weekly newsletter: dedupe (UNIQUE subscriber/week) makes every
+  // 5-minute tick safe; queues at most one issue per subscriber/week,
+  // and none in a week with zero verified changes.
+  await queueWeeklyIssue(env).catch(e => console.error("newsletter", e.message));
   await ensureAnalytics(env).catch(() => {});
   // Search text is retained 180 days max; coarse counters are kept.
   await env.DB.prepare(`DELETE FROM analytics_counters WHERE type IN ('search','search_zero')
@@ -948,6 +954,10 @@ export default {
       if (url.pathname === "/api/follow/confirm" && req.method === "GET") return followConfirm(req, env);
       if (url.pathname === "/api/follow/unsubscribe" && ["GET", "POST"].includes(req.method)) return followUnsubscribe(req, env);
       if (url.pathname === "/api/follow/outbox" && ["GET", "POST"].includes(req.method)) return followOutbox(req, env);
+      const nl = await handleNewsletter(req, env);
+      if (nl) return nl;
+      const cl = await handleClaim(req, env);
+      if (cl) return cl;
       if (url.pathname === "/api/event" && req.method === "POST") return event(req, env);
       if (url.pathname === "/api/stats" && req.method === "GET") return stats(env);
       const bm = url.pathname.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);
@@ -956,7 +966,7 @@ export default {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
       }
-      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg"] });
+      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg"] });
     } catch (e) { return json({ error: e.message }, 500); }
   }
 };

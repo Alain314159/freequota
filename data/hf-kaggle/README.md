@@ -14,6 +14,11 @@ tags:
 size_categories:
   - n<1K
 pretty_name: FreeQuota — verified free tiers of 628 services
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: services.csv
 ---
 
 # FreeQuota dataset
@@ -21,7 +26,7 @@ pretty_name: FreeQuota — verified free tiers of 628 services
 Verified free tiers (and confirmed absences of one) for **628
 services** — 462 with a free tier, 166 without.
 Every row carries the official `source_url` proving the claim and a
-`verified_at` date (latest: 2026-12-27); a daily bot re-checks sources
+`verified_at` date (latest: 2026-12-29); a daily bot re-checks sources
 for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota
 
 ## Files
@@ -72,4 +77,27 @@ always confirm on the official page before depending on a free tier.
 
 This folder is also the Kaggle package: `kaggle-dataset-metadata.json` is the
 CLI metadata template (fill in your Kaggle username in `id` before
-`kaggle datasets create -p .`). No upload has been performed by the exporter.
+`kaggle datasets create -p .`). No upload has been performed by the exporter;
+this package is the synced local mirror, kept identical to the site CSV/JSON
+by `scripts/export_dataset.py` (`--check` reports drift, `manifest.json`
+carries SHA-256 of every mirror file).
+
+## Citation
+
+Cite via `CITATION.cff` in the source repo (https://github.com/Alain314159/freequota), or the archived
+Zenodo dataset by zorvanx: concept DOI
+[10.5281/zenodo.25769525](https://doi.org/10.5281/zenodo.25769525)
+(always the latest version; this version:
+[10.5281/zenodo.25769526](https://doi.org/10.5281/zenodo.25769526)).
+Hugging Face mirror:
+[zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers).
+
+```bibtex
+@misc{freequota,
+  author = {zorvanx},
+  title = {FreeQuota — verified free tiers of 628 AI APIs and developer services},
+  url = {https://doi.org/10.5281/zenodo.25769525},
+  doi = {10.5281/zenodo.25769525},
+  note = {Dataset verified against official pricing pages; latest verification 2026-12-29. MIT. Site: https://freequota.pages.dev}
+}
+```

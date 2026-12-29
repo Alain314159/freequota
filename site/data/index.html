@@ -1,45 +1,76 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreeQuota dataset — downloads</title>
-<meta name="description" content="Download the FreeQuota dataset: 628 AI and developer services with verified free-tier limits, card requirements, expiry, models and benchmarks. JSON and CSV, MIT.">
-<link rel="canonical" href="https://freequota.pages.dev/data/">
-<meta property="og:title" content="FreeQuota dataset">
-<meta property="og:description" content="628 verified free tiers as JSON and CSV.">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dataset downloads | FreeQuota</title>
+<meta name="description" content="Download the FreeQuota dataset: 628 AI and developer services with verified free-tier limits, card requirements, expiry, models and benchmarks. JSON and CSV…">
+<meta name="theme-color" content="#171221">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://freequota.pages.dev/data/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/data/"><link rel="alternate" hreflang="es" href="https://freequota.pages.dev/es/data/"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/data/">
+<meta property="og:title" content="Dataset downloads">
+<meta property="og:description" content="Download the FreeQuota dataset: 628 AI and developer services with verified free-tier limits, card requirements, expiry, models and benchmarks. JSON and CSV…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freequota.pages.dev/data/">
+<meta property="og:site_name" content="FreeQuota">
 <meta property="og:image" content="https://freequota.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeQuota — verified free tiers for AI APIs and developer services">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dataset downloads">
+<meta name="twitter:description" content="Download the FreeQuota dataset: 628 AI and developer services with verified free-tier limits, card requirements, expiry, models and benchmarks. JSON and CSV…">
 <meta name="twitter:image" content="https://freequota.pages.dev/og.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
-<link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-<header><div class="wrap">
-  <h1>📡 FreeQuota dataset</h1>
-  <p class="sub">Every free tier we track, as data you can reuse. 628 services, verified against official pricing pages and checked for changes daily by a bot.</p>
-</div>
-<nav class="site-nav" aria-label="Browse"><a href="/">← Search services</a> · <a href="/changes/">Recent cuts</a> · <a href="/methodology/">Methodology</a> · <a class="support-link" href="/#support">♥ Support</a></nav></header>
-<main class="wrap">
-  <section>
-    <h2>Downloads</h2>
-    <ul>
-      <li><a href="services.json"><strong>services.json</strong></a> — full dataset (628 services, all fields).</li>
-      <li><a href="services.csv"><strong>services.csv</strong></a> — flat table for spreadsheets and pandas.</li>
-      <li><a href="changes.json"><strong>changes.json</strong></a> — confirmed free-tier changes and cuts.</li>
-      <li><a href="schema.md"><strong>schema.md</strong></a> — column definitions and fill rates.</li>
-    </ul>
-    <p>License: MIT. Attribution appreciated: link back to <a href="https://freequota.pages.dev/">freequota.pages.dev</a>. Source and history: <a href="https://github.com/Alain314159/freequota">github.com/Alain314159/freequota</a>.</p>
-    <p>Fields include the real free-tier limits, whether a card is required, when it expires, free vs paid models, benchmarks, regions and the official source URL for every claim. Empty means unknown — we never guess.</p>
-    <p>Spotted an error? <a href="https://github.com/Alain314159/freequota/issues/new">Open an issue</a> with the official page that proves it.</p>
-  </section>
-</main>
-<footer class="wrap">
-  <p>FreeQuota — verified free tiers for AI APIs &amp; dev services. Always confirm before depending on a free tier in production.</p>
-</footer>
-<script>try{fetch('https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/event',{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'pageview',path:location.pathname})}).catch(function(){});}catch(e){}</script></body>
-</html>
+<link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"FreeQuota: verified free tiers of AI APIs and developer services","description":"Free-tier limits, card requirements, expiry, free/paid models and benchmarks for 628 AI APIs and developer services (462 with a real free tier), each verified against the official pricing page with source URL and verification date on every record.","url":"https://freequota.pages.dev/data/","identifier":"https://doi.org/10.5281/zenodo.25769525","sameAs":["https://doi.org/10.5281/zenodo.25769525","https://huggingface.co/datasets/zorvanx/freequota-free-tiers"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"FreeQuota","url":"https://freequota.pages.dev/"},"keywords":["free tier","AI APIs","developer services","SaaS pricing","no credit card"],"dateModified":"2026-12-29","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://freequota.pages.dev/data/services.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://freequota.pages.dev/data/services.csv"}]}</script><link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap"><header style="padding:24px 0"><a href="/">← FreeQuota</a> <span style="float:right"><a href="/es/data/" hreflang="es" lang="es">Español</a></span></header>
+<h1>FreeQuota dataset</h1>
+<p class="sub">Every free tier we track, as data you can reuse:
+628 services (462 with a real free tier,
+166 honestly listed with none), verified
+against official pricing pages, latest verification 2026-12-29,
+checked for changes daily by a bot. MIT licence; attribution
+appreciated: link back to <a href="https://freequota.pages.dev/">freequota.pages.dev</a>.</p>
+<h2>Downloads</h2>
+<ul>
+<li><a href="/data/services.json"><strong>services.json</strong></a> —
+full dataset (628 services, all fields).</li>
+<li><a href="/data/services.csv"><strong>services.csv</strong></a> —
+flat table for spreadsheets and pandas.</li>
+<li><a href="/data/changes.json"><strong>changes.json</strong></a> —
+confirmed free-tier changes and cuts.</li>
+<li><a href="/data/schema.md"><strong>schema.md</strong></a> — column
+definitions and fill rates.</li>
+<li><a href="/data/manifest.json"><strong>manifest.json</strong></a> —
+mirror manifest: counts, latest verification date and SHA-256 of every
+mirror file, so any copy can be checked for drift.</li>
+</ul>
+<p>Fields include the real free-tier limits, whether a card is
+required, when it expires, free vs paid models, benchmarks, regions and
+the official source URL for every claim. Empty means unknown — we never
+guess. Source and history:
+<a href="https://github.com/Alain314159/freequota">github.com/Alain314159/freequota</a>; cite it with
+the <a href="https://github.com/Alain314159/freequota/blob/main/CITATION.cff">CITATION.cff</a> in the
+repo.</p>
+<h2>Mirrors</h2>
+<ul>
+<li><strong>GitHub</strong> (canonical): <a href="https://github.com/Alain314159/freequota">https://github.com/Alain314159/freequota</a></li>
+<li><strong>This site</strong>: JSON/CSV above, regenerated from the
+same source.</li>
+<li><strong>Hugging Face</strong>:
+<a href="https://huggingface.co/datasets/zorvanx/freequota-free-tiers">huggingface.co/datasets/zorvanx/freequota-free-tiers</a>
+(dataset card, CSV, JSON), synced from
+<a href="https://github.com/Alain314159/freequota/tree/main/data/hf-kaggle">data/hf-kaggle</a> in the repo
+by <code>scripts/export_dataset.py</code> (<code>--check</code> reports
+drift without writing). The same folder is the Kaggle package; no Kaggle
+upload is claimed.</li>
+<li><strong>Zenodo</strong>: archived dataset by zorvanx, concept DOI
+<a href="https://doi.org/10.5281/zenodo.25769525">10.5281/zenodo.25769525</a>
+(always resolves to the latest version; this version:
+<a href="https://doi.org/10.5281/zenodo.25769526">10.5281/zenodo.25769526</a>).
+Cite the concept DOI unless you need the exact version.</li>
+</ul>
+<p>Spotted an error? <a href="https://github.com/Alain314159/freequota/issues/new">Open an issue</a> with
+the official page that proves it. See also the
+<a href="/developers/">JSON API and MCP server</a> and the
+<a href="/badge/">verified badge</a>.</p>
+<p>Saved you a dead free tier? <a href="/#support">♥ Support FreeQuota</a> — donations never affect ranking.</p>
+<footer>Verified against official pages · <a href="/services/">All services</a> · <a href="/best/">Categories</a> · <a href="/alternatives/">Alternatives</a> · <a href="/compare/">Compare</a> · <a href="/data/">Dataset</a> · <a href="/developers/">API/MCP</a> · <a href="/badge/">Badge</a> · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> · <a href="/newsletter/">Weekly newsletter</a> · <a href="/claim/">Claim listing</a> · <a href="/privacy/">Privacy</a> · <a href="/#support">♥ Support</a> · <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="https://github.com/Alain314159/freequota">Dataset on GitHub (MIT)</a></footer>
+</div><script defer src="/analytics.js"></script></body></html>

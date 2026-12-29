@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metodología | FreeQuota</title>
+<meta name="description" content="Cómo verifica FreeQuota los niveles gratuitos en las páginas oficiales, qué marca el bot diario y cómo funciona la clasificación.">
+<meta name="theme-color" content="#171221">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://freequota.pages.dev/es/methodology/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/methodology/"><link rel="alternate" hreflang="es" href="https://freequota.pages.dev/es/methodology/"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/methodology/">
+<meta property="og:title" content="Metodología">
+<meta property="og:description" content="Cómo verifica FreeQuota los niveles gratuitos en las páginas oficiales, qué marca el bot diario y cómo funciona la clasificación.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freequota.pages.dev/es/methodology/">
+<meta property="og:site_name" content="FreeQuota">
+<meta property="og:image" content="https://freequota.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeQuota — verified free tiers for AI APIs and developer services">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Metodología">
+<meta name="twitter:description" content="Cómo verifica FreeQuota los niveles gratuitos en las páginas oficiales, qué marca el bot diario y cómo funciona la clasificación.">
+<meta name="twitter:image" content="https://freequota.pages.dev/og.png">
+<link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap"><header style="padding:24px 0"><a href="/es/">← FreeQuota</a> <span style="float:right"><a href="/methodology/" hreflang="en" lang="en">English</a></span></header>
+<h1>Metodología</h1>
+<p class="sub">Cómo se verifica cada entrada de FreeQuota, y qué hace y
+qué no hace el bot diario.</p>
+<h2>Verificación</h2>
+<ul>
+<li>Cada servicio se comprueba en su <strong>página oficial de precios o
+documentación</strong>: esa página se enlaza como fuente en cada ficha,
+con la fecha de la última verificación.</li>
+<li>Los límites del nivel gratuito se registran como números concretos
+(peticiones, créditos, almacenamiento, puestos), no palabras de
+marketing como «generoso».</li>
+<li>Si pide tarjeta y cuándo vence un nivel gratuito solo se registra
+cuando una página oficial lo declara. Si no lo dice, la entrada dice
+«no consta» en lugar de adivinar.</li>
+<li>Los servicios <strong>sin nivel gratuito</strong> se listan como tal,
+con cualquier prueba o crédito único descrito aparte: una prueba nunca
+se presenta como nivel gratuito.</li>
+<li>La información de benchmarks y modelos solo se muestra donde se
+registró desde una fuente, enlazada en la ficha.</li>
+</ul>
+<h2>El bot diario</h2>
+<p>Un bot vuelve a comprobar a diario las páginas oficiales y calcula el
+hash de su texto visible. Cuando una página de precios bloquea al bot,
+calcula el hash de una página oficial secundaria (documentación,
+registro de cambios, estado o versiones oficiales): una señal más débil,
+contada aparte como cobertura «secundaria». Las entradas sin comprobación
+automática que funcione se ponen en cola para revisión manual en un
+issue semanal de cobertura, en lugar de saltarse en silencio. Cuando una
+página comprobada cambia, el bot <strong>marca el servicio para
+reverificación humana</strong> (las marcas sin revisar no se publican).
+El bot nunca edita límites por sí mismo: un cambio marcado solo se
+publica después de leer el límite nuevo en la página oficial.</p>
+<h2>Clasificación</h2>
+<p>Las páginas de categoría listan primero los servicios con nivel
+gratuito real y luego por nivel de calidad registrado (frontier, strong,
+good). Las alternativas de cada ficha prefieren servicios con nivel
+gratuito en la misma categoría o caso de uso. <strong>El pago nunca
+afecta la clasificación</strong>, la inclusión, los límites ni la
+verificación: ver <a href="/es/sponsor/">patrocinio</a>.</p>
+<h2>Correcciones</h2>
+<p>Los niveles gratuitos cambian constantemente. Si una entrada está mal
+o desactualizada, abre un issue o pull request en
+<a href="https://github.com/Alain314159/freequota">GitHub</a> con la página oficial que pruebe el límite
+actual. Sin fuente oficial no hay fusión. Confirma siempre en la página
+oficial antes de depender de un nivel gratuito en producción.</p>
+<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/es/best/">Categorías</a> · <a href="/es/alternatives/">Alternativas</a> · <a href="/es/compare/">Comparar</a> · <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> · <a href="/es/methodology/">Metodología</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/newsletter/">Boletín semanal</a> · <a href="/es/claim/">Reclamar ficha</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/#support">♥ Apoyar</a> · <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
+</div><script defer src="/analytics.js"></script></body></html>

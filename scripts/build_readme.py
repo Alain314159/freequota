@@ -79,10 +79,24 @@ def main() -> None:
         "re-verification (unreviewed flags are not published).",
         "",
         f"🌐 **Browse & filter:** {SITE_URL}  ",
-        f"📰 **Changes:** {SITE_URL}changes/ · **En español:** {SITE_URL}es/ · "
+        f"📰 **Changes:** {SITE_URL}changes/ · **En español:** {SITE_URL}es/ "
+        "(categorías, alternativas, comparaciones, cambios, estadísticas, datos, "
+        "insignia, metodología; fichas en inglés) · "
         f"**Methodology:** {SITE_URL}methodology/  ",
         f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services: "
-        f"{with_free} with a free tier, {without_free} tracked with no free tier; last verified {latest})  ",
+        f"{with_free} with a free tier, {without_free} tracked with no free tier; last verified {latest}) · "
+        f"CSV/schema/manifest {SITE_URL}data/ · Hugging Face dataset "
+        "[zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) "
+        "(package [`data/hf-kaggle/`](data/hf-kaggle/), synced by "
+        "`scripts/export_dataset.py`, `--check` reports drift) · Zenodo archive "
+        "by zorvanx, concept DOI [10.5281/zenodo.25769525](https://doi.org/10.5281/zenodo.25769525) "
+        "(version DOI 10.5281/zenodo.25769526)  ",
+        f"📰 **Weekly newsletter:** {SITE_URL}newsletter/ (one email a week at "
+        "most, only with verified changes, double opt-in) · "
+        f"**Claim your listing (free):** {SITE_URL}claim/ (domain proof; "
+        "never affects ranking or verified status)  ",
+        f"🏷️ **Verified badge:** embed the dated per-service badge (shows its "
+        f"`verified_at` date) — docs {SITE_URL}badge/ · en español {SITE_URL}es/badge/  ",
         f"🤖 **Bot coverage:** {cov_primary} primary + {cov_secondary} secondary = "
         f"{covered}/{len(services)} entries have an automated check. Primary means the",
         "bot hashes the official pricing/source page; secondary means that page blocks",

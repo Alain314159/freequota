@@ -9,8 +9,10 @@ they can be fetched, flagging pages that changed for human
 re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
-📰 **Changes:** https://freequota.pages.dev/changes/ · **En español:** https://freequota.pages.dev/es/ · **Methodology:** https://freequota.pages.dev/methodology/  
-📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-27)  
+📰 **Changes:** https://freequota.pages.dev/changes/ · **En español:** https://freequota.pages.dev/es/ (categorías, alternativas, comparaciones, cambios, estadísticas, datos, insignia, metodología; fichas en inglés) · **Methodology:** https://freequota.pages.dev/methodology/  
+📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 462 with a free tier, 166 tracked with no free tier; last verified 2026-12-29) · CSV/schema/manifest https://freequota.pages.dev/data/ · Hugging Face dataset [zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) (package [`data/hf-kaggle/`](data/hf-kaggle/), synced by `scripts/export_dataset.py`, `--check` reports drift) · Zenodo archive by zorvanx, concept DOI [10.5281/zenodo.25769525](https://doi.org/10.5281/zenodo.25769525) (version DOI 10.5281/zenodo.25769526)  
+📰 **Weekly newsletter:** https://freequota.pages.dev/newsletter/ (one email a week at most, only with verified changes, double opt-in) · **Claim your listing (free):** https://freequota.pages.dev/claim/ (domain proof; never affects ranking or verified status)  
+🏷️ **Verified badge:** embed the dated per-service badge (shows its `verified_at` date) — docs https://freequota.pages.dev/badge/ · en español https://freequota.pages.dev/es/badge/  
 🤖 **Bot coverage:** 610 primary + 17 secondary = 627/628 entries have an automated check. Primary means the
 bot hashes the official pricing/source page; secondary means that page blocks
 the bot, so it hashes a secondary official page instead (`check_url`: docs,
@@ -316,7 +318,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 
 | Service | Free tier | Card? | Expires | Source |
 |---|---|---|---|---|
-| [Akash Network](https://akash.network/docs/getting-started/) | One-time trial: $1 free credits for 30 days; trial deployments auto-close after 24 hours; top GPUs excluded | ❔ | 30 days | [official](https://akash.network/docs/getting-started/) |
+| [Akash Network](https://akash.network/docs/getting-started/) | One-time trial: $1 free credits for 30 days; trial deployments auto-close after 24 hours; top GPUs excluded | ⚠️ yes | 30 days | [official](https://akash.network/docs/getting-started/) |
 | [Baseten](https://www.baseten.co/pricing/) | One-time starting credits for new workspaces (amount not stated in current billing docs; blog said $30); no perpetual free plan | ✅ no | unknown | [official](https://docs.baseten.co/organization/billing) |
 | [Daytona](https://www.daytona.io/pricing) | Advertised $200 free compute included, no card for trial; free credits not usable for GPU sandboxes | ✅ no | unknown | [official](https://www.daytona.io/pricing) |
 | [E2B](https://e2b.dev/pricing) 🚫 no free tier | Hobby $0 with one-time $100 usage credit; sessions up to 1 hour, 10 concurrent sandboxes | ✅ no | one-time $100 credit; workspace blocked once credits run out without a payment method | [official](https://docs.e2b.dev/billing) |
@@ -406,7 +408,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [monday.com](https://monday.com/pricing) | Free: up to 2 seats, 3 boards, 3 docs, 200 items; no AI credits/features, automations or integrations on Free | ✅ no | never | [official](https://monday.com/pricing) |
 | [Motion](https://www.usemotion.com/pricing) 🚫 no free tier | No free tier; 7-day free trial only | ⚠️ yes | trial 7 days | [official](https://www.usemotion.com/pricing) |
 | [Notta](https://www.notta.ai/en/pricing) | Free for 1 seat: 120 transcription minutes/month but only up to 3 minutes per conversation, 50 file uploads/month, 10 AI summaries/month, 1,000 Notta Brain credits/month, speaker identification | ✅ no | never | [official](https://www.notta.ai/en/pricing) |
-| [Read AI](https://www.read.ai/plans-pricing) | Free: 5 meeting reports/transcripts per month, meetings up to 1 hour, summaries, transcription, personalized meeting coach, unlimited Ask Read search and basic integrations; no audio/video uploads | ❔ | never | [official](https://www.read.ai/plans-pricing) |
+| [Read AI](https://www.read.ai/plans-pricing) | Free: 5 meeting reports/transcripts per month, meetings up to 1 hour, summaries, transcription, personalized meeting coach, unlimited Ask Read search and basic integrations; no audio/video uploads | ✅ no | never | [official](https://www.read.ai/plans-pricing) |
 | [Recall](https://www.recall.it/pricing) | Free forever: 10 AI summaries/month, unlimited saved articles/videos/PDFs, unlimited block notes with tables and to-do lists, visual knowledge graph linking, API and MCP access | ✅ no | never | [official](https://www.recall.it/pricing) |
 | [Reclaim.ai](https://reclaim.ai/pricing) | Lite free forever for 1 user: 1-week scheduling range, 2 connected calendars, 1 Calendar Sync, 1 Scheduling Link, 5 AI Agents, limited AI Assistant | ❔ | never | [official](https://reclaim.ai/pricing) |
 | [Rows](https://rows.com/pricing) | Free forever: unlimited spreadsheets, 5 AI tasks/month, 1 MB import limit, 10 integration accounts, up to 3 guests, 500 API calls/month | ✅ no | never | [official](https://rows.com/pricing) |
@@ -485,7 +487,7 @@ kept so the absence is documented instead of rediscovered. Card column:
 | [Klap](https://klap.app/pricing) 🚫 no free tier | No free tier: one free try on 1 video with no credit card, preview and edit only; downloading or posting requires a paid plan | ✅ no | unknown | [official](https://klap.app/pricing) |
 | [Lumen5](https://lumen5.com/pricing/) | Free $0/forever: 5 videos/month, max 2-minute videos, 720p, Lumen5 branded outro, 2 AI voiceover minutes | ✅ no | never | [official](https://lumen5.com/pricing/) |
 | [Opus Clip](https://www.opus.pro/pricing) | Free Forever: 60 credits/month (1 credit = 1 minute of source video), up to 1080p, watermark, no editing, clips exportable for 3 days | ✅ no | never | [official](https://www.opus.pro/pricing) |
-| [Pictory](https://pictory.ai/pricing/) 🚫 no free tier | No free tier; 14-day free trial with 300 credits (up to ~10 min), 3 projects, 720p with branding, then Starter from $25/month billed yearly | ✅ no | trial 14 days | [official](https://pictory.ai/pricing/) |
+| [Pictory](https://pictory.ai/pricing/) 🚫 no free tier | No free tier; 14-day free trial with 300 credits (up to ~10 min), 3 videos, 720p with branding, then Starter from $25/month billed yearly | ✅ no | trial 14 days | [official](https://pictory.ai/pricing/) |
 | [Rask AI](https://www.rask.ai/pricing) 🚫 no free tier | No free tier: free trial only with 3 minutes of localization, no credit card, voice cloning and built-in editor; no lip-sync on trial | ✅ no | Trial minutes expire 7 days after account creation (per terms summarized in December 2026 reads) | [official](https://www.rask.ai/pricing) |
 | [Steve AI](https://app.steve.ai/pricing) | Free plan with limited monthly AI video/image credits and watermarked, non-HD exports (exact allowance conflicts across official pages) | ❔ | never | [official](https://app.steve.ai/pricing) |
 | [Submagic](https://www.submagic.co/pricing) | Free: 15 credits (about 5 captioned uploads), watermarked exports, no card; official help pages disagree on whether credits are one-time or monthly | ✅ no | one-time credits (unconfirmed) | [official](https://www.submagic.co/pricing) |

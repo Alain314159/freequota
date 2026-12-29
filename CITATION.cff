@@ -7,6 +7,14 @@ authors:
 license: MIT
 repository-code: "https://github.com/Alain314159/freequota"
 url: "https://freequota.pages.dev/"
+doi: "10.5281/zenodo.25769525"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25769525"
+    description: "Zenodo concept DOI (always latest version); archived version DOI 10.5281/zenodo.25769526, creator zorvanx"
+  - type: url
+    value: "https://huggingface.co/datasets/zorvanx/freequota-free-tiers"
+    description: "Hugging Face dataset mirror"
 keywords:
   - free-tier
   - AI APIs

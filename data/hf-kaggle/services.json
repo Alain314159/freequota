@@ -80,7 +80,7 @@
     "expires": "30 days after credit is granted/activated",
     "url": "https://www.cerebras.ai/pricing",
     "source_url": "https://inference-docs.cerebras.ai/support/rate-limits",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Verified payment method required to receive credit and activate API/Playground. Access pauses when credit expires or is exhausted unless credits are purchased.",
     "has_free_tier": false,
     "access_type": "api",
@@ -484,7 +484,7 @@
     "expires": "Credits reset on the 1st of each month; no rollover",
     "url": "https://www.tavily.com/pricing",
     "source_url": "https://docs.tavily.com/documentation/api-credits",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "When monthly credits are exhausted, requests stop until reset or upgrade.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1174,7 +1174,7 @@
     "expires": "never",
     "url": "https://upstash.com/pricing/redis",
     "source_url": "https://upstash.com/pricing/redis",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "Pricing page compare table also shows 256 MB in one cell vs 250 MB in plan card/FAQ. Entering a card upgrades the DB to pay-as-you-go and the free allowance no longer applies.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1286,7 +1286,7 @@
     "expires": "never",
     "url": "https://posthog.com/pricing",
     "source_url": "https://posthog.com/pricing",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "Free plan is not a trial and does not expire; usage stops/drops at limits so no surprise charges.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1372,7 +1372,7 @@
     "expires": "never",
     "url": "https://clerk.com/pricing",
     "source_url": "https://clerk.com/pricing",
-    "verified_at": "2026-12-24",
+    "verified_at": "2026-12-29",
     "notes": "Free tier raised 10,000 to 50,000 MRU on 2026-02-05. MFA/passkeys/enterprise SSO are paid features.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1911,7 +1911,7 @@
     "expires": "never",
     "url": "https://web3forms.com/pricing",
     "source_url": "https://web3forms.com/pricing",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "Submissions stop at 100% of limit until next month. No file uploads, webhooks or autoresponders on Free.",
     "has_free_tier": true,
     "access_type": "api",
@@ -2609,7 +2609,7 @@
     "expires": "until 1,000,000 characters used",
     "url": "https://www.deepl.com/pricing",
     "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Replaces DeepL API Free: official help centre says API Free (500,000 chars/month) can no longer be purchased; existing subscribers keep it. No speech-to-text on Developer. Card requirement not stated on page checked. Docs usage-limits page (free vs paid document limits); the 1,000,000-char Developer total itself is not on this page.",
     "has_free_tier": true,
     "access_type": "api",
@@ -2979,7 +2979,7 @@
     "source_url": "https://docs.z.ai/guides/overview/pricing",
     "tagline": "GLM models via Z.ai API",
     "url": "https://docs.z.ai/guides/overview/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "chat",
       "write",
@@ -4461,7 +4461,7 @@
     "source_url": "https://docs.baseten.co/organization/billing",
     "tagline": "Serverless GPU inference and model deployment",
     "url": "https://www.baseten.co/pricing/",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "hosting",
       "data",
@@ -4603,19 +4603,19 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": true,
     "category": "ai-infra",
     "expires": "30 days",
     "free_tier": "One-time trial: $1 free credits for 30 days; trial deployments auto-close after 24 hours; top GPUs excluded",
     "has_free_tier": true,
     "id": "akash-network",
     "name": "Akash Network",
-    "notes": "Official pages conflict on card requirement for trial.",
+    "notes": "Official getting-started page states a credit card is required for identity verification during the trial, with no automatic charges.",
     "paid_from": null,
     "source_url": "https://akash.network/docs/getting-started/",
     "tagline": "Decentralized cloud compute marketplace",
     "url": "https://akash.network/docs/getting-started/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "hosting",
       "data",
@@ -5033,7 +5033,7 @@
     "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
     "tagline": "OpenAI general AI assistant",
     "url": "https://chatgpt.com",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "chat",
       "write",
@@ -5100,7 +5100,7 @@
     "source_url": "https://support.google.com/gemini/answer/16275805?hl=en",
     "tagline": "Google AI assistant",
     "url": "https://gemini.google.com",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "chat",
       "write",
@@ -5902,7 +5902,7 @@
     "expires": "trial 14 days",
     "url": "https://textcortex.com/pricing",
     "source_url": "https://textcortex.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Prices exclude VAT; included AI usage is capped at about half the monthly fee.",
     "use_cases": [
       "write"
@@ -5973,7 +5973,7 @@
     "name": "Pictory",
     "category": "ai-video",
     "tagline": "Turn scripts and articles into stock-footage videos",
-    "free_tier": "No free tier; 14-day free trial with 300 credits (up to ~10 min), 3 projects, 720p with branding, then Starter from $25/month billed yearly",
+    "free_tier": "No free tier; 14-day free trial with 300 credits (up to ~10 min), 3 videos, 720p with branding, then Starter from $25/month billed yearly",
     "has_free_tier": false,
     "access_type": "both",
     "paid_from": "$25/month billed yearly",
@@ -5981,7 +5981,7 @@
     "expires": "trial 14 days",
     "url": "https://pictory.ai/pricing/",
     "source_url": "https://pictory.ai/pricing/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Trial needs no credit card per Dec 2026 reads of the official page.",
     "use_cases": [
       "video"
@@ -6026,7 +6026,7 @@
     "expires": "never",
     "url": "https://fliki.ai/pricing",
     "source_url": "https://fliki.ai/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Standard is $28/month billed monthly (180 credits/month); API access is Premium-only.",
     "use_cases": [
       "video"
@@ -6439,7 +6439,7 @@
     "expires": "trial 7 days",
     "url": "https://krisp.ai/pricing",
     "source_url": "https://krisp.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Developer API Starter has no monthly fee and $30 free credits valid 12 months.",
     "use_cases": [
       "music",
@@ -6943,7 +6943,7 @@
     "source_url": "https://webflow.com/pricing",
     "tagline": "Visual website builder with Webflow AI",
     "url": "https://webflow.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "design",
       "hosting",
@@ -7551,7 +7551,7 @@
     "source_url": "https://www.wix.com/website-builder",
     "tagline": "AI website builder with ecommerce plans",
     "url": "https://www.wix.com/website-builder",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "ecommerce",
       "marketing"
@@ -7653,12 +7653,12 @@
     "free_tier": "Free forever: unlimited recordings and transcriptions, instant AI summaries, clips, playlists and search; API keys/webhooks included",
     "has_free_tier": true,
     "access_type": "both",
-    "paid_from": "$16/user/mo billed annually (Premium)",
+    "paid_from": "$15/user/mo billed annually (Team, 2-user minimum; Premium $16/user/mo billed annually)",
     "card_required": false,
     "expires": "never",
     "url": "https://www.fathom.ai/pricing",
     "source_url": "https://www.fathom.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "productivity",
       "meetings"
@@ -7811,7 +7811,7 @@
     "expires": "never",
     "url": "https://todoist.com/pricing",
     "source_url": "https://todoist.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "productivity",
       "meetings"
@@ -8861,7 +8861,7 @@
     "expires": "never",
     "url": "https://www.researchrabbit.ai/",
     "source_url": "https://www.researchrabbit.ai/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Acquired by Litmaps in 2025; some features moved behind RR+.",
     "use_cases": [
       "study"
@@ -9276,7 +9276,7 @@
     "expires": null,
     "url": "https://pilot.com/pricing",
     "source_url": "https://pilot.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Price rises with monthly expenses.",
     "use_cases": [
       "finance"
@@ -9997,7 +9997,7 @@
     "id": "ltx-studio",
     "name": "LTX Studio",
     "notes": "Lite $15/mo or $12/mo billed yearly ($144/yr) for 8,000 credits/month, still personal use; commercial license starts at Standard $35/mo ($28 billed yearly). LTX API is billed separately from Studio. Help center notes free credits may not be offered in every region.",
-    "paid_from": "$15/mo",
+    "paid_from": "$12/mo billed yearly ($144/year, Lite; $15/mo billed monthly)",
     "source_url": "https://ltx.io/studio/pricing",
     "specialty": "specialist",
     "tagline": "Lightricks storyboard-to-video AI production studio",
@@ -10005,7 +10005,7 @@
     "use_cases": [
       "video"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -10065,7 +10065,7 @@
     "use_cases": [
       "video"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -10217,7 +10217,7 @@
     "id": "rask-ai",
     "name": "Rask AI",
     "notes": "Creator $39/mo billed monthly or $329/yr for 25 minutes/month (300/year); Creator Pro $99/mo adds multi-speaker lip-sync. One minute = one minute of finished translated video per language. Figures corroborated by multiple late-2026 reads of the official pricing page; the official page itself could not be fetched in this run (browser rate limit).",
-    "paid_from": "$39/mo",
+    "paid_from": "$28/mo billed yearly ($329/year; $39/mo billed monthly)",
     "source_url": "https://www.rask.ai/pricing",
     "specialty": "specialist",
     "tagline": "AI video dubbing/translation with voice cloning and lip-sync on higher plans",
@@ -10225,7 +10225,7 @@
     "use_cases": [
       "video"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -10846,7 +10846,7 @@
     "expires": "daily reset",
     "url": "https://developers.cloudflare.com/workers-ai",
     "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
-    "verified_at": "2026-12-24",
+    "verified_at": "2026-12-29",
     "notes": "Distinct from the existing cloudflare-workers entry (compute). Neurons are Cloudflare's GPU-compute unit; per-model Neuron rates vary. Card requirement for Workers Free not stated on the official page read.",
     "use_cases": [
       "chat",
@@ -11920,12 +11920,12 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$15/user/mo billed annually (Pro; $19.75 monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.read.ai/plans-pricing",
     "source_url": "https://www.read.ai/plans-pricing",
-    "verified_at": "2026-12-17",
-    "notes": "Official help center is silent on whether a card is required for Free, so card_required is null. Playback of recordings requires Enterprise.",
+    "verified_at": "2026-12-29",
+    "notes": "Official pricing page states Free is always free with no credit card required. Playback of recordings requires Enterprise.",
     "use_cases": [
       "productivity",
       "meetings"
@@ -11945,7 +11945,7 @@
     "expires": "never",
     "url": "https://meetgeek.ai/pricing",
     "source_url": "https://meetgeek.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "No-card statement is on MeetGeek's official AI-agent instructions page; downloads/exports require a paid plan.",
     "use_cases": [
       "productivity",
@@ -12071,7 +12071,7 @@
     "expires": "never",
     "url": "https://grain.com/pricing",
     "source_url": "https://grain.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Official pricing page confirms Free forever for individuals but its plan cards extract poorly; the 45-minute/30-day limits and Pro price are as published on that page. Card requirement not stated, so null. Free/Pro are single-person; shared workspace requires Business.",
     "use_cases": [
       "productivity",
@@ -13233,7 +13233,7 @@
     "expires": null,
     "url": "https://www.koyeb.com/docs/faqs/pricing",
     "source_url": "https://www.koyeb.com/docs/faqs/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Official pricing FAQ ('Is there a free tier?'): each organization has one free web Service (Frankfurt or Washington, D.C., 512MB RAM, 0.1 vCPU, 2GB SSD) and one free PostgreSQL database (5 hours active time, 1GB storage); FAQ also says a credit card is required with a $29 pre-authorization hold and that Pro is $29 with $10 compute included. The Feb 17, 2026 Mistral announcement said new sign-ups must subscribe to Pro or above and Starter/free sign-up was removed for new users, while the FAQ still describes downgrading to Starter - conflict noted; treat new-user free access as unavailable, free resources as inside a paid account.",
     "use_cases": [
       "hosting"
@@ -13927,8 +13927,8 @@
     "has_free_tier": true,
     "id": "coingecko-api",
     "name": "CoinGecko API",
-    "notes": "Official CoinGecko pages checked disagree on Demo rate limit (30 vs 100 calls/min) and entry paid price ($29 vs $35/month Basic), so paid_from is null and rate limit omitted; 10,000 calls/month and no-card free start are consistent.",
-    "paid_from": null,
+    "notes": "Official CoinGecko pages disagree on Demo rate limit (30 vs 100 calls/min), so rate limit omitted; Basic is $35/month or $29/month billed annually; 10,000 calls/month and no-card free start are consistent.",
+    "paid_from": "$29/month billed annually (Basic; $35/month billed monthly)",
     "source_url": "https://data.coingecko.com/en/api",
     "specialty": "specialist",
     "tagline": "Crypto price, market and on-chain data API",
@@ -13936,7 +13936,7 @@
     "use_cases": [
       "data"
     ],
-    "verified_at": "2026-12-19"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "api",
@@ -14220,12 +14220,12 @@
     "free_tier": "No free plan and no trial mode listed",
     "has_free_tier": false,
     "access_type": "app",
-    "paid_from": "$19/month Topaz for Web Image; Topaz Photo $39/month or $199/year",
+    "paid_from": "Topaz Image Web $12 with annual commitment (as listed); Topaz Photo $39/month",
     "card_required": null,
     "expires": null,
     "url": "https://topazlabs.com/pricing",
     "source_url": "https://topazlabs.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Formerly Topaz Photo AI. Personal plans allow commercial use only for organisations under $1M annual revenue; refunds only within 2 days of purchase.",
     "use_cases": [
       "images"

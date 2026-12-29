@@ -21,7 +21,11 @@
 - [Methodology](https://freequota.pages.dev/methodology/): how verification works
 - [Dataset downloads](https://freequota.pages.dev/data/): JSON and CSV (MIT)
 - [Badge](https://freequota.pages.dev/badge/): embeddable verified-free-tier badge
-- [Español](https://freequota.pages.dev/es/): Spanish landing and category pages
+- [Weekly newsletter](https://freequota.pages.dev/newsletter/): one email a week at most, only with verified changes, double opt-in
+- [Claim your listing](https://freequota.pages.dev/claim/): free owner claim by domain proof; never affects ranking or verified status
+- [Zenodo archive](https://doi.org/10.5281/zenodo.25769525): archived dataset, concept DOI 10.5281/zenodo.25769525 (version 10.5281/zenodo.25769526), creator zorvanx
+- [Hugging Face dataset](https://huggingface.co/datasets/zorvanx/freequota-free-tiers): zorvanx/freequota-free-tiers mirror
+- [Español](https://freequota.pages.dev/es/): Spanish landing, category, alternatives, compare, changes, statistics, dataset, badge, methodology and about pages (per-service data in English, disclosed)
 - [Sponsor](https://freequota.pages.dev/sponsor/): 3 rotating founding slots, 29 USDT/30 days, 50-click guarantee; payment never affects ranking
 - [Privacy](https://freequota.pages.dev/privacy/): first-party analytics with consent, retention max 13 months, DNT/opt-out
 

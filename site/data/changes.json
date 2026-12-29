@@ -686,5 +686,61 @@
     "service": "ZenRows",
     "summary": "Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture.",
     "source_url": "https://www.zenrows.com/pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "fathom",
+    "service": "Fathom",
+    "summary": "Paid-from corrected: Team is $15/user/mo billed annually (2-user minimum), below Premium at $16.",
+    "source_url": "https://www.fathom.ai/pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "ltx-studio",
+    "service": "LTX Studio",
+    "summary": "Paid-from corrected: Lite is $12/mo billed yearly ($144/year); $15/mo is monthly billing.",
+    "source_url": "https://ltx.io/studio/pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "rask-ai",
+    "service": "Rask AI",
+    "summary": "Paid-from corrected: entry plan is $28/mo billed yearly ($329/year); $39/mo is monthly billing.",
+    "source_url": "https://www.rask.ai/pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "topaz-photo",
+    "service": "Topaz Photo",
+    "summary": "Paid-from corrected: Topaz Image Web listed at $12 with annual commitment and Topaz Photo at $39/month; former $19/$199 figures no longer listed.",
+    "source_url": "https://topazlabs.com/pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "coingecko-api",
+    "service": "CoinGecko API",
+    "summary": "Paid-from filled in: Basic is $29/month billed annually ($35/month billed monthly), resolving the earlier $29 vs $35 conflict.",
+    "source_url": "https://data.coingecko.com/en/api"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "pictory",
+    "service": "Pictory",
+    "summary": "Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects.",
+    "source_url": "https://pictory.ai/pricing/"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "read-ai",
+    "service": "Read AI",
+    "summary": "Card requirement corrected to not required: official pricing page says Free is always free, no credit card required.",
+    "source_url": "https://www.read.ai/plans-pricing"
+  },
+  {
+    "date": "2026-12-29",
+    "service_id": "akash-network",
+    "service": "Akash Network",
+    "summary": "Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial.",
+    "source_url": "https://akash.network/docs/getting-started/"
   }
 ]

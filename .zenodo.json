@@ -1,0 +1,42 @@
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "zorvanx"
+    }
+  ],
+  "description": "Dataset of AI APIs and developer services recording free-tier limits, card requirements and expiry, re-checked daily against official pricing pages. Services with no free tier are documented as having none; trials are never counted as free tiers. Every record carries the official source URL and verification date.",
+  "keywords": [
+    "free tier",
+    "AI APIs",
+    "developer tools",
+    "SaaS pricing",
+    "dataset"
+  ],
+  "license": "MIT",
+  "notes": "Archived on Zenodo by zorvanx: concept DOI 10.5281/zenodo.25769525, version DOI 10.5281/zenodo.25769526. Hugging Face mirror: https://huggingface.co/datasets/zorvanx/freequota-free-tiers",
+  "related_identifiers": [
+    {
+      "identifier": "https://freequota.pages.dev/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Alain314159/freequota",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25769525",
+      "relation": "isIdenticalTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/zorvanx/freequota-free-tiers",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "title": "FreeQuota — verified free tiers of AI APIs and developer services",
+  "upload_type": "dataset"
+}
