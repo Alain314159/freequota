@@ -20,6 +20,8 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 WORKER = os.environ.get(
@@ -31,13 +33,34 @@ OUTBOXES = ("/api/follow/outbox", "/api/newsletter/outbox",
             "/api/service-claim/outbox")
 
 
-def call(method, path, secret, body=None):
-    req = urllib.request.Request(
-        WORKER + path, method=method,
-        headers={"X-Admin-Secret": secret, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 FreeQuota"},
-        data=json.dumps(body).encode() if body is not None else None)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+# The cron rotates SPONSOR_ADMIN_SECRET right before dispatching.
+# Cloudflare propagates a new secret version gradually, so for a short
+# window some requests still land on a Worker version holding the old
+# secret and answer 401 while others already succeed (seen live
+# 2026-12-29: follow outbox OK, newsletter/claim 401 in the same run).
+# Retry 401s with backoff instead of failing the run; marking sent is
+# idempotent (status='queued' guard), so retrying POSTs is safe too.
+RETRY_401_DELAYS = (5, 10, 20, 30)
+
+
+def call(method, path, secret, body=None, delays=RETRY_401_DELAYS,
+         sleep=time.sleep):
+    for attempt in range(len(delays) + 1):
+        req = urllib.request.Request(
+            WORKER + path, method=method,
+            headers={"X-Admin-Secret": secret,
+                     "Content-Type": "application/json",
+                     "User-Agent": "Mozilla/5.0 FreeQuota"},
+            data=json.dumps(body).encode() if body is not None else None)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 401 or attempt == len(delays):
+                raise
+            print(f"{path} 401 (secret propagation?), "
+                  f"retry in {delays[attempt]}s")
+            sleep(delays[attempt])
 
 
 def message(item):

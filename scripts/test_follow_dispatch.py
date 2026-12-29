@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Unit tests for follow_dispatch.message headers per outbox payload."""
+import io
+import json
 import pathlib
 import sys
 import unittest
+import urllib.error
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import follow_dispatch as fd
@@ -38,6 +42,42 @@ class MessageHeaders(unittest.TestCase):
         self.assertEqual(fd.OUTBOXES, ("/api/follow/outbox",
                                        "/api/newsletter/outbox",
                                        "/api/service-claim/outbox"))
+
+
+class CallRetry401(unittest.TestCase):
+    """Secret rotation propagates gradually: 401s right after a
+    rotation are retried, other errors are not."""
+
+    def _http_error(self, code):
+        return urllib.error.HTTPError("https://w", code, "x", {}, None)
+
+    def test_401_retried_until_success(self):
+        ok = mock.MagicMock()
+        ok.__enter__.return_value = io.BytesIO(
+            json.dumps({"outbox": []}).encode())
+        sleeps = []
+        with mock.patch.object(fd.urllib.request, "urlopen",
+                               side_effect=[self._http_error(401),
+                                            self._http_error(401), ok]):
+            out = fd.call("GET", "/api/newsletter/outbox", "s",
+                          delays=(1, 2, 3), sleep=sleeps.append)
+        self.assertEqual(out, {"outbox": []})
+        self.assertEqual(sleeps, [1, 2])
+
+    def test_401_gives_up_after_delays(self):
+        with mock.patch.object(fd.urllib.request, "urlopen",
+                               side_effect=self._http_error(401)):
+            with self.assertRaises(urllib.error.HTTPError):
+                fd.call("GET", "/api/service-claim/outbox", "s",
+                        delays=(0,), sleep=lambda _: None)
+
+    def test_non_401_not_retried(self):
+        with mock.patch.object(fd.urllib.request, "urlopen",
+                               side_effect=self._http_error(500)) as m:
+            with self.assertRaises(urllib.error.HTTPError):
+                fd.call("GET", "/api/follow/outbox", "s",
+                        delays=(0, 0), sleep=lambda _: None)
+        self.assertEqual(m.call_count, 1)
 
 
 if __name__ == "__main__":
