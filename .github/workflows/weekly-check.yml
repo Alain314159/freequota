@@ -50,7 +50,7 @@ jobs:
         # writes the data/bot-status.json heartbeat.
         id: check
         run: python3 scripts/check.py
-      - name: Observatorio (MAIN review queue source, 2026-12-29)
+      - name: "Observatorio main review queue source"
         # Alain: observatorio principal, bot viejo en sombra.
         # Full live run, then data/review-queue.json (high/medium
         # main, mismatch separate). No autopublish ever.
@@ -60,14 +60,14 @@ jobs:
           python3 scripts/observatorio/run_shadow.py
           python3 scripts/observatorio/contract.py
           python3 scripts/review_queue.py
-      - name: Triage pending flags (SHADOW: would-dismiss only)
+      - name: "Triage pending flags shadow would-dismiss only"
         # Dismisses only provable noise (incl. stored full-diff
         # change_class proof, valid even when the snippet truncated),
         # logs every dismissal to data/triage-log.json; check.py then
         # advances the snapshot past the exact dismissed text.
         if: ${{ !cancelled() }}
         run: python3 scripts/triage.py
-      - name: Gemini labelling (SHADOW: labels only, no dismissal)
+      - name: "Gemini labelling shadow labels only"
         # Gate passed 2026-12-20 (data/GEMINI-GATE-2026-12-20.md):
         # 0/16 real changes labelled noise on two real shadow runs.
         # Dismisses ONLY probable-noise with a complete exact
