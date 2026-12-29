@@ -25,7 +25,7 @@ FROM = os.environ.get("FREEQUOTA_FROM", "zorvanx1@gmail.com")
 def call(method, path, secret, body=None):
     req = urllib.request.Request(
         WORKER + path, method=method,
-        headers={"X-Admin-Secret": secret, "Content-Type": "application/json"},
+        headers={"X-Admin-Secret": secret, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 FreeQuota"},
         data=json.dumps(body).encode() if body is not None else None)
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
