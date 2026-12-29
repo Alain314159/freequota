@@ -4,6 +4,7 @@ import { ADDR, USDT, TRANSFER, filterName, pledgeAmountMicro, formatMicro, match
   SPONSOR_SLOTS, SPONSOR_CLICK_GUARANTEE, SPONSOR_PRICE_LOCK_MONTHS, sponsorGuarantee, addMonthsMs,
   timingSafeEqualStr } from "./lib.js";
 import { BADGE_SERVICES } from "./services-badge.js";
+import { handleApi, handleMcp } from "./agent-api.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
 // create a false positive nor block a real payment on its own.
@@ -17,7 +18,7 @@ const RPC_ENDPOINTS = [
 // it reports is then verified by receipt quorum before being recorded,
 // so a lying log source cannot create a donation or a paid sponsor.
 const LOGS_ENDPOINT = RPC_ENDPOINTS[1];
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", ...CORS } });
 async function rpc(url, method, params) {
   const ctl = new AbortController();
@@ -677,12 +678,48 @@ async function badge(id, env) {
     "Cache-Control": "public, max-age=3600", ...CORS } });
 }
 
+// Agent API/MCP: soft per-client rate limit keyed by salted IP hash
+// (raw IP never stored), aggregate usage counters only.
+const agentBuckets = new Map();
+async function agentGate(req, env, kind, key) {
+  const minute = Math.floor(Date.now() / 60000);
+  const bk = (await ipHashToday(req, env)) + ":" + minute;
+  const n = (agentBuckets.get(bk) || 0) + 1;
+  agentBuckets.set(bk, n);
+  if (agentBuckets.size > 5000) agentBuckets.clear();
+  if (env?.DB) { try { await ensureAnalytics(env);
+    await countEvent(env, dayOf(Date.now()), kind, key); } catch {} }
+  return n <= 120;
+}
+const agentJson = (o, status = 200) => new Response(JSON.stringify(o), { status,
+  headers: { "Content-Type": "application/json",
+    "Cache-Control": "public, max-age=3600", ...CORS } });
+
 export default {
   async scheduled(_e, env, ctx) { ctx.waitUntil(poll(env).catch(e => console.error("poll", e.message))); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     try {
+      if (url.pathname === "/mcp") {
+        if (req.method === "GET") return json({ error: "MCP endpoint: POST JSON-RPC (Streamable HTTP, stateless, no auth). Docs: https://freequota.pages.dev/developers/" }, 405);
+        if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
+        const body = await req.json().catch(() => null);
+        const tool = body?.method === "tools/call" ? String(body?.params?.name || "unknown").slice(0, 40) : String(body?.method || "invalid").slice(0, 40);
+        if (!(await agentGate(req, env, "mcp_request", tool)))
+          return json({ jsonrpc: "2.0", id: body?.id ?? null, error: { code: -32000, message: "rate limit: 120/min" } }, 429);
+        const r = handleMcp(body);
+        return r.body === null ? new Response(null, { status: r.status, headers: CORS })
+          : new Response(JSON.stringify(r.body), { status: r.status,
+              headers: { "Content-Type": "application/json", ...CORS } });
+      }
+      if (url.pathname.startsWith("/api/v1")) {
+        if (req.method !== "GET") return json({ error: "read-only API: GET only" }, 405);
+        if (!(await agentGate(req, env, "api_request", url.pathname.slice(0, 60))))
+          return json({ error: "rate limit: 120/min" }, 429);
+        const r = handleApi(url.pathname, url.searchParams);
+        if (r) return agentJson(r.body, r.status);
+      }
       if (url.pathname === "/api/pledge" && req.method === "POST") return pledge(req, env);
       if (url.pathname === "/api/claim" && req.method === "POST") return claim(req, env);
       if (url.pathname === "/api/sponsor/register" && req.method === "POST") return sponsorRegister(req, env);
@@ -713,7 +750,7 @@ export default {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
       }
-      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg"] });
+      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg"] });
     } catch (e) { return json({ error: e.message }, 500); }
   }
 };

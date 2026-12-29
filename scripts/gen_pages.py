@@ -179,7 +179,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
             '· <a href="/best/">Categorías</a> '
             '· <a href="/alternatives/">Alternativas</a> '
             '· <a href="/compare/">Comparar</a> '
-            '· <a href="/data/">Datos</a> · <a href="/badge/">Insignia</a> '
+            '· <a href="/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/badge/">Insignia</a> '
             '· <a href="/methodology/">Metodología</a> '
             '· <a href="/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> '
             '· <a href="/es/privacy/">Privacidad</a> '
@@ -195,7 +195,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None):
             '· <a href="/best/">Categories</a> '
             '· <a href="/alternatives/">Alternatives</a> '
             '· <a href="/compare/">Compare</a> '
-            '· <a href="/data/">Dataset</a> · <a href="/badge/">Badge</a> '
+            '· <a href="/data/">Dataset</a> · <a href="/developers/">API/MCP</a> · <a href="/badge/">Badge</a> '
             '· <a href="/methodology/">Methodology</a> '
             '· <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> '
             '· <a href="/privacy/">Privacy</a> '
@@ -1773,6 +1773,70 @@ dataset_ld = {
     ],
 }
 
+
+WORKER = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev"
+developers_body = f"""<h1>For agents &amp; developers</h1>
+<p class="sub">Query verified free tiers without scraping: a read-only JSON
+API and a remote MCP server. No auth, no account. Every record carries
+<code>verified_at</code> and the official <code>source_url</code>;
+<code>card_required: null</code> means the official page is silent — never
+guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
+<h2>JSON API (v1)</h2>
+<ul>
+<li><code>GET {WORKER}/api/v1</code> — index + stats</li>
+<li><code>GET {WORKER}/api/v1/services?q=llm&amp;category=llm-api&amp;card=false&amp;free=true&amp;limit=20&amp;offset=0</code></li>
+<li><code>GET {WORKER}/api/v1/services/&lt;slug&gt;</code> — one service</li>
+<li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
+<li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
+</ul>
+<p>Soft limit 120 requests/minute per client; responses cache 1 hour —
+please cache too. Example:</p>
+<pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
+<h2>MCP server (remote, Streamable HTTP)</h2>
+<p>Endpoint <code>{WORKER}/mcp</code> — stateless JSON-RPC, no auth.
+Tools: <code>buscar_servicios</code>, <code>obtener_servicio</code>,
+<code>listar_categorias</code>, <code>cambios_recientes</code>,
+<code>estadisticas</code> (all read-only).</p>
+<pre>{{"mcpServers": {{"freequota": {{"url": "{WORKER}/mcp"}}}}}}</pre>
+<pre>curl -X POST {WORKER}/mcp -H "Content-Type: application/json" -d @mcp.json</pre>
+<h2>For LLM crawlers</h2>
+<ul><li><a href="/llms.txt">/llms.txt</a> — curated index</li>
+<li><a href="/llms-full.txt">/llms-full.txt</a> — every service, one line each</li>
+<li><a href="/data/services.json">services.json</a> · <a href="/data/services.csv">services.csv</a> · <a href="/data/schema.md">schema</a></li></ul>
+<p>Usage is counted only in aggregate (endpoint/tool per day); no raw IP
+is stored. See <a href="/privacy/">privacy</a>.</p>"""
+
+developers_body_es = f"""<h1>Para agentes y desarrolladores</h1>
+<p class="sub">Consulta niveles gratuitos verificados sin raspar la web:
+API JSON de solo lectura y servidor MCP remoto. Sin auth ni cuenta. Cada
+registro lleva <code>verified_at</code> y la <code>source_url</code>
+oficial; <code>card_required: null</code> significa que la página oficial
+no lo dice — nunca se adivina. Datos MIT; se agradece atribución a
+FreeQuota.</p>
+<h2>API JSON (v1)</h2>
+<ul>
+<li><code>GET {WORKER}/api/v1</code> — índice y estadísticas</li>
+<li><code>GET {WORKER}/api/v1/services?q=llm&amp;category=llm-api&amp;card=false&amp;free=true&amp;limit=20&amp;offset=0</code></li>
+<li><code>GET {WORKER}/api/v1/services/&lt;slug&gt;</code> — un servicio</li>
+<li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
+<li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
+</ul>
+<p>Límite suave de 120 peticiones/minuto por cliente; las respuestas se
+cachean 1 hora, cachea tú también. Ejemplo:</p>
+<pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
+<h2>Servidor MCP (remoto, Streamable HTTP)</h2>
+<p>Endpoint <code>{WORKER}/mcp</code> — JSON-RPC sin estado, sin auth.
+Herramientas de solo lectura: <code>buscar_servicios</code>,
+<code>obtener_servicio</code>, <code>listar_categorias</code>,
+<code>cambios_recientes</code>, <code>estadisticas</code>.</p>
+<pre>{{"mcpServers": {{"freequota": {{"url": "{WORKER}/mcp"}}}}}}</pre>
+<h2>Para rastreadores LLM</h2>
+<ul><li><a href="/llms.txt">/llms.txt</a> — índice curado</li>
+<li><a href="/llms-full.txt">/llms-full.txt</a> — todos los servicios, una línea cada uno</li>
+<li><a href="/data/services.json">services.json</a> · <a href="/data/services.csv">services.csv</a></li></ul>
+<p>El uso se cuenta solo agregado (endpoint/herramienta por día); nunca se
+guarda la IP cruda. Ver <a href="/es/privacy/">privacidad</a>.</p>"""
+
 for slug, title, desc, body in [
     ("methodology", "Methodology",
      "How FreeQuota verifies free tiers against official pages, what the daily bot flags, and how ranking works.",
@@ -1806,6 +1870,21 @@ written += write_if_changed(
     page("Privacidad", "Privacidad de FreeQuota: analítica propia con consentimiento, ID de cookie con hash, IP nunca en claro, retención máxima 13 meses, DNT/exclusión, sin huella digital.",
          privacy_body_es, "/es/privacy/", lang="es",
          alternates=(("en", "/privacy/"), ("es", "/es/privacy/"))),
+)
+
+written += write_if_changed(
+    SITE / "developers" / "index.html",
+    page("For agents & developers",
+         "FreeQuota JSON API and remote MCP server: verified free tiers with verified_at and official source per record, no auth.",
+         developers_body, "/developers/",
+         alternates=(("en", "/developers/"), ("es", "/es/developers/"))),
+)
+written += write_if_changed(
+    SITE / "es" / "developers" / "index.html",
+    page("Para agentes y desarrolladores",
+         "API JSON y servidor MCP remoto de FreeQuota: niveles gratuitos verificados con fecha y fuente oficial por registro, sin auth.",
+         developers_body_es, "/es/developers/", lang="es",
+         alternates=(("en", "/developers/"), ("es", "/es/developers/"))),
 )
 
 # ---------------------------------------------------------------- 404 + headers
@@ -1857,6 +1936,8 @@ headers = """/*
 /feed.xml
   Cache-Control: public, max-age=3600
 /llms.txt
+  Cache-Control: public, max-age=3600
+/llms-full.txt
   Cache-Control: public, max-age=3600
 /robots.txt
   Cache-Control: public, max-age=3600
@@ -1924,8 +2005,35 @@ llms_lines += [
     f"- [RSS feed]({BASE}/feed.xml): free-tier changes",
     f"- [GitHub]({GITHUB}): source, dataset history and corrections",
     "",
+    "## For agents",
+    "",
+    f"- [Developer docs]({BASE}/developers/): JSON API + remote MCP, no auth",
+    f"- [API v1](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1): search/filter services, categories, changes, stats (MIT)",
+    f"- [OpenAPI](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json)",
+    f"- MCP endpoint (Streamable HTTP, stateless): https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp — tools buscar_servicios, obtener_servicio, listar_categorias, cambios_recientes, estadisticas",
+    f"- [llms-full.txt]({BASE}/llms-full.txt): every service, one line each with verified_at + source",
+    "",
 ]
 written += write_if_changed(SITE / "llms.txt", "\n".join(llms_lines))
+
+llms_full_lines = [
+    "# FreeQuota — full service list",
+    "",
+    f"> {len(services)} services, {free_count} with a real free tier, "
+    f"verified up to {latest_verified}. Format: name | category | "
+    "free tier | card (yes/no/unknown) | verified_at | official source. "
+    "MIT; attribution FreeQuota. API/MCP: " + WORKER + "/api/v1 , " + WORKER + "/mcp",
+    "",
+]
+for _s in sorted(services, key=lambda x: x["name"].lower()):
+    _card = {True: "yes", False: "no"}.get(_s.get("card_required"), "unknown")
+    _free = (_s.get("free_tier") or "no free tier").replace("\n", " ")
+    llms_full_lines.append(
+        f"- {_s['name']} ({BASE}/services/{_s['id']}/) | {_s['category']} | "
+        f"{_free} | card: {_card} | verified {_s.get('verified_at','')} | "
+        f"source {_s.get('source_url','')}")
+written += write_if_changed(SITE / "llms-full.txt", "\n".join(llms_full_lines) + "\n")
+
 
 
 def write_og_png():
@@ -2013,8 +2121,9 @@ urls = [(BASE + "/", latest_verified), (BASE + "/changes/", latest_change),
 urls += [(BASE + pth, d) for pth, d in weekly_paths]
 urls += [(f"{BASE}/best/{slug}/", latest_verified) for slug in HUBS]
 urls += [(f"{BASE}/{slug}/", latest_verified)
-         for slug in ("methodology", "about", "sponsor", "privacy")]
-urls += [(BASE + "/es/sponsor/", latest_verified),
+         for slug in ("methodology", "about", "sponsor", "privacy", "developers")]
+urls += [(BASE + "/es/developers/", latest_verified),
+         (BASE + "/es/sponsor/", latest_verified),
          (BASE + "/es/privacy/", latest_verified)]
 urls += [(f"{BASE}/services/{s['id']}/", s.get("verified_at") or latest_verified)
          for s in services]

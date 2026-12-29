@@ -1,0 +1,66 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { handleApi, handleMcp, searchServices, MCP_TOOLS } from "../src/agent-api.js";
+
+const params = s => new URLSearchParams(s);
+
+test("api index + stats carry license and counts", () => {
+  const r = handleApi("/api/v1", params(""));
+  assert.equal(r.status, 200);
+  assert.equal(r.body.license.name, "MIT");
+  assert.ok(r.body.stats.services >= 600);
+  assert.ok(r.body.stats.with_free_tier > 0);
+});
+
+test("search filters category/card/free and paginates", () => {
+  const r = searchServices({ category: "llm-api", card: false, free: true, limit: 5 });
+  assert.ok(r.total >= r.results.length && r.results.length <= 5);
+  for (const s of r.results) {
+    assert.equal(s.category, "llm-api");
+    assert.equal(s.card_required, false);
+    assert.equal(s.has_free_tier, true);
+    assert.ok(s.verified_at && s.source_url.startsWith("http"));
+  }
+  const q = handleApi("/api/v1/services", params("q=gemini"));
+  assert.ok(q.body.results.some(s => s.id.includes("gemini")));
+});
+
+test("service by slug + 404", () => {
+  const ok = handleApi("/api/v1/services/groq", params(""));
+  assert.equal(ok.status, 200); assert.equal(ok.body.service.id, "groq");
+  assert.equal(handleApi("/api/v1/services/nope-xyz", params("")).status, 404);
+  assert.equal(handleApi("/api/v1/bogus", params("")).status, 404);
+  assert.equal(handleApi("/api/other", params("")), null);
+});
+
+test("categories, changes, openapi", () => {
+  const c = handleApi("/api/v1/categories", params(""));
+  assert.ok(c.body.results.length > 20);
+  assert.equal(c.body.results.reduce((a, x) => a + x.total, 0),
+    handleApi("/api/v1/stats", params("")).body.stats.services);
+  const ch = handleApi("/api/v1/changes", params("limit=3"));
+  assert.equal(ch.body.results.length, 3);
+  assert.ok(ch.body.results[0].date >= ch.body.results[1].date);
+  assert.equal(handleApi("/api/v1/openapi.json", params("")).body.openapi, "3.1.0");
+});
+
+test("mcp initialize/tools/list/call + errors", () => {
+  const init = handleMcp({ jsonrpc: "2.0", id: 1, method: "initialize",
+    params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "t", version: "0" } } });
+  assert.equal(init.body.result.protocolVersion, "2025-03-26");
+  assert.equal(init.body.result.serverInfo.name, "freequota");
+  assert.equal(handleMcp({ jsonrpc: "2.0", method: "notifications/initialized" }).status, 202);
+  const list = handleMcp({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+  assert.deepEqual(list.body.result.tools.map(t => t.name),
+    ["buscar_servicios", "obtener_servicio", "listar_categorias", "cambios_recientes", "estadisticas"]);
+  for (const t of MCP_TOOLS) assert.equal(t.inputSchema.type, "object");
+  const call = handleMcp({ jsonrpc: "2.0", id: 3, method: "tools/call",
+    params: { name: "buscar_servicios", arguments: { q: "llm", card_required: false, limit: 3 } } });
+  assert.equal(call.body.result.isError, false);
+  assert.ok(call.body.result.structuredContent.results.length <= 3);
+  const bad = handleMcp({ jsonrpc: "2.0", id: 4, method: "tools/call",
+    params: { name: "obtener_servicio", arguments: { slug: "nope-xyz" } } });
+  assert.equal(bad.body.result.isError, true);
+  assert.equal(handleMcp({ jsonrpc: "2.0", id: 5, method: "nope" }).body.error.code, -32601);
+  assert.equal(handleMcp({ nope: true }).status, 400);
+});

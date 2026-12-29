@@ -32,3 +32,11 @@
 - [changes.json](https://freequota.pages.dev/data/changes.json): confirmed changes
 - [RSS feed](https://freequota.pages.dev/feed.xml): free-tier changes
 - [GitHub](https://github.com/Alain314159/freequota): source, dataset history and corrections
+
+## For agents
+
+- [Developer docs](https://freequota.pages.dev/developers/): JSON API + remote MCP, no auth
+- [API v1](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1): search/filter services, categories, changes, stats (MIT)
+- [OpenAPI](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json)
+- MCP endpoint (Streamable HTTP, stateless): https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp — tools buscar_servicios, obtener_servicio, listar_categorias, cambios_recientes, estadisticas
+- [llms-full.txt](https://freequota.pages.dev/llms-full.txt): every service, one line each with verified_at + source

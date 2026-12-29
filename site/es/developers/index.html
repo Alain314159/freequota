@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para agentes y desarrolladores | FreeQuota</title>
+<meta name="description" content="API JSON y servidor MCP remoto de FreeQuota: niveles gratuitos verificados con fecha y fuente oficial por registro, sin auth.">
+<meta name="theme-color" content="#171221">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://freequota.pages.dev/es/developers/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/developers/"><link rel="alternate" hreflang="es" href="https://freequota.pages.dev/es/developers/"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/developers/">
+<meta property="og:title" content="Para agentes y desarrolladores">
+<meta property="og:description" content="API JSON y servidor MCP remoto de FreeQuota: niveles gratuitos verificados con fecha y fuente oficial por registro, sin auth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freequota.pages.dev/es/developers/">
+<meta property="og:site_name" content="FreeQuota">
+<meta property="og:image" content="https://freequota.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeQuota — verified free tiers for AI APIs and developer services">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Para agentes y desarrolladores">
+<meta name="twitter:description" content="API JSON y servidor MCP remoto de FreeQuota: niveles gratuitos verificados con fecha y fuente oficial por registro, sin auth.">
+<meta name="twitter:image" content="https://freequota.pages.dev/og.png">
+<link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap"><header style="padding:24px 0"><a href="/es/">← FreeQuota</a> <span style="float:right"><a href="/developers/" hreflang="en" lang="en">English</a></span></header>
+<h1>Para agentes y desarrolladores</h1>
+<p class="sub">Consulta niveles gratuitos verificados sin raspar la web:
+API JSON de solo lectura y servidor MCP remoto. Sin auth ni cuenta. Cada
+registro lleva <code>verified_at</code> y la <code>source_url</code>
+oficial; <code>card_required: null</code> significa que la página oficial
+no lo dice — nunca se adivina. Datos MIT; se agradece atribución a
+FreeQuota.</p>
+<h2>API JSON (v1)</h2>
+<ul>
+<li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1</code> — índice y estadísticas</li>
+<li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/services?q=llm&amp;category=llm-api&amp;card=false&amp;free=true&amp;limit=20&amp;offset=0</code></li>
+<li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/services/&lt;slug&gt;</code> — un servicio</li>
+<li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
+<li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json</code> — OpenAPI 3.1</li>
+</ul>
+<p>Límite suave de 120 peticiones/minuto por cliente; las respuestas se
+cachean 1 hora, cachea tú también. Ejemplo:</p>
+<pre>curl "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
+<h2>Servidor MCP (remoto, Streamable HTTP)</h2>
+<p>Endpoint <code>https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp</code> — JSON-RPC sin estado, sin auth.
+Herramientas de solo lectura: <code>buscar_servicios</code>,
+<code>obtener_servicio</code>, <code>listar_categorias</code>,
+<code>cambios_recientes</code>, <code>estadisticas</code>.</p>
+<pre>{"mcpServers": {"freequota": {"url": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp"}}}</pre>
+<h2>Para rastreadores LLM</h2>
+<ul><li><a href="/llms.txt">/llms.txt</a> — índice curado</li>
+<li><a href="/llms-full.txt">/llms-full.txt</a> — todos los servicios, una línea cada uno</li>
+<li><a href="/data/services.json">services.json</a> · <a href="/data/services.csv">services.csv</a></li></ul>
+<p>El uso se cuenta solo agregado (endpoint/herramienta por día); nunca se
+guarda la IP cruda. Ver <a href="/es/privacy/">privacidad</a>.</p>
+<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/best/">Categorías</a> · <a href="/alternatives/">Alternativas</a> · <a href="/compare/">Comparar</a> · <a href="/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/badge/">Insignia</a> · <a href="/methodology/">Metodología</a> · <a href="/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/#support">♥ Apoyar</a> · <a href="/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
+</div><script defer src="/analytics.js"></script></body></html>

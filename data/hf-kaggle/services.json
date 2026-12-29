@@ -151,7 +151,7 @@
     "card_required": true,
     "expires": null,
     "url": "https://mistral.ai/pricing/",
-    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
+    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
     "verified_at": "2026-12-23",
     "notes": "Former free Experiment API tier was removed in early Nov 2026. Free mode itself needs no card; API use requires prepaid credits.",
     "has_free_tier": false,
@@ -1367,12 +1367,12 @@
     "name": "Clerk",
     "category": "auth",
     "tagline": "Drop-in authentication and user management UI",
-    "free_tier": "Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations; custom domain; fixed 7-day session lifetime; 1-day log retention",
+    "free_tier": "Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations (up to 20 members per organization); custom domain; fixed 7-day session lifetime; 1-day log retention",
     "card_required": false,
     "expires": "never",
     "url": "https://clerk.com/pricing",
     "source_url": "https://clerk.com/pricing",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-24",
     "notes": "Free tier raised 10,000 to 50,000 MRU on 2026-02-05. MFA/passkeys/enterprise SSO are paid features.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1479,10 +1479,10 @@
     "source_url": "https://umami.is/pricing",
     "tagline": "Privacy-focused, cookieless web analytics",
     "url": "https://umami.is/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$20/month (Pro)",
     "use_cases": [
       "analytics"
     ],
@@ -2102,11 +2102,11 @@
     "expires": "never",
     "url": "https://www.maptiler.com/cloud/pricing/",
     "source_url": "https://www.maptiler.com/cloud/pricing/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "notes": "Testing/personal/non-commercial use only; MapTiler logo on map; no extra usage on Free.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$30/month (Flex)",
     "use_cases": [
       "maps",
       "data"
@@ -2364,11 +2364,11 @@
     "expires": "never",
     "url": "https://apify.com/pricing",
     "source_url": "https://apify.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "notes": "Unused $5 does not roll over; runs pause/block when exhausted until next cycle, no pay-as-you-go on Free. No credit card required for the Free plan.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$19/month Starter ($17/month billed annually)",
     "use_cases": [
       "data"
     ],
@@ -2560,16 +2560,16 @@
     "name": "Chromatic",
     "category": "testing",
     "tagline": "Visual testing and UI review for Storybook",
-    "free_tier": "Free: 5,000 billed snapshots/month (equivalent to 25,000 TurboSnaps), Chrome only, unlimited projects, users and collaborators",
+    "free_tier": "Free: 5,000 billed snapshots/month (about 9,000 effective snapshots with TurboSnap), Chrome only, unlimited projects, users and collaborators",
     "card_required": false,
     "expires": "never",
     "url": "https://www.chromatic.com/pricing",
     "source_url": "https://hpe.chromatic.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-27",
     "notes": "Review/testing pause when monthly snapshot allowance is used, until reset or upgrade.",
     "has_free_tier": true,
     "access_type": "api",
-    "paid_from": null,
+    "paid_from": "$179/month",
     "use_cases": [
       "testing",
       "design",
@@ -3080,7 +3080,7 @@
     "source_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
     "tagline": "Step multimodal/reasoning models via API",
     "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "chat",
       "write",
@@ -3093,7 +3093,7 @@
     "context_window": "1M tokens on Step 5; 256K tokens on Step 3.7/3.5 Flash",
     "decision_notes": "No free tier; Step 5 is a cheap 1M-context flagship at $1/$2.70 per 1M tokens if you pay.",
     "free_models": "None (no free tier)",
-    "paid_models": "Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3",
+    "paid_models": "Step 5; Step 5 Preview; Step 3.7 Flash; Step 3.5 Flash; StepAudio 3; DeepSeek V4.1 Flash",
     "trains_on_data_free": null,
     "benchmark": "Step 5 (released 2026-11-30): AA Intelligence Index 40.0 (data 2026-12-16); cheaper Step 3.5 Flash vendor-reported SWE-bench Verified 74.4%, GPQA Diamond 83.5% (Feb 2026 card); no free tier",
     "benchmark_source_url": "https://llmbenchmark.ai/compare/stepfun-step-3-5-flash-vs-stepfun-step-5",
@@ -3573,10 +3573,10 @@
     "name": "Kling AI",
     "notes": "Consumer web/app free plan, not API. Free output watermarked, not for commercial use.",
     "paid_from": "$6.99/month first subscription (Standard; renews at $8.80/month)",
-    "source_url": "https://kling.ai/blog/kling-video-3-0-credit-cost-guide",
+    "source_url": "https://kling.ai/llms.txt",
     "tagline": "AI video and image generator by Kuaishou",
     "url": "https://kling.ai",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "video"
     ],
@@ -3981,10 +3981,10 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-coding",
     "expires": "never",
-    "free_tier": "Free $0: light quota to code with agents (size unpublished), limited models, unlimited inline edits and Tab completions. No Devin Cloud sessions.",
+    "free_tier": "Free $0: light quota to code with agents (size unpublished), limited models, unlimited inline edits and Tab completions. Separate free offer with ChatGPT Free: $0, no card needed, $200 Devin Cloud credit for 30 days, access to Devin Bots, requires connected GitHub.",
     "has_free_tier": true,
     "id": "windsurf",
     "name": "Windsurf (Devin Desktop)",
@@ -3993,7 +3993,7 @@
     "source_url": "https://devin.ai/pricing",
     "tagline": "Agentic IDE, renamed Devin Desktop in June 2026",
     "url": "https://devin.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "code"
     ],
@@ -6582,8 +6582,8 @@
     "expires": "never",
     "url": "https://speechify.com/pricing",
     "source_url": "https://speechify.com/pricing",
-    "verified_at": "2026-12-17",
-    "notes": "Premium reader is $29/month billed monthly. API paid plans from $10/month; Simba 3.5 free allowance drops to 250K characters.",
+    "verified_at": "2026-12-27",
+    "notes": "Premium reader monthly price shown only at checkout (yearly $139, about 60% less than month-to-month). API paid plans from $10/month; Simba 3.5 free allowance drops to 250K characters.",
     "use_cases": [
       "voice",
       "productivity"
@@ -7118,11 +7118,11 @@
     "id": "picsart",
     "name": "Picsart",
     "notes": "Uncertain: free AI credit number disappeared from pricing page in Dec 2026 checks.",
-    "paid_from": "Pro $10.50/month billed yearly ($15 monthly), 500 AI credits/month",
+    "paid_from": "Pro $7.35/month billed yearly ($15 monthly), 500 AI credits/month",
     "source_url": "https://picsart.com/pricing",
     "tagline": "Photo/video editor with AI tools",
     "url": "https://picsart.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "use_cases": [
       "images"
     ],
@@ -8149,13 +8149,13 @@
     "free_tier": "Free plan: 100 credits/month (standard actions 1 credit/row, enrichment 3 credits/row)",
     "has_free_tier": true,
     "access_type": "app",
-    "paid_from": null,
+    "paid_from": "$10/month (Basic, billed monthly)",
     "card_required": null,
     "expires": "never",
     "url": "https://www.bardeen.ai/pricing",
     "source_url": "https://www.bardeen.ai/pricing",
-    "verified_at": "2026-12-17",
-    "notes": "Paid entry conflicting in Dec 2026 sources ($10/mo vs $99/mo Starter); verify before relying.",
+    "verified_at": "2026-12-24",
+    "notes": "Official pricing page lists Basic at $10/month billed monthly; you always get 100 credits for free and unused credits expire at the end of each billing period.",
     "use_cases": [
       "agents",
       "automation"
@@ -8937,13 +8937,13 @@
     "free_tier": "Free: 2 concepts/practice sets per day, sequential topics, ads, limited Koji tutor preview",
     "has_free_tier": true,
     "access_type": "app",
-    "paid_from": "Premium $20/month billed annually ($16/month discounted); monthly $40 ($32 discounted)",
+    "paid_from": "Premium Individual $20/month billed annually; Family $40/month billed annually (6 seats)",
     "card_required": false,
     "expires": "never",
     "url": "https://brilliant.org/subscribe/",
     "source_url": "https://brilliant.org/subscribe/",
-    "verified_at": "2026-12-23",
-    "notes": "Holiday/regional pricing varies; trials occasional, annual-only.",
+    "verified_at": "2026-12-27",
+    "notes": "Billed as one annual payment; no monthly plan shown on official subscribe page. Regional pricing may vary.",
     "use_cases": [
       "study"
     ],
@@ -10538,7 +10538,7 @@
     "has_free_tier": true,
     "id": "turboscribe",
     "name": "TurboScribe",
-    "notes": "Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Manual review: pricing page is uncheckable by the automated bot, so this entry is in the weekly manual-review queue.",
+    "notes": "Unlimited plan removes the daily cap for one person (files up to 10 hours/5 GB). No API offered. Manual review: pricing page is uncheckable by the automated bot (an official secondary page was tried as check_url on 2026-12-24 and was also blocked), so this entry is in the weekly manual-review queue.",
     "paid_from": "$10/month billed yearly ($20/month monthly)",
     "source_url": "https://turboscribe.ai/pricing",
     "specialty": "specialist",
@@ -10547,7 +10547,7 @@
     "use_cases": [
       "voice"
     ],
-    "verified_at": "2026-12-18"
+    "verified_at": "2026-12-24"
   },
   {
     "access_type": "both",
@@ -10777,8 +10777,8 @@
     "expires": null,
     "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
     "source_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
-    "verified_at": "2026-12-17",
-    "notes": "European provider (France). Free model names from official catalogue as above. Authenticated production use needs an OVHcloud Public Cloud project with a payment method; anonymous/playground access needs no sign-up.",
+    "verified_at": "2026-12-24",
+    "notes": "European provider (France). Free model names from official catalogue as above; stable-diffusion-xl-base-v10 is marked being retired, end of life 2027-02-10. Authenticated production use needs an OVHcloud Public Cloud project with a payment method; anonymous/playground access needs no sign-up.",
     "use_cases": [
       "chat",
       "write",
@@ -11402,8 +11402,8 @@
     "expires": null,
     "url": "https://emergent.sh/ai-app-builder",
     "source_url": "https://emergent.sh/ai-app-builder",
-    "verified_at": "2026-12-17",
-    "notes": "Standard includes 100 credits/month; Pro is $200/month with 750 credits. Note: some help-center summaries describe the 10 free credits as first-day only, while the official pricing section says monthly.",
+    "verified_at": "2026-12-24",
+    "notes": "Standard includes 100 credits/month and is currently offered as a $1 7-day trial, then renews at $20/month; Pro is $200/month with 750 credits. Note: some help-center summaries describe the 10 free credits as first-day only, while the official pricing section says monthly.",
     "use_cases": [
       "code"
     ],
@@ -12217,8 +12217,8 @@
     "expires": "never",
     "url": "https://www.recall.it/pricing",
     "source_url": "https://www.recall.it/pricing",
-    "verified_at": "2026-12-17",
-    "notes": "Not Recall.ai (meeting-bot API) and not Microsoft Recall. In-app AI chat, smart tags and quizzes require Plus; Free still exposes API/MCP to your own AI tools.",
+    "verified_at": "2026-12-24",
+    "notes": "Not Recall.ai (meeting-bot API) and not Microsoft Recall. In-app AI chat, smart tags and quizzes require Plus; Free still exposes API/MCP to your own AI tools. New Max plan $38/month billed yearly adds frontier-model choice and bulk AI actions (up to 100 items at once); Free and Plus unchanged.",
     "use_cases": [
       "productivity",
       "research"
@@ -12293,7 +12293,7 @@
     "name": "Presentations.AI",
     "category": "ai-presentations",
     "tagline": "AI slide decks from prompts, documents and URLs with Brand Sync",
-    "free_tier": "Free Starter: up to 400 credits (200 on sign-up, 400 with a work email), about 40 slides at 10 credits/slide, no card needed",
+    "free_tier": "Free Starter: 200 credits, about 20 slides at 10 credits/slide, no card needed; PowerPoint export with each slide as an image",
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$7/month billed yearly",
@@ -12301,8 +12301,8 @@
     "expires": null,
     "url": "https://presentations.ai",
     "source_url": "https://presentations.ai",
-    "verified_at": "2026-12-17",
-    "notes": "Basic $84/year (4,000 credits/year); Pro $20/month billed yearly. Uncertain: pricing table vs FAQ conflict on whether free Starter can export to PowerPoint, and whether free credits renew.",
+    "verified_at": "2026-12-24",
+    "notes": "Standard $84/year (4,000 credits/year); Pro $240/year (16,000 credits/year); Gold $1,200/year (60,000 shared credits, unlimited seats). Paid plans export native editable PowerPoint. Uncertain whether free credits renew.",
     "use_cases": [
       "presentations",
       "design"
@@ -12928,8 +12928,8 @@
     "has_free_tier": true,
     "id": "openalex",
     "name": "OpenAlex",
-    "notes": "Data is free/CC0; paid plans raise the daily budget. Website browsing draws on the same budget at roughly 2.5x an API search.",
-    "paid_from": "Prepaid usage beyond the daily budget; search $1 per 1,000 calls, list+filter $0.10 per 1,000",
+    "notes": "Data is free/CC0; paid plans raise the daily budget. Website browsing draws on the same budget at roughly 2.5x an API search. Reference check costs $1 per 1,000 references (up to 100 per call); the $1 daily budget covers 10 such calls / 1,000 references.",
+    "paid_from": "Prepaid usage beyond the daily budget; search $1 per 1,000 calls, list+filter $0.10 per 1,000, reference check $1 per 1,000 references",
     "source_url": "https://help.openalex.org/access/example-costs/",
     "specialty": "specialist",
     "tagline": "Open scholarly graph of works, authors and institutions with search API",
@@ -12937,7 +12937,7 @@
     "use_cases": [
       "research"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-27"
   },
   {
     "access_type": "app",
@@ -13644,8 +13644,8 @@
     "has_free_tier": true,
     "id": "zenrows",
     "name": "ZenRows",
-    "notes": "Credit multipliers: 1 standard page, 5 JS rendering, 10 premium proxies, 25 both; failed requests not charged. Official pricing page was not returned directly by search; figures corroborated by multiple Nov/Dec 2026 reads of zenrows.com/pricing.",
-    "paid_from": "$19/month Build (45,000 credits; ~$16/month billed annually)",
+    "notes": "Credit multipliers: 1 standard page, 5 JS rendering, 10 premium proxies, 25 both; failed requests not charged. Official pricing page was not returned directly by search; figures corroborated by multiple Nov/Dec 2026 reads of zenrows.com/pricing. Free plan includes fetch, extract, crawl and batch; Browser (5 credits/minute) is available for verified accounts only.",
+    "paid_from": "$16/month billed monthly",
     "source_url": "https://www.zenrows.com/pricing",
     "specialty": "specialist",
     "tagline": "Anti-bot web scraping API with JS rendering and premium proxies",
@@ -13653,7 +13653,7 @@
     "use_cases": [
       "data"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-27"
   },
   {
     "access_type": "api",
@@ -13869,7 +13869,7 @@
     "name": "Alpha Vantage",
     "notes": "Realtime/15-minute delayed US market data and some endpoints are premium-only. Premium plan prices were not present in extracted official premium-page text, so paid_from is null. Card requirement not stated for the free key.",
     "paid_from": null,
-    "source_url": "https://www.alphavantage.co/support/#support",
+    "source_url": "https://www.alphavantage.co/support/",
     "specialty": "specialist",
     "tagline": "Stock, forex, crypto, commodities and economic indicator data APIs",
     "url": "https://www.alphavantage.co/",

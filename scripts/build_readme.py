@@ -104,6 +104,13 @@ def main() -> None:
         "💛 **Donate:** if this saved you from a surprise bill, a star helps others",
         f"find it. Donations (any amount, optional public donors wall) at {SITE_URL}#support.",
         "Donations are voluntary and irreversible, with no live total or progress bar claimed.",
+        "🤖 **For agents:** read-only JSON API "
+        "`https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1` "
+        "and remote MCP (Streamable HTTP, no auth) "
+        "`https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp` "
+        f"— tools buscar_servicios/obtener_servicio/cambios_recientes/estadisticas; "
+        f"docs {SITE_URL}developers/ · llms.txt {SITE_URL}llms.txt · "
+        f"llms-full.txt {SITE_URL}llms-full.txt  ",
         f"🏢 **Sponsor (businesses):** {SITE_URL}sponsor/ — founding sponsorship is",
         "separate from donations: 3 rotating labelled slots, 29 USDT for 30 days,",
         "50-click guarantee (next month free under 50 clicks), logo/link here and",

@@ -1,6 +1,6 @@
 # 📡 FreeQuota
 
-[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-628-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25769525.svg)](https://doi.org/10.5281/zenodo.25769525)
+[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-628-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **Verified free tiers for AI APIs and developer services** — real limits,
 whether a card is required, and when they expire. Every entry is checked
@@ -23,6 +23,7 @@ re-verification — it does not by itself prove the limit changed.
 💛 **Donate:** if this saved you from a surprise bill, a star helps others
 find it. Donations (any amount, optional public donors wall) at https://freequota.pages.dev/#support.
 Donations are voluntary and irreversible, with no live total or progress bar claimed.
+🤖 **For agents:** read-only JSON API `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1` and remote MCP (Streamable HTTP, no auth) `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp` — tools buscar_servicios/obtener_servicio/cambios_recientes/estadisticas; docs https://freequota.pages.dev/developers/ · llms.txt https://freequota.pages.dev/llms.txt · llms-full.txt https://freequota.pages.dev/llms-full.txt  
 🏢 **Sponsor (businesses):** https://freequota.pages.dev/sponsor/ — founding sponsorship is
 separate from donations: 3 rotating labelled slots, 29 USDT for 30 days,
 50-click guarantee (next month free under 50 clicks), logo/link here and
