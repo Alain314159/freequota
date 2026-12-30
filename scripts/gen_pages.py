@@ -2460,28 +2460,37 @@ privacy_body = """<h1>Privacy</h1>
 cross-site tracking, no data sale or sharing.</p>
 <h2>What is counted</h2>
 <ul>
-<li><strong>Aggregate counters</strong> per UTC day: pageviews by path and
-page type, referrer <em>host only</em> (never the full referring URL),
+<li><strong>Aggregate counters</strong> per UTC day: pageviews by path
+(for everyone except DNT/opt-out); the dimensions that follow are
+counted only with consent: page type, referrer <em>host only</em> (never the full referring URL),
 primary browser language, coarse viewport bucket (mobile/tablet/desktop),
 country (coarse, from the network edge), searches and zero-result
 searches (normalized text, email/phone-like queries rejected), filter and
 feature use, outbound-link hosts, dataset/badge/GitHub clicks, donation
 and sponsor funnel steps, sponsor card views/clicks, and error types
 (never error messages or stack traces).</li>
-<li><strong>Unique and returning visitors, and sessions</strong>, only if
+<li><strong>Daily unique visitors for everyone</strong> (except Do Not
+Track / opt-out): your IP is hashed with a salt that rotates daily, so
+the hash cannot link you across days, and only the hash is stored
+(deleted after 40 days). This counts how many distinct visitors come
+each day, consent or not; it cannot tell new from returning.</li>
+<li><strong>New vs returning visitors, and sessions</strong>, only if
 you accept analytics: a first-party random cookie ID
 (<code>fq_id</code>, 13 months maximum) and a per-tab session ID. The raw
 IDs are never stored on the server — only salted hashes — and are used
 solely to count uniques today/7/30 days, new vs returning, sessions,
 pages per session and return rate.</li>
 <li><strong>IP addresses are never stored raw.</strong> They are processed
-transiently and only as a salted hash whose salt rotates daily, for rate
-limiting and sponsor-click deduplication.</li>
+transiently and only as a salted hash whose salt rotates daily, for the
+daily unique count above, rate limiting and sponsor-click
+deduplication.</li>
 </ul>
 <h2>Consent, DNT and opt-out</h2>
-<p>The analytics cookie is set only after you accept the notice. If your
-browser sends Do Not Track, or you decline or opt out, no cookie ID is
-set and no analytics events are recorded for you. Sponsor card clicks
+<p>The analytics cookie is set only after you accept the notice; before
+any choice, only a bare pageview (path only) is counted for the daily
+IP-hash unique above. If your browser sends Do Not Track, or you
+decline or opt out, no cookie ID is set and no analytics events —
+including the IP-hash unique — are recorded for you. Sponsor card clicks
 still count anonymously (daily aggregate with a deduplication hash) so
 the sponsor click guarantee can be honoured. You can opt out at any time:
 <button type="button" class="btn btn-secondary" data-analytics-optout>Turn
@@ -2528,8 +2537,9 @@ privacy_body_es = """<h1>Privacidad</h1>
 entre sitios, sin venta ni cesión de datos.</p>
 <h2>Qué se cuenta</h2>
 <ul>
-<li><strong>Contadores agregados</strong> por día UTC: visitas por ruta y
-tipo de página, <em>solo el dominio</em> de procedencia (nunca la URL
+<li><strong>Contadores agregados</strong> por día UTC: visitas por ruta
+(para todos salvo DNT/exclusión); las dimensiones siguientes solo se
+cuentan con consentimiento: tipo de página, <em>solo el dominio</em> de procedencia (nunca la URL
 completa), idioma principal del navegador, tamaño de pantalla grueso
 (móvil/tableta/escritorio), país (grueso, desde el borde de red),
 búsquedas y búsquedas sin resultados (texto normalizado, se rechaza lo
@@ -2537,20 +2547,28 @@ que parezca correo/teléfono), uso de filtros y funciones, dominios de
 enlaces salientes, clics a datos/insignia/GitHub, pasos del embudo de
 donación y patrocinio, vistas/clics de tarjetas de patrocinador y tipos
 de error (nunca mensajes ni trazas).</li>
-<li><strong>Visitantes únicos y que vuelven, y sesiones</strong>, solo si
+<li><strong>Visitantes únicos diarios para todos</strong> (salvo Do Not
+Track / exclusión): tu IP se convierte en hash con una sal que rota a
+diario, así el hash no puede enlazarte entre días, y solo se guarda el
+hash (se borra a los 40 días). Esto cuenta cuántos visitantes distintos
+vienen cada día, aceptes o no; no distingue nuevos de los que vuelven.</li>
+<li><strong>Nuevos frente a los que vuelven, y sesiones</strong>, solo si
 aceptas la analítica: una cookie propia con ID aleatorio
 (<code>fq_id</code>, máximo 13 meses) y un ID de sesión por pestaña. Los
 ID en claro nunca se guardan en el servidor, solo hashes con sal, y se
 usan únicamente para contar únicos hoy/7/30 días, nuevos frente a los que
 vuelven, sesiones, páginas por sesión y tasa de retorno.</li>
 <li><strong>Las IP nunca se guardan en claro.</strong> Se procesan de
-forma transitoria y solo como hash con sal que rota a diario, para
-límites de ritmo y deduplicación de clics de patrocinador.</li>
+forma transitoria y solo como hash con sal que rota a diario, para el
+conteo diario de únicos de arriba, límites de ritmo y deduplicación de
+clics de patrocinador.</li>
 </ul>
 <h2>Consentimiento, DNT y exclusión</h2>
-<p>La cookie de analítica solo se crea si aceptas el aviso. Si tu
-navegador envía Do Not Track, o rechazas o te excluyes, no se crea ID ni
-se registran eventos de analítica tuyos. Los clics en tarjetas de
+<p>La cookie de analítica solo se crea si aceptas el aviso; antes de
+cualquier elección solo se cuenta una visita pelada (solo la ruta) para
+el único diario por hash de IP de arriba. Si tu navegador envía Do Not
+Track, o rechazas o te excluyes, no se crea ID ni se registran eventos
+de analítica tuyos, incluido el único por hash de IP. Los clics en tarjetas de
 patrocinador siguen contando de forma anónima (agregado diario con hash
 de deduplicación) para cumplir la garantía de clics. Puedes excluirte en
 cualquier momento:

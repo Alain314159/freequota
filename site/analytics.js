@@ -1,9 +1,11 @@
 "use strict";
 /* FreeQuota analytics + rotating sponsor card.
-   First-party random cookie ID only after consent; DNT/opt-out respected.
-   No fingerprint, no cross-site tracking. IP is never sent by this script;
-   the Worker hashes it with a daily-rotating salt for rate limits/dedupe
-   and stores only a salted hash of the cookie ID. See /privacy/. */
+   Daily IP-hash uniques for everyone except DNT/opt-out: a bare
+   pageview (path only) is sent before any consent choice so the
+   Worker can hash the IP with a daily-rotating salt (IP never raw,
+   never sent by this script). Cookie ID only after consent, for
+   new-vs-returning; stored only as a salted hash. No fingerprint,
+   no cross-site tracking. See /privacy/. */
 (function () {
   var WORKER = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev";
   var ES = (document.documentElement.lang || "").toLowerCase().indexOf("es") === 0;
@@ -57,8 +59,11 @@
       if (type === "sponsor_card_click" || type === "sponsor_card_view") {
         body.dnt = dnt; body.opt_out = consent === "denied";
         if (consent === "granted") body.visitor_id = visitorId();
+      } else if (type === "pageview" && consent !== "granted") {
+        if (dnt || consent === "denied") return; // DNT/opt-out: never
+        body.consent = false; // bare pageview: daily IP-hash unique only
       } else {
-        if (dnt || consent !== "granted") return; // undecided: hold, denied/DNT: never
+        if (dnt || consent !== "granted") return; // other events: consent only
         body.consent = true;
         body.visitor_id = visitorId();
         body.session_id = sessionId();
@@ -79,7 +84,11 @@
     var b = document.getElementById("fq-consent"); if (b) b.remove();
   };
 
-  function pageview() { send("pageview"); if (location.hash === "#support") send("support_click"); }
+  var pageviewSent = false;
+  function pageview() {
+    if (!pageviewSent) { pageviewSent = true; send("pageview"); }
+    if (location.hash === "#support") send("support_click");
+  }
 
   function banner() {
     if (dnt || consent || document.getElementById("fq-consent")) return;
@@ -87,8 +96,8 @@
     el.id = "fq-consent"; el.className = "fq-consent"; el.setAttribute("role", "region");
     el.setAttribute("aria-label", ES ? "Analítica" : "Analytics");
     el.innerHTML = "<span>" + (ES
-      ? "Analítica propia con una cookie aleatoria para contar visitas únicas. Sin huella digital ni rastreo entre sitios. "
-      : "First-party analytics with a random cookie to count unique visits. No fingerprinting or cross-site tracking. ") +
+      ? "Únicos diarios por hash de IP (IP nunca en claro). Cookie aleatoria solo si aceptas, para saber quién vuelve. Sin huella digital ni rastreo entre sitios. "
+      : "Daily uniques by IP hash (IP never stored raw). Random cookie only if you accept, to tell who returns. No fingerprinting or cross-site tracking. ") +
       '<a href="' + (ES ? "/es/privacy/" : "/privacy/") + '">' + (ES ? "Privacidad" : "Privacy") + "</a></span>" +
       '<button type="button" class="btn" data-fq="grant">' + (ES ? "Aceptar" : "Accept") + "</button>" +
       '<button type="button" class="btn btn-secondary" data-fq="deny">' + (ES ? "No, gracias" : "No thanks") + "</button>";

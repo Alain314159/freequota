@@ -57,8 +57,19 @@ def summarize(stats, today=None):
         lines.append(f"- {label}: {cur.get(key, 0)} "
                      f"({pct_change(cur.get(key, 0), prev.get(key, 0))})")
     v7, v30 = visitors.get("last_7d", {}), visitors.get("last_30d", {})
+    ip = stats.get("ip_visitors", {})
     s7 = sessions.get("last_7d", {})
     lines += [
+        "",
+        "## Daily IP-hash uniques (everyone except DNT/opt-out)",
+        f"- IP uniques today / 7d / 30d (7d/30d = sum of daily uniques, "
+        f"salt rotates daily): {ip.get('today', {}).get('uniques', 0)} / "
+        f"{ip.get('last_7d', {}).get('uniques', 0)} / "
+        f"{ip.get('last_30d', {}).get('uniques', 0)}",
+        "- Contrast with Cloudflare dashboard (Pages/Workers analytics) "
+        "for the same days: CF counts requests/visits at the edge "
+        "(bots included), FreeQuota counts browser pageviews, so CF "
+        "should be >= FreeQuota; a big gap means bots or a broken beacon.",
         "",
         "## Visitors & sessions (consenting, hashed cookie ID)",
         f"- Uniques today / 7d / 30d: {visitors.get('today', {}).get('uniques', 0)} / "

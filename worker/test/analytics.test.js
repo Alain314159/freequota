@@ -88,8 +88,14 @@ test("events: consent uniques/sessions, DNT/opt-out, stats breakdowns", async ()
   assert.equal((await post(pv)).status, 200);
   assert.equal((await post({ ...pv, path: "/best/free-llm-apis/" })).status, 200);
   assert.equal((await post({ ...pv, visitor_id: VID2 })).status, 200);
-  // No consent: aggregate counters count, but no unique/session rows.
+  // No consent: bare pageview counts pageview + daily IP-hash unique,
+  // but no cookie unique/session rows and no dimensions.
   assert.equal((await post({ type: "pageview", path: "/" })).status, 200);
+  assert.equal((await post({ type: "pageview", path: "/privacy/" },
+    { "CF-Connecting-IP": "198.51.100.7" })).status, 200);
+  // Non-pageview events without consent are ignored server-side.
+  const nc = await (await post({ type: "search_zero", query: "no consent thing" })).json();
+  assert.equal(nc.ignored, "no_consent");
   // DNT and opt-out: nothing recorded.
   assert.equal((await post(pv, { DNT: "1" })).status, 200);
   assert.equal((await post({ ...pv, opt_out: true })).status, 200);
@@ -99,21 +105,25 @@ test("events: consent uniques/sessions, DNT/opt-out, stats breakdowns", async ()
   assert.equal((await post({ type: "nope" })).status, 400);
 
   const stats = await (await worker.fetch(new Request("https://w/api/stats"), env)).json();
-  assert.equal(stats.totals.pageview, 4); // DNT/opt-out excluded
+  assert.equal(stats.totals.pageview, 5); // DNT/opt-out excluded, no-consent bare pageviews included
   assert.equal(stats.visitors.today.uniques, 2);
   assert.equal(stats.visitors.today.new, 2);
   assert.equal(stats.visitors.today.returning, 0);
   assert.equal(stats.sessions.today.sessions, 1);
   assert.equal(stats.sessions.today.pages_per_session, 3);
-  assert.deepEqual(stats.countries, [{ key: "ES", count: 4 }]);
-  assert.deepEqual(stats.top_referrers,
-    [{ key: "google.com", count: 3 }, { key: "direct", count: 1 }]);
+  assert.deepEqual(stats.countries, [{ key: "ES", count: 3 }]); // consent only
+  assert.deepEqual(stats.top_referrers, [{ key: "google.com", count: 3 }]);
+  assert.equal(stats.ip_visitors.today.uniques, 2); // two IPs, consent or not
+  assert.equal(stats.ip_visitors.today.pageviews, 5);
+  assert.ok(stats.series_break.includes("2026-12-29"));
   assert.deepEqual(stats.top_zero_searches, [{ key: "no such thing", count: 1 }]);
-  assert.equal(stats.weekly.last_7d.pageview, 4);
+  assert.equal(stats.weekly.last_7d.pageview, 5);
   // Raw IDs/IP never stored.
   const dump = JSON.stringify(env.DB.sqlite.prepare(
-    "SELECT * FROM analytics_visitors").all());
-  assert.ok(!dump.includes(VID) && !dump.includes("203.0.113"));
+    "SELECT * FROM analytics_visitors").all()) + JSON.stringify(
+    env.DB.sqlite.prepare("SELECT * FROM analytics_ip_days").all());
+  assert.ok(!dump.includes(VID) && !dump.includes("203.0.113")
+    && !dump.includes("198.51.100"));
   const badge = await worker.fetch(new Request("https://w/badge/google-gemini-api.svg"), env);
   assert.equal(badge.status, 200);
   const stats2 = await (await worker.fetch(new Request("https://w/api/stats"), env)).json();

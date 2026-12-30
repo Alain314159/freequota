@@ -168,6 +168,7 @@ export async function poll(env) {
     "DELETE FROM analytics_sessions WHERE day < date('now','-395 days')",
     "DELETE FROM analytics_visitors WHERE last_day < date('now','-395 days')",
     "DELETE FROM sponsor_click_dedupe WHERE day < date('now','-40 days')",
+    "DELETE FROM analytics_ip_days WHERE day < date('now','-40 days')",
   ]) await env.DB.prepare(sql).run().catch(() => {});
   // Quorum head: the height at least RPC_QUORUM endpoints have reached,
   // buried under MIN_CONFIRMATIONS. Fewer than quorum heads = abort
@@ -717,8 +718,11 @@ async function followOutbox(req, env) {
 // Aggregate counters + pseudonymous unique/session counting.
 // * First-party random cookie ID only after consent (site-side); the raw
 //   ID is never stored, only a salted SHA-256 hash (ANALYTICS_SALT secret).
-// * IP is never stored raw: rate limiting / click dedupe use a salted
-//   hash whose salt rotates daily; dedupe rows are pruned after 40 days.
+// * IP is never stored raw: daily uniques for everyone (except
+//   DNT/opt-out), rate limiting and click dedupe use a salted hash
+//   whose salt rotates daily, so hashes cannot link across days;
+//   IP-day rows are pruned after 40 days. Returning/new needs the
+//   consent cookie; the daily IP hash alone cannot tell that.
 // * Country is the coarse CF-IPCountry aggregate only. No fingerprint,
 //   no cross-site tracking, no sale/share. Retention max 13 months
 //   (395 days); search text 180 days. DNT/opt-out: no ID, no counters
@@ -738,6 +742,9 @@ async function ensureAnalytics(env) {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS analytics_sessions(
     session_hash TEXT NOT NULL, day TEXT NOT NULL, pageviews INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY(session_hash, day))`).run();
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS analytics_ip_days(
+    ip_hash TEXT NOT NULL, day TEXT NOT NULL, pageviews INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY(ip_hash, day))`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS sponsor_click_dedupe(
     sponsor_id INTEGER NOT NULL, day TEXT NOT NULL, dedupe_hash TEXT NOT NULL,
     PRIMARY KEY(sponsor_id, day, dedupe_hash))`).run();
@@ -798,10 +805,24 @@ async function event(req, env) {
     return json({ ok: true, counted });
   }
   if (dnt || optOut) return json({ ok: true, ignored: dnt ? "dnt" : "opt_out" });
-  for (const e of v.events) await countEvent(env, day, e.type, e.key);
+  // Without consent only a bare pageview counts (daily IP-hash unique
+  // + pageview/path counters); dimensions and all other events are
+  // consent-only, enforced here as well as in site/analytics.js.
+  if (body.consent !== true && v.type !== "pageview")
+    return json({ ok: true, ignored: "no_consent" });
+  for (const e of v.events)
+    if (body.consent === true || e.type === "pageview")
+      await countEvent(env, day, e.type, e.key);
   if (v.type === "pageview") {
-    const country = String(req.headers.get("CF-IPCountry") || "XX").toUpperCase();
-    await countEvent(env, day, "country", /^[A-Z]{2}$/.test(country) ? country : "XX");
+    // Daily IP-hash unique for everyone except DNT/opt-out (already
+    // returned above), consent or not. Hash includes the UTC day.
+    await env.DB.prepare(`INSERT INTO analytics_ip_days(ip_hash,day,pageviews)
+      VALUES(?,?,1) ON CONFLICT(ip_hash,day) DO UPDATE SET pageviews=pageviews+1`)
+      .bind(await ipHashToday(req, env), day).run();
+    if (body.consent === true) {
+      const country = String(req.headers.get("CF-IPCountry") || "XX").toUpperCase();
+      await countEvent(env, day, "country", /^[A-Z]{2}$/.test(country) ? country : "XX");
+    }
     const vh = body.consent === true ? await visitorHash(env, body.visitor_id) : null;
     if (vh) {
       await env.DB.prepare(`INSERT INTO analytics_visitors(visitor_hash,first_day,last_day)
@@ -855,6 +876,12 @@ async function stats(env) {
     return { sessions: n, pageviews: row?.pageviews || 0,
       pages_per_session: n ? Math.round(100 * (row.pageviews || 0) / n) / 100 : null };
   };
+  const ipUniques = async days => {
+    const row = await env.DB.prepare(`SELECT COUNT(*) uniques,
+      COALESCE(SUM(pageviews),0) pageviews FROM analytics_ip_days WHERE day>=?`)
+      .bind(dAgo(days - 1)).first();
+    return { uniques: row?.uniques || 0, pageviews: row?.pageviews || 0 };
+  };
   const cohort = await env.DB.prepare(`SELECT COUNT(*) cohort,
     SUM(CASE WHEN last_day>=? THEN 1 ELSE 0 END) returned FROM analytics_visitors
     WHERE first_day>=? AND first_day<?`).bind(dAgo(6), dAgo(29), dAgo(6)).first();
@@ -874,7 +901,11 @@ async function stats(env) {
         ? Math.round(1000 * (cohort.returned || 0) / cohort.cohort) / 10 : null,
       note: "Consenting visitors only (first-party cookie, hashed ID); DNT/opt-out excluded." },
     sessions: { today: await sess(1), last_7d: await sess(7), last_30d: await sess(30) },
-    privacy: "First-party cookie ID only with consent, stored hashed; IP never raw (daily-rotating salted hash); country aggregate; no fingerprint/cross-site; retention max 13 months; DNT/opt-out respected." });
+    ip_visitors: { today: await ipUniques(1), last_7d: await ipUniques(7),
+      last_30d: await ipUniques(30),
+      note: "Daily IP-hash uniques for everyone except DNT/opt-out, consent or not; IP never raw, salt rotates daily so 7d/30d are sums of daily uniques, not distinct people across days. Returning/new comes only from the consent cookie (visitors)." },
+    series_break: "2026-12-29: consent-first counting; daily IP-hash uniques for all non-DNT/opt-out visitors added 2026-12-29 late. Earlier pageviews/uniques are not comparable.", 
+    privacy: "Daily IP-hash uniques for all except DNT/opt-out; cookie ID only with consent, stored hashed; IP never raw (daily-rotating salted hash); country aggregate; no fingerprint/cross-site; retention max 13 months; DNT/opt-out respected." });
 }
 async function badge(id, env) {
   const b = serviceBadge(BADGE_SERVICES[id]);
