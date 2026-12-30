@@ -139,7 +139,9 @@ jobs:
           python3 scripts/export_dataset.py --check
           python3 scripts/sync_search_core.py --check
           python3 scripts/publish_gate.py
-      - name: Weekly changes report draft (Mondays/manual; never auto-published)
+      - name: Weekly changes report draft
+        id: weeklyreport
+        # (Mondays/manual; never auto-published)
         if: ${{ !cancelled() }}
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -283,6 +285,13 @@ jobs:
           if when.date() != now.date():
               print(f"::error::bot heartbeat is not from today: {raw}")
               sys.exit(1)
+          for _f in ("selected","checked","fetched_today","failed_today","pending_total","pending_services","stale_snapshot"):
+              if status[_f] < 0 or status[_f] > total:
+                  print(f"::error::heartbeat {_f}={status[_f]} outside 0..{total}"); sys.exit(1)
+          if len(status["uncovered_ids"]) != total - split[2]:
+              print("::error::uncovered_ids does not match coverage"); sys.exit(1)
+          if status.get("ai_label_status") not in (None,"ok","skipped-no-key","partial-failure","capped","failed"):
+              print(f"::error::unknown ai_label_status {status.get('ai_label_status')!r}"); sys.exit(1)
           print(f"heartbeat ok: date={raw} coverage={coverage!r} "
                 f"fetched_today={status['fetched_today']} "
                 f"(primary {status['fetched_today_primary']} + "
@@ -414,6 +423,7 @@ jobs:
           fi
 
       - name: Weekly coverage-review queue
+        id: coverage
         # Entries with no automated check at all (no snapshot: primary
         # source_url unreachable and no working check_url fallback) go
         # to ONE deduped issue (label + title "coverage-review") for
@@ -534,7 +544,7 @@ jobs:
         # (issue #2, opened 2026-12-18, still open after a week of
         # green runs). Only a run where validate, check and heartbeat
         # all succeeded closes it; anything else leaves it open.
-        if: ${{ !cancelled() && steps.validate.outcome == 'success' && steps.check.outcome == 'success' && steps.tests.outcome == 'success' && steps.gate.outcome == 'success' && steps.heartbeat.outcome == 'success' && steps.commit.outcome == 'success' && steps.flagbudget.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.validate.outcome == 'success' && steps.check.outcome == 'success' && steps.tests.outcome == 'success' && steps.gate.outcome == 'success' && steps.heartbeat.outcome == 'success' && steps.commit.outcome == 'success' && steps.flagbudget.outcome == 'success' && steps.weeklyreport.outcome == 'success' && steps.coverage.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

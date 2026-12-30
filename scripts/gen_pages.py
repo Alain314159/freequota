@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "30"
+ASSET_VERSION = "31"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
@@ -3427,7 +3427,7 @@ entrada se verifica en la
 página oficial de precios y un bot vigila a diario las páginas oficiales
 cuando se pueden descargar (ver la
 <a href="/es/methodology/">metodología</a>).</p>
-<p>Los datos son abiertos con licencia MIT en
+<p>La compilación de datos es CC BY 4.0 (atribución obligatoria); el código es MIT en
 <a href="{GITHUB}">GitHub</a>: cualquiera puede reutilizarlos, auditarlos
 o corregirlos. Las cifras agregadas están en la
 <a href="/es/statistics/">página de estadísticas</a> y los recortes y
@@ -4171,7 +4171,7 @@ developers_body_es = f"""<h1>Para agentes y desarrolladores</h1>
 API JSON de solo lectura y servidor MCP remoto. Sin auth ni cuenta. Cada
 registro lleva <code>verified_at</code> y la <code>source_url</code>
 oficial; <code>card_required: null</code> significa que la página oficial
-no lo dice — nunca se adivina. Datos MIT; se agradece atribución a
+no lo dice — nunca se adivina. Datos CC BY 4.0, atribución obligatoria; código MIT a
 FreeQuota.</p>
 <h2>API JSON (v1)</h2>
 <ul>
@@ -4329,7 +4329,7 @@ full dataset ({len(services)} services, all fields).</li>
 <li><a href="/data/services.csv"><strong>services.csv</strong></a> —
 flat table for spreadsheets and pandas.</li>
 <li><a href="/data/services.parquet"><strong>services.parquet</strong></a> —
-same services table in Parquet for pandas/pyarrow.</li>
+9-column subset (id/name/category/free/card/expires/access/verified/source) in Parquet for pandas/pyarrow.</li>
 <li><a href="/data/changes.json"><strong>changes.json</strong></a> —
 confirmed free-tier changes and cuts.</li>
 <li><a href="/data/schema.md"><strong>schema.md</strong></a> — column
@@ -4373,7 +4373,7 @@ written += write_if_changed(
     page("Dataset downloads",
          f"Download the FreeQuota dataset: {len(services)} AI and "
          "developer services with verified free-tier limits, card "
-         "requirements, expiry, models and benchmarks. JSON and CSV, MIT.",
+         "requirements, expiry, models and benchmarks. JSON and CSV, dataset CC BY 4.0.",
          data_body, "/data/", json_ld=dataset_ld,
          alternates=(("en", "/data/"), ("es", "/es/data/"))),
 )
@@ -4394,7 +4394,7 @@ datos completos ({len(services)} servicios, todos los campos).</li>
 <li><a href="/data/services.csv"><strong>services.csv</strong></a> —
 tabla plana para hojas de cálculo y pandas.</li>
 <li><a href="/data/services.parquet"><strong>services.parquet</strong></a> —
-la misma tabla de servicios en Parquet para pandas/pyarrow.</li>
+subconjunto de 9 columnas en Parquet para pandas/pyarrow.</li>
 <li><a href="/data/changes.json"><strong>changes.json</strong></a> —
 cambios y recortes confirmados.</li>
 <li><a href="/data/schema.md"><strong>schema.md</strong></a> —
@@ -4437,7 +4437,7 @@ written += write_if_changed(
     page("Descarga de datos",
          f"Descarga los datos de FreeQuota: {len(services)} servicios de "
          "IA y para desarrolladores con límites gratuitos verificados, "
-         "tarjeta, vencimiento, modelos y benchmarks. JSON y CSV, MIT.",
+         "tarjeta, vencimiento, modelos y benchmarks. JSON y CSV, dataset CC BY 4.0.",
          data_body_es, "/es/data/", lang="es",
          alternates=(("en", "/data/"), ("es", "/es/data/"))),
 )

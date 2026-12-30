@@ -265,3 +265,5 @@ section[id]{scroll-margin-top:144px}
 .tray-toggle{flex:0 0 auto}
 #es-back{text-align:center;margin:8px 0 0}
 #changes-meta{margin:-8px 0 12px}
+
+.limit,.tagline,.notes,.active-chip,.tray-chip,.badge{overflow-wrap:anywhere;max-width:100%}

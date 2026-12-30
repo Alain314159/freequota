@@ -206,7 +206,7 @@ def gate():
         else:
             for _x in _rows:
                 _src=_by_id[_x["id"]]
-                for _k in ("has_free_tier","card_required","category"):
+                for _k in ("has_free_tier","card_required","category","name","free_tier","paid_from","verified_at","expires"):
                     if _k in _x and _x[_k] != _src.get(_k):
                         _par_bad.append(f"{_rel} {_x['id']} {_k} differs"); break
     add("content_parity_web_api", not _par_bad,
@@ -214,9 +214,11 @@ def gate():
     add("signed_manifest_honest", not _sm_bad,
         "; ".join(_sm_bad[:10]) or "unsigned legacy manifest hashes served bytes")
     _lic_bad=[]
-    for _rel in ("README.md","site/data/schema.md","site/llms.txt"):
+    for _rel in ("README.md","site/data/schema.md","site/llms.txt",
+                 "site/es/about/index.html","site/es/developers/index.html",
+                 "site/es/index.html","site/about/index.html","site/data/index.html"):
         _t=text(_rel)
-        if re.search(r"dataset MIT|Dataset MIT|dataset \(MIT",_t): _lic_bad.append(_rel)
+        if re.search(r"dataset MIT|Dataset MIT|dataset \(MIT|licencia MIT|Datos \(JSON/CSV, MIT\)|Datos MIT",_t): _lic_bad.append(_rel)
     if "CC BY 4.0" not in text("site/data/schema.md"): _lic_bad.append("schema no CC BY")
     add("licence_surfaces", not _lic_bad,
         ", ".join(_lic_bad) or "dataset CC BY 4.0 / code MIT on surfaces")

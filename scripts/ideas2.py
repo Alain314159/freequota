@@ -34,7 +34,7 @@ def page(title,body,lang="en",path="/",description="",alternates=()):
       f'<title>{html.escape(title)} — FreeQuota</title>'
       + seo_head(title, description or title, path, lang=lang,
                  alternates=alternates)
-      + f'<link rel="stylesheet" href="/styles.css?v=30"></head><body>'
+      + f'<link rel="stylesheet" href="/styles.css?v=31"></head><body>'
       f'<nav><a href="/">FreeQuota</a></nav><h1>{html.escape(title)}</h1>{body}'
       f'<footer>Verified against official pages · signed zorvanx · '
       f'<a href="/transparency/">Transparency</a></footer></body></html>\n')

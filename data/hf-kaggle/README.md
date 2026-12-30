@@ -88,7 +88,7 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `generosity_basis` — terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored
 - `listing_completeness_percent` — Listing completeness % over applicable checks (10, or 9 when expires is not_applicable for no-free-tier); unknown never counts as present; percent = present/(present+missing)
 - `listing_completeness_missing` — Semicolon-separated completeness checks not met
-- `listing_completeness_not_applicable` — 
+- `listing_completeness_not_applicable` — Checks not applicable (expires when no free tier); excluded from percent denominator
 
 ## License
 

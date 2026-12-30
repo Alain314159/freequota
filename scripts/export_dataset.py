@@ -98,6 +98,7 @@ DESCRIPTIONS = {
     "region_structured": "API-only: {status, excluded (same ISO codes as excluded_countries, named subset only, never complement-derived; UA-43 = Crimea + named oblasts, not whole UA), excluded_format, source_url, note}; excluded=[] with status unknown means no note published, never available everywhere",
     "listing_completeness_percent": "Listing completeness % over applicable checks (10, or 9 when expires is not_applicable for no-free-tier); unknown never counts as present; percent = present/(present+missing)",
     "listing_completeness_missing": "Semicolon-separated completeness checks not met",
+    "listing_completeness_not_applicable": "Checks not applicable (expires when no free tier); excluded from percent denominator",
 }
 
 

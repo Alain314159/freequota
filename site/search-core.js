@@ -574,7 +574,12 @@ function parseQueryCore(q) {
     .replace(/\bsignups\b/g, "signup")
     .replace(/\bregistrations\b/g, "registration")
     .replace(/\bexpiries\b/g, "expiry")
+    .replace(/\b(nunca|no|que no) (caducan|expiran|vencen)\b/g, "sin vencimiento")
+    .replace(/\bsin (caducar|vencer|expirar)\b/g, "sin vencimiento")
+    .replace(/\bexpiring soon\b/g, "con vencimiento")
     .replace(/^vencimientos$/, "con vencimiento")
+    .replace(/^(caducidad|expiration|expirations|expiry)$/, "con vencimiento")
+    .replace(/\bsin expiry\b/g, "sin vencimiento")
     .replace(/^vencimiento$/, "con vencimiento")
     .replace(/\btrials\b/g, "trial")
     .replace(new RegExp("\\b(sin|con|no|quiero|necesito|busco|evita|evitar|cero|nunca|without|with|zero|never|avoid)\\s+" + A29 + "(tarjetas|registros|vencimientos|caducidades|pruebas|publicidades|cuentas)\\b", "g"),
@@ -618,12 +623,13 @@ function parseQueryCore(q) {
     .replace(new RegExp("\\b(cero|0|nunca|jamas|evita|evitar|evitando|evito|quiero evitar|zero|never|avoid|avoiding)\\s+" + A29 + N29 + "\\b", "g"), "sin $2")
     .replace(/\b(cero|zero) (coste|costo|cost|charge)\b/g, "gratis")
     // Positive verbal requirement: hace falta / pide / exige X.
-    .replace(new RegExp("\\b(hace falta|es necesario|es necesaria|se requiere|requiere|pide|exige|solicita|permite|acepta|muestra)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
-    .replace(new RegExp("\\b(requires?|needs?|shows?|allows?|accepts?|asks for)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(new RegExp("\\b(hace falta|es necesario|es necesaria|se requiere|requiere|requieren|pide|piden|exige|exigen|solicita|solicitan|permite|permiten|acepta|aceptan|muestra|muestran|incluye|incluyen|pone|ponen)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(new RegExp("\\b(requires?|needs?|shows?|allows?|accepts?|asks for|has|have|includes?|displays?|contains?)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
     .replace(/\b(si|yes) con\b/g, "con")
     .replace(/\bnever asks for\b/g, "sin")
     .replace(/\bno te (pide|solicita|requiere)\b/g, "sin")
     // Expiry positive forms, never inverted to no-expire.
+    .replace(/\b(sin|no tiene|no hay) fecha de (vencimiento|caducidad)\b/g, "sin vencimiento")
     .replace(/\bcon fecha de (vencimiento|caducidad)\b/g, "con vencimiento")
     .replace(/\bfecha de (vencimiento|caducidad)\b/g, "con vencimiento")
     .replace(/\b(caduca|expira|vence) (si|yes)\b/g, "con vencimiento")

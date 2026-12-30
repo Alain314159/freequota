@@ -1424,15 +1424,15 @@ function render() {
       const shownCountry = state.country || queryCountry;
       const n = list.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
       const termsN = list.filter((s) => s.region_scope === "terms-restricted" || s.region_scope === "supported-list").length;
-      msgs.push(t(`Country ${shownCountry}: only services known to exclude it are hidden; region is unknown for ${n} matching services and ${termsN} carry terms/supported-list restrictions without a recorded exclusion for ${shownCountry}, so inclusion is not confirmed availability.`,
-                  `País ${shownCountry}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes y ${termsN} tienen restricciones en términos o lista de países sin exclusión registrada para ${shownCountry}, así que aparecer no confirma disponibilidad.`));
+      msgs.push(t(`Country ${shownCountry}: only services known to exclude it are hidden; region is unknown for ${n} matching service${n===1?"":"s"} and ${termsN} ${termsN===1?"carries":"carry"} terms/supported-list restrictions without a recorded exclusion for ${shownCountry}, so inclusion is not confirmed availability.`,
+                  `País ${shownCountry}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicio${n===1?"":"s"} coincidente${n===1?"":"s"} y ${termsN} ${termsN===1?"tiene":"tienen"} restricciones en términos o lista de países sin exclusión registrada para ${shownCountry}, así que aparecer no confirma disponibilidad.`));
     }
     // One distinct count + button for every unknown-hiding filter (no-card
     // and the decision filters): include_unknown=1 lets them through.
     let unknownBtn = "";
     if (!state.includeUnknown && hiddenUnknownTotal > 0) {
       unknownBtn = ` <button type="button" class="chip" data-include-unknown="1">${t(
-        `Show ${hiddenUnknownTotal} unknown too`, `Mostrar también ${hiddenUnknownTotal} desconocidos`)}</button>`;
+        `Show ${hiddenUnknownTotal} unknown too`, `Mostrar también ${hiddenUnknownTotal} desconocido${hiddenUnknownTotal===1?"":"s"}`)}</button>`;
     } else if (state.includeUnknown) {
       msgs.push(t("Services with unknown status for these filters are included (labelled unknown on each card).",
                   "Los servicios con estado desconocido para estos filtros están incluidos (marcados como desconocido en cada tarjeta)."));
@@ -1683,7 +1683,7 @@ function bindControls() {
       sendEvent("feature_use", { key: "share_stack" }); copyText(shareUrl("stack", activeStackIds()), $("#stack-status"), ES() ? "Enlace de la lista copiado." : "Stack link copied.");
     } else if (t.id === "stack-clear") {
       if (typeof confirm !== "undefined" &&
-          !confirm(ES() ? `¿Vaciar Mi Stack? Se quitan los ${state.stack.length} servicios con estrella de este navegador.`
+          !confirm(ES() ? `¿Vaciar Mi Stack? Se quita${state.stack.length===1?"":"n"} ${state.stack.length===1?"el":"los"} ${state.stack.length} servicio${state.stack.length===1?"":"s"} con estrella de este navegador.`
                         : `Clear Mi Stack? This removes all ${state.stack.length} starred services from this browser.`)) return;
       state.stack = [];
       lsSet(LS_STACK, "[]");
