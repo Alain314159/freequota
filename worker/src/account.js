@@ -119,12 +119,12 @@ export async function handleAccount(req,env,{now=Date.now()}={}){
     return json({ok:true,marked});
   }
   const stackMatch=/^\/api\/account\/stack\/([a-z0-9-]+)(\/card\.svg)?$/.exec(p);
-  if(stackMatch&&req.method==="GET"){
+  if(stackMatch&&(req.method==="GET"||(req.method==="HEAD"&&stackMatch[2]))){
     await ensureAccount(env);
     const a=await env.DB.prepare("SELECT * FROM accounts WHERE stack_slug=? AND stack_public=1").bind(stackMatch[1]).first();
     if(!a)return json({error:"public stack not found"},404);
     const stack=publicStack(a,url.origin);
-    return stackMatch[2]?new Response(stackCardSvg(stack),{headers:{"Content-Type":"image/svg+xml","Cache-Control":"public, max-age=3600",...CORS}}):json({ok:true,stack});
+    return stackMatch[2]?new Response(req.method==="HEAD"?null:stackCardSvg(stack),{headers:{"Content-Type":"image/svg+xml","Cache-Control":"public, max-age=3600",...CORS}}):json({ok:true,stack});
   }
   const a=await sessionAccount(req,env,now);
   if(!a)return json({error:"sign-in required (magic link)"},401);

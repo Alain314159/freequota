@@ -37,7 +37,7 @@ class SeoPagesTest(unittest.TestCase):
         self.assertIn(f"{no_card} free tiers are confirmed", self.stats)
         self.assertIn(f"{card} require a card", self.stats)
         # Unknown card status must be disclosed, not folded into "no card".
-        self.assertIn(f"for {len(free) - no_card - card} the official",
+        self.assertIn(f"for {len(free) - no_card - card} of the",
                       self.stats)
 
     def test_recap_counts_and_corrections_excluded(self):
@@ -352,3 +352,32 @@ class Cycle14Test(unittest.TestCase):
     def test_need_total(self):
         need = (SITE / "need/index.html").read_text()
         self.assertIn("verified match(es) in total, showing", need)
+
+
+class Cycle15Test(unittest.TestCase):
+    def test_slo_partition_and_queue_other_cut(self):
+        import json as _json
+        bot = _json.loads((ROOT / "data/bot-status.json").read_text())
+        part = f"{bot['ok']} + {bot['flagged_today']} + {bot['failed']} = {bot['selected']}"
+        slo = (SITE / "slo/index.html").read_text()
+        self.assertIn(part, slo)
+        self.assertIn("a different cut of the same run", slo)
+        self.assertNotIn("published_mismatch:", slo)  # no raw classes
+        es = (SITE / "es/slo/index.html").read_text()
+        self.assertIn(part, es)
+        self.assertIn("otro corte de la misma pasada", es)
+    def test_ending_soon_sitemap_and_card_unknown_copy(self):
+        core = (SITE / "sitemap-core.xml").read_text()
+        esmap = (SITE / "sitemap-es.xml").read_text()
+        self.assertIn("https://freequota.pages.dev/ending-soon/", core)
+        self.assertIn("https://freequota.pages.dev/es/ending-soon/", esmap)
+        stats = (SITE / "statistics/index.html").read_text()
+        self.assertIn("195 of", stats)
+        self.assertIn("31.1%", stats)
+        self.assertIn("115 of the", stats)
+        self.assertIn("26.7%", stats)
+        es = (SITE / "es/statistics/index.html").read_text()
+        self.assertIn("31.1", es)
+        self.assertIn("26.7", es)
+    def test_es_home_noscript(self):
+        self.assertIn("<noscript>", (SITE / "es/index.html").read_text())

@@ -97,8 +97,9 @@ export async function handleCommunity(req, env, { now = Date.now() } = {}) {
   if (!p.startsWith("/api/community/")) return null;
   if (p === "/api/community/weekly" && req.method === "GET")
     return json(weeklyEvent(CHANGES, new Date(now)));
-  if (p === "/api/community/weekly/badge.svg" && req.method === "GET")
-    return new Response(weeklyBadge(weeklyEvent(CHANGES, new Date(now))), { headers: {
+  if (p === "/api/community/weekly/badge.svg" && ["GET", "HEAD"].includes(req.method))
+    return new Response(req.method === "HEAD" ? null
+      : weeklyBadge(weeklyEvent(CHANGES, new Date(now))), { headers: {
       "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=3600", ...CORS } });
   if (p === "/api/community/deals" && req.method === "GET") return json(deals());
   if (p === "/api/community/founding" && req.method === "GET") {

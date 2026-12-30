@@ -4,6 +4,7 @@
 // carries verified_at + official source_url. License: MIT, attribution
 // to FreeQuota (https://freequota.pages.dev) appreciated.
 import { SERVICES, CHANGES, META } from "./dataset.js";
+import { FQSearch } from "./search-core.js";
 
 export const API_VERSION = "v1";
 export const SITE = "https://freequota.pages.dev";
@@ -29,158 +30,46 @@ export function publicService(s) {
 }
 
 
-// Spanish synonyms + decision intents, mirroring the web search
-// (site/app.js SYN / INTENT_FILTERS) so API/MCP answer "sin tarjeta",
-// "tarjeta desconocida", "uso comercial", "fotos" the same way the
-// site does. Intents are hard filters on CONFIRMED values; unknown
-// values are hidden and counted in hidden_unknown (web parity),
-// unless include_unknown lets them through, labelled by their nulls.
-const SYN_ES = {
-  foto:["image","images","photo"], fotos:["image","images","photo"],
-  imagen:["image","images"], imagenes:["image","images"],
-  codigo:["code","coding"], programar:["code","coding"],
-  voz:["voice","speech"], transcribir:["transcription","speech-to-text"],
-  transcripcion:["transcription"], traducir:["translate","translation"],
-  traduccion:["translation"], musica:["music","song"], cancion:["music","song"],
-  escribir:["write","writing"], redactar:["write","writing"],
-  presentacion:["presentations","slides"], presentaciones:["presentations","slides"],
-  diapositivas:["slides","presentations"], reunion:["meetings","transcription"],
-  reuniones:["meetings"], correo:["email"], datos:["data","database"],
-  alojamiento:["hosting"], alojar:["hosting"], tienda:["ecommerce","store"],
-  vender:["ecommerce"], agente:["agents"], agentes:["agents"],
-  automatizar:["automation"], estudiar:["study","education"],
-  aprender:["study","learning"], tarjetas:["flashcards"],
-  subtitulos:["subtitles","captions"], resumir:["summarize","summary"],
-  resumen:["summary","summarize"], diseno:["design"], logo:["logo","branding"],
-  legal:["legal"], abogado:["legal"], finanzas:["finance","payments"],
-  salud:["health"], mapas:["maps"], almacenamiento:["storage"],
-  analitica:["analytics"], autenticacion:["auth"], buscar:["search","research"],
-  investigar:["research","search"], conversar:["chat","assistant"],
-  asistente:["assistant"], idioma:["language","translation"],
-  benchmark:["benchmark"], prueba:["trial"], ilimitado:["unlimited"],
-};
-const INTENT_ES = [
-  [/\b(sin uso comercial|uso no comercial|no comercial|non[- ]?commercial|no commercial use)\b/, "commercial_use_free", false],
-  [/\b(card not required|no card required|tarjeta no requerida|no requiere tarjeta|sin tarjeta)\b/, "card_required", false],
-  [/\b(sin marca de agua|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
-  [/\b(sin anuncios|sin publicidad|no ads|ad[- ]free)\b/, "ads_free_tier", false],
-  [/\b(no entren\w+|sin entrenar|does ?n'?t train|do not train|no training)\b/, "trains_on_data_free", false],
-  [/\b(uso comercial( permitido)?|commercial use( allowed)?)\b/, "commercial_use_free", true],
-  [/\b(card unknown|tarjeta desconocida|requisito de tarjeta (desconocido|no consta))\b/, "card_required", null],
-  [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?)\b/, "card_required", false],
-  [/\b((credit )?card (required|needed)|requiere( una)? tarjeta|tarjeta (requerida|necesaria))\b/, "card_required", true],
-  [/\b(never expires?|does not expire|sin vencimiento|nunca (vence|caduca|expira))\b/, "no_expire", true],
-];
-const NEVER_EXP = /^\s*(never|never expires|does not expire|do not expire|no expiry|permanent( free)?( tier)?)\s*[.;]?\s*$/i;
+// Search is the SHARED WEB CORE (site/search-core.js, mirrored to
+// ./search-core.js by scripts/sync_search_core.py): same ES/EN task
+// phrases ("crear fotos", "quitar fondo", "estudiar", "hacer una app",
+// "no entrena"), synonyms, hard intents on CONFIRMED values, ranking
+// and hidden-unknown counting as the site. API/MCP cannot drift.
 export function parseIntentQuery(q) {
-  let rest = " " + norm(q || "").trim() + " ";
-  const require = {}; let noExpire = false, trialOnly = false, freeOnly = false;
-  if (/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(rest)) {
-    trialOnly = true; rest = rest.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " trial ");
-  } else if (/\b(gratis|gratuito|gratuita|free)\b/.test(rest)) {
-    freeOnly = true; rest = rest.replace(/\b(gratis|gratuito|gratuita|free)\b/g, " ");
-  }
-  for (const [re, key, val] of INTENT_ES) {
-    if (re.test(rest)) {
-      if (key === "no_expire") noExpire = true; else require[key] = val;
-      rest = rest.replace(new RegExp(re.source, "g"), " ");
-    }
-  }
-  // Exact tokens: "tarjeta" alone = card required, "unknown" alone =
-  // card unknown, "tarjetas" = flashcards (synonym above, never card).
-  const toks = rest.split(/\s+/).filter(Boolean);
-  const terms = [];
-  for (const tok of toks) {
-    if (tok === "tarjeta") { require.card_required = true; continue; }
-    if (tok === "unknown" || tok === "desconocida" || tok === "desconocido") {
-      require.card_required = null; continue;
-    }
-    if (["de","la","el","los","las","una","un","para","con","the","for","with","and","y","en"].includes(tok)) continue;
-    terms.push([tok, ...(SYN_ES[tok] || [])]);
-  }
-  return { terms, require, noExpire, trialOnly, freeOnly };
-}
-function decisionKeywordsApi(s) {
-  const kw = [];
-  if (s.card_required === false) kw.push("no card required sin tarjeta");
-  if (s.card_required === true) kw.push("card required tarjeta requerida");
-  if (s.card_required == null) kw.push("card unknown tarjeta desconocida");
-  if (s.commercial_use_free === true) kw.push("commercial use allowed uso comercial");
-  if (s.trains_on_data_free === false) kw.push("no training no entrena privacy");
-  if (s.ads_free_tier === false) kw.push("no ads sin anuncios");
-  if (s.watermark_free === false) kw.push("no watermark sin marca de agua");
-  if (s.benchmark) kw.push("benchmark");
-  if (s.offer_type) kw.push(s.offer_type.replace(/_/g, " "));
-  if (s.service_status && s.service_status !== "open") kw.push(s.service_status.replace(/_/g, " "));
-  return kw.join(" ");
+  const parsed = FQSearch.parseQuery(q || "");
+  return { groups: parsed.groups, require: parsed.require,
+    noCard: parsed.noCard, noExpire: parsed.noExpire,
+    trialOnly: parsed.trialOnly, freeOnly: parsed.freeOnly,
+    noMatch: parsed.noMatch };
 }
 
 export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0, includeUnknown = false } = {}) {
   // card: true = required, false = confirmed not required,
   // "unknown" = official page silent (card_required null). null = any.
-  country = String(country || "").toUpperCase();
-  const parsed = parseIntentQuery(q);
-  const require = { ...parsed.require };
-  if (card !== null && card !== undefined)
-    require.card_required = card === "unknown" ? null : card;
-  const decisionOk = (s, k, v) =>
-    v === null ? s[k] == null
-               : s[k] === v || (includeUnknown && s[k] == null);
-  const textOk = s => {
-    if (!parsed.terms.length) return true;
-    const hay = norm([s.name, s.id, s.category, s.tagline, s.free_tier,
-      (s.use_cases || []).join(" "), s.specialty, s.benchmark, s.best_for,
-      s.free_models, decisionKeywordsApi(s)].filter(Boolean).join(" "));
-    return parsed.terms.every(alts => alts.some(a => hay.includes(norm(a))));
-  };
-  const baseOk = s =>
-    (!category || s.category === category) &&
-    (free === null || free === undefined || s.has_free_tier === free) &&
-    (!parsed.freeOnly || s.has_free_tier === true) &&
-    (!parsed.trialOnly || ["trial_credit", "one_time_package"].includes(s.offer_type)) &&
-    (!country || !(s.excluded_countries || []).includes(country)) &&
-    textOk(s);
-  const intentOk = (s, incUnknown) => {
-    for (const [k, v] of Object.entries(require)) {
-      const ok = v === null ? s[k] == null
-        : s[k] === v || (incUnknown && s[k] == null);
-      if (!ok) return false;
-    }
-    if (parsed.noExpire && !NEVER_EXP.test(String(s.expires || "")) &&
-        !(incUnknown && !s.expires)) return false;
-    return true;
-  };
-  let rows = SERVICES.filter(s => baseOk(s) && intentOk(s, includeUnknown));
-  // hidden_unknown (web parity): distinct services hidden ONLY because
-  // a hard-intent value is unknown; confirmed opposites never counted.
-  const hidden_unknown = {};
-  let hidden_unknown_total = 0;
-  if (!includeUnknown && (Object.keys(require).length || parsed.noExpire)) {
-    const hidden = SERVICES.filter(s => baseOk(s) && !intentOk(s, false) && intentOk(s, true));
-    hidden_unknown_total = hidden.length;
-    for (const [k, v] of Object.entries(require)) {
-      if (v === null) continue;
-      const n = hidden.filter(s => s[k] == null).length;
-      if (n) hidden_unknown[k] = n;
-    }
-    if (parsed.noExpire) {
-      const n = hidden.filter(s => !s.expires).length;
-      if (n) hidden_unknown.expires = n;
-    }
-  }
-  const nameQ = norm(q).trim();
-  rows = [...rows].sort((a, b) =>
-    (nameQ && norm(b.name) === nameQ ? 1 : 0) - (nameQ && norm(a.name) === nameQ ? 1 : 0) ||
-    a.name.localeCompare(b.name));
+  const r = FQSearch.coreSearch(SERVICES, {
+    q, cat: category || "all",
+    card: card === "unknown" ? "unknown" : card === true ? "true" : "any",
+    nocard: card === false,
+    free: free === true ? "yes" : free === false ? "no" : "all",
+    country: String(country || "").toUpperCase(),
+    includeUnknown: !!includeUnknown,
+  });
+  const rows = r.list;
   const total = rows.length;
   const requestedLimit = limit; limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
   const page = rows.slice(offset, offset + limit);
+  const require = { ...r.parsed.require };
+  if (card !== null && card !== undefined)
+    require.card_required = card === "unknown" ? null : card;
+  else if (r.parsed.noCard) require.card_required = false;
   return { total, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100,
     limit_clamped: String(limit) !== String(requestedLimit ?? 20),
     next_offset: offset + page.length < total ? offset + page.length : null,
-    intents: { require, no_expire: parsed.noExpire, trial_only: parsed.trialOnly,
-               free_only: parsed.freeOnly, include_unknown: !!includeUnknown },
-    hidden_unknown, hidden_unknown_total,
+    intents: { require, no_expire: r.parsed.noExpire, trial_only: r.parsed.trialOnly,
+               free_only: r.parsed.freeOnly, include_unknown: !!includeUnknown },
+    rescued: r.rescued, contradiction: r.contradiction,
+    hidden_unknown: includeUnknown ? {} : r.hiddenUnknown,
+    hidden_unknown_total: includeUnknown ? 0 : r.hiddenUnknownTotal,
     results: page.map(publicService) };
 }
 
@@ -245,8 +134,21 @@ const envelope = data => ({ api_version: API_VERSION, license: LICENSE, ...data 
 // --- parameter validation: bad values are a 400, never silently coerced
 const bad = msg => Object.assign(new Error(msg), { status: 400 });
 function checkParams(params, allowed) {
-  for (const k of params.keys())
+  const seen = new Set();
+  for (const k of params.keys()) {
+    // Duplicate parameters are a 400, never silently first-wins
+    // (the web UI canonicalizes duplicates instead).
+    if (seen.has(k)) throw bad(`duplicate parameter: ${k}`);
+    seen.add(k);
     if (!allowed.includes(k)) throw bad(`unknown parameter: ${k} (allowed: ${allowed.join(", ")})`);
+  }
+}
+function checkNoDuplicateParams(params) {
+  const seen = new Set();
+  for (const k of params.keys()) {
+    if (seen.has(k)) throw bad(`duplicate parameter: ${k}`);
+    seen.add(k);
+  }
 }
 function intParam(params, name, { min = null } = {}) {
   const v = params.get(name);
@@ -296,6 +198,8 @@ function validateChangesParams(params) {
 // Returns {status, body} or null when the path is not an agent-API path.
 export function handleApi(pathname, params) {
   const p = pathname.replace(/\/$/, "") || "/";
+  try { checkNoDuplicateParams(params); }
+  catch (e) { return { status: 400, body: envelope({ error: e.message }) }; }
   if (p === `/api/${API_VERSION}`) return { status: 200, body: envelope({
     name: "FreeQuota agent API", docs: `${SITE}/developers/`, mcp: "/mcp",
     endpoints: [`/api/${API_VERSION}/services?q=&category=&card=false|true|unknown&free=true&limit=&offset=`,

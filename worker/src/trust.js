@@ -31,7 +31,8 @@ const json = (o, s = 200, cache = false) => new Response(JSON.stringify(o),
   { status: s, headers: { "Content-Type": "application/json",
     ...(cache ? { "Cache-Control": "public, max-age=3600" } : {}), ...CORS } });
 const svg = (body, status = 200) => new Response(body, { status, headers: {
-  "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=3600", ...CORS } });
+  "Content-Type": "image/svg+xml",
+  "Cache-Control": status >= 400 ? "no-store" : "public, max-age=3600", ...CORS } });
 const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
 async function sha(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -314,12 +315,14 @@ export async function handleTrust(req, env, { now = Date.now() } = {}) {
   const p = url.pathname;
 
   const sealSvg = p.match(/^\/api\/provider-seal\/([a-z0-9][a-z0-9-]*)\.svg$/);
-  if (sealSvg && req.method === "GET") {
+  if (sealSvg && ["GET", "HEAD"].includes(req.method)) {
     const service = SERVICE_BY_ID.get(sealSvg[1]);
-    if (!service) return svg(providerSeal(null, null, now).svg, 404);
-    await ensureClaims(env);
-    const seal = providerSeal(service, await currentClaim(env, service.id), now);
-    return svg(seal.svg, seal.status);
+    const r = !service ? svg(providerSeal(null, null, now).svg, 404)
+      : svg(...(await (async () => { await ensureClaims(env);
+          const seal = providerSeal(service, await currentClaim(env, service.id), now);
+          return [seal.svg, seal.status]; })()));
+    return req.method === "HEAD"
+      ? new Response(null, { status: r.status, headers: r.headers }) : r;
   }
   const sealJson = p.match(/^\/api\/provider-seal\/([a-z0-9][a-z0-9-]*)(?:\.json|\/verify\.json)$/);
   if (sealJson && req.method === "GET") {

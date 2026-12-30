@@ -920,7 +920,7 @@ async function stats(env) {
     series_break: "2026-12-29: consent-first counting; daily IP-hash uniques for all non-DNT/opt-out visitors added 2026-12-29 late. Earlier pageviews/uniques are not comparable.", 
     privacy: "Daily IP-hash uniques for all except DNT/opt-out; cookie ID only with consent, stored hashed; IP never raw (daily-rotating salted hash); country aggregate; no fingerprint/cross-site; retention max 13 months; DNT/opt-out respected." });
 }
-async function badge(id, env) {
+async function badge(id, env, { count = true } = {}) {
   // Generic static badge (site/badge/free-tier-verified.svg): the Pages
   // _redirects rule sends /badge/*.svg here, so serve the same SVG
   // instead of "unknown service".
@@ -932,12 +932,14 @@ async function badge(id, env) {
     if (review?.under_review && BADGE_SERVICES[id])
       b = { status: 200, svg: badgeSvg("FreeQuota", "under review", "#d4a017") };
   } catch { /* normal badge above */ }
-  if (env?.DB) { // aggregate badge fetches per service; no IP/ID stored
+  // Only a known service badge fetched with GET counts; unknown or
+  // malformed ids and HEAD probes never pollute badge_fetch.
+  if (count && BADGE_SERVICES[id] && env?.DB) {
     try { await ensureAnalytics(env); await countEvent(env, dayOf(Date.now()), "badge_fetch", id); }
     catch { /* badge must never break */ }
   }
   return new Response(b.svg, { status: b.status, headers: { "Content-Type": "image/svg+xml",
-    "Cache-Control": "public, max-age=3600", ...CORS } });
+    "Cache-Control": b.status >= 400 ? "no-store" : "public, max-age=3600", ...CORS } });
 }
 
 // Agent API/MCP: soft per-client rate limit keyed by salted IP hash
@@ -958,15 +960,88 @@ const agentJson = (o, status = 200) => new Response(JSON.stringify(o), { status,
   headers: { "Content-Type": "application/json",
     "Cache-Control": status >= 400 ? "no-store" : "public, max-age=3600", ...CORS } });
 
+
+// ---- Routing table: unknown routes are 404, known routes with a
+// wrong method are 405 with Allow. Nothing falls through to a 200.
+const ROUTES = [
+  [/^\/$/, ["GET"]],
+  [/^\/mcp$/, ["POST"]],
+  [/^\/api\/v1(\/|$)/, ["GET"]],
+  [/^\/api\/pledge$/, ["POST"]],
+  [/^\/api\/claim$/, ["POST"]],
+  [/^\/api\/sponsor\/(register|confirm|live|cancel|extend)$/, ["POST"]],
+  [/^\/api\/sponsor\/(status|report)$/, ["GET"]],
+  [/^\/api\/donors$/, ["GET"]],
+  [/^\/api\/follow$/, ["POST"]],
+  [/^\/api\/follow\/confirm$/, ["GET"]],
+  [/^\/api\/follow\/(unsubscribe|outbox)$/, ["GET", "POST"]],
+  [/^\/api\/(newsletter|notify)\/subscribe$/, ["POST"]],
+  [/^\/api\/(newsletter|notify)\/confirm$/, ["GET"]],
+  [/^\/api\/(newsletter|notify)\/(unsubscribe|outbox)$/, ["GET", "POST"]],
+  [/^\/api\/newsletter\/queue-weekly$/, ["POST"]],
+  [/^\/api\/notify\/queue-alerts$/, ["POST"]],
+  [/^\/api\/(newsletter|notify)\/stats$/, ["GET"]],
+  [/^\/api\/service-claim\/(start|verify|suggest|revoke)$/, ["POST"]],
+  [/^\/api\/service-claim\/(email-confirm|report|panel|status)$/, ["GET"]],
+  [/^\/api\/service-claim\/(reconfirm|outbox)$/, ["GET", "POST"]],
+  [/^\/api\/service-claim\/badge\/[a-z0-9][a-z0-9-]*\.svg$/, ["GET", "HEAD"]],
+  [/^\/api\/account$/, ["DELETE"]],
+  [/^\/api\/account\/(request|session|logout)$/, ["POST"]],
+  [/^\/api\/account\/outbox$/, ["GET", "POST"]],
+  [/^\/api\/account\/(me|favorites)$/, ["GET", "PUT"]],
+  [/^\/api\/account\/public-stack$/, ["PUT"]],
+  [/^\/api\/account\/stack\/[a-z0-9-]+(\/card\.svg)?$/, ["GET", "HEAD"]],
+  [/^\/api\/provider-seal\/[a-z0-9][a-z0-9-]*\.svg$/, ["GET", "HEAD"]],
+  [/^\/api\/provider-seal\/[a-z0-9][a-z0-9-]*(\.json|\/verify\.json)$/, ["GET"]],
+  [/^\/badge\/[a-z0-9][a-z0-9-]*\/(verify|status)\.json$/, ["GET"]],
+  [/^\/api\/report\/options$/, ["GET"]],
+  [/^\/api\/report$/, ["POST"]],
+  [/^\/api\/report\/queue$/, ["GET"]],
+  [/^\/api\/report\/review$/, ["POST"]],
+  [/^\/api\/community\/(weekly|deals|founding)$/, ["GET"]],
+  [/^\/api\/community\/weekly\/badge\.svg$/, ["GET", "HEAD"]],
+  [/^\/api\/community\/signal$/, ["GET", "POST"]],
+  [/^\/api\/event$/, ["POST"]],
+  [/^\/api\/stats$/, ["GET"]],
+  [/^\/api\/health$/, ["GET"]],
+  [/^\/badge\/[a-z0-9][a-z0-9-]*\.svg$/, ["GET", "HEAD"]],
+];
+const methodNotAllowed = methods => new Response(
+  JSON.stringify({ error: "method not allowed", allow: methods }),
+  { status: 405, headers: { "Content-Type": "application/json",
+    "Cache-Control": "no-store", Allow: methods.join(", "), ...CORS } });
+const malformedBadge = method => new Response(
+  method === "HEAD" ? null : badgeSvg("free tier", "unknown service", "#999"),
+  { status: 404, headers: { "Content-Type": "image/svg+xml",
+    "Cache-Control": "no-store", ...CORS } });
+
 export default {
   async scheduled(_e, env, ctx) { ctx.waitUntil(poll(env).catch(e => console.error("poll", e.message))); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+    // Malformed badge paths (bad slug, missing .svg, extra segments)
+    // are a 404 SVG with no-store, never the JSON index and never counted.
+    if ((url.pathname.startsWith("/badge/") ||
+         url.pathname.startsWith("/api/service-claim/badge/") ||
+         url.pathname.startsWith("/api/provider-seal/")) &&
+        url.pathname.endsWith(".svg") &&
+        !ROUTES.some(([re]) => re.test(url.pathname)))
+      return ["GET", "HEAD"].includes(req.method)
+        ? malformedBadge(req.method) : methodNotAllowed(["GET", "HEAD"]);
+    if (url.pathname.startsWith("/badge/") &&
+        !ROUTES.some(([re]) => re.test(url.pathname)))
+      return ["GET", "HEAD"].includes(req.method)
+        ? malformedBadge(req.method) : methodNotAllowed(["GET", "HEAD"]);
+    const route = ROUTES.find(([re]) => re.test(url.pathname));
+    if (!route) return json({ error: "not found", path: url.pathname,
+      docs: "https://freequota.pages.dev/developers/" }, 404);
+    // /api/account/me is GET-only; favorites also accepts PUT.
+    const methods = url.pathname === "/api/account/me" ? ["GET"] : route[1];
+    if (!methods.includes(req.method)) return methodNotAllowed(methods);
     try {
       if (url.pathname === "/mcp") {
-        if (req.method === "GET") return json({ error: "MCP endpoint: POST JSON-RPC (Streamable HTTP, stateless, no auth). Docs: https://freequota.pages.dev/developers/" }, 405);
-        if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
+        // method enforced by ROUTES (POST only, 405 + Allow otherwise)
         const body = await req.json().catch(() => null);
         const tool = body?.method === "tools/call" ? String(body?.params?.name || "unknown").slice(0, 40) : String(body?.method || "invalid").slice(0, 40);
         if (!(await agentGate(req, env, "mcp_request", tool)))
@@ -979,7 +1054,7 @@ export default {
                 ...CORS } });
       }
       if (url.pathname.startsWith("/api/v1")) {
-        if (req.method !== "GET") return json({ error: "read-only API: GET only" }, 405);
+        // method enforced by ROUTES (GET only, 405 + Allow otherwise)
         if (!(await agentGate(req, env, "api_request", url.pathname.slice(0, 60))))
           return json({ error: "rate limit: 120/min" }, 429);
         return withCache(req, url, async () => {
@@ -1028,11 +1103,16 @@ export default {
       if (url.pathname === "/api/event" && req.method === "POST") return event(req, env);
       if (url.pathname === "/api/stats" && req.method === "GET") return stats(env);
       const bm = url.pathname.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);
-      if (bm && req.method === "GET") return badge(bm[1], env);
+      if (bm && ["GET", "HEAD"].includes(req.method)) {
+        const r = await badge(bm[1], env, { count: req.method === "GET" });
+        return req.method === "HEAD"
+          ? new Response(null, { status: r.status, headers: r.headers }) : r;
+      }
       if (url.pathname === "/api/health") {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
       }
+      if (url.pathname !== "/") return json({ error: "not found", path: url.pathname }, 404);
       return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/notify/subscribe", "/api/notify/confirm", "/api/notify/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg", "/api/account/request", "/api/account/session", "/api/account/me", "/api/account/logout", "/api/account/favorites", "/api/account/public-stack", "/api/account/stack/<slug>", "/api/account/stack/<slug>/card.svg", "/api/provider-seal/<service-id>.svg", "/api/provider-seal/<service-id>/verify.json", "/badge/<service-id>/verify.json", "/api/report/options", "/api/report", "/api/report/queue", "/api/report/review", "/api/community/weekly", "/api/community/weekly/badge.svg", "/api/community/deals", "/api/community/founding", "/api/community/signal", "/api/service-claim/panel"] });
     } catch (e) { return json({ error: e.message }, 500); }
   }

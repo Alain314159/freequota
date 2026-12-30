@@ -145,6 +145,12 @@ def main() -> None:
         "🚫 marks entries with **no free tier** (trial-only, credits-only or cut),",
         "kept so the absence is documented instead of rediscovered. Card column:",
         "✅ no card, ⚠️ card required, ❔ not stated on the official page.",
+        f"Card requirement is unknown (official page silent, never guessed) for "
+        f"{sum(1 for s in services if s.get('card_required') is None)} of "
+        f"{len(services)} tracked services "
+        f"({100 * sum(1 for s in services if s.get('card_required') is None) / len(services):.1f}%), "
+        f"including {sum(1 for s in services if s.get('card_required') is None and s.get('has_free_tier'))} "
+        f"of the {sum(1 for s in services if s.get('has_free_tier'))} with a free tier.",
         "",
     ]
 
@@ -271,6 +277,22 @@ def main() -> None:
             for s in enriched]
     (site_data / "services-lite.json").write_text(
         _json.dumps(lite, separators=(",", ":"), ensure_ascii=False))
+    # Enrich delta: only the fields lite omitted or truncated (notes,
+    # decision_notes, regions, best_for, paid_models, full benchmark...),
+    # so the lazy enrich download is the delta, not services.json again.
+    delta = []
+    for s, l in zip(enriched, lite):
+        d = {"id": s["id"]}
+        for k, v in s.items():
+            if k == "id" or v in (None, "", []):
+                continue
+            if k == "service_status" and v == "open":
+                continue  # lite omits it; missing already means open
+            if l.get(k) != v:
+                d[k] = v
+        delta.append(d)
+    (site_data / "services-enrich.json").write_text(
+        _json.dumps(delta, separators=(",", ":"), ensure_ascii=False))
     print(f"README built: {len(services)} services, bot coverage "
           f"{cov_primary} primary + {cov_secondary} secondary = {covered}/{len(services)}")
 

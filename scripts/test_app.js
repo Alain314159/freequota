@@ -367,3 +367,43 @@ check("cycle14 tarjeta/tarjetas/unknown exact, benchmark index", () => {
   assert.equal(data.find(x=>x.id==="trae").offer_type,"unknown");
 });
 console.log("cycle14 checks passed");
+
+check("cycle15 duplicate params canonicalize, noscript, enrich delta", () => {
+  assert.equal(app.canonicalSearch("?q=a&q=b&free=yes&free=no"), "?q=a&free=yes");
+  assert.equal(app.canonicalSearch("?utm=x&utm=y"), "?utm=x");
+  assert.equal(app.canonicalSearch(""), "");
+  const idx = fs.readFileSync(path.join(root, "site", "index.html"), "utf8");
+  assert.ok(idx.indexOf("search-core.js") < idx.indexOf("app.js"),
+    "search core loads before app.js");
+  assert.ok(idx.includes("<noscript>") && idx.includes('href="/services/"'),
+    "home noscript links the static directory");
+  for (const p of ["quiz", "ceiling", "stack0", "es/quiz", "es/ceiling", "es/stack0"]) {
+    const h = fs.readFileSync(path.join(root, "site", p, "index.html"), "utf8");
+    assert.ok(h.includes("<noscript>"), p + " noscript");
+  }
+  // Enrich delta: lite + delta reconstructs the full record fields,
+  // and the delta is far smaller than downloading services.json again.
+  const lite = JSON.parse(fs.readFileSync(
+    path.join(root, "site", "data", "services-lite.json"), "utf8"));
+  const delta = JSON.parse(fs.readFileSync(
+    path.join(root, "site", "data", "services-enrich.json"), "utf8"));
+  assert.equal(delta.length, lite.length);
+  const byId = new Map(delta.map(d => [d.id, d]));
+  for (const full of data) {
+    const merged = { ...lite.find(s => s.id === full.id), ...byId.get(full.id) };
+    for (const k of ["notes", "decision_notes", "regions", "best_for",
+                     "paid_models", "benchmark"])
+      if (full[k]) assert.deepEqual(merged[k], full[k], full.id + " " + k);
+  }
+  const deltaBytes = fs.statSync(
+    path.join(root, "site", "data", "services-enrich.json")).size;
+  const fullBytes = fs.statSync(
+    path.join(root, "site", "data", "services.json")).size;
+  assert.ok(deltaBytes < fullBytes / 2,
+    `enrich delta ${deltaBytes} << full ${fullBytes}`);
+  const appJs = fs.readFileSync(path.join(root, "site", "app.js"), "utf8");
+  assert.ok(appJs.includes("services-enrich.json"), "enrich uses the delta");
+  assert.ok(!/changesPromise = fetch/.test(appJs),
+    "changes.json deferred to idle, not fetched with the dataset");
+});
+console.log("cycle15 checks passed");

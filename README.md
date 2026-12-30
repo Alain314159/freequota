@@ -44,6 +44,7 @@ changes surface instead of silently breaking your project.
 🚫 marks entries with **no free tier** (trial-only, credits-only or cut),
 kept so the absence is documented instead of rediscovered. Card column:
 ✅ no card, ⚠️ card required, ❔ not stated on the official page.
+Card requirement is unknown (official page silent, never guessed) for 195 of 628 tracked services (31.1%), including 115 of the 431 with a free tier.
 
 ## ai-agents
 

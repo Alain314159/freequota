@@ -30,18 +30,22 @@ const state = {
   newChanges: [],         // unseen changes snapshot for this visit
 };
 
+/* Shared search core (site/search-core.js, loaded before app.js on the
+   home page; required directly under Node tests). The Worker API/MCP
+   runs a generated mirror of the same file, so web and API search
+   cannot drift: phrases, intents, ranking, hidden unknowns. */
+const FQSearch = (typeof module !== "undefined" && module.exports)
+  ? require("./search-core.js") : globalThis.FQSearch;
+const { parseQuery, scoreService, indexService, decisionKeywords,
+  isNeverExpires, isTrialOffer, categoryLabel, accessLabel, compareName,
+  NAME_COLLATOR, stem, INTENT_LABELS, coreSearch } = FQSearch;
+
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* Results-UI language: ?lang=es (arriving from /es/) keeps title, counts,
    empty state and basic chips in Spanish; service data stays as verified. */
 const ES = () => state.lang === "es";
 const t = (en, es) => (ES() ? es : en);
-/* A-Z sort: locale collation, accents/case-insensitive, numeric-aware
-   ("Model 2" < "Model 10"), id as the deterministic tiebreak. */
-const NAME_COLLATOR = new Intl.Collator("en", { sensitivity: "base", numeric: true });
-const compareName = (a, b) =>
-  NAME_COLLATOR.compare(String(a.name || ""), String(b.name || "")) ||
-  (String(a.id || "") < String(b.id || "") ? -1 : String(a.id || "") > String(b.id || "") ? 1 : 0);
 
 /* Only http/https URLs from the dataset may become links. */
 function safeUrl(u) {
@@ -75,10 +79,6 @@ function reportErrorUrl(s) {
   ].join("\n");
   return `https://github.com/Alain314159/freequota/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
-const accessLabel = (s) => ({ api: "API", app: "App / web", both: "API + app" }[s.access_type] || "unknown");
-/* Human category label; word-wise so "email" never becomes "emAIl". */
-const ACRONYMS = { ai: "AI", llm: "LLM", api: "API", ci: "CI", ocr: "OCR", cms: "CMS", sms: "SMS" };
-const categoryLabel = (c) => String(c || "service").split("-").map((w) => ACRONYMS[w] || w).join(" ");
 
 /* ---------- analytics: aggregate only, no cookies, no PII, fail silently ---------- */
 function sendEvent(type, extra) {
@@ -174,11 +174,6 @@ const byId = (id) => state.services.find((s) => s.id === id) || null;
 const activeStackIds = () => state.sharedStack || state.stack;
 
 const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "unknown");
-/* One-time trial/credit/package is not a recurring free tier: label it as
-   such instead of a bare "No free tier" beside "1M free tokens". */
-const isTrialOffer = (s) => s.has_free_tier === false &&
-  !/^no free tier/i.test(s.free_tier || "") &&
-  /trial|credit|package|one-time|one-off|new-user|promo/i.test(s.free_tier || "");
 /* Trial/credit label for cards/table: an explicit offer_type wins, then the
    no-recurring-tier trial text, then a trial/one-time component inside an
    otherwise recurring free tier ("includes"). Never a bare check mark. */
@@ -256,555 +251,17 @@ function compareTableHtml(services) {
   return `<table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Field</span></th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-/* ---------- text normalization + stemming-lite (ES/EN) ---------- */
-const norm = (t) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const tokenize = (t) => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
-
-function stem(w) {
-  if (w.length <= 3) return w;
-  let s = w;
-  s = s.replace(/(aciones|acion|amiento|amientos)$/, "");
-  s = s.replace(/(ando|iendo|ados|adas|ado|ada|idos|idas|ido|ida)$/, "");
-  s = s.replace(/mente$/, "");
-  if (/ies$/.test(s) && s.length > 4) s = s.slice(0, -3) + "y";
-  s = s.replace(/(ingly|edly|ing|ed)$/, "");
-  if (s.length > 5) s = s.replace(/(ar|er|ir)$/, ""); // resumir->resum, transcribir->transcrib, estudiar->estudi
-  if (s.length > 5) s = s.replace(/es$/, ""); // notes->note (not "not": that matched every "does not")
-  if (s.length > 3) s = s.replace(/s$/, "");
-  if (s.length > 4) s = s.replace(/[aeo]$/, ""); // resume->resum, image->imag, musica->music, fondo->fond
-  return s.length >= 3 ? s : w;
-}
-const stemTokens = (t) => tokenize(t).map(stem);
-
-/* Task synonyms: query token -> alternatives matched against
-   use_cases / category / tagline / keywords, best (first) alternative first. */
-const SYN = {
-  foto: ["images", "image", "photo", "photos", "picture"], fotos: ["images", "image", "photo", "photos"],
-  imagen: ["images", "image", "photo"], imagenes: ["images", "image", "photo"],
-  picture: ["images", "image"], pictures: ["images", "image"], photo: ["images", "image", "photo"], photos: ["images", "image", "photo"],
-  dibujar: ["images", "image", "art", "illustration"], dibujo: ["images", "art", "illustration"], ilustracion: ["images", "illustration", "art"],
-  arte: ["art", "images"], art: ["art", "images"],
-  video: ["video", "videos"], videos: ["video", "videos"],
-  musica: ["music", "song", "songs"], music: ["music", "song", "songs"],
-  cancion: ["music", "song", "songs"], canciones: ["music", "song", "songs"], song: ["music", "song"], songs: ["music", "song"],
-  voz: ["voice", "speech", "tts"], voice: ["voice", "speech"], hablar: ["voice", "speech", "chat"], speak: ["voice", "speech"],
-  audio: ["audio", "voice", "speech", "music"],
-  codigo: ["code", "coding", "programming"], code: ["code", "coding"], programar: ["code", "coding", "programming"],
-  programming: ["code", "coding"], desarrollar: ["code", "developer"], developer: ["code", "developer"],
-  escribir: ["write", "writing", "text"], write: ["write", "writing"], writing: ["write", "writing"],
-  redactar: ["write", "writing"], texto: ["write", "text", "writing"], text: ["text", "write"],
-  ensayo: ["write", "essay", "writing"], essay: ["write", "essay"],
-  chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chat", "chatbot"],
-  asistente: ["assistant"], assistant: ["assistant", "chat"],
-  investigar: ["research", "search"], research: ["research", "search"], buscar: ["search", "research"], search: ["search", "research"],
-  estudiar: ["study", "education", "learning", "tutor"], study: ["study", "education", "learning"],
-  aprender: ["study", "learning", "education"], learn: ["study", "learning", "education"], learning: ["study", "learning"],
-  escuela: ["study", "education"], colegio: ["study", "education"], universidad: ["study", "education", "research"],
-  ingles: ["language learning", "english"], english: ["language learning", "english"],
-  idioma: ["language", "translation", "translate"], idiomas: ["language", "translation", "translate"],
-  language: ["language", "translation"], languages: ["language", "translation"],
-  traducir: ["translate", "translation", "translator"], translate: ["translate", "translation"],
-  traduccion: ["translation", "translate"], translation: ["translation", "translate"],
-  diseno: ["design", "images"], design: ["design", "images"], disenador: ["design"],
-  logo: ["logo", "logos", "branding"], logos: ["logo", "logos", "branding"],
-  marca: ["brand", "branding", "logo"], branding: ["branding", "brand", "logo"],
-  agente: ["agents", "agent", "automation"], agentes: ["agents", "agent"], agent: ["agents", "agent"], agents: ["agents", "agent"],
-  automatizar: ["automation", "workflow"], automation: ["automation", "workflow"],
-  marketing: ["marketing"], anuncios: ["marketing", "ads", "advertising"], publicidad: ["marketing", "ads", "advertising"],
-  ads: ["ads", "marketing", "advertising"],
-  presentacion: ["presentations", "presentation", "slides"], presentaciones: ["presentations", "slides"],
-  slides: ["presentations", "slides"], diapositivas: ["presentations", "slides"],
-  reunion: ["meetings", "meeting", "transcription", "notes"], reuniones: ["meetings", "meeting", "transcription"],
-  meeting: ["meetings", "meeting"], meetings: ["meetings", "meeting"],
-  notas: ["notes", "notetaker"], notes: ["notes", "notetaker"],
-  curriculum: ["resume", "career"], empleo: ["career", "resume", "job"], trabajo: ["career", "job", "resume"],
-  job: ["career", "job", "resume"], resume: ["resume", "career"], cv: ["resume", "career"],
-  tienda: ["ecommerce", "store", "shop"], vender: ["ecommerce", "store", "shop"], shop: ["ecommerce", "shop", "store"],
-  store: ["ecommerce", "store"], ecommerce: ["ecommerce", "store"],
-  datos: ["data", "database", "analytics"], data: ["data", "database"],
-  database: ["database", "postgres", "sql"], sql: ["database", "sql", "postgres"],
-  alojar: ["hosting", "deploy"], hosting: ["hosting", "deploy"], desplegar: ["hosting", "deploy", "deployment"],
-  deploy: ["hosting", "deploy", "deployment"],
-  web: ["website", "web", "builder"], website: ["website", "web", "builder"],
-  pagina: ["website", "web", "builder"], sitio: ["website", "web", "builder"],
-  correo: ["email", "mail", "inbox"], email: ["email", "mail"], mail: ["email", "mail"],
-  mensajes: ["chat", "email", "messaging"], messages: ["chat", "email", "messaging"],
-  salud: ["health", "medical"], health: ["health", "medical"],
-  legal: ["legal", "law"], abogado: ["legal", "law"], lawyer: ["legal", "law"],
-  finanzas: ["finance", "payments", "money"], finance: ["finance", "payments"],
-  dinero: ["finance", "payments", "money"], pagos: ["payments", "finance"], payments: ["payments", "finance"],
-  transcribir: ["transcription", "transcribe", "speech-to-text", "stt", "whisper", "transcript"],
-  transcribe: ["transcription", "transcribe", "speech-to-text", "stt"],
-  transcripcion: ["transcription", "transcript", "speech-to-text"], transcription: ["transcription", "transcript"],
-  subtitulos: ["subtitles", "captions", "transcription"], subtitles: ["subtitles", "captions"],
-  captions: ["captions", "subtitles", "transcription"],
-  resumir: ["summarize", "summary", "summaries", "summarizer"], resumen: ["summary", "summarize", "summaries"],
-  summarize: ["summarize", "summary", "summaries"], summary: ["summary", "summarize", "summaries"],
-  clonar: ["cloning", "clone", "voice cloning"], clone: ["cloning", "clone"], cloning: ["cloning", "clone"],
-  fondo: ["background", "backgrounds", "background remover"], background: ["background", "backgrounds"],
-  quitar: ["remove", "remover", "removal", "erase"], remover: ["remove", "remover", "removal"],
-  borrar: ["remove", "erase", "delete"], eliminar: ["remove", "erase", "delete"],
-  remove: ["remove", "remover", "removal"], erase: ["erase", "remove"],
-  mejorar: ["enhancer", "enhance", "upscaler", "restoration", "editor"], enhance: ["enhancer", "enhance", "upscaler"],
-  upscale: ["upscaler", "upscale", "enhancer"], escalar: ["upscaler", "upscale"],
-  editar: ["editor", "editing", "edit"], edit: ["editor", "editing"], editor: ["editor", "editing"],
-  pdf: ["pdf", "pdfs", "document", "documents"],
-  documento: ["document", "documents", "pdf", "docs"], documentos: ["documents", "document", "pdf"],
-  document: ["document", "documents", "pdf"], documents: ["documents", "document"],
-  flashcards: ["flashcards", "spaced repetition"], tarjetas: ["flashcards", "study"],
-  matematicas: ["math", "mathematics"], math: ["math", "mathematics"],
-  tareas: ["homework"], homework: ["homework", "study"],
-  api: ["api"], apis: ["api"],
-  ia: ["ai"], ai: ["ai"], llm: ["llm"],
-  modelo: ["model", "models", "llm"], modelos: ["models", "model"], model: ["model", "models"], models: ["models", "model"],
-  contexto: ["context", "context window"], context: ["context"],
-  comercial: ["commercial use", "commercial"], commercial: ["commercial use", "commercial"],
-  privacidad: ["privacy", "no training"], privacy: ["privacy", "no training"],
-  entrenan: ["training", "trains on data"], entrenamiento: ["training", "trains on data"], training: ["training", "trains on data"],
-  tarjeta: ["card"], // tarjetas (plural) = flashcards, defined above; no duplicate key
-  desconocida: ["unknown", "desconocida"], desconocido: ["unknown", "desconocido"],
-  unknown: ["unknown"],
-  grafico: ["design", "graphic"], grafica: ["design", "graphic"], graphic: ["design", "graphic"],
-  generativa: ["ai", "llm"], generative: ["ai", "llm"], app: ["app", "apps"],
-  aplicacion: ["app", "apps"], aplicaciones: ["app", "apps"],
-  soporte: ["support", "customer"], support: ["support", "customer"],
-  cliente: ["customer", "support", "ecommerce"], clientes: ["customer", "support"],
-  redes: ["social", "marketing"], social: ["social", "marketing"],
-  ruido: ["noise cancellation", "noise", "cleanup"], noise: ["noise cancellation", "noise"],
-  retrato: ["portrait", "headshot", "photo"], headshot: ["headshot", "headshots", "portrait"],
-  cara: ["face", "portrait", "photo"], face: ["face", "portrait"],
-  doblar: ["dubbing", "voice cloning", "translation"], dubbing: ["dubbing", "lip-sync"],
-  podcast: ["podcast", "audio", "voice"],
-  ocr: ["ocr", "document", "pdf"],
-  mapas: ["maps", "map"], maps: ["maps", "map"], map: ["maps", "map"],
-  autenticacion: ["auth", "authentication"], auth: ["auth", "authentication"],
-  almacenamiento: ["storage"], storage: ["storage"],
-  analitica: ["analytics"], analytics: ["analytics"],
-  alojamiento: ["hosting", "deploy"], hospedaje: ["hosting"],
-  ilimitado: ["unlimited"], ilimitada: ["unlimited"], ilimitados: ["unlimited"],
-  unlimited: ["unlimited"],
-  prueba: ["trial"], pruebas: ["trial"], trial: ["trial"],
-  watermark: ["watermark", "no watermark"],
-};
-
-/* Whole task phrases (ES/EN). A matched phrase becomes ONE AND-group whose
-   alternatives may match, so "quitar fondo" does not require both words. */
-const PHRASES = [
-  { re: /\b(quitar|eliminar|borrar|remover|sacar) (el |la )?fondo\b|\b(remove|erase|delete) (the )?background\b|\bbackground (remover|removal)\b/,
-    // no bare "background" alt: it matched background jobs / background music
-    alts: ["background remover", "background removal", "remove background", "erase bg"] },
-  { re: /\b(clonar|clonacion de|clona) (mi |la )?voz\b|\bvoice (clone|cloning)\b|\bclone (my |a )?voice\b/,
-    alts: ["voice cloning", "voice clone", "cloning", "clone"] },
-  { re: /\b(transcribir|transcribe|transcripcion de) (un |una |el |la )?(audio|video|reunion|grabacion)\b|\b(pasar|convertir) (audio|voz) a texto\b|\bspeech to text\b|\bvoz a texto\b/,
-    alts: ["transcription", "transcribe", "speech-to-text", "stt", "whisper", "transcript"] },
-  { re: /\b(texto a voz|convertir texto en voz|leer (en )?voz alta)\b|\btext to speech\b/,
-    alts: ["text-to-speech", "tts", "voiceover"] },
-  { re: /\b(resumir|resumen de|summarize|summary of) (un |una |el |la )?(pdf|documento|texto|video|articulo)\b/,
-    alts: ["pdf summarizer", "summarize pdf", "summarize", "summary", "summaries", "summarizer"] },
-  { re: /\b(estudiar|aprender|practicar|study|learn|practice) (el |the )?ingles\b|\benglish (learning|lessons|practice)\b|\blearn english\b/,
-    alts: ["language learning", "english lessons", "learn english", "language lessons"] },
-  { re: /\b(crear|hacer|disenar|generar|make|create|design|generate) (un |una |a )?logos?\b|\blogo (maker|generator|creator)\b/,
-    alts: ["logo maker", "logo generator", "logo", "logos"] },
-  { re: /\b(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)\b|\bimage (generator|generation)\b|\bgenerador de imagenes\b/,
-    alts: ["image generator", "images", "image", "photo", "art"] },
-  { re: /\bmarca de agua\b|\bwatermark(ed|s)?\b/, alts: ["no watermark", "watermark", "watermarked"] },
-  { re: /\bsin anuncios\b|\bno ads\b|\bad free\b/, alts: ["no ads", "ads", "advertising"] },
-  { re: /\buso comercial\b|\bcommercial use\b/, alts: ["commercial use", "commercial"] },
-  { re: /\bbase de datos\b/, alts: ["database", "postgres", "sql"] },
-  { re: /\binteligencia artificial\b|\bartificial intelligence\b/, alts: ["ai", "llm", "chat"] },
-  { re: /\bredes sociales\b|\bsocial media\b/, alts: ["social media", "social"] },
-  { re: /\b(atencion|soporte) (al|de) cliente\b|\bcustomer (support|service)\b/, alts: ["customer support", "support"] },
-  { re: /\bbuscar en (internet|la web)\b|\bweb search\b/, alts: ["search", "research"] },
-  { re: /\b(quitar|eliminar) (el )?ruido\b|\bnoise (cancellation|removal)\b/, alts: ["noise cancellation", "noise", "cleanup"] },
-  { re: /\bseparar (voces|instrumentos|pistas)\b|\bstem separation\b|\bvocal removal\b/,
-    alts: ["stem separation", "vocal removal", "stems"] },
-  { re: /\b(mejorar|enhance|upscale) (una |la |a )?(foto|imagen|photo|image)\b|\bphoto (enhancer|upscaler)\b/,
-    alts: ["enhancer", "upscaler", "enhance", "restoration", "photo editor"] },
-  { re: /\bfoto de perfil\b|\bheadshots?\b/, alts: ["headshot", "headshots", "portrait", "photo"] },
-  { re: /\b(cambiar|intercambiar) (la )?cara\b|\bface swap\b/, alts: ["face swap", "face", "photo"] },
-  { re: /\b(doblar|traducir) (un |el )?video\b|\bvideo (dubbing|translation)\b/,
-    alts: ["dubbing", "lip-sync", "voice cloning"] },
-  { re: /\bsubtitulos automaticos\b|\bauto(matic)? (captions|subtitles)\b/,
-    alts: ["captions", "subtitles", "transcription"] },
-  { re: /\bhablar con (una |la )?ia\b|\bchat with ai\b/, alts: ["chat", "assistant", "llm"] },
-  { re: /\b(pagina|sitio) web\b|\bweb ?(page|site)\b|\b(crear|hacer|disenar) (una |un )?(pagina|sitio|web)\b/,
-    alts: ["website builder", "website", "web builder"] },
-  { re: /\b(crear|hacer|construir|build|make|create) (una |un |an? )?apps?\b|\bapp (builder|maker)\b/,
-    alts: ["app builder", "builder"] },
-  { re: /\bdiseno grafico\b|\bgraphic design\b/, alts: ["graphic design", "design", "graphic"] },
-  { re: /\bcontexto (largo|amplio)\b|\blong context\b|\bcontext window\b/,
-    alts: ["context window", "context"] },
-  { re: /\balojamiento (web|de sitios|de paginas)\b|\bweb hosting\b/,
-    alts: ["hosting", "deploy", "website"] },
-  { re: /\b(escribir|redactar|crear) (un |una )?(correo|email|mensaje de correo)\b|\bwrite (an? )?email\b|\bemail writ\w+\b/,
-    alts: ["ai writing", "email writing", "email", "writing"] },
-];
-
-const STOP = new Set(("crear crea hacer haz generar genera disenar disena make create generate para con de del la el los las una uno unos unas que como quiero necesito buscar busca busco " +
-  "the for with and herramienta herramientas tool tools servicio servicios service services such gratis gratuito gratuita free sin no online barato barata cheap economico economica " +
-  "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about " +
-  "please favor gracias thanks thing things stuff algo alguna alguno algunos algunas hay existe existen tiene tienen ofrece ofrecen muy mas menos tambien really very just solo solamente " +
-  "encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus").split(" "));
-/* Generic tokens may narrow an AND search but must never, on their own,
-   rescue a zero-result query into "closest matches" (zzzqqq-no-such-service
-   must return 0, not every service mentioning a generic word). */
-const GENERIC = new Set(["app", "apps", "aplicacion", "aplicaciones", "ai", "ia",
-  "platform", "plataforma", "plataformas", "software", "programa", "programas"]);
-const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|build|construir)\b/;
-
-/* Negation/decision intents are hard filters on CONFIRMED dataset values,
-   never text matches: "no entrenan" must not return services that train.
-   [pattern, field, required value]; field null = the no-card filter.
-   Unknown values are hidden and counted in the UI note (see render). */
-const INTENT_FILTERS = [
-  // Negations before the positive phrases they contain ("sin uso
-  // comercial" must not become commercial_use_free=true, "card not
-  // required" must not become card_required=true).
-  [/\b(sin uso comercial|uso no comercial|no comercial|sin fines comerciales|non[- ]?commercial|not for commercial use|no commercial use)\b/, "commercial_use_free", false],
-  [/\b(card not required|no card required|credit card not required|tarjeta no requerida|no requiere tarjeta|sin tarjeta requerida)\b/, null, null],
-  [/\b(sin marca de agua|sin watermark|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
-  [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
-  [/\b(no entren\w+|sin entrenar|sin entrenamiento|no (usa|usen|utiliza|utilicen) (mis|tus|sus) datos( para entrenar)?|does ?n['’]?t train|doesnt train|do not train|not train on|no training|without training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
-  [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
-  [/\b(card unknown|card requirement (unknown|not stated)|tarjeta desconocida|requisito de tarjeta (desconocido|no consta))\b/, "card_required", null],
-  [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
-  [/\b((credit )?card (required|needed)|requiere( una)? tarjeta|tarjeta (requerida|necesaria|de credito requerida))\b/, "card_required", true],
-  [/\b(never expires?|does not expire|do not expire|no expiry|sin vencimiento|nunca (vence|caduca|expira)|no (vence|caduca|expira)|permanent( free)? tier)\b/, "noExpire", true],
-];
-const INTENT_LABELS = {
-  card_required: "card required / unknown",
-  watermark_free: "no watermark",
-  ads_free_tier: "no ads",
-  trains_on_data_free: "does not train on your data",
-  commercial_use_free: "commercial use allowed",
-};
-
-/* Parse a raw query into AND-groups + intent filters. */
-/* Seed aliases: old/one-word names people actually type, rewritten to
-   the current listing name so exact-name ranking lands on it (bard is
-   Gemini now, Roo Code is Roomote, ConvertKit is Kit, Freepik is
-   Magnific, NotebookLM is Gemini Notebook, huggingface is Hugging Face). */
-const ALIAS_REWRITE = [
-  [/\bhuggingface\b/g, "hugging face"],
-  [/\bbard\b/g, "gemini app"],
-  [/\bnotebooklm\b/g, "gemini notebook"],
-  [/\bconvertkit\b/g, "kit"],
-  [/\bfreepik\b/g, "magnific"],
-  [/\broo( code)?\b/g, "roomote"],
-];
-function parseQuery(q) {
-  let raw = norm(q || "").trim();
-  for (const [re, to] of ALIAS_REWRITE) raw = raw.replace(re, to);
-  const parsed = { groups: [], freeOnly: false, noCard: false, noExpire: false, trialOnly: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
-  if (!raw) return parsed;
-  // "prueba gratuita" / "free trial" asks for trials, not free tiers:
-  // it must not set freeOnly (which hid every trial) nor match nothing.
-  if (/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(raw)) {
-    parsed.trialOnly = true;
-  } else if (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(raw)) parsed.freeOnly = true;
-  let rest = ` ${raw} `;
-  // Intent filters first: they consume phrases ("sin marca de agua",
-  // "uso comercial") that PHRASES would otherwise turn into text groups.
-  for (const [re, key, val] of INTENT_FILTERS) {
-    if (re.test(rest)) {
-      if (key === "noExpire") parsed.noExpire = true;
-      else if (key) parsed.require[key] = val;
-      else parsed.noCard = true;
-      rest = rest.replace(new RegExp(re.source, "g"), " ");
-    }
-  }
-  if (parsed.trialOnly)
-    rest = rest.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " trial ");
-  for (const p of PHRASES) {
-    if (p.re.test(rest)) {
-      if (p.alts) parsed.groups.push({ alts: p.alts, phrase: true });
-      rest = rest.replace(p.re, " ");
-    }
-  }
-  // Exact card tokens: "tarjetas" = flashcards only (never card),
-  // bare "tarjeta" = card required, bare "unknown" = card unknown.
-  if (/\btarjetas\b/.test(rest)) {
-    parsed.groups.push({ alts: ["flashcards"], phrase: false });
-    rest = rest.replace(/\btarjetas\b/g, " ");
-  }
-  if (/\btarjeta\b/.test(rest)) {
-    parsed.require.card_required = true;
-    rest = rest.replace(/\btarjeta\b/g, " ");
-  }
-  if (/\bunknown\b/.test(rest)) {
-    parsed.require.card_required = null;
-    rest = rest.replace(/\bunknown\b/g, " ");
-  }
-  const tokens = tokenize(rest).filter((t) => t.length >= 2 && !STOP.has(t));
-  // "ai"/"ia" is filler in an AI directory when anything else is present
-  // ("agentes ia" must not also require an AI match); alone it still searches.
-  const kept = tokens.length > 1 ? tokens.filter((t) => t !== "ai" && t !== "ia") : tokens;
-  for (const tok of kept) {
-    const alts = SYN[tok] || SYN[stem(tok)] || [tok];
-    parsed.groups.push({ alts: [...new Set([tok, ...alts])], phrase: false, generic: GENERIC.has(tok) });
-  }
-  // A non-empty query with no searchable term and no intent ("crear", "x",
-  // "!!!") matches nothing — never silently list the whole directory.
-  parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.trialOnly && !parsed.noCard &&
-    !parsed.noExpire && !Object.keys(parsed.require).length;
-  return parsed;
-}
-
-/* ---------- per-service search index (precomputed once) ---------- */
-function decisionKeywords(s) {
-  const kw = [];
-  if (s.commercial_use_free === true) kw.push("commercial use allowed free");
-  if (s.commercial_use_free === false) kw.push("noncommercial only free");
-  if (s.trains_on_data_free === true) kw.push("trains on data training free");
-  if (s.trains_on_data_free === false) kw.push("no training does not train on data privacy");
-  if (s.ads_free_tier === true) kw.push("ads on free tier advertising");
-  if (s.ads_free_tier === false) kw.push("no ads ad free");
-  if (s.watermark_free === true) kw.push("watermark watermarked free exports");
-  if (s.watermark_free === false) kw.push("no watermark watermark free exports");
-  if (s.card_required === false) kw.push("no card required");
-  if (s.card_required === true) kw.push("card required credit card");
-  if (s.card_required === null || s.card_required === undefined)
-    kw.push("card unknown tarjeta desconocida card requirement not stated requisito de tarjeta no consta");
-  if (s.benchmark) kw.push("benchmark");
-  if (s.has_free_tier === false) kw.push("no free tier paid only");
-  else kw.push("free tier");
-  if (/\bnever\b|does not expire|do not expire|no expiry|permanent/i.test(s.expires || ""))
-    kw.push("never expires no expiry permanent sin vencimiento");
-  else if (/trial/i.test(s.expires || "")) kw.push("expires expiry trial");
-  else if (s.expires) kw.push("expires expiry");
-  kw.push(categoryLabel(s.category), accessLabel(s));
-  return kw.join(" ");
-}
-function fieldIndex(text) {
-  const stems = stemTokens(text);
-  return { str: norm(text), stemStr: ` ${stems.join(" ")} `, set: new Set(stems), list: [...new Set(stems)] };
-}
-function indexService(s) {
-  if (s._idx) return s._idx;
-  s._idx = {
-    name: fieldIndex(`${s.name || ""} ${String(s.id || "").replace(/-/g, " ")}`),
-    use: fieldIndex([...(s.use_cases || []), s.category || "", s.access_type || "", s.specialty || ""].join(" ")),
-    tagline: fieldIndex(s.tagline || ""),
-    decision: fieldIndex(decisionKeywords(s)),
-    // notes/decision_notes are deliberately NOT indexed: body text made
-    // "notas" match 340/628 services. They still render on cards/compare.
-    text: fieldIndex([s.free_tier, s.free_models, s.paid_models,
-      s.best_for, s.benchmark, s.regions, s.paid_from, s.expires, s.context_window,
-      s.quality_tier].filter(Boolean).join(" ")),
-  };
-  return s._idx;
-}
-
-function edit1(a, b) { // typo tolerance: edit distance <= 1
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0, j = 0, diff = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) { i++; j++; }
-    else { diff++; if (diff > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
-  }
-  return diff + (a.length - i) + (b.length - j) <= 1;
-}
-
-/* Field weights: exact name > use_case/category > tagline > body text. */
-const FIELD_W = [["name", 120], ["use", 75], ["decision", 60], ["tagline", 50], ["text", 14]];
-const PHRASE_W = [["name", 170], ["tagline", 95], ["use", 80], ["decision", 70], ["text", 26]];
-
-function altScore(idx, alt) {
-  const altStems = stemTokens(alt);
-  if (!altStems.length) return 0;
-  let best = 0;
-  if (altStems.length > 1) { // phrase alternative
-    const needle = ` ${altStems.join(" ")} `;
-    for (const [field, w] of PHRASE_W) if (idx[field].stemStr.includes(needle)) best = Math.max(best, w);
-    // partial: every stem present in the tagline still counts, lower.
-    // Name is excluded: "face swap" must not match Hugging Face + "swap".
-    if (!best && altStems.every((t) => idx.tagline.set.has(t))) best = 40;
-    return best;
-  }
-  const a = altStems[0];
-  for (const [field, w] of FIELD_W) {
-    const f = idx[field];
-    if (f.set.has(a)) { best = Math.max(best, w); continue; }
-    // Prefix only for longer stems, and name matching only at a token start:
-    // "arte" must not hit Cartesia, "mapas" must not hit LlamaParse.
-    if (a.length >= 5 && f.list.some((t) => t.length > a.length && t.startsWith(a))) { best = Math.max(best, w * 0.75); continue; }
-    if (field === "name" && a.length >= 4 && f.list.some((t) => t.startsWith(a))) { best = Math.max(best, w * 0.7); continue; }
-    if (a.length >= 5 && (field === "name" || field === "tagline" || field === "use") &&
-        f.list.some((t) => edit1(a, t))) best = Math.max(best, w * 0.5);
-  }
-  return best;
-}
-function groupScore(idx, group) {
-  let best = 0;
-  group.alts.forEach((alt, i) => {
-    const decay = 1 - Math.min(i, 6) * 0.06; // earlier alternatives are the intended meaning
-    best = Math.max(best, altScore(idx, alt) * decay);
-  });
-  return best;
-}
-
-/* Score one service against a parsed query; matched = AND-groups satisfied. */
-function scoreService(s, parsed) {
-  const idx = indexService(s);
-  let score = 0, matched = 0;
-  const groupScores = [];
-  for (const g of parsed.groups) {
-    const gs = groupScore(idx, g);
-    groupScores.push(gs);
-    if (gs > 0) matched++;
-    score += gs;
-  }
-  let nameBonus = 0;
-  if (parsed.raw) {
-    const nameNorm = norm(s.name || "");
-    const qNorm = parsed.raw.replace(/\b(gratis|free)\b/g, "").trim();
-    if (qNorm && nameNorm === qNorm) nameBonus = 1000;
-    else if (qNorm.length >= 3 && nameNorm.startsWith(qNorm)) nameBonus = 500;
-    else if (qNorm.length >= 3 && nameNorm.includes(qNorm)) nameBonus = 300;
-    score += nameBonus;
-    if (parsed.creation && /\b(generat|maker|creator|builder|generador)/.test(idx.tagline.str + " " + idx.name.str)) score += 18;
-  }
-  // Intent guards: transcribing is not text-to-speech, creating photos
-  // is not video generation -- pure TTS / video services sink below
-  // real transcription / image matches instead of topping them.
-  const tag = norm(`${s.name || ""} ${s.tagline || ""}`);
-  const ttsAt = tag.search(/text-to-speech|\btts\b/);
-  const sttAt = tag.search(/speech-to-text|transcri/);
-  if (/transcri|speech to text|voz a texto/.test(parsed.raw) &&
-      ttsAt >= 0 && (sttAt < 0 || ttsAt < sttAt)) score -= 90;
-  if (/(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)/.test(parsed.raw) &&
-      ["video", "ai-video"].includes(s.category)) score -= 70;
-  if (s.has_free_tier !== false) score += 6;          // small nudge within the free bucket
-  if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
-  return { score, matched, nameBonus, groupScores };
-}
-
-/* ---------- filtering ---------- */
-const NEVER_RE = /^\s*(never|never expires|does not expire|do not expire|no expiry|permanent( free)?( tier)?)\s*[.;]?\s*$/i;
-const isNeverExpires = s => NEVER_RE.test(String(s.expires||"")) && !/reset|cap|bonus|credit|trial|lifetime/i.test(String(s.expires||""));
-function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false, ignoreNoExpire = false,
-    ignoreCat = false, includeUnknown = state.includeUnknown } = {}) {
-  // Decision value check: confirmed required value passes; unknown passes
-  // only with include_unknown=1; a confirmed opposite never passes.
-  // Unknown is explicit null only (lite ships decision nulls): a missing
-  // key is absent data, never an unknown that include_unknown lets pass.
-  const decisionOk = (value, required) =>
-    value === required || (includeUnknown && value === null);
-  if (state.stackOnly && !activeStackIds().includes(s.id)) return false;
-  if (!ignoreCat && state.cat !== "all" && s.category !== state.cat) return false;
-  if (!ignoreNocard && (state.nocard || parsed.noCard) && !decisionOk(s.card_required, false)) return false;
-  if (!ignoreNocard && state.card === "true" && s.card_required !== true) return false;
-  if (!ignoreNocard && state.card === "unknown" && s.card_required !== null) return false;
-  if (parsed.trialOnly && !(s.has_free_tier === false &&
-      (/trial|one_time|one-time/.test(String(s.offer_type || "")) || isTrialOffer(s)))) return false;
-  // Hard intent filters: only the confirmed required value passes;
-  // the opposite value and unknown are both excluded (unknowns counted).
-  if (!ignoreRequire) {
-    for (const [k, v] of Object.entries(parsed.require || {})) if (!decisionOk(s[k], v)) return false;
-  }
-  if (!ignoreNoExpire && (state.noexpire || parsed.noExpire) &&
-      !isNeverExpires(s) && !(includeUnknown && !s.expires)) return false;
-  if (state.free === "yes" && s.has_free_tier === false) return false;
-  if (state.free === "no" && s.has_free_tier !== false) return false;
-  if (parsed.freeOnly && s.has_free_tier !== true) return false;
-  const access = s.access_type || "unknown";
-  if (state.access === "api" && !(access === "api" || access === "both")) return false; // API = api ∪ both
-  if (state.access === "app" && access !== "app") return false;
-  if (state.access === "both" && access !== "both") return false;
-  if (state.use !== "all" && !(s.use_cases || []).includes(state.use)) return false;
-  // Decision filters: only confirmed values pass, unknown excluded
-  // (unless include_unknown=1, which lets unknown through, labelled).
-  if (state.commercial && !decisionOk(s.commercial_use_free, true)) return false;
-  if (state.notrain && !decisionOk(s.trains_on_data_free, false)) return false;
-  if (state.noads && !decisionOk(s.ads_free_tier, false)) return false;
-  if (state.nowatermark && !decisionOk(s.watermark_free, false)) return false;
-  // Country filter excludes only known-excluded; unknown region stays
-  // and is disclosed, never presented as confirmed availability.
-  if (state.country && (s.excluded_countries || []).includes(state.country)) return false;
-  return true;
-}
-
-/* Returns { list, rescued, base, hiddenUnknown } — base ignores the no-card
-   filter so the hidden unknown-card count can be reported honestly;
-   hiddenUnknown counts services hidden only because a hard intent value
-   (no-card / require) is unknown, per field, for the disclosure note. */
+/* Web search = shared coreSearch over the loaded dataset with the UI
+   filter state as opts (identical logic to the Worker API/MCP). */
 function searchServices(opts = {}) {
-  const parsed = parseQuery(state.q);
-  const scored = [];
-  for (const s of state.services) {
-    const { score, matched, nameBonus, groupScores } = scoreService(s, parsed);
-    scored.push({ s, score, matched, nameBonus, groupScores });
-  }
-  // Contradictory hard filters can never match; say so instead of a bare 0.
-  const contradiction =
-    ((state.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
-    : (state.free === "no" && parsed.freeOnly) ? "free" : null;
-  if (parsed.noMatch) return { list: [], rescued: false, base: [], parsed, hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction };
-  const total = parsed.groups.length;
-  const andMatch = (r) => total === 0 || r.matched === total;
-  // Rescue (AND -> OR) requires a SPECIFIC matched group: a generic token
-  // alone ("app", "ai", "platform"...) never manufactures closest matches.
-  const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
-  let rescued = false;
-  let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, opts));
-  if (!pool.length && total > 1) { // zero-result rescue: relax AND -> OR
-    pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, opts));
-    rescued = pool.length > 0;
-  }
-  const inPool = (r) => (rescued ? (r.matched > 0 && specificMatch(r)) : andMatch(r));
-  const basePool = scored.filter((r) =>
-    inPool(r) && passesFilters(r.s, parsed, { ...opts, ignoreNocard: true }));
-  // Hidden unknowns, per field: services that pass everything else and are
-  // hidden only because that one hard-intent value is unknown (a confirmed
-  // opposite value, or another unknown intent, is not counted here).
-  const requireEntries = Object.entries(parsed.require || {});
-  const nocardActive = state.nocard || parsed.noCard;
-  const decisionActive = state.commercial || state.notrain || state.noads || state.nowatermark;
-  const hiddenUnknown = {};
-  let hiddenUnknownTotal = 0;
-  if (!state.includeUnknown && (requireEntries.length || nocardActive || parsed.noExpire || decisionActive)) {
-    // Distinct services hidden ONLY because a decision value is unknown:
-    // they fail now but would pass with include_unknown=1 (a confirmed
-    // opposite value still fails that simulation, so it is never counted).
-    hiddenUnknownTotal = scored.filter((r) => inPool(r) &&
-      !passesFilters(r.s, parsed, opts) &&
-      passesFilters(r.s, parsed, { ...opts, includeUnknown: true })).length;
-  }
-  if (requireEntries.length || nocardActive || parsed.noExpire) {
-    for (const r of scored) {
-      if (!inPool(r) || !passesFilters(r.s, parsed,
-          { ...opts, ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true })) continue;
-      for (const [k, v] of requireEntries) {
-        if (v !== null && r.s[k] === null &&
-            requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
-            (!nocardActive || r.s.card_required === false)) {
-          hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
-        }
-      }
-      if (nocardActive && r.s.card_required === null &&
-          requireEntries.every(([k, v]) => r.s[k] === v)) {
-        hiddenUnknown.card_required = (hiddenUnknown.card_required || 0) + 1;
-      }
-      if (parsed.noExpire && !r.s.expires &&
-          requireEntries.every(([k, v]) => r.s[k] === v) &&
-          (!nocardActive || r.s.card_required === false)) {
-        hiddenUnknown.expires = (hiddenUnknown.expires || 0) + 1;
-      }
-    }
-  }
-  // Free tiers first: no-free services stay listed but below every free
-  // match, unless the query is the service's own name (exact/starts-with),
-  // so searching "midjourney" still finds Midjourney first.
-  const bucket = (r) => (r.s.has_free_tier === false && r.nameBonus < 500 ? 0 : 1);
-  const rank = (a, b) =>
-    (rescued ? (b.matched - a.matched) * 10000 : 0) +
-    (bucket(b) - bucket(a)) * 10000 +
-    b.score - a.score;
-  pool.sort((a, b) => rank(a, b) || compareName(a.s, b.s));
-  if (state.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));
-  else if (state.sort === "verified") pool.sort((a,b)=>String(b.s.verified_at||"").localeCompare(String(a.s.verified_at||"")) || rank(a,b) || compareName(a.s, b.s));
-  else if (state.sort === "free") pool.sort((a,b)=>(bucket(b)-bucket(a)) || compareName(a.s, b.s));
-  return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown, hiddenUnknownTotal, contradiction };
+  return coreSearch(state.services, {
+    q: state.q, cat: state.cat, card: state.card, nocard: state.nocard,
+    noexpire: state.noexpire, free: state.free, access: state.access,
+    use: state.use, commercial: state.commercial, notrain: state.notrain,
+    noads: state.noads, nowatermark: state.nowatermark,
+    country: state.country, includeUnknown: state.includeUnknown,
+    sort: state.sort,
+    stackIds: state.stackOnly ? activeStackIds() : null, ...opts });
 }
 
 /* ---------- cards ---------- */
@@ -994,9 +451,22 @@ function emptyHtml(contradiction = null) {
    search can be shared, refreshed and restored with Back/Forward.
    Typing uses replaceState (no history spam per keystroke); discrete
    changes (filters, view, clear, example chips) push a history entry. */
+/* Duplicate query params canonicalize to the first occurrence
+   (?q=a&q=b -> ?q=a), for known and unknown keys alike; the API is
+   stricter and rejects duplicates with a 400. */
+function canonicalSearch(search) {
+  const seen = new Set(); const out = new URLSearchParams();
+  for (const [k, v] of new URLSearchParams(search || "")) {
+    if (seen.has(k)) continue;
+    seen.add(k); out.append(k, v);
+  }
+  const s = out.toString();
+  return s ? "?" + s : "";
+}
 function syncUrl(push = false) {
   try {
     const url = new URL(location.href);
+    url.search = canonicalSearch(url.search);
     const set = (k, v) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
     set("q", state.q.trim());
     set("nocard", state.nocard ? "1" : ""); set("card", state.card && state.card !== "any" ? state.card : "");
@@ -1614,6 +1084,7 @@ function bindControls() {
   // Back/Forward: restore search, filters, compare and shared stack.
   window.addEventListener("popstate", () => {
     try { readUrlState(); } catch { return; }
+    syncUrl(); // canonicalize duplicate params in the restored URL
     reflectControls();
     render();
     syncCompareStackUi();
@@ -1896,11 +1367,8 @@ async function loadDonors() {
 async function load() {
   state.loadError = false;
   render();
-  // changes.json downloads in parallel with services.json, not after it;
-  // its failure is independent and never blocks the directory.
-  const changesPromise = fetch("data/changes.json")
-    .then((res) => (res.ok ? res.json() : null))
-    .catch(() => { sendEvent("error", { key: "changes_load" }); return null; });
+  const idle = (fn) => (typeof requestIdleCallback !== "undefined")
+    ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1500);
   try {
     const res = await fetch("data/services-lite.json").catch(()=>null);
     const fullRes = res && res.ok ? res : await fetch("data/services.json");
@@ -1936,16 +1404,19 @@ async function load() {
       const support = $("#support");
       if (support) requestAnimationFrame(() => support.scrollIntoView({ block: "start" }));
     }
-    // Heavy fields (notes/benchmark/regions) arrive lazily, off first paint.
-    const enrich = () => fetch("data/services.json").then(r=>r.ok?r.json():null).then(full=>{
-      if (!Array.isArray(full)) return;
-      const by = new Map(full.map(s=>[s.id,s]));
-      for (const s of state.services) { const f = by.get(s.id);
-        if (f) { Object.assign(s, f); delete s._idx; indexService(s); } }
-      render();
-    }).catch(()=>{});
-    if (typeof requestIdleCallback !== "undefined") requestIdleCallback(enrich, {timeout: 4000});
-    else setTimeout(enrich, 1500);
+    // Heavy fields (notes/benchmark/regions) arrive lazily, off first
+    // paint, as a DELTA (services-enrich.json: only fields the lite
+    // file omitted or truncated), not the full services.json again.
+    const enrich = () => fetch("data/services-enrich.json")
+      .then(r => (r.ok ? r.json() : fetch("data/services.json").then(r2 => r2.ok ? r2.json() : null)))
+      .then(full => {
+        if (!Array.isArray(full)) return;
+        const by = new Map(full.map(s=>[s.id,s]));
+        for (const s of state.services) { const f = by.get(s.id);
+          if (f) { Object.assign(s, f); delete s._idx; indexService(s); } }
+        render();
+      }).catch(()=>{});
+    idle(enrich);
   } catch (err) {
     sendEvent("error", { key: "dataset_load" });
     state.loaded = false;
@@ -1955,8 +1426,13 @@ async function load() {
     render();
     return;
   }
-  try {
-    const ch = await changesPromise;
+  // changes.json is deferred to idle time: it must not compete with
+  // the dataset for bandwidth on first paint. Its failure is
+  // independent and never blocks the directory.
+  idle(async () => { try {
+    const ch = await fetch("data/changes.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => { sendEvent("error", { key: "changes_load" }); return null; });
     if (!Array.isArray(ch)) return;
     state.changes = ch;
     const lastVisit = lsGet(LS_LAST_VISIT);
@@ -1987,12 +1463,13 @@ async function load() {
     }
     renderStackButton();
     renderStackBar();
-  } catch { /* changes feed is optional */ }
+  } catch { /* changes feed is optional */ } });
 }
 
 function init() {
   state.stack = parseIdList((lsJson(LS_STACK, []) || []).join(","), 1000);
   try { readUrlState(); } catch { /* malformed URL: start clean */ }
+  syncUrl(); // canonicalize duplicate params before anything renders
   bindControls(); // listeners before fetch: typing during load is kept
   syncCompareStackUi();
   load();
@@ -2003,5 +1480,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR };
+    compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch };
 }

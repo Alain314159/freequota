@@ -1874,6 +1874,13 @@ es_landing_body = (
     "nivel gratuito. Cada dato se verifica en la página oficial del "
     "servicio, con los límites concretos, si pide tarjeta y cuándo vence.</p>"
     + ES_DATA_NOTE
+    + "<noscript><p class='sub'><strong>Sin JavaScript:</strong> esta "
+      "página y las listas por categoría se leen igual; el buscador "
+      "interactivo de la portada sí lo necesita. "
+      "<a href=\"/es/best/\">Categorías</a> · "
+      "<a href=\"/es/changes/\">Cambios recientes</a> · "
+      "<a href=\"/es/ending-soon/\">Termina pronto</a> · "
+      "<a href=\"/es/data/\">Datos (JSON/CSV, MIT)</a></p></noscript>"
     + '<form action="/?lang=es" method="get" role="search">'
       '<input type="hidden" name="lang" value="es">'
       '<label>Buscar en el directorio (buscador en inglés) '
@@ -2412,9 +2419,15 @@ every entry is verified against the official pricing page.</p>
 The other {len(services) - len(_free)} are listed honestly as having
 none — a trial or one-time credit is never counted as a free tier.</li>
 <li><strong>No credit card:</strong> {_no_card} free tiers are confirmed
-card-free and {_card} require a card; for {_card_unknown} the official
-page does not say, so FreeQuota records "not stated" instead of
-guessing. Among the {_no_card + _card} where it is stated,
+card-free and {_card} require a card; for {_card_unknown} of the
+{len(_free)} with a free tier ({100 * _card_unknown / len(_free):.1f}%)
+the official page does not say, so FreeQuota records "not stated"
+instead of guessing. Across all {len(services)} tracked services the
+card requirement is unknown for
+{sum(1 for s in services if s.get("card_required") is None)} of
+{len(services)}
+({100 * sum(1 for s in services if s.get("card_required") is None) / len(services):.1f}%).
+Among the {_no_card + _card} free tiers where it is stated,
 {pct(_no_card, _no_card + _card)} need no card.</li>
 <li><strong>Expiry:</strong> {_never_expires} free tiers are recorded as
 never expiring; the rest reset, are one-time allowances, carry another
@@ -2476,9 +2489,15 @@ Los otros {len(services) - len(_free)} se listan con honestidad como sin
 nivel gratuito: una prueba o un crédito único nunca cuenta como nivel
 gratuito.</li>
 <li><strong>Sin tarjeta:</strong> {_no_card} niveles gratuitos están
-confirmados sin tarjeta y {_card} la piden; en {_card_unknown} la página
-oficial no lo dice, así que FreeQuota registra «no consta» en lugar de
-adivinar. Entre los {_no_card + _card} donde consta,
+confirmados sin tarjeta y {_card} la piden; en {_card_unknown} de los
+{len(_free)} con nivel gratuito ({100 * _card_unknown / len(_free):.1f}&nbsp;%)
+la página oficial no lo dice, así que FreeQuota registra «no consta» en
+lugar de adivinar. En los {len(services)} servicios seguidos, el
+requisito de tarjeta es desconocido en
+{sum(1 for s in services if s.get("card_required") is None)} de
+{len(services)}
+({100 * sum(1 for s in services if s.get("card_required") is None) / len(services):.1f}&nbsp;%).
+Entre los {_no_card + _card} niveles gratuitos donde consta,
 {pct(_no_card, _no_card + _card)} no piden tarjeta.</li>
 <li><strong>Vencimiento:</strong> {_never_expires} niveles gratuitos
 constan como que nunca vencen; el resto se reinicia, es una cantidad
@@ -2629,31 +2648,63 @@ def slo_body(lang="en"):
                     f"<td><strong>{pct(sum(_bucket_counts) + _age_unknown, n)}</strong></td></tr>")
     pipeline = []
     if _slo_bot.get("date"):
+        _ok = _slo_bot.get("ok") or 0
+        _flagged = _slo_bot.get("flagged_today") or 0
+        _failed = _slo_bot.get("failed") or 0
+        _selected = _slo_bot.get("selected") or 0
+        # The bot run partitions the selected listings exactly:
+        # unchanged + flagged pending review + fetch failed = selected.
+        assert _ok + _flagged + _failed == _selected, (
+            f"SLO bot partition {_ok}+{_flagged}+{_failed} != {_selected}")
         pipeline.append(
-            (f"Última pasada del bot ({_slo_bot['date']}): "
-             f"{_slo_bot.get('checked')} de {_slo_bot.get('selected')} "
-             f"fichas comprobadas, {_slo_bot.get('ok')} correctas y "
-             f"{_slo_bot.get('failed')} con fallo de lectura. Un fallo "
-             "de lectura no significa que el dato esté mal: entra en "
-             "cola de revisión, nunca se publica sin verificar."
+            (f"Última pasada del bot ({_slo_bot['date']}): de "
+             f"{_selected} fichas, {_ok} sin cambios, {_flagged} con "
+             f"cambio marcado pendiente de revisión y {_failed} con "
+             f"fallo de lectura ({_ok} + {_flagged} + {_failed} = "
+             f"{_selected}). Un fallo de lectura no significa que el "
+             "dato esté mal, y un cambio marcado tampoco prueba que el "
+             "límite cambiara: ambos entran en cola de revisión y "
+             "nunca se publican sin verificar."
              if es else
-             f"Latest bot run ({_slo_bot['date']}): "
-             f"{_slo_bot.get('checked')} of {_slo_bot.get('selected')} "
-             f"listings checked, {_slo_bot.get('ok')} fetched OK and "
-             f"{_slo_bot.get('failed')} failed to fetch. A fetch "
-             "failure does not mean the data is wrong: it queues for "
-             "review and is never published unverified."))
+             f"Latest bot run ({_slo_bot['date']}): of {_selected} "
+             f"listings, {_ok} unchanged, {_flagged} flagged with a "
+             f"page change pending review and {_failed} failed to "
+             f"fetch ({_ok} + {_flagged} + {_failed} = {_selected}). "
+             "A fetch failure does not mean the data is wrong, and a "
+             "flag does not by itself prove the limit changed: both "
+             "queue for review and are never published unverified."))
     if _slo_review.get("classes"):
+        # A DIFFERENT cut of the same run (triage classes), not a
+        # second partition to add to the one above; raw class names
+        # are never shown to readers.
+        _labels = {
+            "unchanged": ("unchanged", "sin cambios"),
+            "low": ("low-severity change", "cambio de severidad baja"),
+            "medium": ("medium-severity change",
+                       "cambio de severidad media"),
+            "high": ("high-severity change", "cambio de severidad alta"),
+            "published_mismatch": ("published data contradicted by page",
+                                   "dato publicado contradicho por la página"),
+            "health": ("fetch/health problem",
+                       "problema de lectura o salud"),
+        }
+        _classes = _slo_review["classes"]
+        assert sum(_classes.values()) == (_slo_review.get("selected")
+                                          or sum(_classes.values())), (
+            "SLO review-queue classes must add up to selected")
         classes = ", ".join(
-            f"{k}: {v}" for k, v in sorted(_slo_review["classes"].items()))
+            f"{_labels.get(k, (k, k))[1 if es else 0]}: {v}"
+            for k, v in sorted(_classes.items(), key=lambda kv: -kv[1]))
         pipeline.append(
-            (f"Cola de revisión ({str(_slo_review.get('generated_at', ''))[:10]}): "
-             f"{classes}. Nada se autopublica: cada cambio lo revisa una "
-             "persona o un agente antes de tocar los datos."
+            (f"Cola de revisión ({str(_slo_review.get('generated_at', ''))[:10]}), "
+             f"otro corte de la misma pasada (no se suma a la partición "
+             f"anterior): {classes}. Nada se autopublica: cada cambio "
+             "lo revisa una persona o un agente antes de tocar los datos."
              if es else
-             f"Review queue ({str(_slo_review.get('generated_at', ''))[:10]}): "
-             f"{classes}. Nothing auto-publishes: every change is "
-             "reviewed before it touches the dataset."))
+             f"Review queue ({str(_slo_review.get('generated_at', ''))[:10]}), "
+             f"a different cut of the same run (not added to the "
+             f"partition above): {classes}. Nothing auto-publishes: "
+             "every change is reviewed before it touches the dataset."))
     if isinstance(_slo_pending, list) and _slo_pending:
         pipeline.append(
             (f"{len(_slo_pending)} avisos del bot pendientes de revisión."
@@ -4568,7 +4619,8 @@ segments = {
             + [(f"{BASE}/{slug}/", latest_verified)
                for slug in ("methodology", "about", "sponsor", "privacy",
                             "developers", "newsletter", "claim", "account",
-                            "stack0", "quiz", "slo", "deals", "ceiling")],
+                            "stack0", "quiz", "slo", "deals", "ceiling",
+                            "ending-soon")],
     "services": [(f"{BASE}/services/{s['id']}/",
                   s.get("verified_at") or latest_verified)
                  for s in services],
@@ -4602,7 +4654,8 @@ segments = {
              for slug in ("developers", "sponsor", "privacy",
                           "methodology", "about", "data", "badge",
                           "newsletter", "claim", "account", "stack0",
-                          "quiz", "slo", "deals", "ceiling")],
+                          "quiz", "slo", "deals", "ceiling",
+                          "ending-soon")],
 }
 urls = []
 for _segment, _segment_urls in segments.items():

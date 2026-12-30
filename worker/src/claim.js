@@ -729,12 +729,14 @@ export async function handleClaim(req, env, { now = Date.now(), fetchImpl = fetc
     return outbox(req, env);
   if (p === "/api/service-claim/revoke" && req.method === "POST") return revoke(req, env);
   const bm = p.match(/^\/api\/service-claim\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);
-  if (bm && req.method === "GET") {
+  if (bm && ["GET", "HEAD"].includes(req.method)) {
     const service = SERVICE_BY_ID.get(bm[1]);
     const row = service ? await currentClaim(env, bm[1]) : null;
     const b = completenessBadge(service, row, now);
-    return new Response(b.svg, { status: b.status, headers: {
-      "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=3600", ...CORS } });
+    return new Response(req.method === "HEAD" ? null : b.svg,
+      { status: b.status, headers: { "Content-Type": "image/svg+xml",
+        "Cache-Control": b.status >= 400 ? "no-store" : "public, max-age=3600",
+        ...CORS } });
   }
   return json({ error: "unknown service-claim endpoint" }, 404);
 }
