@@ -1,0 +1,2065 @@
+{
+ "total": 628,
+ "unknown": 293,
+ "unknown_pct": 46.7,
+ "goal_pct": 15,
+ "scale_gate": "blocked",
+ "layers": {
+  "unknown": 193,
+  "inferred-marked": 96,
+  "explicit-in-record": 4
+ },
+ "queue": [
+  {
+   "id": "cohere",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.cohere.com/docs/rate-limits",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "github-models",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://docs.github.com/en/github-models",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "voyage-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.voyageai.com/docs/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "imagekit",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://imagekit.io/plans/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "uploadthing",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://uploadthing.com/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "qdrant-cloud",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://qdrant.tech/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "vercel",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://vercel.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "appwrite-cloud",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://appwrite.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "sentry",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://sentry.io/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "umami-cloud",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://umami.is/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pusher",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://pusher.com/channels/use-cases/chat/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "sanity",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.sanity.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "baserow-cloud",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://baserow.io/pricing?version=hosted",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "mailchimp",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://mailchimp.com/pricing/marketing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "bugsnag",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.bugsnag.com/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "flagsmith",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.flagsmith.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "formspree",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://formspree.io/plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "web3forms",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://web3forms.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "alwaysdata",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.alwaysdata.com/en/offers/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "leonardo-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://leonardo.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "recraft",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://recraft.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "openrouteservice",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://account.heigit.org/info/plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "weights-and-biases",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://wandb.ai/site/privately-hosted-pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ocr-space",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://ocr.space/ocrapi",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "paddle",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.paddle.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "doppler",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.doppler.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "infisical",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://infisical.com/ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "snyk",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://snyk.io/plans/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "cartesia",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.cartesia.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "backblaze-b2",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "codecov",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://about.codecov.io/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "deepl-api-developer",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "better-stack",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "daily",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.daily.co/pricing/video-sdk/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "livekit",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://livekit.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "xai-grok-api",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://docs.grok.com/developers/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "deepseek-api",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "alibaba-qwen-model-studio",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "zhipu-glm-zai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.z.ai/guides/overview/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "moonshot-kimi-api",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://platform.kimi.ai/docs/pricing/limits",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "minimax-api",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://platform.minimax.io/docs/pricing/overview",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "stepfun",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "siliconflow",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.siliconflow.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "novita-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "venice-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://venice.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "chutes",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://chutes.ai/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ai21",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.ai21.com/docs/usage-cost",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "reka",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.reka.ai/vision/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "fal-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "luma-dream-machine",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://lumalabs.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pika",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://pika.art/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kling-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://kling.ai/llms.txt",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "suno",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://suno.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ideogram",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "black-forest-labs-flux",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://bfl.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "runware",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://runware.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "segmind",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.segmind.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "rev-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.rev.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "cursor",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.grok.com/x-subscription/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tabnine",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.tabnine.com/contact",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "continue",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://continue.dev/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "jetbrains-ai-assistant",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "amazon-q-developer",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://aws.amazon.com/q/developer/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "google-jules",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://jules.google/docs/usage-limits",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "v0-by-vercel",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://v0.app/docs/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "lovable",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.lovable.dev/introduction/subscription-plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "poolside",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://poolside.ai/blog/introducing-laguna-xs-2-1",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "augment-code",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.augmentcode.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "sourcegraph-cody",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "amp",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://ampcode.com/docs/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "trae",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.trae.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kiro",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://kiro.dev/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "runpod",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://docs.runpod.io/accounts-billing/billing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "lambda",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://lambda.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "saladcloud",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://salad.com/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "io-net",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://io.net/docs/guides/payment/io-intelligence-payments",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ollama-cloud",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://ollama.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "chroma-cloud",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.trychroma.com/cloud-wind-down",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "serpapi",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://serpapi.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "helicone",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://helicone.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "portkey",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "prime-intellect",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://docs.primeintellect.ai/sandboxes/overview",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "chatgpt-app",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "muse",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pi-app",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://hey.pi.ai/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "you-com-app",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://support.you.com/kb/s/article/Changes-to-You-Chat-Subscriptions",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "huggingchat-app",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://huggingface.co/spaces/huggingchat/chat-ui/discussions/764",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "copy-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.copy.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "lex",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.aiignitions.com/lex-page-review",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "textcortex",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://textcortex.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "hyperwrite",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.hyperwriteai.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "anyword",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://anyword.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "synthesia",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.synthesia.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "d-id",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.d-id.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "steve-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://app.steve.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "veed",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.veed.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kapwing",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.kapwing.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "wisecut",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.wisecut.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "captions",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://captions.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "mubert",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://mubert.com/render/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "soundraw",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://soundraw.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "beatoven",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.beatoven.ai/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "adobe-podcast",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://podcast.adobe.com/en/plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "playht",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://play.ht/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tome",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://theproofdesk.com/tome-app-review",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "slidesai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.slidesai.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pitch",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://pitch.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "looka",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://help.looka.com/llms.txt",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "designs-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://designs.ai/en/pricing?annual=true",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "visily",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.visily.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "framer",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.framer.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "photoroom",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.photoroom.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pixelcut",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.pixelcut.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "clipdrop",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://clipdrop.co/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "adobe-firefly",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.adobe.com/products/firefly/plans.html",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "nightcafe",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://creator.nightcafe.studio/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "remini",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://remini.ai",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "lensa-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://lensa.app",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "adcreative-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.adcreative.ai",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "hootsuite",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.hootsuite.com/plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "later",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://later.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "hypotenuse-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://hypotenuse.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "granola",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.granola.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "mem",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://get.mem.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "reclaim-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://reclaim.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "todoist-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://todoist.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "julius-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://julius.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "hex",
+   "layer": "explicit-in-record",
+   "candidate": false,
+   "source_url": "https://hex.tech/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "relevance-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://relevanceai.com/docs/get-started/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "manus",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "crewai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://crewai.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "agentgpt",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://agentgpt.reworkd.ai/plan",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "bardeen",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.bardeen.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "relay-app",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://relay.app",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "n8n-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ifttt-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://ifttt.ai/plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "zendesk-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.zendesk.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "drift-salesloft",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.salesloft.com/company/newsroom/1-mind-partnership",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "botpress",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://botpress.com/blog/pricing-update-may-2026",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "akkio",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.akkio.com/app-terms",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "obviously-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://zams.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "levity",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://levity.ai/en/faq",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "datarobot",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://docs.datarobot.com/11.1/en/get-started/troubleshooting/trial-faq",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "khanmigo",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.khanmigo.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "symbolab",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.symbolab.com/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "chegg",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.chegg.com/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "lingvanex",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://lingvanex.com/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ramp",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://ramp.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "digits",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://digits.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pilot",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://pilot.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "fitbod",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://fitbod.me/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "donotpay",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://donotpay.com/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "harvey",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.harvey.ai/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "spellbook",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.spellbook.legal/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "cocounsel",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://legal.thomsonreuters.com/en/products/cocounsel",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "lexis-plus-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "eliseai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.eliseai.com/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "lofty",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.lofty.com/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "playground-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://playground.com/blog/best-ai-design-tools-print-on-demand",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "magnific",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.magnific.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tensor-art",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://tensor.art/purchase/vip",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pixai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.pixai.art/docs/pricing/membership",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "civitai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://education.civitai.com/civitais-guide-to-membership-tiers/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "starryai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://starryai.com/en/stable-diffusion",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "getimg-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://getimg.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "flair-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://flair.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pebblely",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.pebblely.com/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "snapedit",
+   "layer": "explicit-in-record",
+   "candidate": false,
+   "source_url": "https://snapedit.app/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "picwish",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://picwish.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "erase-bg",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.erase.bg/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "pixverse",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://pixverse.ai/en/ai-info-page",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "vidu",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.vidu.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "higgsfield",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://higgsfield.ai/blog/higgsfield-pricing-explained",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "google-flow",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://support.google.com/flow/answer/16526234",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tavus",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.tavus.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "hedra",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.hedra.com/play/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "vyond",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.vyond.com/faqs/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kaiber",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://helpcenter.kaiber.ai/articles/6291249-kaiber-plans-what-you-need-to-know",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "stable-audio",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://stability.ai/explainers/make-music-online-with-ai-stable-audio-in-browser",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "boomy",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://boomy.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kits-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.kits.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "inworld-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://inworld.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "soniox",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://soniox.com/soniox-app/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "azure-ai-speech",
+   "layer": "explicit-in-record",
+   "candidate": true,
+   "source_url": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "google-cloud-text-to-speech",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://cloud.google.com/text-to-speech",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "amazon-polly",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://aws.amazon.com/polly/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "moises",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://moises.ai/features/ai-audio-transcription/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "landr",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://landr.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "narakeet",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.narakeet.com/docs/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "wellsaid-labs",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://wellsaid.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "baidu-qianfan-ernie",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tencent-tokenhub-hunyuan",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://cloud.tencent.com/document/product/1729/97731",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "volcengine-ark-doubao",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.volcengine.com/docs/82379/1544106",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "iflytek-spark-api",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.xfyun.cn/doc/spark/Web.html",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "baichuan-api",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://platform.baichuan-ai.com/prices",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "scaleway-generative-apis",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://github.com/scaleway/docs-content/blob/HEAD/pages/generative-apis/faq.mdx",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "aws-bedrock",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://aws.amazon.com/bedrock/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "azure-openai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ibm-watsonx-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.ibm.com/products/watsonx-ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "eden-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.edenai.co/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "aiml-api",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://help.aimlapi.com/article/22-managing-your-subscription",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "featherless-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://featherless.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "upstage-solar-api",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://console.upstage.ai/docs/models/solar-pro-4",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "claude-code",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://claude.com/pricing?currency=USD",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "openai-codex",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://learn.chatgpt.com/docs/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "google-antigravity",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://antigravity.google/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "cline",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.cline.bot/getting-started/free-models",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kilo-code",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://kilo.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "greptile",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.greptile.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "factory-droid",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.factory.com/pricing/individuals",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "warp",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.warp.dev/pricing?product=warp",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "base44",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://base44.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "openhands",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.openhands.dev/openhands/usage/llms/openhands-llms",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "gitlab-duo",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://about.gitlab.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "scalenut",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.scalenut.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "marketmuse",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://marketmuse.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "clearscope",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.clearscope.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "prowritingaid",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ubersuggest",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://neilpatel.com/blog/is-ubersuggest-worth-it/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kit",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "beehiiv",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.beehiiv.com/blog/beehiiv-pricing-2026",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "klaviyo",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.klaviyo.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "circleback",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://circleback.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "sembly-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.sembly.ai/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "grain",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://grain.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "fellow",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://fellow.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "claap",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.claap.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "gong",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.gong.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tana",
+   "layer": "explicit-in-record",
+   "candidate": false,
+   "source_url": "https://tana.inc/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "saner-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://saner.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "decktopus",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://decktopus.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "alai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://getalai.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "venngage",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://venngage.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tailor-brands",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.tailorbrands.com/products/logo-maker",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "dora-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.dora.run",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "dorik",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://dorik.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "dify",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://dify.ai/pricing/dify-cloud",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "flowise",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://github.com/FlowiseAI/Flowise",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "langflow",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.langflow.org/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "coze",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.coze.com/guides/token",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "mindstudio",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://mindstudio.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "stackai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.stackai.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "dust",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://dust.tt/home/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "scite",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://docs.scite.ai/pricing-and-plans",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "litmaps",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.litmaps.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "connected-papers",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.connectedpapers.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "scispace",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://scispace.com/llms.txt",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "openalex",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://help.openalex.org/access/example-costs/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kagi-search",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://kagi.com/pricing?plan=individual&period=annual",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "linkup",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "knowunity",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://knowunity.com/pro-plan",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "studyfetch",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://studyfetch.com",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "numerade",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.numerade.com",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "remnote",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.remnote.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "course-hero",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://support.coursehero.com/hc/en-us/articles/200350884-What-s-the-difference-between-a-Premier-Membership-and-a-Basic-free-Membership",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "memrise",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://play.google.com/store/apps/details/Memrise_AI_Language_Learning?id=com.memrise.android.memrisecompanion",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "brainscape",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://brainscape.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "github-pages",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "tidb-cloud",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "stytch",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://stytch.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "honeycomb",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.honeycomb.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "bitbucket-pipelines",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.atlassian.com/software/bitbucket/pricing?tab=",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "datocms",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.datocms.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "prismic",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://prismic.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "healthchecks-io",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://healthchecks.io/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "ngrok",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://ngrok.com/docs/pricing-limits",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "llamaparse",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.llamaindex.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "nomic-atlas",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://docs.nomic.ai/api/getting-started/rate-limits",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "locationiq",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.locationiq.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "openweather",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://openweathermap.org/price",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "alpha-vantage",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.alphavantage.co/support/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "finnhub",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://finnhub.io/static/swagger.json",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "hubspot-crm",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.hubspot.com/products/crm",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "loops",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://loops.so/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "fillout",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://www.fillout.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "reface",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://reface.ai/unboring/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "faceapp",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "facetune",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.facetuneapp.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "letsenhance",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://letsenhance.io/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "topaz-photo",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://topazlabs.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "headshotpro",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.headshotpro.com/docs/individual/billing/credits-and-pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "aragon-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://www.aragon.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "solvely",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://solvely.ai/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "gptzero",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://gptzero.me/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "undetectable-ai",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://undetectable.ai/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "novoresume",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://novoresume.com/page/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "zety",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://zety.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "resume-worded",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://resumeworded.com/get-pro",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "planner-5d",
+   "layer": "unknown",
+   "candidate": null,
+   "source_url": "https://planner5d.com/use/ai-interior-design",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "interior-ai",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://interiorai.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "brandmark",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://brandmark.io/pricing/",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "replika",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://replika.com/pricing",
+   "action": "verify-official-before-apply"
+  },
+  {
+   "id": "kindroid",
+   "layer": "inferred-marked",
+   "candidate": null,
+   "source_url": "https://kindroid.ai/v2/docs/subscriptions/",
+   "action": "verify-official-before-apply"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "clean_routes": [
+  "/api/changes.json",
+  "/api/levels.json",
+  "/api/v1",
+  "/api/v1/changes?since=YYYY-MM-DD"
+ ],
+ "note": "Static aliases; live canonical API is /api/v1 on the Worker."
+}

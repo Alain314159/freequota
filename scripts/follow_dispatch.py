@@ -2,8 +2,10 @@
 """Send queued FreeQuota emails through Himalaya, then mark them sent.
 
 Drains every Worker outbox on the same schedule: follow confirmations +
-verified-change alerts, the weekly newsletter (confirmations + issues)
-and service-claim mail (domain confirmation, verified, reconfirmation).
+verified-change alerts, the weekly newsletter (confirmations + issues),
+notify-me mail (quarantine/card-unknown/service-change confirmations +
+alerts) and service-claim mail (domain confirmation, verified,
+reconfirmation).
 
 Run from the VM cron/manual:  FOLLOW_ADMIN_SECRET=<redacted>
 The secret is the Worker's SPONSOR_ADMIN_SECRET (rotate + use in the
@@ -30,7 +32,8 @@ WORKER = os.environ.get(
 HIMALAYA = os.path.expanduser("~/workspace/tools/himalaya/bin/himalaya")
 FROM = os.environ.get("FREEQUOTA_FROM", "zorvanx1@gmail.com")
 OUTBOXES = ("/api/follow/outbox", "/api/newsletter/outbox",
-            "/api/service-claim/outbox", "/api/account/outbox")
+            "/api/notify/outbox", "/api/service-claim/outbox",
+            "/api/account/outbox")
 
 
 # The cron rotates SPONSOR_ADMIN_SECRET right before dispatching.

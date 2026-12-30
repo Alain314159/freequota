@@ -2698,6 +2698,34 @@ daily by a bot where those pages can be fetched. The dataset is open on
 Sponsorship keeps that verification work going.</p>
 <p><strong>Current status: <span data-sponsor-status>checking slots…</span></strong>
 Current and past founding sponsors are listed in the archive below.</p>
+<h2>Sponsor packages (levels)</h2>
+<p>Four levels, all labelled, none of them a ranking product.
+<strong>No package includes featured placement</strong> (no “featured”
+badge or position inside any service list), <strong>ranking</strong>
+(order, score or “#1” anywhere), or <strong>affiliates</strong> (no
+affiliate links, commissions or CPA placement). Every paid link is
+labelled and carries <code>rel="sponsored nofollow noopener"</code>.</p>
+<ul>
+<li><strong>Supporter — any amount (donation).</strong> For anyone:
+donate any amount in USDT, optional name on the public donors wall.
+No card, no slot, no placement of any kind.</li>
+<li><strong>Founder — 29 USDT / 30 days.</strong> One of only
+<strong>3 rotating founding slots</strong>, clearly labelled
+“Sponsored” card outside every service list, <strong>50-click
+guarantee</strong> (fewer than 50 counted clicks in the first 30 days
+extends the same slot free for the next 30), founding price locked
+6 months, permanent founding-archive entry. Full terms below.</li>
+<li><strong>Category — 19 USDT / 30 days.</strong> One labelled
+“Sponsored” card on a single <a href="/best/">/best/ category</a>
+page, outside the service list; one slot per category, availability
+stated before payment.</li>
+<li><strong>Steps — small one-off items.</strong> Fast-track review
+of a new listing submission <strong>9 USDT</strong> (48-hour SLA,
+refunded if rejected or the deadline is missed); relaunch mention
+after a verified change <strong>15 USDT</strong>; verified
+coupon/offer block <strong>19 USDT / 90 days</strong>. Details and
+refund rules under “More steps” below.</li>
+</ul>
 <h2>What you get</h2>
 <ul>
 <li><strong>Founding bonus:</strong> the first 3 founding sponsors get 30 paid days + 30 bonus days in the same rotating slot, founding price locked 6 months. The bonus never buys ranking, order or verdict.</li>
@@ -2818,8 +2846,9 @@ new tier is ever added, it is written here first, before it is sold.</li>
 </ul>
 <h2>What we never sell</h2>
 <ul>
-<li>Ranking, position, score or “#1” anything — in lists, search,
-alternatives, compare or the API/MCP.</li>
+<li>Ranking, position, score, featured placement or “#1” anything —
+in lists, search, alternatives, compare or the API/MCP. No affiliate
+links or commissions either.</li>
 <li>Inclusion, exclusion, or faster/slower verification of any service;
 basic data updates are never charged to the listed company.</li>
 <li>Preview, delay or veto over a verified change — a sponsor's own
@@ -2857,12 +2886,12 @@ labelled “Offer” block on your listing with the code, its expiry date
 and the date we checked it on your official page. Expired or false
 offers are removed; trials are labelled as trials, never as free
 tiers.</li>
-<li><strong>Affiliation (CPA) disclosure.</strong> If FreeQuota ever
-earns a commission from a link, the link is labelled next to it —
-“Affiliate link: FreeQuota may earn a commission if you sign up. Payment
-never affects ranking, order or recorded limits.” — and carries
-<code>rel="sponsored nofollow noopener"</code>. No undisclosed paid
-links, and commission never changes order, limits or verdicts.</li>
+<li><strong>No affiliates.</strong> No package above includes
+affiliate links, commissions or CPA placement, and featured placement
+and ranking are not sold at any level. Every paid link is labelled
+next to it and carries
+<code>rel="sponsored nofollow noopener"</code>; payment never changes
+order, limits or verdicts.</li>
 </ul>
 <p>Same route as sponsorship: open a GitHub issue first, wait for
 acceptance, then pay in USDT on BNB Smart Chain (BEP-20). Do not pay
@@ -2902,6 +2931,39 @@ pueden descargar. Los datos son abiertos en
 <p><strong>Estado actual: <span data-sponsor-status>comprobando
 espacios…</span></strong> Los patrocinadores fundadores actuales y
 pasados aparecen en el archivo de abajo.</p>
+<h2>Paquetes de patrocinio (niveles)</h2>
+<p>Cuatro niveles, todos etiquetados, ninguno es un producto de
+clasificación. <strong>Ningún paquete incluye posición
+destacada</strong> (sin insignia «destacado» ni puesto dentro de
+ninguna lista de servicios), <strong>clasificación</strong> (orden,
+puntuación ni ningún «n.º 1») ni <strong>afiliación</strong> (sin
+enlaces de afiliación, comisiones ni colocación CPA). Todo enlace
+pagado va etiquetado y lleva
+<code>rel="sponsored nofollow noopener"</code>.</p>
+<ul>
+<li><strong>Supporter (apoyo) — cualquier cantidad (donación).</strong>
+Para cualquiera: dona cualquier cantidad en USDT, nombre opcional en
+el muro público de donantes. Sin tarjeta, sin espacio, sin colocación
+de ningún tipo.</li>
+<li><strong>Fundador — 29 USDT / 30 días.</strong> Uno de solo
+<strong>3 espacios fundadores en rotación</strong>, tarjeta claramente
+etiquetada «Patrocinado» fuera de toda lista de servicios,
+<strong>garantía de 50 clics</strong> (menos de 50 clics contados en
+los primeros 30 días extiende gratis el mismo espacio otros 30),
+precio fundador bloqueado 6 meses y entrada permanente en el archivo
+de fundadores. Condiciones completas abajo.</li>
+<li><strong>Categoría — 19 USDT / 30 días.</strong> Una tarjeta
+etiquetada «Patrocinado» en una sola página de
+<a href="/es/best/">categoría /best/</a>, fuera de la lista de
+servicios; un espacio por categoría y disponibilidad dicha antes de
+pagar.</li>
+<li><strong>Escalones — piezas pequeñas únicas.</strong> Fast-track
+de una solicitud nueva de inclusión <strong>9 USDT</strong> (SLA de
+48 horas, reembolso si se rechaza o se incumple el plazo); mención
+relaunch tras un cambio verificado <strong>15 USDT</strong>; bloque
+de cupón/oferta verificada <strong>19 USDT / 90 días</strong>.
+Detalles y reglas de reembolso en «Más escalones», abajo.</li>
+</ul>
 <h2>Qué recibes</h2>
 <ul>
 <li><strong>Bonus founding:</strong> los 3 primeros patrocinadores fundadores reciben 30 días pagados + 30 días bonus en el mismo espacio rotativo, precio fundador bloqueado 6 meses. El bonus nunca compra ranking, orden ni veredicto.</li>
@@ -3012,8 +3074,9 @@ primero, antes de venderse.</li>
 </ul>
 <h2>Qué nunca vendemos</h2>
 <ul>
-<li>Clasificación, posición, puntuación ni ningún «n.º 1»: en listas,
-buscador, alternativas, comparador o la API/MCP.</li>
+<li>Clasificación, posición, puntuación, posición destacada ni ningún
+«n.º 1»: en listas, buscador, alternativas, comparador o la API/MCP.
+Tampoco enlaces de afiliación ni comisiones.</li>
 <li>Inclusión, exclusión, ni verificación más rápida o lenta de ningún
 servicio; actualizar datos básicos nunca se cobra a la empresa listada.</li>
 <li>Vista previa, retraso o veto sobre un cambio verificado: el recorte
@@ -3051,13 +3114,12 @@ cuentan; el cambio se publica a la misma velocidad compres o no.</li>
 en que lo comprobamos en tu página oficial. Ofertas caducadas o falsas
 se retiran; las pruebas se etiquetan como pruebas, nunca como nivel
 gratuito.</li>
-<li><strong>Divulgación de afiliación (CPA).</strong> Si FreeQuota gana
-alguna vez una comisión por un enlace, el enlace va etiquetado junto a
-él — «Enlace de afiliación: FreeQuota puede ganar una comisión si te
-registras. El pago nunca afecta la clasificación, el orden ni los
-límites registrados.» — y lleva
-<code>rel="sponsored nofollow noopener"</code>. Sin enlaces pagados
-ocultos, y la comisión nunca cambia orden, límites ni veredicto.</li>
+<li><strong>Sin afiliación.</strong> Ningún paquete de arriba incluye
+enlaces de afiliación, comisiones ni colocación CPA, y la posición
+destacada y la clasificación no se venden en ningún nivel. Todo enlace
+pagado va etiquetado junto a él y lleva
+<code>rel="sponsored nofollow noopener"</code>; el pago nunca cambia
+orden, límites ni veredicto.</li>
 </ul>
 <p>Misma ruta que el patrocinio: abre primero un issue en GitHub, espera
 la aceptación y luego paga en USDT en BNB Smart Chain (BEP-20). No

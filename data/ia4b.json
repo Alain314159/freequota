@@ -1,0 +1,4379 @@
+{
+ "jobs": [
+  {
+   "id": "daily-check",
+   "public": true,
+   "autopublish": false
+  },
+  {
+   "id": "weekly-report",
+   "public": true,
+   "autopublish": false
+  },
+  {
+   "id": "review-queue",
+   "public": true,
+   "autopublish": false
+  },
+  {
+   "id": "healthchecks",
+   "public": true,
+   "autopublish": false
+  },
+  {
+   "id": "stratified-audit-304",
+   "public": true,
+   "autopublish": false
+  }
+ ],
+ "audit_304": [
+  {
+   "id": "10web",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://10web.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "activepieces",
+   "category": "workflow-automation",
+   "has_free_tier": true,
+   "source_url": "https://www.activepieces.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "adcreative-ai",
+   "category": "ai-marketing",
+   "has_free_tier": false,
+   "source_url": "https://www.adcreative.ai",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "adobe-firefly",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://www.adobe.com/products/firefly/plans.html",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "agentgpt",
+   "category": "ai-agents",
+   "has_free_tier": true,
+   "source_url": "https://agentgpt.reworkd.ai/plan",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "ahrefs",
+   "category": "ai-marketing",
+   "has_free_tier": true,
+   "source_url": "https://ahrefs.com/free",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "airtable",
+   "category": "docs",
+   "has_free_tier": true,
+   "source_url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "aiva",
+   "category": "ai-audio",
+   "has_free_tier": true,
+   "source_url": "https://www.aiva.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "aiven",
+   "category": "database",
+   "has_free_tier": true,
+   "source_url": "https://aiven.io/free-tier",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "akash-network",
+   "category": "ai-infra",
+   "has_free_tier": true,
+   "source_url": "https://akash.network/docs/getting-started/",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "akiflow",
+   "category": "ai-productivity",
+   "has_free_tier": false,
+   "source_url": "https://akiflow.com/llms.txt",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "akkio",
+   "category": "ai-data",
+   "has_free_tier": true,
+   "source_url": "https://www.akkio.com/app-terms",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "algolia",
+   "category": "search-api",
+   "has_free_tier": true,
+   "source_url": "https://www.algolia.com/pricing/free-plan",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "alpha-vantage",
+   "category": "ai-finance",
+   "has_free_tier": true,
+   "source_url": "https://www.alphavantage.co/support/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "alwaysdata",
+   "category": "hosting",
+   "has_free_tier": true,
+   "source_url": "https://www.alwaysdata.com/en/offers/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "amazon-q-developer",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://aws.amazon.com/q/developer/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "amplitude",
+   "category": "analytics",
+   "has_free_tier": true,
+   "source_url": "https://www.amplitude.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "anki",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://apps.ankiweb.net/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "anthropic-api",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "anyword",
+   "category": "ai-writing",
+   "has_free_tier": false,
+   "source_url": "https://anyword.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "apify",
+   "category": "scraping",
+   "has_free_tier": true,
+   "source_url": "https://apify.com/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "aragon-ai",
+   "category": "ai-image-editing",
+   "has_free_tier": false,
+   "source_url": "https://www.aragon.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "arcads",
+   "category": "ai-video",
+   "has_free_tier": false,
+   "source_url": "https://help.arcads.ai/en/articles/17595066-how-does-arcads-pricing-work",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "artbreeder",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://www.artbreeder.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "asana-ai",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://asana.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "auphonic",
+   "category": "ai-audio",
+   "has_free_tier": true,
+   "source_url": "https://auphonic.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "axiom",
+   "category": "observability",
+   "has_free_tier": true,
+   "source_url": "https://axiom.co/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "azure-ai-speech",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "azure-openai",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "baidu-qianfan-ernie",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "base44",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://base44.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "baseten",
+   "category": "ai-infra",
+   "has_free_tier": true,
+   "source_url": "https://docs.baseten.co/organization/billing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "beatoven",
+   "category": "ai-audio",
+   "has_free_tier": true,
+   "source_url": "https://www.beatoven.ai/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "bing-image-creator",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://www.bing.com/create",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "bolt-new",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://bolt.new/~/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "botpress",
+   "category": "ai-support",
+   "has_free_tier": true,
+   "source_url": "https://botpress.com/blog/pricing-update-may-2026",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "brainscape",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://brainscape.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "brandmark",
+   "category": "ai-design",
+   "has_free_tier": false,
+   "source_url": "https://brandmark.io/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "browserbase",
+   "category": "scraping",
+   "has_free_tier": true,
+   "source_url": "https://docs.browserbase.com/account/billing/plans",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "byword",
+   "category": "ai-writing",
+   "has_free_tier": true,
+   "source_url": "https://byword.ai/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "cal-com",
+   "category": "scheduling",
+   "has_free_tier": true,
+   "source_url": "https://cal.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "canva-ai-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://www.canva.com/en_gb/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "chatbase",
+   "category": "ai-support",
+   "has_free_tier": false,
+   "source_url": "https://www.chatbase.com/pricing",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "chatgpt-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "chatpdf",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://chatpdf.com",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "chroma-cloud",
+   "category": "embeddings",
+   "has_free_tier": false,
+   "source_url": "https://www.trychroma.com/cloud-wind-down",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "chutes",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://chutes.ai/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "circleback",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://circleback.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "circleci",
+   "category": "ci",
+   "has_free_tier": true,
+   "source_url": "https://circleci.com/pricing/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "claude-code",
+   "category": "ai-coding",
+   "has_free_tier": false,
+   "source_url": "https://claude.com/pricing?currency=USD",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "clickup-ai",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://clickup.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "cloudflare-d1",
+   "category": "database",
+   "has_free_tier": true,
+   "source_url": "https://developers.cloudflare.com/d1/platform/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "cloudflare-r2",
+   "category": "storage",
+   "has_free_tier": true,
+   "source_url": "https://developers.cloudflare.com/r2/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "cloudflare-workers-ai",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "cloudinary",
+   "category": "image",
+   "has_free_tier": true,
+   "source_url": "https://cloudinary.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "cockroachdb-cloud",
+   "category": "database",
+   "has_free_tier": false,
+   "source_url": "https://www.cockroachlabs.com/pricing.md",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "codecov",
+   "category": "testing",
+   "has_free_tier": true,
+   "source_url": "https://about.codecov.io/pricing/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "coderabbit",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://docs.coderabbit.ai/management/plans",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "contentful",
+   "category": "cms",
+   "has_free_tier": true,
+   "source_url": "https://www.contentful.com/pricing/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "copy-ai",
+   "category": "ai-writing",
+   "has_free_tier": false,
+   "source_url": "https://www.copy.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "coze",
+   "category": "ai-agents",
+   "has_free_tier": true,
+   "source_url": "https://docs.coze.com/guides/token",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "crisp-ai",
+   "category": "ai-support",
+   "has_free_tier": true,
+   "source_url": "https://help.crisp.chat/en/article/how-does-hugo-ai-pricing-and-billing-works-h78hkv/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "cursor",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://docs.grok.com/x-subscription/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "d-id",
+   "category": "ai-video",
+   "has_free_tier": false,
+   "source_url": "https://www.d-id.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "daily",
+   "category": "video",
+   "has_free_tier": true,
+   "source_url": "https://www.daily.co/pricing/video-sdk/",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "datarobot",
+   "category": "ai-data",
+   "has_free_tier": false,
+   "source_url": "https://docs.datarobot.com/11.1/en/get-started/troubleshooting/trial-faq",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "datocms",
+   "category": "cms",
+   "has_free_tier": true,
+   "source_url": "https://www.datocms.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "deepgram",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://deepgram.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "deepl-api-developer",
+   "category": "translation",
+   "has_free_tier": true,
+   "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "deepseek-api",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "deno-deploy",
+   "category": "hosting",
+   "has_free_tier": true,
+   "source_url": "https://deno.com/deploy/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "dify",
+   "category": "ai-agents",
+   "has_free_tier": true,
+   "source_url": "https://dify.ai/pricing/dify-cloud",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "digits",
+   "category": "ai-finance",
+   "has_free_tier": false,
+   "source_url": "https://digits.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "donotpay",
+   "category": "ai-legal",
+   "has_free_tier": false,
+   "source_url": "https://donotpay.com/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "doppler",
+   "category": "secrets",
+   "has_free_tier": true,
+   "source_url": "https://www.doppler.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "dorik",
+   "category": "ai-design",
+   "has_free_tier": false,
+   "source_url": "https://dorik.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "duolingo",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://blog.duolingo.com/duolingo-energy/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "durable",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://durable.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "eden-ai",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://www.edenai.co/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "eliseai",
+   "category": "ai-real-estate",
+   "has_free_tier": false,
+   "source_url": "https://www.eliseai.com/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "emergent",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://emergent.sh/ai-app-builder",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "enhancv",
+   "category": "ai-resume",
+   "has_free_tier": false,
+   "source_url": "https://enhancv.com/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "faceapp",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "featherless-ai",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://featherless.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "fillout",
+   "category": "forms",
+   "has_free_tier": true,
+   "source_url": "https://www.fillout.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "finnhub",
+   "category": "ai-finance",
+   "has_free_tier": true,
+   "source_url": "https://finnhub.io/static/swagger.json",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "fish-audio",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://fish.audio/plan/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "fitbod",
+   "category": "ai-health",
+   "has_free_tier": false,
+   "source_url": "https://fitbod.me/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "flagsmith",
+   "category": "feature-flags",
+   "has_free_tier": true,
+   "source_url": "https://www.flagsmith.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "fliki",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://fliki.ai/pricing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "flo",
+   "category": "ai-health",
+   "has_free_tier": true,
+   "source_url": "https://flo.health/flo-premium",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "fotor",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://www.fotor.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "framer",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://www.framer.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "frase",
+   "category": "ai-marketing",
+   "has_free_tier": false,
+   "source_url": "https://www.frase.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gamma-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gauth",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://www.gauth.com/plus",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gemini-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://support.google.com/gemini/answer/16275805?hl=en",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gemini-notebook",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://support.google.com/gemininotebook/answer/16213268",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "github-copilot-free",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://github.com/features/copilot/plans",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "github-pages",
+   "category": "hosting",
+   "has_free_tier": true,
+   "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gitlab-ci",
+   "category": "ci",
+   "has_free_tier": true,
+   "source_url": "https://about.gitlab.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gmi-cloud",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://www.gmicloud.ai/en/blog/best-gpu-cloud-free-trials-for-llm-inference-in-2026",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gong",
+   "category": "ai-productivity",
+   "has_free_tier": false,
+   "source_url": "https://www.gong.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "google-antigravity",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://antigravity.google/pricing/",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "google-flow",
+   "category": "video",
+   "has_free_tier": true,
+   "source_url": "https://support.google.com/flow/answer/16526234",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "google-gemini-api",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "google-translate",
+   "category": "ai-translation",
+   "has_free_tier": true,
+   "source_url": "https://translate.google.com/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "gptzero",
+   "category": "ai-writing",
+   "has_free_tier": true,
+   "source_url": "https://gptzero.me/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "grammarly-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://www.grammarly.com/plans",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "greptile",
+   "category": "ai-coding",
+   "has_free_tier": false,
+   "source_url": "https://www.greptile.com/pricing",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "grok-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://grok.com/help/account-and-billing/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "groq",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://console.groq.com/docs/rate-limits",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "hailuo-minimax",
+   "category": "video",
+   "has_free_tier": true,
+   "source_url": "https://hailuoai.video/doc/payment-policy.html",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "healthchecks-io",
+   "category": "uptime",
+   "has_free_tier": true,
+   "source_url": "https://healthchecks.io/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "hedra",
+   "category": "video",
+   "has_free_tier": false,
+   "source_url": "https://www.hedra.com/play/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "hex",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://hex.tech/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "heygen",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://www.heygen.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "honeycomb",
+   "category": "observability",
+   "has_free_tier": true,
+   "source_url": "https://www.honeycomb.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "hubspot-crm",
+   "category": "other-dev",
+   "has_free_tier": true,
+   "source_url": "https://www.hubspot.com/products/crm",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "hyperbolic",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://www.hyperbolic.ai/docs/faq/account-billing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "hypotenuse-ai",
+   "category": "ai-ecommerce",
+   "has_free_tier": false,
+   "source_url": "https://hypotenuse.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "iflytek-spark-api",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://www.xfyun.cn/doc/spark/Web.html",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "ifttt-ai",
+   "category": "ai-agents",
+   "has_free_tier": true,
+   "source_url": "https://ifttt.ai/plans",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "infomaniak-ai-services",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://www.infomaniak.com/en/hosting/ai-services/prices",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "instantly",
+   "category": "ai-marketing",
+   "has_free_tier": false,
+   "source_url": "https://instantly.ai/blog/instantly-vs-apollo-vs-smartlead-comparison/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "jetbrains-ai-assistant",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "julius-ai",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://julius.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "junia-ai",
+   "category": "ai-writing",
+   "has_free_tier": true,
+   "source_url": "https://www.junia.ai/compare/junia-vs-frase",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "kagi-search",
+   "category": "search-api",
+   "has_free_tier": false,
+   "source_url": "https://kagi.com/pricing?plan=individual&period=annual",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "kaiber",
+   "category": "video",
+   "has_free_tier": false,
+   "source_url": "https://helpcenter.kaiber.ai/articles/6291249-kaiber-plans-what-you-need-to-know",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "khroma",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://www.khroma.co",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "kickresume",
+   "category": "ai-resume",
+   "has_free_tier": true,
+   "source_url": "https://www.kickresume.com/en/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "kinde",
+   "category": "auth",
+   "has_free_tier": true,
+   "source_url": "https://www.kinde.com/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "kiro",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://kiro.dev/pricing/",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "kittl",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://www.kittl.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "koyeb",
+   "category": "hosting",
+   "has_free_tier": false,
+   "source_url": "https://www.koyeb.com/docs/faqs/pricing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "krisp",
+   "category": "ai-audio",
+   "has_free_tier": false,
+   "source_url": "https://krisp.ai/pricing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "lalal-ai",
+   "category": "ai-audio",
+   "has_free_tier": true,
+   "source_url": "https://www.lalal.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "lambda",
+   "category": "ai-infra",
+   "has_free_tier": false,
+   "source_url": "https://lambda.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "landr",
+   "category": "ai-audio",
+   "has_free_tier": false,
+   "source_url": "https://landr.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "later",
+   "category": "ai-marketing",
+   "has_free_tier": true,
+   "source_url": "https://later.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "leonardo-ai",
+   "category": "image",
+   "has_free_tier": true,
+   "source_url": "https://leonardo.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "letsenhance",
+   "category": "ai-image-editing",
+   "has_free_tier": false,
+   "source_url": "https://letsenhance.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "levity",
+   "category": "ai-data",
+   "has_free_tier": false,
+   "source_url": "https://levity.ai/en/faq",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "lindy",
+   "category": "ai-agents",
+   "has_free_tier": false,
+   "source_url": "https://www.lindy.ai/pricing",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "linkup",
+   "category": "search-api",
+   "has_free_tier": true,
+   "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "llamaparse",
+   "category": "ocr",
+   "has_free_tier": true,
+   "source_url": "https://www.llamaindex.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "lofty",
+   "category": "ai-real-estate",
+   "has_free_tier": true,
+   "source_url": "https://www.lofty.com/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "logto-cloud",
+   "category": "auth",
+   "has_free_tier": true,
+   "source_url": "https://logto.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "loudly",
+   "category": "music-audio",
+   "has_free_tier": true,
+   "source_url": "https://loudly.com/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "lumen5",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://lumen5.com/pricing/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "magnific",
+   "category": "image",
+   "has_free_tier": true,
+   "source_url": "https://www.magnific.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mailchimp",
+   "category": "email",
+   "has_free_tier": true,
+   "source_url": "https://mailchimp.com/pricing/marketing/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mailgun",
+   "category": "email",
+   "has_free_tier": true,
+   "source_url": "https://www.mailgun.com/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "manus",
+   "category": "ai-agents",
+   "has_free_tier": true,
+   "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "maptiler",
+   "category": "maps",
+   "has_free_tier": true,
+   "source_url": "https://www.maptiler.com/cloud/pricing/",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "marketmuse",
+   "category": "ai-marketing",
+   "has_free_tier": true,
+   "source_url": "https://marketmuse.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mem",
+   "category": "ai-productivity",
+   "has_free_tier": false,
+   "source_url": "https://get.mem.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "meta-ai-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://ai.meta.com/meta-ai/assistant/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "microsoft-translator",
+   "category": "ai-translation",
+   "has_free_tier": true,
+   "source_url": "https://www.microsoft.com/en-us/translator",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mindee",
+   "category": "ocr",
+   "has_free_tier": false,
+   "source_url": "https://www.mindee.com/lps/document-ai",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mindstudio",
+   "category": "ai-agents",
+   "has_free_tier": true,
+   "source_url": "https://mindstudio.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mistral-la-plateforme",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mixedbread",
+   "category": "embeddings",
+   "has_free_tier": true,
+   "source_url": "https://www.mixedbread.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mixo",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://www.mixo.io/help/how-to-create-a-website-for-free-with-mixo/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "mixpanel",
+   "category": "analytics",
+   "has_free_tier": true,
+   "source_url": "https://mixpanel.com/m/free-plan/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "modal",
+   "category": "hosting",
+   "has_free_tier": true,
+   "source_url": "https://modal.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "moises",
+   "category": "ai-audio",
+   "has_free_tier": true,
+   "source_url": "https://moises.ai/features/ai-audio-transcription/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "monday-ai",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://monday.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "monkeylearn",
+   "category": "ai-data",
+   "has_free_tier": true,
+   "source_url": "https://monkeylearn.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "moonshot-kimi-api",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://platform.kimi.ai/docs/pricing/limits",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "myfitnesspal",
+   "category": "ai-health",
+   "has_free_tier": true,
+   "source_url": "https://www.myfitnesspal.com/premium",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "n8n-ai",
+   "category": "ai-agents",
+   "has_free_tier": true,
+   "source_url": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "nebius-ai-studio",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://nebius.com/builders-terms-and-conditions",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "neuronwriter",
+   "category": "ai-marketing",
+   "has_free_tier": false,
+   "source_url": "https://neuronwriter.com/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "new-relic",
+   "category": "observability",
+   "has_free_tier": true,
+   "source_url": "https://newrelic.com/pricing/free-tier",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "newsapi-org",
+   "category": "ai-data",
+   "has_free_tier": true,
+   "source_url": "https://newsapi.org/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "ngrok",
+   "category": "other-dev",
+   "has_free_tier": true,
+   "source_url": "https://ngrok.com/docs/pricing-limits",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "nightcafe",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://creator.nightcafe.studio/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "nomi-ai",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://nomi.ai",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "notion-ai-app",
+   "category": "ai-app",
+   "has_free_tier": false,
+   "source_url": "https://www.notion.com/en-gb/help/complimentary-ai-responses",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "novita-ai",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "novoresume",
+   "category": "ai-resume",
+   "has_free_tier": true,
+   "source_url": "https://novoresume.com/page/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "numerade",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://www.numerade.com",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "nvidia-nim",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://build.nvidia.com/ibm",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "ollama-cloud",
+   "category": "ai-infra",
+   "has_free_tier": false,
+   "source_url": "https://ollama.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "openart",
+   "category": "image",
+   "has_free_tier": false,
+   "source_url": "https://openart.ai/suite/pricing?interval=month",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "opencage",
+   "category": "maps",
+   "has_free_tier": false,
+   "source_url": "https://opencagedata.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "opencode",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://opencode.ai/docs/console/models",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "openhands",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://docs.openhands.dev/openhands/usage/llms/openhands-llms",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "openrouteservice",
+   "category": "maps",
+   "has_free_tier": true,
+   "source_url": "https://account.heigit.org/info/plans",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "opus-clip",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://www.opus.pro/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "otter-ai",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://otter.ai/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "paddle",
+   "category": "payments",
+   "has_free_tier": false,
+   "source_url": "https://www.paddle.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "pebblely",
+   "category": "ai-image-editing",
+   "has_free_tier": false,
+   "source_url": "https://www.pebblely.com/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "penpot-cloud",
+   "category": "design",
+   "has_free_tier": true,
+   "source_url": "https://penpot.app/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "perplexity-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "picsart",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://picsart.com/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "pinecone",
+   "category": "database",
+   "has_free_tier": true,
+   "source_url": "https://www.pinecone.io/pricing/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "pitch",
+   "category": "ai-presentations",
+   "has_free_tier": true,
+   "source_url": "https://pitch.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "pixai",
+   "category": "image",
+   "has_free_tier": true,
+   "source_url": "https://docs.pixai.art/docs/pricing/membership",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "pixelcut",
+   "category": "ai-image-editing",
+   "has_free_tier": true,
+   "source_url": "https://www.pixelcut.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "pixverse",
+   "category": "video",
+   "has_free_tier": true,
+   "source_url": "https://pixverse.ai/en/ai-info-page",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "playht",
+   "category": "ai-audio",
+   "has_free_tier": false,
+   "source_url": "https://play.ht/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "plus-ai",
+   "category": "ai-presentations",
+   "has_free_tier": false,
+   "source_url": "https://plusai.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "poe-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://poe.com/subscription_plans",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "poolside",
+   "category": "ai-coding",
+   "has_free_tier": false,
+   "source_url": "https://poolside.ai/blog/introducing-laguna-xs-2-1",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "portkey",
+   "category": "other-dev",
+   "has_free_tier": true,
+   "source_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "presentations-ai",
+   "category": "ai-presentations",
+   "has_free_tier": true,
+   "source_url": "https://presentations.ai",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "prezi",
+   "category": "ai-presentations",
+   "has_free_tier": true,
+   "source_url": "https://prezi.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "prismic",
+   "category": "cms",
+   "has_free_tier": true,
+   "source_url": "https://prismic.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "prowritingaid",
+   "category": "ai-writing",
+   "has_free_tier": true,
+   "source_url": "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "publer",
+   "category": "ai-marketing",
+   "has_free_tier": true,
+   "source_url": "https://publer.com/plans",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "pusher",
+   "category": "chat",
+   "has_free_tier": true,
+   "source_url": "https://pusher.com/channels/use-cases/chat/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "qdrant-cloud",
+   "category": "database",
+   "has_free_tier": true,
+   "source_url": "https://qdrant.tech/pricing/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "quickbooks-online",
+   "category": "ai-finance",
+   "has_free_tier": true,
+   "source_url": "https://quickbooks.intuit.com/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "quillbot-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://quillbot.com/blog/writing/quillbot-vs-grammarly/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "railway",
+   "category": "hosting",
+   "has_free_tier": true,
+   "source_url": "https://docs.railway.com/pricing/free-plan",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "rask-ai",
+   "category": "ai-video",
+   "has_free_tier": false,
+   "source_url": "https://www.rask.ai/pricing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "read-ai",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://www.read.ai/plans-pricing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "realtor-com",
+   "category": "ai-real-estate",
+   "has_free_tier": true,
+   "source_url": "https://www.realtor.com/pro",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "recall",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://www.recall.it/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "redis-cloud",
+   "category": "database",
+   "has_free_tier": true,
+   "source_url": "https://redis.io/docs/latest/operate/rc/subscriptions/view-essentials-subscription/essentials-plan-details/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "reface",
+   "category": "ai-image-editing",
+   "has_free_tier": false,
+   "source_url": "https://reface.ai/unboring/pricing",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "reka",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://docs.reka.ai/vision/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "relay-app",
+   "category": "ai-agents",
+   "has_free_tier": false,
+   "source_url": "https://relay.app",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "relevance-ai",
+   "category": "ai-agents",
+   "has_free_tier": false,
+   "source_url": "https://relevanceai.com/docs/get-started/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "remnote",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://www.remnote.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "render",
+   "category": "hosting",
+   "has_free_tier": true,
+   "source_url": "https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "replicate",
+   "category": "image",
+   "has_free_tier": false,
+   "source_url": "https://replicate.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "replika",
+   "category": "ai-app",
+   "has_free_tier": false,
+   "source_url": "https://replika.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "requesty",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://www.requesty.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "resend",
+   "category": "email",
+   "has_free_tier": true,
+   "source_url": "https://resend.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "resume-worded",
+   "category": "ai-resume",
+   "has_free_tier": true,
+   "source_url": "https://resumeworded.com/get-pro",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "rev-ai",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://www.rev.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "rime",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://www.rime.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "rollbar",
+   "category": "error-tracking",
+   "has_free_tier": true,
+   "source_url": "https://www.rollbar.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "rows",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://rows.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "runpod",
+   "category": "ai-infra",
+   "has_free_tier": false,
+   "source_url": "https://docs.runpod.io/accounts-billing/billing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "runware",
+   "category": "image",
+   "has_free_tier": true,
+   "source_url": "https://runware.ai/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "runway",
+   "category": "video",
+   "has_free_tier": true,
+   "source_url": "https://runway.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "sambanova-cloud",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits.md",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "scispace",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://scispace.com/llms.txt",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "scite",
+   "category": "ai-education",
+   "has_free_tier": false,
+   "source_url": "https://docs.scite.ai/pricing-and-plans",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "scrapingbee",
+   "category": "scraping",
+   "has_free_tier": false,
+   "source_url": "https://www.scrapingbee.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "segmind",
+   "category": "image",
+   "has_free_tier": false,
+   "source_url": "https://www.segmind.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "semantic-scholar",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://www.semanticscholar.org/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "sembly-ai",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://www.sembly.ai/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "semrush",
+   "category": "ai-marketing",
+   "has_free_tier": true,
+   "source_url": "https://www.semrush.com/prices",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "sentry",
+   "category": "monitoring",
+   "has_free_tier": true,
+   "source_url": "https://sentry.io/pricing/",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "serpapi",
+   "category": "search-api",
+   "has_free_tier": true,
+   "source_url": "https://serpapi.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "serper",
+   "category": "search-api",
+   "has_free_tier": true,
+   "source_url": "https://serper.dev",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "shopify-sidekick",
+   "category": "ai-ecommerce",
+   "has_free_tier": true,
+   "source_url": "https://www.shopify.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "sitegpt",
+   "category": "ai-support",
+   "has_free_tier": false,
+   "source_url": "https://sitegpt.ai/pricing",
+   "verified_at": "2026-12-23",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "snyk",
+   "category": "security",
+   "has_free_tier": true,
+   "source_url": "https://snyk.io/plans/",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "soniox",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://soniox.com/soniox-app/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "sourcegraph-cody",
+   "category": "ai-coding",
+   "has_free_tier": false,
+   "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "spellbook",
+   "category": "ai-legal",
+   "has_free_tier": false,
+   "source_url": "https://www.spellbook.legal/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "sprout-social",
+   "category": "ai-marketing",
+   "has_free_tier": false,
+   "source_url": "https://sproutsocial.com/insights/which-sprout-social-plan-is-right-for-you/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "starryai",
+   "category": "image",
+   "has_free_tier": true,
+   "source_url": "https://starryai.com/en/stable-diffusion",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "steve-ai",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://app.steve.ai/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "storydoc",
+   "category": "ai-presentations",
+   "has_free_tier": false,
+   "source_url": "https://www.storydoc.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "studyfetch",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://studyfetch.com",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "stytch",
+   "category": "auth",
+   "has_free_tier": true,
+   "source_url": "https://stytch.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "submagic",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://www.submagic.co/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "suno",
+   "category": "music-audio",
+   "has_free_tier": true,
+   "source_url": "https://suno.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "supabase",
+   "category": "database",
+   "has_free_tier": true,
+   "source_url": "https://supabase.com/llms-full.txt",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "symbolab",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://www.symbolab.com/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "tactiq",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://tactiq.io/buy",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "tailor-brands",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://www.tailorbrands.com/products/logo-maker",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "teal",
+   "category": "ai-resume",
+   "has_free_tier": true,
+   "source_url": "https://www.tealhq.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "tensor-art",
+   "category": "image",
+   "has_free_tier": true,
+   "source_url": "https://tensor.art/purchase/vip",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "tigris",
+   "category": "storage",
+   "has_free_tier": true,
+   "source_url": "https://www.tigrisdata.com/pricing/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "tldv",
+   "category": "ai-productivity",
+   "has_free_tier": true,
+   "source_url": "https://tldv.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "together-ai",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://docs.together.ai/docs/administration/billing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "trigger-dev",
+   "category": "queues",
+   "has_free_tier": true,
+   "source_url": "https://trigger.dev/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "turboscribe",
+   "category": "speech",
+   "has_free_tier": true,
+   "source_url": "https://turboscribe.ai/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "twilio",
+   "category": "sms",
+   "has_free_tier": false,
+   "source_url": "https://www.twilio.com/docs/usage/trials",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "v0-by-vercel",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://v0.app/docs/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "valyu",
+   "category": "search-api",
+   "has_free_tier": true,
+   "source_url": "https://docs.valyu.ai/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "vast-ai",
+   "category": "ai-infra",
+   "has_free_tier": false,
+   "source_url": "https://vast.ai/launch-your-gpu",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "veed",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://www.veed.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "venngage",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://venngage.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "vercel",
+   "category": "hosting",
+   "has_free_tier": true,
+   "source_url": "https://vercel.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "visily",
+   "category": "ai-design",
+   "has_free_tier": false,
+   "source_url": "https://www.visily.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "vista-social",
+   "category": "ai-marketing",
+   "has_free_tier": false,
+   "source_url": "https://vistasocial.com/llms.txt",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "vistacreate",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://create.vista.com/plans/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "voicemod",
+   "category": "ai-audio",
+   "has_free_tier": true,
+   "source_url": "https://voicemod.net",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "volcengine-ark-doubao",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://www.volcengine.com/docs/82379/1544106",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "weaviate-cloud",
+   "category": "embeddings",
+   "has_free_tier": true,
+   "source_url": "https://weaviate.io/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "webflow",
+   "category": "ai-design",
+   "has_free_tier": true,
+   "source_url": "https://webflow.com/pricing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "wellsaid-labs",
+   "category": "speech",
+   "has_free_tier": false,
+   "source_url": "https://wellsaid.io/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "windsurf",
+   "category": "ai-coding",
+   "has_free_tier": true,
+   "source_url": "https://devin.ai/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "wisecut",
+   "category": "ai-video",
+   "has_free_tier": true,
+   "source_url": "https://www.wisecut.ai/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "wolfram-alpha",
+   "category": "ai-education",
+   "has_free_tier": true,
+   "source_url": "https://www.wolframalpha.com/pro/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "wordtune",
+   "category": "ai-writing",
+   "has_free_tier": true,
+   "source_url": "https://www.wordtune.com/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "writer",
+   "category": "ai-writing",
+   "has_free_tier": false,
+   "source_url": "https://writer.com/plans/",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "writesonic",
+   "category": "ai-writing",
+   "has_free_tier": false,
+   "source_url": "https://writesonic.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "xai-grok-api",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://docs.grok.com/developers/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "zapier",
+   "category": "workflow-automation",
+   "has_free_tier": true,
+   "source_url": "https://zapier.com/pricing",
+   "verified_at": "2026-12-18",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "zendesk-ai",
+   "category": "ai-support",
+   "has_free_tier": false,
+   "source_url": "https://www.zendesk.com/pricing",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "zenrows",
+   "category": "scraping",
+   "has_free_tier": true,
+   "source_url": "https://www.zenrows.com/pricing",
+   "verified_at": "2026-12-27",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "zhipu-glm-zai",
+   "category": "llm-api",
+   "has_free_tier": true,
+   "source_url": "https://docs.z.ai/guides/overview/pricing",
+   "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "zilliz-cloud",
+   "category": "embeddings",
+   "has_free_tier": true,
+   "source_url": "https://zilliz.com/pricing",
+   "verified_at": "2026-12-24",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  }
+ ],
+ "audit_count": 304,
+ "sku_intel": {
+  "services": 628,
+  "with_price": 486,
+  "models": {
+   "pay-as-you-go": 74,
+   "unknown": 96,
+   "other": 56,
+   "subscription": 402
+  }
+ },
+ "candidates_reverify": [
+  {
+   "id": "ahrefs",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "aiven",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "amplitude",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "brilliant",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "facetune",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "featherless-ai",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "gitlab-ci",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "gitlab-duo",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "greptile",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "intercom-fin",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "leonardo-ai",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "openrouter-free",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "piktochart",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "playground-ai",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "render",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "sonarqube-cloud",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "supabase",
+   "class": "high",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "google-flow",
+   "class": "medium",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "replit",
+   "class": "medium",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "erase-bg",
+   "class": "medium",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "perplexity-app",
+   "class": "medium",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "recall",
+   "class": "medium",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "ubersuggest",
+   "class": "medium",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "cerebras",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "posthog",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "clerk",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "deepl-api-developer",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "zhipu-glm-zai",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "amazon-q-developer",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "baseten",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "chatgpt-app",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "gemini-app",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "textcortex",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "pictory",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "fliki",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "beatoven",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "krisp",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "webflow",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "wix-ai",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "fathom",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "julius-ai",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "researchrabbit",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "pilot",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "ltx-studio",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "tavus",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "rask-ai",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "meetgeek",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "grain",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "koyeb",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "mindee",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "coingecko-api",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  },
+  {
+   "id": "topaz-photo",
+   "class": "published_mismatch",
+   "status": "re-verify-before-publish",
+   "autopublish": false
+  }
+ ],
+ "healthchecks": [
+  {
+   "name": "site",
+   "url": "https://freequota.pages.dev/",
+   "expect": 200
+  },
+  {
+   "name": "api",
+   "url": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/health",
+   "expect": 200
+  },
+  {
+   "name": "api-v1",
+   "url": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1",
+   "expect": 200
+  },
+  {
+   "name": "feed",
+   "url": "https://freequota.pages.dev/feed.json",
+   "expect": 200
+  },
+  {
+   "name": "sitemap",
+   "url": "https://freequota.pages.dev/sitemap.xml",
+   "expect": 200
+  }
+ ],
+ "evidence_fallback_example": [
+  {
+   "level": 1,
+   "kind": "official",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  {
+   "level": 2,
+   "kind": "benchmark-source",
+   "url": "https://www.benchleader.com/benchmarks/aa_intelligence_index_v5"
+  },
+  {
+   "level": 3,
+   "kind": "regions-source",
+   "url": "https://ai.google.dev/gemini-api/docs/available-regions/"
+  },
+  {
+   "level": 4,
+   "kind": "archive-save-page-now",
+   "url": null,
+   "note": "only for accepted changes; never invent evidence"
+  },
+  {
+   "level": 5,
+   "kind": "unknown",
+   "url": null,
+   "note": "mark unknown, queue re-verification"
+  }
+ ],
+ "do_queues": {
+  "durable_objects": "not configured in wrangler.toml; D1+cron cover current needs",
+  "queues": "not configured; outbox tables + dispatch cron cover email/webhook",
+  "verdict": "do not add DO/Queues until a job needs ordering/stateful coordination"
+ },
+ "federated_ci": {
+  "shards": [
+   "validate",
+   "worker-tests",
+   "app-tests",
+   "seo-tests",
+   "ia4b-tests"
+  ],
+  "rule": "each shard independent; publish gate requires all green"
+ }
+}

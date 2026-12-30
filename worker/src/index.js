@@ -8,6 +8,7 @@ import { handleApi, handleMcp } from "./agent-api.js";
 import { validateFollow, isAlertableChange, changeKey, alertPayload, alertEmail } from "./follow.js";
 import { SERVICES, CHANGES } from "./dataset.js";
 import { handleNewsletter, queueWeeklyIssue } from "./newsletter.js";
+import { handleNotify, queueNotifyAlerts } from "./notify.js";
 import { handleClaim } from "./claim.js";
 import { handleAccount } from "./account.js";
 import { handleTrust, badgeReviewState } from "./trust.js";
@@ -161,6 +162,10 @@ export async function poll(env) {
   // 5-minute tick safe; queues at most one issue per subscriber/week,
   // and none in a week with zero verified changes.
   await queueWeeklyIssue(env).catch(e => console.error("newsletter", e.message));
+  // Notify-me (quarantine/card-unknown/service-change): dedupe keys and
+  // advancing baselines make every tick safe; alerts only queue here,
+  // Himalaya dispatch sends them from the outbox.
+  await queueNotifyAlerts(env).catch(e => console.error("notify", e.message));
   await ensureAnalytics(env).catch(() => {});
   // Search text is retained 180 days max; coarse counters are kept.
   await env.DB.prepare(`DELETE FROM analytics_counters WHERE type IN ('search','search_zero')
@@ -997,6 +1002,8 @@ export default {
       if (url.pathname === "/api/follow/outbox" && ["GET", "POST"].includes(req.method)) return followOutbox(req, env);
       const nl = await handleNewsletter(req, env);
       if (nl) return nl;
+      const notify = await handleNotify(req, env);
+      if (notify) return notify;
       const cl = await handleClaim(req, env);
       if (cl) return cl;
       const acc = await handleAccount(req, env);
@@ -1013,7 +1020,7 @@ export default {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
       }
-      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg", "/api/account/request", "/api/account/session", "/api/account/me", "/api/account/favorites", "/api/account/public-stack", "/api/account/stack/<slug>", "/api/account/stack/<slug>/card.svg", "/api/provider-seal/<service-id>.svg", "/api/provider-seal/<service-id>/verify.json", "/badge/<service-id>/verify.json", "/api/report/options", "/api/report", "/api/report/queue", "/api/report/review", "/api/community/weekly", "/api/community/weekly/badge.svg", "/api/community/deals", "/api/community/founding", "/api/community/signal", "/api/service-claim/panel"] });
+      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/notify/subscribe", "/api/notify/confirm", "/api/notify/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg", "/api/account/request", "/api/account/session", "/api/account/me", "/api/account/favorites", "/api/account/public-stack", "/api/account/stack/<slug>", "/api/account/stack/<slug>/card.svg", "/api/provider-seal/<service-id>.svg", "/api/provider-seal/<service-id>/verify.json", "/badge/<service-id>/verify.json", "/api/report/options", "/api/report", "/api/report/queue", "/api/report/review", "/api/community/weekly", "/api/community/weekly/badge.svg", "/api/community/deals", "/api/community/founding", "/api/community/signal", "/api/service-claim/panel"] });
     } catch (e) { return json({ error: e.message }, 500); }
   }
 };
