@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def load(p, d=None):
     p = ROOT / p
     return json.loads(p.read_text()) if p.exists() else d
+def yn(v):
+    return "Yes" if v is True else "No" if v is False else "Unknown"
 def esc(x): return html.escape(str(x if x is not None else "not stated"))
 def expiry_kind(s):
     e = (s.get("expires") or "").lower()
@@ -124,10 +126,10 @@ def build():
         t = p.read_text()
         blocks = ("<!--ia3a--><section aria-label='Six blocks'><h2>At a glance</h2><ol>"
           f"<li><strong>Quota:</strong> {esc(s.get('free_tier'))}</li>"
-          f"<li><strong>Access:</strong> {esc(s.get('access_type'))}; card: {esc(s.get('card_required'))}</li>"
+          f"<li><strong>Access:</strong> {esc(s.get('access_type'))}; card required: {yn(s.get('card_required'))}</li>"
           f"<li><strong>Expiry:</strong> {esc(expiry_kind(s))} ({esc(s.get('expires'))})</li>"
           f"<li><strong>Quality:</strong> {esc(s.get('quality_tier'))}; free model benchmarked: {esc(s.get('is_free_model_benchmarked'))}</li>"
-          f"<li><strong>Trade-offs:</strong> trains on free data: {esc(s.get('trains_on_data_free'))}; ads: {esc(s.get('ads_free_tier'))}</li>"
+          f"<li><strong>Trade-offs:</strong> trains on your data: {yn(s.get('trains_on_data_free'))}; ads on free tier: {yn(s.get('ads_free_tier'))}</li>"
           f"<li><strong>Evidence:</strong> verified {esc(s.get('verified_at'))} · knowledge {esc(knowledge(s))} · "
           f"complexity {esc(complexity(s)['level'])} · <a href='{esc(s.get('source_url'))}'>official source</a></li>"
           "</ol></section><!--/ia3a-->")

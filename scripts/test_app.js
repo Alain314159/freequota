@@ -192,6 +192,7 @@ check("styles.css: AA contrast vars, table scroll, sticky compare labels, target
 });
 
 check("org: category map counts, decision filters, sort, active chips", () => {
+  search(""); app.state.country = "";
   const cats = app.categoryCounts();
   assert.strictEqual(cats.reduce((a,c)=>a+c[1],0), data.length);
   assert.ok(cats.length >= 50);
@@ -216,6 +217,21 @@ check("org: compact card details collapsed, lite dataset smaller", () => {
   const idx = fs.readFileSync(path.join(root,"site","index.html"),"utf8");
   for (const id of ["catmap","active-filters","sortfilter","commercial","notrain","noads","nowatermark"])
     assert.ok(idx.includes(`id="${id}"`), id);
+});
+
+check("live-fix: filtered category counts + stale listings corrected", () => {
+  Object.assign(app.state,{q:"",cat:"all",commercial:false,sort:"relevance",nocard:true,noexpire:true,notrain:false,noads:false,nowatermark:false,free:"all",access:"all",country:""});
+  const cats = Object.fromEntries(app.categoryCounts());
+  const llm = search("", {nocard:true,noexpire:true,cat:"llm-api"}).list.length;
+  assert.strictEqual(cats["llm-api"], llm);
+  assert.ok(llm < data.filter(s=>s.category==="llm-api").length);
+  const inc = data.find(s=>s.id==="inception-labs-mercury");
+  assert.strictEqual(inc.has_free_tier, false);
+  assert.strictEqual(data.find(s=>s.id==="venice-ai").category, "ai-app");
+  assert.strictEqual(data.find(s=>s.id==="ai21").has_free_tier, false);
+  assert.ok(!/15/.test(data.find(s=>s.id==="bing-image-creator").best_for));
+  const idx = fs.readFileSync(path.join(root,"site","index.html"),"utf8");
+  assert.ok(idx.indexOf('id="results-title"') < idx.indexOf('id="changes"'), "results before recent changes");
 });
 
 console.log(`\n${passed} checks passed (${data.length} services)`);

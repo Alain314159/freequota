@@ -6,10 +6,22 @@
 export const WORKER = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev";
 export const LS_STACK = "freequota.stack.v1", LS_SESSION = "freequota.session.v1";
 
+const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|expires? (on|after)|winding down|ended \d{4}/i;
+export function isSustainableFree(s) {
+  // A $0/month stack needs a recurring free tier: trials, one-time
+  // credits and dated expiries are excluded, never relabelled.
+  if (!s.has_free_tier) return false;
+  const exp = String(s.expires || "");
+  if (/\d{4}-\d{2}-\d{2}/.test(exp) && !/never/i.test(exp)) return false;
+  return !TRIAL_RE.test(exp) && !TRIAL_RE.test(String(s.free_tier || ""));
+}
+export const categoryLabel = c => String(c).replace(/-/g, " ")
+  .replace(/\bllm\b/i, "LLM").replace(/\bapi\b/i, "API")
+  .replace(/^./, ch => ch.toUpperCase());
 export function stack0(services, categories, { noCardOnly = false } = {}) {
   const picks = [], missing = [];
   for (const cat of categories) {
-    const pool = services.filter(s => s.category === cat && s.has_free_tier &&
+    const pool = services.filter(s => s.category === cat && isSustainableFree(s) &&
       (!noCardOnly || s.card_required === false))
       .sort((a, b) =>
         (a.card_required === false ? 0 : a.card_required === null ? 1 : 2) -
@@ -253,7 +265,7 @@ async function init(root) {
     if (kind === "stack0") {
       const cats = [...new Set(services.filter(s => s.has_free_tier).map(s => s.category))].sort();
       form.querySelector("[data-cats]").innerHTML = cats.map(c =>
-        `<label style="display:inline-block;margin:2px 10px 2px 0"><input type="checkbox" name="cat" value="${esc(c)}"> ${esc(c)}</label>`).join("");
+        `<label style="display:inline-block;margin:2px 10px 2px 0"><input type="checkbox" name="cat" value="${esc(c)}"> ${esc(categoryLabel(c))}</label>`).join("");
     } else {
       const uses = [...new Set(services.flatMap(s => s.use_cases || []))].sort();
       form.querySelector("[data-uses]").innerHTML = uses.map(u => `<option>${esc(u)}</option>`).join("");
@@ -267,8 +279,8 @@ async function init(root) {
         const r = stack0(services, cats, { noCardOnly: fd.get("nocard") === "on" });
         out.innerHTML = `<h2>${t("Your $0/month stack", "Tu stack de 0 USD/mes")}</h2><ul>` +
           r.picks.map(p => row(p.service)).join("") + "</ul>" +
-          (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(esc).join(", ")}</p>` : "") +
-          `<p><small>${t("$0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
+          (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c))).join(", ")}</p>` : "") +
+          `<p><small>${t("Recurring free tiers only — trials and one-time credits are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
         const r = quiz(services, { useCase: fd.get("use"), noCardOnly: fd.get("nocard") === "on",
           accessType: fd.get("access"), noTrain: fd.get("notrain") === "on" });

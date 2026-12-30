@@ -2,10 +2,10 @@
  "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
  "metrics": {
   "services": 628,
-  "free": 462,
+  "free": 460,
   "card_unknown": 194,
   "categories": 59,
-  "accepted_changes": 111,
+  "accepted_changes": 114,
   "corrections": 12
  },
  "access_modes": {
@@ -16,10 +16,9 @@
  "expirations_separate": {
   "never-expires": 289,
   "not-stated": 76,
-  "no-free-tier": 166,
+  "no-free-tier": 168,
   "recurring-reset": 48,
-  "other-stated": 46,
-  "dated-expiry": 1,
+  "other-stated": 45,
   "trial": 2
  },
  "knowledge_state": {
@@ -33,19 +32,19 @@
  "dependencies_top": [
   [
    "llm-api -> chat",
-   52
+   51
   ],
   [
    "llm-api -> write",
-   52
+   51
   ],
   [
    "llm-api -> code",
-   52
+   51
   ],
   [
    "llm-api -> research",
-   52
+   51
   ],
   [
    "ai-coding -> code",
@@ -84,6 +83,10 @@
    22
   ],
   [
+   "ai-app -> chat",
+   21
+  ],
+  [
    "ai-agents -> agents",
    21
   ],
@@ -92,7 +95,7 @@
    21
   ],
   [
-   "ai-app -> chat",
+   "ai-app -> write",
    20
   ],
   [
@@ -100,16 +103,12 @@
    19
   ],
   [
-   "ai-app -> write",
-   19
+   "ai-app -> research",
+   18
   ],
   [
    "ai-writing -> write",
    18
-  ],
-  [
-   "ai-app -> research",
-   17
   ],
   [
    "ai-audio -> voice",
@@ -153,8 +152,8 @@
   ]
  ],
  "impact_of_changes": {
-  "price": 40,
-  "other": 40,
+  "price": 41,
+  "other": 42,
   "quota": 9,
   "closure": 11,
   "card": 11
@@ -172,8 +171,8 @@
    "reason": ">=5 services"
   },
   "ai-app": {
-   "services": 26,
-   "free": 22,
+   "services": 27,
+   "free": 23,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -388,8 +387,8 @@
    "reason": ">=5 services"
   },
   "llm-api": {
-   "services": 52,
-   "free": 24,
+   "services": 51,
+   "free": 21,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -524,7 +523,7 @@
   {
    "slug": "llm-api-no-card",
    "intent": "Free LLM APIs without a card",
-   "verified_matches": 16,
+   "verified_matches": 15,
    "url": "/search/llm-api-no-card/",
    "unknown_never_counted_as_match": true
   },
@@ -1329,8 +1328,8 @@
   {
    "entity_id": "venice-ai",
    "offer_hash": "e79792a8d09cc7d9",
-   "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "chutes",
@@ -1352,9 +1351,9 @@
   },
   {
    "entity_id": "ai21",
-   "offer_hash": "9866df49bcf797ed",
+   "offer_hash": "95056627158f6fa9",
    "verified_at": "2026-12-29",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "reka",
@@ -1364,9 +1363,9 @@
   },
   {
    "entity_id": "inception-labs-mercury",
-   "offer_hash": "3c67539536e3faba",
-   "verified_at": "2026-12-19",
-   "accepted_changes": 1
+   "offer_hash": "0a6e58ca8260f6ef",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 2
   },
   {
    "entity_id": "fal-ai",
@@ -4430,12 +4429,12 @@
  },
  "signed_manifest": {
   "files": {
-   "data/services.json": "6feaa35874eb644c7638c9dd1aad46093d00beca296951a2b6b336efff8a869f",
-   "data/changes.json": "89a50db8edee072760de6660a2da55ab71a8e7584c1a1e5acae7041cb59a96fa"
+   "data/services.json": "616a8a9cdc2ffbb40127d9c2d204a0a38586074b41256ad3cf1deb0a147746ce",
+   "data/changes.json": "2c054be8a5f2dd794b691aa8cdd7703c2132133a04c765d1c7742f659884c0e9"
   },
   "algorithm": "sha256",
   "signer": "zorvanx",
-  "manifest_hash": "7df2b3893dddd5b9ff5f0893df7b95acb7c55f0da2f3d10b56533abff1d2858c"
+  "manifest_hash": "ff5bf090e40b0eaf446db43ca49607cd99291d44f461632e0b2fd7cc480db925"
  },
  "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
 }

@@ -70,3 +70,11 @@ test("stack0 + quiz use verified fields only, unknown never guessed", () => {
   assert.deepEqual(mergeFavorites(["a"], ["b", "a"]), ["b", "a"]);
   assert.match(stackCardSvg({ title: "<x>", services: [], updated_at: "2026-12-29" }), /&lt;x&gt;/);
 });
+
+test("stack0 excludes trials/one-time credits (sustainable $0 only)", async () => {
+  const { isSustainableFree, categoryLabel } = await import("../../site/retention.js");
+  assert.equal(isSustainableFree({ has_free_tier: true, free_tier: "$10 free trial credit, valid 3 months", expires: "$10 credit, three months" }), false);
+  assert.equal(isSustainableFree({ has_free_tier: true, free_tier: "100 req/day", expires: "daily reset" }), true);
+  assert.equal(isSustainableFree({ has_free_tier: true, free_tier: "free tokens", expires: "ended 2026-12-28" }), false);
+  assert.equal(categoryLabel("llm-api"), "LLM API");
+});

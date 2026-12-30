@@ -230,3 +230,17 @@ header{padding-bottom:8px}
 
 .service-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.service-tabs a{padding:8px 14px;border:1px solid var(--g300);border-radius:999px;color:var(--g900);text-decoration:none;background:var(--card);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 .summary-list{display:block}.summary-line{padding:8px 0;border-bottom:1px solid var(--border,#ddd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Live-review fixes 2026-12-30: mobile comparator, truncation, scroll rows */
+.compare-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media(max-width:640px){
+  header .sub{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .controls,.catmap,.site-nav{scrollbar-width:thin;padding-right:28px;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  .compare-table{min-width:0;width:100%;table-layout:fixed}
+  .compare-table th,.compare-table td{overflow-wrap:anywhere;word-break:break-word;padding:8px 6px;font-size:13px}
+  .compare-table th[scope="row"]{width:26%;white-space:normal}
+  .compare-section{overflow:hidden}
+  .compare-tray{left:8px;right:8px;transform:none;max-width:none}
+}

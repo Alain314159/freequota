@@ -917,7 +917,7 @@ function renderStackButton() {
 function renderTray() {
   const tray = $("#compare-tray");
   if (!tray) return;
-  tray.hidden = state.compare.length === 0;
+  tray.hidden = state.compare.length === 0 || state.compareOpen;
   if (!state.compare.length) { tray.innerHTML = ""; return; }
   const chips = state.compare.map((id) => {
     const s = byId(id);
@@ -1000,6 +1000,8 @@ function setStackOnly(on) {
   syncUrl();
   render();
   syncCompareStackUi();
+  if (on) { const bar = $("#stack-bar"); if (bar && !bar.hidden)
+    bar.scrollIntoView({ block: "start" }); }
   if (on && state.newChanges.length) {
     // Opening Mi Stack acknowledges the changes: badge clears next visit,
     // the snapshot above stays visible for this one.
@@ -1009,8 +1011,18 @@ function setStackOnly(on) {
 
 /* ---------- category map + active filter chips ---------- */
 function categoryCounts() {
+  // Counts respect the other active filters/search (not the category
+  // itself), so pills never promise unfiltered totals.
+  const parsed = parseQuery(state.q);
   const m = new Map();
-  for (const s of state.services) m.set(s.category, (m.get(s.category)||0)+1);
+  for (const s of state.services) {
+    const cat = state.cat, so = state.stackOnly;
+    state.cat = "all"; state.stackOnly = false;
+    const ok = passesFilters(s, parsed) &&
+      (!parsed.groups.length || scoreService(s, parsed).matched === parsed.groups.length);
+    state.cat = cat; state.stackOnly = so;
+    if (ok) m.set(s.category, (m.get(s.category)||0)+1);
+  }
   return [...m.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
 }
 function renderCatMap() {
@@ -1100,6 +1112,8 @@ function render() {
     return;
   }
   renderCatMap(); renderActiveFilters();
+  const chEl = $("#changes");
+  if (chEl && chEl.dataset.loaded) chEl.hidden = activeFilters().length > 0 || state.stackOnly;
   const { list, rescued, base, parsed, hiddenUnknown } = searchServices();
   const visible = list.slice(0, state.shown);
   if ($("#results-title")) {
@@ -1562,7 +1576,8 @@ async function load() {
     }
     lsSet(LS_LAST_VISIT, new Date().toISOString());
     if (ch.length && $("#changes") && $("#changes-list")) {
-      $("#changes").hidden = false;
+      $("#changes").dataset.loaded = "1";
+      $("#changes").hidden = activeFilters().length > 0 || state.stackOnly;
       $("#changes-list").innerHTML = ch.slice(0, 10).map((c) =>
         `<li><strong>${esc(c.date)}</strong> — ${esc(c.service)}: ${esc(c.summary)}</li>`).join("");
     }

@@ -24,9 +24,9 @@ configs:
 # FreeQuota dataset
 
 Verified free tiers (and confirmed absences of one) for **628
-services** — 462 with a free tier, 166 without.
+services** — 460 with a free tier, 168 without.
 Every row carries the official `source_url` proving the claim and a
-`verified_at` date (latest: 2026-12-29); a daily bot re-checks sources
+`verified_at` date (latest: 2026-12-30); a daily bot re-checks sources
 for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota
 
 ## Files
@@ -102,6 +102,6 @@ Hugging Face mirror:
   title = {FreeQuota — verified free tiers of 628 AI APIs and developer services},
   url = {https://doi.org/10.5281/zenodo.25769525},
   doi = {10.5281/zenodo.25769525},
-  note = {Dataset verified against official pricing pages; latest verification 2026-12-29. MIT. Site: https://freequota.pages.dev}
+  note = {Dataset verified against official pricing pages; latest verification 2026-12-30. MIT. Site: https://freequota.pages.dev}
 }
 ```
