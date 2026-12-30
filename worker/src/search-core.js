@@ -564,7 +564,12 @@ function parseQueryCore(q) {
   // can never invert into the positive noun or a union.
   const N29 = "(tarjeta(?: de credito)?|credit cards?|cards?|anuncios|publicidad|ads|advertising|advertisements|adverts|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial|registro|registrarse|signup|sign up|registration|cuenta|account|vencimiento|caducidad|expiry|expiration|cerrado|cerrada|closed)";
   const A29 = "(?:una? |un |la |el |los |las |a |an |the |any )?";
-  raw = raw.replace(/\b(not requiring|never asks for|without needing|without requiring|sin pedir|sin requerir|no pidiendo)\b/g, "sin")
+  raw = raw.replace(/\b(no|sin|not|without|never) (requiriendo|exigiendo|solicitando|pidiendo|mostrando|poniendo|incluyendo|requiring|asking for|needing|showing|displaying|containing|offering|training on (my |your )?data|entrenando( con (mis|tus|sus|los )?datos)?|caducando|expirando|venciendo|expiring|siendo|ser|dar|usando (mis|tus|sus|los) datos( para entrenar)?|usar (mis|tus|sus|los) datos)\b/g,
+             (m,neg,verb)=>/entren|train|usando|usar/.test(verb)?"sin entrenamiento":/caduc|expir|venc/.test(verb)?"sin vencimiento":/siendo|ser/.test(verb)?"sin":"sin")
+           .replace(/\b(tarjeta innecesaria|card unnecessary|sin login|anuncios cero|ads none|vencimiento ninguno|expiry none)\b/g,
+             m=>/tarjeta|card|login/.test(m)?(/login/.test(m)?"sin registro":"sin tarjeta"):/anuncios|ads/.test(m)?"sin anuncios":"sin vencimiento")
+           .replace(/\bsin (a|an|una|un) (card|tarjeta|anuncios|ads)\b/g, "sin $2")
+           .replace(/\bno entrena\b/g, "sin entrenamiento")
            .replace(/\b(expiry|expiration|expiracion|caducidad|caducidades)\b/g, "vencimiento")
            .replace(/\b(expiry|expiration) date\b/g, "vencimiento")
            .replace(/\bfecha de expiracion\b/g, "fecha de vencimiento");

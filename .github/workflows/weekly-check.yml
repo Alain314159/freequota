@@ -290,7 +290,7 @@ jobs:
                   print(f"::error::heartbeat {_f}={status[_f]} outside 0..{total}"); sys.exit(1)
           if len(status["uncovered_ids"]) != total - split[2]:
               print("::error::uncovered_ids does not match coverage"); sys.exit(1)
-          if status.get("ai_label_status") not in (None,"ok","skipped-no-key","partial-failure","capped","failed"):
+          if status.get("ai_label_status") not in (None,"ok","skipped-no-key","partial-failure","capped","failed","no-pending"):
               print(f"::error::unknown ai_label_status {status.get('ai_label_status')!r}"); sys.exit(1)
           _ids={x["id"] for x in json.loads(Path("data/services.json").read_text())}
           if int(total_str) != len(_ids) or status["selected"] != len(_ids):

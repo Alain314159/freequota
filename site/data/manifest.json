@@ -81,7 +81,7 @@
       "bytes": 99120
     },
     "site/data/index.html": {
-      "sha256": "e133d41e53be0fa6c65237a6c8ca5b585f9e776c1f5a4350b6e1b02e9ec91720",
+      "sha256": "d88a4c60b97f3eea8e850e775c34b04b364dfdb388d1f34acb4795081c48b509",
       "bytes": 7900
     },
     "site/data/response3-b.json": {
@@ -89,8 +89,8 @@
       "bytes": 75186
     },
     "site/data/schema.md": {
-      "sha256": "dd0a702440356ccd35aec5083a2dbe3f15b531cc6ec7dcc3dace82a820ef2bac",
-      "bytes": 8723
+      "sha256": "d48722146596998d118357f545747b3bfec85c5cc58698761c8ebc31c25dcb47",
+      "bytes": 9037
     },
     "site/data/services-enrich.json": {
       "sha256": "ba74f69498a4b4bb1bd5712581bea22a17679badfececba57907a41f7797f4e5",

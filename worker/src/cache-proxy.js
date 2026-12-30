@@ -1,5 +1,5 @@
 // API cache proxy: Cache API for public GET /api/v1, stale-if-error, no auth/PII routes.
-export const CACHE_VERSION = "33";
+export const CACHE_VERSION = "34";
 export const cacheable = (req,url)=>req.method==="GET" && url.pathname.startsWith("/api/v1") && !url.searchParams.has("token");
 export async function withCache(req,url,produce,cache=globalThis.caches?.default){
  if(!cacheable(req,url)||!cache) return produce();

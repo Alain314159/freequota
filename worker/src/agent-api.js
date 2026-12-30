@@ -100,7 +100,7 @@ export function searchServices({ q = "", category = "", card = null, free = null
                neutral: !!r.parsed.neutral,
                include_unknown: !!includeUnknown },
     rescued: r.rescued, contradiction: r.contradiction,
-    ...((country || (r.parsed.countries || [])[0]) ? { country_notice: `country=${String(country || r.parsed.countries[0]).toUpperCase()}: only services known to exclude it are hidden; unknown-region services are included, so inclusion is not confirmed availability` } : {}),
+    ...((country || (r.parsed.countries || [])[0]) ? { country_notice: `country=${[...new Set([...(country?[String(country).toUpperCase()]:[]),...(r.parsed.countries||[])])].join(',')}: only services known to exclude it are hidden; unknown-region services are included, so inclusion is not confirmed availability` } : {}),
     free_semantics: FREE_SEMANTICS, offer_type: offerType || null,
     hidden_unknown: includeUnknown ? {} : r.hiddenUnknown,
     hidden_unknown_total: includeUnknown ? 0 : r.hiddenUnknownTotal,
