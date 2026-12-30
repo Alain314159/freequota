@@ -38,6 +38,11 @@ def main() -> None:
     finite_free = sum(1 for s in services if _offer(s) == "finite_free"
                       and _status(s) == "open")
     without_free = len(services) - with_free
+    # Winding-down with a free tier (Deno Deploy, Cline): neither real
+    # nor finite-open nor no-free. Named so the bases sum to the total.
+    winding_free = sum(1 for s in services if s.get("has_free_tier")
+                       and _status(s) == "winding_down")
+    assert real_free + finite_free + winding_free + without_free == len(services)
 
     snapshots_path = ROOT / "data/snapshots.json"
     snapshots = json.loads(snapshots_path.read_text()) if snapshots_path.exists() else {}
@@ -92,7 +97,7 @@ def main() -> None:
         "insignia, metodología; fichas en inglés) · "
         f"**Methodology:** {SITE_URL}methodology/  ",
         f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services: "
-        f"{real_free} with a real free tier (recurring, open; +{finite_free} finite), {without_free} tracked with no free tier; last verified {latest}) · "
+        f"{real_free} with a real free tier (recurring, open), {finite_free} with a finite free quota (open, does not renew), {winding_free} with a free tier but winding down, {without_free} with no free tier; last verified {latest}) · "
         f"CSV/schema/manifest {SITE_URL}data/ · Hugging Face dataset "
         "[zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) "
         "(package [`data/hf-kaggle/`](data/hf-kaggle/), synced by "

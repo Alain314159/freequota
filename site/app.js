@@ -190,7 +190,9 @@ function unseenChanges(changes, seenIds, lastVisit) {
 const byId = (id) => state.services.find((s) => s.id === id) || null;
 const activeStackIds = () => state.sharedStack || state.stack;
 
-const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "unknown");
+const yesNo = (v) => (v === true ? t("Yes", "Sí") : v === false ? "No"
+  : t("unknown", "no consta"));
+const unknownText = () => t("unknown", "no consta");
 /* Trial/credit label for cards/table: an explicit offer_type wins, then the
    no-recurring-tier trial text, then a trial/one-time component inside an
    otherwise recurring free tier ("includes"). Never a bare check mark. */
@@ -212,8 +214,9 @@ const freeTierText = (s) => {
   if (s.has_free_tier !== false) return text;
   if (/^no (recurring )?free tier/i.test(text)) return text; // never duplicate
   return isTrialOffer(s)
-    ? "No recurring free tier. One-time trial/credit: " + text
-    : "No recurring free tier. " + text;
+    ? t("No recurring free tier. One-time trial/credit: ",
+        "Sin nivel gratuito recurrente. Prueba/crédito único: ") + text
+    : t("No recurring free tier. ", "Sin nivel gratuito recurrente. ") + text;
 };
 /* Rows of the side-by-side comparison: [label, value(service)].
    Missing dataset values read "unknown"/"—", never invented. */
@@ -223,45 +226,69 @@ const statusLabel = (s) => s.service_status === "closed"
   ? t("Winding down / closed to new users", "Cerrando / cerrado a usuarios nuevos")
   : null;
 const COMPARE_ROWS = [
-  ["Service status", (s) => statusLabel(s) || "open (no closure recorded)"],
-  ["Category", (s) => categoryLabel(s.category)],
-  ["Use cases", (s) => (s.use_cases || []).map(useCaseLabel).join(", ") || "—"],
-  ["Offer type", (s) => ({ recurring_free: "recurring free tier",
-      finite_free: "finite free quota (does not renew)",
-      trial_credit: "trial/credit only", one_time_package: "one-time package only",
-      paid_only: "paid only, no free tier",
-      unknown: s.has_free_tier === false ? "no free tier (offer kind unknown)" : "unknown" }
-      [s.offer_type] || s.offer_type || "unknown")],
-  ["Free tier", freeTierText],
-  ["Free models", (s) => s.free_models || "—"],
-  ["Paid models", (s) => s.paid_models || "—"],
-  ["Benchmark", (s) => s.benchmark || "—"],
-  ["Quality tier", (s) => s.quality_tier || "unknown"],
-  ["Terms score (not quota size)", (s) => s.generosity_score == null ? "not scored" :
-    `${s.generosity_score}/100${s.generosity_provisional ? " (provisional)" : ""} · coverage ${s.generosity_coverage == null ? "unknown" : Math.round(s.generosity_coverage * 100) + "%"}`],
-  ["Listing completeness", (s) => s.listing_completeness_percent == null ? "unknown" :
-    `${s.listing_completeness_percent}%${(s.listing_completeness_missing||[]).length ? " (missing: "+s.listing_completeness_missing.join(", ")+")" : ""}`],
-  ["Best for", (s) => s.best_for || "—"],
-  ["Regions", (s) => s.regions || "unknown"],
-  ["Card required", (s) => yesNo(s.card_required)],
-  ["Expires", (s) => s.expires || "unknown"],
-  ["Paid from", (s) => s.paid_from || "unknown"],
-  ["Commercial use on free", (s) => yesNo(s.commercial_use_free)],
-  ["Trains on your free data", (s) => yesNo(s.trains_on_data_free)],
-  ["Ads on free tier", (s) => yesNo(s.ads_free_tier)],
-  ["Watermark on free exports", (s) => yesNo(s.watermark_free)],
-  ["Access", (s) => accessLabel(s)],
-  ["Specialty", (s) => s.specialty || "unknown"],
-  ["Context window", (s) => s.context_window || "—"],
-  ["Notes", (s) => s.notes || "—"],
-  ["Decision notes", (s) => s.decision_notes || "—"],
-  ["Verified", (s) => s.verified_at || "—"],
+  [() => t("Service status", "Estado del servicio"),
+   (s) => statusLabel(s) || t("open (no closure recorded)",
+                               "abierto (sin cierre registrado)")],
+  [() => t("Category", "Categoría"), (s) => categoryLabel(s.category)],
+  [() => t("Use cases", "Usos"),
+   (s) => (s.use_cases || []).map(useCaseLabel).join(", ") || "—"],
+  [() => t("Offer type", "Tipo de oferta"), (s) => ({
+      recurring_free: t("recurring free tier", "nivel gratuito recurrente"),
+      finite_free: t("finite free quota (does not renew)",
+                     "cuota gratuita finita (no se renueva)"),
+      trial_credit: t("trial/credit only", "solo prueba/crédito"),
+      one_time_package: t("one-time package only", "solo paquete único"),
+      paid_only: t("paid only, no free tier",
+                   "solo de pago, sin nivel gratuito"),
+      unknown: s.has_free_tier === false
+        ? t("no free tier (offer kind unknown)",
+            "sin nivel gratuito (tipo de oferta desconocido)")
+        : unknownText() }[s.offer_type] || s.offer_type || unknownText())],
+  [() => t("Free tier", "Nivel gratuito"), freeTierText],
+  [() => t("Free models", "Modelos gratuitos"), (s) => s.free_models || "—"],
+  [() => t("Paid models", "Modelos de pago"), (s) => s.paid_models || "—"],
+  [() => "Benchmark", (s) => s.benchmark || "—"],
+  [() => t("Quality tier", "Nivel de calidad"),
+   (s) => s.quality_tier || unknownText()],
+  [() => t("Terms score (not quota size)",
+           "Puntuación de condiciones (no tamaño de cuota)"),
+   (s) => s.generosity_score == null ? t("not scored", "sin puntuar") :
+    `${s.generosity_score}/100${s.generosity_provisional ? t(" (provisional)", " (provisional)") : ""} · ${t("coverage", "cobertura")} ${s.generosity_coverage == null ? unknownText() : Math.round(s.generosity_coverage * 100) + "%"}`],
+  [() => t("Listing completeness", "Completitud de la ficha"),
+   (s) => s.listing_completeness_percent == null ? unknownText() :
+    `${s.listing_completeness_percent}%${(s.listing_completeness_missing||[]).length ? t(" (missing: ", " (falta: ")+s.listing_completeness_missing.join(", ")+")" : ""}`],
+  [() => t("Best for", "Ideal para"), (s) => s.best_for || "—"],
+  [() => t("Regions", "Regiones"), (s) => s.regions || unknownText()],
+  [() => t("Card required", "Pide tarjeta"), (s) => yesNo(s.card_required)],
+  [() => t("Expires", "Vencimiento"), (s) => s.expires || unknownText()],
+  [() => t("Paid from", "Pago desde"), (s) => s.paid_from || unknownText()],
+  [() => t("Commercial use on free", "Uso comercial en el nivel gratuito"),
+   (s) => yesNo(s.commercial_use_free)],
+  [() => t("Trains on your free data", "Entrena con tus datos gratuitos"),
+   (s) => yesNo(s.trains_on_data_free)],
+  [() => t("Ads on free tier", "Anuncios en el nivel gratuito"),
+   (s) => yesNo(s.ads_free_tier)],
+  [() => t("Watermark on free exports", "Marca de agua en exportaciones gratuitas"),
+   (s) => yesNo(s.watermark_free)],
+  [() => t("Access", "Acceso"),
+   (s) => accessLabel(s) === "unknown" ? unknownText() : accessLabel(s)],
+  [() => t("Specialty", "Especialidad"),
+   (s) => s.specialty === "generalist" ? t("generalist", "generalista")
+     : s.specialty === "specialist" ? t("specialist", "especialista")
+     : s.specialty || unknownText()],
+  [() => t("Context window", "Ventana de contexto"),
+   (s) => s.context_window || "—"],
+  [() => t("Notes", "Notas"), (s) => s.notes || "—"],
+  [() => t("Decision notes", "Notas de decisión"),
+   (s) => s.decision_notes || "—"],
+  [() => t("Verified", "Verificado"), (s) => s.verified_at || "—"],
 ];
 /* [{label, values:[...], differs}] — differs when not all values are equal. */
 function compareRows(services) {
   return COMPARE_ROWS.map(([label, fn]) => {
     const values = services.map((s) => String(fn(s)));
-    return { label, values, differs: new Set(values).size > 1 };
+    return { label: typeof label === "function" ? label() : label,
+             values, differs: new Set(values).size > 1 };
   });
 }
 function compareTableHtml(services) {
@@ -271,15 +298,15 @@ function compareTableHtml(services) {
       ${fav ? `<img class="card-favicon favicon" src="${esc(fav)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : ""}
       <a href="${esc(servicePath(s))}">${esc(s.name)}</a>
       <button type="button" class="icon-btn" data-compare-remove="${esc(s.id)}"
-        aria-label="Remove ${esc(s.name)} from comparison" title="Remove">×</button>
+        aria-label="${t("Remove", "Quitar")} ${esc(s.name)} ${t("from comparison", "de la comparación")}" title="${t("Remove", "Quitar")}">×</button>
     </div><div class="compare-tagline">${esc(s.tagline || "")}</div></th>`;
   }).join("");
   const rows = compareRows(services).map((r) => `
     <tr class="${r.differs ? "differs" : ""}"${state.compareDiff && !r.differs ? " hidden" : ""}>
-      <th scope="row">${esc(r.label)}${r.differs ? ' <span class="diff-mark" title="Values differ">≠</span>' : ""}</th>
+      <th scope="row">${esc(r.label)}${r.differs ? ` <span class="diff-mark" title="${t("Values differ", "Los valores difieren")}">≠</span>` : ""}</th>
       ${r.values.map((v) => `<td>${esc(v)}</td>`).join("")}
     </tr>`).join("");
-  return `<table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Field</span></th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+  return `<table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">${t("Field", "Campo")}</span></th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 /* Web search = shared coreSearch over the loaded dataset with the UI
@@ -356,22 +383,27 @@ function badges(s) {
    stated plainly; a captured-but-null value is "unknown", never hidden or
    guessed. Fields absent from the record are not shown at all. */
 const DECISION_FIELDS = [
-  ["commercial_use_free", "Commercial use on free", true],
-  ["trains_on_data_free", "Trains on your free data", false],
-  ["ads_free_tier", "Ads on free tier", false],
-  ["watermark_free", "Watermark on free exports", false],
+  ["commercial_use_free", () => t("Commercial use on free",
+    "Uso comercial en el nivel gratuito"), true],
+  ["trains_on_data_free", () => t("Trains on your free data",
+    "Entrena con tus datos gratuitos"), false],
+  ["ads_free_tier", () => t("Ads on free tier",
+    "Anuncios en el nivel gratuito"), false],
+  ["watermark_free", () => t("Watermark on free exports",
+    "Marca de agua en exportaciones gratuitas"), false],
 ];
 function decisionLines(s) {
   const lines = [];
   for (const [key, label, goodWhenTrue] of DECISION_FIELDS) {
     if (!(key in s)) continue;
     const v = s[key];
-    const value = v === true ? "yes" : v === false ? "no" : "unknown";
+    const value = v === true ? t("yes", "sí") : v === false ? "no"
+      : unknownText();
     const cls = v === null || v === undefined ? "unknown" : (v === goodWhenTrue ? "good" : "warn");
-    lines.push(`<p class="decision-line"><strong>${esc(label)}:</strong> <span class="badge ${cls}">${value}</span></p>`);
+    lines.push(`<p class="decision-line"><strong>${esc(label())}:</strong> <span class="badge ${cls}">${value}</span></p>`);
   }
   if (s.context_window) {
-    lines.push(`<p class="decision-line"><strong>Context window:</strong> ${esc(s.context_window)}</p>`);
+    lines.push(`<p class="decision-line"><strong>${t("Context window", "Ventana de contexto")}:</strong> ${esc(s.context_window)}</p>`);
   }
   return lines.length ? `<div class="decision">${lines.join("")}</div>` : "";
 }
@@ -1182,17 +1214,23 @@ function render() {
   if (unknown) {
     const unknownCount = base.filter((s) => s.card_required !== true && s.card_required !== false).length;
     const msgs = [];
+    const INTENT_LABELS_ES = { card_required: "tarjeta",
+      watermark_free: "marca de agua", ads_free_tier: "anuncios",
+      trains_on_data_free: "entrenamiento",
+      commercial_use_free: "uso comercial", expires: "vencimiento" };
+    const intentLabel = (k) => ES() ? (INTENT_LABELS_ES[k] || k)
+      : (INTENT_LABELS[k] || k);
     const partitionParts = Object.entries(hiddenUnknown)
       .filter(([, n]) => n > 0)
-      .map(([k, n]) => `${k === "expires" ? t("expiry", "vencimiento") : (INTENT_LABELS[k] || k)}: ${n}`);
+      .map(([k, n]) => `${intentLabel(k)}: ${n}`);
     const partitionShown = !state.includeUnknown && hiddenUnknownTotal > 0 && partitionParts.length > 1;
     if (partitionShown)
-      msgs.push(t(`Hidden only because a value is unknown: ${hiddenUnknownTotal} in total (counted once each, by first unknown field — ${partitionParts.join(", ")}).`,
-                  `Ocultos solo porque un valor es desconocido: ${hiddenUnknownTotal} en total (contados una vez, por el primer campo desconocido: ${partitionParts.join(", ")}).`));
+      msgs.push(t(`Hidden for unknown data: ${hiddenUnknownTotal} (${partitionParts.join(", ")}; each counted once).`,
+                  `Ocultos por dato desconocido: ${hiddenUnknownTotal} (${partitionParts.join(", ")}; cada uno contado una vez).`));
     for (const k of partitionShown ? [] : Object.keys(parsed.require || {})) {
       const n = hiddenUnknown[k] || 0;
-      msgs.push(t(`“${INTENT_LABELS[k] || k}” filter: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`,
-                  `Filtro «${INTENT_LABELS[k] || k}»: solo se muestran valores confirmados; ${n} servicio${n === 1 ? "" : "s"} coincidente${n === 1 ? "" : "s"} con estado desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
+      msgs.push(t(`“${intentLabel(k)}” filter: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`,
+                  `Filtro «${intentLabel(k)}»: solo valores confirmados; ${n} servicio${n === 1 ? "" : "s"} con dato desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
     if (!partitionShown && (state.nocard || parsed.noCard)) {
       const n = hiddenUnknown.card_required || 0;

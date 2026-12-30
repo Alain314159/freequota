@@ -2395,6 +2395,12 @@
   "conflicts": [],
   "git": [
     {
+      "commit": "49af1b97f10510e54de940e4200f600dbf59b8b4",
+      "date": "2026-12-30",
+      "subject": "cycle25: honest card nulls, offer shapes, train/ES search, real-free surfaces, hreflang/sitemap gate, ES parity, asset v25",
+      "url": "https://github.com/Alain314159/freequota/commit/49af1b97f10510e54de940e4200f600dbf59b8b4"
+    },
+    {
       "commit": "a27015b9596fa1bd3bc397c40c99022ff935fa39",
       "date": "2026-12-30",
       "subject": "Cycle20: postposed/compound/neutral negations, ni/pero, trains hard filter, contradiction=0, chips no-rescue, stale hub prune, ES taxonomy/use filter/lang controls, newsletter confirm POST+pending prefs+weekly catch-up, magic TTL 2h, finite offer_type, generosity/sustainable/quiz/ceiling, account signout/sync/HEAD/title, badge stale/snapshot, changes type, Cuba regions, ia3a idempotent, cache20, MCP limit doc",

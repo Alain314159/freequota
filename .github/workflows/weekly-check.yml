@@ -27,23 +27,6 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: "22"}
-      - name: Unit tests (bot, triage, validation, system improvements)
-        run: |
-          node scripts/test_app.js
-          node --test worker/test/*.test.js
-          python3 scripts/test_check.py
-          python3 scripts/test_triage.py
-          python3 scripts/test_validate.py
-          python3 scripts/test_system_improvements.py
-          python3 scripts/test_ai_backtest.py
-          python3 scripts/test_ai_label.py
-          python3 scripts/test_gen_pages_seo.py
-          python3 scripts/test_cycle25.py
-          python3 scripts/test_weekly_report.py
-          python3 scripts/test_review_queue.py
-          python3 scripts/test_history_tools.py
-          python3 scripts/test_ia3_a.py
-          python3 scripts/observatorio/tests/test_observatorio.py
       - name: Validate dataset schema
         id: validate
         run: python3 scripts/validate.py
@@ -115,11 +98,6 @@ jobs:
           pip install -q "pyarrow==18.1.0" && python3 scripts/ia3_a.py
           python3 scripts/ia4b.py
           python3 scripts/quarantine.py
-      - name: Publish gate (counts agree on every surface)
-        id: gate
-        run: |
-          python3 scripts/export_dataset.py --check
-          python3 scripts/publish_gate.py
       - name: System improvements (confidence/staleness/queue; digest weekly)
         # Derived only, stdlib, no network: see data/IMPROVEMENTS.md.
         # Confidence/staleness/queue refresh daily; the alert digest is
@@ -137,6 +115,22 @@ jobs:
             python3 scripts/system_improvements.py queue
             echo "Digest skipped: weekly (Monday UTC / manual dispatch only)."
           fi
+      - name: Full test suite (after regeneration, no subset)
+        # Cycle26: the suite used to run BEFORE regeneration and only
+        # a subset of test files, so it certified stale surfaces.
+        # Every scripts/test_*.py runs here, after README/site/data/
+        # confidence are regenerated, before the publish gate.
+        run: |
+          node scripts/test_app.js
+          node --test worker/test/*.test.js
+          for f in scripts/test_*.py; do echo "== $f"; python3 "$f"; done
+          python3 scripts/observatorio/tests/test_observatorio.py
+      - name: Publish gate (counts agree on every surface)
+        id: gate
+        run: |
+          python3 scripts/export_dataset.py --check
+          python3 scripts/sync_search_core.py --check
+          python3 scripts/publish_gate.py
       - name: Weekly changes report draft (Mondays/manual; never auto-published)
         if: ${{ !cancelled() }}
         env:

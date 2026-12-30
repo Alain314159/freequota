@@ -458,12 +458,12 @@ const INTENT_FILTERS = [
   // Postposed negation (ES/EN word order people actually type):
   // "tarjeta no", "anuncios no", "marca de agua no", "uso comercial
   // no", "card no" mean the same hard negation as "sin tarjeta".
-  [/\b(tarjeta( de credito)?|credit card|card) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, null, null],
-  [/\b(anuncios|publicidad|ads|advertising) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "ads_free_tier", false],
-  [/\b(marca de agua|watermark) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "watermark_free", false],
-  [/\b(uso comercial|commercial use|comercial|commercial) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "commercial_use_free", false],
-  [/\b(entrenamiento|training) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "trains_on_data_free", false],
-  [/\b(creditos|credits) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "noCredits", true],
+  [/\b(tarjeta( de credito)?|credit card|card) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son|tarjeta|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)\b)/, null, null],
+  [/\b(anuncios|publicidad|ads|advertising) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son|tarjeta|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)\b)/, "ads_free_tier", false],
+  [/\b(marca de agua|watermark) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son|tarjeta|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)\b)/, "watermark_free", false],
+  [/\b(uso comercial|commercial use|comercial|commercial) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son|tarjeta|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)\b)/, "commercial_use_free", false],
+  [/\b(entrenamiento|training) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son|tarjeta|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)\b)/, "trains_on_data_free", false],
+  [/\b(creditos|credits) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son|tarjeta|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)\b)/, "noCredits", true],
   // "con o sin X" / "no me importa X" / "me da igual X" / "with or
   // without X" is NEUTRAL: consume the phrase, apply no filter at all
   // (the bare noun must not become a positive requirement).
@@ -546,11 +546,23 @@ function parseQuery(q) {
   // Connector propagation: "sin tarjeta ni anuncios", "no quiero
   // anuncios ni tarjeta", "sin tarjeta o anuncios" negate BOTH nouns;
   // "pero" is a plain connector ("sin tarjeta pero con anuncios").
-  const DECISION_NOUN = "(tarjeta(?: de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|creditos|credits)";
+  const DECISION_NOUN = "(tarjeta(?: de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)";
+  // Slash lists: "no watermark/ads/training" negates all three nouns,
+  // never just the first (the rest read as bare positive nouns).
   raw = raw.replace(new RegExp(
     "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no)\\s+(?:una?\\s+)?" +
-    DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
-    (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
+    DECISION_NOUN + "((?:\\s*/\\s*" + DECISION_NOUN + ")+)\\b", "g"),
+    (m, neg, a, rest) => neg + " " + a + rest.replace(/\s*\/\s*/g, " " + neg + " "));
+  // Loop: a triple list ("sin tarjeta ni anuncios ni entrenamiento")
+  // needs the propagation applied again to the rewritten text.
+  for (let i = 0; i < 4; i++) {
+    const next = raw.replace(new RegExp(
+      "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no)\\s+(?:una?\\s+)?" +
+      DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
+      (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
+    if (next === raw) break;
+    raw = next;
+  }
   raw = raw.replace(/\bpero\b/g, " ");
   const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", taxonomyKind: "", union: null, access: null, excludedCountries: [], openSource: false, noSignup: false };
   // "fotos o videos" / "images or videos" is a UNION, not an AND that
@@ -716,6 +728,17 @@ function parseQuery(q) {
   if (NOT_CLOSED_RE.test(rawFree)) {
     parsed.excludeClosed = true;
     rawFree = rawFree.replace(new RegExp(NOT_CLOSED_RE.source, "g"), " ");
+  }
+  // "gratis de verdad" / "truly free" / "real free tier" ask for a
+  // real (recurring, open) free tier: consume the phrase as freeOnly
+  // so verdad/truly/real never become text groups (0 results, or
+  // real-estate listings for "real"). "real estate" is untouched:
+  // the phrase needs "free" right after "real".
+  const REAL_FREE_RE = /\b(gratis|gratuito|gratuita) de verdad\b|\bde verdad (gratis|gratuito|gratuita)\b|\b(nivel|plan) gratuito de verdad\b|\b(truly|genuinely|really) free( tier| plan)?\b|\breal free( tier| plan)?\b|\bfree for real\b/;
+  if (REAL_FREE_RE.test(rawFree) &&
+      !/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(rawFree)) {
+    parsed.freeOnly = true;
+    rawFree = rawFree.replace(new RegExp(REAL_FREE_RE.source, "g"), " gratuito ");
   }
   // "prueba gratuita" / "free trial" asks for trials, not free tiers:
   // it must not set freeOnly (which hid every trial) nor match nothing.

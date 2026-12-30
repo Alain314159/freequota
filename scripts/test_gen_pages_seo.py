@@ -308,8 +308,6 @@ class Cycle12Test(unittest.TestCase):
             self.assertIn("<p hidden><button type=\"button\" data-delete>", html)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 class OrgTanda2Test(unittest.TestCase):
     @classmethod
@@ -472,3 +470,7 @@ class Cycle16Test(unittest.TestCase):
         self.assertIn("card rule is known", slo)
         self.assertIn("✗ not met", slo)
         self.assertIn("backlog", slo)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "25"
+ASSET_VERSION = "26"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
@@ -1986,6 +1986,17 @@ ES_DATA_NOTE = (
 
 es_free_count = sum(1 for s in services if offer_kind(s) == "free"
                     and derived_service_status(s) == "open")
+# Count bases (cycle26): total = real (recurring, open) + finite-open
+# + winding-with-free + no-free-tier. "211 without" alone read as 211
+# with nothing free; every surface now names the partition.
+_no_free_count = sum(1 for s in services if not s.get("has_free_tier"))
+_finite_open_count = sum(1 for s in services
+                         if derived_offer_type(s) == "finite_free"
+                         and derived_service_status(s) == "open")
+_winding_free_count = sum(1 for s in services if s.get("has_free_tier")
+                          and derived_service_status(s) == "winding_down")
+assert (es_free_count + _finite_open_count + _winding_free_count
+        + _no_free_count == len(services))
 es_hub_rows = "".join(
     f"<div class='change'><a href='/es/best/{slug}/'>"
     f"<b>{esc(HUB_TITLES_ES[slug])}</b></a> — "
@@ -1997,8 +2008,10 @@ es_landing_body = (
     "<h1>Niveles gratuitos verificados, en español</h1>"
     f"<p class='sub'>FreeQuota sigue {len(services)} servicios de IA y "
     f"para desarrolladores: {es_free_count} tienen un nivel gratuito real "
-    f"y {len(services) - es_free_count} se listan con honestidad como sin "
-    "nivel gratuito. Cada dato se verifica en la página oficial del "
+    f"(recurrente y abierto), {_finite_open_count} una cuota gratuita "
+    f"finita que no se renueva, {_winding_free_count} un nivel gratuito "
+    f"en cierre y {_no_free_count} no tienen nivel gratuito. Cada dato "
+    "se verifica en la página oficial del "
     "servicio, con los límites concretos, si pide tarjeta y cuándo vence.</p>"
     + ES_DATA_NOTE
     + "<noscript><p class='sub'><strong>Sin JavaScript:</strong> esta "
@@ -2590,9 +2603,11 @@ every entry is verified against the official pricing page.</p>
 <li><strong>{len(_real_free)} of {len(services)} services
 ({pct(len(_real_free), len(services))}) have a real (recurring, open)
 free tier.</strong>
-The other {len(services) - len(_real_free)} are listed honestly as having
-none — a trial, one-time credit, finite quota or closed/winding-down
-offer is never counted as a real free tier.</li>
+The other {len(services) - len(_real_free)} do not count as a real
+free tier: {_no_free_count} have no free tier at all,
+{_finite_open_count} have a finite free quota that does not renew and
+{_winding_free_count} have a free tier but are winding down (trials and
+one-time credits sit inside the no-free-tier group).</li>
 <li><strong>No credit card:</strong> {_no_card} free tiers are confirmed
 card-free and {_card} require a card; for {_card_unknown} of the
 {len(_real_free)} real free tiers ({100 * _card_unknown / len(_real_free):.1f}%)
@@ -2663,9 +2678,12 @@ precios.</p>
 <li><strong>{len(_real_free)} de {len(services)} servicios
 ({pct(len(_real_free), len(services))}) tienen un nivel gratuito real
 (recurrente y abierto).</strong>
-Los otros {len(services) - len(_real_free)} se listan con honestidad como sin
-nivel gratuito real: una prueba, un crédito único, una cuota finita o
-una oferta cerrada/en cierre nunca cuenta como nivel gratuito real.</li>
+Los otros {len(services) - len(_real_free)} no cuentan como nivel
+gratuito real: {_no_free_count} no tienen nivel gratuito,
+{_finite_open_count} tienen una cuota gratuita finita que no se renueva
+y {_winding_free_count} tienen nivel gratuito pero están en cierre
+(las pruebas y créditos únicos van dentro del grupo sin nivel
+gratuito).</li>
 <li><strong>Sin tarjeta:</strong> {_no_card} niveles gratuitos están
 confirmados sin tarjeta y {_card} la piden; en {_card_unknown} de los
 {len(_real_free)} niveles gratuitos reales ({100 * _card_unknown / len(_real_free):.1f}&nbsp;%)
@@ -3346,8 +3364,10 @@ about_body = f"""<h1>About FreeQuota</h1>
 services — with the real limits, whether a card is required, and when they
 expire.</p>
 <p>The dataset currently tracks <strong>{len(services)} services</strong>,
-of which <strong>{free_count} have a real free tier</strong> and
-{len(services) - free_count} are listed honestly as having none. Every
+of which <strong>{free_count} have a real free tier</strong>
+(recurring, open), {_finite_open_count} a finite free quota that does
+not renew, {_winding_free_count} a free tier but are winding down and
+{_no_free_count} no free tier. Every
 entry is verified against the official pricing page, and a bot watches
 official pages for changes daily where they can be fetched (see the
 coverage split in the <a href="/methodology/">methodology</a>).</p>
@@ -3375,8 +3395,10 @@ IA y servicios para desarrolladores, con los límites reales, si pide
 tarjeta y cuándo vencen.</p>
 <p>Los datos siguen actualmente <strong>{len(services)}
 servicios</strong>, de los cuales <strong>{free_count} tienen un nivel
-gratuito real</strong> y {len(services) - free_count} se listan con
-honestidad como sin nivel gratuito. Cada entrada se verifica en la
+gratuito real</strong> (recurrente y abierto), {_finite_open_count} una
+cuota gratuita finita que no se renueva, {_winding_free_count} un nivel
+gratuito en cierre y {_no_free_count} no tienen nivel gratuito. Cada
+entrada se verifica en la
 página oficial de precios y un bot vigila a diario las páginas oficiales
 cuando se pueden descargar (ver la
 <a href="/es/methodology/">metodología</a>).</p>

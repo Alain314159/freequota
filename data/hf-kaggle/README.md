@@ -24,7 +24,12 @@ configs:
 # FreeQuota dataset
 
 Verified free tiers (and confirmed absences of one) for **628
-services** — 417 with a real free tier, 211 without a real free tier.
+services** — 417 with a real free tier (recurring, open),
+11 with a finite free quota (open, does not renew),
+2 with a free tier but winding down, and
+198 with no free tier. The 211
+without a *real* free tier are those last three groups together, not
+211 services with nothing free.
 Every row carries the official `source_url` proving the claim and a
 `verified_at` date (latest: 2026-12-30); a daily bot re-checks sources
 for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota
