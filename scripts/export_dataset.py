@@ -82,6 +82,28 @@ DESCRIPTIONS = {
 }
 
 
+COUNTRIES = ["Cuba","China","Hong Kong","Macau","Russia","Belarus","Iran","North Korea","South Korea","Myanmar","Syria","Venezuela","Ukraine","United States","European Union","EU","UK","United Kingdom","Canada","India","Brazil","Turkey","Vietnam","Indonesia","Pakistan","Bangladesh","Nigeria","Egypt","Iraq","Afghanistan","Sudan","Yemen","Libya","Somalia"]
+def region_structured(s):
+    """Conservative structured region: only what the published note says.
+    Unknown stays unknown; no country is inferred from silence."""
+    note = (s.get("regions") or "").strip()
+    src = s.get("regions_source_url")
+    if not note:
+        return {"status": "unknown", "excluded": [], "source_url": src,
+                "note": "No regional availability note published in the verified record."}
+    low = note.lower()
+    excluded = []
+    # Countries named after an exclusion cue in the same sentence.
+    for sentence in note.replace(";", ".").split("."):
+        sl = sentence.lower()
+        if any(cue in sl for cue in ("not on the list","not available","excluded","prohibit","restricted","sanction","not supported","unavailable","blocked")):
+            for c in COUNTRIES:
+                if c.lower() in sl and c not in excluded:
+                    excluded.append(c)
+    status = "restricted" if excluded else ("available_list" if "available" in low or "countries" in low else "note_only")
+    return {"status": status, "excluded": excluded, "source_url": src, "note": note}
+
+
 def cell(value):
     if value is None:
         return ""
@@ -251,8 +273,11 @@ Hugging Face mirror:
               "free_tier", "card_required", "expires", "access_type",
               "paid_from", "url", "source_url", "verified_at", "use_cases",
               "specialty", "over_limit_behavior"]
-    slim = [{k: s.get(k) for k in fields if s.get(k) is not None}
-            for s in services]
+    slim = [{**{k: s.get(k) for k in fields if s.get(k) is not None},
+             "region_structured": region_structured(s)} for s in services]
+    write("data/regions-structured.json", json.dumps(
+        {s["id"]: region_structured(s) for s in services},
+        indent=2, ensure_ascii=False) + "\n")
     changes = json.loads((ROOT / "data/changes.json").read_text())
     meta = {"latest_verified_at": verified_max,
             "generated_at": verified_max, "services": len(services),

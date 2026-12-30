@@ -3886,6 +3886,7 @@ for parent, expected in [
     (SITE / "es" / "best", set(HUBS)),
     (SITE / "es" / "alternatives", {s["id"] for s in TOP_ALTERNATIVES}),
     (SITE / "es" / "compare", {compare_slug(a, b) for a, b in COMPARE_PAIRS}),
+    (SITE / "vs", {compare_slug(a, b) for a, b in COMPARE_PAIRS}),
     (SITE / "changes" / "weekly", {week_id(m) for m, _s, _i in _weekly}),
     (SITE / "es" / "changes" / "weekly", {week_id(m) for m, _s, _i in _weekly}),
 ]:
@@ -3896,6 +3897,81 @@ for parent, expected in [
             shutil.rmtree(child)
             pruned += 1
             print(f"pruned stale page dir: {child.relative_to(ROOT)}")
+
+
+# ------------------------------------------------------- vs + long-tail
+# /vs/<a>-vs-<b>/ is the search-intent alias of /compare/<slug>/:
+# canonical points at the compare page (no duplicate indexation), body
+# summarises both verified tiers and links the full side-by-side.
+vs_rows = []
+for a_id, b_id in COMPARE_PAIRS:
+    a, b = by_id[a_id], by_id[b_id]
+    slug = compare_slug(a_id, b_id)
+    def _vs_card(s):
+        card = {True: "card required", False: "no card required"}.get(
+            s.get("card_required"), "card requirement not stated")
+        return (f"<li><a href='/services/{esc(s['id'])}/'><b>{esc(s['name'])}</b></a>"
+                f" — {esc(s.get('free_tier') or 'no free tier')} ({card};"
+                f" verified {esc(s.get('verified_at'))})</li>")
+    body = (f"<h1>{esc(a['name'])} vs {esc(b['name'])}</h1>"
+            f"<p class='sub'>Free tiers side by side, verified against "
+            f"official pages. No winner is declared and nobody pays for "
+            f"position.</p><ul>{_vs_card(a)}{_vs_card(b)}</ul>"
+            f"<p><a href='/compare/{slug}/'>Full {esc(a['name'])} vs "
+            f"{esc(b['name'])} comparison</a> · <a href='/vs/'>All vs pages</a></p>"
+            + SUPPORT_LINE)
+    _html = page(f"{a['name']} vs {b['name']}",
+                f"{a['name']} vs {b['name']}: verified free tiers, card "
+                "requirement and limits side by side.",
+                body, f"/compare/{slug}/", indexable=False)
+    written += write_if_changed(SITE / "vs" / slug / "index.html", _html)
+    vs_rows.append(f"<div class='change'><a href='/vs/{slug}/'>"
+                   f"<b>{esc(a['name'])} vs {esc(b['name'])}</b></a></div>")
+written += write_if_changed(
+    SITE / "vs" / "index.html",
+    page("Vs pages: free tiers head to head",
+         "Head-to-head free-tier comparisons verified against official pages.",
+         "<h1>Vs pages</h1><p class='sub'>Verified free tiers head to "
+         "head; canonical detail lives on each compare page.</p>"
+         + "".join(vs_rows) + SUPPORT_LINE, "/vs/"))
+
+# Long-tail: one dense page per category with >=8 free tiers, plus a
+# no-card variant when >=5 confirmed no-card (unknown never counted).
+from collections import defaultdict as _dd
+_by_cat = _dd(list)
+for _s in services:
+    if _s.get("has_free_tier"):
+        _by_cat[_s["category"]].append(_s)
+longtail_paths = []
+for _cat in sorted(_by_cat):
+    _items = sorted(_by_cat[_cat], key=lambda s: s["name"].lower())
+    if len(_items) < 8:
+        continue
+    _label = _cat.replace("-", " ")
+    for _suffix, _subset, _title in (
+            ("", _items, f"Free {_label} services"),
+            ("-no-card", [s for s in _items if s.get("card_required") is False],
+             f"Free {_label} services, no card required")):
+        if _suffix and len(_subset) < 5:
+            continue
+        _slug = _cat + _suffix
+        _rows = "".join(
+            f"<li><a href='/services/{esc(s['id'])}/'><b>{esc(s['name'])}</b></a>"
+            f" — {esc(s.get('free_tier'))} (verified {esc(s.get('verified_at'))})</li>"
+            for s in _subset)
+        _body = (f"<h1>{esc(_title)}</h1><p class='sub'>{len(_subset)} "
+                 f"verified free tiers in {_label}"
+                 + (", confirmed no card required (unknown is never "
+                    "counted as no-card)" if _suffix else "")
+                 + f", verified through {latest_verified}. Nobody pays "
+                   f"for position.</p><ul>{_rows}</ul>" + SUPPORT_LINE)
+        written += write_if_changed(
+            SITE / "free" / _slug / "index.html",
+            page(_title, f"{len(_subset)} verified free {_label} services"
+                 + (", no card required." if _suffix else "."),
+                 _body, f"/free/{_slug}/",
+                 json_ld=item_list_ld(_title, _subset)))
+        longtail_paths.append(f"/free/{_slug}/")
 
 # ---------------------------------------------------------------- sitemap
 # Segmented by template: sitemap.xml is a sitemap index over
@@ -3933,6 +4009,8 @@ segments = {
                   for a, b in COMPARE_PAIRS]
                + [(f"{BASE}/es/compare/{compare_slug(a, b)}/",
                    latest_verified) for a, b in COMPARE_PAIRS],
+    "longtail": [(BASE + "/vs/", latest_verified)]
+                + [(BASE + pth, latest_verified) for pth in longtail_paths],
     "changes": [(BASE + "/changes/", latest_change),
                 (BASE + "/es/changes/", latest_change),
                 (BASE + "/changes/2026/", latest_change),

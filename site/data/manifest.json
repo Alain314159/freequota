@@ -36,6 +36,10 @@
       "sha256": "7b0836ade6edeb3906b40a00e211618874765499f572832bd00555cf7ddf061b",
       "bytes": 770455
     },
+    "data/regions-structured.json": {
+      "sha256": "a7b30e2a9453c16435be1070f5b346e1d0db9c4247854bcc4d75914b1610ee1f",
+      "bytes": 133045
+    },
     "site/data/schema.md": {
       "sha256": "2bf9d26d8b2adc6f40c7cc2a71f77d80eb70f758a9647f1f90c8e0ebb0e2db7d",
       "bytes": 3501

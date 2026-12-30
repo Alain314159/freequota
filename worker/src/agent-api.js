@@ -54,10 +54,19 @@ export function categories() {
   return [...m.values()].sort((a, b) => b.total - a.total);
 }
 
-export function recentChanges({ limit = 20, since = "" } = {}) {
-  const rows = [...CHANGES].filter(c => !since || c.date >= since)
-    .sort((a, b) => b.date.localeCompare(a.date));
-  return { total: rows.length, results: rows.slice(0, clampInt(limit, 20, 1, 100)) };
+const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
+export function recentChanges({ limit = 20, since = "", until = "", service = "", type = "", offset = 0 } = {}) {
+  if ((since && !DATE_RE.test(since)) || (until && !DATE_RE.test(until)))
+    return { error: "since/until must be YYYY-MM-DD", total: 0, results: [] };
+  const svc = String(service||"").toLowerCase();
+  const rows = [...CHANGES].filter(c => (!since || c.date >= since) && (!until || c.date <= until)
+      && (!svc || c.service_id === svc || String(c.service||"").toLowerCase() === svc)
+      && (!type || c.type === type))
+    .sort((a, b) => b.date.localeCompare(a.date) || String(a.service_id||a.service).localeCompare(String(b.service_id||b.service)));
+  limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
+  const page = rows.slice(offset, offset + limit);
+  return { total: rows.length, limit, offset, since: since||null, until: until||null,
+    next_offset: offset + page.length < rows.length ? offset + page.length : null, results: page };
 }
 
 export function serviceHistory(id){const s=getService(id);if(!s)return null;
@@ -88,7 +97,7 @@ export function handleApi(pathname, params) {
     name: "FreeQuota agent API", docs: `${SITE}/developers/`, mcp: "/mcp",
     endpoints: [`/api/${API_VERSION}/services?q=&category=&card=false&free=true&limit=&offset=`,
       `/api/${API_VERSION}/services/<slug>`, `/api/${API_VERSION}/categories`,
-      `/api/${API_VERSION}/changes?limit=&since=YYYY-MM-DD`, `/api/${API_VERSION}/services/<slug>/history`, `/api/${API_VERSION}/stats`,
+      `/api/${API_VERSION}/changes?limit=&offset=&since=YYYY-MM-DD&until=YYYY-MM-DD&service=&type=`, `/api/${API_VERSION}/services/<slug>/history`, `/api/${API_VERSION}/stats`,
       `/api/${API_VERSION}/openapi.json`],
     rate_limit: "120 requests/minute per client (soft, in-memory); cache responses 1h",
     stats: datasetStats() }) };
@@ -104,7 +113,8 @@ export function handleApi(pathname, params) {
              : { status: 404, body: envelope({ error: "service not found", slug: sm[1] }) }; }
   if (p === `/api/${API_VERSION}/categories`) return { status: 200, body: envelope({ results: categories() }) };
   if (p === `/api/${API_VERSION}/changes`) return { status: 200, body: envelope(recentChanges({
-    limit: params.get("limit"), since: params.get("since") || "" })) };
+    limit: params.get("limit"), offset: params.get("offset"), since: params.get("since") || "",
+    until: params.get("until") || "", service: params.get("service") || "", type: params.get("type") || "" })) };
   if (p === `/api/${API_VERSION}/stats`) return { status: 200, body: envelope({ stats: datasetStats() }) };
   if (p === `/api/${API_VERSION}/openapi.json`) return { status: 200, body: openApi() };
   if (p.startsWith(`/api/${API_VERSION}/`)) return { status: 404, body: envelope({ error: "unknown endpoint", docs: `${SITE}/developers/` }) };
@@ -122,7 +132,7 @@ function openApi() {
       [`/api/${API_VERSION}/services/{slug}`]: get("One service by slug"),
       [`/api/${API_VERSION}/categories`]: get("Categories with counts"),
       [`/api/${API_VERSION}/services/{slug}/history`]: get("Verified history with evidence/archive/conflict"),
-      [`/api/${API_VERSION}/changes`]: get("Recent verified changes", [q("limit", "1-100"), q("since", "YYYY-MM-DD")]),
+      [`/api/${API_VERSION}/changes`]: get("Recent verified changes", [q("limit", "1-100"), q("since", "YYYY-MM-DD inclusive"), q("until", "YYYY-MM-DD inclusive"), q("service", "service slug"), q("type", "change type"), q("offset", ">=0")]),
       [`/api/${API_VERSION}/stats`]: get("Dataset statistics"),
     } };
 }
@@ -141,7 +151,8 @@ export const MCP_TOOLS = [
     inputSchema: { type: "object", properties: {} } },
   { name: "cambios_recientes", description: "Recent verified free-tier changes (cuts, expansions, corrections) with date and source.",
     inputSchema: { type: "object", properties: { limit: { type: "integer", minimum: 1, maximum: 100 },
-      since: { type: "string", description: "YYYY-MM-DD" } } } },
+      since: { type: "string", description: "YYYY-MM-DD inclusive" }, until: { type: "string", description: "YYYY-MM-DD inclusive" },
+      service: { type: "string" }, type: { type: "string" }, offset: { type: "integer", minimum: 0 } } } },
   { name: "historial_servicio", description: "Verified change history for one service with evidence, archive and conflicts.", inputSchema:{type:"object",required:["slug"],properties:{slug:{type:"string"}}} },
   { name: "estadisticas", description: "Dataset statistics: totals, free vs none, card counts, latest verification date.",
     inputSchema: { type: "object", properties: {} } },
@@ -155,7 +166,7 @@ export function callTool(name, args = {}) {
     case "obtener_servicio": { const s = getService(args.slug);
       if (!s) throw new Error(`service not found: ${args.slug}`); return { service: s }; }
     case "listar_categorias": return { results: categories() };
-    case "cambios_recientes": return recentChanges({ limit: args.limit, since: args.since || "" });
+    case "cambios_recientes": return recentChanges({ limit: args.limit, offset: args.offset, since: args.since || "", until: args.until || "", service: args.service || "", type: args.type || "" });
     case "historial_servicio": {const h=serviceHistory(args.slug);if(!h)throw new Error(`service not found: ${args.slug}`);return h;}
     case "estadisticas": return { stats: datasetStats() };
     default: throw new Error(`unknown tool: ${name}`);

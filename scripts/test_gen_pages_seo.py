@@ -85,7 +85,7 @@ class SeoPagesTest(unittest.TestCase):
         self.assertEqual(
             set(segments),
             {"core", "services", "hubs", "alternatives", "compare",
-             "changes", "es"})
+             "changes", "es", "longtail"})
         base = "https://freequota.pages.dev"
         # Dense curated pages are indexable and in their segment.
         dense = (SITE / "alternatives/chatgpt-app/index.html").read_text()
