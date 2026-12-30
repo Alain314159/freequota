@@ -38,11 +38,27 @@ class MessageHeaders(unittest.TestCase):
         self.assertIn("List-Unsubscribe: <https://w/u>", msg)
         self.assertIn("List-Unsubscribe-Post: List-Unsubscribe=One-Click", msg)
 
-    def test_all_four_outboxes_drained(self):
+    def test_all_outboxes_drained(self):
         self.assertEqual(fd.OUTBOXES, ("/api/follow/outbox",
                                        "/api/newsletter/outbox",
+                                       "/api/notify/outbox",
                                        "/api/service-claim/outbox",
                                        "/api/account/outbox"))
+
+    def test_notify_confirm_uses_own_subject_body(self):
+        # Notify payloads carry subject/body and service_id (not the
+        # follow-confirmation "service" key), so they must not be
+        # rewritten as follow mail.
+        msg = fd.message({
+            "kind": "confirm", "to": "a@b.co", "service_id": "clerk",
+            "topic": "card_unknown",
+            "subject": "Confirm: notify me about Clerk on FreeQuota",
+            "body": "click to confirm",
+            "unsubscribe_url": "https://w/api/notify/unsubscribe?token=x",
+            "list_unsubscribe_post": True})
+        self.assertIn("Subject: Confirm: notify me about Clerk", msg)
+        self.assertIn("List-Unsubscribe-Post: List-Unsubscribe=One-Click",
+                      msg)
 
 
 class CallRetry401(unittest.TestCase):
