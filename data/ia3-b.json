@@ -1,0 +1,600 @@
+{
+ "generated": "2026-12-30",
+ "services": 628,
+ "free_tier": 462,
+ "card_unknown": 293,
+ "field_audit": {
+  "access_type": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "ads_free_tier": {
+   "present": 53,
+   "missing_or_unknown": 575,
+   "coverage_pct": 8.4
+  },
+  "benchmark": {
+   "present": 112,
+   "missing_or_unknown": 516,
+   "coverage_pct": 17.8
+  },
+  "benchmark_source_url": {
+   "present": 112,
+   "missing_or_unknown": 516,
+   "coverage_pct": 17.8
+  },
+  "best_for": {
+   "present": 113,
+   "missing_or_unknown": 515,
+   "coverage_pct": 18.0
+  },
+  "card_required": {
+   "present": 335,
+   "missing_or_unknown": 293,
+   "coverage_pct": 53.3
+  },
+  "category": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "check_url": {
+   "present": 18,
+   "missing_or_unknown": 610,
+   "coverage_pct": 2.9
+  },
+  "commercial_use_free": {
+   "present": 54,
+   "missing_or_unknown": 574,
+   "coverage_pct": 8.6
+  },
+  "context_window": {
+   "present": 41,
+   "missing_or_unknown": 587,
+   "coverage_pct": 6.5
+  },
+  "decision_notes": {
+   "present": 156,
+   "missing_or_unknown": 472,
+   "coverage_pct": 24.8
+  },
+  "expires": {
+   "present": 465,
+   "missing_or_unknown": 163,
+   "coverage_pct": 74.0
+  },
+  "free_models": {
+   "present": 107,
+   "missing_or_unknown": 521,
+   "coverage_pct": 17.0
+  },
+  "free_tier": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "has_free_tier": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "id": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "name": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "notes": {
+   "present": 611,
+   "missing_or_unknown": 17,
+   "coverage_pct": 97.3
+  },
+  "paid_from": {
+   "present": 532,
+   "missing_or_unknown": 96,
+   "coverage_pct": 84.7
+  },
+  "paid_models": {
+   "present": 110,
+   "missing_or_unknown": 518,
+   "coverage_pct": 17.5
+  },
+  "quality_tier": {
+   "present": 112,
+   "missing_or_unknown": 516,
+   "coverage_pct": 17.8
+  },
+  "regions": {
+   "present": 114,
+   "missing_or_unknown": 514,
+   "coverage_pct": 18.2
+  },
+  "regions_source_url": {
+   "present": 114,
+   "missing_or_unknown": 514,
+   "coverage_pct": 18.2
+  },
+  "source_url": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "specialty": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "tagline": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "trains_on_data_free": {
+   "present": 60,
+   "missing_or_unknown": 568,
+   "coverage_pct": 9.6
+  },
+  "url": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "use_cases": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "verified_at": {
+   "present": 628,
+   "missing_or_unknown": 0,
+   "coverage_pct": 100.0
+  },
+  "watermark_free": {
+   "present": 34,
+   "missing_or_unknown": 594,
+   "coverage_pct": 5.4
+  }
+ },
+ "freshness_buckets": {
+  "0_30d": 628,
+  "31_90d": 0,
+  "91_180d": 0,
+  "over_180d": 0
+ },
+ "verification_debt_top50": [
+  {
+   "id": "bugsnag",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.bugsnag.com/pricing/"
+  },
+  {
+   "id": "better-stack",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/"
+  },
+  {
+   "id": "tabnine",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.tabnine.com/contact"
+  },
+  {
+   "id": "continue",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://continue.dev/"
+  },
+  {
+   "id": "sourcegraph-cody",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans"
+  },
+  {
+   "id": "pi-app",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://hey.pi.ai/"
+  },
+  {
+   "id": "tome",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://theproofdesk.com/tome-app-review"
+  },
+  {
+   "id": "visily",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.visily.ai/pricing"
+  },
+  {
+   "id": "levity",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://levity.ai/en/faq"
+  },
+  {
+   "id": "lexis-plus-ai",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page"
+  },
+  {
+   "id": "eliseai",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.eliseai.com/"
+  },
+  {
+   "id": "flair-ai",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://flair.ai/pricing"
+  },
+  {
+   "id": "gong",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.gong.io/pricing"
+  },
+  {
+   "id": "tailor-brands",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.tailorbrands.com/products/logo-maker"
+  },
+  {
+   "id": "coze",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://docs.coze.com/guides/token"
+  },
+  {
+   "id": "github-pages",
+   "age_days": 13,
+   "key_unknowns": 4,
+   "debt_score": 133,
+   "verified_at": "2026-12-17",
+   "source_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  },
+  {
+   "id": "cocounsel",
+   "age_days": 12,
+   "key_unknowns": 4,
+   "debt_score": 132,
+   "verified_at": "2026-12-18",
+   "source_url": "https://legal.thomsonreuters.com/en/products/cocounsel"
+  },
+  {
+   "id": "wellsaid-labs",
+   "age_days": 12,
+   "key_unknowns": 4,
+   "debt_score": 132,
+   "verified_at": "2026-12-18",
+   "source_url": "https://wellsaid.io/pricing"
+  },
+  {
+   "id": "lex",
+   "age_days": 11,
+   "key_unknowns": 4,
+   "debt_score": 131,
+   "verified_at": "2026-12-19",
+   "source_url": "https://www.aiignitions.com/lex-page-review"
+  },
+  {
+   "id": "github-models",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://docs.github.com/en/github-models"
+  },
+  {
+   "id": "baserow-cloud",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://baserow.io/pricing?version=hosted"
+  },
+  {
+   "id": "flagsmith",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.flagsmith.com/pricing"
+  },
+  {
+   "id": "alwaysdata",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.alwaysdata.com/en/offers/"
+  },
+  {
+   "id": "openrouteservice",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://account.heigit.org/info/plans"
+  },
+  {
+   "id": "ocr-space",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://ocr.space/ocrapi"
+  },
+  {
+   "id": "inngest",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.inngest.com/pricing"
+  },
+  {
+   "id": "infisical",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://infisical.com/ai/pricing"
+  },
+  {
+   "id": "backblaze-b2",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing"
+  },
+  {
+   "id": "siliconflow",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.siliconflow.com/pricing"
+  },
+  {
+   "id": "chutes",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://chutes.ai/pricing/"
+  },
+  {
+   "id": "segmind",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.segmind.com/pricing"
+  },
+  {
+   "id": "rev-ai",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.rev.ai/pricing"
+  },
+  {
+   "id": "poolside",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://poolside.ai/blog/introducing-laguna-xs-2-1"
+  },
+  {
+   "id": "augment-code",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.augmentcode.com/pricing"
+  },
+  {
+   "id": "amp",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://ampcode.com/docs/pricing"
+  },
+  {
+   "id": "zed-ai",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://zed.dev/docs/account/plans-and-pricing.md"
+  },
+  {
+   "id": "saladcloud",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://salad.com/pricing/"
+  },
+  {
+   "id": "chroma-cloud",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.trychroma.com/cloud-wind-down"
+  },
+  {
+   "id": "quillbot-app",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://quillbot.com/blog/writing/quillbot-vs-grammarly/"
+  },
+  {
+   "id": "you-com-app",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://support.you.com/kb/s/article/Changes-to-You-Chat-Subscriptions"
+  },
+  {
+   "id": "looka",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://help.looka.com/llms.txt"
+  },
+  {
+   "id": "designs-ai",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://designs.ai/en/pricing?annual=true"
+  },
+  {
+   "id": "hypotenuse-ai",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://hypotenuse.ai/pricing"
+  },
+  {
+   "id": "mem",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://get.mem.ai/pricing"
+  },
+  {
+   "id": "relevance-ai",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://relevanceai.com/docs/get-started/pricing"
+  },
+  {
+   "id": "relay-app",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://relay.app"
+  },
+  {
+   "id": "drift-salesloft",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.salesloft.com/company/newsroom/1-mind-partnership"
+  },
+  {
+   "id": "obviously-ai",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://zams.com/pricing"
+  },
+  {
+   "id": "chegg",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.chegg.com/"
+  },
+  {
+   "id": "lingvanex",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://lingvanex.com/"
+  }
+ ],
+ "debt_total_score": 39264,
+ "products": {
+  "sponsors": {
+   "slots": 3,
+   "rotating": true,
+   "price_usdt_30d": 29,
+   "click_guarantee": 50,
+   "never_buys_ranking": true
+  },
+  "mi_stack": {
+   "account_sync": true,
+   "public_opt_in": true,
+   "readme_card": true
+  },
+  "claim": {
+   "free": true,
+   "methods": [
+    "dns_txt",
+    "domain_email",
+    "badge_embed"
+   ],
+   "never_says_verified": true
+  },
+  "newsletter": {
+   "segmented_by_category": true,
+   "double_opt_in": true,
+   "zero_mail_empty_week": true
+  }
+ }
+}
