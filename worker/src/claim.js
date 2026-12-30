@@ -27,9 +27,41 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 const SERVICE_BY_ID = new Map(SERVICES.map(s => [s.id, s]));
 const SITE = "https://freequota.pages.dev";
 // Common multi-label public suffixes (registrable domain = suffix + 1).
-const MULTI_SUFFIX = new Set(["co.uk", "org.uk", "ac.uk", "com.au", "net.au",
-  "co.nz", "com.br", "com.mx", "com.ar", "co.jp", "co.kr", "com.cn",
-  "com.tw", "com.sg", "com.hk", "co.in", "com.co", "com.pe", "com.ve"]);
+// Shared-platform suffixes matter most: without github.io/pages.dev/etc.
+// a service on foo.github.io would make github.io itself "acceptable"
+// and every other tenant (evil.github.io) could claim the listing.
+const MULTI_SUFFIX = new Set(["co.uk", "org.uk", "ac.uk", "gov.uk", "sch.uk",
+  "nhs.uk", "police.uk", "com.au", "net.au", "org.au", "gov.au", "edu.au",
+  "asn.au", "id.au", "co.nz", "org.nz", "net.nz", "ac.nz", "govt.nz",
+  "com.br", "net.br", "org.br", "gov.br", "com.mx", "org.mx", "com.ar",
+  "net.ar", "org.ar", "co.jp", "or.jp", "ne.jp", "ac.jp", "go.jp",
+  "co.kr", "or.kr", "ne.kr", "com.cn", "net.cn", "org.cn", "gov.cn",
+  "edu.cn", "com.tw", "org.tw", "net.tw", "com.hk", "org.hk", "net.hk",
+  "com.sg", "org.sg", "net.sg", "co.in", "firm.in", "net.in", "org.in",
+  "gen.in", "ind.in", "gov.in", "ac.in", "com.co", "net.co", "org.co",
+  "com.pe", "org.pe", "com.ve", "co.za", "org.za", "net.za", "gov.za",
+  "com.eg", "com.ng", "org.ng", "com.pk", "org.pk", "com.bd", "com.np",
+  "com.lk", "co.id", "or.id", "ac.id", "co.th", "or.th", "ac.th",
+  "com.my", "org.my", "net.my", "com.ph", "org.ph", "net.ph", "com.vn",
+  "net.vn", "org.vn", "com.tr", "org.tr", "net.tr", "com.ua", "net.ua",
+  "org.ua", "net.ru", "org.ru", "co.il", "org.il", "ac.il", "gov.il",
+  "com.sa", "com.ae", "com.qa", "com.kw", "com.bh", "com.om", "com.jo",
+  "com.lb", "com.ec", "com.py", "com.uy", "com.bo", "com.gt", "com.do",
+  "com.cu", "com.jm", "com.tt", "co.ke", "or.ke", "co.tz", "co.ug",
+  "com.gh", "com.et", "com.kh", "com.mm", "com.np", "co.cr", "com.pa",
+  "com.sv", "com.ni", "com.hn", "com.pr",
+  // Shared hosting / tenant platforms: control of one tenant subdomain
+  // proves nothing about another tenant, or about the platform domain.
+  "github.io", "gitlab.io", "pages.dev", "workers.dev", "vercel.app",
+  "netlify.app", "herokuapp.com", "appspot.com", "firebaseapp.com",
+  "web.app", "azurewebsites.net", "cloudfront.net", "s3.amazonaws.com",
+  "blogspot.com", "wordpress.com", "typepad.com", "tumblr.com",
+  "githubusercontent.com", "gitlab.io", "bitbucket.io", "surge.sh",
+  "fly.dev", "railway.app", "render.com", "onrender.com", "deno.dev",
+  "replit.app", "repl.co", "glitch.me", "pythonanywhere.com",
+  "streamlit.app", "hf.space", "gradio.live", "ngrok.io", "ngrok-free.app",
+  "trycloudflare.com", "r2.dev", "b-cdn.net", "fastly.net",
+  "azureedge.net", "cloudapp.net", "trafficmanager.net"]);
 
 const CORS = { "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
@@ -55,7 +87,13 @@ const page = (title, text) => new Response(
 export function registrableDomain(host) {
   const h = String(host || "").toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
   const labels = h.split(".").filter(Boolean);
-  if (labels.length < 2 || !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(h))
+  // ASCII/punycode only (a Unicode homoglyph can never match), DNS size
+  // limits, and never an IP literal: 127.0.0.1 is not a registrable
+  // domain and must not collapse to a bogus "0.1" acceptable domain.
+  if (labels.length < 2 || h.length > 253 ||
+      labels.some(l => l.length > 63) ||
+      /^\d+$/.test(labels[labels.length - 1]) ||
+      !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(h))
     return null;
   const last2 = labels.slice(-2).join(".");
   return MULTI_SUFFIX.has(last2) && labels.length >= 3
@@ -131,7 +169,11 @@ export function completenessBadge(service, claimRow, now = Date.now()) {
   if (!service) return { status: 404, svg: badgeSvg("listing", "unknown service", "#999") };
   const c = completeness(service, now);
   const state = claimState(claimRow, now);
-  if (isClaimVerified(claimRow, now))
+  // Re-check the claimed domain against the listing as it stands today:
+  // if the service moved to a different domain, an old claim on the
+  // previous domain no longer proves ownership of this listing.
+  if (isClaimVerified(claimRow, now) &&
+      (!claimRow.domain || domainMatchesService(claimRow.domain, service)))
     return { status: 200, state,
       svg: badgeSvg("listing", `owner-claimed · ${c.percent}% complete`, "#2ea44f") };
   if (state === "stale")
@@ -173,13 +215,13 @@ export function validateClaimStart(body, services = SERVICE_BY_ID) {
     return { error: "valid contact_email required" };
   const domains = acceptableDomains(service);
   if (method === "email_domain") {
-    const emailDomain = contact.split("@")[1];
+    const emailDomain = contact.split("@")[1].replace(/\.$/, "");
     if (!domainMatchesService(emailDomain, service))
       return { error: `email must be on the service domain (${domains.join(" or ")})` };
     return { ok: true, service, method, contact_email: contact, domain: emailDomain, page_url: null };
   }
   const domain = String(body.domain || registrableDomain(hostOf(service.url) || "") || "")
-    .toLowerCase().replace(/^www\./, "");
+    .trim().toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
   if (!domainMatchesService(domain, service))
     return { error: `domain must be the service domain (${domains.join(" or ")})` };
   let pageUrl = null;
@@ -276,6 +318,12 @@ export async function checkBadgeEmbed(pageUrl, serviceId, token, service, fetchI
   const finalHost = hostOf(r.url || pageUrl);
   if (!finalHost || !domainMatchesService(finalHost, service))
     return { ok: false, error: "page redirected off the service domain" };
+  // No https -> http downgrade on the way: a plaintext final page can
+  // be rewritten in transit, so its badge/meta proves nothing.
+  let finalProto = null;
+  try { finalProto = new URL(r.url || pageUrl).protocol; } catch { /* below */ }
+  if (finalProto !== "https:")
+    return { ok: false, error: "page redirected to a non-https URL" };
   const html = (await r.text()).slice(0, 512 * 1024);
   const badge = html.includes(`/api/service-claim/badge/${serviceId}.svg`) ||
     html.includes(`/badge/${serviceId}.svg`);
@@ -340,7 +388,7 @@ const adminGate = (req, env) => !env.SPONSOR_ADMIN_SECRET
   ? json({ error: "admin not configured" }, 503)
   : isAdmin(req, env) ? null : json({ error: "admin secret required" }, 401);
 
-async function currentClaim(env, serviceId) {
+export async function currentClaim(env, serviceId) {
   await ensureClaims(env);
   const rows = (await env.DB.prepare(
     "SELECT * FROM service_claims WHERE service_id=? AND status='verified' ORDER BY id DESC")
