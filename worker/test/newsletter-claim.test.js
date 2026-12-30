@@ -185,13 +185,30 @@ test("completeness + badge: owner-claimed only after verification, never 'verifi
 test("checkDnsTxt / checkBadgeEmbed fail closed", async () => {
   const token = "a".repeat(64);
   const dnsOk = async url => ({ ok: true, json: async () => ({
-    Answer: url.includes("_freequota-claim")
-      ? [{ data: `"freequota-claim=${token}"` }] : [] }) });
+    Status: 0, Answer: url.includes("_freequota-claim")
+      ? [{ type: 16, name: "_freequota-claim.clerk.com",
+           data: `"freequota-claim=${token}"` }] : [] }) });
   assert.equal((await checkDnsTxt("clerk.com", token, dnsOk)).ok, true);
   const dnsMiss = async () => ({ ok: true, json: async () => ({ Answer: [] }) });
   assert.equal((await checkDnsTxt("clerk.com", token, dnsMiss)).ok, false);
   const dnsDown = async () => { throw new Error("down"); };
   assert.equal((await checkDnsTxt("clerk.com", token, dnsDown)).ok, false);
+  // Hardened: substring, apex-only and single-resolver sightings fail.
+  const dnsSubstring = async () => ({ ok: true, json: async () => ({
+    Status: 0, Answer: [{ type: 16, name: "_freequota-claim.clerk.com",
+      data: `"x freequota-claim=${token} y"` }] }) });
+  assert.equal((await checkDnsTxt("clerk.com", token, dnsSubstring)).ok, false);
+  const dnsOneResolver = async url => ({ ok: true, json: async () => ({
+    Status: 0, Answer: url.includes("cloudflare")
+      ? [{ type: 16, name: "_freequota-claim.clerk.com",
+           data: `"freequota-claim=${token}"` }] : [] }) });
+  const one = await checkDnsTxt("clerk.com", token, dnsOneResolver);
+  assert.equal(one.ok, false);
+  assert.equal(one.resolvers_seen, 1);
+  const dnsMultiString = async () => ({ ok: true, json: async () => ({
+    Status: 0, Answer: [{ type: 16, name: "_freequota-claim.clerk.com.",
+      data: `"freequota-claim=${token.slice(0, 32)}" "${token.slice(32)}"` }] }) });
+  assert.equal((await checkDnsTxt("clerk.com", token, dnsMultiString)).ok, true);
 
   const pageOk = async () => ({ ok: true, url: "https://clerk.com/",
     text: async () => `<img src="https://freequota.pages.dev/api/service-claim/badge/clerk.svg">` });
@@ -224,7 +241,8 @@ test("claim dns_txt: verify gates owner-claimed, report + suggest + reconfirm", 
     { claim_id: start.claim_id, token: start.token }, { now, fetchImpl: dnsMiss });
   assert.equal(r.status, 422);
   const dnsOk = async () => ({ ok: true, json: async () => ({
-    Answer: [{ data: `"freequota-claim=${start.token}"` }] }) });
+    Status: 0, Answer: [{ type: 16, name: "_freequota-claim.clerk.com",
+      data: `"freequota-claim=${start.token}"` }] }) });
   r = await cl("/api/service-claim/verify",
     { claim_id: start.claim_id, token: start.token }, { now, fetchImpl: dnsOk });
   const done = await r.json();

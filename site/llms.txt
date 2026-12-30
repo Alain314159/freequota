@@ -24,6 +24,11 @@
 - [Badge](https://freequota.pages.dev/badge/): embeddable verified-free-tier badge
 - [Weekly newsletter](https://freequota.pages.dev/newsletter/): one email a week at most, only with verified changes, double opt-in
 - [Claim your listing](https://freequota.pages.dev/claim/): free owner claim by domain proof; never affects ranking or verified status
+- [Deals and startup credits](https://freequota.pages.dev/deals/): labelled credits/trials with expiry, never presented as recurring free tiers
+- [Stack-0 calculator](https://freequota.pages.dev/stack0/) and [quiz](https://freequota.pages.dev/quiz/): build a 0 USD stack from verified fields only
+- [0 USD ceiling calculator](https://freequota.pages.dev/ceiling/): is a stated need covered inside verified free quotas, honest gaps
+- [Account](https://freequota.pages.dev/account/): passwordless magic-link favorites sync and opt-in public stack
+- [Embeddable widget](https://freequota.pages.dev/widget.js): search + latest verified changes widget (docs in repo data/TELEGRAM-WIDGETS-LLMS.md)
 - [Zenodo archive](https://doi.org/10.5281/zenodo.25769525): archived dataset, concept DOI 10.5281/zenodo.25769525 (version 10.5281/zenodo.25769526), creator zorvanx
 - [Hugging Face dataset](https://huggingface.co/datasets/zorvanx/freequota-free-tiers): zorvanx/freequota-free-tiers mirror
 - [Español](https://freequota.pages.dev/es/): Spanish landing, category, alternatives, compare, changes, statistics, dataset, badge, methodology and about pages (per-service data in English, disclosed)
@@ -36,6 +41,7 @@
 - [services.csv](https://freequota.pages.dev/data/services.csv): flat table
 - [changes.json](https://freequota.pages.dev/data/changes.json): confirmed changes
 - [RSS feed](https://freequota.pages.dev/feed.xml): free-tier changes
+- [JSON Feed](https://freequota.pages.dev/feed.json): verified changes with evidence
 - [GitHub](https://github.com/Alain314159/freequota): source, dataset history and corrections
 
 ## For agents
@@ -43,5 +49,5 @@
 - [Developer docs](https://freequota.pages.dev/developers/): JSON API + remote MCP, no auth
 - [API v1](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1): search/filter services, categories, changes, stats (MIT)
 - [OpenAPI](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json)
-- MCP endpoint (Streamable HTTP, stateless): https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp — tools buscar_servicios, obtener_servicio, listar_categorias, cambios_recientes, estadisticas
+- MCP endpoint (Streamable HTTP, stateless): https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp — tools buscar_servicios, obtener_servicio, listar_categorias, cambios_recientes, estadisticas, historial_servicio
 - [llms-full.txt](https://freequota.pages.dev/llms-full.txt): every service, one line each with verified_at + source

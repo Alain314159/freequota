@@ -291,23 +291,56 @@ export function ownerReportData(service, claimRow, { now = Date.now(), changes =
 }
 
 // ---- Verification checks (injectable fetch for tests) ----
-// DNS TXT via DNS-over-HTTPS. Looks for freequota-claim=<token> at
-// _freequota-claim.<domain> first, then the apex.
+// DNS TXT via DNS-over-HTTPS, hardened: the token must be the WHOLE
+// TXT value at the scoped _freequota-claim.<domain> name (apex records
+// like SPF never count, substrings never count), and TWO independent
+// resolvers (Cloudflare + Google) must both see it — one poisoned or
+// stale resolver alone can never activate a claim. Multi-string TXT
+// values are joined per RFC 1035 before the exact comparison.
+export function parseTxtData(data) {
+  const parts = [...String(data || "").matchAll(/"((?:[^"\\]|\\.)*)"/g)]
+    .map(m => m[1].replace(/\\(.)/g, "$1"));
+  return parts.length ? parts.join("") : String(data || "").trim();
+}
+const DOH = [
+  ["cloudflare", n => `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(n)}&type=TXT`],
+  ["google", n => `https://dns.google/resolve?name=${encodeURIComponent(n)}&type=TXT`],
+];
 export async function checkDnsTxt(domain, token, fetchImpl = fetch) {
-  for (const name of [`_freequota-claim.${domain}`, domain]) {
+  if (!/^[0-9a-f]{64}$/.test(token || "") || !registrableDomain(domain))
+    return { ok: false, error: "invalid claim token or domain" };
+  const name = `_freequota-claim.${domain}`;
+  const seen = [];
+  for (const [resolver, urlOf] of DOH) {
+    let found = false;
     try {
-      const r = await fetchImpl(
-        `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=TXT`,
-        { headers: { Accept: "application/dns-json" } });
-      if (!r.ok) continue;
-      const d = await r.json();
-      for (const a of d.Answer || []) {
-        const txt = String(a.data || "").replace(/["\s]/g, "");
-        if (txt === `freequota-claim=${token}`) return { ok: true, record: name };
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      let r;
+      try {
+        r = await fetchImpl(urlOf(name),
+          { headers: { Accept: "application/dns-json" }, signal: ctl.signal });
+      } finally { clearTimeout(timer); }
+      if (r.ok) {
+        const d = await r.json();
+        // Status 0 = NOERROR; anything else (SERVFAIL/NXDOMAIN) is a no.
+        if (d.Status === 0)
+          found = (d.Answer || []).some(a =>
+            (a.type === 16 || a.type == null) &&
+            String(a.name || name).replace(/\.$/, "").toLowerCase() === name &&
+            parseTxtData(a.data) === `freequota-claim=${token}`);
       }
-    } catch { /* try next name; failure is never a positive */ }
+    } catch { /* resolver down counts as not-seen, never as positive */ }
+    seen.push(found);
+    if (found) continue;
+    // First resolver missing it may just be propagation: still ask the
+    // second so the error can say whether anyone sees the record.
   }
-  return { ok: false, error: "TXT record freequota-claim=<token> not found (DNS may need minutes to propagate)" };
+  if (seen.every(Boolean)) return { ok: true, record: name, resolvers: DOH.map(d => d[0]) };
+  return { ok: false, resolvers_seen: seen.filter(Boolean).length,
+    error: seen.some(Boolean)
+      ? "TXT record seen by only one resolver; wait for DNS propagation and verify again"
+      : "TXT record freequota-claim=<token> not found at _freequota-claim (DNS may need minutes to propagate)" };
 }
 // Badge embed: the claimed page (https, service domain — enforced at
 // start and re-checked on the final URL after redirects) must contain
