@@ -270,8 +270,16 @@ function compareTableHtml(services) {
 
 /* Web search = shared coreSearch over the loaded dataset with the UI
    filter state as opts (identical logic to the Worker API/MCP). */
+let _searchCache = { key: null, services: null, result: null };
 function searchServices(opts = {}) {
-  return coreSearch(state.services, {
+  const cacheKey = JSON.stringify([state.q, state.cat, state.card, state.nocard,
+    state.noexpire, state.free, state.access, state.use, state.commercial,
+    state.notrain, state.noads, state.nowatermark, state.country,
+    state.includeUnknown, state.sort, state.stackOnly,
+    state.stackOnly ? activeStackIds() : null, opts, state.services.length]);
+  if (_searchCache.key === cacheKey && _searchCache.services === state.services)
+    return _searchCache.result;
+  const result = coreSearch(state.services, {
     q: state.q, cat: state.cat, card: state.card, nocard: state.nocard,
     noexpire: state.noexpire, free: state.free, access: state.access,
     use: state.use, commercial: state.commercial, notrain: state.notrain,
@@ -279,6 +287,8 @@ function searchServices(opts = {}) {
     country: state.country, includeUnknown: state.includeUnknown,
     sort: state.sort,
     stackIds: state.stackOnly ? activeStackIds() : null, ...opts });
+  _searchCache = { key: cacheKey, services: state.services, result };
+  return result;
 }
 
 /* ---------- cards ---------- */
@@ -398,14 +408,19 @@ function cardHtml(s) {
 }
 
 function summaryLineHtml(s){
-  const card = s.card_required === false ? "no card" : s.card_required === true ? "card required" : "card unknown";
+  const card = s.card_required === false ? t("no card", "sin tarjeta")
+    : s.card_required === true ? t("card required", "tarjeta requerida")
+    : t("card unknown", "tarjeta no consta");
   const trial = trialLabel(s);
   const offer = s.has_free_tier === false
-    ? (trial === "only" ? "trial/credit only, no recurring free tier" : "no recurring free tier")
-    : (trial ? "free tier incl. trial/credit" : "free tier");
+    ? (trial === "only" ? t("trial/credit only, no recurring free tier", "solo prueba/crédito, sin nivel gratuito recurrente")
+       : t("no recurring free tier", "sin nivel gratuito recurrente"))
+    : (trial ? t("free tier incl. trial/credit", "nivel gratuito con prueba/crédito")
+       : t("free tier", "nivel gratuito"));
   const st = statusLabel(s);
-  const full = `${s.name} · ${st ? st + " · " : ""}${categoryLabel(s.category)} · ${offer} · ${s.free_tier || ""} · ${card} · ${s.expires || "expiry unknown"} · verified ${s.verified_at || "—"}`;
-  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a>${cardActionsHtml(s)}${st ? ` · <strong>${esc(st)}</strong>` : ""} · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires || "expiry unknown")} · verified ${esc(s.verified_at || "—")}</div>`;
+  const expiry = s.expires || t("expiry unknown", "vencimiento no consta");
+  const full = `${s.name} · ${st ? st + " · " : ""}${categoryLabel(s.category)} · ${offer} · ${s.free_tier || ""} · ${card} · ${expiry} · ${t("verified", "verificado")} ${s.verified_at || "—"}`;
+  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a>${cardActionsHtml(s)}${st ? ` · <strong>${esc(st)}</strong>` : ""} · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(expiry)} · ${t("verified", "verificado")} ${esc(s.verified_at || "—")}</div>`;
 }
 function tableRowHtml(s) {
   const benchSource = safeUrl(s.benchmark_source_url);
@@ -414,19 +429,21 @@ function tableRowHtml(s) {
         <th scope="row"><a href="${esc(servicePath(s))}">${esc(s.name)}</a>${statusLabel(s) ? `<br><strong>${esc(statusLabel(s))}</strong>` : ""}</th>
         <td>${esc(categoryLabel(s.category))}</td>
         <td>${s.has_free_tier === false
-          ? (trialLabel(s) === "only" ? "⚠️ Trial/credit only · no recurring free tier: " : "❌ No recurring free tier: ")
-          : (trialLabel(s) ? "✅ Free tier + trial/credit: " : "✅ Free tier: ")}${esc(s.free_tier)}</td>
+          ? (trialLabel(s) === "only" ? t("⚠️ Trial/credit only · no recurring free tier: ", "⚠️ Solo prueba/crédito · sin nivel gratuito recurrente: ")
+             : t("❌ No recurring free tier: ", "❌ Sin nivel gratuito recurrente: "))
+          : (trialLabel(s) ? t("✅ Free tier + trial/credit: ", "✅ Nivel gratuito + prueba/crédito: ")
+             : t("✅ Free tier: ", "✅ Nivel gratuito: "))}${esc(s.free_tier)}</td>
         <td>${accessLabel(s)}</td>
-        <td>${s.card_required === false ? "No" : s.card_required === true ? "Yes" : "unknown"}</td>
-        <td>${esc(s.expires || "unknown")}</td>
-        <td>${esc(s.paid_from || "unknown")}</td>
+        <td>${s.card_required === false ? "No" : s.card_required === true ? t("Yes", "Sí") : t("unknown", "no consta")}</td>
+        <td>${esc(s.expires || t("unknown", "no consta"))}</td>
+        <td>${esc(s.paid_from || t("unknown", "no consta"))}</td>
         <td>${DECISION_FIELDS.map(([key, label]) => {
           const v = s[key];
           const val = v === true ? t("yes", "sí") : v === false ? "no" : t("unknown", "no consta");
           return `${esc(t(label, {commercial_use_free:"Uso comercial",trains_on_data_free:"Entrena con datos",ads_free_tier:"Anuncios",watermark_free:"Marca de agua"}[key] || label))}: ${val}`;
         }).join("<br>")}</td>
         <td>${esc(s.free_models || "—")}</td>
-        <td>${esc(s.benchmark || "—")}${benchSource ? ` (<a href="${esc(benchSource)}" rel="noopener" target="_blank">source</a>)` : ""}</td>
+        <td>${esc(s.benchmark || "—")}${benchSource ? ` (<a href="${esc(benchSource)}" rel="noopener" target="_blank">${t("source", "fuente")}</a>)` : ""}</td>
         <td>${cardActionsHtml(s)}</td>
       </tr>`;
 }
@@ -522,6 +539,7 @@ function syncUrl(push = false) {
     set("sort", state.sort !== "relevance" ? state.sort : ""); set("country", state.country);
     for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
     set("view", state.view && state.view!=="cards" ? state.view : "");
+    set("cats", state.catAll ? "1" : "");
     set("lang", state.lang === "es" ? "es" : "");
     set("include_unknown", state.includeUnknown ? "1" : "");
     set("compare", state.compare.length ? state.compare.join(",") : "");
@@ -544,6 +562,7 @@ function readUrlState() {
   state.access = ["api", "app", "both"].includes(params.get("access")) ? params.get("access") : "all";
   state.view = ["table","summary"].includes(params.get("view")) ? params.get("view") : "cards"; state.table = state.view==="table";
   state.cat = params.get("cat") || "all";
+  state.catAll = params.get("cats") === "1";
   state.use = params.get("use") || "all";
   state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
   // Shared ISO validation: ?country=ZZ is not a country, canonicalize away.
@@ -646,6 +665,14 @@ function translateControls() {
     const el = $("#" + id)?.closest("label");
     if (el && el.lastChild) el.lastChild.textContent = t(en, es);
   }
+  document.querySelectorAll("#compare thead th").forEach((th, i) => {
+    const labels = [["Service","Servicio"],["Topic","Tema"],["Free tier","Nivel gratuito"],
+      ["Access","Acceso"],["Card?","¿Tarjeta?"],["Expires","Vence"],
+      ["Paid from","De pago desde"],["Decision fields","Campos de decisión"],
+      ["Free models","Modelos gratuitos"],["Benchmark","Benchmark"],
+      ["Save / compare","Guardar / comparar"]];
+    if (labels[i]) th.textContent = t(labels[i][0], labels[i][1]);
+  });
   const catmap = $("#catmap");
   if (catmap) catmap.setAttribute("aria-label", t("Category map", "Mapa de categorías"));
   const af = $("#active-filters");
@@ -879,9 +906,10 @@ function categoryCounts() {
     state.services.length]);
   if (catCountsCache.key === key) return catCountsCache.cats;
   const m = new Map();
-  // Rescue included: chip counts describe the list actually shown
-  // (closest matches), so a chip never promises 0 beside results.
-  for (const s of searchServices({ ignoreCat: true }).list)
+  // No rescue in chip counts: selecting a category disables rescue,
+  // so the count must be exactly what the click will list (AND count),
+  // never a rescued closest-match count that vanishes on click.
+  for (const s of searchServices({ ignoreCat: true, noRescue: true }).list)
     m.set(s.category, (m.get(s.category) || 0) + 1);
   // Stable pill order: count desc, then label collation, then category id.
   const cats = [...m.entries()].sort((a, b) => b[1] - a[1] ||
@@ -945,6 +973,25 @@ const FILTER_LABELS_ES = { nocard:"Sin tarjeta", noexpire:"Nunca vence", commerc
 function activeFilters() {
   const out = [];
   if (state.q.trim()) out.push(["q", `“${state.q.trim()}”`]);
+  // Parsed query intents are visible too: a hard filter hiding in the
+  // search text must never be invisible (country, trial, exact access,
+  // decision values, free API, union).
+  if (state.q.trim()) {
+    const parsed = parseQuery(state.q);
+    const intent = (label) => out.push(["q", label]);
+    if (parsed.union) intent(t("any of: ", "cualquiera de: ") + parsed.union.join(" / "));
+    for (const c of parsed.countries || [])
+      intent(t("Not known excluded: ", "No consta excluido: ") + c);
+    if (parsed.noCard) intent(t("No card (from search)", "Sin tarjeta (de la búsqueda)"));
+    if (parsed.trialOnly) intent(t("Trial/credit only (from search)", "Solo prueba/crédito (de la búsqueda)"));
+    if (parsed.noTrial) intent(t("No trial (from search)", "Sin prueba (de la búsqueda)"));
+    if (parsed.creditOnly) intent(t("Credit offers (from search)", "Ofertas con créditos (de la búsqueda)"));
+    if (parsed.freeApi) intent(t("Free API (from search)", "API gratuita (de la búsqueda)"));
+    if (parsed.accessExact) intent(t("Access exactly: ", "Acceso exacto: ") + parsed.accessExact);
+    if (parsed.taxonomy) intent(t("Category/use: ", "Categoría/uso: ") + parsed.taxonomy);
+    for (const [k, v] of Object.entries(parsed.require || {}))
+      intent(`${INTENT_LABELS[k] || k}: ${v === null ? t("unknown", "no consta") : v}`);
+  }
   if (state.cat !== "all") out.push(["cat", categoryLabel(state.cat)]);
   if (state.use !== "all") out.push(["use", t("Use case: ", "Caso de uso: ") + useCaseLabel(state.use)]);
   for (const k of Object.keys(FILTER_LABELS)) if (state[k])
@@ -1105,11 +1152,13 @@ function render() {
       msgs.push(t(`“Never expires” is on: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`,
                   `«Nunca vence» está activado: solo se muestran niveles confirmados sin vencimiento; ${n} servicio${n === 1 ? "" : "s"} con vencimiento desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
-    if (state.country) {
+    const queryCountry = (parsed.countries || [])[0] || "";
+    if (state.country || queryCountry) {
+      const shownCountry = state.country || queryCountry;
       const n = list.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
       const termsN = list.filter((s) => s.region_scope === "terms-restricted" || s.region_scope === "supported-list").length;
-      msgs.push(t(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services and ${termsN} carry terms/supported-list restrictions without a recorded exclusion for ${state.country}, so inclusion is not confirmed availability.`,
-                  `País ${state.country}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes y ${termsN} tienen restricciones en términos o lista de países sin exclusión registrada para ${state.country}, así que aparecer no confirma disponibilidad.`));
+      msgs.push(t(`Country ${shownCountry}: only services known to exclude it are hidden; region is unknown for ${n} matching services and ${termsN} carry terms/supported-list restrictions without a recorded exclusion for ${shownCountry}, so inclusion is not confirmed availability.`,
+                  `País ${shownCountry}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes y ${termsN} tienen restricciones en términos o lista de países sin exclusión registrada para ${shownCountry}, así que aparecer no confirma disponibilidad.`));
     }
     // One distinct count + button for every unknown-hiding filter (no-card
     // and the decision filters): include_unknown=1 lets them through.
@@ -1233,8 +1282,13 @@ function bindControls() {
   document.addEventListener("click", (e) => {
     const c = e.target.closest ? e.target.closest("[data-cat],[data-cat-all],[data-remove-filter]") : null;
     if (!c) return;
-    if (c.dataset.catAll) { state.catAll = !state.catAll; renderCatMap(); return; }
-    if (c.dataset.cat) { state.cat = state.cat === c.dataset.cat ? "all" : c.dataset.cat; state.shown = PAGE_SIZE; syncUrl(true); render(); scrollToResults(); return; }
+    if (c.dataset.catAll) { state.catAll = !state.catAll; syncUrl(true); renderCatMap();
+      const b = document.querySelector("[data-cat-all]"); if (b) b.focus({ preventScroll: true }); return; }
+    if (c.dataset.cat) { const cat = c.dataset.cat;
+      state.cat = state.cat === cat ? "all" : cat; state.shown = PAGE_SIZE;
+      syncUrl(true); render();
+      const b = document.querySelector(`[data-cat="${CSS.escape(cat)}"]`);
+      if (b) b.focus({ preventScroll: true }); return; }
     const k = c.dataset.removeFilter;
     if (k === "q") { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
     else if (k === "cat") state.cat = "all";
@@ -1248,6 +1302,8 @@ function bindControls() {
     else if (k === "card") { state.card = "any"; state.nocard = false; }
     else if (k in FILTER_LABELS) { state[k] = false; if (k === "nocard") state.card = "any"; }
     state.shown = PAGE_SIZE; reflectControls(); syncUrl(true); render();
+    const next = document.querySelector("[data-remove-filter]") || $("#q");
+    if (next) next.focus({ preventScroll: true });
   });
   document.addEventListener("click", (e) => {
     const btn = e.target.closest ? e.target.closest("[data-view]") : null;

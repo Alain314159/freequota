@@ -77,7 +77,8 @@ export function searchServices({ q = "", category = "", card = null, free = null
   });
   const rows = r.list;
   const total = rows.length;
-  const requestedLimit = limit; limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
+  const requestedLimit = limit, requestedOffset = offset;
+  limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
   const page = rows.slice(offset, offset + limit);
   const require = { ...r.parsed.require };
   if (card !== null && card !== undefined)
@@ -85,10 +86,15 @@ export function searchServices({ q = "", category = "", card = null, free = null
   else if (r.parsed.noCard) require.card_required = false;
   return { total, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100,
     limit_clamped: String(limit) !== String(requestedLimit ?? 20),
+    offset_clamped: String(offset) !== String(requestedOffset ?? 0),
     next_offset: offset + page.length < total ? offset + page.length : null,
     intents: { require, no_expire: r.parsed.noExpire, trial_only: r.parsed.trialOnly,
                no_trial: !!r.parsed.noTrial, exclude_closed: !!r.parsed.excludeClosed,
                free_only: r.parsed.freeOnly, no_free_only: r.parsed.noFreeOnly,
+               country: r.parsed.countries || [], access_exact: r.parsed.accessExact,
+               credit_only: !!r.parsed.creditOnly, free_api: !!r.parsed.freeApi,
+               taxonomy: r.parsed.taxonomy || null, union: r.parsed.union || null,
+               neutral: !!r.parsed.neutral,
                include_unknown: !!includeUnknown },
     rescued: r.rescued, contradiction: r.contradiction,
     hidden_unknown: includeUnknown ? {} : r.hiddenUnknown,
@@ -135,9 +141,10 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
       && (!svc || c.service_id === svc || String(c.service||"").toLowerCase() === svc)
       && (!type || c.type === type))
     .sort((a, b) => b.date.localeCompare(a.date) || String(a.service_id||a.service).localeCompare(String(b.service_id||b.service)));
-  const requestedLimit = limit; limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
+  const requestedLimit = limit, requestedOffset = offset;
+  limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
   const page = rows.slice(offset, offset + limit);
-  return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100, limit_clamped: String(limit) !== String(requestedLimit ?? 20), since: since||null, until: until||null,
+  return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100, limit_clamped: String(limit) !== String(requestedLimit ?? 20), offset_clamped: String(offset) !== String(requestedOffset ?? 0), since: since||null, until: until||null,
     next_offset: offset + page.length < rows.length ? offset + page.length : null,
     results: page.map(c => { const o = stripInternal(c);
       for (const k of ["date","service","service_id","summary","source_url","type"])
@@ -479,7 +486,12 @@ export function handleMcp(body) {
   if (!body || typeof body !== "object" || body.jsonrpc !== "2.0" || typeof body.method !== "string")
     return { status: 400, body: { jsonrpc: "2.0", id: body?.id ?? null, error: { code: -32600, message: "invalid request" } } };
   const { id, method, params = {} } = body;
-  if (id === undefined || id === null) return { status: 202, body: null }; // notification
+  if (id === undefined) return { status: 202, body: null }; // notification
+  // id null / boolean / object is an invalid request, not a
+  // notification: JSON-RPC ids are string or number.
+  if (id === null || (typeof id !== "string" && typeof id !== "number"))
+    return { status: 400, body: { jsonrpc: "2.0", id: null,
+      error: { code: -32600, message: "invalid request: id must be string or number" } } };
   const ok = result => ({ status: 200, body: { jsonrpc: "2.0", id, result } });
   const err = (code, message) => ({ status: 200, body: { jsonrpc: "2.0", id, error: { code, message } } });
   switch (method) {

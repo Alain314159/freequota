@@ -256,7 +256,7 @@ def main() -> None:
     # text arrives in the delta and reindexes.
     keep = ("id","name","category","tagline","free_tier","card_required","expires",
             "url","source_url","verified_at","has_free_tier","offer_type","access_type","paid_from",
-            "use_cases","specialty","free_models","paid_models","best_for","regions",
+            "use_cases","specialty","api_free_tier","free_models","paid_models","best_for","regions",
             "benchmark","service_status","context_window","trains_on_data_free",
             "ads_free_tier","commercial_use_free","watermark_free","quality_tier",
             "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count",

@@ -14,7 +14,7 @@ export function isFiniteFree(s) {
     FINITE_RE.test(String(s.expires || "")) ||
     FINITE_RE.test(String(s.free_tier || ""));
 }
-const RECURRING_CUE_RE = /per month|\/month|\/mo\b|monthly|per day|\/day|daily|per week|weekly|unlimited|free forever|forever free|\$0\s*\/\s*(mo|month)|free plan|free tier|reset|indefinitely/i;
+const RECURRING_CUE_RE = /per month|\/month|\/mo\b|monthly|per day|\/day|daily|per week|weekly|unlimited|free forever|forever free|\$0\s*\/\s*(mo|month)|free plan|free tier|reset|indefinitely|self-hosted[^.;]*\bfree\b|free and open source|free without sign-?up/i;
 export function isSustainableFree(s) {
   // A $0/month stack needs a recurring free tier. A recurring tier plus
   // a one-time signup bonus stays in (the bonus is extra, the tier
@@ -45,7 +45,18 @@ export function isSustainableFree(s) {
   // a standing tier; recurring + bonus (cue present) stays in.
   const ft = String(s.free_tier || "");
   if (/trial key/i.test(ft)) return false;
+  // Finite credit total with no per-period quota is not recurring,
+  // even beside "expires: never" (Durable/Mixedbread shape).
+  if (/\b\d[\d,]* (ai )?credits? total\b|\bone-time credits?\b/i.test(ft) &&
+      !/per month|\/month|monthly|per day|\/day|daily|each month|reset/i.test(ft))
+    return false;
+  // Listen-only (0 download/export) and development-only quotas are
+  // not a usable $0 stack pick (Kits/NewsAPI shape).
+  if (/\b0 (download|export)/i.test(ft) ||
+      /development\/?testing only|development-environment only|not for (staging or )?production/i.test(ft + " " + (s.notes || "")))
+    return false;
   if (/free trial|one-time (credits?|grant)|no card for trial/i.test(ft) &&
+      !recurring &&
       !/per month|\/month|monthly|per day|daily|unlimited|forever|reset/i.test(ft))
     return false;
   // Trial wording in expires excludes; trial/bonus wording in the
@@ -175,6 +186,7 @@ export function stack0(services, categories, { noCardOnly = false } = {}) {
     covered: picks.length, requested: categories.length };
 }
 export function hasFreeApi(s) {
+  if (s.api_free_tier === false) return false;
   // A free app is not a free API: Venice-style "no free tier for the API,
   // free app plan" never satisfies an API request, whatever access says.
   if (!s.has_free_tier) return false;
@@ -247,7 +259,7 @@ const NUM = String.raw`(\d[\d,]*(?:[.,]\d+)?)\s*(million|billion|[KM])?`;
 const numVal = (n, suf) => parseFloat(
     /^\d+,\d{1,2}$/.test(String(n)) ? String(n).replace(",", ".")
     : String(n).replace(/,/g, "")) *
-  ({ K: 1e3, M: 1e6, million: 1e6, billion: 1e9 }[suf] || 1);
+  ({ k: 1e3, m: 1e6, million: 1e6, billion: 1e9 }[String(suf || "").toLowerCase()] || 1);
 
 export function parseCeilings(text) {
   const t = String(text || ""), out = [];
@@ -276,9 +288,15 @@ export function parseCeilings(text) {
     // is about the free plan.
     if (/\b(paid|pro|premium|business|enterprise|upgrade|growth|scale|team plan)\b/.test(c) &&
         !/\bfree\b/.test(c)) return true;
-    if (/per[- ](project|app|site|workspace|team|organization|organisation|org|account)\b/.test(c))
+    if (/per[- ](project|app|site|workspace|team|organization|organisation|org|account|repository|repo)\b/.test(c))
       return true; // per-project quota is not a total ceiling
-    if (/per[- ]file|per[- ]upload|max(imum)? file|file size|upload size/.test(c))
+    if (/per[- ]file|per[- ]upload|max(imum)? file|file size|upload size|file uploads?/.test(c))
+      return true;
+    // "5 GB each" is a per-item limit, not a total ceiling.
+    if (/\beach\b/.test(c)) return true;
+    // Higher cap only after buying credits is a paid ceiling
+    // (OpenRouter 1,000/day after buying $10), never the free one.
+    if (/after (buying|purchasing|paying)|buying \$|purchase[sd]? (of )?\$|paid credits?/.test(c))
       return true;
     if (unit !== "users" && /per[- ](user|seat|member)\b/.test(c)) return true;
     if (/per[- ](organization|organisation|org|workspace|team|account)\b/.test(c) &&
@@ -329,6 +347,12 @@ export function parseCeilings(text) {
         String.raw`\s*(?:/|per\s+)(day|month|mo)\b`, "gi")))
       add(`${base}-${m[3].toLowerCase() === "mo" ? "month" : m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0], m.index, m[0].length);
   }
+  // "100k Content Delivery API calls/month": words between the number
+  // and calls/requests still state a requests ceiling.
+  for (const m of t.matchAll(new RegExp(
+      NUM + String.raw`\s+(?:[A-Za-z]+\s+){0,4}?(?:api\s+)?(?:calls?|requests?)\s*(?:/|per\s+)(day|month|mo)\b`, "gi")))
+    add(`requests-${m[3].toLowerCase() === "mo" ? "month" : m[3].toLowerCase()}`,
+      numVal(m[1], m[2]), m[0], m.index, m[0].length);
   for (const m of t.matchAll(new RegExp(
       NUM + String.raw`\s*(?:monthly active users|MAU)\b`, "gi")))
     add("mau", numVal(m[1], m[2]), m[0], m.index, m[0].length);
@@ -348,7 +372,9 @@ export function parseCeilings(text) {
     else add(w === "storage" ? "storage-gb" :
       w === "projects" ? "projects" : "users", Infinity, m[0], m.index, m[0].length);
   }
-  return out;
+  // Same figure matched by two patterns is one ceiling, not two.
+  return out.filter((c, i) => out.findIndex((x) =>
+    x.unit === c.unit && x.amount === c.amount && x.raw === c.raw) === i);
 }
 
 export function ceiling(services, needs, { noCardOnly = false } = {}) {
@@ -430,8 +456,9 @@ async function init(root) {
   // Account page needs the dataset only for a public-stack view;
   // signed-out / magic-link visits must not download services.json.
   const _kind0 = root.dataset.retention;
-  const _needsServices = _kind0 !== "account" ||
-    new URLSearchParams(location.search).has("stack");
+  // Public stack rows come from the API; the account page never needs
+  // the full dataset download (preload was pure waste).
+  const _needsServices = _kind0 !== "account";
   const services = _needsServices
     ? await (await fetch("/data/services.json")).json() : [];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -707,7 +734,10 @@ async function init(root) {
     signedInEls.forEach(el => { el.hidden = true; });
     try {
       const d = await api("/api/account/stack/" + encodeURIComponent(params.get("stack")));
-      root.querySelector("[data-out]").innerHTML = `<h2>${esc(d.stack.title)}</h2><ul>` +
+      root.querySelector("[data-out]").innerHTML = `<h2>${esc(d.stack.title)}</h2>` +
+        `<p>${d.stack.services.length} ${t("service(s)", "servicio(s)")}` +
+        (d.stack.removed_unknown ? ` · ${d.stack.removed_unknown} ${t("saved id(s) no longer in the directory", "id(s) guardado(s) ya no están en el directorio")}` : "") +
+        `</p><ul>` +
         d.stack.services.map(s => row(s)).join("") + `</ul><p><small>${t("Public stack shared by its owner. Quotas verified on the dates shown.", "Stack público compartido por su dueño. Cuotas verificadas en las fechas mostradas.")}</small></p>`;
     } catch (err) { if (status) status.textContent = errText(err); }
     return;

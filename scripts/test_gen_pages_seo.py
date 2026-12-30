@@ -32,8 +32,14 @@ class SeoPagesTest(unittest.TestCase):
         free = [s for s in self.services if s.get("has_free_tier")]
         no_card = sum(1 for s in free if s.get("card_required") is False)
         card = sum(1 for s in free if s.get("card_required") is True)
-        self.assertIn(f"{len(free)} of {len(self.services)} services",
-                      self.stats)
+        # Headline = real (recurring, open) free tiers, cycle22: finite/
+        # closed offers never inflate it. 417 today; assert shape, not
+        # a hard-coded count that drifts with the dataset.
+        import re as _re
+        m = _re.search(r"(\d+) of %d services \(\d+%%\) have a real"
+                       % len(self.services), self.stats)
+        self.assertIsNotNone(m)
+        self.assertLessEqual(int(m.group(1)), len(free))
         self.assertIn(f"{no_card} free tiers are confirmed", self.stats)
         self.assertIn(f"{card} require a card", self.stats)
         # Unknown card status must be disclosed, not folded into "no card".

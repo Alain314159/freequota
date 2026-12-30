@@ -1,6 +1,6 @@
 # FreeQuota
 
-> Verified directory of free tiers for AI APIs and developer services: 628 services tracked, 431 with a real free tier. Every entry records the concrete limits, whether a card is required and when it expires, verified against the official pricing page (source URL and verification date on every record). Services with no free tier are listed as such; trials are never presented as free tiers. Dataset is MIT-licensed.
+> Verified directory of free tiers for AI APIs and developer services: 628 services tracked, 417 with a real free tier. Every entry records the concrete limits, whether a card is required and when it expires, verified against the official pricing page (source URL and verification date on every record). Services with no free tier are listed as such; trials are never presented as free tiers. Dataset is MIT-licensed.
 
 ## Key pages
 

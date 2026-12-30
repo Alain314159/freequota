@@ -54,10 +54,48 @@ const USE_LABELS_ES = {agents:"Agentes",analytics:"Analítica",auth:"Autenticaci
   scheduling:"Citas y horarios",security:"Seguridad",storage:"Almacenamiento",
   study:"Estudio",support:"Soporte",testing:"Pruebas",translate:"Traducción",
   video:"Vídeo",voice:"Voz",write:"Escritura"};
-const categoryLabel = (c, lang) => (lang === "es" && CATEGORY_LABELS_ES[c]) ||
-  String(c || "service").split("-").map((w) => ACRONYMS[w] || w).join(" ");
-const useCaseLabel = (u, lang) => (lang === "es" && USE_LABELS_ES[u]) ||
-  String(u || "").split("-").map((w) => ACRONYMS[w] || w).join(" ");
+const CATEGORY_LABELS_EN = {
+  "ai-agents":"AI agents","ai-app":"AI apps","ai-audio":"AI audio",
+  "ai-coding":"AI coding","ai-data":"AI data","ai-design":"AI design",
+  "ai-ecommerce":"AI e-commerce","ai-education":"AI education",
+  "ai-finance":"AI finance","ai-health":"AI health",
+  "ai-image-editing":"AI image editing","ai-infra":"AI infrastructure",
+  "ai-legal":"AI legal","ai-marketing":"AI marketing",
+  "ai-presentations":"AI presentations","ai-productivity":"AI productivity",
+  "ai-real-estate":"AI real estate","ai-resume":"AI resumes",
+  "ai-support":"AI support","ai-translation":"AI translation",
+  "ai-video":"AI video","ai-writing":"AI writing",analytics:"Analytics",
+  auth:"Authentication",chat:"Chat",ci:"CI/CD",cms:"CMS",database:"Databases",
+  design:"Design",docs:"Documents",email:"Email",embeddings:"Embeddings",
+  "error-tracking":"Error tracking","feature-flags":"Feature flags",
+  forms:"Forms",hosting:"Hosting",image:"Images","llm-api":"LLM APIs",
+  maps:"Maps",monitoring:"Monitoring","music-audio":"Music & audio",
+  observability:"Observability",ocr:"OCR","other-dev":"Other developer tools",
+  payments:"Payments",queues:"Queues",scheduling:"Scheduling",
+  scraping:"Web scraping","search-api":"Search APIs",secrets:"Secrets management",
+  security:"Security",sms:"SMS",speech:"Speech",storage:"Storage",
+  testing:"Testing",translation:"Translation",uptime:"Uptime monitoring",
+  video:"Video","workflow-automation":"Workflow automation"};
+const USE_LABELS_EN = {agents:"Agents",analytics:"Analytics",auth:"Authentication",
+  automation:"Automation",career:"Career",chat:"Chat",ci:"CI/CD",cms:"CMS",
+  code:"Coding",data:"Data",database:"Databases",design:"Design",
+  docs:"Documents",ecommerce:"E-commerce",email:"Email",finance:"Finance",
+  forms:"Forms",health:"Health",hosting:"Hosting",images:"Images",
+  legal:"Legal",maps:"Maps",marketing:"Marketing",meetings:"Meetings",
+  monitoring:"Monitoring",music:"Music",payments:"Payments",
+  presentations:"Presentations",productivity:"Productivity",queues:"Queues",
+  "real-estate":"Real estate",realtime:"Realtime",research:"Research",
+  scheduling:"Scheduling",security:"Security",storage:"Storage",
+  study:"Study",support:"Support",testing:"Testing",translate:"Translation",
+  video:"Video",voice:"Voice",write:"Writing"};
+const humanLabel = (x) => String(x || "").split("-")
+  .map((w) => ACRONYMS[w] || (w ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
+const categoryLabel = (c, lang) =>
+  (lang === "es" ? CATEGORY_LABELS_ES[c] : CATEGORY_LABELS_EN[c]) ||
+  CATEGORY_LABELS_EN[c] || humanLabel(c || "service");
+const useCaseLabel = (u, lang) =>
+  (lang === "es" ? USE_LABELS_ES[u] : USE_LABELS_EN[u]) ||
+  USE_LABELS_EN[u] || humanLabel(u);
 
 /* One-time trial/credit/package is not a recurring free tier: label it as
    such instead of a bare "No free tier" beside "1M free tokens". */
@@ -209,7 +247,7 @@ const SYN = {
   headshot: ["headshot", "headshots", "portrait"], headshots: ["headshot", "headshots", "portrait"],
   cara: ["face", "portrait", "photo"], face: ["face", "portrait"],
   doblar: ["dubbing", "voice cloning", "translation"], dubbing: ["dubbing", "lip-sync"],
-  podcast: ["podcast", "audio", "voice"],
+  podcast: ["podcast", "podcasts"],
   ocr: ["ocr"], raspado: ["scraping", "web scraping"], scraping: ["scraping", "web scraping"],
   extraccion: ["scraping", "extraction"], incrustaciones: ["embeddings", "embedding"],
   vectores: ["embeddings", "vector"], vectorial: ["embeddings", "vector"],
@@ -330,6 +368,12 @@ const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|bui
    [pattern, field, required value]; field null = the no-card filter.
    Unknown values are hidden and counted in the UI note (see render). */
 const INTENT_FILTERS = [
+  // Neutral postposed/preposed: "tarjeta no importa", "no importa la
+  // tarjeta", "card does not matter" apply NO filter (never no-card).
+  [/\b(tarjeta( de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits) no (me )?importa\b/, "neutral", true],
+  [/\bno (me )?importa (la |el |los |las )?(tarjeta( de credito)?|credit card|card|anuncios|publicidad|ads|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)\b/, "neutral", true],
+  [/\b(credit card|card|ads|advertising|watermark|commercial use|training|credits) (does ?n['’]?t|does not|do not) matter\b/, "neutral", true],
+  [/\b(tarjeta|anuncios|publicidad|marca de agua|uso comercial|entrenamiento|creditos) (me )?da igual\b/, "neutral", true],
   // Postposed "tarjeta no quiero" = I do not want a card (never the
   // bare-tarjeta card-required filter). Same for other decision nouns.
   [/\b(tarjeta( de credito)?|credit card|card) no (quiero|necesito|busco)\b/, null, null],
@@ -376,6 +420,11 @@ const INTENT_FILTERS = [
   [/\b(con anuncios|con publicidad|with ads|ads on( the)? free tier)\b/, "ads_free_tier", true],
   [/\b(entrena(n)? con (mis|tus|sus) datos|trains on (my|your) data|training on (my|your) data)\b/, "trains_on_data_free", true],
   [/\b(con entrenamiento|que entren\w+|entren\w+ con (mis|tus|sus|los) datos|usa(n)? (mis|tus|sus) datos para entrenar|trains on data|training on data|with training)\b/, "trains_on_data_free", true],
+  // Bare decision nouns ask who HAS the thing (confirmed value only),
+  // never a text search that matches every unknown-labelled service.
+  [/\b(anuncios|publicidad|ads|advertising)\b/, "ads_free_tier", true],
+  [/\b(marca de agua|watermark)\b/, "watermark_free", true],
+  [/\b(entrenamiento|training)\b/, "trains_on_data_free", true],
   [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
   [/\b(card unknown|card requirement (unknown|not stated)|tarjeta desconocida|requisito de tarjeta (desconocido|no consta))\b/, "card_required", null],
   [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
@@ -434,7 +483,18 @@ function parseQuery(q) {
     DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
     (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
   raw = raw.replace(/\bpero\b/g, " ");
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", creditOnly: false, sortFreeFirst: false };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", union: null };
+  // "fotos o videos" / "images or videos" is a UNION, not an AND that
+  // only services doing both survive. Decision connectors were already
+  // propagated above ("sin tarjeta o anuncios"); neutral "con o sin"
+  // is not a union either.
+  if (!/\b(con o sin|with or without)\b/.test(raw)) {
+    const parts = raw.split(/\s+(?:o|or)\s+/).map((x) => x.trim()).filter(Boolean);
+    if (parts.length > 1 && parts.every((x) => x.length >= 2)) {
+      parsed.union = parts;
+      return parsed;
+    }
+  }
   if (!raw) return parsed;
   // Exact-access / country / credit / ordering phrases are filters or
   // sort intents, never bags of words: "solo app" is app-only (not
@@ -445,8 +505,49 @@ function parseQuery(q) {
   consume(/\b(api only|only api|solo api|solamente api|unicamente api)\b/, () => { parsed.accessExact = "api"; });
   consume(/\b(app only|only app|solo app|solamente app|unicamente app|solo web|web only)\b/, () => { parsed.accessExact = "app"; });
   consume(/\b(api \+ app|api and app|api y app|ambos accesos)\b/, () => { parsed.accessExact = "both"; });
-  consume(/\b(disponible en cuba|available in cuba|funciona en cuba|works in cuba|desde cuba|in cuba|en cuba|cuba)\b/, () => { parsed.country = "CU"; });
+  const COUNTRY_NAMES = { cuba: "CU", espana: "ES", spain: "ES", mexico: "MX",
+    colombia: "CO", argentina: "AR", chile: "CL", peru: "PE", brasil: "BR",
+    brazil: "BR", "estados unidos": "US", "united states": "US", usa: "US",
+    canada: "CA", "reino unido": "GB", "united kingdom": "GB", alemania: "DE",
+    germany: "DE", francia: "FR", france: "FR", india: "IN", indonesia: "ID",
+    nigeria: "NG", pakistan: "PK", bangladesh: "BD", filipinas: "PH",
+    philippines: "PH", vietnam: "VN", turquia: "TR", turkey: "TR",
+    ucrania: "UA", ukraine: "UA", rusia: "RU", russia: "RU", china: "CN",
+    japon: "JP", japan: "JP", corea: "KR", korea: "KR", australia: "AU",
+    sudafrica: "ZA", "south africa": "ZA", egipto: "EG", egypt: "EG",
+    kenia: "KE", kenya: "KE", venezuela: "VE", ecuador: "EC", bolivia: "BO",
+    paraguay: "PY", uruguay: "UY", guatemala: "GT", honduras: "HN",
+    nicaragua: "NI", panama: "PA", "costa rica": "CR", "republica dominicana": "DO",
+    "dominican republic": "DO", portugal: "PT", italia: "IT", italy: "IT",
+    holanda: "NL", netherlands: "NL", polonia: "PL", poland: "PL",
+    iran: "IR", bielorrusia: "BY", belarus: "BY", siria: "SY", syria: "SY",
+    myanmar: "MM", sudan: "SD", "hong kong": "HK", taiwan: "TW",
+    tailandia: "TH", thailand: "TH", malasia: "MY", malaysia: "MY",
+    singapur: "SG", singapore: "SG", israel: "IL", emiratos: "AE",
+    "arabia saudita": "SA", "saudi arabia": "SA", qatar: "QA", catar: "QA",
+    marruecos: "MA", morocco: "MA", argelia: "DZ", algeria: "DZ",
+    etiopia: "ET", ethiopia: "ET", ghana: "GH", angola: "AO" };
+  for (const [name, code] of Object.entries(COUNTRY_NAMES)) {
+    const re = new RegExp("\\b(?:disponible en |available in |funciona en |works in |desde |in |en )?" +
+      name.replace(/ /g, "\\s+") + "\\b");
+    // Bare country name only when it is the whole query or follows an
+    // availability preposition, so "china" the model origin in a longer
+    // query is not silently a country filter.
+    if (raw === name || new RegExp("\\b(disponible en|available in|funciona en|works in|desde|en|in)\\s+" +
+        name.replace(/ /g, "\\s+") + "\\b").test(raw)) {
+      if (!parsed.countries.includes(code)) parsed.countries.push(code);
+      raw = raw.replace(re, " ").replace(/\s+/g, " ").trim();
+    }
+  }
+  if (parsed.countries.length) parsed.country = parsed.countries[0];
+  consume(/\b(free api|api gratis|api gratuita|api gratuito|free api tier|api free tier)\b/,
+    () => { parsed.freeApi = true; parsed.freeOnly = true; });
   consume(/\b(free credits?|creditos gratis|creditos gratuitos|credito gratis|signup credits?|creditos de registro)\b/, () => { parsed.creditOnly = true; });
+  // Bare "creditos"/"credits" asks for credit offers, not every service
+  // whose text mentions credits (and never credit-card services).
+  if (/^(creditos|credito|credits|credit)$/.test(raw)) {
+    parsed.creditOnly = true; raw = "";
+  }
   consume(/\b(free first|gratis primero|gratuito primero|free tiers first|niveles gratuitos primero)\b/, () => { parsed.sortFreeFirst = true; });
   // "codigo abierto" is open source, not "abierto" = not closed.
   if (/\b(codigo abierto|open source|open-source|fuente abierta)\b/.test(raw)) {
@@ -460,7 +561,9 @@ function parseQuery(q) {
   // Model versions stay one token: claude 3.5 -> claude + v3x5.
   if (/\b\d+\.\d+\b|\b[a-z]+-\d+[a-z]*\b/.test(raw)) parsed.hasVersion = true;
   raw = raw.replace(/\b(\d+)\.(\d+)\b/g, "v$1x$2")
-           .replace(/\b([a-z]+)-(\d+[a-z]*)\b/g, "$1$2");
+           // Model compound "gpt-4o" = base + version (rescue to base
+           // when that exact version is not in the dataset).
+           .replace(/\b([a-z]{2,})-(\d+[a-z]*)\b/g, "$1 $2");
   // Negated free ("no free", "sin gratis", "paid only") is a hard
   // has_free_tier=false intent, never freeOnly: the word "free" inside
   // the negation must not invert the request.
@@ -471,7 +574,7 @@ function parseQuery(q) {
   // Negated trial/closed are opposite intents, never positive matches:
   // "sin prueba gratuita" wants a recurring tier, "sin cerrado" wants
   // open services. Consume them before the positive detectors run.
-  const NO_TRIAL_RE = /\b(sin|no|not|without|nunca)\s+(prueba gratuita|prueba gratis|trial gratuito|free trial|trial|prueba)\b|\b(no trial|sin trial)\b/;
+  const NO_TRIAL_RE = /\b(sin|no|not|without|nunca)\s+(prueba gratuita|prueba gratis|trial gratuito|free trial|trial|prueba)\b|\b(no trial|sin trial)\b|\b(prueba gratuita|prueba gratis|free trial|trial|prueba) no (quiero|necesito|busco)\b|\b(prueba|trial) no\b(?!\s+(quiero|necesito|busco|importa|me importa)\b)|\b(no quiero|no necesito|no busco|nada de|evitar)\s+(una?\s+)?(prueba gratuita|prueba|trial)\b|\btrial[- ]free\b/;
   if (NO_TRIAL_RE.test(rawFree)) {
     parsed.noTrial = true;
     rawFree = rawFree.replace(new RegExp(NO_TRIAL_RE.source, "g"), " ");
@@ -549,6 +652,15 @@ function parseQuery(q) {
     parsed.require.card_required = null;
     rest = rest.replace(/\bunknown\b/g, " ");
   }
+  if (/\bdesconocid[oa]s?\b/.test(rest) && !Object.keys(parsed.require).length) {
+    parsed.require.card_required = null;
+    rest = rest.replace(/\bdesconocid[oa]s?\b/g, " ");
+  }
+  if (/\bcard\b/.test(rest)) {
+    if (parsed.noCard) parsed.contradiction = "card";
+    parsed.require.card_required = true;
+    rest = rest.replace(/\bcard\b/g, " ");
+  }
   const tokens = tokenize(rest).filter((t) => t.length >= 2 && !STOP.has(t));
   // "ai"/"ia" is filler in an AI directory when anything else is present
   // ("agentes ia" must not also require an AI match); alone it still searches.
@@ -561,7 +673,8 @@ function parseQuery(q) {
   // "!!!") matches nothing — never silently list the whole directory.
   parsed.noMatch = !parsed.neutral && !parsed.groups.length && !parsed.freeOnly && !parsed.noFreeOnly && !parsed.trialOnly && !parsed.noCard &&
     !parsed.noExpire && !parsed.hasExpire && !parsed.noTrial && !parsed.excludeClosed && !parsed.accessExact &&
-    !parsed.country && !parsed.creditOnly && !parsed.sortFreeFirst && !Object.keys(parsed.require).length;
+    !parsed.country && !parsed.creditOnly && !parsed.sortFreeFirst && !parsed.freeApi &&
+    !parsed.taxonomy && !Object.keys(parsed.require).length;
   return parsed;
 }
 
@@ -579,12 +692,10 @@ function decisionKeywords(s) {
   if (s.card_required === false) kw.push("no card required");
   if (s.card_required === true) kw.push("card required credit card");
   if (s.card_required === null || s.card_required === undefined)
-    kw.push("card unknown tarjeta desconocida card requirement not stated requisito de tarjeta no consta");
-  for (const [field, label] of [["commercial_use_free","commercial use"],
-      ["trains_on_data_free","training"], ["ads_free_tier","ads"],
-      ["watermark_free","watermark"]])
-    if (s[field] === null || s[field] === undefined)
-      kw.push(`${label} unknown desconocido no consta not stated`);
+    kw.push("tarjeta desconocida requisito no consta");
+  // Unknown decision values add NO bare-noun keyword: "anuncios" must
+  // not match all 628 services via an "ads unknown" label. Unknown
+  // intents are hard filters in parseQuery, never text matches.
   const verifiedText = `${s.tagline || ""} ${s.free_tier || ""} ${s.notes || ""} ${s.decision_notes || ""}`;
   if (/\bopen[- ]source\b|codigo abierto/i.test(verifiedText))
     kw.push("open source codigo abierto");
@@ -695,7 +806,7 @@ function scoreService(s, parsed, exactNameStems = null) {
   // outranks a tagline mention in another category.
   for (const g of parsed.groups) {
     if (g.alts.some((a) => a === s.category)) score += 150;
-    else if (g.alts.some((a) => (s.use_cases || []).includes(a))) score += 30;
+    else if (g.alts.some((a) => (s.use_cases || []).includes(a))) score += 60;
   }
   let nameBonus = 0;
   if (parsed.raw) {
@@ -735,6 +846,19 @@ function scoreService(s, parsed, exactNameStems = null) {
       /text-to-speech|\btts\b/.test(tag)) score -= 160;
   if (/\b(resumir|resumen|summarize|summary)\b/.test(parsed.raw) && /\bpdf\b/.test(parsed.raw) &&
       !/pdf/.test(tag) && /meeting|transcri|notetaker|notes/.test(tag)) score -= 90;
+  // "chat ia" is an AI chatbot, not realtime chat infrastructure:
+  // ai-app/llm-api chat use outranks category-chat realtime services.
+  if (/\bchat\b/.test(parsed.raw) && /\b(ia|ai)\b/.test(parsed.raw)) {
+    if (["ai-app", "llm-api"].includes(s.category) &&
+        (s.use_cases || []).includes("chat")) score += 90;
+    if (s.category === "chat" && (s.use_cases || []).includes("realtime") &&
+        !(s.use_cases || []).includes("chat")) score -= 90;
+  }
+  if (parsed.taxonomy) {
+    if (s.category === parsed.taxonomy ||
+        s.category === "ai-" + parsed.taxonomy) score += 150;
+    else if ((s.use_cases || []).includes(parsed.taxonomy)) score += 60;
+  }
   if (s.has_free_tier !== false) score += 6;          // small nudge within the free bucket
   if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
   return { score, matched, nameBonus, groupScores };
@@ -776,8 +900,16 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (f.stackIds && !f.stackIds.includes(s.id)) return false;
   if (!ignoreCat && f.cat && f.cat !== "all" && s.category !== f.cat) return false;
   if (!ignoreNocard && (f.nocard || parsed.noCard) && !decisionOk(s.card_required, false)) return false;
+  if (!ignoreNocard && f.card === "false" && !decisionOk(s.card_required, false)) return false;
   if (!ignoreNocard && f.card === "true" && s.card_required !== true) return false;
   if (!ignoreNocard && f.card === "unknown" && s.card_required !== null) return false;
+  // "free api" needs a free API: api_free_tier=false (free app only)
+  // never passes, whatever access_type says.
+  if (parsed.freeApi && !(s.has_free_tier === true &&
+      ["api", "both"].includes(s.access_type) && s.api_free_tier !== false))
+    return false;
+  if (parsed.taxonomy && !(s.category === parsed.taxonomy ||
+      (s.use_cases || []).includes(parsed.taxonomy))) return false;
   if (parsed.creditOnly && !(isTrialOffer(s) ||
       /credit|one_time|one-time/.test(String(s.offer_type || "")) ||
       (s.has_free_tier === true && /\b(free credits?|signup credits?|one[- ]time credits?|credits? at signup)\b/i.test(s.free_tier || "")))) return false;
@@ -814,8 +946,12 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (f.nowatermark && !decisionOk(s.watermark_free, false)) return false;
   // Country filter excludes only known-excluded; unknown region stays
   // and is disclosed, never presented as confirmed availability.
-  const country = f.country || parsed.country;
-  if (country && (s.excluded_countries || []).includes(country)) return false;
+  // Query country and selector country BOTH apply: neither silently
+  // overrides the other.
+  const countries = [...new Set([f.country, ...(parsed.countries || []),
+    parsed.country].filter(Boolean))];
+  for (const country of countries)
+    if ((s.excluded_countries || []).includes(country)) return false;
   return true;
 }
 
@@ -824,8 +960,53 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
    filter so the hidden unknown-card count can be reported honestly;
    hiddenUnknown counts services hidden only because a hard intent
    value (no-card / require) is unknown, per field. */
+const _exactStemsCache = new WeakMap();
 function coreSearch(services, f = {}) {
   const parsed = parseQuery(f.q || "");
+  // Union query: merge each side's own search (filters apply to both),
+  // dedupe by id, keep the best (earliest) rank across sides.
+  if (parsed.union) {
+    const sides = parsed.union.map((part) =>
+      coreSearch(services, { ...f, q: part }));
+    const best = new Map();
+    sides.forEach((side, si) => side.list.forEach((svc, i) => {
+      const rank = i * sides.length + si;
+      if (!best.has(svc.id) || rank < best.get(svc.id).rank)
+        best.set(svc.id, { svc, rank });
+    }));
+    const list = [...best.values()].sort((a, b) => a.rank - b.rank)
+      .map((x) => x.svc);
+    const hiddenUnknown = {};
+    let hiddenUnknownTotal = 0;
+    for (const side of sides) {
+      hiddenUnknownTotal = Math.max(hiddenUnknownTotal, side.hiddenUnknownTotal);
+      for (const [k, n] of Object.entries(side.hiddenUnknown))
+        hiddenUnknown[k] = Math.max(hiddenUnknown[k] || 0, n);
+    }
+    return { list, rescued: sides.some((x) => x.rescued),
+      base: list, parsed, hiddenUnknown, hiddenUnknownTotal,
+      contradiction: list.length ? null :
+        (sides.find((x) => x.contradiction) || {}).contradiction || null };
+  }
+  // Exact service slug ("planner-5d") is that service, never a model
+  // version rewrite that matches nothing.
+  const exactSlug = services.find((x) => x.id === parsed.raw);
+  if (exactSlug) {
+    const list = passesFilters(exactSlug, parsed, f,
+      { ignoreCat: !!f.ignoreCat }) ? [exactSlug] : [];
+    return { list, rescued: false, base: list, parsed,
+      hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction: null };
+  }
+  // Exact taxonomy slug (single word or hyphenated) is a category OR
+  // use-case filter, not a bag of words: "support" = use-case support,
+  // "database" = category/use database, "ai-video" = that category.
+  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(parsed.raw) &&
+      services.some((x) => x.category === parsed.raw ||
+        (x.use_cases || []).includes(parsed.raw))) {
+    parsed.taxonomy = parsed.raw;
+    parsed.groups = [];
+    parsed.noMatch = false;
+  }
   // Exact category slug ("ai-video", "llm-api") is a category filter,
   // not a bag of words matching neighbouring categories.
   const slugCat = /^[a-z0-9]+(-[a-z0-9]+)+$/.test(parsed.raw) &&
@@ -837,10 +1018,16 @@ function coreSearch(services, f = {}) {
     parsed.groups = [];
     parsed.noMatch = false;
   }
-  const exactNameStems = new Set();
-  for (const s of services)
-    for (const tok of stemTokens(`${s.name || ""} ${String(s.id || "").replace(/-/g, " ")}`))
-      exactNameStems.add(tok);
+  let _cached = _exactStemsCache.get(services);
+  if (!_cached || _cached.n !== services.length) {
+    const stems = new Set();
+    for (const s of services)
+      for (const tok of stemTokens(`${s.name || ""} ${String(s.id || "").replace(/-/g, " ")}`))
+        stems.add(tok);
+    _cached = { n: services.length, stems };
+    _exactStemsCache.set(services, _cached);
+  }
+  const exactNameStems = _cached.stems;
   const scored = [];
   for (const s of services) {
     const { score, matched, nameBonus, groupScores } = scoreService(s, parsed, exactNameStems);
@@ -861,6 +1048,14 @@ function coreSearch(services, f = {}) {
        (f.free === "yes" && parsed.trialOnly) ||
        (parsed.noFreeOnly && parsed.freeOnly)) ? "free"
     : (parsed.trialOnly && parsed.noTrial) ? "trial"
+    : (f.commercial && parsed.require.commercial_use_free !== undefined &&
+       parsed.require.commercial_use_free !== true) ? "commercial"
+    : (f.notrain && parsed.require.trains_on_data_free !== undefined &&
+       parsed.require.trains_on_data_free !== false) ? "train"
+    : (f.noads && parsed.require.ads_free_tier !== undefined &&
+       parsed.require.ads_free_tier !== false) ? "ads"
+    : (f.nowatermark && parsed.require.watermark_free !== undefined &&
+       parsed.require.watermark_free !== false) ? "watermark"
     : (f.commercial && parsed.require.commercial_use_free === false) ? "commercial"
     : (f.notrain && parsed.require.trains_on_data_free === true) ? "train"
     : (f.noads && parsed.require.ads_free_tier === true) ? "ads"
@@ -892,7 +1087,7 @@ function coreSearch(services, f = {}) {
   const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
   let rescued = false;
   let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
-  if (!pool.length && total > 1 && !parsed.hasVersion && !f.noRescue && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count)
+  if (!pool.length && total > 1 && !f.noRescue && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count). Model-version queries rescue to the base model, labelled closest matches.
     pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
     rescued = pool.length > 0;
   }
@@ -953,14 +1148,19 @@ function coreSearch(services, f = {}) {
     pool.sort((a, b) => (bucket(b) - bucket(a)) || rank(a, b) || compareName(a.s, b.s));
   else if (f.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));
   else if (f.sort === "verified") pool.sort((a,b)=>String(b.s.verified_at||"").localeCompare(String(a.s.verified_at||"")) || rank(a,b) || compareName(a.s, b.s));
-  else if (f.sort === "free") pool.sort((a,b)=>(bucket(b)-bucket(a)) || compareName(a.s, b.s));
+  else if (f.sort === "free") {
+    const freeBucket = (r) => !wantsClosed &&
+      (r.s.service_status === "closed" || r.s.service_status === "winding_down") ? -2
+      : r.s.has_free_tier === false ? 0 : 1;
+    pool.sort((a,b)=>(freeBucket(b)-freeBucket(a)) || compareName(a.s, b.s));
+  }
   return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown, hiddenUnknownTotal, contradiction };
 }
 
 const FQSearch = { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC,
   INTENT_FILTERS, INTENT_LABELS, parseQuery, decisionKeywords, indexService,
   scoreService, isNeverExpires, isTrialOffer, categoryLabel, useCaseLabel,
-  CATEGORY_LABELS_ES, USE_LABELS_ES, accessLabel,
+  CATEGORY_LABELS_ES, USE_LABELS_ES, CATEGORY_LABELS_EN, USE_LABELS_EN, accessLabel,
   compareName, NAME_COLLATOR, passesFilters, coreSearch,
   ISO_COUNTRIES, isIsoCountry, normalizeCountry };
 if (typeof module !== "undefined" && module.exports) module.exports = FQSearch;

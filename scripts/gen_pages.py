@@ -1623,7 +1623,10 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
 # ------------------------------------------------------- index pages
 # /services/ links every service statically (132 were orphans reachable
 # only via the JS home grid + sitemap); /best/ indexes the hubs.
-free_total = sum(1 for s in services if s.get("has_free_tier"))
+# "Real free tier" = recurring + open: finite/closed/winding-down
+# offers never inflate the headline count.
+free_total = sum(1 for s in services if offer_kind(s) == "free"
+                 and derived_service_status(s) == "open")
 by_category = {}
 for s in services:
     by_category.setdefault(s.get("category") or "other", []).append(s)
@@ -1907,7 +1910,8 @@ ES_DATA_NOTE = (
     "datos. Los enlaces a cada servicio llevan a su ficha en inglés.</p>"
 )
 
-es_free_count = sum(1 for s in services if s.get("has_free_tier"))
+es_free_count = sum(1 for s in services if offer_kind(s) == "free"
+                    and derived_service_status(s) == "open")
 es_hub_rows = "".join(
     f"<div class='change'><a href='/es/best/{slug}/'>"
     f"<b>{esc(HUB_TITLES_ES[slug])}</b></a> — "
@@ -2288,12 +2292,18 @@ def change_rows_html(entries, lang="en"):
                 name += (" (servicio histórico/retirado, ya no está en el "
                          "directorio)" if lang == "es" else
                          " (historical/removed service, no longer listed)")
-        if first.get("type") == "correction":
+        # Group label from ALL items, never an arbitrary first entry:
+        # a mixed group says so instead of borrowing one item's type.
+        _types = {c.get("type") for c in items}
+        if _types == {"correction"}:
             name += (" [corrección de verificación]" if lang == "es"
                      else " [verification correction]")
-        elif first.get("type") == "provider_change":
+        elif _types == {"provider_change"}:
             name += (" [cambio del proveedor]" if lang == "es"
                      else " [provider change]")
+        elif "correction" in _types and "provider_change" in _types:
+            name += (" [cambio del proveedor + corrección]" if lang == "es"
+                     else " [provider change + correction]")
         seen_text, bullets = set(), []
         for c in items:
             text = human_change_summary(
@@ -2377,6 +2387,9 @@ for _mon, _sun, _items in _weekly:
                 name = f"<a href='/services/{esc(sid)}/'><b>{name}</b></a>"
             else:
                 name = f"<b>{name}</b>"
+                if c.get("historical"):
+                    name += (" (servicio histórico/retirado)" if _lang == "es"
+                             else " (historical/removed service)")
             source = ""
             if safe_https_url(c.get("source_url")):
                 source = (f" · <a href=\"{esc(safe_https_url(c['source_url']))}\" "
@@ -2455,6 +2468,8 @@ def pct(part, whole):
 
 
 _free = [s for s in services if s.get("has_free_tier")]
+_real_free = [s for s in services if offer_kind(s) == "free"
+              and derived_service_status(s) == "open"]
 _no_card = sum(1 for s in _free if s.get("card_required") is False)
 _card = sum(1 for s in _free if s.get("card_required") is True)
 _card_unknown = len(_free) - _no_card - _card
@@ -2484,10 +2499,12 @@ actually offer for free — computed from the FreeQuota dataset, where
 every entry is verified against the official pricing page.</p>
 <h2>The headline numbers</h2>
 <ul>
-<li><strong>{len(_free)} of {len(services)} services
-({pct(len(_free), len(services))}) have a real free tier.</strong>
-The other {len(services) - len(_free)} are listed honestly as having
-none — a trial or one-time credit is never counted as a free tier.</li>
+<li><strong>{len(_real_free)} of {len(services)} services
+({pct(len(_real_free), len(services))}) have a real (recurring, open)
+free tier.</strong>
+The other {len(services) - len(_real_free)} are listed honestly as having
+none — a trial, one-time credit, finite quota or closed/winding-down
+offer is never counted as a real free tier.</li>
 <li><strong>No credit card:</strong> {_no_card} free tiers are confirmed
 card-free and {_card} require a card; for {_card_unknown} of the
 {len(_free)} with a free tier ({100 * _card_unknown / len(_free):.1f}%)
@@ -2536,7 +2553,7 @@ the <a href="/slo/">public SLO page</a>.</p>
 written += write_if_changed(
     SITE / "statistics" / "index.html",
     page("Free tier statistics",
-         f"{len(_free)} of {len(services)} tracked services have a real "
+         f"{len(_real_free)} of {len(services)} tracked services have a real "
          f"free tier; {_no_card} confirmed card-free. Free-tier "
          "statistics by category, computed from the verified dataset.",
          statistics_body, "/statistics/",
@@ -2553,11 +2570,12 @@ FreeQuota, donde cada entrada se verifica en la página oficial de
 precios.</p>
 <h2>Las cifras principales</h2>
 <ul>
-<li><strong>{len(_free)} de {len(services)} servicios
-({pct(len(_free), len(services))}) tienen un nivel gratuito real.</strong>
-Los otros {len(services) - len(_free)} se listan con honestidad como sin
-nivel gratuito: una prueba o un crédito único nunca cuenta como nivel
-gratuito.</li>
+<li><strong>{len(_real_free)} de {len(services)} servicios
+({pct(len(_real_free), len(services))}) tienen un nivel gratuito real
+(recurrente y abierto).</strong>
+Los otros {len(services) - len(_real_free)} se listan con honestidad como sin
+nivel gratuito real: una prueba, un crédito único, una cuota finita o
+una oferta cerrada/en cierre nunca cuenta como nivel gratuito real.</li>
 <li><strong>Sin tarjeta:</strong> {_no_card} niveles gratuitos están
 confirmados sin tarjeta y {_card} la piden; en {_card_unknown} de los
 {len(_free)} con nivel gratuito ({100 * _card_unknown / len(_free):.1f}&nbsp;%)
@@ -2609,7 +2627,7 @@ la <a href="/es/slo/">página pública de SLO</a>.</p>
 written += write_if_changed(
     SITE / "es" / "statistics" / "index.html",
     page("Estadísticas de niveles gratuitos",
-         f"{len(_free)} de {len(services)} servicios seguidos tienen un "
+         f"{len(_real_free)} de {len(services)} servicios seguidos tienen un "
          f"nivel gratuito real; {_no_card} confirmados sin tarjeta. "
          "Estadísticas por categoría desde los datos verificados.",
          statistics_body_es, "/es/statistics/", lang="es",
@@ -2827,7 +2845,7 @@ def slo_body(lang="en"):
         return f"""<h1>SLO público: cobertura y frescura</h1>
 <p class="sub">Medido el {_slo_today.isoformat()} desde los datos reales
 de FreeQuota ({n} servicios en {len(by_category)} categorías,
-{len(_free)} con nivel gratuito real; verificados entre
+{len(_real_free)} con nivel gratuito real; verificados entre
 {_verified_dates[0] if _verified_dates else "—"} y
 {_verified_dates[-1] if _verified_dates else "—"}). Esta página se
 recalcula en cada generación: es la foto actual, no un historial de
@@ -3132,7 +3150,8 @@ written += write_if_changed(SITE / "feed.json", json.dumps({
     "items": json_items}, indent=1, ensure_ascii=False) + "\n")
 
 # ---------------------------------------------------------------- static pages
-free_count = sum(1 for s in services if s.get("has_free_tier"))
+free_count = sum(1 for s in services if offer_kind(s) == "free"
+                 and derived_service_status(s) == "open")
 latest_verified = max((s.get("verified_at") or "" for s in services), default="")
 donation_block = (
     "<p>Donations in USDT on <strong>BNB Smart Chain (BEP-20) only</strong>:</p>"
@@ -3354,7 +3373,7 @@ refund rules under “More steps” below.</li>
 </ul>
 <h2>What you get</h2>
 <ul>
-<li><strong>Founding bonus:</strong> the first 3 founding sponsors get 30 paid days + 30 bonus days in the same rotating slot, founding price locked 6 months. The bonus never buys ranking, order or verdict.</li>
+<li><strong>Founding bonus:</strong> the first 3 founding sponsors get 30 paid days + 30 bonus days in the same rotating slot (60 days total for 29 USDT), founding price locked 6 months. The bonus never buys ranking, order or verdict. The 50-click guarantee below is separate from the bonus: if it triggers, it adds 30 further free days, for up to 90 days total.</li>
 <li><strong>One of 3 rotating founding slots.</strong> Up to three
 sponsors share the rotation; one labelled card is shown per pageview,
 chosen at random among the live sponsors. No slot is exclusive.</li>
@@ -3367,8 +3386,9 @@ service lists, never inside them, and its link carries
 <code>rel="sponsored nofollow noopener"</code> — no SEO or link value is
 being sold.</li>
 <li><strong>50-click guarantee:</strong> if your card receives fewer than
-50 counted clicks in your first 30 days, the next 30 days in the same
-slot are free, automatically. Clicks are counted in aggregate,
+50 counted clicks in your first 30 days, 30 further days in the same
+slot are free, automatically, on top of the 30 bonus days (up to 90
+days total for the 29 USDT founding price). Clicks are counted in aggregate,
 deduplicated per visitor per UTC day; no personal data is shared.</li>
 <li>Your <strong>logo and link on this sponsors page</strong> and in the
 <a href="{GITHUB}">GitHub README</a> for the same period, plus a

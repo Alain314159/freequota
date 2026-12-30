@@ -45,7 +45,7 @@ test("cycle20 router: newsletter confirm POST is not 405", async () => {
 
 test("cycle20 magic TTL outlives 30min dispatch; cache21; badge stale/removed", () => {
   assert.ok(MAGIC_TTL_MS >= 60 * 60e3);
-  assert.equal(CACHE_VERSION, "21");
+  assert.equal(CACHE_VERSION, "22"); // cycle22
   const stale = serviceBadge({ name: "X", free: true, verified_at: "2026-01-01" },
     Date.parse("2026-12-30T00:00:00Z"));
   assert.match(stale.svg, /stale/);

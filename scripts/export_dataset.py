@@ -227,6 +227,15 @@ def offer_type(s):
         standing_plan = re.search(
             r"\bfree (basic|studio|plan|starter plan|tier)\b|\bdaily refresh\b"
             r"|\btopped back up\b[^.;]*\beach month\b|\bmonthly top-up\b", low)
+        # A "free plan/tier" whose whole quota is a finite credit
+        # total, one-time credits, or the first N months is finite,
+        # however it is labelled (Durable/Mixedbread/Polly shapes).
+        finite_only = re.search(
+            r"\b\d[\d,]* (?:ai )?credits? total\b"
+            r"|\bone-time credits?\b|\bfirst \d+ months\b", low) and \
+            not recurring_quota
+        if finite_only:
+            return "finite_free"
         if standing_plan and not hard_finite:
             return "recurring_free"
         if hard_finite or (finite_shape and not recurring_quota):

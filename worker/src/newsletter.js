@@ -401,7 +401,9 @@ export async function queueWeeklyIssue(env, { now = Date.now(), changes = CHANGE
   // UNIQUE(subscriber_id, issue_key) dedupes every re-run.
   const issues = [];
   let totalQueued = 0;
-  for (let back = 4; back >= 1; back--) {
+  // Newest week first: with the one-issue-per-7-days guard, catch-up
+  // must queue the freshest issue, not the oldest stale one.
+  for (let back = 1; back <= 4; back++) {
     const week = isoWeek(now - back * 7 * 86400e3);
     const all = weeklyChanges(changes, week);
     if (!all.length) { issues.push({ issue_key: week.key, changes: 0, queued: 0,
@@ -434,7 +436,7 @@ export async function queueWeeklyIssue(env, { now = Date.now(), changes = CHANGE
     issues.push({ issue_key: week.key, changes: all.length,
       subscribers: subs.length, queued });
   }
-  const latest = issues[issues.length - 1];
+  const latest = issues[0];
   return { ...latest, queued: totalQueued, issues };
 }
 

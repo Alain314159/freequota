@@ -21,9 +21,24 @@ def contradictions(rows,today=None):
   if s.get("benchmark") and not s.get("benchmark_source_url"): out.append((s["id"],"benchmark without source"))
   exp=s.get("expires")
   if exp and exp not in ("never","unknown"):
-   try:
-    if datetime.date.fromisoformat(exp)<today and s.get("has_free_tier"): out.append((s["id"],f"expired {exp} but has_free_tier"))
-   except ValueError: pass  # expires is often descriptive text (daily reset...), not a date
+   # Date inside descriptive expires text counts too ("New sign-ups
+   # closed 2026-12-16; ... until 2027-01-15" is winding down, and a
+   # passed end date beside has_free_tier is a contradiction).
+   import re as _re
+   for m in _re.finditer(r"20\d\d-\d\d-\d\d", str(exp)):
+    try:
+     d=datetime.date.fromisoformat(m.group(0))
+    except ValueError:
+     continue
+    window=str(exp)[max(0,m.start()-45):m.end()+45].lower()
+    if d<today and s.get("has_free_tier") and any(k in window for k in
+        ("until","through","ends","closed","retired","expired","shutdown")):
+     out.append((s["id"],f"expired {m.group(0)} but has_free_tier"))
+     break
+  if s.get("has_free_tier") and s.get("service_status") in ("closed","winding_down"):
+   out.append((s["id"],f"has_free_tier but service_status={s['service_status']}"))
+  if s.get("has_free_tier") and s.get("offer_type") in ("trial_credit","one_time_package","paid_only"):
+   out.append((s["id"],f"has_free_tier but offer_type={s['offer_type']}"))
   if s.get("has_free_tier") and not s.get("free_tier"): out.append((s["id"],"free tier claimed, quota empty"))
   if not s.get("source_url"): out.append((s["id"],"missing official source"))
  return out
@@ -80,6 +95,14 @@ def _es_line(w):
  for a,b in subs: w=_re.sub(a,b,w)
  return w
 def discrepancies(rows,conflicts,lang="en"):
+ # Derived fields (offer_type/service_status/api_free_tier) must be
+ # present: raw dataset rows lack them, so contradictions that depend
+ # on them were silently invisible.
+ try:
+  from export_dataset import enrich_derived as _enrich
+  rows=[_enrich(dict(r)) for r in rows]
+ except Exception:
+  pass
  es=lang=="es"
  # Publish the full intra-service contradiction set (ia4a rules), not
  # only this page's narrower subset: a published 0 beside 37 known
@@ -102,7 +125,10 @@ def discrepancies(rows,conflicts,lang="en"):
  # Every validator warning is published, not a filtered subset.
  review=list(warnings)
  body=f"<h1>{'Discrepancias y contradicciones' if es else 'Discrepancies & contradictions'}</h1>"
- body+=(f"<p>{'Conflictos publicados' if es else 'Published conflicts'}: {len(conflicts)}. "
+ _total=len(conflicts)+len(errors)+len(review)+len(contra)
+ body+=(f"<p><strong>{'Total publicado' if es else 'Published total'}: {_total}</strong> "
+   f"({'conflictos + errores + avisos + contradicciones' if es else 'conflicts + errors + warnings + contradictions'}). "
+   f"{'Conflictos publicados' if es else 'Published conflicts'}: {len(conflicts)}. "
    f"{'Errores con las reglas actuales del validador' if es else 'Errors under the current validator rules'}: {len(errors)} "
    f"({'de' if es else 'of'} {len(rows)} {'servicios' if es else 'services'}; "
    f"{'cero errores no significa cero discrepancias' if es else 'zero errors does not mean zero discrepancies'}). "

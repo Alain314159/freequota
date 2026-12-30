@@ -534,7 +534,7 @@ check("cycle20 ES intents, names, ranking, slug", () => {
   assert.strictEqual(search("raspado web").list[0].category, "scraping");
   assert.ok(search("credit card").list.every(s=>s.card_required===true));
   assert.ok(search("con entrenamiento").list.every(s=>s.trains_on_data_free===true));
-  assert.strictEqual(app.categoryLabel("database"), "database");
+  assert.strictEqual(app.categoryLabel("database"), "Databases"); // cycle22: EN taxonomy labels, never raw slugs
 });
 check("cycle20 use filter + table/summary actions + ES controls wiring", () => {
   const idx = fs.readFileSync(path.join(root,"site","index.html"),"utf8");

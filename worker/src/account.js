@@ -91,7 +91,8 @@ async function sessionAccount(req,env,now){
 const favs=a=>JSON.parse(a.favorites||"[]");
 function publicStack(a,origin){
   const services=favs(a).map(id=>BY_ID.get(id)).filter(Boolean).map(s=>({id:s.id,name:s.name,category:s.category,has_free_tier:!!s.has_free_tier,free_tier:s.free_tier,card_required:s.card_required,verified_at:s.verified_at,source_url:s.source_url,page_url:`${SITE}/services/${s.id}/`}));
-  const stack={slug:a.stack_slug,title:a.stack_title,public:!!a.stack_public,updated_at:new Date(a.updated_at).toISOString(),services};
+  const stack={slug:a.stack_slug,title:a.stack_title,public:!!a.stack_public,updated_at:new Date(a.updated_at).toISOString(),services,
+    count:services.length,removed_unknown:favs(a).length-services.length};
   stack.readme_markdown=readmeSnippet(stack,origin);return stack;
 }
 async function requestLink(req,env,now){
@@ -101,12 +102,10 @@ async function requestLink(req,env,now){
   let a=await env.DB.prepare("SELECT * FROM accounts WHERE email=?").bind(v.email).first();
   if(!a){const ins=await env.DB.prepare("INSERT INTO accounts(email,locale,favorites,created_at,updated_at) VALUES(?,'en','[]',?,?)").bind(v.email,now,now).run();a={id:ins.meta.last_row_id,favorites:"[]"};}
   const recent=await env.DB.prepare("SELECT created_at FROM account_outbox WHERE account_id=? AND kind='magic' ORDER BY id DESC").bind(a.id).first();
-  if(recent&&now-recent.created_at<15*60e3){
-    // Throttled: newest pending favorites/locale ride the existing
-    // unused magic token instead of being silently discarded.
-    await env.DB.prepare("UPDATE account_tokens SET pending_favorites=?,pending_locale=? WHERE id=(SELECT id FROM account_tokens WHERE account_id=? AND kind='magic' AND used_at IS NULL AND expires_at>? ORDER BY id DESC LIMIT 1)")
-      .bind(JSON.stringify(v.favorites),v.locale,a.id,now).run();
-  }
+  // Throttled re-requests never overwrite pending favorites/locale:
+  // this endpoint is pre-auth, so knowing an email must not let a
+  // third party replace what merges when the owner clicks the link.
+  // The first request's pending values ride the existing token.
   if(!recent||now-recent.created_at>=15*60e3){
     const token=tok();
     await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at,pending_favorites,pending_locale) VALUES(?,'magic',?,?,?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now,JSON.stringify(v.favorites),v.locale).run();

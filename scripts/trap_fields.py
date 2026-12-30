@@ -46,14 +46,26 @@ def expires_points(exp, free_tier=""):
     'Monthly reset', 'Credits reset monthly', 'Daily allowance',
     'Never (open source)' must not lose points to 'monthly reset'."""
     if not exp:
+        # "usable indefinitely" stated in the quota text is a known
+        # never-expiring term even when expires is unstated (Flo).
+        if "indefinitely" in str(free_tier or "").lower():
+            return 20
         return None
     t = str(exp).strip().lower()
     ft = str(free_tier or "").lower()
     # Finite quota beside a "never" expiry is not permanent generosity.
-    if any(k in ft for k in ("finite", "lifetime of the account", "not per month",
-            "credits total", "does not renew", "no renewals")) and \
+    # Word-boundary finite: "indefinitely" contains "finite" (Flo).
+    if (__import__("re").search(r"\bfinite\b", ft) or
+            any(k in ft for k in ("lifetime of the account", "not per month",
+            "credits total", "does not renew", "no renewals",
+            "one-time credits", "first 12 months"))) and \
             not any(k in ft for k in ("per month", "/month", "daily refresh", "each month")):
         return 0
+    # Per-month quota with a never expiry is monthly-reset generosity,
+    # not permanent: the quota replenishes monthly, it is not uncapped.
+    if ("per month" in ft or "/month" in ft) and \
+            t.startswith("never") and "unlimited" not in ft:
+        return 15
     if "after" in t and "trial" in t:
         return 10  # permanent only after a trial is not plain never
     if t in EXPIRES_POINTS:
