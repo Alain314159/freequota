@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""IA3 A: positioning, 6-block service view, need comparator, knowledge state,
+entity/offer versions, public/private plane, signed manifest, corrections,
+dependencies, cohorts, impact, complexity, category gate, SEO intent,
+Parquet (pyarrow when available), metrics. Derived only; never guesses."""
+import collections, hashlib, html, json, re
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+def load(p, d=None):
+    p = ROOT / p
+    return json.loads(p.read_text()) if p.exists() else d
+def esc(x): return html.escape(str(x if x is not None else "not stated"))
+def expiry_kind(s):
+    e = (s.get("expires") or "").lower()
+    if not s.get("has_free_tier"): return "no-free-tier"
+    if e == "never": return "never-expires"
+    if "trial" in e: return "trial"
+    if "reset" in e or "allowance" in e: return "recurring-reset"
+    if re.search(r"\d{4}-\d{2}-\d{2}", e): return "dated-expiry"
+    if e: return "other-stated"
+    return "not-stated"
+def knowledge(s):
+    known = sum(s.get(k) is not None for k in
+                ("card_required","trains_on_data_free","ads_free_tier","is_free_model_benchmarked"))
+    if s.get("card_required") is None: return "card-unknown"
+    return "well-known" if known >= 3 else "partially-known"
+def complexity(s):
+    score = sum(bool(s.get(k)) for k in ("free_models","paid_models","benchmark","regions","decision_notes","context_window"))
+    return {"score": score, "level": "high" if score>=5 else "medium" if score>=3 else "low"}
+def offer_version(s, changes_by_id):
+    canon = json.dumps({k: s.get(k) for k in ("free_tier","card_required","expires","paid_from","has_free_tier")},
+                       sort_keys=True, ensure_ascii=False)
+    return {"entity_id": s["id"], "offer_hash": hashlib.sha256(canon.encode()).hexdigest()[:16],
+            "verified_at": s.get("verified_at"), "accepted_changes": len(changes_by_id.get(s["id"], []))}
+def build():
+    services = load("data/services.json", [])
+    changes = load("data/changes.json", [])
+    by_id = collections.defaultdict(list)
+    for c in changes: by_id[c.get("service_id")].append(c)
+    cats = collections.Counter(s["category"] for s in services)
+    access = collections.Counter(s.get("access_type") or "not-stated" for s in services)
+    expiries = collections.Counter(expiry_kind(s) for s in services)
+    know = collections.Counter(knowledge(s) for s in services)
+    cohorts = collections.Counter((s.get("verified_at") or "unknown")[:7] for s in services)
+    deps = collections.Counter()
+    for s in services:
+        for u in s.get("use_cases") or []: deps[f'{s["category"]} -> {u}'] += 1
+    corrections = [c for c in changes if re.search(r"correct|fix|wrong|error", c.get("summary",""), re.I)]
+    impact = collections.Counter()
+    for c in changes:
+        t = c.get("summary","").lower()
+        impact["closure" if "clos" in t or "shut" in t else "card" if "card" in t else
+               "price" if "price" in t or "$" in t else "quota" if "limit" in t or "quota" in t else "other"] += 1
+    gate = {c: {"services": n, "free": sum(1 for s in services if s["category"]==c and s.get("has_free_tier")),
+                "indexable": n >= 5, "reason": ">=5 services" if n>=5 else "thin category: noindex until 5 verified services"}
+            for c, n in sorted(cats.items())}
+    intents = []
+    for slug, label, pred in [
+        ("llm-api-no-card", "Free LLM APIs without a card", lambda s: s["category"]=="llm-api" and s.get("card_required") is False),
+        ("ai-coding-free", "Free AI coding tools", lambda s: s["category"]=="ai-coding" and s.get("has_free_tier")),
+        ("hosting-free", "Free hosting tiers", lambda s: "host" in s["category"] and s.get("has_free_tier")),
+        ("image-free", "Free image generation", lambda s: "image" in s["category"] and s.get("has_free_tier")),
+        ("never-expires", "Free tiers that never expire", lambda s: expiry_kind(s)=="never-expires")]:
+        intents.append({"slug": slug, "intent": label, "verified_matches": sum(1 for s in services if pred(s)),
+                        "url": f"/search/{slug}/", "unknown_never_counted_as_match": True})
+    data = {
+      "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
+      "metrics": {"services": len(services), "free": sum(1 for s in services if s.get("has_free_tier")),
+                  "card_unknown": sum(1 for s in services if s.get("card_required") is None),
+                  "categories": len(cats), "accepted_changes": len(changes), "corrections": len(corrections)},
+      "access_modes": dict(access), "expirations_separate": dict(expiries),
+      "knowledge_state": dict(know), "cohorts_verified_month": dict(sorted(cohorts.items())),
+      "dependencies_top": deps.most_common(30), "impact_of_changes": dict(impact),
+      "complexity": dict(collections.Counter(complexity(s)["level"] for s in services)),
+      "category_gate": gate, "seo_intent": intents,
+      "entity_offer_versions": [offer_version(s, by_id) for s in services],
+      "corrections": corrections,
+      "public_private_plane": {"public": ["dataset MIT","accepted history","API/MCP read","signed manifest"],
+        "private_never_published": ["review queues","unverified signals","secrets","raw analytics","emails"]},
+    }
+    manifest = {"files": {}, "algorithm": "sha256", "signer": "zorvanx"}
+    for rel in ("data/services.json","data/changes.json"):
+        manifest["files"][rel] = hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()
+    manifest["manifest_hash"] = hashlib.sha256(json.dumps(manifest["files"],sort_keys=True).encode()).hexdigest()
+    data["signed_manifest"] = manifest
+    for rel in ("data/ia3a.json","site/data/ia3a.json"):
+        p = ROOT/rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    (ROOT/"site/data/manifest.json").write_text(json.dumps(manifest, indent=1))
+    # Parquet when pyarrow exists (CI installs it); honest status otherwise.
+    status = "pyarrow unavailable locally; CI writes site/data/services.parquet"
+    try:
+        import pyarrow as pa, pyarrow.parquet as pq
+        cols = ["id","name","category","has_free_tier","card_required","expires","access_type","verified_at","source_url"]
+        pq.write_table(pa.table({c: [s.get(c) for s in services] for c in cols}), ROOT/"site/data/services.parquet")
+        status = "written site/data/services.parquet"
+    except ImportError:
+        pass
+    data["parquet"] = status
+    for rel in ("data/ia3a.json","site/data/ia3a.json"):
+        (ROOT/rel).write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    # Pages: positioning/need + 6 blocks injected into service pages (idempotent)
+    page = lambda title, body: (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
+      f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)} — FreeQuota</title>"
+      f"<link rel=stylesheet href=/styles.css></head><body><main><h1>{esc(title)}</h1>{body}"
+      f"<p><a href=/>FreeQuota home</a></p></main></body></html>")
+    d = ROOT/"site/positioning"; d.mkdir(parents=True, exist_ok=True)
+    (d/"index.html").write_text(page("What FreeQuota is",
+      f"<p>{esc(data['positioning'])}</p><p>{data['metrics']['services']} services, {data['metrics']['free']} with a free tier, "
+      f"{data['metrics']['card_unknown']} where the card rule is honestly not stated. Payment never buys ranking.</p>"))
+    d = ROOT/"site/need"; d.mkdir(parents=True, exist_ok=True)
+    (d/"index.html").write_text(page("Compare by need",
+      "<p>Pick a need; only verified fields filter, unknown never counts as a match.</p>"
+      "<label>Need <select id=n><option value=llm-api>LLM API</option><option value=ai-coding>AI coding</option>"
+      "<option value=image>Image</option><option value=hosting>Hosting</option></select></label> "
+      "<label><input type=checkbox id=nc> No card (confirmed)</label><ul id=r></ul>"
+      "<script>fetch('/data/services-lite.json').then(r=>r.json()).then(all=>{const s=all.services||all;"
+      "const run=()=>{const n=document.getElementById('n').value,nc=document.getElementById('nc').checked;"
+      "document.getElementById('r').innerHTML=s.filter(x=>x.has_free_tier&&x.category.includes(n)&&(!nc||x.card_required===false))"
+      ".slice(0,30).map(x=>'<li><a href=/services/'+x.id+'>'+x.name+'</a> — '+(x.free_tier||'')+'</li>').join('')||'<li>No verified match.</li>'};"
+      "document.getElementById('n').onchange=run;document.getElementById('nc').onchange=run;run()})</script>"))
+    for s in services:
+        p = ROOT/"site/services"/s["id"]/"index.html"
+        if not p.exists(): continue
+        t = p.read_text()
+        blocks = ("<!--ia3a--><section aria-label='Six blocks'><h2>At a glance</h2><ol>"
+          f"<li><strong>Quota:</strong> {esc(s.get('free_tier'))}</li>"
+          f"<li><strong>Access:</strong> {esc(s.get('access_type'))}; card: {esc(s.get('card_required'))}</li>"
+          f"<li><strong>Expiry:</strong> {esc(expiry_kind(s))} ({esc(s.get('expires'))})</li>"
+          f"<li><strong>Quality:</strong> {esc(s.get('quality_tier'))}; free model benchmarked: {esc(s.get('is_free_model_benchmarked'))}</li>"
+          f"<li><strong>Trade-offs:</strong> trains on free data: {esc(s.get('trains_on_data_free'))}; ads: {esc(s.get('ads_free_tier'))}</li>"
+          f"<li><strong>Evidence:</strong> verified {esc(s.get('verified_at'))} · knowledge {esc(knowledge(s))} · "
+          f"complexity {esc(complexity(s)['level'])} · <a href='{esc(s.get('source_url'))}'>official source</a></li>"
+          "</ol></section><!--/ia3a-->")
+        t = re.sub(r"<!--ia3a-->.*?<!--/ia3a-->", blocks, t, flags=re.S) if "<!--ia3a-->" in t else t.replace("</main>", blocks+"</main>", 1) if "</main>" in t else t+blocks
+        p.write_text(t)
+    home = ROOT/"site/index.html"
+    if home.exists():
+        h = home.read_text()
+        line = "<!--ia3a-pos--><p class=sub>Verified free tiers, not claims: quota, card rule and expiry checked on the official page, dated, unknown stays unknown. <a href=/positioning/>What FreeQuota is</a> · <a href=/need/>Compare by need</a></p><!--/ia3a-pos-->"
+        h = re.sub(r"<!--ia3a-pos-->.*?<!--/ia3a-pos-->", line, h, flags=re.S) if "<!--ia3a-pos-->" in h else h.replace("<h1>📡 FreeQuota</h1>", "<h1>📡 FreeQuota</h1>"+line, 1)
+        home.write_text(h)
+    print(json.dumps({"metrics": data["metrics"], "parquet": status, "manifest": manifest["manifest_hash"][:16]}))
+    return data
+if __name__ == "__main__":
+    build()

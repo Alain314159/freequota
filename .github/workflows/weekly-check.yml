@@ -39,6 +39,7 @@ jobs:
           python3 scripts/test_weekly_report.py
           python3 scripts/test_review_queue.py
           python3 scripts/test_history_tools.py
+          python3 scripts/test_ia3_a.py
           python3 scripts/observatorio/tests/test_observatorio.py
       - name: Validate dataset schema
         id: validate
@@ -93,6 +94,7 @@ jobs:
           python3 scripts/gen_pages.py
           python3 scripts/ideas2.py
           python3 scripts/ideas2.py --check-mirrors
+          pip install -q pyarrow && python3 scripts/ia3_a.py
       - name: System improvements (confidence/staleness/queue; digest weekly)
         # Derived only, stdlib, no network: see data/IMPROVEMENTS.md.
         # Confidence/staleness/queue refresh daily; the alert digest is

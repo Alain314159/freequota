@@ -1,0 +1,4441 @@
+{
+ "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
+ "metrics": {
+  "services": 628,
+  "free": 462,
+  "card_unknown": 293,
+  "categories": 59,
+  "accepted_changes": 111,
+  "corrections": 12
+ },
+ "access_modes": {
+  "api": 203,
+  "app": 266,
+  "both": 159
+ },
+ "expirations_separate": {
+  "never-expires": 289,
+  "not-stated": 76,
+  "no-free-tier": 166,
+  "recurring-reset": 48,
+  "other-stated": 46,
+  "dated-expiry": 1,
+  "trial": 2
+ },
+ "knowledge_state": {
+  "well-known": 22,
+  "partially-known": 313,
+  "card-unknown": 293
+ },
+ "cohorts_verified_month": {
+  "2026-12": 628
+ },
+ "dependencies_top": [
+  [
+   "llm-api -> chat",
+   52
+  ],
+  [
+   "llm-api -> write",
+   52
+  ],
+  [
+   "llm-api -> code",
+   52
+  ],
+  [
+   "llm-api -> research",
+   52
+  ],
+  [
+   "ai-coding -> code",
+   37
+  ],
+  [
+   "ai-productivity -> productivity",
+   30
+  ],
+  [
+   "ai-productivity -> meetings",
+   27
+  ],
+  [
+   "ai-design -> design",
+   26
+  ],
+  [
+   "ai-education -> study",
+   26
+  ],
+  [
+   "ai-image-editing -> images",
+   25
+  ],
+  [
+   "ai-marketing -> marketing",
+   24
+  ],
+  [
+   "ai-video -> video",
+   23
+  ],
+  [
+   "image -> images",
+   22
+  ],
+  [
+   "ai-agents -> agents",
+   21
+  ],
+  [
+   "ai-agents -> automation",
+   21
+  ],
+  [
+   "ai-app -> chat",
+   20
+  ],
+  [
+   "speech -> voice",
+   19
+  ],
+  [
+   "ai-app -> write",
+   19
+  ],
+  [
+   "ai-writing -> write",
+   18
+  ],
+  [
+   "ai-app -> research",
+   17
+  ],
+  [
+   "ai-audio -> voice",
+   17
+  ],
+  [
+   "hosting -> hosting",
+   15
+  ],
+  [
+   "video -> video",
+   15
+  ],
+  [
+   "database -> database",
+   14
+  ],
+  [
+   "search-api -> research",
+   13
+  ],
+  [
+   "ai-marketing -> write",
+   13
+  ],
+  [
+   "ai-infra -> hosting",
+   12
+  ],
+  [
+   "ai-infra -> agents",
+   12
+  ],
+  [
+   "ai-audio -> music",
+   12
+  ],
+  [
+   "ai-presentations -> presentations",
+   11
+  ]
+ ],
+ "impact_of_changes": {
+  "price": 40,
+  "other": 40,
+  "quota": 9,
+  "closure": 11,
+  "card": 11
+ },
+ "complexity": {
+  "high": 66,
+  "low": 504,
+  "medium": 58
+ },
+ "category_gate": {
+  "ai-agents": {
+   "services": 21,
+   "free": 14,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-app": {
+   "services": 26,
+   "free": 22,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-audio": {
+   "services": 19,
+   "free": 13,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-coding": {
+   "services": 37,
+   "free": 29,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-data": {
+   "services": 11,
+   "free": 7,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-design": {
+   "services": 26,
+   "free": 19,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-ecommerce": {
+   "services": 6,
+   "free": 3,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-education": {
+   "services": 29,
+   "free": 27,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-finance": {
+   "services": 9,
+   "free": 6,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-health": {
+   "services": 5,
+   "free": 4,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-image-editing": {
+   "services": 25,
+   "free": 16,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-infra": {
+   "services": 12,
+   "free": 4,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-legal": {
+   "services": 5,
+   "free": 0,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-marketing": {
+   "services": 24,
+   "free": 11,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-presentations": {
+   "services": 11,
+   "free": 7,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-productivity": {
+   "services": 30,
+   "free": 24,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-real-estate": {
+   "services": 5,
+   "free": 4,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-resume": {
+   "services": 9,
+   "free": 8,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-support": {
+   "services": 11,
+   "free": 4,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-translation": {
+   "services": 5,
+   "free": 5,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-video": {
+   "services": 23,
+   "free": 17,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ai-writing": {
+   "services": 18,
+   "free": 10,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "analytics": {
+   "services": 4,
+   "free": 4,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "auth": {
+   "services": 6,
+   "free": 6,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "chat": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "ci": {
+   "services": 4,
+   "free": 4,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "cms": {
+   "services": 6,
+   "free": 6,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "database": {
+   "services": 14,
+   "free": 13,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "design": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "docs": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "email": {
+   "services": 6,
+   "free": 6,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "embeddings": {
+   "services": 7,
+   "free": 6,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "error-tracking": {
+   "services": 3,
+   "free": 3,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "feature-flags": {
+   "services": 3,
+   "free": 3,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "forms": {
+   "services": 3,
+   "free": 3,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "hosting": {
+   "services": 15,
+   "free": 14,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "image": {
+   "services": 22,
+   "free": 15,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "llm-api": {
+   "services": 52,
+   "free": 24,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "maps": {
+   "services": 6,
+   "free": 5,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "monitoring": {
+   "services": 1,
+   "free": 1,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "music-audio": {
+   "services": 5,
+   "free": 5,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "observability": {
+   "services": 6,
+   "free": 6,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "ocr": {
+   "services": 4,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "other-dev": {
+   "services": 7,
+   "free": 7,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "payments": {
+   "services": 1,
+   "free": 0,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "queues": {
+   "services": 3,
+   "free": 3,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "scheduling": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "scraping": {
+   "services": 8,
+   "free": 7,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "search-api": {
+   "services": 13,
+   "free": 11,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "secrets": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "security": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "sms": {
+   "services": 1,
+   "free": 0,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "speech": {
+   "services": 19,
+   "free": 16,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "storage": {
+   "services": 4,
+   "free": 4,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "testing": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "translation": {
+   "services": 2,
+   "free": 2,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "uptime": {
+   "services": 3,
+   "free": 3,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  },
+  "video": {
+   "services": 15,
+   "free": 11,
+   "indexable": true,
+   "reason": ">=5 services"
+  },
+  "workflow-automation": {
+   "services": 4,
+   "free": 4,
+   "indexable": false,
+   "reason": "thin category: noindex until 5 verified services"
+  }
+ },
+ "seo_intent": [
+  {
+   "slug": "llm-api-no-card",
+   "intent": "Free LLM APIs without a card",
+   "verified_matches": 13,
+   "url": "/search/llm-api-no-card/",
+   "unknown_never_counted_as_match": true
+  },
+  {
+   "slug": "ai-coding-free",
+   "intent": "Free AI coding tools",
+   "verified_matches": 29,
+   "url": "/search/ai-coding-free/",
+   "unknown_never_counted_as_match": true
+  },
+  {
+   "slug": "hosting-free",
+   "intent": "Free hosting tiers",
+   "verified_matches": 14,
+   "url": "/search/hosting-free/",
+   "unknown_never_counted_as_match": true
+  },
+  {
+   "slug": "image-free",
+   "intent": "Free image generation",
+   "verified_matches": 31,
+   "url": "/search/image-free/",
+   "unknown_never_counted_as_match": true
+  },
+  {
+   "slug": "never-expires",
+   "intent": "Free tiers that never expire",
+   "verified_matches": 289,
+   "url": "/search/never-expires/",
+   "unknown_never_counted_as_match": true
+  }
+ ],
+ "entity_offer_versions": [
+  {
+   "entity_id": "google-gemini-api",
+   "offer_hash": "142d2dd6723af747",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "groq",
+   "offer_hash": "fb8ce6ba039c54fc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cerebras",
+   "offer_hash": "73bc828d11a4d2d0",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 2
+  },
+  {
+   "entity_id": "openrouter-free",
+   "offer_hash": "ca4bdb4ec54989cf",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "mistral-la-plateforme",
+   "offer_hash": "d2c5751bdc382d82",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 2
+  },
+  {
+   "entity_id": "cohere",
+   "offer_hash": "1293224b9141cfb9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hugging-face-inference",
+   "offer_hash": "e92ea9d19bcf3b72",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "together-ai",
+   "offer_hash": "098926fdca2d7c8d",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fireworks-ai",
+   "offer_hash": "efcab1e1e5d17c0c",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sambanova-cloud",
+   "offer_hash": "2eb42f6f492b77d3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "nvidia-nim",
+   "offer_hash": "41249f86698c37dd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "github-models",
+   "offer_hash": "a992ce74589f5050",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "voyage-ai",
+   "offer_hash": "0313440ad4f009f3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "jina-ai",
+   "offer_hash": "2c01a09ef023b483",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tavily",
+   "offer_hash": "4dd964d41f275a12",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "brave-search-api",
+   "offer_hash": "8131076baa45e57e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "elevenlabs",
+   "offer_hash": "a3e39615fee8cdef",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "deepgram",
+   "offer_hash": "27580be1280e7436",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "assemblyai",
+   "offer_hash": "e8ac4ad50b60e348",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "replicate",
+   "offer_hash": "8ec0793cb07e5120",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cloudinary",
+   "offer_hash": "a1d4ff13e2f6359b",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "imagekit",
+   "offer_hash": "20ea93fe45b9274d",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "uploadthing",
+   "offer_hash": "9dd704d135ce44fc",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pinecone",
+   "offer_hash": "309162bca8bc8be2",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "qdrant-cloud",
+   "offer_hash": "81c416d33eb0bcb3",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "algolia",
+   "offer_hash": "9ecad30399219297",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "typesense-cloud",
+   "offer_hash": "058cc00b16c80452",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cloudflare-workers",
+   "offer_hash": "ad9b6679469cb8ee",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "cloudflare-pages",
+   "offer_hash": "6ba2499051959f32",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cloudflare-r2",
+   "offer_hash": "b2516411f1b5a26b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cloudflare-d1",
+   "offer_hash": "9042bef1b698ec9c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vercel",
+   "offer_hash": "916c57e2baa7e930",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "netlify",
+   "offer_hash": "3227bf0e44243460",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "render",
+   "offer_hash": "cf2ce4aea6af329e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "railway",
+   "offer_hash": "169d4d3836f4ba2c",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "deno-deploy",
+   "offer_hash": "b308a485d7e157fb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fly-io",
+   "offer_hash": "f258c7e33ff7d20a",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 2
+  },
+  {
+   "entity_id": "oracle-cloud-always-free",
+   "offer_hash": "9fbdf8c99c14a787",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "convex",
+   "offer_hash": "b0d33eeb2f636f06",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "appwrite-cloud",
+   "offer_hash": "ffd88b9fe772456d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "supabase",
+   "offer_hash": "087978523ca53441",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "neon",
+   "offer_hash": "ecc9cbcf535adef7",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "turso",
+   "offer_hash": "d2cc6c3f3bc63582",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "upstash",
+   "offer_hash": "ed65cc825b837e95",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mongodb-atlas",
+   "offer_hash": "0c166fc47797955c",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "firebase",
+   "offer_hash": "39e0442a289f8e8d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "resend",
+   "offer_hash": "fc1f361e0701e56c",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "brevo",
+   "offer_hash": "d6e1c7541b402ad4",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "posthog",
+   "offer_hash": "7733d52eb50669f5",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sentry",
+   "offer_hash": "590c278296cc006b",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "github-actions",
+   "offer_hash": "f6ce67cec0e71362",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gitlab-ci",
+   "offer_hash": "d1ccb963ada8df7d",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "clerk",
+   "offer_hash": "676041fc1da4a28b",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "auth0",
+   "offer_hash": "47752e182dad078e",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "workos",
+   "offer_hash": "6b9d0c2c6848c5fa",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "amplitude",
+   "offer_hash": "e9c09e5b9fe6e04e",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mixpanel",
+   "offer_hash": "f87834a60376f345",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "umami-cloud",
+   "offer_hash": "d4f5aaf827e2bf8f",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "ably",
+   "offer_hash": "4de423683aacddf4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pusher",
+   "offer_hash": "5cfcbf8909d45408",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "circleci",
+   "offer_hash": "b0298811dc47d1e7",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "contentful",
+   "offer_hash": "6782c351ae8ea285",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hygraph",
+   "offer_hash": "9d622af5c9579ea9",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sanity",
+   "offer_hash": "fc07b2b279fc6184",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "storyblok",
+   "offer_hash": "496fef46fe43f929",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "aiven",
+   "offer_hash": "2ff0c04b3b3385fe",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "figma",
+   "offer_hash": "0e2918bbabe02e44",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "penpot-cloud",
+   "offer_hash": "ca55bb72024e68f3",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "airtable",
+   "offer_hash": "a85315897663eb2c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "baserow-cloud",
+   "offer_hash": "8a8feac27543e0d0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mailchimp",
+   "offer_hash": "989597086d41f754",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mailerlite",
+   "offer_hash": "4c9a88cabdf66e16",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "bugsnag",
+   "offer_hash": "214900870ed99269",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "honeybadger",
+   "offer_hash": "aaaeac4cafe666ce",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "flagsmith",
+   "offer_hash": "7bf57586eb8e7159",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "growthbook",
+   "offer_hash": "6e108aa94e58e92a",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "formspree",
+   "offer_hash": "5d8fb14c5fd4a166",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "web3forms",
+   "offer_hash": "760fbc1f24556b7e",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "alwaysdata",
+   "offer_hash": "f2891d8afa97f676",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "modal",
+   "offer_hash": "7b7256e3d7d8c47e",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "northflank",
+   "offer_hash": "31e7a3c42c46dec6",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "replit",
+   "offer_hash": "2a1fe61360bbabc2",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "leonardo-ai",
+   "offer_hash": "61ec785563d7e162",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "recraft",
+   "offer_hash": "05024081f333d242",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mapbox",
+   "offer_hash": "0dd97b23c725b1a1",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "maptiler",
+   "offer_hash": "05e3c83eb95f5f10",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "openrouteservice",
+   "offer_hash": "b42d30b5d6f1dc7c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "axiom",
+   "offer_hash": "1a5c541dfc24cea7",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "grafana-cloud",
+   "offer_hash": "625b8efe55fde243",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "langfuse-cloud",
+   "offer_hash": "353d2533367485e7",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "weights-and-biases",
+   "offer_hash": "d92d935c4111f105",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ocr-space",
+   "offer_hash": "3de4a8d621088e62",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "paddle",
+   "offer_hash": "99293d09fe83b016",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "inngest",
+   "offer_hash": "4d954963879133f4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "trigger-dev",
+   "offer_hash": "d8ec1363c11f23c6",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cal-com",
+   "offer_hash": "3e4ee34b09513024",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "calendly",
+   "offer_hash": "978605a3ccad32cb",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "apify",
+   "offer_hash": "a9e592dd8e5aae4f",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 2
+  },
+  {
+   "entity_id": "browserless",
+   "offer_hash": "c86e4d4153d427f4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "doppler",
+   "offer_hash": "05aea335dc33ac00",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "infisical",
+   "offer_hash": "acaccd6d37674d73",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "snyk",
+   "offer_hash": "14faa6e13a647fee",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sonarqube-cloud",
+   "offer_hash": "396d333f66f0cae3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "twilio",
+   "offer_hash": "6f902c18a0e88363",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cartesia",
+   "offer_hash": "7d728d7fe4c4d632",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "backblaze-b2",
+   "offer_hash": "384d1f7b4e00492f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "chromatic",
+   "offer_hash": "ad24b92322ca69cc",
+   "verified_at": "2026-12-27",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "codecov",
+   "offer_hash": "4ead48e45534d68c",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "deepl-api-developer",
+   "offer_hash": "f8dca2d6d42fb62f",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "better-stack",
+   "offer_hash": "c34b8876b76d3b93",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "uptimerobot",
+   "offer_hash": "c0b87501bc6eb307",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "daily",
+   "offer_hash": "9f4516ea6365f94f",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "livekit",
+   "offer_hash": "3ff59bcf4088fa0e",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "make",
+   "offer_hash": "fe10db8d0fc89d2e",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "zapier",
+   "offer_hash": "6e8939066d687d89",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "openai-api",
+   "offer_hash": "abf3963b4cfe9b2c",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "anthropic-api",
+   "offer_hash": "6aca0e78d851dff1",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "xai-grok-api",
+   "offer_hash": "d3b062fc5c3f15d9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "perplexity-api",
+   "offer_hash": "91a6f4880f34341e",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "deepseek-api",
+   "offer_hash": "c92cf852ad123098",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "alibaba-qwen-model-studio",
+   "offer_hash": "27d5d054ce28fb2e",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "zhipu-glm-zai",
+   "offer_hash": "d18478782a941d20",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "moonshot-kimi-api",
+   "offer_hash": "12cca7e517fca110",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "minimax-api",
+   "offer_hash": "45f259f67b3ba570",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "stepfun",
+   "offer_hash": "d1afc5f21e15be2c",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "siliconflow",
+   "offer_hash": "5460477c637c5903",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "novita-ai",
+   "offer_hash": "4ca1b2a11291872a",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hyperbolic",
+   "offer_hash": "4d2651bb276a77a5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "venice-ai",
+   "offer_hash": "4b7e67e8a6e0256a",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "chutes",
+   "offer_hash": "ceaaae46ec5f787f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gmi-cloud",
+   "offer_hash": "7e4e053340295dc0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "nebius-ai-studio",
+   "offer_hash": "435621d6031eb2ee",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ai21",
+   "offer_hash": "7affa8554233af2f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "reka",
+   "offer_hash": "a83c2c53193ad839",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "inception-labs-mercury",
+   "offer_hash": "3c67539536e3faba",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "fal-ai",
+   "offer_hash": "b507c5ea8ea2448f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "runway",
+   "offer_hash": "96cf3148c85d5c7f",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "luma-dream-machine",
+   "offer_hash": "fe8006df2a7052c0",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pika",
+   "offer_hash": "1d9762bd33e79483",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kling-ai",
+   "offer_hash": "9f2101a280b710cf",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "hailuo-minimax",
+   "offer_hash": "9e62f278c9706feb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "suno",
+   "offer_hash": "d4792cead04133b4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "udio",
+   "offer_hash": "7fca118c45756e46",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ideogram",
+   "offer_hash": "917bffefa7681531",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "midjourney",
+   "offer_hash": "a2db78f10a4be801",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "black-forest-labs-flux",
+   "offer_hash": "34d883cfc9e8fc86",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "runware",
+   "offer_hash": "31f56baf8ea122a2",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "segmind",
+   "offer_hash": "63eb462e60d2dd75",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gladia",
+   "offer_hash": "ed11ae66cd2216e5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "speechmatics",
+   "offer_hash": "a0d0ef33db57b6da",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "rev-ai",
+   "offer_hash": "1075a181462e4ce5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "otter-ai",
+   "offer_hash": "0dea84f2c41762e1",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fireflies-ai",
+   "offer_hash": "50172bfb26bb85c2",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cursor",
+   "offer_hash": "c5bc6550119c189d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "windsurf",
+   "offer_hash": "be669dba34189d5d",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "github-copilot-free",
+   "offer_hash": "8a54c25b97c9b6c3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tabnine",
+   "offer_hash": "82dc0056b20832e3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "continue",
+   "offer_hash": "97ae4acd78cd06ad",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "jetbrains-ai-assistant",
+   "offer_hash": "6048bdb312fb820d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "amazon-q-developer",
+   "offer_hash": "29260656908fecc7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "google-jules",
+   "offer_hash": "9b7b376e93ca4de9",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "v0-by-vercel",
+   "offer_hash": "8a499438d676e9cf",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "bolt-new",
+   "offer_hash": "bb719a0f33554648",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lovable",
+   "offer_hash": "9d5ed2ab7e0c24bc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "poolside",
+   "offer_hash": "4d640f497163de54",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "augment-code",
+   "offer_hash": "103487d1767a9e70",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sourcegraph-cody",
+   "offer_hash": "82dc0056b20832e3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "amp",
+   "offer_hash": "30b05676f7e051aa",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "trae",
+   "offer_hash": "2e142fdc7a1b8992",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kiro",
+   "offer_hash": "b5fe272b853a2828",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "zed-ai",
+   "offer_hash": "d170d52a853bc07a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "baseten",
+   "offer_hash": "e1322904dc1ae877",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "runpod",
+   "offer_hash": "bd3877384e07e6db",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lambda",
+   "offer_hash": "d3245f872ed27a7a",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vast-ai",
+   "offer_hash": "f5f672cdc16c1ee6",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tensordock",
+   "offer_hash": "b224c323847ff26d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "saladcloud",
+   "offer_hash": "ba9a2fa3d39067b0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "io-net",
+   "offer_hash": "7ae157263ec49b03",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "akash-network",
+   "offer_hash": "0dbfd9b679bb7aae",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "ollama-cloud",
+   "offer_hash": "0f4ebcb4da860de0",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "weaviate-cloud",
+   "offer_hash": "23f4a79e386b33f8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "zilliz-cloud",
+   "offer_hash": "16747075f0d9b256",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "chroma-cloud",
+   "offer_hash": "760a3e81496c5d74",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "exa",
+   "offer_hash": "59fba63e9f8652df",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "firecrawl",
+   "offer_hash": "197e37e98ae1b0de",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "serper",
+   "offer_hash": "508754f9c52a2073",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "serpapi",
+   "offer_hash": "07895e9c1edcfa06",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "browserbase",
+   "offer_hash": "e3ce7629416ccda8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "steel-dev",
+   "offer_hash": "08de26ba3789d8b0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "e2b",
+   "offer_hash": "4b78ce9d80efcc46",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "daytona",
+   "offer_hash": "03939ef2ff74b146",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "langsmith",
+   "offer_hash": "7ba1e5b472eeaa6c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "helicone",
+   "offer_hash": "53fe64fc07979cd4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "portkey",
+   "offer_hash": "94e6be071f055246",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "prime-intellect",
+   "offer_hash": "abe56035a096e6b2",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "chatgpt-app",
+   "offer_hash": "7ac8814f44f5f094",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "claude-app",
+   "offer_hash": "5fe6a5fd0649a252",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gemini-app",
+   "offer_hash": "22f8dd32a3f035ea",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "microsoft-copilot-app",
+   "offer_hash": "f380f8f7c969c851",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "perplexity-app",
+   "offer_hash": "3103aa7a46d33aa7",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "grok-app",
+   "offer_hash": "3dbdc922579af6bb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "deepseek-chat-app",
+   "offer_hash": "f68518980ce03536",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kimi-app",
+   "offer_hash": "e19beaa0e52ab3c6",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "qwen-chat-app",
+   "offer_hash": "d02847863f6ba0d3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "poe-app",
+   "offer_hash": "c0c753bfbab36219",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "character-ai-app",
+   "offer_hash": "e1c570083c0cdda8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gamma-app",
+   "offer_hash": "0c158c95e7c62464",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "canva-ai-app",
+   "offer_hash": "f4d885d4c4cac9ef",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "capcut-app",
+   "offer_hash": "8d8835e7f5699f88",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "descript-app",
+   "offer_hash": "7805c903742a9295",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "notion-ai-app",
+   "offer_hash": "541a5876a1108baa",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "grammarly-app",
+   "offer_hash": "6adafbc1f881abcf",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "quillbot-app",
+   "offer_hash": "f8e1bcabc6d6d06e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "meta-ai-app",
+   "offer_hash": "f38c479a8065ace6",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "muse",
+   "offer_hash": "bd3004e402a0f851",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pi-app",
+   "offer_hash": "d164c45535f2da33",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "you-com-app",
+   "offer_hash": "ea8c12bd5948dec2",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "huggingchat-app",
+   "offer_hash": "5be9fcca816475fe",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "jasper",
+   "offer_hash": "10d63c9a94ddfcb7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "copy-ai",
+   "offer_hash": "c7a0ee90e97c56fc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "writesonic",
+   "offer_hash": "a9cb1a06fffebbe4",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "rytr",
+   "offer_hash": "1051655a3419bb7d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sudowrite",
+   "offer_hash": "95d0e5ac5bd70024",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lex",
+   "offer_hash": "fb2dcdbe8d089d87",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "textcortex",
+   "offer_hash": "3a01fba0a40b8764",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hyperwrite",
+   "offer_hash": "47fed70c2d139de0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "anyword",
+   "offer_hash": "87ab13ac8721b155",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "wordtune",
+   "offer_hash": "34983ac604a9a5a2",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pictory",
+   "offer_hash": "41dda528a1190c43",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "invideo",
+   "offer_hash": "0ae0ef7959af78d2",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fliki",
+   "offer_hash": "e2c627d750aaead7",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "heygen",
+   "offer_hash": "69c0ac9349a7439e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "synthesia",
+   "offer_hash": "906b8df9bb9554b9",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "d-id",
+   "offer_hash": "150ecce062ec5a24",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "colossyan",
+   "offer_hash": "3ccd7b84075354e0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "steve-ai",
+   "offer_hash": "ca4f29970a36577d",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "veed",
+   "offer_hash": "632f928966f7476f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kapwing",
+   "offer_hash": "8c1f61cfe7504ca3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "opus-clip",
+   "offer_hash": "4c40060e8c37a9df",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "wisecut",
+   "offer_hash": "1da08f620d48640f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "submagic",
+   "offer_hash": "d670a1215d0ac647",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "captions",
+   "offer_hash": "0e09f509d4754271",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mubert",
+   "offer_hash": "adfe794aa3c7f365",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "soundraw",
+   "offer_hash": "5e286cbefffca432",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "aiva",
+   "offer_hash": "b49c59626ec1ef0d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "beatoven",
+   "offer_hash": "c114d71b73c6e0c6",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lalal-ai",
+   "offer_hash": "a83a9b405139ebfe",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "krisp",
+   "offer_hash": "992652ba21b597da",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "adobe-podcast",
+   "offer_hash": "f8f82a209c98bf4e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "riverside",
+   "offer_hash": "d28263ab9b4db09f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "playht",
+   "offer_hash": "c092f9d38794f10f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "resemble-ai",
+   "offer_hash": "38dfdfdbef7ed91c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "murf",
+   "offer_hash": "d124bdfec58821a7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "speechify",
+   "offer_hash": "b8b75d7a8be6ab16",
+   "verified_at": "2026-12-27",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "naturalreader",
+   "offer_hash": "3c2ab0567da43e78",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tome",
+   "offer_hash": "1420368ef473d82c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "beautiful-ai",
+   "offer_hash": "2a59ebb0e4ee9721",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "slidesai",
+   "offer_hash": "ff0594edbd60c4d6",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pitch",
+   "offer_hash": "71ec3e7616535ebc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "prezi",
+   "offer_hash": "281bdbdee17f5b7c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kittl",
+   "offer_hash": "abb846cb0986a70d",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "looka",
+   "offer_hash": "ee3d47a99972ecdc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "designs-ai",
+   "offer_hash": "6b14d1c143eeae46",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "khroma",
+   "offer_hash": "e52950cadbfebca7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "uizard",
+   "offer_hash": "163533b8c3184e45",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "google-stitch",
+   "offer_hash": "6f9979097c9f94a0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "visily",
+   "offer_hash": "b6da40458a064f0d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "relume",
+   "offer_hash": "b6cd79a5e485f3e9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "framer",
+   "offer_hash": "55bd61feb9b356b4",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 2
+  },
+  {
+   "entity_id": "webflow",
+   "offer_hash": "eeb5a208b3cd78a9",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "durable",
+   "offer_hash": "52f46d6eb0c5c8cd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "10web",
+   "offer_hash": "e4d58c4420048c23",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hostinger-ai-builder",
+   "offer_hash": "6f11e1d191bf16c1",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "photoroom",
+   "offer_hash": "e5dbf80fa8d5ca4a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pixelcut",
+   "offer_hash": "c7b844724361d1e3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "clipdrop",
+   "offer_hash": "c3917cd21a6ad326",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fotor",
+   "offer_hash": "b6004a2f99a3c328",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "picsart",
+   "offer_hash": "8c00c42b9ca76f63",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "adobe-firefly",
+   "offer_hash": "30ca7a1bd2d0774d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "bing-image-creator",
+   "offer_hash": "653fed5347f2536b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "nightcafe",
+   "offer_hash": "7a4fc69367d05bcf",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "craiyon",
+   "offer_hash": "855520c1f8fde518",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "remini",
+   "offer_hash": "ce51fc3799d2ff94",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lensa-ai",
+   "offer_hash": "a36e67054a71b2c1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "artbreeder",
+   "offer_hash": "bd1f91f810315881",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "surfer",
+   "offer_hash": "45965dc53e49edb9",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "semrush",
+   "offer_hash": "477ce7fa0b128502",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ahrefs",
+   "offer_hash": "75298dedf3114bbe",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "adcreative-ai",
+   "offer_hash": "2e90504a1f82bcac",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "predis-ai",
+   "offer_hash": "57c9aabe073e6d7a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "buffer",
+   "offer_hash": "52b721eaa08f45c3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hootsuite",
+   "offer_hash": "6367a146b7437a33",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "later",
+   "offer_hash": "ec87e7e59a8c22de",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "metricool",
+   "offer_hash": "662f8a05550d87bb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "frase",
+   "offer_hash": "98ae0b4e3d0c52d3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "shopify-sidekick",
+   "offer_hash": "202d7dbd1f8fdbb7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "wix-ai",
+   "offer_hash": "f12f0ebbae0b6383",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "squarespace-ai",
+   "offer_hash": "19b68d7aa9bf3256",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "copymonkey",
+   "offer_hash": "184e9a5520551696",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "describely",
+   "offer_hash": "0a0a7df3c5ca3eab",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hypotenuse-ai",
+   "offer_hash": "8d3a0152f7b441e2",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fathom",
+   "offer_hash": "f55e958fb9f99838",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "tldv",
+   "offer_hash": "a2fb6549cdfe47cf",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "granola",
+   "offer_hash": "7bb6bfeecd74afc1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mem",
+   "offer_hash": "60e4976f089b3b4a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "motion",
+   "offer_hash": "d6846617c0f14bae",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "reclaim-ai",
+   "offer_hash": "419de91e666aa114",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sunsama",
+   "offer_hash": "046765d69d648380",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "todoist-ai",
+   "offer_hash": "8879a75280248c30",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "clickup-ai",
+   "offer_hash": "0be8d34145aa460b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "asana-ai",
+   "offer_hash": "2d1a5cc2d6d21ce9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "monday-ai",
+   "offer_hash": "2ec6d782e85366de",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "rows",
+   "offer_hash": "a92edd659164ec9f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "julius-ai",
+   "offer_hash": "a3b4614c553017fd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hex",
+   "offer_hash": "229e89cc3dd51c6f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lindy",
+   "offer_hash": "a89194383158a7fc",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "relevance-ai",
+   "offer_hash": "1eae64a2a985f01f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "manus",
+   "offer_hash": "a60657a575435175",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "genspark",
+   "offer_hash": "3b206b20a092a2f3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "crewai",
+   "offer_hash": "08cc78b25384f971",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "autogpt",
+   "offer_hash": "8bea85e07855745a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "agentgpt",
+   "offer_hash": "bc4d6d5f5d9ce5d1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "bardeen",
+   "offer_hash": "690829b29d5bb081",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "axiom-ai-browser",
+   "offer_hash": "7445e2ec18c40750",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gumloop",
+   "offer_hash": "542a1ac45bc2c172",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "relay-app",
+   "offer_hash": "4637086c7cc68db9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "n8n-ai",
+   "offer_hash": "57aab0d8954d0c2d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ifttt-ai",
+   "offer_hash": "fdd7c660a90c46a4",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "intercom-fin",
+   "offer_hash": "155a6f33082f089b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "zendesk-ai",
+   "offer_hash": "6362dd90487ff02a",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tidio-lyro",
+   "offer_hash": "09aac454a67f988f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "crisp-ai",
+   "offer_hash": "9c584eb7a77607fa",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "drift-salesloft",
+   "offer_hash": "9ccb02d267d7a5a8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "chatbase",
+   "offer_hash": "c42751fc371a809e",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "sitegpt",
+   "offer_hash": "b219efe2d689f545",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "customgpt",
+   "offer_hash": "08617f38d57de7d9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "voiceflow",
+   "offer_hash": "07f770c48e1aaffc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "botpress",
+   "offer_hash": "97c9f200b39664a8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "polymer-search",
+   "offer_hash": "b24440c117719e19",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "akkio",
+   "offer_hash": "abe46f8de800d3f1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "obviously-ai",
+   "offer_hash": "058a1151b615b7dc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "monkeylearn",
+   "offer_hash": "428d1f187710c760",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "levity",
+   "offer_hash": "1dd3eae1310542d7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "datarobot",
+   "offer_hash": "e1651580949fad14",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "h2o-ai",
+   "offer_hash": "85421fdf49a1c7cb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "khanmigo",
+   "offer_hash": "fd0332861f291dcb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "duolingo",
+   "offer_hash": "6b1c3ac799a33f6a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "quizlet",
+   "offer_hash": "b687d441d67906f9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "photomath",
+   "offer_hash": "05c6c5d3c4415a9b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "wolfram-alpha",
+   "offer_hash": "0b3e4b238b85fc7b",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "symbolab",
+   "offer_hash": "2b5f90c2ed421aea",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "elicit",
+   "offer_hash": "26215e1c025870a1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "consensus",
+   "offer_hash": "df3121268f7a3efd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "semantic-scholar",
+   "offer_hash": "79bcdc74819a8a37",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "researchrabbit",
+   "offer_hash": "332a73320b4b8993",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "brainly",
+   "offer_hash": "d9b7c05d723c6e82",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "chegg",
+   "offer_hash": "ef262cb66271a7f9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "anki",
+   "offer_hash": "edf6cd0dc4062fa9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "brilliant",
+   "offer_hash": "d608031a78d3806e",
+   "verified_at": "2026-12-27",
+   "accepted_changes": 2
+  },
+  {
+   "entity_id": "google-translate",
+   "offer_hash": "6825a0de36b95eaa",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "microsoft-translator",
+   "offer_hash": "15ebe577f4279b7e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lingvanex",
+   "offer_hash": "5fb8ee9cdd91a15c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "yandex-translate",
+   "offer_hash": "38dbde7347fe3d21",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "papago",
+   "offer_hash": "5669648c67d5815e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "teal",
+   "offer_hash": "7958ecc46c413dcd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kickresume",
+   "offer_hash": "7c575f714a92a5eb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "rezi",
+   "offer_hash": "015975d6bf89b5a4",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "jobscan",
+   "offer_hash": "3243f62022772c13",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "resume-io",
+   "offer_hash": "2a4a5431b7f9e589",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "enhancv",
+   "offer_hash": "da15cbf2926a9f54",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ramp",
+   "offer_hash": "b5e25c41ca3a8a0d",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "quickbooks-online",
+   "offer_hash": "d465a990e7a25f00",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "xero",
+   "offer_hash": "cedbb6022d133bb7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "digits",
+   "offer_hash": "f011a002c6bc01aa",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pilot",
+   "offer_hash": "f59c12dddd446f06",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fitbod",
+   "offer_hash": "9b852b1ba6593ef8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "freeletics",
+   "offer_hash": "11286b3028aeaa10",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "wysa",
+   "offer_hash": "5e1206b989f2ed6f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "flo",
+   "offer_hash": "d66fb1f50c88561d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "myfitnesspal",
+   "offer_hash": "35ab029f5f27fcbd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "donotpay",
+   "offer_hash": "c371082557629c7d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "harvey",
+   "offer_hash": "ea3607275d314902",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "spellbook",
+   "offer_hash": "16036c715deca553",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cocounsel",
+   "offer_hash": "532a778e99a5a45b",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lexis-plus-ai",
+   "offer_hash": "43f456687dfa0981",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "zillow",
+   "offer_hash": "6adbdee766b0b534",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "redfin",
+   "offer_hash": "9feadcaa90166e22",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "realtor-com",
+   "offer_hash": "20c33d2797a72c6d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "eliseai",
+   "offer_hash": "c3e7d6af4425d7dc",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lofty",
+   "offer_hash": "e5b09f66f35f3114",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "playground-ai",
+   "offer_hash": "9f0972ecc693faa4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "krea-ai",
+   "offer_hash": "b849eb5bafe111c5",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "magnific",
+   "offer_hash": "0955f2227e9ffa09",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tensor-art",
+   "offer_hash": "ee688c83357b109a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "seaart-ai",
+   "offer_hash": "13fdfcfaef5bb21a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pixai",
+   "offer_hash": "c81b20756488e95c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "civitai",
+   "offer_hash": "cd0eea6ffc1c515e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "imagineart",
+   "offer_hash": "4b189b903df6bd48",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "starryai",
+   "offer_hash": "7b3d85b33d61ddce",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "openart",
+   "offer_hash": "35668af6c143f58e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "getimg-ai",
+   "offer_hash": "853a7208f0e84e7c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "flair-ai",
+   "offer_hash": "9fbfb205ecadda0d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pebblely",
+   "offer_hash": "6a182ded78830195",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "claid",
+   "offer_hash": "e58aaf53c0ed05c3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "snapedit",
+   "offer_hash": "32537ed5cc629280",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "picwish",
+   "offer_hash": "ef304338efa78063",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "erase-bg",
+   "offer_hash": "2db98b63354d302b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pixverse",
+   "offer_hash": "1c077d3f557baec5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vidu",
+   "offer_hash": "65cb9b84e4097892",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "higgsfield",
+   "offer_hash": "da9cade9322a4c3f",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ltx-studio",
+   "offer_hash": "82c489cc155698ee",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "dreamina",
+   "offer_hash": "c755e4ca1ee10af7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "google-flow",
+   "offer_hash": "152cb72e0a50df49",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tavus",
+   "offer_hash": "aedee6b685a829a2",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hedra",
+   "offer_hash": "d226244b74c0ede4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vizard",
+   "offer_hash": "ba9f094de0644d75",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "klap",
+   "offer_hash": "8872f33b46abed51",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "creatify",
+   "offer_hash": "89a993e551876a37",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lumen5",
+   "offer_hash": "d5eaeee3a9eab51c",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vyond",
+   "offer_hash": "a72a5eecbfd34f86",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sync-labs",
+   "offer_hash": "665a4afe3e7a75f7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "rask-ai",
+   "offer_hash": "ce01c9db63da91af",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "arcads",
+   "offer_hash": "0518a3d432335e23",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kaiber",
+   "offer_hash": "283f589dc0247103",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "stable-audio",
+   "offer_hash": "28c39d8ad4b6c0e5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "boomy",
+   "offer_hash": "1e64356ddbf8e1d5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "loudly",
+   "offer_hash": "0012383f71c9539f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kits-ai",
+   "offer_hash": "1543c8385dde472a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "rime",
+   "offer_hash": "f6d3a0c0ccd35540",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fish-audio",
+   "offer_hash": "46b9fd55ac734d7c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "inworld-ai",
+   "offer_hash": "48c4fbac9de10f0d",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "soniox",
+   "offer_hash": "d5806732914c4a7c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "azure-ai-speech",
+   "offer_hash": "fbdb35beb15d1435",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "google-cloud-text-to-speech",
+   "offer_hash": "c0ab72b8760c7119",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "amazon-polly",
+   "offer_hash": "678d34fb3b4a9539",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "auphonic",
+   "offer_hash": "988a6d52ae672f58",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "moises",
+   "offer_hash": "0cbeb3a17ae742f5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "turboscribe",
+   "offer_hash": "8247c8db1631be00",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 3
+  },
+  {
+   "entity_id": "cleanvoice",
+   "offer_hash": "789b1a9517f2b8de",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "landr",
+   "offer_hash": "586eee8c91ead848",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "narakeet",
+   "offer_hash": "5dca8c440240993b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "wellsaid-labs",
+   "offer_hash": "83ca189b73fbd49a",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "voicemod",
+   "offer_hash": "dd20b6032c4fd999",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "baidu-qianfan-ernie",
+   "offer_hash": "9cd0450117d0f491",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tencent-tokenhub-hunyuan",
+   "offer_hash": "160fa0e5e101fd2b",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "volcengine-ark-doubao",
+   "offer_hash": "02c4f3eb82f86caf",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "iflytek-spark-api",
+   "offer_hash": "506cf991c23d7c24",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "baichuan-api",
+   "offer_hash": "da7ad04910dda744",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ovhcloud-ai-endpoints",
+   "offer_hash": "df34899c6f8b2db7",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "scaleway-generative-apis",
+   "offer_hash": "166bfeeaf1584aea",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "infomaniak-ai-services",
+   "offer_hash": "b376c9745df1f1fe",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cloudflare-workers-ai",
+   "offer_hash": "4015e0e0d2c15e8c",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "aws-bedrock",
+   "offer_hash": "b905a317ce24dc8e",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "azure-openai",
+   "offer_hash": "2a2aebdd9b35ab00",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ibm-watsonx-ai",
+   "offer_hash": "fccca4c6b7f23a7b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vercel-ai-gateway",
+   "offer_hash": "0543d8c268892a81",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "requesty",
+   "offer_hash": "ca1ff93cd8862b61",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "eden-ai",
+   "offer_hash": "dd65197cf5b3f148",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "aiml-api",
+   "offer_hash": "1bd8c3ed919c2b8c",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "deepinfra",
+   "offer_hash": "79c7cb04a7fa87b8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "featherless-ai",
+   "offer_hash": "2c09f9ba5ee81506",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "upstage-solar-api",
+   "offer_hash": "cbf41fee49209972",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "opper-ai",
+   "offer_hash": "cf9344105513a5d1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "claude-code",
+   "offer_hash": "b69901a58e854b1e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "openai-codex",
+   "offer_hash": "3764ed53ffcbb464",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "google-antigravity",
+   "offer_hash": "1de554776e522eb9",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "cline",
+   "offer_hash": "3192810ade99852d",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "aider",
+   "offer_hash": "7b50a012931dd939",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "opencode",
+   "offer_hash": "873ef0caad8e37b1",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kilo-code",
+   "offer_hash": "dfddae93434f6c13",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "roomote",
+   "offer_hash": "31b31a079587a70e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "coderabbit",
+   "offer_hash": "7072a6674d0d8e42",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "greptile",
+   "offer_hash": "7f03ab1d531858ad",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "qodo",
+   "offer_hash": "e8631fa2249a25b9",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "factory-droid",
+   "offer_hash": "598310999d6ce119",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "warp",
+   "offer_hash": "8f112fe8a0bfb603",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "base44",
+   "offer_hash": "c23b2fd2967f367a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "emergent",
+   "offer_hash": "417b2bdb8853ff63",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "openhands",
+   "offer_hash": "8432b7eaf8de60c1",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "goose",
+   "offer_hash": "913a483b34aea734",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "dyad",
+   "offer_hash": "f90e8cc6689c0380",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gitlab-duo",
+   "offer_hash": "1510b3e3dd2526f8",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "scalenut",
+   "offer_hash": "80ff2d0d35c4ca78",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "marketmuse",
+   "offer_hash": "b50574a36f5f1af9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "clearscope",
+   "offer_hash": "edc8bf59843bb5fd",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "writer",
+   "offer_hash": "fce4b8252093f095",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "byword",
+   "offer_hash": "871879a183d6a7b7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "koala-ai",
+   "offer_hash": "698be43560d24ea4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "junia-ai",
+   "offer_hash": "c5869515e984b658",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "prowritingaid",
+   "offer_hash": "227f18974513732b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "languagetool",
+   "offer_hash": "3a5410e9a4ceecc1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "neuronwriter",
+   "offer_hash": "590134d8eb9afea1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ubersuggest",
+   "offer_hash": "57643022494c7432",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "se-ranking",
+   "offer_hash": "e45da65c05bb8a01",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sprout-social",
+   "offer_hash": "f9dac36647819037",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "socialbee",
+   "offer_hash": "4d706fe27f8a932d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "publer",
+   "offer_hash": "d412667ba51d8bf3",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vista-social",
+   "offer_hash": "51bc25ed6a89136e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kit",
+   "offer_hash": "48e6d814b95a7d91",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "beehiiv",
+   "offer_hash": "50cad3357628c6a5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "klaviyo",
+   "offer_hash": "1f970a727ff5eea2",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "instantly",
+   "offer_hash": "06a11a3224ef42a3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "read-ai",
+   "offer_hash": "3a25e951a1fdef84",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "meetgeek",
+   "offer_hash": "689cd2fd73636008",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tactiq",
+   "offer_hash": "e027bf58057ac106",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "circleback",
+   "offer_hash": "2323cbb9b664a639",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "avoma",
+   "offer_hash": "fbe9c9abefab2838",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "sembly-ai",
+   "offer_hash": "17ec2d8993ef7cae",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "notta",
+   "offer_hash": "9cf2f6f42e8fb695",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "grain",
+   "offer_hash": "5763579f8eb5115f",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fellow",
+   "offer_hash": "76186dad08277ffa",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "supernormal",
+   "offer_hash": "828631c6312d5d72",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "claap",
+   "offer_hash": "71b9136fb3bb1303",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gong",
+   "offer_hash": "eb7a7c68bb205278",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tana",
+   "offer_hash": "b750cdce96f6861e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "akiflow",
+   "offer_hash": "90305af097c2dcfb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "recall",
+   "offer_hash": "bc5c914a66939bd3",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "saner-ai",
+   "offer_hash": "f69bc16e45358d4b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "plus-ai",
+   "offer_hash": "ec630238527467c7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "decktopus",
+   "offer_hash": "12193946af45cf60",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "presentations-ai",
+   "offer_hash": "af2ef4a5a9cbfd31",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "slidebean",
+   "offer_hash": "cee09620b1cb563c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "alai",
+   "offer_hash": "6a5d711765fc4243",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "storydoc",
+   "offer_hash": "5aa7005dd94acd9e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "visme",
+   "offer_hash": "e6562a44352ab079",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "adobe-express",
+   "offer_hash": "679ac9d56d26bad1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "piktochart",
+   "offer_hash": "e97bd1c132c99464",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "venngage",
+   "offer_hash": "23d8bb64f51c4c0f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "vistacreate",
+   "offer_hash": "ec7afef1b53430a8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tailor-brands",
+   "offer_hash": "78fbfee9ae3cd544",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "dora-ai",
+   "offer_hash": "0d9f8e1738900b6a",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mixo",
+   "offer_hash": "f5c097dce2cf4ae9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "softr",
+   "offer_hash": "1ab16af1ba5d8355",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "dorik",
+   "offer_hash": "43b51d36ee8228e7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "pipedream",
+   "offer_hash": "1a086d6b4e5fc866",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "activepieces",
+   "offer_hash": "ae466f04feafa8d9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "dify",
+   "offer_hash": "3e0e99902c967fa4",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "flowise",
+   "offer_hash": "a09dfaa44f052106",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "langflow",
+   "offer_hash": "74645b75bc1c940f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "coze",
+   "offer_hash": "ae6c065f9ce5eb61",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mindstudio",
+   "offer_hash": "44b258b5186c5b79",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "stackai",
+   "offer_hash": "cb9f27c4c4b26f8f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "dust",
+   "offer_hash": "cc46d3e7647c5ff0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "browse-ai",
+   "offer_hash": "9d68251b7e9ed17a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gemini-notebook",
+   "offer_hash": "67557a9260756df7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "scite",
+   "offer_hash": "61674e7653782f25",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "litmaps",
+   "offer_hash": "557d465f14c1e205",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "connected-papers",
+   "offer_hash": "9a574da2dfe9e5c9",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "scispace",
+   "offer_hash": "354640d8ea3c97f3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "chatpdf",
+   "offer_hash": "4bb0b8c7a93f24e3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "openalex",
+   "offer_hash": "3863f7ede3ddabc7",
+   "verified_at": "2026-12-27",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "kagi-search",
+   "offer_hash": "f9ba93c7c9b86192",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "linkup",
+   "offer_hash": "02375f8a78f8921c",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "parallel-ai",
+   "offer_hash": "4edd2c19abafc123",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "valyu",
+   "offer_hash": "06f693ec67298b95",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "meilisearch-cloud",
+   "offer_hash": "09d5a3be343ebe3b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gauth",
+   "offer_hash": "0b729da672f78064",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "knowunity",
+   "offer_hash": "f0a453d94096d89d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "studyfetch",
+   "offer_hash": "c63510df3ed1a88b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "numerade",
+   "offer_hash": "fba60a1eb45e99d7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "remnote",
+   "offer_hash": "45d25148dbad4817",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "course-hero",
+   "offer_hash": "c44d8e1e765f8247",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "memrise",
+   "offer_hash": "ef5db5b1c656fc12",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "brainscape",
+   "offer_hash": "e8d93901591e66ce",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "github-pages",
+   "offer_hash": "c5009fa77b3a97bd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "koyeb",
+   "offer_hash": "ae20040371fd110a",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tidb-cloud",
+   "offer_hash": "b631b045760f644d",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "cockroachdb-cloud",
+   "offer_hash": "b620fafeee1941a0",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "redis-cloud",
+   "offer_hash": "35949d72fce6f913",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kinde",
+   "offer_hash": "5bdb853d8b5ab9cb",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "stytch",
+   "offer_hash": "6ba5d235a6f07834",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "logto-cloud",
+   "offer_hash": "b506ea7963e7097e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "tigris",
+   "offer_hash": "2af61601065bc99b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "honeycomb",
+   "offer_hash": "8d133309457b6d81",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "new-relic",
+   "offer_hash": "6a45a944cf3855ea",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "rollbar",
+   "offer_hash": "f0c17d20f46c1ce7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "bitbucket-pipelines",
+   "offer_hash": "1e75a1c1c3af3a3c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "configcat",
+   "offer_hash": "7f5b3f610357cd72",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "datocms",
+   "offer_hash": "9b3f19913cde6542",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "prismic",
+   "offer_hash": "fcd5d55e7c048032",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "healthchecks-io",
+   "offer_hash": "ab909f2753cd66e3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "svix",
+   "offer_hash": "6ee4b04c1cf2fd12",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "ngrok",
+   "offer_hash": "bfd128234107e975",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "scrapingbee",
+   "offer_hash": "45059a6f113d7387",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "scraperapi",
+   "offer_hash": "d9d643b7e3a23ba3",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "zenrows",
+   "offer_hash": "297a3edabffb5ae1",
+   "verified_at": "2026-12-27",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "mindee",
+   "offer_hash": "57806b070cf0359c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "llamaparse",
+   "offer_hash": "905e9e518ef2325d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mathpix-ocr-api",
+   "offer_hash": "5aef52f6d9ebe55e",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mixedbread",
+   "offer_hash": "eb3e5790c11ad346",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "nomic-atlas",
+   "offer_hash": "5d439719db4e6a50",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "geoapify",
+   "offer_hash": "e231f456ecac5ecf",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "opencage",
+   "offer_hash": "73e687348370df13",
+   "verified_at": "2026-12-18",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "locationiq",
+   "offer_hash": "ed211a8dce4e8ab2",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "openweather",
+   "offer_hash": "48b62d0cc82285db",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "weatherapi-com",
+   "offer_hash": "aad930b19101a4c5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "alpha-vantage",
+   "offer_hash": "f50e562547651571",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "twelve-data",
+   "offer_hash": "4ba3345793d97a32",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "finnhub",
+   "offer_hash": "1354daa2dfc4911b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "coingecko-api",
+   "offer_hash": "76f1ffb5d771fad9",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "newsapi-org",
+   "offer_hash": "bf762d274550a1c0",
+   "verified_at": "2026-12-24",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gnews-api",
+   "offer_hash": "43320722f0543d6c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "lara-translate-api",
+   "offer_hash": "05b63abf1f54e4a6",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "hubspot-crm",
+   "offer_hash": "b4e0c723e2d7ea68",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "zoho-crm",
+   "offer_hash": "f5dd24a47c78aa0a",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "mailgun",
+   "offer_hash": "7695ef4ab0f6d7cd",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "loops",
+   "offer_hash": "b9a817419e33ee15",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "fillout",
+   "offer_hash": "e61738585945a45f",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "freshdesk",
+   "offer_hash": "0afad25bf4e8a7d1",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "reface",
+   "offer_hash": "09f053ccb809b128",
+   "verified_at": "2026-12-23",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "faceapp",
+   "offer_hash": "08acf11c1d990361",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "facetune",
+   "offer_hash": "df7483b79f20b04b",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "letsenhance",
+   "offer_hash": "5977f002dc7df1c5",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "topaz-photo",
+   "offer_hash": "584f214cb378b043",
+   "verified_at": "2026-12-29",
+   "accepted_changes": 1
+  },
+  {
+   "entity_id": "headshotpro",
+   "offer_hash": "d52b4f5e308b9349",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "aragon-ai",
+   "offer_hash": "a8acda20a7a7dba7",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "solvely",
+   "offer_hash": "144386545663f6df",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "gptzero",
+   "offer_hash": "98136f31d5701314",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "undetectable-ai",
+   "offer_hash": "9ea268d5c0808300",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "novoresume",
+   "offer_hash": "fb5caa5ec2e962c6",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "zety",
+   "offer_hash": "a1617c6d991382b8",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "resume-worded",
+   "offer_hash": "001fd6a8bf303e04",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "planner-5d",
+   "offer_hash": "f84a6a869bca6448",
+   "verified_at": "2026-12-19",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "interior-ai",
+   "offer_hash": "95d7d3c21cd12eac",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "brandmark",
+   "offer_hash": "c86f59a723fac19d",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "replika",
+   "offer_hash": "9ee7b600d90f8a47",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "kindroid",
+   "offer_hash": "b3ade4b427672060",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  },
+  {
+   "entity_id": "nomi-ai",
+   "offer_hash": "f8ec5646d3ab294c",
+   "verified_at": "2026-12-17",
+   "accepted_changes": 0
+  }
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-19",
+   "service": "Poe",
+   "service_id": "poe-app",
+   "summary": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
+   "source_url": "https://poe.com/subscription_plans"
+  },
+  {
+   "date": "2026-12-19",
+   "service": "AI/ML API (AIMLAPI)",
+   "service_id": "aiml-api",
+   "summary": "Set expires to 12-month inactivity expiry and correct notes.",
+   "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
+  },
+  {
+   "date": "2026-12-18",
+   "service": "Redfin",
+   "service_id": "redfin",
+   "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
+   "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
+  },
+  {
+   "date": "2026-12-24",
+   "service_id": "clerk",
+   "service": "Clerk",
+   "summary": "{'free_tier': 'Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations; custom domain; fixed 7-day session lifetime; 1-day log retention -> Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations (up to 20 members per organization); custom domain; fixed 7-day session lifetime; 1-day log retention'}",
+   "source_url": "https://clerk.com/pricing"
+  },
+  {
+   "date": "2026-12-27",
+   "service_id": "zenrows",
+   "service": "ZenRows",
+   "summary": "Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture.",
+   "source_url": "https://www.zenrows.com/pricing"
+  },
+  {
+   "date": "2026-12-29",
+   "service_id": "fathom",
+   "service": "Fathom",
+   "summary": "Paid-from corrected: Team is $15/user/mo billed annually (2-user minimum), below Premium at $16.",
+   "source_url": "https://www.fathom.ai/pricing"
+  },
+  {
+   "date": "2026-12-29",
+   "service_id": "ltx-studio",
+   "service": "LTX Studio",
+   "summary": "Paid-from corrected: Lite is $12/mo billed yearly ($144/year); $15/mo is monthly billing.",
+   "source_url": "https://ltx.io/studio/pricing"
+  },
+  {
+   "date": "2026-12-29",
+   "service_id": "rask-ai",
+   "service": "Rask AI",
+   "summary": "Paid-from corrected: entry plan is $28/mo billed yearly ($329/year); $39/mo is monthly billing.",
+   "source_url": "https://www.rask.ai/pricing"
+  },
+  {
+   "date": "2026-12-29",
+   "service_id": "topaz-photo",
+   "service": "Topaz Photo",
+   "summary": "Paid-from corrected: Topaz Image Web listed at $12 with annual commitment and Topaz Photo at $39/month; former $19/$199 figures no longer listed.",
+   "source_url": "https://topazlabs.com/pricing"
+  },
+  {
+   "date": "2026-12-29",
+   "service_id": "pictory",
+   "service": "Pictory",
+   "summary": "Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects.",
+   "source_url": "https://pictory.ai/pricing/"
+  },
+  {
+   "date": "2026-12-29",
+   "service_id": "read-ai",
+   "service": "Read AI",
+   "summary": "Card requirement corrected to not required: official pricing page says Free is always free, no credit card required.",
+   "source_url": "https://www.read.ai/plans-pricing"
+  },
+  {
+   "date": "2026-12-29",
+   "service_id": "akash-network",
+   "service": "Akash Network",
+   "summary": "Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial.",
+   "source_url": "https://akash.network/docs/getting-started/"
+  }
+ ],
+ "public_private_plane": {
+  "public": [
+   "dataset MIT",
+   "accepted history",
+   "API/MCP read",
+   "signed manifest"
+  ],
+  "private_never_published": [
+   "review queues",
+   "unverified signals",
+   "secrets",
+   "raw analytics",
+   "emails"
+  ]
+ },
+ "signed_manifest": {
+  "files": {
+   "data/services.json": "7b0836ade6edeb3906b40a00e211618874765499f572832bd00555cf7ddf061b",
+   "data/changes.json": "89a50db8edee072760de6660a2da55ab71a8e7584c1a1e5acae7041cb59a96fa"
+  },
+  "algorithm": "sha256",
+  "signer": "zorvanx",
+  "manifest_hash": "bcee0fff1decef44e84d8fa3d66fe590e52655cb8762799ce65f46613d93ad39"
+ },
+ "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
+}
