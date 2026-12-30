@@ -192,7 +192,8 @@ function trialLabel(s) {
     return s.has_free_tier === true && !/only/.test(offer) ? "includes" : "only";
   if (isTrialOffer(s)) return "only";
   let text = `${s.free_tier || ""} ${s.expires || ""}`.toLowerCase();
-  text = text.replace(/\b(no|not|without|never|n't)\b[^.;,]{0,50}?\b(trial|credits?|one[- ]time|one[- ]off|signup|welcome)\b/g, " ");
+  text = text.replace(/\b(no|not|without|never|n't)\s+(free\s+)?(trial|credits?|one[- ]time|one[- ]off|signup credits?|welcome credits?)\b/g, " ")
+             .replace(/\bno (credit )?card (required )?(for|to start)( the)? trial\b/g, " trial ");
   if (s.has_free_tier === true &&
       /\b(free trial|trial only|one[- ]time|one[- ]off|signup credits?|welcome credits?|new[- ]user credits?)\b/.test(text))
     return "includes";
@@ -304,13 +305,13 @@ function badges(s) {
   if (q) b.push(q);
   const trial = trialLabel(s);
   b.push(s.has_free_tier === false
-    ? `<span class="badge warn">${trial === "only" ? "Trial/credit only · no recurring free tier" : "No recurring free tier"}</span>`
-    : '<span class="badge good">Free tier</span>');
+    ? `<span class="badge warn">${trial === "only" ? t("Trial/credit only · no recurring free tier", "Solo prueba/crédito · sin nivel gratuito recurrente") : t("No recurring free tier", "Sin nivel gratuito recurrente")}</span>`
+    : `<span class="badge good">${t("Free tier", "Nivel gratuito")}</span>`);
   if (s.has_free_tier !== false && trial)
     b.push(`<span class="badge warn">${trial === "only" ? "Trial/credit only" : "Includes trial/credit"}</span>`);
-  if (s.card_required === false) b.push('<span class="badge good">No card</span>');
-  else if (s.card_required === true) b.push('<span class="badge warn">Card required</span>');
-  else b.push('<span class="badge unknown">Card: unknown</span>');
+  if (s.card_required === false) b.push(`<span class="badge good">${t("No card", "Sin tarjeta")}</span>`);
+  else if (s.card_required === true) b.push(`<span class="badge warn">${t("Card required", "Tarjeta requerida")}</span>`);
+  else b.push(`<span class="badge unknown">${t("Card: unknown", "Tarjeta: no consta")}</span>`);
   if (s.expires) {
     const never = isNeverExpires(s);
     // Long expiry prose duplicates the quota line as a giant pill: shorten.
@@ -391,8 +392,8 @@ function cardHtml(s) {
       <p class="tagline">${esc(s.tagline)}</p>
       <p class="limit"><strong>${trialLabel(s) === "only" ? "One-time trial/credit (not a recurring free tier):" : s.has_free_tier === false ? "Offer:" : trialLabel(s) === "includes" ? "Free quota (incl. trial/credit):" : "Free quota:"}</strong> ${esc(s.free_tier)}</p>
       <div class="badges">${badges(s)}</div>
-      ${more ? `<details class="card-more"><summary>More details</summary>${more}</details>` : ""}
-      <p class="verified">Verified ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
+      ${more ? `<details class="card-more" data-service="${esc(s.id)}"><summary>${t("More details", "Más detalles")}</summary>${more}</details>` : ""}
+      <p class="verified">${t("Verified", "Verificado")} ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
     </article>`;
 }
 
@@ -419,6 +420,11 @@ function tableRowHtml(s) {
         <td>${s.card_required === false ? "No" : s.card_required === true ? "Yes" : "unknown"}</td>
         <td>${esc(s.expires || "unknown")}</td>
         <td>${esc(s.paid_from || "unknown")}</td>
+        <td>${DECISION_FIELDS.map(([key, label]) => {
+          const v = s[key];
+          const val = v === true ? t("yes", "sí") : v === false ? "no" : t("unknown", "no consta");
+          return `${esc(t(label, {commercial_use_free:"Uso comercial",trains_on_data_free:"Entrena con datos",ads_free_tier:"Anuncios",watermark_free:"Marca de agua"}[key] || label))}: ${val}`;
+        }).join("<br>")}</td>
         <td>${esc(s.free_models || "—")}</td>
         <td>${esc(s.benchmark || "—")}${benchSource ? ` (<a href="${esc(benchSource)}" rel="noopener" target="_blank">source</a>)` : ""}</td>
         <td>${cardActionsHtml(s)}</td>
@@ -447,6 +453,8 @@ function contradictionText(kind) {
             "Estos filtros se contradicen: «Sin anuncios» está activado, pero tu búsqueda pide anuncios en el nivel gratuito. Quita uno de los dos."],
     watermark: ["These filters contradict each other: “No watermark” is on, but your search asks for a watermark. Remove one of the two.",
             "Estos filtros se contradicen: «Sin marca de agua» está activado, pero tu búsqueda pide marca de agua. Quita uno de los dos."],
+    access: ["These filters contradict each other: the access filter and the exact access in your search differ. Remove one of the two.",
+             "Estos filtros se contradicen: el filtro de acceso y el acceso exacto de tu búsqueda difieren. Quita uno de los dos."],
     expiry: ["These filters contradict each other: “Never expires” cannot match a trial-only offer. Remove one of the two.",
             "Estos filtros se contradicen: «Nunca vence» no puede coincidir con una oferta solo de prueba. Quita uno de los dos."],
   }[kind];
@@ -548,7 +556,9 @@ function readUrlState() {
   state.compareFromUrl = compare.length > 0;
   state.compareOpen = state.compare.length >= 2;
   state.compareDiff = state.compare.length > 0 && params.get("diff") === "1";
+  const stackRaw = (params.get("stack") || "").split(",").filter(Boolean);
   const stack = parseIdList(params.get("stack"), 1000);
+  state.stackTruncated = Math.max(0, new Set(stackRaw.map(x => x.trim().toLowerCase())).size - stack.length);
   state.sharedStack = stack.length
     ? (state.loaded ? stack.filter((id) => byId(id)) : stack) : null;
   state.stackOnly = !!state.sharedStack || params.get("mystack") === "1";
@@ -579,11 +589,22 @@ function populateCountryFilter() {
 }
 function populateUseFilter() {
   const sel = $("#usefilter");
-  if (!sel || !state.services.length) return;
+  if (!sel) return;
+  if (!state.services.length) {
+    // Fresh page before the dataset lands: the control must say it is
+    // loading, not look dead with a single "all" option.
+    sel.innerHTML = `<option value="all">${t("Use case: loading…", "Caso de uso: cargando…")}</option>`;
+    sel.disabled = true;
+    return;
+  }
+  sel.disabled = false;
   const uses = [...new Set(state.services.flatMap((s) => s.use_cases || []))]
     .sort((a, b) => useCaseLabel(a).localeCompare(useCaseLabel(b)));
   const key = state.lang + ":" + uses.join(",");
-  if (sel.dataset.populated === key) { sel.value = state.use; return; }
+  if (sel.dataset.populated === key) {
+    if (!uses.includes(state.use)) state.use = "all"; // invalid ?use= canonicalizes
+    sel.value = state.use; return;
+  }
   sel.innerHTML = `<option value="all">${t("Use case: all", "Caso de uso: todos")}</option>` +
     uses.map((u) => `<option value="${esc(u)}">${esc(useCaseLabel(u))}</option>`).join("");
   sel.dataset.populated = key;
@@ -611,7 +632,7 @@ function translateControls() {
     yes: t("Has free tier", "Con nivel gratuito"), no: t("No free tier", "Sin nivel gratuito") });
   opt("#accessfilter", { _label: t("Access filter", "Filtro de acceso"),
     all: t("Access: all", "Acceso: todo"), api: "API (incl. API + app)",
-    app: t("App / web only", "Solo app / web"), both: "API + app" });
+    app: t("App / web (incl. API + app)", "App / web (incl. API + app)"), both: "API + app" });
   opt("#sortfilter", { _label: t("Sort services", "Ordenar servicios"),
     relevance: t("Sort: relevance", "Orden: relevancia"),
     free: t("Sort: free first, A–Z", "Orden: gratis primero, A–Z"),
@@ -804,6 +825,7 @@ function renderStackBar() {
       </span>
     </div>
     ${state.sharedStack ? '<p class="unknown-count">This stack came from a shared link; it is not saved in your browser and is not your Mi Stack unless you save it. Your own Mi Stack is unchanged.</p>' : '<p class="unknown-count">Your starred services, saved only in this browser.</p>'}
+    ${state.stackTruncated ? `<p class="unknown-count">${t(`This shared link listed more than 1000 services; ${state.stackTruncated} were not loaded.`, `Este enlace compartido listaba más de 1000 servicios; ${state.stackTruncated} no se cargaron.`)}</p>` : ""}
     ${freshHtml}
     <p class="copy-status" id="stack-status" role="status" aria-live="polite"></p>`;
 }
@@ -852,11 +874,14 @@ function categoryCounts() {
   // Cached by the filter/search key: the lazy enrich re-render (same key)
   // must not move counts or pill order under the user.
   const key = JSON.stringify([state.q, state.nocard, state.card, state.noexpire, state.free,
-    state.access, state.commercial, state.notrain, state.noads, state.nowatermark,
-    state.country, state.stackOnly, state.sharedStack, state.stack, state.includeUnknown]);
+    state.access, state.use, state.lang, state.commercial, state.notrain, state.noads, state.nowatermark,
+    state.country, state.stackOnly, state.sharedStack, state.stack, state.includeUnknown,
+    state.services.length]);
   if (catCountsCache.key === key) return catCountsCache.cats;
   const m = new Map();
-  for (const s of searchServices({ ignoreCat: true, noRescue: true }).list)
+  // Rescue included: chip counts describe the list actually shown
+  // (closest matches), so a chip never promises 0 beside results.
+  for (const s of searchServices({ ignoreCat: true }).list)
     m.set(s.category, (m.get(s.category) || 0) + 1);
   // Stable pill order: count desc, then label collation, then category id.
   const cats = [...m.entries()].sort((a, b) => b[1] - a[1] ||
@@ -928,10 +953,11 @@ function activeFilters() {
   if (state.card === "unknown") out.push(["card", t("Card unknown", "Tarjeta no consta")]);
   if (state.free !== "all") out.push(["free", state.free === "yes"
     ? t("Has free tier", "Con nivel gratuito") : t("No free tier", "Sin nivel gratuito")]);
-  if (state.access !== "all") out.push(["access", t("Access: ", "Acceso: ") + state.access]);
+  if (state.access !== "all") out.push(["access", t("Access: ", "Acceso: ") +
+    ({ api: "API (incl. API + app)", app: t("App / web (incl. API + app)", "App / web (incl. API + app)"), both: "API + app" }[state.access] || state.access)]);
   if (state.country) out.push(["country", t("Not known excluded: ", "No consta excluido: ") + state.country]);
-  if (state.sort !== "relevance") out.push(["sort", t("Sort: ", "Orden: ") + state.sort]);
-  if (state.includeUnknown) out.push(["unknown", t("Including unknown", "Incluyendo desconocidos")]);
+  // Sort order and include-unknown are display options, not filters:
+  // they must not hide the changes section or pose as the empty cause.
   if (state.stackOnly) out.push(["stackonly", (state.sharedStack
     ? t("Shared stack", "Lista compartida") : "Mi Stack") + t(" only", " solamente")]);
   return out;
@@ -1045,20 +1071,21 @@ function render() {
     const partitionParts = Object.entries(hiddenUnknown)
       .filter(([, n]) => n > 0)
       .map(([k, n]) => `${k === "expires" ? t("expiry", "vencimiento") : (INTENT_LABELS[k] || k)}: ${n}`);
-    if (!state.includeUnknown && hiddenUnknownTotal > 0 && partitionParts.length > 1)
+    const partitionShown = !state.includeUnknown && hiddenUnknownTotal > 0 && partitionParts.length > 1;
+    if (partitionShown)
       msgs.push(t(`Hidden only because a value is unknown: ${hiddenUnknownTotal} in total (counted once each, by first unknown field — ${partitionParts.join(", ")}).`,
                   `Ocultos solo porque un valor es desconocido: ${hiddenUnknownTotal} en total (contados una vez, por el primer campo desconocido: ${partitionParts.join(", ")}).`));
-    for (const k of Object.keys(parsed.require || {})) {
+    for (const k of partitionShown ? [] : Object.keys(parsed.require || {})) {
       const n = hiddenUnknown[k] || 0;
       msgs.push(t(`“${INTENT_LABELS[k] || k}” filter: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`,
                   `Filtro «${INTENT_LABELS[k] || k}»: solo se muestran valores confirmados; ${n} servicio${n === 1 ? "" : "s"} coincidente${n === 1 ? "" : "s"} con estado desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
-    if (state.nocard || parsed.noCard) {
+    if (!partitionShown && (state.nocard || parsed.noCard)) {
       const n = hiddenUnknown.card_required || 0;
       msgs.push(t(`“No card required” is on: ${n} matching service${n === 1 ? "" : "s"} with unknown card status ${n === 1 ? "is" : "are"} hidden — only confirmed no-card services are shown.`,
                   `«Sin tarjeta» está activado: ${n} servicio${n === 1 ? "" : "s"} coincidente${n === 1 ? "" : "s"} sin constar si pide tarjeta ${n === 1 ? "queda oculto" : "quedan ocultos"}; solo se muestran los confirmados sin tarjeta.`));
     }
-    if (parsed.noExpire) {
+    if (!partitionShown && parsed.noExpire) {
       const n = hiddenUnknown.expires || 0;
       msgs.push(t(`“Never expires” filter: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`,
                   `Filtro «Nunca vence»: solo se muestran niveles confirmados sin vencimiento; ${n} servicio${n === 1 ? "" : "s"} con vencimiento desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
@@ -1068,12 +1095,12 @@ function render() {
         [state.notrain, "trains_on_data_free", t("Doesn't train on data", "No entrena con datos")],
         [state.noads, "ads_free_tier", t("No ads", "Sin anuncios")],
         [state.nowatermark, "watermark_free", t("No watermark", "Sin marca de agua")]]) {
-      if (!on || parsed.require[field] !== undefined) continue;
+      if (partitionShown || !on || parsed.require[field] !== undefined) continue;
       const n = hiddenUnknown[field] || 0;
       msgs.push(t(`“${label}” is on: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`,
                   `«${label}» está activado: solo se muestran valores confirmados; ${n} servicio${n === 1 ? "" : "s"} coincidente${n === 1 ? "" : "s"} con estado desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
-    if (state.noexpire && !parsed.noExpire) {
+    if (!partitionShown && state.noexpire && !parsed.noExpire) {
       const n = hiddenUnknown.expires || 0;
       msgs.push(t(`“Never expires” is on: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`,
                   `«Nunca vence» está activado: solo se muestran niveles confirmados sin vencimiento; ${n} servicio${n === 1 ? "" : "s"} con vencimiento desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
@@ -1084,7 +1111,6 @@ function render() {
       msgs.push(t(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services and ${termsN} carry terms/supported-list restrictions without a recorded exclusion for ${state.country}, so inclusion is not confirmed availability.`,
                   `País ${state.country}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes y ${termsN} tienen restricciones en términos o lista de países sin exclusión registrada para ${state.country}, así que aparecer no confirma disponibilidad.`));
     }
-    if (contradiction) msgs.unshift(contradictionText(contradiction));
     // One distinct count + button for every unknown-hiding filter (no-card
     // and the decision filters): include_unknown=1 lets them through.
     let unknownBtn = "";
@@ -1522,10 +1548,17 @@ async function load() {
   const idle = (fn) => (typeof requestIdleCallback !== "undefined")
     ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1500);
   try {
+    let data = null;
     const res = await fetch("data/services-lite.json").catch(()=>null);
-    const fullRes = res && res.ok ? res : await fetch("data/services.json");
-    if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
-    const data = await fullRes.json();
+    if (res && res.ok) {
+      // Invalid lite JSON falls back to the full dataset, never dead-ends.
+      try { const lite = await res.json(); if (Array.isArray(lite)) data = lite; } catch { data = null; }
+    }
+    if (!data) {
+      const fullRes = await fetch("data/services.json");
+      if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
+      data = await fullRes.json();
+    }
     if (!Array.isArray(data)) throw new Error("dataset is not a list");
     state.services = data;
     state.services.forEach(indexService);
@@ -1542,6 +1575,8 @@ async function load() {
     // invented category chip.
     if (state.cat !== "all" &&
         !state.services.some((s) => s.category === state.cat)) state.cat = "all";
+    if (state.use !== "all" &&
+        !state.services.some((s) => (s.use_cases || []).includes(state.use))) state.use = "all";
     // Drop ids that no longer exist (stale shared links / old favorites).
     state.compare = state.compare.filter((id) => byId(id));
     state.stack = state.stack.filter((id) => byId(id));
@@ -1583,7 +1618,22 @@ async function load() {
         for (const s of state.services) { const f = by.get(s.id);
           if (f) for (const k of ENRICH_FIELDS)
             if (k in f) s[k] = f[k]; }
+        // Enrichment re-render must not steal focus or close details.
+        const active = document.activeElement;
+        const focusKey = active && active.dataset
+          ? (active.dataset.star || active.dataset.compare || null) : null;
+        const openIds = [...document.querySelectorAll("details.card-more[open]")]
+          .map(d => d.dataset.service).filter(Boolean);
         render();
+        for (const id of openIds) {
+          const d = document.querySelector(`details.card-more[data-service="${CSS.escape(id)}"]`);
+          if (d) d.open = true;
+        }
+        if (focusKey) {
+          const el = document.querySelector(
+            `[data-star="${CSS.escape(focusKey)}"],[data-compare="${CSS.escape(focusKey)}"]`);
+          if (el) el.focus({ preventScroll: true });
+        }
         syncCompareStackUi();
       }).catch(()=>{});
     idle(enrich);
@@ -1619,7 +1669,9 @@ async function load() {
       // Newest first BEFORE slicing; the feed file is newest-first,
       // so same-date entries keep file order.
       const sorted = ch.map((c, i) => [c, i])
-        .sort((a, b) => String(b[0].date || "").localeCompare(String(a[0].date || "")) || a[1] - b[1])
+        .sort((a, b) => String(b[0].date || "").localeCompare(String(a[0].date || ""))
+          || String(a[0].service_id || a[0].service || "").localeCompare(String(b[0].service_id || b[0].service || ""))
+          || String(a[0].summary || "").localeCompare(String(b[0].summary || "")) || a[1] - b[1])
         .map(([c]) => c);
       state.changes = sorted;
       const heading = $("#changes h2");

@@ -10,15 +10,21 @@ const IDS=new Set(SERVICES.map(s=>s.id)), BY_ID=new Map(SERVICES.map(s=>[s.id,s]
 const SLUG_RE=/^[a-z0-9][a-z0-9-]{2,39}$/;
 const SITE="https://freequota.pages.dev";
 const CORS={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,PUT,DELETE,OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization, X-Admin-Secret"};
-const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"Content-Type":"application/json",...CORS}});
+const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"Content-Type":"application/json","Cache-Control":"no-store",...CORS}});
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 const tok=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,"0")).join("");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 export function validateFavorites(v){
-  if(!Array.isArray(v)||v.length>MAX_FAVORITES)return{error:`favorites must be an array of at most ${MAX_FAVORITES} service ids`};
-  const out=[...new Set(v.map(String))];const bad=out.filter(id=>!IDS.has(id));
-  return bad.length?{error:"unknown service ids: "+bad.slice(0,5).join(", ")}:{ok:true,favorites:out};
+  if(!Array.isArray(v))return{error:"favorites must be an array of service ids"};
+  // Removed/unknown ids and >200 lists never lock the account out:
+  // unknown ids are dropped and reported, the cap truncates+reports.
+  const all=[...new Set(v.map(String))];
+  const known=all.filter(id=>IDS.has(id));
+  const removed=all.filter(id=>!IDS.has(id));
+  return{ok:true,favorites:known.slice(0,MAX_FAVORITES),
+    removed_unknown:removed.length,
+    truncated:Math.max(0,known.length-MAX_FAVORITES)};
 }
 export function validateAccountRequest(b){
   if(!b||typeof b!=="object")return{error:"JSON body required"};
@@ -28,8 +34,10 @@ export function validateAccountRequest(b){
   const email=v.email;
   const locale=b.locale==null?"en":String(b.locale);
   if(!["en","es"].includes(locale))return{error:"locale must be en or es"};
-  let favorites=[];if(b.favorites!=null){const f=validateFavorites(b.favorites);if(f.error)return f;favorites=f.favorites;}
-  return{ok:true,email,locale,favorites};
+  let favorites=[],removed_unknown=0,truncated=0;
+  if(b.favorites!=null){const f=validateFavorites(b.favorites);if(f.error)return f;
+    favorites=f.favorites;removed_unknown=f.removed_unknown;truncated=f.truncated;}
+  return{ok:true,email,locale,favorites,removed_unknown,truncated};
 }
 export function validatePublicStack(b){
   if(!b||typeof b!=="object")return{error:"JSON body required"};
@@ -41,9 +49,11 @@ export function validatePublicStack(b){
   return{ok:true,slug,title,public:b.public};
 }
 export function stackCardSvg(stack){
-  const names=stack.services.slice(0,6).map(s=>s.name).join(" · ")||"No services yet";
+  const clip=(t,n)=>[...String(t)].length>n?[...String(t)].slice(0,n-1).join("")+"…":String(t);
+  const names=clip(stack.services.slice(0,6).map(s=>s.name).join(" · ")||"No services yet",72);
+  const title=clip(stack.title,42);
   const freeCount=stack.services.filter(s=>s.has_free_tier).length;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" role="img" aria-label="${esc(stack.title)} on FreeQuota"><rect width="640" height="120" rx="12" fill="#171221"/><text x="24" y="38" font-family="system-ui" font-size="20" fill="#fff">${esc(stack.title)}</text><text x="24" y="66" font-family="system-ui" font-size="14" fill="#cbb8ff">${esc(names)}</text><text x="24" y="94" font-family="system-ui" font-size="13" fill="#9a8fb5">${freeCount} of ${stack.services.length} with a verified free tier · FreeQuota · updated ${esc(stack.updated_at.slice(0,10))}</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" role="img" aria-label="${esc(title)} on FreeQuota"><rect width="640" height="120" rx="12" fill="#171221"/><text x="24" y="38" font-family="system-ui" font-size="20" fill="#fff">${esc(title)}</text><text x="24" y="66" font-family="system-ui" font-size="14" fill="#cbb8ff">${esc(names)}</text><text x="24" y="94" font-family="system-ui" font-size="13" fill="#9a8fb5">${freeCount} of ${stack.services.length} with a verified free tier · FreeQuota · updated ${esc(stack.updated_at.slice(0,10))}</text></svg>`;
 }
 export function readmeSnippet(stack,origin){
   const title=String(stack.title||"").replace(/[\[\]()\\]/g,"\\$&").replace(/\s+/g," ");
@@ -91,6 +101,12 @@ async function requestLink(req,env,now){
   let a=await env.DB.prepare("SELECT * FROM accounts WHERE email=?").bind(v.email).first();
   if(!a){const ins=await env.DB.prepare("INSERT INTO accounts(email,locale,favorites,created_at,updated_at) VALUES(?,'en','[]',?,?)").bind(v.email,now,now).run();a={id:ins.meta.last_row_id,favorites:"[]"};}
   const recent=await env.DB.prepare("SELECT created_at FROM account_outbox WHERE account_id=? AND kind='magic' ORDER BY id DESC").bind(a.id).first();
+  if(recent&&now-recent.created_at<15*60e3){
+    // Throttled: newest pending favorites/locale ride the existing
+    // unused magic token instead of being silently discarded.
+    await env.DB.prepare("UPDATE account_tokens SET pending_favorites=?,pending_locale=? WHERE id=(SELECT id FROM account_tokens WHERE account_id=? AND kind='magic' AND used_at IS NULL AND expires_at>? ORDER BY id DESC LIMIT 1)")
+      .bind(JSON.stringify(v.favorites),v.locale,a.id,now).run();
+  }
   if(!recent||now-recent.created_at>=15*60e3){
     const token=tok();
     await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at,pending_favorites,pending_locale) VALUES(?,'magic',?,?,?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now,JSON.stringify(v.favorites),v.locale).run();
@@ -140,7 +156,7 @@ export async function handleAccount(req,env,{now=Date.now()}={}){
     const g=adminGate(req,env);if(g)return g;await ensureAccount(env);
     if(req.method==="GET"){const rows=(await env.DB.prepare("SELECT id,kind,payload FROM account_outbox WHERE status='queued' ORDER BY id LIMIT 100").all()).results;return json({outbox:rows.map(r=>({id:r.id,kind:r.kind,...JSON.parse(r.payload)}))});}
     const b=await req.json().catch(()=>({}));let marked=0;
-    for(const id of(b.sent_ids||[]).filter(Number.isInteger)){const u=await env.DB.prepare("UPDATE account_outbox SET status='sent',sent_at=? WHERE id=? AND status='queued'").bind(now,id).run();marked+=u.meta.changes;}
+    for(const id of(b.sent_ids||[]).filter(Number.isInteger)){const u=await env.DB.prepare("UPDATE account_outbox SET status='sent',sent_at=?,payload='{}' WHERE id=? AND status='queued'").bind(now,id).run();marked+=u.meta.changes;}
     return json({ok:true,marked});
   }
   const stackMatch=/^\/api\/account\/stack\/([a-z0-9-]+)(\/card\.svg)?$/.exec(p);
@@ -162,9 +178,11 @@ export async function handleAccount(req,env,{now=Date.now()}={}){
     const all=b.merge?[...new Set([...favs(a),...v.favorites])]:v.favorites;
     const next=all.slice(0,MAX_FAVORITES);
     await env.DB.prepare("UPDATE accounts SET favorites=?,updated_at=? WHERE id=?").bind(JSON.stringify(next),now,a.id).run();
+    const trunc=Math.max(0,all.length-MAX_FAVORITES)+(v.truncated||0);
     return json({ok:true,favorites:next,
-      ...(all.length>MAX_FAVORITES?{favorites_truncated:all.length-MAX_FAVORITES,
-        note:`Favorites capped at ${MAX_FAVORITES}; ${all.length-MAX_FAVORITES} were not kept.`}:{})});
+      ...(v.removed_unknown?{removed_unknown:v.removed_unknown}:{}),
+      ...(trunc?{favorites_truncated:trunc,
+        note:`Favorites capped at ${MAX_FAVORITES}; ${trunc} were not kept.`}:{})});
   }
   if(p==="/api/account/public-stack"&&req.method==="PUT"){
     const v=validatePublicStack(await req.json().catch(()=>null));if(v.error)return json({error:v.error},400);

@@ -331,6 +331,18 @@ const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|bui
    [pattern, field, required value]; field null = the no-card filter.
    Unknown values are hidden and counted in the UI note (see render). */
 const INTENT_FILTERS = [
+  // Postposed "tarjeta no quiero" = I do not want a card (never the
+  // bare-tarjeta card-required filter). Same for other decision nouns.
+  [/\b(tarjeta( de credito)?|credit card|card) no (quiero|necesito|busco)\b/, null, null],
+  [/\b(anuncios|publicidad|ads|advertising) no (quiero|necesito|busco)\b/, "ads_free_tier", false],
+  [/\b(marca de agua|watermark) no (quiero|necesito|busco)\b/, "watermark_free", false],
+  [/\b(creditos|credits) no (quiero|necesito|busco)\b/, "noCredits", true],
+  // Decision-unknown is a hard null filter on that field, not a text
+  // search and not commercial=true + card unknown.
+  [/\b(uso comercial|commercial use|comercial|commercial) (desconocid\w+|unknown|no consta|not stated)\b/, "commercial_use_free", null],
+  [/\b(entrenamiento|training|entrena con datos) (desconocid\w+|unknown|no consta|not stated)\b/, "trains_on_data_free", null],
+  [/\b(anuncios|publicidad|ads|advertising) (desconocid\w+|unknown|no consta|not stated)\b/, "ads_free_tier", null],
+  [/\b(marca de agua|watermark) (desconocid\w+|unknown|no consta|not stated)\b/, "watermark_free", null],
   // Postposed negation (ES/EN word order people actually type):
   // "tarjeta no", "anuncios no", "marca de agua no", "uso comercial
   // no", "card no" mean the same hard negation as "sin tarjeta".
@@ -423,8 +435,33 @@ function parseQuery(q) {
     DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
     (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
   raw = raw.replace(/\bpero\b/g, " ");
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", creditOnly: false, sortFreeFirst: false };
   if (!raw) return parsed;
+  // Exact-access / country / credit / ordering phrases are filters or
+  // sort intents, never bags of words: "solo app" is app-only (not
+  // app+both), "disponible en Cuba" is the CU not-known-excluded
+  // filter (not services mentioning Cuba), "free credits" is a
+  // one-time credit offer, "gratis primero" is free-first ordering.
+  const consume = (re, fn) => { if (re.test(raw)) { fn(); raw = raw.replace(new RegExp(re.source, "g"), " ").replace(/\s+/g, " ").trim(); } };
+  consume(/\b(api only|only api|solo api|solamente api|unicamente api)\b/, () => { parsed.accessExact = "api"; });
+  consume(/\b(app only|only app|solo app|solamente app|unicamente app|solo web|web only)\b/, () => { parsed.accessExact = "app"; });
+  consume(/\b(api \+ app|api and app|api y app|ambos accesos)\b/, () => { parsed.accessExact = "both"; });
+  consume(/\b(disponible en cuba|available in cuba|funciona en cuba|works in cuba|desde cuba|in cuba|en cuba|cuba)\b/, () => { parsed.country = "CU"; });
+  consume(/\b(free credits?|creditos gratis|creditos gratuitos|credito gratis|signup credits?|creditos de registro)\b/, () => { parsed.creditOnly = true; });
+  consume(/\b(free first|gratis primero|gratuito primero|free tiers first|niveles gratuitos primero)\b/, () => { parsed.sortFreeFirst = true; });
+  // "codigo abierto" is open source, not "abierto" = not closed.
+  if (/\b(codigo abierto|open source|open-source|fuente abierta)\b/.test(raw)) {
+    parsed.groups.push({ alts: ["open source", "codigo abierto"], phrase: true });
+    raw = raw.replace(/\b(codigo abierto|open source|open-source|fuente abierta)\b/g, " ").trim();
+  }
+  if (/\b(sin registro|no signup|no sign up|without signup|without registration|no registration|sin cuenta|no account)\b/.test(raw)) {
+    parsed.groups.push({ alts: ["no signup", "sin registro", "no registration"], phrase: true });
+    raw = raw.replace(/\b(sin registro|no signup|no sign up|without signup|without registration|no registration|sin cuenta|no account)\b/g, " ").trim();
+  }
+  // Model versions stay one token: claude 3.5 -> claude + v3x5.
+  if (/\b\d+\.\d+\b|\b[a-z]+-\d+[a-z]*\b/.test(raw)) parsed.hasVersion = true;
+  raw = raw.replace(/\b(\d+)\.(\d+)\b/g, "v$1x$2")
+           .replace(/\b([a-z]+)-(\d+[a-z]*)\b/g, "$1$2");
   // Negated free ("no free", "sin gratis", "paid only") is a hard
   // has_free_tier=false intent, never freeOnly: the word "free" inside
   // the negation must not invert the request.
@@ -524,7 +561,8 @@ function parseQuery(q) {
   // A non-empty query with no searchable term and no intent ("crear", "x",
   // "!!!") matches nothing — never silently list the whole directory.
   parsed.noMatch = !parsed.neutral && !parsed.groups.length && !parsed.freeOnly && !parsed.noFreeOnly && !parsed.trialOnly && !parsed.noCard &&
-    !parsed.noExpire && !parsed.hasExpire && !parsed.noTrial && !parsed.excludeClosed && !Object.keys(parsed.require).length;
+    !parsed.noExpire && !parsed.hasExpire && !parsed.noTrial && !parsed.excludeClosed && !parsed.accessExact &&
+    !parsed.country && !parsed.creditOnly && !parsed.sortFreeFirst && !Object.keys(parsed.require).length;
   return parsed;
 }
 
@@ -543,6 +581,16 @@ function decisionKeywords(s) {
   if (s.card_required === true) kw.push("card required credit card");
   if (s.card_required === null || s.card_required === undefined)
     kw.push("card unknown tarjeta desconocida card requirement not stated requisito de tarjeta no consta");
+  for (const [field, label] of [["commercial_use_free","commercial use"],
+      ["trains_on_data_free","training"], ["ads_free_tier","ads"],
+      ["watermark_free","watermark"]])
+    if (s[field] === null || s[field] === undefined)
+      kw.push(`${label} unknown desconocido no consta not stated`);
+  const verifiedText = `${s.tagline || ""} ${s.free_tier || ""} ${s.notes || ""} ${s.decision_notes || ""}`;
+  if (/\bopen[- ]source\b|codigo abierto/i.test(verifiedText))
+    kw.push("open source codigo abierto");
+  if (/\b(no (sign[- ]?up|registration|account)( required| needed)?|without (signing up|registration|an account)|sin registro|no requiere registro)\b/i.test(verifiedText))
+    kw.push("no signup sin registro no registration no account");
   if (s.benchmark) kw.push("benchmark");
   if (s.has_free_tier === false) kw.push("no free tier paid only");
   else kw.push("free tier");
@@ -569,6 +617,12 @@ function indexService(s) {
     // notes/decision_notes are deliberately NOT indexed: body text made
     // "notas" match 340/628 services. They still render on cards/compare.
     text: fieldIndex([s.free_tier, s.free_models, s.paid_models,
+      // Model versions as single tokens: "3.5" -> v3x5, "gpt-4o" -> gpt4o,
+      // so a version query cannot match a different version's digits.
+      ...[...`${s.name || ""} ${s.free_tier || ""} ${s.free_models || ""} ${s.paid_models || ""} ${s.notes || ""}`
+        .matchAll(/\b(\d+)\.(\d+)\b/g)].map(m => `v${m[1]}x${m[2]}`),
+      ...[...`${s.name || ""} ${s.free_models || ""} ${s.free_tier || ""} ${s.notes || ""}`
+        .matchAll(/\b([a-z]+)-?(\d+[a-z]*)\b/gi)].map(m => `${m[1].toLowerCase()}${m[2].toLowerCase()}`),
       s.best_for, s.benchmark, s.regions, s.paid_from, s.expires, s.context_window,
       s.quality_tier].filter(Boolean).join(" ")),
   };
@@ -725,6 +779,9 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (!ignoreNocard && (f.nocard || parsed.noCard) && !decisionOk(s.card_required, false)) return false;
   if (!ignoreNocard && f.card === "true" && s.card_required !== true) return false;
   if (!ignoreNocard && f.card === "unknown" && s.card_required !== null) return false;
+  if (parsed.creditOnly && !(isTrialOffer(s) ||
+      /credit|one_time|one-time/.test(String(s.offer_type || "")) ||
+      (s.has_free_tier === true && /\b(free credits?|signup credits?|one[- ]time credits?|credits? at signup)\b/i.test(s.free_tier || "")))) return false;
   if (parsed.trialOnly && !(s.has_free_tier === false &&
       (/trial|one_time|one-time/.test(String(s.offer_type || "")) || isTrialOffer(s)))) return false;
   if (parsed.noTrial && s.has_free_tier === false && isTrialOffer(s)) return false;
@@ -745,9 +802,10 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (parsed.freeOnly && s.has_free_tier !== true) return false;
   if (parsed.noFreeOnly && s.has_free_tier !== false) return false;
   const access = s.access_type || "unknown";
-  if (f.access === "api" && !(access === "api" || access === "both")) return false; // API = api \u222a both
-  if (f.access === "app" && access !== "app") return false;
+  if (f.access === "api" && !(access === "api" || access === "both")) return false; // API = api + both
+  if (f.access === "app" && !(access === "app" || access === "both")) return false; // app = app + both (symmetric)
   if (f.access === "both" && access !== "both") return false;
+  if (parsed.accessExact && access !== parsed.accessExact) return false;
   if (f.use && f.use !== "all" && !(s.use_cases || []).includes(f.use)) return false;
   // Decision filters: only confirmed values pass, unknown excluded
   // (unless include_unknown=1, which lets unknown through, labelled).
@@ -757,7 +815,8 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (f.nowatermark && !decisionOk(s.watermark_free, false)) return false;
   // Country filter excludes only known-excluded; unknown region stays
   // and is disclosed, never presented as confirmed availability.
-  if (f.country && (s.excluded_countries || []).includes(f.country)) return false;
+  const country = f.country || parsed.country;
+  if (country && (s.excluded_countries || []).includes(country)) return false;
   return true;
 }
 
@@ -807,6 +866,10 @@ function coreSearch(services, f = {}) {
     : (f.notrain && parsed.require.trains_on_data_free === true) ? "train"
     : (f.noads && parsed.require.ads_free_tier === true) ? "ads"
     : (f.nowatermark && parsed.require.watermark_free === true) ? "watermark"
+    : (parsed.accessExact && f.access && f.access !== "all" &&
+       !((f.access === "api" && ["api","both"].includes(parsed.accessExact)) ||
+         (f.access === "app" && ["app","both"].includes(parsed.accessExact)) ||
+         f.access === parsed.accessExact)) ? "access"
     : ((f.noexpire || parsed.noExpire) && parsed.trialOnly) ? "expiry"
     : ((f.noexpire || parsed.noExpire) && parsed.hasExpire) ? "expiry" : null);
   // Contradictory hard filters match NOTHING on every surface (web,
@@ -830,7 +893,7 @@ function coreSearch(services, f = {}) {
   const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
   let rescued = false;
   let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
-  if (!pool.length && total > 1 && !f.noRescue && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count)
+  if (!pool.length && total > 1 && !parsed.hasVersion && !f.noRescue && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count)
     pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
     rescued = pool.length > 0;
   }
@@ -887,7 +950,9 @@ function coreSearch(services, f = {}) {
     (bucketW(b) - bucketW(a)) +
     b.score - a.score;
   pool.sort((a, b) => rank(a, b) || compareName(a.s, b.s));
-  if (f.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));
+  if (parsed.sortFreeFirst && (!f.sort || f.sort === "relevance"))
+    pool.sort((a, b) => (bucket(b) - bucket(a)) || rank(a, b) || compareName(a.s, b.s));
+  else if (f.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));
   else if (f.sort === "verified") pool.sort((a,b)=>String(b.s.verified_at||"").localeCompare(String(a.s.verified_at||"")) || rank(a,b) || compareName(a.s, b.s));
   else if (f.sort === "free") pool.sort((a,b)=>(bucket(b)-bucket(a)) || compareName(a.s, b.s));
   return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown, hiddenUnknownTotal, contradiction };

@@ -35,7 +35,7 @@ REPO = "https://github.com/Alain314159/freequota"
 
 # Preferred column order; any extra keys in the data are appended sorted.
 COLUMNS = [
-    "id", "name", "category", "tagline", "has_free_tier", "offer_type", "service_status",
+    "id", "name", "category", "tagline", "has_free_tier", "offer_type", "service_status", "api_free_tier",
     "free_tier",
     "card_required", "expires", "access_type", "paid_from", "url",
     "source_url", "verified_at", "use_cases", "specialty", "free_models",
@@ -54,8 +54,9 @@ DESCRIPTIONS = {
     "category": "Category slug (e.g. llm-api, image-generation)",
     "tagline": "One-line summary",
     "has_free_tier": "true if a real free tier exists (not just a trial)",
-    "offer_type": "Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed",
-    "service_status": "Derived closure state: closed | winding_down only when has_free_tier=false and the verified text says so; open = no closure recorded in the verified text (not a guarantee the service is up)",
+    "offer_type": "Derived offer class: recurring_free | finite_free (free but non-renewing/finite) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed",
+    "api_free_tier": "true only when access includes API and no explicit no-free-API statement; false when the verified text says the API has no free tier (app-only free); empty = unknown/not applicable",
+    "service_status": "Derived closure state: closed | winding_down when the verified text says so (including closed to new sign-ups with a legacy free tier); open = no closure recorded in the verified text (not a guarantee the service is up)",
     "free_tier": "Free-tier limits as published by the provider",
     "card_required": "true/false if a payment card is required; empty = unknown",
     "expires": "When the free tier expires ('never', a duration, ...); empty = unknown",
@@ -220,8 +221,19 @@ def offer_type(s):
         hard_finite = re.search(
             r"\bfree trial (?:key|plan)\b|\btrial key\b|\bfinite totals?\b"
             r"|\blifetime of the account\b|\bnew sign-?ups closed\b", low)
+        # A standing free plan beside a finite bonus is recurring
+        # (Murf/Prezi/Manus/Linkup shapes); a finite-only offer is
+        # finite_free, never recurring and never unknown-by-default.
+        standing_plan = re.search(
+            r"\bfree (basic|studio|plan|starter plan|tier)\b|\bdaily refresh\b"
+            r"|\btopped back up\b[^.;]*\beach month\b|\bmonthly top-up\b", low)
+        if standing_plan and not hard_finite:
+            return "recurring_free"
         if hard_finite or (finite_shape and not recurring_quota):
-            return "unknown"
+            return "finite_free"
+        if re.search(r"does not renew|doesn't renew|no renewals?|never renews?|not renew", low) \
+                and not recurring_quota:
+            return "finite_free"
         return "recurring_free"
     if s.get("has_free_tier") is not False:
         return "unknown"
@@ -347,14 +359,29 @@ def service_status(s):
     """Closure state from the verified text. Only a no-free-tier entry
     can be closed/winding_down: a live free tier mentioning a retired
     predecessor (Deno Deploy) is not a closed service."""
-    if s.get("has_free_tier") is not False:
-        return "open"
     text = f"{s.get('free_tier') or ''} {s.get('expires') or ''}"
+    # Closed-to-new / shutdown wording in free_tier or expires is a
+    # status even when a legacy free tier remains (Cline shape).
+    if re.search(r"new sign-?ups closed|sign-?ups closed|closed to new", text, re.I):
+        return "winding_down"
     if _CLOSED_RE.search(text):
         return "closed"
     if _WINDING_RE.search(text):
         return "winding_down"
     return "open"
+
+def api_free_tier(s):
+    """Structured free-API flag: explicit no-free-API text wins."""
+    if s.get("access_type") not in ("api", "both"):
+        # App-only access with explicit no-free-API text is false, not unknown.
+        text = f"{s.get('free_tier') or ''} {s.get('notes') or ''}"
+        return False if re.search(r"no free (tier|api)[^.]*\bapi\b|api itself has no|free app (plan|only)|app[- ]only", text, re.I) else None
+    if not s.get("has_free_tier"):
+        return False
+    text = f"{s.get('free_tier') or ''} {s.get('notes') or ''}"
+    if re.search(r"no free (tier|api|usage)[^.]*\bapi\b|\bapi\b[^.]*\bno free (tier|signup credits?)\b|api itself has no|free app (plan|only)|app[- ]only|consumer app (free|only)|api is (a )?separate paid", text, re.I):
+        return False
+    return True
 
 def listing_completeness(s, today=None):
     """Same 10 checks as worker claim completeness(): percent + missing.
@@ -396,6 +423,7 @@ def enrich_derived(s, trap_entry=None):
     tr = trap_entry or {}
     s["offer_type"] = offer_type(s)
     s["service_status"] = service_status(s)
+    s["api_free_tier"] = api_free_tier(s)
     if s.get("has_free_tier") is not True:
         s["generosity_score"] = None
         s["generosity_coverage"] = 0
@@ -592,6 +620,7 @@ Hugging Face mirror:
     }, indent=2) + "\n")
 
     badge = {s["id"]: {"name": s["name"], "free": bool(s.get("has_free_tier")),
+                       "offer_type": s.get("offer_type"), "service_status": s.get("service_status"),
                        "verified_at": s.get("verified_at", "")} for s in services}
     if not args.no_worker:
         write("worker/src/services-badge.js",
@@ -603,7 +632,7 @@ Hugging Face mirror:
     # Agent API/MCP bundle: decision fields only (full record stays in
     # services.json), each with verified_at + official source_url.
     fields = ["id", "name", "category", "tagline", "has_free_tier",
-              "offer_type", "service_status", "free_tier", "card_required", "expires", "access_type",
+              "offer_type", "service_status", "api_free_tier", "free_tier", "card_required", "expires", "access_type",
               "paid_from", "url", "source_url", "verified_at", "use_cases",
               "specialty", "over_limit_behavior", "benchmark",
               "benchmark_source_url", "is_free_model_benchmarked", "regions",

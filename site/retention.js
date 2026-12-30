@@ -10,7 +10,8 @@ const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|
 // Finite quotas never replenish: out of Stack-0/ceiling, labelled in quiz.
 const FINITE_RE = /does not reset|no reset|no renewals?|never renew|does not renew|do not renew|does not replenish|\bfinite\b|total [^.]*limit|credits? total|lifetime (total|cap|credit|allowance|quota)|until [^.]*used|in total \(not per month\)|not per month|credits? with no renewals|one-time (signup )?(allocation|grant) only|0 recurring/i;
 export function isFiniteFree(s) {
-  return FINITE_RE.test(String(s.expires || "")) ||
+  return s.offer_type === "finite_free" || s.offer_type === "trial_credit" ||
+    FINITE_RE.test(String(s.expires || "")) ||
     FINITE_RE.test(String(s.free_tier || ""));
 }
 const RECURRING_CUE_RE = /per month|\/month|\/mo\b|monthly|per day|\/day|daily|per week|weekly|unlimited|free forever|forever free|\$0\s*\/\s*(mo|month)|free plan|free tier|reset|indefinitely/i;
@@ -150,6 +151,7 @@ export function allCategories(services) {
     .map(category => ({ category, hasFree: free.has(category) }));
 }
 export function stack0(services, categories, { noCardOnly = false } = {}) {
+  categories = [...new Set(categories || [])]; // duplicates never double-count
   const picks = [], missing = [];
   for (const cat of categories) {
     const pool = services.filter(s => s.category === cat && isSustainableFree(s) &&
@@ -178,8 +180,11 @@ export function hasFreeApi(s) {
   if (!s.has_free_tier) return false;
   if (!["api", "both"].includes(s.access_type)) return false;
   const text = `${s.free_tier || ""} ${s.notes || ""}`;
-  return !/no free (tier|api|usage)[^.]*\bapi\b|\bapi\b[^.]*\bno free (tier|signup credits?)\b|api itself has no|free app (plan|only)|app[- ]only|consumer app (free|only)|cloud [a-z ]*api is a separate paid|api is (a )?separate paid|paid product/i
-    .test(text) || /free api|api free tier/i.test(String(s.free_tier || ""));
+  // An explicit no-free-API statement always wins: a later "free api"
+  // phrase elsewhere in the text must not override it.
+  if (/no free (tier|api|usage)[^.]*\bapi\b|\bapi\b[^.]*\bno free (tier|signup credits?)\b|api itself has no|free app (plan|only)|app[- ]only|consumer app (free|only)|cloud [a-z ]*api is a separate paid|api is (a )?separate paid|paid product/i.test(text))
+    return false;
+  return true;
 }
 export function quiz(services, { useCase = "", noCardOnly = false, accessType = "", noTrain = false, limit = 8, lang = "en" } = {}) {
   const es = lang === "es";
@@ -190,6 +195,7 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
       : s.access_type === accessType ||
         (accessType === "app" && s.access_type === "both"));
   const all = services.filter(s => s.has_free_tier &&
+      (!s.service_status || s.service_status === "open") &&
       (!useCase || (s.use_cases || []).includes(useCase)) &&
       (!noCardOnly || s.card_required === false) &&
       accessOk(s) &&
@@ -237,8 +243,10 @@ export const CEILING_UNSUPPORTED_UNITS = [
   "credits", "compute/GPU hours", "RAM", "build minutes", "rows/records",
   "messages", "images or videos per month", "API calls per minute",
   "concurrent connections", "seats beyond a stated user count"];
-const NUM = String.raw`(\d[\d,]*(?:\.\d+)?)\s*(million|billion|[KM])?`;
-const numVal = (n, suf) => parseFloat(String(n).replace(/,/g, "")) *
+const NUM = String.raw`(\d[\d,]*(?:[.,]\d+)?)\s*(million|billion|[KM])?`;
+const numVal = (n, suf) => parseFloat(
+    /^\d+,\d{1,2}$/.test(String(n)) ? String(n).replace(",", ".")
+    : String(n).replace(/,/g, "")) *
   ({ K: 1e3, M: 1e6, million: 1e6, billion: 1e9 }[suf] || 1);
 
 export function parseCeilings(text) {
@@ -344,7 +352,16 @@ export function parseCeilings(text) {
 }
 
 export function ceiling(services, needs, { noCardOnly = false } = {}) {
-  const results = (needs || []).map(need => {
+  // Duplicate needs (same category+unit) are ONE combined need: the
+  // same verified ceiling must not cover each copy separately.
+  const combined = [];
+  for (const n of needs || []) {
+    const prev = combined.find(x => x.category === n?.category && x.unit === n?.unit &&
+      Number.isFinite(Number(x.amount)) && Number.isFinite(Number(n?.amount)));
+    if (prev) { prev.amount = Number(prev.amount) + Number(n.amount); prev.combined = (prev.combined || 1) + 1; }
+    else combined.push({ ...n });
+  }
+  const results = combined.map(need => {
     const amount = Number(need?.amount);
     if (!need?.category || !CEILING_UNITS.includes(need.unit) ||
         !(amount > 0) || !isFinite(amount))
@@ -542,7 +559,9 @@ async function init(root) {
       }
       if (wanted.length) setTimeout(() => form.requestSubmit(), 0);
     } else {
-      const uses = [...new Set(services.flatMap(s => s.use_cases || []))]
+      const uses = [...new Set(services
+        .filter(s => s.has_free_tier && (!s.service_status || s.service_status === "open"))
+        .flatMap(s => s.use_cases || []))]
         .sort((a, b) => useCaseLabel(a, lang).localeCompare(useCaseLabel(b, lang)));
       form.querySelector("[data-uses]").innerHTML =
         `<option value="">${t("Any use case", "Cualquier caso de uso")}</option>` +
@@ -567,7 +586,7 @@ async function init(root) {
       e.preventDefault();
       const fd = new FormData(form);
       if (kind === "stack0") {
-        const cats = fd.getAll("cat");
+        const cats = [...new Set(fd.getAll("cat"))];
         if (!cats.length) { const m=t("Pick at least one category first.","Elige al menos una categoría primero."); out.innerHTML=`<p role="alert">${esc(m)}</p>`; if(status)status.textContent=""; return; }
         const share = new URL(location.href);
         share.search = ""; share.searchParams.set("cats", cats.join(","));
@@ -578,7 +597,8 @@ async function init(root) {
           ? t("Your $0/month stack", "Tu stack de 0 USD/mes")
           : t(`Partial $0 stack: ${r.covered} of ${r.requested} categories covered`,
               `Stack parcial de 0 USD: ${r.covered} de ${r.requested} categorías cubiertas`)}</h2><ul>` +
-          r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category, lang))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
+          r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category, lang))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}` +
+            (p.alternatives?.length ? `<br><small>${t("Alternatives", "Alternativas")}: ${p.alternatives.map(a => esc(a.name)).join(", ")}</small>` : "") + `</li>`).join("") + "</ul>" +
           (r.missing.length ? `<p>${fd.get("nocard") === "on"
             ? t("No verified no-card free option for", "Sin opción gratuita sin tarjeta verificada para")
             : t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}${fd.get("nocard") === "on" ? t(" (card-unknown services are not counted as no-card).", " (los servicios con tarjeta desconocida no cuentan como sin tarjeta).") : ""}</p>` : "") +

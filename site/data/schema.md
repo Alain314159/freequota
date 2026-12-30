@@ -13,8 +13,9 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `category` | str | 628/628 | Category slug (e.g. llm-api, image-generation) |
 | `tagline` | str | 628/628 | One-line summary |
 | `has_free_tier` | bool | 628/628 | true if a real free tier exists (not just a trial) |
-| `offer_type` | str | 628/628 | Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed |
-| `service_status` | str | 628/628 | Derived closure state: closed | winding_down only when has_free_tier=false and the verified text says so; open = no closure recorded in the verified text (not a guarantee the service is up) |
+| `offer_type` | str | 628/628 | Derived offer class: recurring_free | finite_free (free but non-renewing/finite) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed |
+| `service_status` | str | 628/628 | Derived closure state: closed | winding_down when the verified text says so (including closed to new sign-ups with a legacy free tier); open = no closure recorded in the verified text (not a guarantee the service is up) |
+| `api_free_tier` | bool | 364/628 | true only when access includes API and no explicit no-free-API statement; false when the verified text says the API has no free tier (app-only free); empty = unknown/not applicable |
 | `free_tier` | str | 628/628 | Free-tier limits as published by the provider |
 | `card_required` | bool | 420/628 | true/false if a payment card is required; empty = unknown |
 | `expires` | str | 467/628 | When the free tier expires ('never', a duration, ...); empty = unknown |

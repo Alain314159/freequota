@@ -20,11 +20,15 @@ CHANGES = json.loads((ROOT / "data/changes.json").read_text())
 
 class Cycle20Test(unittest.TestCase):
     def test_finite_shapes_not_recurring_free(self):
-        for sid in ("daytona", "cohere", "mixedbread", "amazon-polly",
+        # cycle21: finite shapes are finite_free, never unknown/recurring
+        for sid in ("daytona", "cohere",
                     "alibaba-qwen-model-studio", "nebius-ai-studio",
                     "claap", "fellow", "siliconflow", "dora-ai",
                     "presentations-ai", "cline"):
-            self.assertEqual(offer_type(BY[sid]), "unknown", sid)
+            self.assertEqual(offer_type(BY[sid]), "finite_free", sid)
+        self.assertFalse([s["id"] for s in SERVICES
+                          if s.get("has_free_tier")
+                          and offer_type(s) == "unknown"])
         for sid in ("fly-io", "v0-by-vercel", "fireflies-ai"):
             self.assertEqual(offer_type(BY[sid]), "recurring_free", sid)
 
@@ -36,6 +40,9 @@ class Cycle20Test(unittest.TestCase):
         self.assertEqual(expires_points("never resets"), 0)
         self.assertEqual(expires_points("never renews"), 0)
         self.assertEqual(expires_points("monthly reset"), 15)
+        self.assertEqual(expires_points("never", "$5 credits total, does not renew"), 0)
+        self.assertEqual(expires_points("never after trial ends"), 10)
+        self.assertEqual(expires_points("weekly reset"), 12)
 
     def test_cuba_exclusions_from_restriction_sentences(self):
         for sid in ("chatgpt-app", "claude-app", "gemini-app",

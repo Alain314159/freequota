@@ -385,7 +385,7 @@ SUPPORT_LINE = (
     "FreeQuota</a> — donations never affect ranking.</p>"
 )
 SUPPORT_LINE_ES = (
-    '<p>¿Te ahorró un nivel gratuito muerto? <a href="/?lang=es#support">'
+    '<p>¿Te ahorró un nivel gratuito muerto? <a href="/es/apoyar/">'
     "Apoyar</a> — las donaciones nunca afectan la "
     "clasificación.</p>"
 )
@@ -791,7 +791,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/es/account/">Cuenta</a> · <a href="/es/guides/">Guías</a> · <a href="/es/stack0/">Stack-0</a> '
             '· <a href="/es/quiz/">Quiz</a> '
             '· <a href="/es/privacy/">Privacidad</a> '
-            '· <a href="/?lang=es#support">Apoyar</a> '
+            '· <a href="/es/apoyar/">Apoyar</a> '
             '· <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/" hreflang="en" lang="en">English</a> '
             f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
@@ -3430,6 +3430,7 @@ sent; after that the slot is released.</li>
 <p>Every slot, its state and its dates are public — the same registry
 that renders the card. No hidden inventory, no invented scarcity.</p>
 <div data-sponsor-inventory><p>Loading live inventory…</p></div>
+<noscript><p>Live slot and category inventory needs JavaScript; the founding terms above (3 rotating slots, 29 USDT/30 days) and the category step below still apply. Open a GitHub issue to check current availability.</p></noscript>
 <h2>Exact slot preview</h2>
 <p>This is the card exactly as visitors see it (example copy, labelled
 Sponsored, outside every service list, on the homepages and the six
@@ -3656,6 +3657,7 @@ transcurrido.</li>
 <p>Cada espacio, su estado y sus fechas son públicos: el mismo registro
 que pinta la tarjeta. Sin inventario oculto ni escasez inventada.</p>
 <div data-sponsor-inventory><p>Cargando inventario en vivo…</p></div>
+<noscript><p>El inventario en vivo de espacios y categorías necesita JavaScript; las condiciones fundadoras de arriba (3 espacios en rotación, 29 USDT/30 días) y el paso de categoría de abajo siguen aplicando. Abre un issue en GitHub para comprobar la disponibilidad actual.</p></noscript>
 <h2>Vista previa exacta del espacio</h2>
 <p>Así ve el visitante la tarjeta (texto de ejemplo, etiquetada
 Patrocinado, fuera de toda lista de servicios, en las portadas y las
@@ -4068,6 +4070,31 @@ written += write_if_changed(
          sponsor_body_es, "/es/sponsor/", lang="es",
          alternates=(("en", "/sponsor/"), ("es", "/es/sponsor/"))),
 )
+donate_body_es = """<h1>Apoyar FreeQuota</h1>
+<p class="sub">Las donaciones son voluntarias, en cualquier cantidad, y
+nunca afectan la clasificación ni la verificación. FreeQuota es código
+abierto y gratuito; tu aporte ayuda a mantener los datos verificados y
+las comprobaciones diarias.</p>
+<ol>
+<li>Elige una cantidad en USDT. Con nombre público en el muro de
+donantes, pide primero tu cantidad exacta en la página principal: los
+decimales te identifican y vale 24 horas. Anónimo: envía cualquier
+cantidad directamente.</li>
+<li>Envía <strong>USDT solo por BNB Smart Chain (BEP-20)</strong> a:
+<code>0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372</code></li>
+<li>USDT por Tron/Ethereum u otro activo se perderá y no se podrá
+recuperar.</li>
+</ol>
+<p><a href="/?lang=es#support">Ir al bloque de donación (cantidad exacta y muro de donantes)</a></p>
+<p>¿Empresa? El patrocinio es aparte: <a href="/es/sponsor/">patrocinar
+FreeQuota</a>; el pago nunca afecta la clasificación.</p>
+"""
+written += write_if_changed(
+    SITE / "es" / "apoyar" / "index.html",
+    page("Apoyar", "Donar USDT (BEP-20) a FreeQuota: voluntario, nunca afecta la clasificación.",
+         donate_body_es, "/es/apoyar/", lang="es",
+         alternates=(("en", "/#support"), ("es", "/es/apoyar/"))),
+)
 written += write_if_changed(
     SITE / "es" / "privacy" / "index.html",
     page("Privacidad", "Privacidad de FreeQuota: analítica propia con consentimiento, ID de cookie con hash, IP nunca en claro, retención máxima 13 meses, DNT/exclusión, sin huella digital.",
@@ -4263,7 +4290,10 @@ grey "unknown" badge automatically — never to a green verified claim.
 it expires/turns red when the dataset changes. The
 <a href="#static-badge">static badge</a> below never expires and carries
 no date, so it can keep claiming "verified" after a free tier dies.</p>
-<p>Markdown:</p>
+<p>Markdown (live badge; Markdown has no error fallback, so if the
+Worker is unreachable the image may show as broken — use the HTML
+snippet below for the automatic grey-unknown fallback, or the static
+snapshot further down):</p>
 <pre><code>[![Free tier verified by FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
 <pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge-static/free-tier-unknown.svg'" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
@@ -4787,7 +4817,7 @@ segments = {
                           "quiz", "slo", "deals", "ceiling",
                           "ending-soon", "guides", "transparency",
                           "transparency-report", "cuarentena", "core",
-                          "discrepancias", "calidad", "limite-datos")],
+                          "discrepancias", "calidad", "limite-datos", "apoyar")],
 }
 urls = []
 for _segment, _segment_urls in segments.items():

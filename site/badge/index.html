@@ -46,7 +46,10 @@ grey "unknown" badge automatically — never to a green verified claim.
 it expires/turns red when the dataset changes. The
 <a href="#static-badge">static badge</a> below never expires and carries
 no date, so it can keep claiming "verified" after a free tier dies.</p>
-<p>Markdown:</p>
+<p>Markdown (live badge; Markdown has no error fallback, so if the
+Worker is unreachable the image may show as broken — use the HTML
+snippet below for the automatic grey-unknown fallback, or the static
+snapshot further down):</p>
 <pre><code>[![Free tier verified by FreeQuota](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg)](https://freequota.pages.dev/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
 <pre><code>&lt;a href="https://freequota.pages.dev/services/google-gemini-api/"&gt;&lt;img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='https://freequota.pages.dev/badge-static/free-tier-unknown.svg'" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>

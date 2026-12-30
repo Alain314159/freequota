@@ -407,7 +407,7 @@ async function outbox(req, env) {
   let marked = 0;
   for (const id of (body.sent_ids || []).filter(Number.isInteger)) {
     const upd = await env.DB.prepare(
-      "UPDATE notify_outbox SET status='sent', sent_at=? WHERE id=? AND status='queued'")
+      "UPDATE notify_outbox SET status='sent', sent_at=?, payload='{}' WHERE id=? AND status='queued'")
       .bind(Date.now(), id).run();
     marked += upd.meta.changes;
   }

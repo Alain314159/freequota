@@ -41,8 +41,9 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `category` — Category slug (e.g. llm-api, image-generation)
 - `tagline` — One-line summary
 - `has_free_tier` — true if a real free tier exists (not just a trial)
-- `offer_type` — Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed
-- `service_status` — Derived closure state: closed | winding_down only when has_free_tier=false and the verified text says so; open = no closure recorded in the verified text (not a guarantee the service is up)
+- `offer_type` — Derived offer class: recurring_free | finite_free (free but non-renewing/finite) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed
+- `service_status` — Derived closure state: closed | winding_down when the verified text says so (including closed to new sign-ups with a legacy free tier); open = no closure recorded in the verified text (not a guarantee the service is up)
+- `api_free_tier` — true only when access includes API and no explicit no-free-API statement; false when the verified text says the API has no free tier (app-only free); empty = unknown/not applicable
 - `free_tier` — Free-tier limits as published by the provider
 - `card_required` — true/false if a payment card is required; empty = unknown
 - `expires` — When the free tier expires ('never', a duration, ...); empty = unknown

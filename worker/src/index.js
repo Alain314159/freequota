@@ -28,8 +28,8 @@ const RPC_ENDPOINTS = [
 // it reports is then verified by receipt quorum before being recorded,
 // so a lying log source cannot create a donation or a paid sponsor.
 const LOGS_ENDPOINT = RPC_ENDPOINTS[1];
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Owner-Token, Authorization, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id, X-FreeQuota-Cache, X-FreeQuota-Cache-Version, X-FreeQuota-Dataset-Generated, X-FreeQuota-Api-Version" };
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", ...(s >= 400 ? { "Cache-Control": "no-store" } : {}), ...CORS } });
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,HEAD,POST,PUT,DELETE,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Owner-Token, Authorization, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id, X-FreeQuota-Cache, X-FreeQuota-Cache-Version, X-FreeQuota-Dataset-Generated, X-FreeQuota-Api-Version" };
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } });
 async function rpc(url, method, params) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 6000);
@@ -279,8 +279,9 @@ async function pledge(req, env) {
     if (!v.success) return json({ error: "turnstile failed" }, 403);
   }
   const f = filterName(body.name); if (!f.ok) return json({ error: f.error }, 400);
-  const base = Number(body.amount);
-  if (!Number.isInteger(base) || base < 1 || base > 10000) return json({ error: "amount must be whole USDT >= 1" }, 400);
+  const base = body.amount;
+  if (typeof base !== "number" || !Number.isInteger(base) || base < 1 || base > 10000)
+    return json({ error: "amount must be a whole number of USDT between 1 and 10000" }, 400);
   const ipHash = await sha((req.headers.get("CF-Connecting-IP") || "?") + (env.IP_SALT || "ftr"));
   const now = Date.now();
   const recent = await env.DB.prepare("SELECT COUNT(*) c FROM pledges WHERE ip_hash=? AND created_at>?").bind(ipHash, now - 3600e3).first();
@@ -373,9 +374,9 @@ async function sponsorRegister(req, env) {
     return json({ error: "founding slots are taken; register as regular (49 USDT)" }, 409);
   const spec = CARD_STEPS[step];
   const amountMicro = spec.price_usdt * 1000000;
-  if (body.amount_usdt != null && Number(body.amount_usdt) !== spec.price_usdt)
+  if (body.amount_usdt != null && (typeof body.amount_usdt !== "number" || body.amount_usdt !== spec.price_usdt))
     return json({ error: `amount_usdt must be exactly ${spec.price_usdt} for step ${step}` }, 400);
-  if (body.amount_micro != null && Number(body.amount_micro) !== amountMicro)
+  if (body.amount_micro != null && (typeof body.amount_micro !== "number" || body.amount_micro !== amountMicro))
     return json({ error: `amount_micro must be exactly ${amountMicro} for step ${step}` }, 400);
   if (body.period_days != null && Number(body.period_days) !== spec.period_days)
     return json({ error: `period_days must be ${spec.period_days} for step ${step}` }, 400);
@@ -788,7 +789,7 @@ async function followOutbox(req, env) {
     const row = await env.DB.prepare("SELECT * FROM follow_outbox WHERE id=? AND status='queued'")
       .bind(id).first();
     if (!row) continue;
-    await env.DB.prepare("UPDATE follow_outbox SET status='sent', sent_at=? WHERE id=?")
+    await env.DB.prepare("UPDATE follow_outbox SET status='sent', sent_at=?, payload='{}' WHERE id=?")
       .bind(Date.now(), id).run();
     if (row.kind === "alert" && row.change_key)
       await env.DB.prepare("UPDATE follow_deliveries SET status='sent', sent_at=? WHERE follow_id=? AND change_key=?")
@@ -1039,14 +1040,14 @@ const agentJson = (o, status = 200) => new Response(JSON.stringify(o), { status,
 // ---- Routing table: unknown routes are 404, known routes with a
 // wrong method are 405 with Allow. Nothing falls through to a 200.
 const ROUTES = [
-  [/^\/$/, ["GET"]],
+  [/^\/$/, ["GET", "HEAD"]],
   [/^\/mcp$/, ["POST"]],
-  [/^\/api\/v1(\/|$)/, ["GET"]],
+  [/^\/api\/v1(\/|$)/, ["GET", "HEAD"]],
   [/^\/api\/pledge$/, ["POST"]],
   [/^\/api\/claim$/, ["POST"]],
   [/^\/api\/sponsor\/(register|confirm|live|cancel|extend)$/, ["POST"]],
-  [/^\/api\/sponsor\/(status|report)$/, ["GET"]],
-  [/^\/api\/donors$/, ["GET"]],
+  [/^\/api\/sponsor\/(status|report)$/, ["GET", "HEAD"]],
+  [/^\/api\/donors$/, ["GET", "HEAD"]],
   [/^\/api\/follow$/, ["POST"]],
   [/^\/api\/follow\/confirm$/, ["GET"]],
   [/^\/api\/follow\/(unsubscribe|outbox)$/, ["GET", "POST"]],
@@ -1070,16 +1071,16 @@ const ROUTES = [
   [/^\/api\/provider-seal\/[a-z0-9][a-z0-9-]*\.svg$/, ["GET", "HEAD"]],
   [/^\/api\/provider-seal\/[a-z0-9][a-z0-9-]*(\.json|\/verify\.json)$/, ["GET"]],
   [/^\/badge\/[a-z0-9][a-z0-9-]*\/(verify|status)\.json$/, ["GET"]],
-  [/^\/api\/report\/options$/, ["GET"]],
+  [/^\/api\/report\/options$/, ["GET", "HEAD"]],
   [/^\/api\/report$/, ["POST"]],
   [/^\/api\/report\/queue$/, ["GET"]],
   [/^\/api\/report\/review$/, ["POST"]],
-  [/^\/api\/community\/(weekly|deals|founding)$/, ["GET"]],
+  [/^\/api\/community\/(weekly|deals|founding)$/, ["GET", "HEAD"]],
   [/^\/api\/community\/weekly\/badge\.svg$/, ["GET", "HEAD"]],
   [/^\/api\/community\/signal$/, ["GET", "POST"]],
   [/^\/api\/event$/, ["POST"]],
-  [/^\/api\/stats$/, ["GET"]],
-  [/^\/api\/health$/, ["GET"]],
+  [/^\/api\/stats$/, ["GET", "HEAD"]],
+  [/^\/api\/health$/, ["GET", "HEAD"]],
   [/^\/badge\/[a-z0-9][a-z0-9-]*\.svg$/, ["GET", "HEAD"]],
 ];
 const methodNotAllowed = methods => new Response(
@@ -1094,6 +1095,13 @@ const malformedBadge = method => new Response(
 export default {
   async scheduled(_e, env, ctx) { ctx.waitUntil(poll(env).catch(e => console.error("poll", e.message))); },
   async fetch(req, env) {
+    const res = await this.fetchInner(req, env);
+    // HEAD = GET headers, no body (safe read routes only; other
+    // routes 405 in fetchInner before any handler runs).
+    return req.method === "HEAD"
+      ? new Response(null, { status: res.status, headers: res.headers }) : res;
+  },
+  async fetchInner(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     // Malformed badge paths (bad slug, missing .svg, extra segments)
@@ -1118,15 +1126,16 @@ export default {
     try {
       if (url.pathname === "/mcp") {
         // method enforced by ROUTES (POST only, 405 + Allow otherwise)
-        const body = await req.json().catch(() => null);
-        const tool = body?.method === "tools/call" ? String(body?.params?.name || "unknown").slice(0, 40) : String(body?.method || "invalid").slice(0, 40);
+        const body = await req.json().catch(() => ({ __parse_error: true }));
+        const first = Array.isArray(body) ? body[0] : body;
+        const tool = first?.method === "tools/call" ? String(first?.params?.name || "unknown").slice(0, 40) : String(first?.method || "invalid").slice(0, 40);
         if (!(await agentGate(req, env, "mcp_request", tool)))
-          return json({ jsonrpc: "2.0", id: body?.id ?? null, error: { code: -32000, message: "rate limit: 120/min" } }, 429);
+          return json({ jsonrpc: "2.0", id: first?.id ?? null, error: { code: -32000, message: "rate limit: 120/min" } }, 429);
         const r = handleMcp(body);
         return r.body === null ? new Response(null, { status: r.status, headers: CORS })
           : new Response(JSON.stringify(r.body), { status: r.status,
               headers: { "Content-Type": "application/json",
-                "Cache-Control": (r.status >= 400 || r.body.error) ? "no-store" : "no-cache",
+                "Cache-Control": (r.status >= 400 || r.body.error || (Array.isArray(r.body) && r.body.some(x => x.error))) ? "no-store" : "no-cache",
                 ...CORS } });
       }
       if (url.pathname.startsWith("/api/v1")) {
@@ -1144,9 +1153,9 @@ export default {
       if (url.pathname === "/api/sponsor/confirm" && req.method === "POST") return sponsorConfirm(req, env);
       if (url.pathname === "/api/sponsor/live" && req.method === "POST") return sponsorLive(req, env);
       if (url.pathname === "/api/sponsor/cancel" && req.method === "POST") return sponsorCancel(req, env);
-      if (url.pathname === "/api/sponsor/status" && req.method === "GET") return sponsorStatus(env);
+      if (url.pathname === "/api/sponsor/status" && ["GET","HEAD"].includes(req.method)) return sponsorStatus(env);
       if (url.pathname === "/api/sponsor/extend" && req.method === "POST") return sponsorExtend(req, env);
-      if (url.pathname === "/api/sponsor/report" && req.method === "GET") return sponsorReport(req, env);
+      if (url.pathname === "/api/sponsor/report" && ["GET","HEAD"].includes(req.method)) return sponsorReport(req, env);
       if (url.pathname === "/api/donors") {
         await ensureSponsors(env);
         // Sponsor payments never count as donations, even if a row for
@@ -1177,7 +1186,7 @@ export default {
       const comm = await handleCommunity(req, env);
       if (comm) return comm;
       if (url.pathname === "/api/event" && req.method === "POST") return event(req, env);
-      if (url.pathname === "/api/stats" && req.method === "GET") return stats(env);
+      if (url.pathname === "/api/stats" && ["GET","HEAD"].includes(req.method)) return stats(env);
       const bm = url.pathname.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);
       if (bm && ["GET", "HEAD"].includes(req.method)) {
         const r = await badge(bm[1], env, { count: req.method === "GET" });

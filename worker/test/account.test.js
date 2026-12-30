@@ -22,7 +22,7 @@ const call = (path, body, headers = {}, method) => handleAccount(new Request("ht
     body: body === undefined ? undefined : JSON.stringify(body) }), env, { now: 1767045600000 });
 
 test("validation: favorites known ids only, slug rules", () => {
-  assert.ok(validateFavorites(["nope"]).error);
+  assert.equal(validateFavorites(["nope"]).removed_unknown, 1);
   assert.deepEqual(validateFavorites(["clerk", "clerk"]).favorites, ["clerk"]);
   assert.ok(validatePublicStack({ slug: "Bad Slug", title: "x", public: true }).error);
   assert.ok(validatePublicStack({ slug: "ok-slug", title: "x" }).error); // explicit opt-in

@@ -67,14 +67,14 @@ test("cycle15: duplicate API parameter is a 400 on every endpoint", () => {
   assert.equal(handleApi("/api/v1/services",
     new URLSearchParams("limit=2")).status, 200);
 });
-test("cycle15: API cache key is versioned __fqv=20", async () => {
+test("cycle15: API cache key is versioned __fqv=21", async () => {
   const store = new Map();
   const cache = { match: async k => store.get(k.url)?.clone(),
     put: async (k, v) => store.set(k.url, v) };
   await withCache(new Request("https://x/api/v1/services?q=fotos"),
     new URL("https://x/api/v1/services?q=fotos"),
     async () => new Response("{}"), cache);
-  assert.ok([...store.keys()].some(u => u.includes("__fqv=20")),
+  assert.ok([...store.keys()].some(u => u.includes("__fqv=21")),
     [...store.keys()].join(","));
 });
 
@@ -102,10 +102,10 @@ test("cycle15 routing: unknown 404, method 405 with Allow", async () => {
   assert.equal((await call("/api/v2/services")).status, 404);
   assert.equal((await call("/")).status, 200);
   for (const [p, method, allow] of [["/mcp", "GET", "POST"],
-      ["/api/v1/services", "POST", "GET"],
+      ["/api/v1/services", "POST", "GET, HEAD"],
       ["/api/pledge", "GET", "POST"],
       ["/api/newsletter/subscribe", "GET", "POST"],
-      ["/api/stats", "DELETE", "GET"],
+      ["/api/stats", "DELETE", "GET, HEAD"],
       ["/badge/groq.svg", "POST", "GET, HEAD"]]) {
     const r = await call(p, method);
     assert.equal(r.status, 405, p + " " + method);

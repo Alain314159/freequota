@@ -166,7 +166,9 @@ export function validateEvent(body) {
 // ---- Badge SVG (shields-style, no external deps) ----
 const escXml = s => String(s).replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c]));
 export function badgeSvg(label, value, color = "#2ea44f") {
-  const lw = 10 + label.length * 6.5, vw = 10 + value.length * 6.5, w = lw + vw;
+  const textW = t => [...String(t)].reduce((a, ch) =>
+    a + (ch.codePointAt(0) > 0x2e7f ? 11 : /[iljtf.,:;| ]/.test(ch) ? 4 : /[mwMW]/.test(ch) ? 9.5 : 6.8), 0);
+  const lw = Math.ceil(12 + textW(label)), vw = Math.ceil(12 + textW(value)), w = lw + vw;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="20" role="img" aria-label="${escXml(label)}: ${escXml(value)}">`
     + `<title>${escXml(label)}: ${escXml(value)}</title>`
     + `<rect width="${lw}" height="20" fill="#555"/><rect x="${lw}" width="${vw}" height="20" fill="${color}"/>`
@@ -176,10 +178,18 @@ export function badgeSvg(label, value, color = "#2ea44f") {
 export function serviceBadge(entry, now = Date.now()) { // entry: {name, free, verified_at} | undefined
   if (!entry) return { status: 404, svg: badgeSvg("free tier", "unknown / removed service", "#999") };
   const verifiedMs = Date.parse(entry.verified_at || "");
-  const stale = !Number.isFinite(verifiedMs) || now - verifiedMs > 90 * 86400e3;
+  const future = Number.isFinite(verifiedMs) && verifiedMs > now + 86400e3;
+  const stale = future || !Number.isFinite(verifiedMs) || now - verifiedMs > 90 * 86400e3;
   if (stale)
     return { status: 200, svg: badgeSvg("free tier",
-      `stale · last verified ${entry.verified_at || "unknown"}`, "#d4a017") };
+      `${future ? "future-dated" : "stale"} · last verified ${entry.verified_at || "unknown"}`, "#d4a017") };
+  if (entry.service_status === "closed" || entry.service_status === "winding_down")
+    return { status: 200, svg: badgeSvg("free tier",
+      `${entry.service_status === "closed" ? "closed" : "winding down"} · verified ${entry.verified_at || ""}`.trim(), "#c0392b") };
+  if (entry.free && entry.offer_type === "finite_free")
+    return { status: 200, svg: badgeSvg("free tier", `finite · verified ${entry.verified_at || ""}`.trim(), "#d4a017") };
+  if (entry.free && entry.offer_type && entry.offer_type !== "recurring_free")
+    return { status: 200, svg: badgeSvg("free tier", `${entry.offer_type.replace(/_/g, " ")} · verified ${entry.verified_at || ""}`.trim(), "#d4a017") };
   return entry.free
     ? { status: 200, svg: badgeSvg("free tier", `verified ${entry.verified_at || ""}`.trim(), "#2ea44f") }
     : { status: 200, svg: badgeSvg("free tier", `none · verified ${entry.verified_at || ""}`.trim(), "#c0392b") };

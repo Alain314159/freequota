@@ -14,8 +14,8 @@ of the free offer, not the size of the quota -- every scored entry
 carries generosity_basis="terms_not_quota" so consumers cannot
 mistake it for a quota ranking.
   standing free tier 40 | card not required 20 (required 0,
-  unknown = not scored) | expires never 20 / monthly reset 15 /
-  daily reset 10 / other stated expiry 5 (unknown = not scored)
+  unknown = not scored) | expires never 20 / monthly reset 15 / weekly reset 12 /
+  daily reset 10 / never-after-trial 10 / finite 0 / other stated expiry 5 (unknown = not scored)
   commercial use allowed 10 | no ads on free tier 5 | no training 5
 The score is the sum of *known* points only. It is never rescaled
 to 100 when coverage < 100%: an entry with 80 known points and 20
@@ -41,13 +41,21 @@ EXPIRES_POINTS = {"never": 20, "monthly reset": 15, "daily reset": 10}
 GENEROSITY_BASIS = "terms_not_quota"
 
 
-def expires_points(exp):
+def expires_points(exp, free_tier=""):
     """Expiry points from the stated text, not exact-string only:
     'Monthly reset', 'Credits reset monthly', 'Daily allowance',
     'Never (open source)' must not lose points to 'monthly reset'."""
     if not exp:
         return None
     t = str(exp).strip().lower()
+    ft = str(free_tier or "").lower()
+    # Finite quota beside a "never" expiry is not permanent generosity.
+    if any(k in ft for k in ("finite", "lifetime of the account", "not per month",
+            "credits total", "does not renew", "no renewals")) and \
+            not any(k in ft for k in ("per month", "/month", "daily refresh", "each month")):
+        return 0
+    if "after" in t and "trial" in t:
+        return 10  # permanent only after a trial is not plain never
     if t in EXPIRES_POINTS:
         return EXPIRES_POINTS[t]
     # Finite/shutdown/trial wording is known-bad expiry, never points
@@ -86,7 +94,7 @@ def _generosity_parts(s):
         parts.append((0, 20))
     # card unknown: 0 known points, weight unknown -> coverage drops
     exp = s.get("expires")
-    pts = expires_points(exp)
+    pts = expires_points(exp, s.get("free_tier"))
     if pts is not None:
         parts.append((pts, 20))
     for field, pts in (("commercial_use_free", 10), ("ads_free_tier", 5),

@@ -43,9 +43,9 @@ test("cycle20 router: newsletter confirm POST is not 405", async () => {
   assert.notEqual(g.status, 405);
 });
 
-test("cycle20 magic TTL outlives 30min dispatch; cache20; badge stale/removed", () => {
+test("cycle20 magic TTL outlives 30min dispatch; cache21; badge stale/removed", () => {
   assert.ok(MAGIC_TTL_MS >= 60 * 60e3);
-  assert.equal(CACHE_VERSION, "20");
+  assert.equal(CACHE_VERSION, "21");
   const stale = serviceBadge({ name: "X", free: true, verified_at: "2026-01-01" },
     Date.parse("2026-12-30T00:00:00Z"));
   assert.match(stale.svg, /stale/);
@@ -66,8 +66,8 @@ test("cycle20 newsletter pending prefs overwrite while throttled + prune by last
   const r = await sub(["database"], t0 + 60e3);
   assert.equal((await r.json()).throttled, true);
   const row = env.DB.sqlite.prepare(
-    "SELECT categories FROM newsletter_subscribers WHERE email='a@b.co'").get();
-  assert.deepEqual(JSON.parse(row.categories), ["database"]);
+    "SELECT categories,pending_categories FROM newsletter_subscribers WHERE email='a@b.co'").get();
+  assert.deepEqual(JSON.parse(row.pending_categories), ["database"]); // pre-auth: pending only
   // Old created_at but recent last_confirm_sent_at survives pruning.
   env.DB.sqlite.prepare(`UPDATE newsletter_subscribers
     SET created_at=?, last_confirm_sent_at=?`).run(t0 - 40 * 86400e3, t0);
@@ -94,7 +94,7 @@ test("cycle20 weekly queue catches up missed weeks, deduped", async () => {
   ];
   const now = Date.parse("2026-12-30T12:00:00Z");
   const q1 = await queueWeeklyIssue(env, { now, changes });
-  assert.ok(q1.queued >= 2, JSON.stringify(q1));
+  assert.equal(q1.queued, 1, JSON.stringify(q1)); // catch-up capped at one/week
   const q2 = await queueWeeklyIssue(env, { now, changes });
   assert.equal(q2.queued, 0);
 });

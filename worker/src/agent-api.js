@@ -64,7 +64,7 @@ export function summaryService(s) {
   for (const k of SUMMARY_FIELDS) out[k] = full[k] ?? null;
   return out;
 }
-export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0, includeUnknown = false, view = "full" } = {}) {
+export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0, includeUnknown = false, view = "full", access = "all", use = "all", commercial = false, notrain = false, noads = false, nowatermark = false, sort = "relevance" } = {}) {
   // card: true = required, false = confirmed not required,
   // "unknown" = official page silent (card_required null). null = any.
   const r = FQSearch.coreSearch(SERVICES, {
@@ -73,7 +73,7 @@ export function searchServices({ q = "", category = "", card = null, free = null
     nocard: card === false,
     free: free === true ? "yes" : free === false ? "no" : "all",
     country: String(country || "").toUpperCase(),
-    includeUnknown: !!includeUnknown,
+    includeUnknown: !!includeUnknown, access, use, commercial, notrain, noads, nowatermark, sort,
   });
   const rows = r.list;
   const total = rows.length;
@@ -102,6 +102,14 @@ export function getService(id) {
   return s ? publicService(s) : null;
 }
 
+export function useCases() {
+  const m = new Map();
+  for (const s of SERVICES) for (const u of s.use_cases || []) {
+    const c = m.get(u) || { use_case: u, total: 0, with_free_tier: 0 };
+    c.total++; if (s.has_free_tier) c.with_free_tier++; m.set(u, c);
+  }
+  return [...m.values()].sort((a, b) => b.total - a.total || a.use_case.localeCompare(b.use_case));
+}
 export function categories() {
   const m = new Map();
   for (const s of SERVICES) {
@@ -139,7 +147,7 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
 
 export function serviceHistory(id){const s=getService(id);if(!s)return null;
  const rows=CHANGES.filter(c=>c.service_id===s.id||String(c.service||"").toLowerCase()===s.name.toLowerCase())
- .sort((a,b)=>b.date.localeCompare(a.date)).map(c=>({...stripInternal(c),evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
+ .sort((a,b)=>b.date.localeCompare(a.date)||String(a.summary||"").localeCompare(String(b.summary||""))).map(c=>({...stripInternal(c),evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
  return {service:s,total:rows.length,changes:rows,conflicts:rows.filter(c=>c.conflict)};}
 export function datasetStats() {
   return {
@@ -198,7 +206,8 @@ function boolParamStrict(params, name) {
   return b;
 }
 function validateServicesParams(params) {
-  checkParams(params, ["q", "category", "card", "free", "country", "limit", "offset", "include_unknown", "view"]);
+  checkParams(params, ["q", "category", "card", "free", "country", "limit", "offset", "include_unknown", "view", "access", "use", "commercial", "notrain", "noads", "nowatermark", "sort"]);
+  if ((params.get("q") || "").length > 200) throw bad("q must be at most 200 characters");
   const cardRaw = params.get("card");
   let card = null;
   if (cardRaw === "unknown") card = "unknown";
@@ -215,11 +224,23 @@ function validateServicesParams(params) {
     throw bad(`country must be an ISO 3166-1 alpha-2 code (got ${country.toUpperCase()}); ZZ/XX are not countries`);
   const view = params.get("view") || "full";
   if (!["full", "summary"].includes(view)) throw bad("view must be full or summary");
+  const access = params.get("access") || "all";
+  if (!["all", "api", "app", "both"].includes(access)) throw bad("access must be all, api, app or both (api/app include both)");
+  const use = params.get("use") || "all";
+  if (use !== "all" && !SERVICES.some(s => (s.use_cases || []).includes(use)))
+    throw bad(`unknown use case: ${use}`);
+  const sort = params.get("sort") || "relevance";
+  if (!["relevance", "name", "verified", "free"].includes(sort)) throw bad("sort must be relevance, name, verified or free");
   return { q: params.get("q") || "", category, card,
     free: boolParamStrict(params, "free"), country,
     limit: intParam(params, "limit", { min: 1 }),
     offset: intParam(params, "offset", { min: 0 }),
-    includeUnknown: boolParamStrict(params, "include_unknown") === true, view };
+    includeUnknown: boolParamStrict(params, "include_unknown") === true, view,
+    access, use, sort,
+    commercial: boolParamStrict(params, "commercial") === true,
+    notrain: boolParamStrict(params, "notrain") === true,
+    noads: boolParamStrict(params, "noads") === true,
+    nowatermark: boolParamStrict(params, "nowatermark") === true };
 }
 export const CHANGE_TYPES = [...new Set(CHANGES.map(c => c.type).filter(Boolean))].sort();
 function validateChangesParams(params) {
@@ -266,7 +287,7 @@ export function handleApi(pathname, params) {
   if (sm) { const s = getService(sm[1]);
     return s ? { status: 200, body: envelope({ service: s }) }
              : { status: 404, body: envelope({ error: "service not found", slug: sm[1] }) }; }
-  if (p === `/api/${API_VERSION}/categories`) return { status: 200, body: envelope({ results: categories() }) };
+  if (p === `/api/${API_VERSION}/categories`) return { status: 200, body: envelope({ results: categories(), use_cases: useCases() }) };
   if (p === `/api/${API_VERSION}/changes`) {
     try { return { status: 200, body: envelope(recentChanges(validateChangesParams(params))) }; }
     catch (e) { return { status: e.status || 400,
@@ -284,6 +305,8 @@ function openApi() {
   const get = (summary, parameters = [], extra = {}) => ({ get: { summary, parameters,
     responses: { 200: { description: "JSON envelope: api_version, license, payload. Search responses carry intents + hidden_unknown/hidden_unknown_total (services hidden only because a hard-intent value is unknown)." },
       400: err("Invalid parameter value (never silently coerced); Cache-Control: no-store"),
+      405: err("Method not allowed; Allow header lists valid methods; Cache-Control: no-store"),
+      429: err("Rate limit: 120 requests/minute per client; Cache-Control: no-store"),
       ...extra } } });
   const q = (name, description, schema = { type: "string" }) =>
     ({ name, in: "query", required: false, schema, description });
@@ -296,11 +319,12 @@ function openApi() {
   return { openapi: "3.1.0",
     info: { title: "FreeQuota agent API", version: API_VERSION,
       description: "Verified free tiers with verified_at + official source_url per record. MIT, attribution appreciated. Spanish synonyms/intents in q mirror the web search (sin tarjeta, tarjeta desconocida, uso comercial, fotos...); unknown intent values are hidden and counted in hidden_unknown unless include_unknown=true. MCP endpoint: /mcp (Streamable HTTP, no auth); invalid tool arguments return JSON-RPC -32602." },
-    servers: [{ url: SITE }],
+    servers: [{ url: "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev" }],
     paths: {
       [`/api/${API_VERSION}`]: get("API index + stats"),
       [`/api/${API_VERSION}/services`]: get("Search/filter services", [
-        q("q", "Free text, EN/ES synonyms + intents (sin tarjeta, uso comercial, prueba gratuita...)"),
+        q("q", "Free text (max 200 chars), EN/ES synonyms + intents (sin tarjeta, uso comercial, prueba gratuita...)",
+          { type: "string", maxLength: 200 }),
         q("category", "Category slug (see /categories); unknown category is a 400"),
         q("card", "Card requirement filter", { type: "string", enum: ["true", "false", "unknown"] }),
         q("free", "Has a recurring free tier", { type: "boolean" }),
@@ -310,6 +334,13 @@ function openApi() {
           { type: "boolean", default: false }),
         q("view", "summary = compact shortlist rows; full = complete records (default). Internal _* keys are never returned",
           { type: "string", enum: ["full", "summary"], default: "full" }),
+        q("access", "api/app include API+app (both); both is exact", { type: "string", enum: ["all", "api", "app", "both"] }),
+        q("use", "Use-case slug (see /categories use_cases); unknown is a 400"),
+        q("commercial", "Commercial use allowed on free (confirmed only)", { type: "boolean" }),
+        q("notrain", "Does not train on free data (confirmed only)", { type: "boolean" }),
+        q("noads", "No ads on free tier (confirmed only)", { type: "boolean" }),
+        q("nowatermark", "No watermark on free exports (confirmed only)", { type: "boolean" }),
+        q("sort", "Result order", { type: "string", enum: ["relevance", "name", "verified", "free"] }),
         limit, offset]),
       [`/api/${API_VERSION}/services/{slug}`]: get("One service by slug", [slug],
         { 404: err("Service not found; Cache-Control: no-store") }),
@@ -337,6 +368,11 @@ export const MCP_TOOLS = [
       has_free_tier: { type: "boolean" }, include_unknown: { type: "boolean", description: "let unknown intent values pass (counted in hidden_unknown otherwise)" },
       country: { type: "string", description: "ISO 3166-1 alpha-2, e.g. CU; excludes only known-excluded, unknown region included and disclosed. A non-ISO value is an invalid-params error, same as the REST 400" },
       view: { type: "string", enum: ["full", "summary"], description: "summary = compact shortlist rows" },
+      access: { type: "string", enum: ["all", "api", "app", "both"], description: "api/app include both" },
+      use_case: { type: "string", description: "Use-case slug" },
+      commercial: { type: "boolean" }, notrain: { type: "boolean" },
+      noads: { type: "boolean" }, nowatermark: { type: "boolean" },
+      sort: { type: "string", enum: ["relevance", "name", "verified", "free"] },
       limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Page size, default 20, 1-100; out-of-range is rejected (-32602), never clamped (REST clamps instead)" }, offset: { type: "integer", minimum: 0, maximum: 100000 } } } },
   { name: "obtener_servicio", description: "Get one service by slug with free-tier limits, card requirement, verified_at and official source_url.",
     inputSchema: { type: "object", required: ["slug"], properties: { slug: { type: "string" } } } },
@@ -378,6 +414,9 @@ function validateToolArgs(name, args) {
   }
   if (args.slug !== undefined && !/^[a-z0-9][a-z0-9-]*$/.test(args.slug))
     throw invalidParams("slug must be lowercase letters, digits and hyphens");
+  if (args.q && args.q.length > 200) throw invalidParams("q must be at most 200 characters");
+  if (args.use_case && !SERVICES.some(s => (s.use_cases || []).includes(args.use_case)))
+    throw invalidParams(`unknown use case: ${args.use_case}`);
   if (args.category && !SERVICES.some(s => s.category === args.category))
     throw invalidParams(`unknown category: ${args.category}`);
   if (args.country && !FQSearch.isIsoCountry(args.country))
@@ -409,7 +448,10 @@ export function callTool(name, args = {}) {
         : args.card_status === "required" ? true
         : args.card_status === "not_required" ? false
         : typeof args.card_required === "boolean" ? args.card_required : null,
-      free: typeof args.has_free_tier === "boolean" ? args.has_free_tier : null, limit: args.limit, offset: args.offset, includeUnknown: args.include_unknown === true });
+      free: typeof args.has_free_tier === "boolean" ? args.has_free_tier : null, limit: args.limit, offset: args.offset, includeUnknown: args.include_unknown === true,
+      access: args.access || "all", use: args.use_case || "all", sort: args.sort || "relevance",
+      commercial: args.commercial === true, notrain: args.notrain === true,
+      noads: args.noads === true, nowatermark: args.nowatermark === true });
       if (country) out.country_notice = `country=${country}: only services known to exclude it are hidden; unknown-region services are included, so inclusion is not confirmed availability`;
       if (warnings.length) out.warnings = warnings;
       return out; }
@@ -426,6 +468,14 @@ export function callTool(name, args = {}) {
 const SUPPORTED = ["2025-03-26", "2024-11-05"];
 // Stateless JSON-RPC MCP. Returns {status, body|null}.
 export function handleMcp(body) {
+  if (body && body.__parse_error)
+    return { status: 400, body: { jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } } };
+  if (Array.isArray(body)) {
+    if (!body.length)
+      return { status: 400, body: { jsonrpc: "2.0", id: null, error: { code: -32600, message: "invalid request: empty batch" } } };
+    const out = body.map(item => handleMcp(item)).filter(r => r.body !== null).map(r => r.body);
+    return out.length ? { status: 200, body: out } : { status: 202, body: null };
+  }
   if (!body || typeof body !== "object" || body.jsonrpc !== "2.0" || typeof body.method !== "string")
     return { status: 400, body: { jsonrpc: "2.0", id: body?.id ?? null, error: { code: -32600, message: "invalid request" } } };
   const { id, method, params = {} } = body;

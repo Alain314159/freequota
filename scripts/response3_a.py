@@ -9,7 +9,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 CARD={False:("no card required","sin tarjeta"),True:("card required","tarjeta requerida"),None:("card not stated","tarjeta no consta")}
 OVER={"stop":"stops","queue":"queues","degrade":"degrades","bill":"bills overage","unknown":"not stated"}
 def esc(x): return html.escape(str(x or ""))
-def card_state(v): return CARD.get(v,CARD[None])
+def card_state(v):
+ if isinstance(v,str): v={"false":False,"true":True}.get(v.lower(),None)
+ return CARD.get(v,CARD[None])
 def over_state(s):
  v=s.get("over_limit_behavior")
  return OVER.get(v,"not stated") if v else "not stated"
@@ -42,7 +44,7 @@ def core(rows,lang):
  for c in sorted(by): parts.append(f"<a href='#{esc(c)}'>{esc(c)} ({len(by[c])})</a> · ")
  parts.append("</nav>")
  for c in sorted(by):
-  parts.append(f"<h2 id='{esc(c)}'>{esc(c)}</h2><ul>")
+  parts.append(f"<h2 id='{esc(c)}'>{esc(c.replace('-',' '))}</h2><ul>")
   for s in sorted(by[c],key=lambda x:x["name"].lower()):
    card=card_state(s.get("card_required"))[1 if es else 0]
    parts.append(f"<li><a href='/services/{esc(s['id'])}/'><b>{esc(s['name'])}</b></a> — {esc(s.get('free_tier') or ('sin nivel gratuito' if es else 'no free tier'))} · {card} · {'al agotar' if es else 'over limit'}: {esc(over_state(s))} · {'verificado' if es else 'verified'} {esc(s.get('verified_at'))} · <a href='{esc(s.get('source_url'))}' rel='noopener'>{'fuente oficial' if es else 'official source'}</a></li>")

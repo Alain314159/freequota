@@ -187,7 +187,7 @@ check("index.html: skip link, sticky search outside header, live region, scopes"
 });
 check("styles.css: AA contrast vars, table scroll, sticky compare labels, targets", () => {
   const css = fs.readFileSync(path.join(root, "site", "styles.css"), "utf8");
-  assert.ok(css.includes("--g500:hsl(222,12%,44%)"), "small gray text reaches 4.5:1");
+  assert.ok(css.includes("--g500:hsl(222,14%,36%)"), "small gray text reaches 4.5:1");
   assert.ok(css.includes("--warn:hsl(32,90%,32%)") && css.includes("--good:hsl(152,60%,30%)"));
   assert.ok(css.includes("#tablewrap{overflow-x:auto"));
   assert.ok(css.includes('.compare-table th[scope="row"]') && css.includes("position:sticky"));
@@ -209,7 +209,7 @@ check("org: category map counts, decision filters, sort, active chips", () => {
   const byName = search("", {sort:"name"}).list.map(s=>s.name);
   assert.deepStrictEqual(byName, [...byName].sort((a,b)=>a.localeCompare(b)));
   Object.assign(app.state,{q:"",cat:"hosting",commercial:true,sort:"name",nocard:false,noexpire:false,notrain:false,noads:false,nowatermark:false,free:"all",access:"all",country:""});
-  assert.deepStrictEqual(app.activeFilters().map(f=>f[0]), ["cat","commercial","sort"]);
+  assert.deepStrictEqual(app.activeFilters().map(f=>f[0]), ["cat","commercial"]);
 });
 check("org: compact card details collapsed, lite dataset smaller", () => {
   const s = data.find(x=>x.notes && x.benchmark) || data[0];
@@ -541,7 +541,7 @@ check("cycle20 use filter + table/summary actions + ES controls wiring", () => {
   assert.ok(idx.includes('id="usefilter"'));
   const src = fs.readFileSync(path.join(root,"site","app.js"),"utf8");
   assert.ok(src.includes('set("use"') && src.includes("populateUseFilter"));
-  assert.ok(src.includes("translateControls") && src.includes("noRescue: true"));
+  assert.ok(src.includes("translateControls") && src.includes("ignoreCat: true"));
   const s = data[0];
   assert.ok(app.tableRowHtml(s).includes("data-compare"));
   assert.ok(app.summaryLineHtml(s).includes("data-compare"));

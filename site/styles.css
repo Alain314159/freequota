@@ -1,4 +1,4 @@
-:root{--g900:hsl(222,30%,12%);--g700:hsl(222,18%,32%);--g500:hsl(222,12%,44%);--g300:hsl(222,14%,80%);--g100:hsl(222,24%,94%);--bg:hsl(222,30%,98%);--card:#fff;--p500:hsl(258,72%,56%);--p700:hsl(258,72%,42%);--p100:hsl(258,80%,95%);--good:hsl(152,60%,30%);--goodbg:hsl(152,60%,93%);--warn:hsl(32,90%,32%);--warnbg:hsl(36,95%,92%);--bad:hsl(4,70%,46%);--badbg:hsl(4,80%,95%)}
+:root{--g900:hsl(222,30%,12%);--g700:hsl(222,18%,32%);--g500:hsl(222,14%,36%);--border:hsl(222,16%,62%);--g300:hsl(222,16%,62%);--g100:hsl(222,24%,94%);--bg:hsl(222,30%,98%);--card:#fff;--p500:hsl(258,72%,56%);--p700:hsl(258,72%,42%);--p100:hsl(258,80%,95%);--good:hsl(152,60%,30%);--goodbg:hsl(152,60%,93%);--warn:hsl(32,90%,32%);--warnbg:hsl(36,95%,92%);--bad:hsl(4,70%,46%);--badbg:hsl(4,80%,95%)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--g900:hsl(222,24%,92%);--g700:hsl(222,14%,78%);--g500:hsl(222,12%,66%);--g300:hsl(222,16%,34%);--g100:hsl(222,20%,18%);--bg:hsl(222,30%,8%);--card:hsl(222,26%,12%);--p500:hsl(258,85%,74%);--p700:hsl(258,85%,80%);--p100:hsl(258,40%,20%);--good:hsl(152,65%,72%);--goodbg:hsl(152,40%,16%);--warn:hsl(36,95%,72%);--warnbg:hsl(36,50%,16%);--bad:hsl(4,85%,76%);--badbg:hsl(4,45%,18%)}}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--g900);line-height:1.5}
 .wrap{max-width:1152px;margin:0 auto;padding:0 16px}
@@ -231,7 +231,7 @@ header{padding-bottom:8px}
 }
 
 .service-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.service-tabs a{padding:8px 14px;border:1px solid var(--g300);border-radius:999px;color:var(--g900);text-decoration:none;background:var(--card);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-.summary-list{display:block}.summary-line{padding:8px 0;border-bottom:1px solid var(--border,#ddd);white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.summary-list{display:block}.summary-line{padding:8px 0;border-bottom:1px solid var(--border);white-space:normal;overflow:visible;overflow-wrap:anywhere}
 
 /* Live-review fixes 2026-12-30: mobile comparator, truncation, scroll rows */
 .compare-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}

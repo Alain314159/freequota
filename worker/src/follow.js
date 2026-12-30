@@ -31,11 +31,18 @@ export function validateFollow(body, serviceIds) {
 // A change is alertable only when it is a verified published entry for
 // a known service, with date and official source. Flagged/unverified
 // entries never alert, even if one leaks into the dataset.
-export function isAlertableChange(c, serviceIds) {
-  return !!c && c.type !== "flagged" && serviceIds.has(c.service_id) &&
-    /^\d{4}-\d{2}-\d{2}$/.test(c.date || "") &&
-    typeof c.summary === "string" && c.summary.length > 0 &&
-    /^https:\/\//.test(c.source_url || "");
+export function isAlertableChange(c, serviceIds, now = Date.now()) {
+  if (!c || c.type === "flagged" || c.type === "correction" ||
+      !serviceIds.has(c.service_id) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(c.date || "") ||
+      typeof c.summary !== "string" || !c.summary.length ||
+      !/^https:\/\//.test(c.source_url || "")) return false;
+  const d = new Date(c.date + "T00:00:00Z");
+  // Real calendar date, not future-dated: corrections and future or
+  // invalid dates never alert as provider changes.
+  return !Number.isNaN(d.getTime()) &&
+    d.toISOString().slice(0, 10) === c.date &&
+    c.date <= new Date(now).toISOString().slice(0, 10);
 }
 export function changeKey(c) {
   return [c.service_id, c.date, c.summary].join("|");

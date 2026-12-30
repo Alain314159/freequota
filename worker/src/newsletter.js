@@ -25,7 +25,7 @@ const CORS = { "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret" };
 const json = (o, s = 200) => new Response(JSON.stringify(o),
-  { status: s, headers: { "Content-Type": "application/json", ...CORS } });
+  { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } });
 async function sha(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -89,12 +89,16 @@ export function previousIsoWeek(now) { return isoWeek(now - 7 * 86400e3); }
 // Flagged/unverified entries never appear, even if one leaks in.
 export function weeklyChanges(changes, week, categories = []) {
   const from = dayOf(week.start), to = dayOf(week.end);
+  const seen = new Set();
   return (changes || [])
     .filter(c => isAlertableChange(c, SERVICE_IDS) && c.date >= from && c.date <= to)
+    .filter(c => { const k = `${c.service_id}|${c.date}|${c.summary}`;
+      if (seen.has(k)) return false; seen.add(k); return true; })
     .filter(c => !categories.length ||
-      categories.includes(SERVICE_BY_ID.get(c.service_id)?.category))
+      categories.includes(c.category || SERVICE_BY_ID.get(c.service_id)?.category))
     .sort((a, b) => a.date.localeCompare(b.date) ||
-      String(a.service).localeCompare(String(b.service)));
+      String(a.service || a.service_id).localeCompare(String(b.service || b.service_id)) ||
+      String(a.summary).localeCompare(String(b.summary)));
 }
 
 export function issueEmail(week, changes, unsubscribeUrl, locale = "en") {
@@ -232,8 +236,8 @@ async function subscribe(req, env, now) {
       // Newest preferences win even while the email is throttled:
       // silently keeping the older pending prefs lost the change.
       await env.DB.prepare(`UPDATE newsletter_subscribers SET
-        pending_categories=?, pending_locale=? WHERE id=?`)
-        .bind(JSON.stringify(v.categories), v.locale, existing.id).run();
+        pending_categories=?, pending_locale=?, confirm_expires_at=? WHERE id=?`)
+        .bind(JSON.stringify(v.categories), v.locale, now + 7 * 86400e3, existing.id).run();
       return json({ ok: true, status: "active", throttled: true,
         note: "A preference-confirmation email was already queued recently; your newest preferences are saved and apply when you click that link." });
     }
@@ -257,20 +261,21 @@ async function subscribe(req, env, now) {
   }
   if (existing && existing.last_confirm_sent_at &&
       now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS) {
-    await env.DB.prepare(`UPDATE newsletter_subscribers SET categories=?,
-      locale=?, consent_at=? WHERE id=?`)
-      .bind(JSON.stringify(v.categories), v.locale, now, existing.id).run();
+    await env.DB.prepare(`UPDATE newsletter_subscribers SET pending_categories=?,
+      pending_locale=?, consent_at=?, confirm_expires_at=? WHERE id=?`)
+      .bind(JSON.stringify(v.categories), v.locale, now, now + 7 * 86400e3, existing.id).run();
     return json({ ok: true, status: "pending_confirmation", throttled: true,
       note: "A confirmation email was already queued recently; your newest preferences are saved. Check the inbox (and spam) before retrying." });
   }
   const token = newToken();
   let id;
   if (existing) {
-    await env.DB.prepare(`UPDATE newsletter_subscribers SET token_hash=?, categories=?,
-      locale=?, consent_at=?, last_confirm_sent_at=?, confirm_token_hash=?,
-      confirm_expires_at=?, pending_categories=NULL, pending_locale=NULL WHERE id=?`)
-      .bind(await sha(token), JSON.stringify(v.categories), v.locale, now, now,
-        await sha(token), now + 7 * 86400e3, existing.id).run();
+    await env.DB.prepare(`UPDATE newsletter_subscribers SET token_hash=?,
+      consent_at=?, last_confirm_sent_at=?, confirm_token_hash=?,
+      confirm_expires_at=?, pending_categories=?, pending_locale=? WHERE id=?`)
+      .bind(await sha(token), now, now,
+        await sha(token), now + 7 * 86400e3,
+        JSON.stringify(v.categories), v.locale, existing.id).run();
     id = existing.id;
   } else {
     const ins = await env.DB.prepare(`INSERT INTO newsletter_subscribers
@@ -311,8 +316,8 @@ async function confirm(req, env, now) {
   let row = null;
   if (/^[0-9a-f]{64}$/.test(token || ""))
     row = await env.DB.prepare(
-      "SELECT * FROM newsletter_subscribers WHERE confirm_token_hash=? OR token_hash=?")
-      .bind(await sha(token), await sha(token)).first();
+      "SELECT * FROM newsletter_subscribers WHERE confirm_token_hash=?")
+      .bind(await sha(token)).first();
   if (!row) return page("Link not valid",
     "This confirmation link is unknown, expired, or was already used to unsubscribe.");
   const expires = row.confirm_expires_at ??
@@ -406,6 +411,12 @@ export async function queueWeeklyIssue(env, { now = Date.now(), changes = CHANGE
       .bind(week.end).all()).results;
     let queued = 0;
     for (const s of subs) {
+      // Catch-up never sends 4 issues at once: at most one issue
+      // queued per subscriber in any 7-day window.
+      const recentIssue = await env.DB.prepare(
+        "SELECT id FROM newsletter_outbox WHERE subscriber_id=? AND kind='issue' AND created_at>? LIMIT 1")
+        .bind(s.id, now - 7 * 86400e3).first();
+      if (recentIssue) continue;
       const cats = JSON.parse(s.categories || "[]");
       const mine = weeklyChanges(changes, week, cats);
       if (!mine.length) continue;
@@ -441,7 +452,7 @@ async function outbox(req, env) {
   let marked = 0;
   for (const id of (body.sent_ids || []).filter(Number.isInteger)) {
     const upd = await env.DB.prepare(
-      "UPDATE newsletter_outbox SET status='sent', sent_at=? WHERE id=? AND status='queued'")
+      "UPDATE newsletter_outbox SET status='sent', sent_at=?, payload='{}' WHERE id=? AND status='queued'")
       .bind(Date.now(), id).run();
     marked += upd.meta.changes;
   }

@@ -171,6 +171,14 @@
             : i < data.slots_used ? (ES ? "Reservado" : "Reserved")
             : (ES ? "Abierto" : "Open")) + "</td></tr>";
       }
+      var cats = data.category_sponsors || {};
+      Object.keys(cats).sort().forEach(function (cat) {
+        rows += "<tr><td>" + (ES ? "Categoría: " : "Category: ") + esc(cat) +
+          "</td><td>" + (ES ? "En vivo: " : "Live: ") + esc(cats[cat].name) + "</td></tr>";
+      });
+      if (!Object.keys(cats).length)
+        rows += "<tr><td>" + (ES ? "Categorías" : "Categories") + "</td><td>" +
+          (ES ? "Sin patrocinador de categoría en vivo" : "No live category sponsor") + "</td></tr>";
       box.innerHTML = "<table><thead><tr><th>" + (ES ? "Inventario" : "Inventory") +
         "</th><th>" + (ES ? "Estado (en vivo)" : "Status (live)") +
         "</th></tr></thead><tbody>" + rows + "</tbody></table>";

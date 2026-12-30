@@ -1,7 +1,9 @@
 {
  "errors": [],
- "warnings": [],
- "warning_count": 0,
+ "warnings": [
+  "hreflang en without counterpart: es/apoyar/index.html -> /#support"
+ ],
+ "warning_count": 1,
  "services": 628,
  "changes": 149,
  "levels": {
