@@ -17,12 +17,15 @@ export function publicService(s) {
   return { ...s, page_url: `${SITE}/services/${s.id}/` };
 }
 
-export function searchServices({ q = "", category = "", card = null, free = null, limit = 20, offset = 0 } = {}) {
+export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0 } = {}) {
+  country = String(country || "").toUpperCase();
   const terms = norm(q).split(/\s+/).filter(Boolean);
   let rows = SERVICES.filter(s =>
     (!category || s.category === category) &&
     (card === null || s.card_required === card) &&
-    (free === null || s.has_free_tier === free));
+    (free === null || s.has_free_tier === free) &&
+    // Country = not known excluded; unknown region stays, never claimed available.
+    (!country || !(s.excluded_countries || []).includes(country)));
   if (terms.length) {
     rows = rows.map(s => {
       const name = norm(s.name), hay = norm([s.name, s.id, s.category, s.tagline, s.free_tier, (s.use_cases || []).join(" "), s.specialty].join(" "));
@@ -91,7 +94,7 @@ export function handleApi(pathname, params) {
     stats: datasetStats() }) };
   if (p === `/api/${API_VERSION}/services`) return { status: 200, body: envelope(searchServices({
     q: params.get("q") || "", category: params.get("category") || "",
-    card: boolParam(params.get("card")), free: boolParam(params.get("free")),
+    card: boolParam(params.get("card")), free: boolParam(params.get("free")), country: params.get("country") || "",
     limit: params.get("limit"), offset: params.get("offset") })) };
   const hm=p.match(new RegExp(`^/api/${API_VERSION}/services/([a-z0-9][a-z0-9-]*)/history$`));
   if(hm){const h=serviceHistory(hm[1]);return h?{status:200,body:envelope(h)}:{status:404,body:envelope({error:"service not found",slug:hm[1]})};}
@@ -115,7 +118,7 @@ function openApi() {
   return { openapi: "3.1.0", info: { title: "FreeQuota agent API", version: API_VERSION,
       description: "Verified free tiers with verified_at + official source_url per record. MIT, attribution appreciated. MCP endpoint: /mcp (Streamable HTTP, no auth)." },
     paths: {
-      [`/api/${API_VERSION}/services`]: get("Search/filter services", [q("q", "free text"), q("category", "category slug"), q("card", "true|false"), q("free", "true|false"), q("limit", "1-100"), q("offset", ">=0")]),
+      [`/api/${API_VERSION}/services`]: get("Search/filter services", [q("q", "free text"), q("category", "category slug"), q("card", "true|false"), q("free", "true|false"), q("country", "ISO code; excludes only known-excluded, unknown region included"), q("limit", "1-100"), q("offset", ">=0")]),
       [`/api/${API_VERSION}/services/{slug}`]: get("One service by slug"),
       [`/api/${API_VERSION}/categories`]: get("Categories with counts"),
       [`/api/${API_VERSION}/services/{slug}/history`]: get("Verified history with evidence/archive/conflict"),

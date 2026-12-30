@@ -68,15 +68,17 @@ OPTIONAL_STRING_FIELDS = (
 )
 OPTIONAL_BOOL_FIELDS = (
     "trains_on_data_free", "ads_free_tier", "commercial_use_free",
-    "watermark_free",
+    "watermark_free", "is_free_model_benchmarked",
 )
+REGION_SCOPES = {"unknown", "terms-restricted", "supported-list", "excluded-list"}
 # check_url: optional secondary official page the bot hashes only when
 # source_url cannot be fetched (see scripts/check.py docstring). Same
 # anti-SSRF rules as every other URL the bot may fetch.
 OPTIONAL_URL_FIELDS = ("benchmark_source_url", "regions_source_url", "check_url")
 KNOWN_FIELDS = set(
     REQUIRED_FIELDS + OPTIONAL_STRING_FIELDS + OPTIONAL_BOOL_FIELDS
-    + OPTIONAL_URL_FIELDS + ("quality_tier",)
+    + OPTIONAL_URL_FIELDS + ("quality_tier", "region_scope",
+                             "excluded_countries", "supported_country_count")
 )
 
 ACCESS_TYPES = {"api", "app", "both"}
@@ -377,6 +379,21 @@ def validate(services: object) -> tuple[list[str], list[str]]:
         if bool(s.get("quality_tier")) != bool(s.get("benchmark")):
             warnings.append(f"{label}: quality_tier/benchmark present without "
                             "the other; ratings should cite a benchmark")
+        if "is_free_model_benchmarked" in s and s["is_free_model_benchmarked"] is not None \
+                and not isinstance(s["is_free_model_benchmarked"], bool):
+            err("is_free_model_benchmarked", "must be true, false or null (unknown)")
+        if s.get("is_free_model_benchmarked") is not None and not s.get("benchmark"):
+            err("is_free_model_benchmarked", "set without benchmark text to classify")
+        if "region_scope" in s and s.get("region_scope") not in REGION_SCOPES:
+            err("region_scope", f"must be one of {sorted(REGION_SCOPES)}")
+        ec = s.get("excluded_countries", [])
+        if not isinstance(ec, list) or any(not isinstance(c, str) or not re.fullmatch(r"[A-Z]{2}(?:-[A-Z0-9]{2})?", c) for c in ec):
+            err("excluded_countries", "must be a list of ISO country codes")
+        elif ec and not s.get("regions"):
+            err("excluded_countries", "set without sourced regions text")
+        scc = s.get("supported_country_count")
+        if scc is not None and (not isinstance(scc, int) or isinstance(scc, bool) or scc <= 0):
+            err("supported_country_count", "must be a positive integer or null")
         if s.get("benchmark") and not re.search(r"\b20\d\d\b", s["benchmark"]):
             warnings.append(f"{label}: benchmark: no year in the text; "
                             "benchmarks go stale silently without a date")

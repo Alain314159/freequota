@@ -223,7 +223,8 @@ def main() -> None:
     keep = ("id","name","category","tagline","free_tier","card_required","expires",
             "url","source_url","verified_at","has_free_tier","access_type","paid_from",
             "use_cases","specialty","free_models","context_window","trains_on_data_free",
-            "ads_free_tier","commercial_use_free","watermark_free","quality_tier")
+            "ads_free_tier","commercial_use_free","watermark_free","quality_tier",
+            "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count")
     lite = [{k: s[k] for k in keep if k in s and s[k] not in (None, "", [])} for s in services]
     (site_data / "services-lite.json").write_text(
         _json.dumps(lite, separators=(",", ":"), ensure_ascii=False))

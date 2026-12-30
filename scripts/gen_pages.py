@@ -930,30 +930,51 @@ for s in services:
             "for options with a real free tier.</p>"
         )
 
-    rows = [
+    _bench_flag = s.get("is_free_model_benchmarked")
+    _bench_label = ("Yes — benchmarked model is the free one" if _bench_flag is True
+        else "No — benchmark is paid/flagship, not the free tier" if _bench_flag is False
+        else "Unknown — benchmark text does not say whether the model is free")
+    _region_struct = (
+        f"Scope: {s.get('region_scope') or 'unknown'}"
+        + (f"; explicitly excluded: {', '.join(s['excluded_countries'])}" if s.get("excluded_countries") else "")
+        + (f"; supported list states {s['supported_country_count']} countries" if s.get("supported_country_count") else "")
+        + ("; unknown never means available everywhere" if s.get("region_scope") == "unknown" else ""))
+    quota_rows = [
         ("Expires", s.get("expires") or "Unknown (not stated on the official page)"),
         ("Free models", s.get("free_models")),
         ("Paid unlocks", s.get("paid_models")),
         ("Paid from", s.get("paid_from") or "Unknown (not stated on the official page)"),
-        ("Benchmark", s.get("benchmark")),
-        ("Quality tier", s.get("quality_tier")),
-        ("Best for", s.get("best_for")),
-        ("Regions", s.get("regions")),
         ("Context window", s.get("context_window")),
         ("Access", access_label(s)),
         ("Category", category_label(s.get("category"))),
         ("Use cases", ", ".join(s.get("use_cases") or [])),
         ("Specialty", s.get("specialty")),
+    ]
+    quality_rows = [
+        ("Benchmark (separate from quota)", s.get("benchmark") or "No benchmark recorded"),
+        ("Is the free model benchmarked?", _bench_label if s.get("benchmark") else "Unknown — no benchmark recorded"),
+        ("Quality tier", s.get("quality_tier")),
+        ("Best for", s.get("best_for")),
+    ]
+    tradeoff_rows = [
+        ("Regions", s.get("regions") or "Unknown — no sourced region statement recorded"),
+        ("Structured region", _region_struct),
         ("Trains on free-tier data", decision_value(s, "trains_on_data_free")),
         ("Ads on free tier", decision_value(s, "ads_free_tier")),
-        # Both notes fields are shown: decision_notes used to be hidden
-        # whenever notes existed (151 entries).
         ("Notes", s.get("notes")),
         ("Decision notes", s.get("decision_notes")),
     ]
-    table = "<table>" + "".join(
-        f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in rows if v
-    ) + "</table>"
+    def _rows_table(rows):
+        return "<table>" + "".join(
+            f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in rows if v) + "</table>"
+    table = (
+        '<nav class="service-tabs" aria-label="Service sections">'
+        '<a href="#quotas">Quotas</a> <a href="#quality">Quality</a> '
+        '<a href="#trade-offs">Trade-offs</a></nav>'
+        '<section id="quotas"><h2>Quotas</h2>' + _rows_table(quota_rows) + '</section>'
+        '<section id="quality"><h2>Quality</h2><p>Benchmarks measure model quality, '
+        'not the free quota above.</p>' + _rows_table(quality_rows) + '</section>'
+        '<section id="trade-offs"><h2>Trade-offs</h2>' + _rows_table(tradeoff_rows) + '</section>')
 
     source_bits = []
     if safe_https_url(s.get("source_url")):
@@ -1126,7 +1147,7 @@ for s in services:
     body = (
         breadcrumb(s)
         + f"<h1>{esc(h1)}</h1><p class='sub'>{esc(s.get('tagline'))}</p>"
-        + banner + trust + actions + "<h2>Details</h2>" + table
+        + banner + trust + actions + table
         + f"<p>{' · '.join(source_bits)}</p>"
         + history_html + alt_html + report_section(s) + follow_section
         + claim_section
