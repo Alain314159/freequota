@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Response3 A: static no-JS core, ES layer, card/over-limit states,
+public dataset vs private engine, discrepancies/contradictions.
+Generates only its own pages; never guesses unknown fields."""
+import html, json, collections, datetime, pathlib
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+CARD={False:("no card required","sin tarjeta"),True:("card required","tarjeta requerida"),None:("card not stated","tarjeta no consta")}
+OVER={"stop":"stops","queue":"queues","degrade":"degrades","bill":"bills overage","unknown":"not stated"}
+def esc(x): return html.escape(str(x or ""))
+def card_state(v): return CARD.get(v,CARD[None])
+def over_state(s):
+ v=s.get("over_limit_behavior")
+ return OVER.get(v,"not stated") if v else "not stated"
+def contradictions(rows,today=None):
+ today=today or datetime.date.today(); out=[]
+ for s in rows:
+  if s.get("benchmark") and not s.get("benchmark_source_url"): out.append((s["id"],"benchmark without source"))
+  exp=s.get("expires")
+  if exp and exp not in ("never","unknown"):
+   try:
+    if datetime.date.fromisoformat(exp)<today and s.get("has_free_tier"): out.append((s["id"],f"expired {exp} but has_free_tier"))
+   except ValueError: pass  # expires is often descriptive text (daily reset...), not a date
+  if s.get("has_free_tier") and not s.get("free_tier"): out.append((s["id"],"free tier claimed, quota empty"))
+  if not s.get("source_url"): out.append((s["id"],"missing official source"))
+ return out
+def page(title,lang,body):
+ return f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{esc(title)} · FreeQuota</title><link rel='stylesheet' href='/styles.css'></head><body><main>{body}</main><footer><a href='/'>FreeQuota</a> · <a href='/core/'>Core (no JS)</a> · <a href='/es/core/'>Núcleo ES</a> · <a href='/discrepancies/'>Discrepancies</a> · <a href='/data-boundary/'>Data boundary</a></footer></body></html>"
+def core(rows,lang):
+ es=lang=="es"; by=collections.defaultdict(list)
+ for s in rows: by[s.get("category") or "other"].append(s)
+ parts=[f"<h1>{'Núcleo estático sin JavaScript' if es else 'Static core — no JavaScript needed'}</h1>",
+ f"<p>{len(rows)} {'servicios; tarjeta en 3 estados (sin tarjeta / requerida / no consta) y comportamiento al agotar cuota solo si consta; desconocido nunca se adivina.' if es else 'services; card in 3 states (no card / required / not stated) and over-limit behavior only when stated; unknown is never guessed.'}</p><nav>"]
+ for c in sorted(by): parts.append(f"<a href='#{esc(c)}'>{esc(c)} ({len(by[c])})</a> · ")
+ parts.append("</nav>")
+ for c in sorted(by):
+  parts.append(f"<h2 id='{esc(c)}'>{esc(c)}</h2><ul>")
+  for s in sorted(by[c],key=lambda x:x["name"].lower()):
+   card=card_state(s.get("card_required"))[1 if es else 0]
+   parts.append(f"<li><a href='/services/{esc(s['id'])}/'><b>{esc(s['name'])}</b></a> — {esc(s.get('free_tier') or ('sin nivel gratuito' if es else 'no free tier'))} · {card} · {'al agotar' if es else 'over limit'}: {esc(over_state(s))} · {'verificado' if es else 'verified'} {esc(s.get('verified_at'))} · <a href='{esc(s.get('source_url'))}' rel='noopener'>{'fuente oficial' if es else 'official source'}</a></li>")
+  parts.append("</ul>")
+ return page("Núcleo" if es else "Core",lang,"".join(parts))
+def discrepancies(rows,conflicts,lang="en"):
+ es=lang=="es"; contra=contradictions(rows)
+ counts=collections.Counter(str(s.get("card_required")) for s in rows)
+ body=f"<h1>{'Discrepancias y contradicciones' if es else 'Discrepancies & contradictions'}</h1><p>{'Conflictos publicados' if es else 'Published conflicts'}: {len(conflicts)}. {'Contradicciones internas detectadas' if es else 'Internal contradictions detected'}: {len(contra)}. Card: no={counts['False']}, yes={counts['True']}, not stated={counts['None']}.</p>"
+ body+="<ul>"+"".join(f"<li><a href='/services/{esc(i)}/'>{esc(i)}</a>: {esc(r)}</li>" for i,r in contra[:200])+"</ul>"
+ if conflicts: body+="<pre>"+esc(json.dumps(conflicts,indent=1)[:8000])+"</pre>"
+ body+=f"<p>{'Nada se corrige en silencio: cada discrepancia queda publicada hasta resolverla con fuente oficial.' if es else 'Nothing is silently fixed: each discrepancy stays published until resolved with an official source.'}</p>"
+ return page("Discrepancias" if es else "Discrepancies",lang,body)
+def boundary(lang="en"):
+ es=lang=="es"
+ body=("<h1>Límite de datos: público vs motor privado</h1><h2>Público (MIT)</h2><p>Dataset de servicios, cuotas, tarjeta en 3 estados, al-agotar si consta, fecha y fuente oficial, historial de cambios aceptados, API/MCP de lectura.</p><h2>Privado (nunca publicado)</h2><p>Colas internas de revisión, señales sin verificar, secretos, analítica cruda, correos de suscriptores/dueños. El motor privado propone; solo lo verificado y aceptado entra al dataset público.</p>" if es else
+ "<h1>Data boundary: public dataset vs private engine</h1><h2>Public (MIT)</h2><p>Service dataset, quotas, 3-state card, over-limit when stated, verification date and official source, accepted-change history, read-only API/MCP.</p><h2>Private (never published)</h2><p>Internal review queues, unverified signals, secrets, raw analytics, subscriber/owner emails. The private engine proposes; only verified, accepted facts enter the public dataset.</p>")
+ return page("Data boundary",lang,body)
+def main():
+ rows=json.loads((ROOT/"data/services.json").read_text())
+ conflicts=json.loads((ROOT/"data/conflicts.json").read_text()) if (ROOT/"data/conflicts.json").exists() else []
+ for path,content in [("site/core/index.html",core(rows,"en")),("site/es/core/index.html",core(rows,"es")),
+  ("site/discrepancies/index.html",discrepancies(rows,conflicts,"en")),("site/es/discrepancias/index.html",discrepancies(rows,conflicts,"es")),
+  ("site/data-boundary/index.html",boundary("en")),("site/es/limite-datos/index.html",boundary("es"))]:
+  p=ROOT/path; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(content)
+ (ROOT/"data/CARD-OVERLIMIT-STATES.md").write_text("# Card & over-limit states\n\nCard: `false`=no card required, `true`=card required, `null`=not stated on official source (never guessed/inferred as fact; any inference must be labelled inferred).\n\nOver-limit (`over_limit_behavior`): `stop|queue|degrade|bill|unknown`; absent/null = not stated. Populate only from official source with date.\n")
+ print(f"core {len(rows)} contradictions {len(contradictions(rows))} conflicts {len(conflicts)}")
+if __name__=="__main__": main()
