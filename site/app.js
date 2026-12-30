@@ -218,6 +218,12 @@ const COMPARE_ROWS = [
   ["Service status", (s) => statusLabel(s) || "open (no closure recorded)"],
   ["Category", (s) => categoryLabel(s.category)],
   ["Use cases", (s) => (s.use_cases || []).map(useCaseLabel).join(", ") || "—"],
+  ["Offer type", (s) => ({ recurring_free: "recurring free tier",
+      finite_free: "finite free quota (does not renew)",
+      trial_credit: "trial/credit only", one_time_package: "one-time package only",
+      paid_only: "paid only, no free tier",
+      unknown: s.has_free_tier === false ? "no free tier (offer kind unknown)" : "unknown" }
+      [s.offer_type] || s.offer_type || "unknown")],
   ["Free tier", freeTierText],
   ["Free models", (s) => s.free_models || "—"],
   ["Paid models", (s) => s.paid_models || "—"],
@@ -316,6 +322,8 @@ function badges(s) {
   const trial = trialLabel(s);
   b.push(s.has_free_tier === false
     ? `<span class="badge warn">${trial === "only" ? t("Trial/credit only · no recurring free tier", "Solo prueba/crédito · sin nivel gratuito recurrente") : t("No recurring free tier", "Sin nivel gratuito recurrente")}</span>`
+    : s.offer_type === "finite_free"
+    ? `<span class="badge warn">${t("Finite free quota · does not renew", "Cuota gratuita finita · no se renueva")}</span>`
     : `<span class="badge good">${t("Free tier", "Nivel gratuito")}</span>`);
   if (s.has_free_tier !== false && trial)
     b.push(`<span class="badge warn">${trial === "only" ? "Trial/credit only" : "Includes trial/credit"}</span>`);
@@ -442,6 +450,8 @@ function tableRowHtml(s) {
           const val = v === true ? t("yes", "sí") : v === false ? "no" : t("unknown", "no consta");
           return `${esc(t(label, {commercial_use_free:"Uso comercial",trains_on_data_free:"Entrena con datos",ads_free_tier:"Anuncios",watermark_free:"Marca de agua"}[key] || label))}: ${val}`;
         }).join("<br>")}</td>
+        <td>${esc((s.use_cases || []).map(useCaseLabel).join(", ") || "—")}</td>
+        <td>${esc(s.verified_at || t("unknown", "no consta"))}</td>
         <td>${esc(s.free_models || "—")}</td>
         <td>${esc(s.benchmark || "—")}${benchSource ? ` (<a href="${esc(benchSource)}" rel="noopener" target="_blank">${t("source", "fuente")}</a>)` : ""}</td>
         <td>${cardActionsHtml(s)}</td>
@@ -570,7 +580,14 @@ function readUrlState() {
   state.lang = params.get("lang") === "es" ? "es" : "en";
   state.includeUnknown = params.get("include_unknown") === "1";
   for (const k of ["commercial","notrain","noads","nowatermark"]) state[k] = params.get(k) === "1";
+  if (state.loaded && state.cat !== "all" &&
+      !state.services.some((s) => s.category === state.cat)) state.cat = "all";
+  if (state.loaded && state.use !== "all" &&
+      !state.services.some((s) => (s.use_cases || []).includes(state.use))) state.use = "all";
+  const compareRaw = (params.get("compare") || "").split(",").filter(Boolean);
   const compare = parseIdList(params.get("compare"), MAX_COMPARE);
+  state.compareTruncated = Math.max(0,
+    new Set(compareRaw.map(x => x.trim().toLowerCase())).size - compare.length);
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
   state.compareFromUrl = compare.length > 0;
   state.compareOpen = state.compare.length >= 2;
@@ -598,12 +615,12 @@ function countryOptions() {
 }
 function populateCountryFilter() {
   const sel = $("#countryfilter");
-  if (!sel || sel.dataset.populated) return;
-  const current = sel.value;
+  if (!sel || sel.dataset.populated === state.lang) return;
+  const current = state.country || sel.value;
   sel.innerHTML = `<option value="">${t("Country: any", "País: cualquiera")}</option>` +
     countryOptions().map(([c, name]) =>
       `<option value="${c}">${esc(name)} (${c}) — ${t("not known excluded", "no consta excluido")}</option>`).join("");
-  sel.dataset.populated = "1";
+  sel.dataset.populated = state.lang;
   sel.value = current;
 }
 function populateUseFilter() {
@@ -669,6 +686,7 @@ function translateControls() {
     const labels = [["Service","Servicio"],["Topic","Tema"],["Free tier","Nivel gratuito"],
       ["Access","Acceso"],["Card?","¿Tarjeta?"],["Expires","Vence"],
       ["Paid from","De pago desde"],["Decision fields","Campos de decisión"],
+      ["Use cases","Casos de uso"],["Verified","Verificado"],
       ["Free models","Modelos gratuitos"],["Benchmark","Benchmark"],
       ["Save / compare","Guardar / comparar"]];
     if (labels[i]) th.textContent = t(labels[i][0], labels[i][1]);
@@ -754,7 +772,7 @@ function newStackChanges() {
 function renderStackButton() {
   const btn = $("#stacktoggle");
   if (!btn) return;
-  const badgeCount = state.stack.length ? newStackChanges().length : state.newChanges.length;
+  const badgeCount = state.stack.length ? newStackChanges().length : 0;
   btn.innerHTML = `★ Mi Stack (${state.stack.length})` +
     (badgeCount ? ` <span class="stack-badge" title="Unseen changes since you last checked Mi Stack">${badgeCount} new</span>` : "");
   const ownOpen = state.stackOnly && !state.sharedStack;
@@ -793,7 +811,7 @@ function renderTray() {
       <button type="button" class="icon-btn" data-compare-remove="${esc(id)}"
         aria-label="Remove ${esc(s ? s.name : id)} from comparison">×</button></span>`;
   }).join("");
-  tray.innerHTML = `<span class="tray-label">Compare ${state.compare.length}/${MAX_COMPARE}</span>
+  tray.innerHTML = `<span class="tray-label">Compare ${state.compare.length}/${MAX_COMPARE}${state.compareTruncated ? " (" + state.compareTruncated + " more in the link were not loaded)" : ""}</span>
     <button type="button" class="icon-btn tray-toggle" data-tray-toggle="1"
       aria-expanded="${!state.trayCollapsed}"
       aria-label="${state.trayCollapsed ? "Expand" : "Collapse"} comparison tray"
@@ -906,10 +924,10 @@ function categoryCounts() {
     state.services.length]);
   if (catCountsCache.key === key) return catCountsCache.cats;
   const m = new Map();
-  // No rescue in chip counts: selecting a category disables rescue,
-  // so the count must be exactly what the click will list (AND count),
-  // never a rescued closest-match count that vanishes on click.
-  for (const s of searchServices({ ignoreCat: true, noRescue: true }).list)
+  // Rescue counts too: selecting a category keeps the rescued
+  // closest matches, so the pill count is exactly what the click
+  // lists (an AND-only count made the whole map vanish on rescue).
+  for (const s of searchServices({ ignoreCat: true }).list)
     m.set(s.category, (m.get(s.category) || 0) + 1);
   // Stable pill order: count desc, then label collation, then category id.
   const cats = [...m.entries()].sort((a, b) => b[1] - a[1] ||
@@ -982,15 +1000,36 @@ function activeFilters() {
     if (parsed.union) intent(t("any of: ", "cualquiera de: ") + parsed.union.join(" / "));
     for (const c of parsed.countries || [])
       intent(t("Not known excluded: ", "No consta excluido: ") + c);
+    for (const c of parsed.excludedCountries || [])
+      intent(t("Known excluded: ", "Excluido confirmado: ") + c);
+    if (parsed.freeOnly) intent(t("Free tier (from search)", "Nivel gratuito (de la búsqueda)"));
+    if (parsed.noFreeOnly) intent(t("No free tier (from search)", "Sin nivel gratuito (de la búsqueda)"));
+    if (parsed.noExpire) intent(t("Never expires (from search)", "Nunca vence (de la búsqueda)"));
+    if (parsed.hasExpire) intent(t("Has expiry (from search)", "Con vencimiento (de la búsqueda)"));
+    if (parsed.excludeClosed) intent(t("Open only (from search)", "Solo abiertos (de la búsqueda)"));
+    if (parsed.access) intent(t("Access: ", "Acceso: ") + parsed.access + t(" (incl. API + app)", " (incl. API + app)"));
+    if (parsed.neutral) intent(t("No preference stated (from search)", "Sin preferencia (de la búsqueda)"));
     if (parsed.noCard) intent(t("No card (from search)", "Sin tarjeta (de la búsqueda)"));
     if (parsed.trialOnly) intent(t("Trial/credit only (from search)", "Solo prueba/crédito (de la búsqueda)"));
     if (parsed.noTrial) intent(t("No trial (from search)", "Sin prueba (de la búsqueda)"));
     if (parsed.creditOnly) intent(t("Credit offers (from search)", "Ofertas con créditos (de la búsqueda)"));
     if (parsed.freeApi) intent(t("Free API (from search)", "API gratuita (de la búsqueda)"));
     if (parsed.accessExact) intent(t("Access exactly: ", "Acceso exacto: ") + parsed.accessExact);
-    if (parsed.taxonomy) intent(t("Category/use: ", "Categoría/uso: ") + parsed.taxonomy);
-    for (const [k, v] of Object.entries(parsed.require || {}))
-      intent(`${INTENT_LABELS[k] || k}: ${v === null ? t("unknown", "no consta") : v}`);
+    if (parsed.taxonomy) intent(t("Category/use: ", "Categoría/uso: ") +
+      (parsed.taxonomyKind === "use" ? useCaseLabel(parsed.taxonomy)
+        : categoryLabel(parsed.taxonomy)));
+    const REQUIRE_LABELS = {
+      card_required: [t("Card required", "Tarjeta requerida"), t("No card required", "Sin tarjeta")],
+      watermark_free: [t("Watermark on free tier", "Marca de agua en el nivel gratuito"), t("No watermark", "Sin marca de agua")],
+      ads_free_tier: [t("Ads on free tier", "Anuncios en el nivel gratuito"), t("No ads", "Sin anuncios")],
+      trains_on_data_free: [t("Trains on free-tier data", "Entrena con datos del nivel gratuito"), t("Does not train on free-tier data", "No entrena con datos del nivel gratuito")],
+      commercial_use_free: [t("Commercial use allowed", "Uso comercial permitido"), t("No commercial use", "Sin uso comercial")],
+    };
+    for (const [k, v] of Object.entries(parsed.require || {})) {
+      const pair = REQUIRE_LABELS[k];
+      intent(pair ? (v === null ? `${pair[0]}: ${t("unknown", "no consta")}` : pair[v ? 0 : 1])
+        : `${INTENT_LABELS[k] || k}: ${v === null ? t("unknown", "no consta") : v}`);
+    }
   }
   if (state.cat !== "all") out.push(["cat", categoryLabel(state.cat)]);
   if (state.use !== "all") out.push(["use", t("Use case: ", "Caso de uso: ") + useCaseLabel(state.use)]);

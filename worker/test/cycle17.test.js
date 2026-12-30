@@ -6,17 +6,17 @@ import { FQSearch } from "../src/search-core.js";
 
 const api = (p, qs = "") => handleApi(p, new URLSearchParams(qs));
 
-test("cycle17: cache21 everywhere", async () => {
-  assert.equal(CACHE_VERSION, "22"); // cycle22
-  assert.equal(api("/api/v1/stats").body.stats.cache.version, 22);
+test("cycle17: cache23 everywhere", async () => {
+  assert.equal(CACHE_VERSION, "23"); // cycle23
+  assert.equal(api("/api/v1/stats").body.stats.cache.version, 23);
   const store = new Map();
   const cache = { match: async (k) => store.get(k.url),
                   put: async (k, v) => store.set(k.url, v) };
   const req = new Request("https://x.test/api/v1/stats");
   const miss = await withCache(req, new URL(req.url),
     async () => new Response("{}", { status: 200 }), cache);
-  assert.equal(miss.headers.get("X-FreeQuota-Cache-Version"), "22");
-  assert.ok([...store.keys()].some((u) => u.includes("__fqv=22")));
+  assert.equal(miss.headers.get("X-FreeQuota-Cache-Version"), "23");
+  assert.ok([...store.keys()].some((u) => u.includes("__fqv=23")));
 });
 
 test("cycle17: negated free is has_free_tier=false, never freeOnly", () => {

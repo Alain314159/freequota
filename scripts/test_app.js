@@ -251,11 +251,11 @@ check("cycle5 zero attribution, generosity card/compare, diff state", () => {
   const html = app.emptyHtml();
   assert.ok(/with these filters/.test(html) && /Never expires/.test(html));
   const groq = data.find(s => s.id === "groq");
-  // Ciclo11: known points only (80 at 80% coverage, range 80-100),
-  // never rescaled to 100; terms score lives in compare, not cards.
-  assert.equal(groq.generosity_score, 80);
-  assert.equal(groq.generosity_score_min, 80);
-  assert.equal(groq.generosity_score_max, 100);
+  // Cycle23: monthly-reset text with expires=null is known expiry,
+  // so Groq is 90 at full coverage; never rescaled.
+  assert.equal(groq.generosity_score, 90);
+  assert.equal(groq.generosity_score_min, 90);
+  assert.equal(groq.generosity_score_max, 90);
   assert.equal(groq.generosity_basis, "terms_not_quota");
   assert.ok(groq.offer_type);
   assert.ok(!/Terms score/.test(app.cardHtml(groq)));
@@ -264,7 +264,7 @@ check("cycle5 zero attribution, generosity card/compare, diff state", () => {
   assert.equal(ai21.generosity_score_min, null);
   assert.equal(ai21.generosity_basis, null);
   const rows = app.compareRows([groq, data.find(s => s.id === "botpress")]);
-  assert.ok(rows.some(r => r.label.startsWith("Terms score") && /80\/100 \(provisional\)/.test(r.values[0])));
+  assert.ok(rows.some(r => r.label.startsWith("Terms score") && /90\/100/.test(r.values[0])));
   assert.ok(rows.some(r => r.label === "Listing completeness" && /80%/.test(r.values[0])));
   app.state.compareDiff = true;
   const tbl = app.compareTableHtml([groq, groq]);

@@ -230,7 +230,7 @@ async function subscribe(req, env, now) {
         JSON.stringify([...v.categories].sort()) &&
       (existing.locale || "en") === v.locale;
     if (same) return json({ ok: true, status: "active", already: true,
-      note: "Already subscribed; one issue a week at most, only with verified changes." });
+      note: v.locale==="es"?"Ya estás suscrito; máximo un correo semanal, solo con cambios verificados.":"Already subscribed; one issue a week at most, only with verified changes." });
     if (existing.last_confirm_sent_at &&
         now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS) {
       // Newest preferences win even while the email is throttled:
@@ -239,7 +239,7 @@ async function subscribe(req, env, now) {
         pending_categories=?, pending_locale=?, confirm_expires_at=? WHERE id=?`)
         .bind(JSON.stringify(v.categories), v.locale, now + 7 * 86400e3, existing.id).run();
       return json({ ok: true, status: "active", throttled: true,
-        note: "A preference-confirmation email was already queued recently; your newest preferences are saved and apply when you click that link." });
+        note: v.locale==="es"?"Ya se envió un correo de confirmación hace poco; tus preferencias nuevas están guardadas y se aplican al abrir ese enlace.":"A preference-confirmation email was already queued recently; your newest preferences are saved and apply when you click that link." });
     }
     const token = newToken();
     await env.DB.prepare(`UPDATE newsletter_subscribers SET pending_categories=?,
@@ -257,7 +257,7 @@ async function subscribe(req, env, now) {
         list_unsubscribe_post: true,
       }), now).run();
     return json({ ok: true, status: "pending_confirmation",
-      note: "Preference change queued for confirmation; current preferences stay until you click the link." });
+      note: v.locale==="es"?"Cambio de preferencias pendiente de confirmación; las actuales siguen hasta que abras el enlace.":"Preference change queued for confirmation; current preferences stay until you click the link." });
   }
   if (existing && existing.last_confirm_sent_at &&
       now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS) {
@@ -265,7 +265,7 @@ async function subscribe(req, env, now) {
       pending_locale=?, consent_at=?, confirm_expires_at=? WHERE id=?`)
       .bind(JSON.stringify(v.categories), v.locale, now, now + 7 * 86400e3, existing.id).run();
     return json({ ok: true, status: "pending_confirmation", throttled: true,
-      note: "A confirmation email was already queued recently; your newest preferences are saved. Check the inbox (and spam) before retrying." });
+      note: v.locale==="es"?"Ya se envió un correo de confirmación hace poco; tus preferencias nuevas están guardadas. Revisa tu bandeja (y spam) antes de reintentar.":"A confirmation email was already queued recently; your newest preferences are saved. Check the inbox (and spam) before retrying." });
   }
   const token = newToken();
   let id;
@@ -296,7 +296,7 @@ async function subscribe(req, env, now) {
       list_unsubscribe_post: true,
     }), now).run();
   return json({ ok: true, status: "pending_confirmation",
-    note: "Confirmation email queued; the weekly digest starts only after you click the link in it." });
+    note: v.locale==="es"?"Correo de confirmación enviado; el resumen semanal empieza solo cuando abras el enlace.":"Confirmation email queued; the weekly digest starts only after you click the link in it." });
 }
 
 async function byToken(env, token) {
@@ -318,18 +318,20 @@ async function confirm(req, env, now) {
     row = await env.DB.prepare(
       "SELECT * FROM newsletter_subscribers WHERE confirm_token_hash=?")
       .bind(await sha(token)).first();
+  const es = (row?.pending_locale || row?.locale) === "es";
   if (!row) return page("Link not valid",
     "This confirmation link is unknown, expired, or was already used to unsubscribe.");
   const expires = row.confirm_expires_at ??
     (row.last_confirm_sent_at ? row.last_confirm_sent_at + 7 * 86400e3 : null);
   if (expires != null && now > expires)
-    return page("Link expired",
-      "This confirmation link expired (7 days). Subscribe again to get a fresh one.");
+    return page(es ? "Enlace vencido" : "Link expired",
+      es ? "Este enlace de confirmación venció (7 días). Suscríbete otra vez para recibir uno nuevo."
+         : "This confirmation link expired (7 days). Subscribe again to get a fresh one.");
   if (req.method === "GET")
-    return page("Confirm subscription",
+    return page(es ? "Confirmar suscripción" : "Confirm subscription",
       `<form method="POST" action="/api/newsletter/confirm">` +
       `<input type="hidden" name="token" value="${token}">` +
-      `<button type="submit">Confirm</button></form>`);
+      `<button type="submit">${es ? "Confirmar" : "Confirm"}</button></form>`);
   await env.DB.prepare(`UPDATE newsletter_subscribers SET status='active',
     confirmed_at=COALESCE(confirmed_at,?),
     categories=COALESCE(pending_categories,categories),
@@ -337,8 +339,9 @@ async function confirm(req, env, now) {
     pending_categories=NULL, pending_locale=NULL,
     confirm_token_hash=NULL, confirm_expires_at=NULL WHERE id=?`)
     .bind(now, row.id).run();
-  return page("Subscribed",
-    "One email a week at most, only when verified free-tier changes were published, each with its official source. Every issue has a one-click unsubscribe that deletes your address.");
+  return page(es ? "Suscripción confirmada" : "Subscribed",
+    es ? "Máximo un correo semanal, solo cuando haya cambios verificados de niveles gratuitos, cada uno con su fuente oficial. Cada correo tiene baja en un clic que borra tu dirección."
+       : "One email a week at most, only when verified free-tier changes were published, each with its official source. Every issue has a one-click unsubscribe that deletes your address.");
 }
 
 async function unsubscribe(req, env) {
@@ -362,9 +365,10 @@ async function unsubscribe(req, env) {
     // button; POST (incl. List-Unsubscribe-Post) deletes.
     const keep = d ? `d=${encodeURIComponent(d)}` :
       `token=${encodeURIComponent(token || "")}`;
-    return page("Unsubscribe?",
+    const es = (row.pending_locale || row.locale) === "es";
+    return page(es ? "¿Cancelar la suscripción?" : "Unsubscribe?",
       `<form method="POST" action="/api/newsletter/unsubscribe?${keep}">` +
-      `<button type="submit">Unsubscribe and delete my address</button></form>`);
+      `<button type="submit">${es ? "Cancelar y borrar mi dirección" : "Unsubscribe and delete my address"}</button></form>`);
   }
   if (row) {
     await env.DB.prepare("DELETE FROM newsletter_outbox WHERE subscriber_id=?")
@@ -396,14 +400,14 @@ export async function queueWeeklyIssue(env, { now = Date.now(), changes = CHANGE
     `DELETE FROM newsletter_subscribers WHERE status='pending'
      AND COALESCE(last_confirm_sent_at, created_at)<?`)
     .bind(now - PENDING_TTL_MS).run();
-  // Queue the last FOUR completed weeks, not only the previous one:
-  // a missed cron week must not silently lose that issue forever.
+  // Queue the last EIGHT completed weeks, oldest first: with the
+  // one-issue-per-7-days guard, newest-first starved older catch-up
+  // weeks until they fell out of the window and were lost. Oldest
+  // first drains the backlog one issue per week per subscriber.
   // UNIQUE(subscriber_id, issue_key) dedupes every re-run.
   const issues = [];
   let totalQueued = 0;
-  // Newest week first: with the one-issue-per-7-days guard, catch-up
-  // must queue the freshest issue, not the oldest stale one.
-  for (let back = 1; back <= 4; back++) {
+  for (let back = 8; back >= 1; back--) {
     const week = isoWeek(now - back * 7 * 86400e3);
     const all = weeklyChanges(changes, week);
     if (!all.length) { issues.push({ issue_key: week.key, changes: 0, queued: 0,
@@ -436,7 +440,7 @@ export async function queueWeeklyIssue(env, { now = Date.now(), changes = CHANGE
     issues.push({ issue_key: week.key, changes: all.length,
       subscribers: subs.length, queued });
   }
-  const latest = issues[0];
+  const latest = issues[issues.length - 1];
   return { ...latest, queued: totalQueued, issues };
 }
 

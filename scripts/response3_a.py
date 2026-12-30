@@ -31,8 +31,9 @@ def contradictions(rows,today=None):
     except ValueError:
      continue
     window=str(exp)[max(0,m.start()-45):m.end()+45].lower()
-    if d<today and s.get("has_free_tier") and any(k in window for k in
-        ("until","through","ends","closed","retired","expired","shutdown")):
+    bare = str(exp).strip() == m.group(0)
+    if d<today and s.get("has_free_tier") and (bare or any(k in window for k in
+        ("until","through","ends","closed","retired","expired","shutdown"))):
      out.append((s["id"],f"expired {m.group(0)} but has_free_tier"))
      break
   if s.get("has_free_tier") and s.get("service_status") in ("closed","winding_down"):

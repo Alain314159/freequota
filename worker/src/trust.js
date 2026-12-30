@@ -108,6 +108,15 @@ async function sealRecord(service, claimRow, now) {
 
 // ---- Free-tier badge verify.json (pure core) ----
 export async function badgeVerifyRecord(serviceId) {
+  if (serviceId === "free-tier-verified" || serviceId === "free-tier-unknown") {
+    const record = { schema: "freequota.badge-verify/v1", service_id: serviceId,
+      service: null, has_free_tier: null, generic: true,
+      badge_text: "free tier: unknown", checked_at: null, source_url: null,
+      listing_url: SITE + "/", badge_url: `${WORKER}/badge/${serviceId}.svg`,
+      verify_url: `${WORKER}/badge/${serviceId}/verify.json`,
+      note: "Generic badge: it names no service and verifies nothing; use /badge/<service-id>.svg." };
+    return { record, hash_record: await hashRecord(record) };
+  }
   const entry = BADGE_SERVICES[serviceId];
   const service = SERVICE_BY_ID.get(serviceId);
   if (!entry || !service) return null;
@@ -354,6 +363,9 @@ export async function handleTrust(req, env, { now = Date.now() } = {}) {
   if (p === "/api/report" && req.method === "POST") return reportCreate(req, env, now);
   const badgeStatus = p.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\/status\.json$/);
   if (badgeStatus && req.method === "GET") {
+    if (badgeStatus[1] === "free-tier-verified" || badgeStatus[1] === "free-tier-unknown")
+      return json({ service_id: badgeStatus[1], generic: true, under_review: false,
+        note: "Generic badge: it names no service and verifies nothing." }, 200, true);
     if (!BADGE_SERVICES[badgeStatus[1]]) return json({ error: "unknown service_id" }, 404);
     return json(await badgeReviewState(env, badgeStatus[1]), 200, true);
   }

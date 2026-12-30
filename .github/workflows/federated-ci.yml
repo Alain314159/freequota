@@ -32,5 +32,5 @@ jobs:
             seo) python3 -m unittest scripts.test_gen_pages_seo -v ;;
             gate) python3 scripts/export_dataset.py --check && python3 scripts/publish_gate.py ;;
             worker) node --test worker/test/*.test.js ;;
-            app) node scripts/test_app.js && python3 scripts/test_retention_ceiling.py ;;
+            app) node scripts/test_app.js && for f in scripts/test_*.py; do echo "== $f"; python3 "$f" || exit 1; done ;;
           esac

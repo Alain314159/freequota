@@ -29,7 +29,9 @@ class SeoPagesTest(unittest.TestCase):
         cls.recap = (SITE / "changes/2026/index.html").read_text()
 
     def test_statistics_numbers_match_dataset(self):
-        free = [s for s in self.services if s.get("has_free_tier")]
+        enriched = json.loads((SITE / "data/services.json").read_text())
+        free = [s for s in enriched if s.get("offer_type") == "recurring_free"
+                and s.get("service_status", "open") == "open"]  # cycle23 real denominator
         no_card = sum(1 for s in free if s.get("card_required") is False)
         card = sum(1 for s in free if s.get("card_required") is True)
         # Headline = real (recurring, open) free tiers, cycle22: finite/

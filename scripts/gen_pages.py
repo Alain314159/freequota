@@ -1214,9 +1214,13 @@ def offer_kind(s):
                 r"through|until|retired|winding down|ends?\b|expired|shut ?down",
                 window):
             return "expired"
+    if derived_service_status(s) in ("closed", "winding_down"):
+        return "closed"
     kind = derived_offer_type(s)
     if kind == "recurring_free":
         return "free"
+    if kind == "finite_free":
+        return "finite"
     if kind in ("trial_credit", "one_time_package"):
         return "trial"
     return "no-free"
@@ -1224,13 +1228,13 @@ def offer_kind(s):
 def hub_buckets(items):
     """(free, trial, other) rows; counts always carry this denominator."""
     free = [s for s in items if offer_kind(s) == "free"]
-    trial = [s for s in items if offer_kind(s) == "trial"]
-    other = [s for s in items if offer_kind(s) in ("no-free", "expired")]
+    trial = [s for s in items if offer_kind(s) in ("trial", "finite")]
+    other = [s for s in items if offer_kind(s) in ("no-free", "expired", "closed")]
     assert len(free) + len(trial) + len(other) == len(items)
     return free, trial, other
 
-OFFER_LABEL = {"free":"Free tier","trial":"Trial / one-time (not a free tier)","credits":"Credits","no-free":"No free tier","expired":"Expired / ended"}
-OFFER_LABEL_ES = {"free":"Nivel gratuito","trial":"Prueba / paquete único (no es nivel gratuito)","credits":"Créditos","no-free":"Sin nivel gratuito","expired":"Vencido / terminado"}
+OFFER_LABEL = {"free":"Free tier","trial":"Trial / one-time (not a free tier)","finite":"Finite free quota (does not renew)","closed":"Closed / winding down","credits":"Credits","no-free":"No free tier","expired":"Expired / ended"}
+OFFER_LABEL_ES = {"free":"Nivel gratuito","trial":"Prueba / paquete único (no es nivel gratuito)","finite":"Cuota gratuita finita (no se renueva)","closed":"Cerrado / en cierre","credits":"Créditos","no-free":"Sin nivel gratuito","expired":"Vencido / terminado"}
 
 def hub_criterion(items, lang="en"):
     asof = max((s.get("verified_at") or "" for s in items), default="")
@@ -1780,6 +1784,16 @@ written += write_if_changed(
 
 # ------------------------------------------------------------ compare pages
 COMPARE_FIELDS = [
+    ("Offer type", lambda s: {
+        "recurring_free": "recurring free tier",
+        "finite_free": "finite free quota (does not renew)",
+        "trial_credit": "trial/credit only",
+        "one_time_package": "one-time package only",
+        "paid_only": "paid only, no free tier",
+        "unknown": ("no free tier (offer kind unknown)"
+                    if s.get("has_free_tier") is False else "unknown"),
+    }.get(s.get("offer_type"), s.get("offer_type") or "unknown")),
+    ("Service status", lambda s: derived_service_status(s)),
     ("Free tier", lambda s: ("Yes — " if s.get("has_free_tier") else "No — ")
      + (s.get("free_tier") or "")),
     ("Card required", lambda s: yes_no(s.get("card_required"))
@@ -2369,18 +2383,19 @@ written += write_if_changed(
 # older empty weeks get no page.
 _weekly = weekly_reports(
     [{**c, "_date": datetime.strptime(c["date"], "%Y-%m-%d").date(),
-      "kind": ("correction" if c.get("type") == "correction" else
-               __import__("weekly_report").classify(c.get("summary") or c.get("change")))}
+      "kind": __import__("weekly_report").classify(
+          c.get("summary") or c.get("change"), c.get("type"))}
      for c in changes if c.get("date")],
     today=datetime.now(timezone.utc).date())
 weekly_paths = []
 for _mon, _sun, _items in _weekly:
+    _items = dedupe_changes(_items)  # counts match displayed rows
     _wid = week_id(_mon)
     _counts = summary_counts(_items)
     for _lang in ("en", "es"):
         _labels = WEEKLY_LABELS[_lang]
         _rows = []
-        for c in dedupe_changes(_items):
+        for c in _items:
             sid = change_service_id(c)
             name = esc(c.get("service"))
             if sid:
@@ -2470,24 +2485,34 @@ def pct(part, whole):
 _free = [s for s in services if s.get("has_free_tier")]
 _real_free = [s for s in services if offer_kind(s) == "free"
               and derived_service_status(s) == "open"]
-_no_card = sum(1 for s in _free if s.get("card_required") is False)
-_card = sum(1 for s in _free if s.get("card_required") is True)
-_card_unknown = len(_free) - _no_card - _card
-_never_expires = sum(1 for s in _free if s.get("expires") == "never")
-_trains_known = [s for s in _free if s.get("trains_on_data_free") is not None]
+# Denominators are the real (recurring, open) free tiers, matching the
+# headline: finite/closed offers never inflate card/access/training
+# statistics (cycle23).
+_no_card = sum(1 for s in _real_free if s.get("card_required") is False)
+_card = sum(1 for s in _real_free if s.get("card_required") is True)
+_card_unknown = len(_real_free) - _no_card - _card
+_never_expires = sum(1 for s in _real_free if re.search(
+    r"^never\b|does not expire|do not expire|no expiry|permanent|indefinitely",
+    s.get("expires") or "", re.I))
+_trains_known = [s for s in _real_free if s.get("trains_on_data_free") is not None]
 _trains_yes = sum(1 for s in _trains_known if s["trains_on_data_free"])
-_ads_known = [s for s in _free if s.get("ads_free_tier") is not None]
+_ads_known = [s for s in _real_free if s.get("ads_free_tier") is not None]
 _ads_yes = sum(1 for s in _ads_known if s["ads_free_tier"])
 _access = {}
-for s in _free:
+for s in _real_free:
     _access[s.get("access_type") or "unknown"] = (
         _access.get(s.get("access_type") or "unknown", 0) + 1)
 _cat_rows = []
+_cat_rows_es = []
 for category in sorted(by_category, key=lambda c: -len(by_category[c]))[:15]:
     members = by_category[category]
-    free_n = sum(1 for s in members if s.get("has_free_tier"))
+    free_n = sum(1 for s in members if offer_kind(s) == "free"
+                 and derived_service_status(s) == "open")
     _cat_rows.append(
         f"<tr><td>{esc(category_label(category))}</td><td>{len(members)}</td>"
+        f"<td>{free_n}</td><td>{pct(free_n, len(members))}</td></tr>")
+    _cat_rows_es.append(
+        f"<tr><td>{esc(category_label(category, 'es'))}</td><td>{len(members)}</td>"
         f"<td>{free_n}</td><td>{pct(free_n, len(members))}</td></tr>")
 _changes_2026 = [c for c in changes if (c.get("date") or "").startswith("2026")]
 _verified_dates = sorted(s.get("verified_at") or "" for s in services
@@ -2507,7 +2532,7 @@ none — a trial, one-time credit, finite quota or closed/winding-down
 offer is never counted as a real free tier.</li>
 <li><strong>No credit card:</strong> {_no_card} free tiers are confirmed
 card-free and {_card} require a card; for {_card_unknown} of the
-{len(_free)} with a free tier ({100 * _card_unknown / len(_free):.1f}%)
+{len(_real_free)} real free tiers ({100 * _card_unknown / len(_real_free):.1f}%)
 the official page does not say, so FreeQuota records "not stated"
 instead of guessing. Across all {len(services)} tracked services the
 card requirement is unknown for
@@ -2519,9 +2544,10 @@ Among the {_no_card + _card} free tiers where it is stated,
 <li><strong>Expiry:</strong> {_never_expires} free tiers are recorded as
 never expiring; the rest reset, are one-time allowances, carry another
 stated expiry, or state none on the official page.</li>
-<li><strong>Access:</strong> of the {len(_free)} free tiers,
-{_access.get('api', 0)} are API-only, {_access.get('app', 0)} app-only
-and {_access.get('both', 0)} offer both.</li>
+<li><strong>Access:</strong> of the {len(_real_free)} real free tiers,
+{_access.get('api', 0)} are API-only, {_access.get('app', 0)} app-only,
+{_access.get('both', 0)} offer both and {_access.get('unknown', 0)} do
+not state access.</li>
 <li><strong>Training on free-tier data:</strong> recorded for
 {len(_trains_known)} free tiers; {_trains_yes} of those
 ({pct(_trains_yes, len(_trains_known))}) may train on free-tier
@@ -2578,7 +2604,7 @@ nivel gratuito real: una prueba, un crédito único, una cuota finita o
 una oferta cerrada/en cierre nunca cuenta como nivel gratuito real.</li>
 <li><strong>Sin tarjeta:</strong> {_no_card} niveles gratuitos están
 confirmados sin tarjeta y {_card} la piden; en {_card_unknown} de los
-{len(_free)} con nivel gratuito ({100 * _card_unknown / len(_free):.1f}&nbsp;%)
+{len(_real_free)} niveles gratuitos reales ({100 * _card_unknown / len(_real_free):.1f}&nbsp;%)
 la página oficial no lo dice, así que FreeQuota registra «no consta» en
 lugar de adivinar. En los {len(services)} servicios seguidos, el
 requisito de tarjeta es desconocido en
@@ -2591,9 +2617,10 @@ Entre los {_no_card + _card} niveles gratuitos donde consta,
 constan como que nunca vencen; el resto se reinicia, es una cantidad
 única, tiene otro vencimiento declarado o la página oficial no declara
 ninguno.</li>
-<li><strong>Acceso:</strong> de los {len(_free)} niveles gratuitos,
-{_access.get('api', 0)} son solo API, {_access.get('app', 0)} solo
-aplicación y {_access.get('both', 0)} ofrecen ambas cosas.</li>
+<li><strong>Acceso:</strong> de los {len(_real_free)} niveles gratuitos
+reales, {_access.get('api', 0)} son solo API, {_access.get('app', 0)}
+solo aplicación, {_access.get('both', 0)} ofrecen ambas cosas y
+{_access.get('unknown', 0)} no declaran acceso.</li>
 <li><strong>Entrenamiento con datos del nivel gratuito:</strong>
 registrado en {len(_trains_known)} niveles gratuitos; {_trains_yes} de
 ellos ({pct(_trains_yes, len(_trains_known))}) pueden entrenar con el
@@ -2605,13 +2632,12 @@ gratuito.</li>
 confirmados seguidos en 2026.</li>
 </ul>
 <h2>Niveles gratuitos por categoría</h2>
-<p>Las 15 categorías más grandes de {len(by_category)} (nombres de
-categoría en inglés, como en los datos). Es un directorio curado, no un
+<p>Las 15 categorías más grandes de {len(by_category)}. Es un directorio curado, no un
 censo de todo el mercado: lee las proporciones como «de los servicios
 que sigue FreeQuota».</p>
 <table><thead><tr><th>Categoría</th><th>Seguidos</th><th>Con nivel
 gratuito</th><th>Proporción</th></tr></thead>
-<tbody>{''.join(_cat_rows)}</tbody></table>
+<tbody>{''.join(_cat_rows_es)}</tbody></table>
 <h2>Cómo leer estas cifras</h2>
 <p>Las entradas se verificaron por última vez entre el
 {_verified_dates[0]} y el {_verified_dates[-1]} en las páginas oficiales

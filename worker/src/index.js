@@ -250,7 +250,7 @@ export async function poll(env) {
       }
       if (existing) continue;
       const pledges = (await env.DB.prepare(
-        "SELECT * FROM pledges WHERE status='active' AND expires_at>? ORDER BY created_at").bind(Date.now() - 72 * 3600e3).all()).results;
+        "SELECT * FROM pledges WHERE status='active' AND expires_at>? ORDER BY created_at").bind(Date.now()).all()).results;
       const pledgeMatches = pledges.filter(pl => matchesPledge(p.amount_micro, pl.amount_micro));
       // Ambiguous suffix (more than one active pledge could claim this
       // amount) never guesses a name: record anonymous, manual review.
@@ -294,10 +294,10 @@ async function pledge(req, env) {
       .bind(amountMicro, now - 30 * 86400e3).first(); // 30d quarantine
     if (clash) continue;
     await env.DB.prepare("INSERT INTO pledges(code,base_usdt,amount_micro,name,ip_hash,created_at,expires_at) VALUES(?,?,?,?,?,?,?)")
-      .bind(code, base, amountMicro, f.name, ipHash, now, now + 24 * 3600e3).run();
+      .bind(code, base, amountMicro, f.name, ipHash, now, now + 72 * 3600e3).run();
     return json({ address: ADDR, network: "BNB Smart Chain (BEP-20)", token: "USDT",
-      exact_amount: formatMicro(amountMicro), name: f.name, expires_at: new Date(now + 24 * 3600e3).toISOString(),
-      note: "Send exactly this amount; the decimals identify your name on the public wall." });
+      exact_amount: formatMicro(amountMicro), name: f.name, expires_at: new Date(now + 72 * 3600e3).toISOString(), valid_hours: 72,
+      note: "Send exactly this amount within 72 hours; the decimals identify your name on the public wall. After 72 hours the exact-amount match expires." });
   }
   return json({ error: "could not allocate code, retry" }, 503);
 }
@@ -318,8 +318,9 @@ async function claim(req, env) {
   // or single-endpoint-only transaction claims nothing yet.
   const v = await verifyTransferTx(body.tx_hash);
   if (!v.ok) return verificationError(v);
-  let claimed = 0;
+  let claimed = 0, belowMinimum = 0;
   for (const p of v.transfers) {
+    if (p.amount_micro < 1000000) { belowMinimum++; continue; } // wall minimum 1 USDT
     const existing = await env.DB.prepare("SELECT id,name FROM donations WHERE tx_hash=? AND log_index=?").bind(p.tx_hash, p.log_index).first();
     if (existing?.name) continue; // already claimed/matched; suffix wins
     if (existing) { await env.DB.prepare("UPDATE donations SET name=? WHERE id=?").bind(f.name, existing.id).run(); claimed++; }
@@ -327,7 +328,12 @@ async function claim(req, env) {
       .bind(p.tx_hash, p.log_index, p.block_number, p.from_addr, p.amount_micro, f.name, Date.now()).run();
       claimed += ins.meta.changes; }
   }
+  if (!claimed && belowMinimum)
+    return json({ ok: false, claimed: 0, below_wall_minimum: belowMinimum,
+      error: "donation is below the 1 USDT donors-wall minimum; the name would never show, so it was not attached" }, 422);
   return json({ ok: claimed > 0, claimed, name: f.name,
+    name_proof: "self_asserted_tx_hash",
+    note: "Knowing a public tx hash is not proof you sent it; the name is self-asserted. The exact-amount pledge (72h) is the proof route for the wall.",
     confirmations: v.confirmations, block_number: v.block_number });
 }
 
@@ -367,8 +373,10 @@ async function sponsorRegister(req, env) {
   await ensureSponsors(env);
   const now = Date.now();
   const rows = (await env.DB.prepare("SELECT * FROM sponsors ORDER BY id").all()).results;
-  const foundingTaken = rows.filter(r => r.status !== "cancelled" &&
-    (r.founding || r.step === "founding")).length;
+  // An expired unpaid reservation never consumes a founding slot.
+  const foundingTaken = rows.filter(r =>
+    (r.founding || r.step === "founding") &&
+    !["cancelled", "reservation_expired"].includes(sponsorEffectiveStatus(r, now))).length;
   if (!step) step = foundingTaken < SPONSOR_SLOTS ? "founding" : "regular";
   if (step === "founding" && foundingTaken >= SPONSOR_SLOTS)
     return json({ error: "founding slots are taken; register as regular (49 USDT)" }, 409);
@@ -527,6 +535,7 @@ async function sponsorPublic(env, row, now) {
     bonus_ends_at: row.bonus_ends_at ? new Date(row.bonus_ends_at).toISOString() : null,
     extension_ends_at: row.extension_ends_at ? new Date(row.extension_ends_at).toISOString() : null,
     price_locked_until: row.price_locked_until ? new Date(row.price_locked_until).toISOString() : null,
+    effective_status: sponsorEffectiveStatus(row, now),
     guarantee: sponsorGuarantee(row, clicks, now) };
 }
 async function sponsorStatus(env) {
@@ -538,11 +547,16 @@ async function sponsorStatus(env) {
   const category_sponsors = {};
   for (const r of eff.filter(r => r.effective === "live" && r.step === "category_sponsor" && r.category))
     category_sponsors[r.category] = await sponsorPublic(env, r, now);
-  const used = eff.filter(r => sponsorBlocksSlot(r, now)).length;
+  const used = eff.filter(r => sponsorBlocksSlot(r, now) &&
+    r.step !== "category_sponsor").length;
+  const category_slots_used = {};
+  for (const r of eff.filter(r => sponsorBlocksSlot(r, now) &&
+      r.step === "category_sponsor" && r.category))
+    category_slots_used[r.category] = (category_slots_used[r.category] || 0) + 1;
   const currents = [];
   for (const r of live) currents.push(await sponsorPublic(env, r, now));
   const archive = [];
-  for (const r of eff.filter(r => ["live", "ended"].includes(r.effective)))
+  for (const r of eff.filter(r => r.effective === "ended"))
     archive.push(await sponsorPublic(env, r, now));
   return json({
     slots_total: SPONSOR_SLOTS, slots_used: used,
@@ -553,6 +567,7 @@ async function sponsorStatus(env) {
     period_days: SPONSOR_PERIOD_DAYS, steps: stepsPublic(),
     click_guarantee: SPONSOR_CLICK_GUARANTEE,
     // Copy is only public once the card is live (or in the archive).
+    category_slots_used,
     current: currents[0] || null, currents, archive, category_sponsors,
   });
 }
@@ -874,9 +889,9 @@ async function event(req, env) {
       return json({ ok: true, ignored: "sponsor not live" });
     const kind = v.type.endsWith("click") ? "click" : "view";
     let counted = true;
-    if (kind === "click") {
+    { // views dedupe exactly like clicks (kind-prefixed hash)
       const vh = (!dnt && !optOut) ? await visitorHash(env, body.visitor_id) : null;
-      const dedupe = vh ? "v:" + vh : "i:" + (await ipHashToday(req, env));
+      const dedupe = kind + ":" + (vh ? "v:" + vh : "i:" + (await ipHashToday(req, env)));
       const ins = await env.DB.prepare(`INSERT OR IGNORE INTO sponsor_click_dedupe
         (sponsor_id,day,dedupe_hash) VALUES(?,?,?)`).bind(id, day, dedupe).run();
       counted = ins.meta.changes > 0;
@@ -996,8 +1011,8 @@ async function badge(id, env, { count = true } = {}) {
   // Generic static badge (site/badge/free-tier-verified.svg): the Pages
   // _redirects rule sends /badge/*.svg here, so serve the same SVG
   // instead of "unknown service".
-  let b = id === "free-tier-verified"
-    ? { status: 200, svg: badgeSvg("free tier", "snapshot · undated", "#999") }
+  let b = (id === "free-tier-verified" || id === "free-tier-unknown")
+    ? { status: 200, svg: badgeSvg("free tier", "unknown", "#999") }
     : serviceBadge(BADGE_SERVICES[id]);
   try { // D1/review failure degrades to the normal badge, never a 500
     const review = await badgeReviewState(env, id);
@@ -1017,10 +1032,10 @@ async function badge(id, env, { count = true } = {}) {
 // Agent API/MCP: soft per-client rate limit keyed by salted IP hash
 // (raw IP never stored), aggregate usage counters only.
 const agentBuckets = new Map();
-async function agentGate(req, env, kind, key) {
+async function agentGate(req, env, kind, key, weight = 1) {
   const minute = Math.floor(Date.now() / 60000);
   const bk = (await ipHashToday(req, env)) + ":" + minute;
-  const n = (agentBuckets.get(bk) || 0) + 1;
+  const n = (agentBuckets.get(bk) || 0) + Math.max(1, weight);
   agentBuckets.set(bk, n);
   if (agentBuckets.size > 5000) agentBuckets.clear();
   if (env?.DB) { try { await ensureAnalytics(env);
@@ -1129,7 +1144,9 @@ export default {
         const body = await req.json().catch(() => ({ __parse_error: true }));
         const first = Array.isArray(body) ? body[0] : body;
         const tool = first?.method === "tools/call" ? String(first?.params?.name || "unknown").slice(0, 40) : String(first?.method || "invalid").slice(0, 40);
-        if (!(await agentGate(req, env, "mcp_request", tool)))
+        // A batch counts once per item: batching cannot bypass 120/min.
+        if (!(await agentGate(req, env, "mcp_request", tool,
+            Array.isArray(body) ? body.length : 1)))
           return json({ jsonrpc: "2.0", id: first?.id ?? null, error: { code: -32000, message: "rate limit: 120/min" } }, 429);
         const r = handleMcp(body);
         return r.body === null ? new Response(null, { status: r.status, headers: CORS })
@@ -1164,10 +1181,20 @@ export default {
         const rows = (await env.DB.prepare(
           `SELECT name,amount_micro,tx_hash,created_at FROM donations WHERE name IS NOT NULL AND amount_micro>=1000000 AND ${notSponsor} ORDER BY created_at DESC LIMIT 100`).all()).results;
         const total = await env.DB.prepare(
-          `SELECT COALESCE(SUM(amount_micro),0) s,COUNT(*) c FROM donations WHERE ${notSponsor}`).first();
+          `SELECT COALESCE(SUM(amount_micro),0) s,COUNT(*) c,
+             COALESCE(SUM(CASE WHEN name IS NOT NULL AND amount_micro>=1000000 THEN amount_micro ELSE 0 END),0) wall_s,
+             SUM(CASE WHEN name IS NOT NULL AND amount_micro>=1000000 THEN 1 ELSE 0 END) wall_c,
+             COALESCE(SUM(CASE WHEN name IS NULL THEN amount_micro ELSE 0 END),0) anon_s,
+             SUM(CASE WHEN name IS NULL THEN 1 ELSE 0 END) anon_c,
+             SUM(CASE WHEN amount_micro<1000000 THEN 1 ELSE 0 END) below_c
+           FROM donations WHERE ${notSponsor}`).first();
         return json({ donors: rows.map(r => ({ name: r.name, amount_usdt: formatMicro(r.amount_micro),
           tx: "https://bscscan.com/tx/" + r.tx_hash, date: new Date(r.created_at).toISOString() })),
-          total_usdt: formatMicro(total.s), donations: total.c });
+          total_usdt: formatMicro(total.s), donations: total.c,
+          wall_total_usdt: formatMicro(total.wall_s), wall_donations: total.wall_c || 0,
+          anonymous_total_usdt: formatMicro(total.anon_s), anonymous_donations: total.anon_c || 0,
+          below_wall_minimum_donations: total.below_c || 0,
+          note: "total_usdt includes anonymous and below-1-USDT donations; the wall shows named donations of at least 1 USDT only." });
       }
       if (url.pathname === "/api/follow" && req.method === "POST") return followCreate(req, env);
       if (url.pathname === "/api/follow/confirm" && req.method === "GET") return followConfirm(req, env);

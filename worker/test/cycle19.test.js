@@ -74,6 +74,6 @@ test("cycle19 newsletter bogus category, API limit clamp, changes ids, stack svg
   assert.equal(r.body.limit_clamped, true);
   assert.ok(CHANGES.every(c => typeof c.service_id === "string" && c.service_id));
   const svg = stackCardSvg({ title: "T", updated_at: "2026-12-30T00:00:00Z",
-    services: [{ name: "A", has_free_tier: true }, { name: "B", has_free_tier: false }] });
-  assert.ok(svg.includes("1 of 2 with a verified free tier"));
+    services: [{ name: "A", has_free_tier: true, offer_type: "recurring_free", service_status: "open" }, { name: "B", has_free_tier: false }] });
+  assert.ok(svg.includes("1 of 2 with a real recurring free tier"));
 });

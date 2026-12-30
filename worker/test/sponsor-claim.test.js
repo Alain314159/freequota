@@ -164,7 +164,7 @@ test("sponsor: automatic payment confirmation, excluded from donations", async (
   assert.equal(st.slot_status, "live"); assert.equal(st.current.name, "Acme");
   assert.equal(st.currents.length, 1); assert.equal(st.slots_available, 2);
   assert.equal(st.current.guarantee.target, 50);
-  assert.equal(st.archive.length, 1);
+  assert.equal(st.currents.length, 1); assert.equal(st.archive.length, 0); // cycle23 archive=ended only
 });
 
 test("sponsor: wrong amount or unconfirmed payment does not confirm", async () => {
@@ -270,5 +270,5 @@ test("sponsor: 50 clicks met means no extension", async () => {
   // Founding bonus (+30d) keeps it live past the paid period; guarantee
   // met means no further click-guarantee extension on top.
   assert.ok(st.current); assert.ok(st.current.bonus_ends_at);
-  assert.equal(st.archive[0].guarantee.status, "met");
+  assert.equal(st.currents[0].guarantee.status, "met");
 });

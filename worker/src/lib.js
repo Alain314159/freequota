@@ -180,12 +180,14 @@ export function serviceBadge(entry, now = Date.now()) { // entry: {name, free, v
   const verifiedMs = Date.parse(entry.verified_at || "");
   const future = Number.isFinite(verifiedMs) && verifiedMs > now + 86400e3;
   const stale = future || !Number.isFinite(verifiedMs) || now - verifiedMs > 90 * 86400e3;
+  // Closed/winding-down is the headline state even when the record is
+  // also stale or future-dated (cycle23).
+  if (entry.service_status === "closed" || entry.service_status === "winding_down")
+    return { status: 200, svg: badgeSvg("free tier",
+      `${entry.service_status === "closed" ? "closed" : "winding down"}${future ? " · future-dated" : stale ? " · stale" : ""} · verified ${entry.verified_at || "unknown"}`.trim(), "#c0392b") };
   if (stale)
     return { status: 200, svg: badgeSvg("free tier",
       `${future ? "future-dated" : "stale"} · last verified ${entry.verified_at || "unknown"}`, "#d4a017") };
-  if (entry.service_status === "closed" || entry.service_status === "winding_down")
-    return { status: 200, svg: badgeSvg("free tier",
-      `${entry.service_status === "closed" ? "closed" : "winding down"} · verified ${entry.verified_at || ""}`.trim(), "#c0392b") };
   if (entry.free && entry.offer_type === "finite_free")
     return { status: 200, svg: badgeSvg("free tier", `finite · verified ${entry.verified_at || ""}`.trim(), "#d4a017") };
   if (entry.free && entry.offer_type && entry.offer_type !== "recurring_free")
@@ -297,13 +299,10 @@ export function validateSponsorCopy({ name, tagline, link, logo_url } = {}) {
   let logo = null;
   if (logo_url != null && String(logo_url).trim() !== "") {
     const raw = String(logo_url).trim();
+    // Same-origin only: an external logo is a tracking/hotlink vector
+    // on every page that renders the card (cycle23).
     if (/^\/sponsors\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp|svg)$/i.test(raw)) logo = raw;
-    else {
-      try { const u = new URL(raw);
-        if (u.protocol !== "https:" || u.username || u.password) throw new Error("bad");
-        logo = u.href;
-      } catch { return { ok: false, error: "logo_url must be https or a same-origin /sponsors/ file" }; }
-    }
+    else return { ok: false, error: "logo_url must be a same-origin /sponsors/ file (external logos are not accepted)" };
   }
   return { ok: true, name: f.name, tagline: t, link: url.href, logo_url: logo };
 }
@@ -338,6 +337,7 @@ export function sponsorGuarantee(row, firstPeriodClicks, now) {
     status = clicks >= target ? "met" : "extension_due";
   else if (row?.starts_at != null) status = clicks >= target ? "met" : "in_progress";
   return { target, clicks, remaining: Math.max(0, target - clicks), status,
+    scope: row?.step === "category_sponsor" ? "category_card_clicks" : "main_card_clicks",
     extension_ends_at: row?.extension_ends_at ? new Date(row.extension_ends_at).toISOString() : null };
 }
 export function addMonthsMs(ms, months) {

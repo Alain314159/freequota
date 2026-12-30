@@ -108,19 +108,24 @@ export function getService(id) {
   return s ? publicService(s) : null;
 }
 
+export const isRealFree = s => s.offer_type === "recurring_free" &&
+  (s.service_status || "open") === "open";
 export function useCases() {
   const m = new Map();
   for (const s of SERVICES) for (const u of s.use_cases || []) {
-    const c = m.get(u) || { use_case: u, total: 0, with_free_tier: 0 };
-    c.total++; if (s.has_free_tier) c.with_free_tier++; m.set(u, c);
+    const c = m.get(u) || { use_case: u, total: 0, with_free_tier: 0, with_real_free_tier: 0 };
+    c.total++; if (s.has_free_tier) c.with_free_tier++;
+    if (isRealFree(s)) c.with_real_free_tier++; m.set(u, c);
   }
   return [...m.values()].sort((a, b) => b.total - a.total || a.use_case.localeCompare(b.use_case));
 }
 export function categories() {
   const m = new Map();
   for (const s of SERVICES) {
-    const c = m.get(s.category) || { category: s.category, total: 0, with_free_tier: 0, no_card: 0 };
-    c.total++; if (s.has_free_tier) c.with_free_tier++; if (s.card_required === false) c.no_card++;
+    const c = m.get(s.category) || { category: s.category, total: 0, with_free_tier: 0, with_real_free_tier: 0, no_card: 0 };
+    c.total++; if (s.has_free_tier) c.with_free_tier++;
+    if (isRealFree(s)) c.with_real_free_tier++;
+    if (s.card_required === false) c.no_card++;
     m.set(s.category, c);
   }
   return [...m.values()].sort((a, b) => b.total - a.total);
@@ -142,9 +147,9 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
       && (!type || c.type === type))
     .sort((a, b) => b.date.localeCompare(a.date) || String(a.service_id||a.service).localeCompare(String(b.service_id||b.service)));
   const requestedLimit = limit, requestedOffset = offset;
-  limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
+  limit = clampInt(limit, 20, 1, 500); offset = clampInt(offset, 0, 0, 100000);
   const page = rows.slice(offset, offset + limit);
-  return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100, limit_clamped: String(limit) !== String(requestedLimit ?? 20), offset_clamped: String(offset) !== String(requestedOffset ?? 0), since: since||null, until: until||null,
+  return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 500, limit_clamped: String(limit) !== String(requestedLimit ?? 20), offset_clamped: String(offset) !== String(requestedOffset ?? 0), since: since||null, until: until||null,
     next_offset: offset + page.length < rows.length ? offset + page.length : null,
     results: page.map(c => { const o = stripInternal(c);
       for (const k of ["date","service","service_id","summary","source_url","type"])
@@ -160,6 +165,12 @@ export function datasetStats() {
   return {
     services: SERVICES.length,
     with_free_tier: SERVICES.filter(s => s.has_free_tier).length,
+    with_real_free_tier: SERVICES.filter(isRealFree).length,
+    real_free_definition: "offer_type=recurring_free and service_status=open; finite/trial/one-time/closed never count",
+    finite_free: SERVICES.filter(s => s.offer_type === "finite_free").length,
+    trial_or_one_time: SERVICES.filter(s => ["trial_credit", "one_time_package"].includes(s.offer_type)).length,
+    closed_or_winding_down: SERVICES.filter(s => ["closed", "winding_down"].includes(s.service_status)).length,
+    unknown_offer_no_free: SERVICES.filter(s => s.offer_type === "unknown" && s.has_free_tier === false).length,
     without_free_tier: SERVICES.filter(s => !s.has_free_tier).length,
     no_card_required: SERVICES.filter(s => s.card_required === false).length,
     card_required: SERVICES.filter(s => s.card_required === true).length,
@@ -274,33 +285,35 @@ export function handleApi(pathname, params) {
   const p = pathname.replace(/\/$/, "") || "/";
   try { checkNoDuplicateParams(params); }
   catch (e) { return { status: 400, body: envelope({ error: e.message }) }; }
-  if (p === `/api/${API_VERSION}`) return { status: 200, body: envelope({
+  const noParams = () => { try { checkParams(params, []); return null; }
+    catch (e) { return { status: 400, body: envelope({ error: e.message }) }; } };
+  if (p === `/api/${API_VERSION}`) { const bad = noParams(); if (bad) return bad; return { status: 200, body: envelope({
     name: "FreeQuota agent API", docs: `${SITE}/developers/`, mcp: "/mcp",
     endpoints: [`/api/${API_VERSION}/services?q=&category=&card=false|true|unknown&free=true&limit=&offset=`,
       `/api/${API_VERSION}/services/<slug>`, `/api/${API_VERSION}/categories`,
       `/api/${API_VERSION}/changes?limit=&offset=&since=YYYY-MM-DD&until=YYYY-MM-DD&service=&type=`, `/api/${API_VERSION}/services/<slug>/history`, `/api/${API_VERSION}/stats`,
       `/api/${API_VERSION}/openapi.json`],
     rate_limit: "120 requests/minute per client (soft, in-memory); cache responses 1h",
-    stats: datasetStats() }) };
+    stats: datasetStats() }) }; }
   if (p === `/api/${API_VERSION}/services`) {
     try { return { status: 200, body: envelope(searchServices(validateServicesParams(params))) }; }
     catch (e) { return { status: e.status || 400, body: envelope({ error: e.message }) }; } }
   const hm=p.match(new RegExp(`^/api/${API_VERSION}/services/([a-z0-9][a-z0-9-]*)/history$`));
-  if(hm){const h=serviceHistory(hm[1]);return h?{status:200,body:envelope(h)}:{status:404,body:envelope({error:"service not found",slug:hm[1]})};}
+  if(hm){const bad=noParams();if(bad)return bad;const h=serviceHistory(hm[1]);return h?{status:200,body:envelope(h)}:{status:404,body:envelope({error:"service not found",slug:hm[1]})};}
   if (p.startsWith(`/api/${API_VERSION}/services/`) &&
       !new RegExp(`^/api/${API_VERSION}/services/[a-z0-9][a-z0-9-]*(/history)?$`).test(p))
     return { status: 400, body: envelope({ error: "slug must be lowercase letters, digits and hyphens" }) };
   const sm = p.match(new RegExp(`^/api/${API_VERSION}/services/([a-z0-9][a-z0-9-]*)$`));
-  if (sm) { const s = getService(sm[1]);
+  if (sm) { const bad = noParams(); if (bad) return bad; const s = getService(sm[1]);
     return s ? { status: 200, body: envelope({ service: s }) }
              : { status: 404, body: envelope({ error: "service not found", slug: sm[1] }) }; }
-  if (p === `/api/${API_VERSION}/categories`) return { status: 200, body: envelope({ results: categories(), use_cases: useCases() }) };
+  if (p === `/api/${API_VERSION}/categories`) { const bad = noParams(); if (bad) return bad; return { status: 200, body: envelope({ results: categories(), use_cases: useCases() }) }; }
   if (p === `/api/${API_VERSION}/changes`) {
     try { return { status: 200, body: envelope(recentChanges(validateChangesParams(params))) }; }
     catch (e) { return { status: e.status || 400,
       body: envelope({ error: e.message }) }; } }
-  if (p === `/api/${API_VERSION}/stats`) return { status: 200, body: envelope({ stats: datasetStats() }) };
-  if (p === `/api/${API_VERSION}/openapi.json`) return { status: 200, body: openApi() };
+  if (p === `/api/${API_VERSION}/stats`) { const bad = noParams(); if (bad) return bad; return { status: 200, body: envelope({ stats: datasetStats() }) }; }
+  if (p === `/api/${API_VERSION}/openapi.json`) { const bad = noParams(); if (bad) return bad; return { status: 200, body: openApi() }; }
   if (p.startsWith(`/api/${API_VERSION}/`)) return { status: 404, body: envelope({ error: "unknown endpoint", docs: `${SITE}/developers/` }) };
   return null;
 }
@@ -474,18 +487,25 @@ export function callTool(name, args = {}) {
 
 const SUPPORTED = ["2025-03-26", "2024-11-05"];
 // Stateless JSON-RPC MCP. Returns {status, body|null}.
+export const MCP_BATCH_MAX = 20;
 export function handleMcp(body) {
   if (body && body.__parse_error)
     return { status: 400, body: { jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } } };
   if (Array.isArray(body)) {
     if (!body.length)
       return { status: 400, body: { jsonrpc: "2.0", id: null, error: { code: -32600, message: "invalid request: empty batch" } } };
+    if (body.length > MCP_BATCH_MAX)
+      return { status: 400, body: { jsonrpc: "2.0", id: null, error: { code: -32600, message: `invalid request: batch too large (max ${MCP_BATCH_MAX})` } } };
     const out = body.map(item => handleMcp(item)).filter(r => r.body !== null).map(r => r.body);
     return out.length ? { status: 200, body: out } : { status: 202, body: null };
   }
   if (!body || typeof body !== "object" || body.jsonrpc !== "2.0" || typeof body.method !== "string")
     return { status: 400, body: { jsonrpc: "2.0", id: body?.id ?? null, error: { code: -32600, message: "invalid request" } } };
-  const { id, method, params = {} } = body;
+  const { id, method } = body;
+  const params = body.params === undefined ? {} : body.params;
+  if (!params || typeof params !== "object" || Array.isArray(params))
+    return { status: 400, body: { jsonrpc: "2.0", id: (typeof id === "string" || typeof id === "number") ? id : null,
+      error: { code: -32602, message: "invalid params: params must be an object" } } };
   if (id === undefined) return { status: 202, body: null }; // notification
   // id null / boolean / object is an invalid request, not a
   // notification: JSON-RPC ids are string or number.
@@ -503,7 +523,8 @@ export function handleMcp(body) {
     case "ping": return ok({});
     case "tools/list": return ok({ tools: MCP_TOOLS });
     case "tools/call": {
-      try { const data = callTool(params.name, params.arguments || {});
+      try { const data = callTool(params.name,
+          params.arguments === undefined ? {} : params.arguments);
         return ok({ content: [{ type: "text", text: JSON.stringify(envelope(data)) }],
           structuredContent: envelope(data), isError: false });
       } catch (e) {

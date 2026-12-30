@@ -48,8 +48,15 @@ def expires_points(exp, free_tier=""):
     if not exp:
         # "usable indefinitely" stated in the quota text is a known
         # never-expiring term even when expires is unstated (Flo).
-        if "indefinitely" in str(free_tier or "").lower():
+        ft = str(free_tier or "").lower()
+        if "indefinitely" in ft:
             return 20
+        # Monthly/daily reset stated in quota text is known expiry
+        # even when expires is null (cycle23).
+        if any(k in ft for k in ("per month", "/month", "monthly", "each month")):
+            return 15
+        if any(k in ft for k in ("per day", "/day", "daily", "each day")):
+            return 10
         return None
     t = str(exp).strip().lower()
     ft = str(free_tier or "").lower()
@@ -98,7 +105,15 @@ def expires_points(exp, free_tier=""):
 
 def _generosity_parts(s):
     """(points, weight) per known component; unknown inputs omitted."""
-    parts = [(40, 40)]  # standing free tier, known by definition
+    _ft = f"{s.get('free_tier') or ''} {s.get('expires') or ''}".lower()
+    import re as _re
+    _finite = bool(_re.search(r"\bfinite\b|no renewals|does not renew|credits total", _ft))
+    _closed = bool(_re.search(r"\bclosed\b|shut ?down|winding down|discontinued|service (has )?ended", _ft))
+    _recurring = bool(_re.search(r"unlimited|per month|/month|monthly|daily|free forever", _ft))
+    # Finite/closed offers are not a standing tier: 0 standing points.
+    # A finite component beside a recurring tier (Alai) halves it.
+    _standing = 0 if (_closed or (_finite and not _recurring)) else 20 if _finite else 40
+    parts = [(_standing, 40)]
     card = s.get("card_required")
     if card is False:
         parts.append((20, 20))

@@ -9,6 +9,14 @@ export const LS_STACK = "freequota.stack.v1", LS_SESSION = "freequota.session.v1
 const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|credit[^.]*\b(\d+|three|two|one) (day|week|month)s?\b|expires? (on|after)|winding down|ended \d{4}|no free tier for (the )?api|free app (plan|only)|app[- ]only/i;
 // Finite quotas never replenish: out of Stack-0/ceiling, labelled in quiz.
 const FINITE_RE = /does not reset|no reset|no renewals?|never renew|does not renew|do not renew|does not replenish|\bfinite\b|total [^.]*limit|credits? total|lifetime (total|cap|credit|allowance|quota)|until [^.]*used|in total \(not per month\)|not per month|credits? with no renewals|one-time (signup )?(allocation|grant) only|0 recurring/i;
+export function hasFiniteComponent(s) {
+  // A standing tier beside a finite component (Alai: unlimited
+  // presentations, 300 AI credits with no renewals) is sustainable
+  // for the standing part only; the finite part must be labelled.
+  const t = `${s.expires || ""} ${s.free_tier || ""}`;
+  return /finite|no renewals|does not renew|credits? total|one-time credits?/i.test(t) &&
+    /unlimited|free forever|per month|monthly|daily/i.test(t);
+}
 export function isFiniteFree(s) {
   return s.offer_type === "finite_free" || s.offer_type === "trial_credit" ||
     FINITE_RE.test(String(s.expires || "")) ||
@@ -53,6 +61,8 @@ export function isSustainableFree(s) {
   // Listen-only (0 download/export) and development-only quotas are
   // not a usable $0 stack pick (Kits/NewsAPI shape).
   if (/\b0 (download|export)/i.test(ft) ||
+      /\bno downloads?\b|downloads? (not included|unavailable|disabled)|listen[- ]only|previews? only \(no downloads?\)/i.test(ft + " " + (s.notes || "")) ||
+      /amount unpublished|unpublished (daily )?(amount|quota|limit)|quota unpublished/i.test(ft) ||
       /development\/?testing only|development-environment only|not for (staging or )?production/i.test(ft + " " + (s.notes || "")))
     return false;
   if (/free trial|one-time (credits?|grant)|no card for trial/i.test(ft) &&
@@ -161,6 +171,7 @@ export function allCategories(services) {
   return [...new Set(services.map(s => s.category))].sort()
     .map(category => ({ category, hasFree: free.has(category) }));
 }
+const qualityRank = s => ({ frontier: 4, strong: 3, good: 2, basic: 1 }[s.quality_tier] || 0);
 export function stack0(services, categories, { noCardOnly = false } = {}) {
   categories = [...new Set(categories || [])]; // duplicates never double-count
   const picks = [], missing = [];
@@ -170,6 +181,8 @@ export function stack0(services, categories, { noCardOnly = false } = {}) {
       .sort((a, b) =>
         (a.card_required === false ? 0 : a.card_required === null ? 1 : 2) -
         (b.card_required === false ? 0 : b.card_required === null ? 1 : 2) ||
+        qualityRank(b) - qualityRank(a) ||
+        (b.generosity_score ?? -1) - (a.generosity_score ?? -1) ||
         String(b.verified_at).localeCompare(String(a.verified_at)) ||
         a.name.localeCompare(b.name));
     if (pool.length) picks.push({ category: cat, service: pool[0], alternatives: pool.slice(1, 4) });
@@ -204,6 +217,7 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
   // an API request needs a free API (hasFreeApi), not just an API product.
   const accessOk = s => !accessType ||
     (accessType === "api" ? hasFreeApi(s)
+      : accessType === "both" ? (s.access_type === "both" && hasFreeApi(s))
       : s.access_type === accessType ||
         (accessType === "app" && s.access_type === "both"));
   const all = services.filter(s => s.has_free_tier &&
@@ -223,6 +237,12 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
           (es ? "tarjeta requerida" : "card required"),
       es ? `nivel gratuito verificado el ${s.verified_at}`
          : `free tier verified ${s.verified_at}`,
+      s.api_free_tier === false
+        ? (es ? "solo app: sin nivel gratuito de API" : "app-only free tier: no free API tier") : null,
+      hasFiniteComponent(s)
+        ? (es ? "incluye un componente finito que no se renueva" : "includes a finite component that does not renew") : null,
+      /\bno downloads?\b|\b0 download/i.test(s.free_tier || "")
+        ? (es ? "sin descargas en el nivel gratuito" : "no downloads on the free tier") : null,
       isSustainableFree(s)
         ? (es ? "recurrente sostenible (se renueva)" : "sustainable recurring (replenishes)")
         : isFiniteFree(s)
@@ -288,8 +308,16 @@ export function parseCeilings(text) {
     // is about the free plan.
     if (/\b(paid|pro|premium|business|enterprise|upgrade|growth|scale|team plan)\b/.test(c) &&
         !/\bfree\b/.test(c)) return true;
-    if (/per[- ](project|app|site|workspace|team|organization|organisation|org|account|repository|repo)\b/.test(c))
+    if (/per[- ](project|app|site|workspace|team|organization|organisation|org|account|repository|repo|user|seat|member|model|type|product)\b/.test(c))
       return true; // per-project quota is not a total ceiling
+    // Slash qualifiers: "500 requests/month/workspace",
+    // "100k tokens/day/model" are per-unit quotas, not totals.
+    if (/\/(workspace|account|user|seat|member|model|project|app|site|team|org|organization|organisation|repo|repository|type|product)\b/.test(c))
+      return true;
+    // One free service per type/product (Aiven): each figure belongs
+    // to a different product, none is a general storage ceiling.
+    if (/one free service per (type|product)|per (type|product)\b[^.]*\bfree\b/i.test(t))
+      return true;
     if (/per[- ]file|per[- ]upload|max(imum)? file|file size|upload size|file uploads?/.test(c))
       return true;
     // "5 GB each" is a per-item limit, not a total ceiling.
@@ -466,7 +494,7 @@ async function init(root) {
     s.card_required === null ? t("card unknown", "tarjeta desconocida") : t("card required", "tarjeta requerida");
   const lang = es ? "es" : "en";
   const noFreeSuffix = t(" (no verified free tier)", " (sin nivel gratuito verificado)");
-  const row = s => `<li><a href="/services/${esc(s.id)}/">${esc(s.name)}</a>${s.has_free_tier === false ? ` <strong>(${t("no verified free tier", "sin nivel gratuito verificado")})</strong>` : ""} — ${esc(s.free_tier)} <small>(${esc(categoryLabel(s.category, lang))} · ${card(s)} · ${t("verified", "verificado")} ${esc(s.verified_at)} · <a href="${esc(s.source_url)}" rel="noopener">${t("official source", "fuente oficial")}</a>)</small></li>`;
+  const row = s => `<li><a href="/services/${esc(s.id)}/">${esc(s.name)}</a>${s.has_free_tier === false ? ` <strong>(${t("no verified free tier", "sin nivel gratuito verificado")})</strong>` : s.offer_type === "finite_free" ? ` <strong>(${t("finite free quota, does not renew", "cuota gratuita finita, no se renueva")})</strong>` : ""}${s.service_status && s.service_status !== "open" ? ` <strong>(${esc(s.service_status.replace("_", " "))})</strong>` : ""} — ${esc(s.free_tier)} <small>(${esc(categoryLabel(s.category, lang))} · ${card(s)} · ${t("verified", "verificado")} ${esc(s.verified_at)} · <a href="${esc(s.source_url)}" rel="noopener">${t("official source", "fuente oficial")}</a>)</small></li>`;
   const kind = root.dataset.retention;
 
   if (kind === "ceiling") {
@@ -630,7 +658,7 @@ async function init(root) {
             ? t("No verified no-card free option for", "Sin opción gratuita sin tarjeta verificada para")
             : t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}${fd.get("nocard") === "on" ? t(" (card-unknown services are not counted as no-card).", " (los servicios con tarjeta desconocida no cuentan como sin tarjeta).") : ""}</p>` : "") +
           `<p><button type="button" data-copy-stack0>${t("Copy share link", "Copiar enlace")}</button> <span data-copy-status role="status"></span></p>` +
-          `<p><small>${t("Pick order per category: verified no-card first, then card-unknown, then card-required; inside each group, most recently verified first (name breaks ties). ", "Orden por categoría: primero sin tarjeta verificada, luego tarjeta desconocida, luego tarjeta requerida; dentro de cada grupo, verificación más reciente primero (el nombre desempata). ")}${t("Recurring free tiers only (a signup bonus on top is fine) — trials, one-time credits and finite non-renewing quotas are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes (un bono de registro encima vale): pruebas temporales, créditos únicos y cuotas finitas que no se renuevan quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
+          `<p><small>${t("Pick order per category: verified no-card first, then card-unknown, then card-required; inside each group, recorded quality tier, terms score, then most recently verified (name breaks ties). ", "Orden por categoría: primero sin tarjeta verificada, luego tarjeta desconocida, luego tarjeta requerida; dentro de cada grupo, calidad registrada, puntuación de términos y verificación más reciente (el nombre desempata). ")}${t("Recurring free tiers only (a signup bonus on top is fine) — trials, one-time credits and finite non-renewing quotas are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes (un bono de registro encima vale): pruebas temporales, créditos únicos y cuotas finitas que no se renuevan quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
         const r = quiz(services, { useCase: fd.get("use") || "",
           noCardOnly: fd.get("nocard") === "on",
@@ -811,9 +839,10 @@ async function init(root) {
     }
   });
   deleteBtn?.addEventListener("click", async () => {
-    if (!confirm(t("Delete your account, favorites sync and public stack?", "¿Borrar tu cuenta, sincronización y stack público?"))) return;
+    if (!confirm(t("Delete your account, favorites sync, public stack and this browser's local Mi Stack?", "¿Borrar tu cuenta, sincronización, stack público y el Mi Stack local de este navegador?"))) return;
     try { await api("/api/account", { method: "DELETE" });
-      showSignedOut(t("Account deleted.", "Cuenta borrada.")); }
+      localStorage.removeItem(LS_STACK);
+      showSignedOut(t("Account and local Mi Stack deleted.", "Cuenta y Mi Stack local borrados.")); }
     catch (err) {
       if (err?.status === 401) showSignedOut(errText(err));
       else if (status) status.textContent = errText(err);

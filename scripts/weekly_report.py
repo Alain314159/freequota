@@ -42,26 +42,35 @@ _BETTER = re.compile(r"\b(added|raised|increased|expanded|now free|moved .* to f
                      r"new free|free tier (?:added|launched)|doubled)\b", re.I)
 _CARD = re.compile(r"\b(card|credit card)\b", re.I)
 _PRICE = re.compile(r"(\$|price|paid_from|per month|/month|/year)", re.I)
-_CORRECTION = re.compile(r"^(correct|update|set |note|add )|verified|"
+_CORRECTION = re.compile(r"^(correction|correct|update|set |note|add )|verified|"
                          r"already|catch|wording|clarif", re.I)
+_EXPLICIT_CORRECTION = re.compile(r"^\s*correction\s*:", re.I)
+_CARD_EVENT = re.compile(r"card (?:now |requirement |is )?(?:required|requirement|removed|dropped|added|no longer)|now requires? (?:a )?(?:credit )?card|no (?:credit )?card (?:now|required|needed)", re.I)
+_PRICE_EVENT = re.compile(r"price (?:increased|decreased|changed|raised|cut|now)|paid_from (?:changed|now|.*\$)|(?:raised|lowered|increased|decreased) .*\$|\$[\d.]+\s*(?:->|→|to)\s*\$", re.I)
 
 
-def classify(summary):
-    """Conservative type; correction wording wins over event words so
-    dataset catch-ups are never dressed up as policy news."""
+def classify(summary, change_type=None):
+    """Explicit Correction:/type=correction wins; provider events
+    (removed/worsened/improved) beat generic correction wording like
+    "verified"/"added" inside the summary; card/price only when the
+    card requirement or the price is the event, not a mention."""
     s = summary or ""
-    if _CORRECTION.search(s) and not _REMOVED.search(s):
+    if change_type == "correction" or _EXPLICIT_CORRECTION.search(s):
         return "correction"
     if _REMOVED.search(s):
         return "free_removed"
-    if _CARD.search(s):
+    if _CARD_EVENT.search(s) and not re.match(r"^\s*(correct|update|set |note|added|add )", s, re.I):
         return "card"
     if _WORSE.search(s):
         return "free_worsened"
+    if _PRICE_EVENT.search(s):
+        return "price"
+    if _BETTER.search(s) and not _CORRECTION.search(s):
+        return "free_improved"
+    if _CORRECTION.search(s):
+        return "correction"
     if _BETTER.search(s):
         return "free_improved"
-    if _PRICE.search(s):
-        return "price"
     return "other"
 
 
@@ -85,7 +94,7 @@ def load_changes(root=ROOT):
             d = date.fromisoformat(c.get("date") or "")
         except ValueError:
             continue
-        out.append({**c, "_date": d, "kind": "correction" if c.get("type") == "correction" else classify(c.get("summary") or c.get("change"))})
+        out.append({**c, "_date": d, "kind": classify(c.get("summary") or c.get("change"), c.get("type"))})
     return out
 
 

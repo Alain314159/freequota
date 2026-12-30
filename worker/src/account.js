@@ -52,8 +52,9 @@ export function stackCardSvg(stack){
   const clip=(t,n)=>[...String(t)].length>n?[...String(t)].slice(0,n-1).join("")+"…":String(t);
   const names=clip(stack.services.slice(0,6).map(s=>s.name).join(" · ")||"No services yet",72);
   const title=clip(stack.title,42);
-  const freeCount=stack.services.filter(s=>s.has_free_tier).length;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" role="img" aria-label="${esc(title)} on FreeQuota"><rect width="640" height="120" rx="12" fill="#171221"/><text x="24" y="38" font-family="system-ui" font-size="20" fill="#fff">${esc(title)}</text><text x="24" y="66" font-family="system-ui" font-size="14" fill="#cbb8ff">${esc(names)}</text><text x="24" y="94" font-family="system-ui" font-size="13" fill="#9a8fb5">${freeCount} of ${stack.services.length} with a verified free tier · FreeQuota · updated ${esc(stack.updated_at.slice(0,10))}</text></svg>`;
+  const freeCount=stack.services.filter(s=>s.offer_type==="recurring_free"&&(s.service_status||"open")==="open").length;
+  const finiteCount=stack.services.filter(s=>s.offer_type==="finite_free").length;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" role="img" aria-label="${esc(title)} on FreeQuota"><rect width="640" height="120" rx="12" fill="#171221"/><text x="24" y="38" font-family="system-ui" font-size="20" fill="#fff">${esc(title)}</text><text x="24" y="66" font-family="system-ui" font-size="14" fill="#cbb8ff">${esc(names)}</text><text x="24" y="94" font-family="system-ui" font-size="13" fill="#9a8fb5">${freeCount} of ${stack.services.length} with a real recurring free tier${finiteCount?` (+${finiteCount} finite)`:""} · FreeQuota · updated ${esc(stack.updated_at.slice(0,10))}</text></svg>`;
 }
 export function readmeSnippet(stack,origin){
   const title=String(stack.title||"").replace(/[\[\]()\\]/g,"\\$&").replace(/\s+/g," ");
@@ -90,9 +91,13 @@ async function sessionAccount(req,env,now){
 }
 const favs=a=>JSON.parse(a.favorites||"[]");
 function publicStack(a,origin){
-  const services=favs(a).map(id=>BY_ID.get(id)).filter(Boolean).map(s=>({id:s.id,name:s.name,category:s.category,has_free_tier:!!s.has_free_tier,free_tier:s.free_tier,card_required:s.card_required,verified_at:s.verified_at,source_url:s.source_url,page_url:`${SITE}/services/${s.id}/`}));
+  const services=favs(a).map(id=>BY_ID.get(id)).filter(Boolean).map(s=>({id:s.id,name:s.name,category:s.category,has_free_tier:!!s.has_free_tier,offer_type:s.offer_type||null,service_status:s.service_status||"open",api_free_tier:s.api_free_tier??null,free_tier:s.free_tier,card_required:s.card_required,verified_at:s.verified_at,source_url:s.source_url,page_url:`${SITE}/services/${s.id}/`}));
   const stack={slug:a.stack_slug,title:a.stack_title,public:!!a.stack_public,updated_at:new Date(a.updated_at).toISOString(),services,
-    count:services.length,removed_unknown:favs(a).length-services.length};
+    count:services.length,removed_unknown:favs(a).length-services.length,
+    real_free_count:services.filter(x=>x.offer_type==="recurring_free"&&x.service_status==="open").length,
+    finite_free_count:services.filter(x=>x.offer_type==="finite_free").length,
+    no_free_count:services.filter(x=>!x.has_free_tier).length,
+    closed_or_winding_down_count:services.filter(x=>["closed","winding_down"].includes(x.service_status)).length};
   stack.readme_markdown=readmeSnippet(stack,origin);return stack;
 }
 async function requestLink(req,env,now){
@@ -109,11 +114,16 @@ async function requestLink(req,env,now){
   if(!recent||now-recent.created_at>=15*60e3){
     const token=tok();
     await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at,pending_favorites,pending_locale) VALUES(?,'magic',?,?,?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now,JSON.stringify(v.favorites),v.locale).run();
-    const link=`${SITE}/account/?token=${token}`;
-    const es=v.locale==="es";
+    const es=v.locale==="es";const link=`${SITE}${es?"/es":""}/account/?token=${token}`;
     await env.DB.prepare("INSERT INTO account_outbox(account_id,kind,payload,created_at) VALUES(?,'magic',?,?)").bind(a.id,JSON.stringify({to:v.email,subject:es?"Tu enlace de acceso a FreeQuota (2 horas)":"Your FreeQuota sign-in link (2 hours)",body:[es?"Abre este enlace para entrar sin contraseña y sincronizar tus favoritos:":"Open this link to sign in without a password and sync your favorites:","",link,"",es?"Caduca en 2 horas y sirve una sola vez. Si no fuiste tú, ignora este correo.":"It expires in 2 hours and works once. If this was not you, ignore this email.","","— zorvanx, FreeQuota"].join("\n"),magic_url:link}),now).run();
   }
-  return json({ok:true,status:"magic_link_queued",note:"If that address can sign in, a one-time link (2 hours) was queued. No password needed."});
+  const throttled=!!recent&&now-recent.created_at<15*60e3;
+  const es=v.locale==="es";
+  return json({ok:true,status:"magic_link_queued",throttled,
+    ...(throttled?{retry_after_seconds:Math.ceil((15*60e3-(now-recent.created_at))/1000)}:{}),
+    note:throttled
+      ?(es?"Ya se envió un enlace hace poco; usa ese correo o espera 15 minutos para pedir otro.":"A link was already queued recently; use that email or wait 15 minutes to request another.")
+      :(es?"Si esa dirección puede entrar, se envió un enlace de un solo uso (2 horas). Sin contraseña.":"If that address can sign in, a one-time link (2 hours) was queued. No password needed.")});
 }
 async function exchange(req,env,now){
   const b=await req.json().catch(()=>null);const token=String(b?.token||"");

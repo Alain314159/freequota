@@ -67,7 +67,8 @@ const CORS = { "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Owner-Token, Authorization" };
 const json = (o, s = 200) => new Response(JSON.stringify(o),
-  { status: s, headers: { "Content-Type": "application/json", ...CORS } });
+  { status: s, headers: { "Content-Type": "application/json",
+    "Cache-Control": "no-store", ...CORS } });
 async function sha(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -103,14 +104,29 @@ function hostOf(url) { try { return new URL(url).hostname.toLowerCase(); } catch
 // Domains whose control proves ownership of this listing: the hosts of
 // the official url/source_url and their registrable domains. Nothing
 // else counts — a lookalike or unrelated domain can never claim.
+// Generic platforms: an inbox at github.com/google.com/... proves
+// nothing about a listing whose source happens to live there. Only
+// the exact host counts, never the platform registrable domain.
+export const GENERIC_PLATFORM_DOMAINS = new Set([
+  "github.com", "gitlab.com", "google.com", "microsoft.com",
+  "amazon.com", "apple.com", "meta.com", "facebook.com",
+  "notion.so", "notion.site", "wordpress.com", "blogspot.com",
+  "medium.com", "substack.com", "atlassian.net", "zendesk.com",
+  "intercom.io", "hubspot.com", "salesforce.com", "oracle.com",
+  "ibm.com", "adobe.com", "cloudflare.com", "vercel.app",
+  "netlify.app", "herokuapp.com", "firebaseapp.com", "web.app"]);
 export function acceptableDomains(service) {
   const out = new Set();
   for (const u of [service?.url, service?.source_url]) {
     const h = hostOf(u || "");
     if (!h) continue;
-    out.add(h.replace(/^www\./, ""));
     const reg = registrableDomain(h);
-    if (reg) out.add(reg);
+    if (reg && GENERIC_PLATFORM_DOMAINS.has(reg)) {
+      if (h.replace(/^www\./, "") !== reg) out.add(h.replace(/^www\./, ""));
+    } else {
+      out.add(h.replace(/^www\./, ""));
+      if (reg) out.add(reg);
+    }
   }
   return [...out].sort();
 }
@@ -139,6 +155,7 @@ export function completeness(service, now = Date.now()) {
     ["source_url", /^https:\/\//.test(service?.source_url || "")],
     ["access_type", !!service?.access_type],
     ["verified_at_fresh", /^\d{4}-\d{2}-\d{2}$/.test(service?.verified_at || "") &&
+      now - Date.parse(service.verified_at) >= -86400e3 &&
       now - Date.parse(service.verified_at) <= 90 * 86400e3],
   ];
   const present = checks.filter(([, ok]) => ok).map(([f]) => f);
@@ -155,6 +172,7 @@ export function claimState(row, now = Date.now()) {
   if (row.status === "pending")
     return now - row.created_at > CLAIM_PENDING_TTL_MS ? "expired" : "pending";
   if (row.status !== "verified") return row.status; // revoked|superseded
+  if ((row.reconfirmed_at || row.verified_at) > now + 86400e3) return "stale"; // future-dated
   const due = (row.reconfirmed_at || row.verified_at) + RECONFIRM_PERIOD_MS;
   if (now <= due) return "verified";
   if (now <= due + RECONFIRM_GRACE_MS) return "reconfirm_due";
@@ -455,8 +473,10 @@ async function activateClaim(env, row, now, origin) {
     reconfirmed_at=?, owner_token_hash=?, token_hash=? WHERE id=? AND status='pending'`)
     .bind(now, now, await sha(ownerToken), await sha(reconfirmToken), row.id).run();
   if (!upd.meta.changes) return null; // lost a race: already activated/superseded
+  // Supersede pending AND previously verified claims: the old owner
+  // token must stop working when a new claim activates (cycle23).
   await env.DB.prepare(`UPDATE service_claims SET status='superseded'
-    WHERE service_id=? AND status='pending' AND id<>?`).bind(row.service_id, row.id).run();
+    WHERE service_id=? AND status IN ('pending','verified') AND id<>?`).bind(row.service_id, row.id).run();
   const service = SERVICE_BY_ID.get(row.service_id);
   const reconfirmUrl = `${origin}/api/service-claim/reconfirm?token=${reconfirmToken}`;
   await queueMail(env, row.id, "verified", {
@@ -778,7 +798,7 @@ export async function handleClaim(req, env, { now = Date.now(), fetchImpl = fetc
     const b = completenessBadge(service, row, now);
     return new Response(req.method === "HEAD" ? null : b.svg,
       { status: b.status, headers: { "Content-Type": "image/svg+xml",
-        "Cache-Control": b.status >= 400 ? "no-store" : "public, max-age=3600",
+        "Cache-Control": b.status >= 400 ? "no-store" : "public, max-age=300",
         ...CORS } });
   }
   return json({ error: "unknown service-claim endpoint" }, 404);

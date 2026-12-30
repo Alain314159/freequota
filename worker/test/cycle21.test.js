@@ -55,8 +55,8 @@ test("cycle21 MCP parse/batch", () => {
   assert.equal(handleMcp([]).body.error.code, -32600);
 });
 
-test("cycle21 pledge strict types, HEAD, cache-control, cache21", async () => {
-  assert.equal(CACHE_VERSION, "22"); // cycle22
+test("cycle21 pledge strict types, HEAD, cache-control, cache23", async () => {
+  assert.equal(CACHE_VERSION, "23"); // cycle23
   const env = { ANALYTICS_SALT: "t" };
   for (const amount of ["5", true, 1.5, 10001]) {
     const r = await worker.fetch(new Request("https://w/api/pledge", {

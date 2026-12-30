@@ -96,6 +96,40 @@ const categoryLabel = (c, lang) =>
 const useCaseLabel = (u, lang) =>
   (lang === "es" ? USE_LABELS_ES[u] : USE_LABELS_EN[u]) ||
   USE_LABELS_EN[u] || humanLabel(u);
+/* ES/EN taxonomy labels are searchable as the taxonomy itself:
+   "edición de imágenes con IA", "bases de datos", "API de LLM",
+   "comercio electrónico", "citas y horarios" = that category/use,
+   never a bag of words. Category labels match category only, use
+   labels use-case only (chat the category != chat the use case). */
+const TAXONOMY_LABELS = (() => {
+  const m = new Map();
+  const normKey = (x) => String(x || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/&/g, " y ").replace(/[^a-z0-9]+/g, " ").trim();
+  const add = (label, slug, kind) => {
+    const k = normKey(label);
+    if (k && !m.has(k)) m.set(k, { slug, kind });
+  };
+  for (const [slug, label] of Object.entries(CATEGORY_LABELS_ES)) add(label, slug, "category");
+  for (const [slug, label] of Object.entries(CATEGORY_LABELS_EN)) add(label, slug, "category");
+  for (const [slug, label] of Object.entries(USE_LABELS_ES)) add(label, slug, "use");
+  for (const [slug, label] of Object.entries(USE_LABELS_EN)) add(label, slug, "use");
+  for (const slug of Object.keys(CATEGORY_LABELS_EN)) {
+    add(slug, slug, "category"); add(slug.replace(/-/g, " "), slug, "category");
+  }
+  for (const slug of Object.keys(USE_LABELS_EN)) {
+    add(slug, slug, "use"); add(slug.replace(/-/g, " "), slug, "use");
+  }
+  // Ambiguous bare words keep the historic category-or-use meaning.
+  for (const slug of ["chat", "database", "design", "email", "hosting",
+      "maps", "payments", "security", "storage", "testing", "translation",
+      "video", "analytics", "auth", "cms", "docs", "forms", "legal",
+      "marketing", "monitoring", "queues", "scheduling", "support"])
+    if (CATEGORY_LABELS_EN[slug] && USE_LABELS_EN[slug])
+      m.set(normKey(slug), { slug, kind: "both" });
+  m.set("soporte", { slug: "ai-support", kind: "category" });
+  m.set("support", { slug: "ai-support", kind: "category" });
+  return [...m.entries()].sort((a, b) => b[0].length - a[0].length);
+})();
 
 /* One-time trial/credit/package is not a recurring free tier: label it as
    such instead of a bare "No free tier" beside "1M free tokens". */
@@ -151,12 +185,12 @@ const SYN = {
   imagen: ["images", "image", "photo"], imagenes: ["images", "image", "photo"],
   picture: ["images", "image"], pictures: ["images", "image"], photo: ["images", "image", "photo"], photos: ["images", "image", "photo"],
   dibujar: ["images", "image", "art", "illustration"], dibujo: ["images", "art", "illustration"], ilustracion: ["images", "illustration", "art"],
-  arte: ["art", "images"], art: ["art", "images"],
+  arte: ["art"], art: ["art", "images"],
   video: ["video", "videos"], videos: ["video", "videos"],
   musica: ["music", "song", "songs"], music: ["music", "song", "songs"],
   cancion: ["music", "song", "songs"], canciones: ["music", "song", "songs"], song: ["music", "song"], songs: ["music", "song"],
   voz: ["voice", "speech", "tts"], voces: ["voice", "speech", "tts"], voice: ["voice", "speech"], voices: ["voice", "speech"], hablar: ["voice", "speech", "chat"], speak: ["voice", "speech"],
-  audio: ["audio", "voice", "speech", "music"],
+  audio: ["audio", "voice", "speech"],
   codigo: ["code", "coding", "programming"], code: ["code", "coding"], programar: ["code", "coding", "programming"],
   programacion: ["code", "coding", "programming"], programming: ["code", "coding"],
   desarrollar: ["code", "developer"], desarrollo: ["code", "developer", "coding"], desarrollador: ["code", "developer"],
@@ -167,17 +201,17 @@ const SYN = {
   escritura: ["write", "writing"], redaccion: ["write", "writing"], textos: ["write", "text", "writing"],
   chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chatbot", "ai-support", "chat", "support"], chatbots: ["chatbot", "ai-support", "chat"],
   asistente: ["assistant"], assistant: ["assistant", "chat"],
-  investigar: ["research", "search"], investigacion: ["research", "search"], investigaciones: ["research", "search"],
-  research: ["research", "search"], buscar: ["search", "research"], busqueda: ["search", "research"], search: ["search", "research"],
+  investigar: ["research", "search"], investigacion: ["research"], investigaciones: ["research"],
+  research: ["research"], buscar: ["search"], busqueda: ["search", "research"], search: ["search", "research"],
   estudiar: ["study", "education", "learning", "tutor"], study: ["study", "education", "learning"],
   aprender: ["study", "learning", "education"], learn: ["study", "learning", "education"], learning: ["study", "learning"],
   escuela: ["study", "education"], colegio: ["study", "education"], universidad: ["study", "education", "research"],
   ingles: ["language learning", "english"], english: ["language learning", "english"],
-  idioma: ["language", "translation", "translate"], idiomas: ["language", "translation", "translate"],
+  idioma: ["language", "translation"], idiomas: ["language", "translation"],
   language: ["language", "translation"], languages: ["language", "translation"],
   traducir: ["translate", "translation", "translator"], translate: ["translate", "translation"],
   traduccion: ["translation", "translate"], translation: ["translation", "translate"],
-  diseno: ["design", "images"], design: ["design", "images"], disenador: ["design"],
+  diseno: ["design"], design: ["design"], disenador: ["design"],
   logo: ["logo", "logos", "branding"], logos: ["logo", "logos", "branding"],
   marca: ["brand", "branding", "logo"], branding: ["branding", "brand", "logo"],
   agente: ["agents", "agent", "automation"], agentes: ["agents", "agent"], agent: ["agents", "agent"], agents: ["agents", "agent"],
@@ -193,18 +227,18 @@ const SYN = {
   job: ["career", "job", "resume"], resume: ["resume", "career"], cv: ["resume", "career"],
   tienda: ["ecommerce", "store", "shop"], vender: ["ecommerce", "store", "shop"], shop: ["ecommerce", "shop", "store"],
   store: ["ecommerce", "store"], ecommerce: ["ecommerce", "store"],
-  datos: ["data", "database", "analytics"], data: ["data", "database"],
+  datos: ["data", "database"], data: ["data", "database"],
   database: ["database", "postgres", "sql"], bases: ["database"], sql: ["database", "sql", "postgres"],
   alojar: ["hosting", "deploy"], hosting: ["hosting", "deploy"], desplegar: ["hosting", "deploy", "deployment"],
   deploy: ["hosting", "deploy", "deployment"],
   web: ["website", "web", "builder"], website: ["website", "web", "builder"],
   pagina: ["website", "web", "builder"], sitio: ["website", "web", "builder"],
-  correo: ["email", "mail", "inbox"], email: ["email", "mail"], mail: ["email", "mail"],
-  mensajes: ["chat", "email", "messaging"], messages: ["chat", "email", "messaging"],
+  correo: ["email", "mail"], email: ["email", "mail"], mail: ["email", "mail"],
+  mensajes: ["messaging", "chat"], messages: ["messaging", "chat"],
   salud: ["health", "medical"], health: ["health", "medical"],
   legal: ["legal", "law"], abogado: ["legal", "law"], lawyer: ["legal", "law"],
-  finanzas: ["finance", "payments", "money"], finance: ["finance", "payments"],
-  dinero: ["finance", "payments", "money"], pagos: ["payments", "finance"], payments: ["payments", "finance"],
+  finanzas: ["finance"], finance: ["finance", "payments"],
+  dinero: ["finance", "payments"], pagos: ["payments", "finance"], payments: ["payments", "finance"],
   transcribir: ["transcription", "transcribe", "speech-to-text", "stt", "whisper", "transcript"],
   transcribe: ["transcription", "transcribe", "speech-to-text", "stt"],
   transcripcion: ["transcription", "transcript", "speech-to-text"], transcription: ["transcription", "transcript"],
@@ -240,8 +274,8 @@ const SYN = {
   generativa: ["ai", "llm"], generative: ["ai", "llm"], app: ["app", "apps"],
   aplicacion: ["app", "apps"], aplicaciones: ["app", "apps"],
   soporte: ["support", "ai-support", "customer support"], support: ["support", "ai-support", "customer support"],
-  cliente: ["customer", "support", "ecommerce"], clientes: ["customer", "support"],
-  redes: ["social", "marketing"], social: ["social", "marketing"],
+  cliente: ["customer", "support"], clientes: ["customer", "support"],
+  redes: ["social"], social: ["social"],
   ruido: ["noise cancellation", "noise", "cleanup"], noise: ["noise cancellation", "noise"],
   retrato: ["portrait", "headshot", "photo"], perfil: ["headshot", "portrait", "photo"],
   headshot: ["headshot", "headshots", "portrait"], headshots: ["headshot", "headshots", "portrait"],
@@ -271,13 +305,19 @@ const SYN = {
   cierre: ["closed", "winding down"], closed: ["closed"],
   nube: ["cloud"], cloud: ["cloud"],
   educacion: ["education", "study", "learning"], productividad: ["productivity"],
-  inmobiliaria: ["real-estate", "real estate"], ventas: ["ecommerce", "sales", "marketing"],
+  inmobiliaria: ["real-estate", "real estate"], ventas: ["ecommerce", "sales"],
   observabilidad: ["observability", "monitoring"], formularios: ["forms", "form"],
   formulario: ["forms", "form"], colas: ["queues", "queue"], cola: ["queues", "queue"],
   seguridad: ["security"], calendario: ["scheduling", "calendar"],
   inversion: ["finance", "investing", "stocks"], inversiones: ["finance", "investing", "stocks"],
   invertir: ["finance", "investing"], sms: ["sms"],
   ventas_online: ["ecommerce"],
+  citas: ["scheduling", "calendar", "booking"], cita: ["scheduling", "calendar"],
+  secretos: ["secrets"], secreto: ["secrets"], errores: ["error-tracking", "errors"],
+  comercio: ["ecommerce"], electronico: ["ecommerce"],
+  infraestructura: ["ai-infra", "infrastructure"], edicion: ["ai-image-editing", "editing"],
+  seguimiento: ["monitoring", "tracking"], horarios: ["scheduling"],
+  agentes_ia: ["ai-agents"],
 };
 
 /* Stem-keyed synonym lookup: Spanish nouns/plurals (investigación,
@@ -438,11 +478,11 @@ const INTENT_FILTERS = [
   [/\b(con vencimiento|con caducidad|que (caduque|venza|expire)|with expiry|expires soon|expiring)\b/, "hasExpire", true],
 ];
 const INTENT_LABELS = {
-  card_required: "card required / unknown",
-  watermark_free: "no watermark",
-  ads_free_tier: "no ads",
-  trains_on_data_free: "does not train on your data",
-  commercial_use_free: "commercial use allowed",
+  card_required: "card required",
+  watermark_free: "watermark on free tier",
+  ads_free_tier: "ads on free tier",
+  trains_on_data_free: "trains on free-tier data",
+  commercial_use_free: "commercial use on free tier",
 };
 
 /* Parse a raw query into AND-groups + intent filters. */
@@ -483,7 +523,7 @@ function parseQuery(q) {
     DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
     (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
   raw = raw.replace(/\bpero\b/g, " ");
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", union: null };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", taxonomyKind: "", union: null, access: null, excludedCountries: [] };
   // "fotos o videos" / "images or videos" is a UNION, not an AND that
   // only services doing both survive. Decision connectors were already
   // propagated above ("sin tarjeta o anuncios"); neutral "con o sin"
@@ -527,14 +567,26 @@ function parseQuery(q) {
     "arabia saudita": "SA", "saudi arabia": "SA", qatar: "QA", catar: "QA",
     marruecos: "MA", morocco: "MA", argelia: "DZ", algeria: "DZ",
     etiopia: "ET", ethiopia: "ET", ghana: "GH", angola: "AO" };
+  // Negated country is the opposite filter (known-excluded only),
+  // never the availability filter: "no disponible en Cuba", "Cuba no".
   for (const [name, code] of Object.entries(COUNTRY_NAMES)) {
-    const re = new RegExp("\\b(?:disponible en |available in |funciona en |works in |desde |in |en )?" +
-      name.replace(/ /g, "\\s+") + "\\b");
+    const nm = name.replace(/ /g, "\\s+");
+    const neg = new RegExp("\\b(?:no disponible en|no funciona en|not available in|unavailable in|not in|no en|fuera de|excluido en|excluded in)\\s+(?:the\\s+|los\\s+|las\\s+|el\\s+|la\\s+)?" + nm + "\\b|\\b" + nm + "\\s+(?:no disponible|not available|no|excluido|excluded)\\b|^no\\s+" + nm + "$");
+    if (neg.test(raw)) {
+      if (!parsed.excludedCountries.includes(code)) parsed.excludedCountries.push(code);
+      raw = raw.replace(new RegExp(neg.source, "g"), " ").replace(/\s+/g, " ").trim();
+    }
+  }
+  for (const [name, code] of Object.entries(COUNTRY_NAMES)) {
+    const re = new RegExp("\\b(?:disponible en |available in |funciona en |works in |desde |in |en )?(?:the |los |las |el |la )?" +
+      name.replace(/ /g, "\\s+") + "(?:\\s+(?:disponible|available))?\\b");
     // Bare country name only when it is the whole query or follows an
     // availability preposition, so "china" the model origin in a longer
     // query is not silently a country filter.
-    if (raw === name || new RegExp("\\b(disponible en|available in|funciona en|works in|desde|en|in)\\s+" +
-        name.replace(/ /g, "\\s+") + "\\b").test(raw)) {
+    if (raw === name || raw === "the " + name ||
+        new RegExp("\\b(disponible en|available in|funciona en|works in|desde|en|in)\\s+(?:the\\s+|los\\s+|las\\s+|el\\s+|la\\s+)?" +
+        name.replace(/ /g, "\\s+") + "\\b").test(raw) ||
+        new RegExp("\\b" + name.replace(/ /g, "\\s+") + "\\s+(disponible|available)\\b").test(raw)) {
       if (!parsed.countries.includes(code)) parsed.countries.push(code);
       raw = raw.replace(re, " ").replace(/\s+/g, " ").trim();
     }
@@ -542,6 +594,49 @@ function parseQuery(q) {
   if (parsed.countries.length) parsed.country = parsed.countries[0];
   consume(/\b(free api|api gratis|api gratuita|api gratuito|free api tier|api free tier)\b/,
     () => { parsed.freeApi = true; parsed.freeOnly = true; });
+  // Taxonomy label/slug + intent: "database sin tarjeta",
+  // "bases de datos gratis", "sin tarjeta chat" is the taxonomy
+  // filter AND the intent (monotone subset), not a text search.
+  {
+    const INTENT_WORDS = /^(sin|con|no|gratis|gratuito|gratuita|free|de|pago|paid|tarjeta|card|anuncios|ads|marca|agua|watermark|uso|comercial|commercial|use|entrenamiento|training|prueba|trial|creditos|credits|vencimiento|expiry|never|nunca|vence|pero|but|y|and|only|solo|disponible|available|en|in|the|los|las|el|la|credito|requerida|required|desconocida|unknown|importa|igual|quiero|necesito|busco|evitar|without|not|o|or|ni|me|da|hace|que|para|una|un|a|an)$/;
+    const normRaw = raw.replace(/-/g, " ").replace(/\s+/g, " ").trim();
+    for (const [label, hit] of TAXONOMY_LABELS) {
+      if (normRaw === label) {
+        parsed.taxonomy = hit.slug; parsed.taxonomyKind = hit.kind; raw = ""; break;
+      }
+      for (const [part, rest] of [
+          [normRaw.startsWith(label + " ") ? label : null, normRaw.slice(label.length + 1)],
+          [normRaw.endsWith(" " + label) ? label : null, normRaw.slice(0, -(label.length + 1))]]) {
+        if (part && rest && rest.split(" ").every((w) => INTENT_WORDS.test(w))) {
+          parsed.taxonomy = hit.slug; parsed.taxonomyKind = hit.kind;
+          raw = rest; break;
+        }
+      }
+      if (parsed.taxonomy) break;
+    }
+    // Multi-word label inside a longer query is one AND-group on the
+    // slug, so the ES label is searchable mid-sentence too.
+    if (!parsed.taxonomy && raw) {
+      const padded = " " + raw.replace(/-/g, " ") + " ";
+      for (const [label, hit] of TAXONOMY_LABELS) {
+        if (!label.includes(" ") || label.length < 8) continue;
+        if (padded.includes(" " + label + " ")) {
+          parsed.groups.push({ alts: [hit.slug], phrase: false, taxonomySlug: hit.slug });
+          raw = padded.replace(" " + label + " ", " ").replace(/\s+/g, " ").trim();
+          break;
+        }
+      }
+    }
+  }
+  // Bare "api"/"app" is the access filter (api+both / app+both),
+  // not a text match on every tagline mentioning the word.
+  if (raw === "api" || raw === "app") { parsed.access = raw; raw = ""; }
+  // "gratis de pago" asks for both at once: a contradiction, never
+  // free services about payments.
+  if (/^(gratis|gratuito|gratuita|free|de|pago|paid|pero|but|y|and| )+$/.test(raw) &&
+      /\b(gratis|gratuito|gratuita|free)\b/.test(raw) && /\b(de pago|paid|pago)\b/.test(raw)) {
+    parsed.contradiction = "free"; raw = "";
+  }
   consume(/\b(free credits?|creditos gratis|creditos gratuitos|credito gratis|signup credits?|creditos de registro)\b/, () => { parsed.creditOnly = true; });
   // Bare "creditos"/"credits" asks for credit offers, not every service
   // whose text mentions credits (and never credit-card services).
@@ -579,7 +674,7 @@ function parseQuery(q) {
     parsed.noTrial = true;
     rawFree = rawFree.replace(new RegExp(NO_TRIAL_RE.source, "g"), " ");
   }
-  const NOT_CLOSED_RE = /\b(sin|no|not|without)\s+(cerrad\w*|closed|cierre|winding down)\b|\b(abierto|abierta|open only|only open|solo abiertos?)\b/;
+  const NOT_CLOSED_RE = /\b(sin|no|not|without)\s+(cerrad\w*|cerrar|cerrando|closed|closing|cierre|winding down)\b|\b(abierto|abierta|open only|only open|solo abiertos?)\b/;
   if (NOT_CLOSED_RE.test(rawFree)) {
     parsed.excludeClosed = true;
     rawFree = rawFree.replace(new RegExp(NOT_CLOSED_RE.source, "g"), " ");
@@ -673,7 +768,7 @@ function parseQuery(q) {
   // "!!!") matches nothing — never silently list the whole directory.
   parsed.noMatch = !parsed.neutral && !parsed.groups.length && !parsed.freeOnly && !parsed.noFreeOnly && !parsed.trialOnly && !parsed.noCard &&
     !parsed.noExpire && !parsed.hasExpire && !parsed.noTrial && !parsed.excludeClosed && !parsed.accessExact &&
-    !parsed.country && !parsed.creditOnly && !parsed.sortFreeFirst && !parsed.freeApi &&
+    !parsed.country && !parsed.excludedCountries.length && !parsed.access && !parsed.creditOnly && !parsed.sortFreeFirst && !parsed.freeApi &&
     !parsed.taxonomy && !Object.keys(parsed.require).length;
   return parsed;
 }
@@ -710,7 +805,12 @@ function decisionKeywords(s) {
     kw.push("never expires no expiry permanent sin vencimiento");
   else if (/trial/i.test(s.expires || "")) kw.push("expires expiry trial");
   else if (s.expires) kw.push("expires expiry");
-  kw.push(categoryLabel(s.category), accessLabel(s));
+  kw.push(categoryLabel(s.category), categoryLabel(s.category, "es"),
+    ...(s.use_cases || []).map((u) => useCaseLabel(u)),
+    ...(s.use_cases || []).map((u) => useCaseLabel(u, "es")), accessLabel(s));
+  if (s.offer_type === "unknown" && s.has_free_tier === false)
+    kw.push("no free tier definitive unknown offer");
+  if (s.offer_type === "finite_free") kw.push("finite free quota no renewals");
   return kw.join(" ");
 }
 function fieldIndex(text) {
@@ -855,12 +955,11 @@ function scoreService(s, parsed, exactNameStems = null) {
         !(s.use_cases || []).includes("chat")) score -= 90;
   }
   if (parsed.taxonomy) {
-    if (s.category === parsed.taxonomy ||
-        s.category === "ai-" + parsed.taxonomy) score += 150;
-    else if ((s.use_cases || []).includes(parsed.taxonomy)) score += 60;
+    if (parsed.taxonomyKind !== "use" && s.category === parsed.taxonomy) score += 150;
+    else if (parsed.taxonomyKind !== "category" &&
+        (s.use_cases || []).includes(parsed.taxonomy)) score += 60;
   }
   if (s.has_free_tier !== false) score += 6;          // small nudge within the free bucket
-  if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
   return { score, matched, nameBonus, groupScores };
 }
 
@@ -908,8 +1007,12 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (parsed.freeApi && !(s.has_free_tier === true &&
       ["api", "both"].includes(s.access_type) && s.api_free_tier !== false))
     return false;
-  if (parsed.taxonomy && !(s.category === parsed.taxonomy ||
-      (s.use_cases || []).includes(parsed.taxonomy))) return false;
+  if (parsed.taxonomy && !(
+      (parsed.taxonomyKind !== "use" && s.category === parsed.taxonomy) ||
+      (parsed.taxonomyKind !== "category" &&
+        (s.use_cases || []).includes(parsed.taxonomy)))) return false;
+  for (const c of parsed.excludedCountries || [])
+    if (!(s.excluded_countries || []).includes(c)) return false;
   if (parsed.creditOnly && !(isTrialOffer(s) ||
       /credit|one_time|one-time/.test(String(s.offer_type || "")) ||
       (s.has_free_tier === true && /\b(free credits?|signup credits?|one[- ]time credits?|credits? at signup)\b/i.test(s.free_tier || "")))) return false;
@@ -937,6 +1040,8 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (f.access === "app" && !(access === "app" || access === "both")) return false; // app = app + both (symmetric)
   if (f.access === "both" && access !== "both") return false;
   if (parsed.accessExact && access !== parsed.accessExact) return false;
+  if (parsed.access === "api" && !(access === "api" || access === "both")) return false;
+  if (parsed.access === "app" && !(access === "app" || access === "both")) return false;
   if (f.use && f.use !== "all" && !(s.use_cases || []).includes(f.use)) return false;
   // Decision filters: only confirmed values pass, unknown excluded
   // (unless include_unknown=1, which lets unknown through, labelled).
@@ -974,8 +1079,15 @@ function coreSearch(services, f = {}) {
       if (!best.has(svc.id) || rank < best.get(svc.id).rank)
         best.set(svc.id, { svc, rank });
     }));
-    const list = [...best.values()].sort((a, b) => a.rank - b.rank)
+    let list = [...best.values()].sort((a, b) => a.rank - b.rank)
       .map((x) => x.svc);
+    // An explicit sort orders the merged union too, never the
+    // interleave: sort=name/verified/free means what it says.
+    if (f.sort === "name") list = [...list].sort(compareName);
+    else if (f.sort === "verified") list = [...list].sort((a, b) =>
+      String(b.verified_at || "").localeCompare(String(a.verified_at || "")) || compareName(a, b));
+    else if (f.sort === "free") list = [...list].sort((a, b) =>
+      ((b.has_free_tier === false ? 0 : 1) - (a.has_free_tier === false ? 0 : 1)) || compareName(a, b));
     const hiddenUnknown = {};
     let hiddenUnknownTotal = 0;
     for (const side of sides) {
@@ -1000,22 +1112,25 @@ function coreSearch(services, f = {}) {
   // Exact taxonomy slug (single word or hyphenated) is a category OR
   // use-case filter, not a bag of words: "support" = use-case support,
   // "database" = category/use database, "ai-video" = that category.
-  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(parsed.raw) &&
+  if (!parsed.taxonomy && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(parsed.raw) &&
       services.some((x) => x.category === parsed.raw ||
         (x.use_cases || []).includes(parsed.raw))) {
     parsed.taxonomy = parsed.raw;
+    parsed.taxonomyKind = "both";
     parsed.groups = [];
     parsed.noMatch = false;
   }
   // Exact category slug ("ai-video", "llm-api") is a category filter,
   // not a bag of words matching neighbouring categories.
-  const slugCat = /^[a-z0-9]+(-[a-z0-9]+)+$/.test(parsed.raw) &&
-    services.some((s) => s.category === parsed.raw) ? parsed.raw : null;
+  const slugCat = (parsed.taxonomy && parsed.taxonomyKind === "category"
+      ? parsed.taxonomy
+      : /^[a-z0-9]+(-[a-z0-9]+)+$/.test(parsed.raw) &&
+        services.some((s) => s.category === parsed.raw) ? parsed.raw : null);
   let slugContradiction = null;
   if (slugCat) {
     if (f.cat && f.cat !== "all" && f.cat !== slugCat) slugContradiction = "category";
-    else f = { ...f, cat: slugCat };
-    parsed.groups = [];
+    else if (!parsed.taxonomy) f = { ...f, cat: slugCat };
+    if (!parsed.taxonomy) parsed.groups = [];
     parsed.noMatch = false;
   }
   let _cached = _exactStemsCache.get(services);
@@ -1087,7 +1202,7 @@ function coreSearch(services, f = {}) {
   const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
   let rescued = false;
   let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
-  if (!pool.length && total > 1 && !f.noRescue && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count). Model-version queries rescue to the base model, labelled closest matches.
+  if (!pool.length && total > 1 && !f.noRescue) { // zero-result rescue: relax AND -> OR, also under a category chip (the category map counts the rescued pool, so a pill count is exactly what the click lists). Model-version queries rescue to the base model, labelled closest matches.
     pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
     rescued = pool.length > 0;
   }
@@ -1143,7 +1258,11 @@ function coreSearch(services, f = {}) {
     (rescued ? (b.matched - a.matched) * 10000 : 0) +
     (bucketW(b) - bucketW(a)) +
     b.score - a.score;
-  pool.sort((a, b) => rank(a, b) || compareName(a.s, b.s));
+  // Frontier quality is a tiebreak only: it never outranks a better
+  // textual/category match, it only orders equal matches.
+  pool.sort((a, b) => rank(a, b) ||
+    ((b.s.quality_tier === "frontier" ? 1 : 0) - (a.s.quality_tier === "frontier" ? 1 : 0)) ||
+    compareName(a.s, b.s));
   if (parsed.sortFreeFirst && (!f.sort || f.sort === "relevance"))
     pool.sort((a, b) => (bucket(b) - bucket(a)) || rank(a, b) || compareName(a.s, b.s));
   else if (f.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));
@@ -1160,7 +1279,7 @@ function coreSearch(services, f = {}) {
 const FQSearch = { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC,
   INTENT_FILTERS, INTENT_LABELS, parseQuery, decisionKeywords, indexService,
   scoreService, isNeverExpires, isTrialOffer, categoryLabel, useCaseLabel,
-  CATEGORY_LABELS_ES, USE_LABELS_ES, CATEGORY_LABELS_EN, USE_LABELS_EN, accessLabel,
+  CATEGORY_LABELS_ES, USE_LABELS_ES, CATEGORY_LABELS_EN, USE_LABELS_EN, accessLabel, TAXONOMY_LABELS,
   compareName, NAME_COLLATOR, passesFilters, coreSearch,
   ISO_COUNTRIES, isIsoCountry, normalizeCountry };
 if (typeof module !== "undefined" && module.exports) module.exports = FQSearch;

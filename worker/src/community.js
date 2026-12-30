@@ -105,7 +105,7 @@ export async function handleCommunity(req, env, { now = Date.now() } = {}) {
   if (p === "/api/community/founding" && req.method === "GET") {
     let taken = 0;
     try { taken = (await env.DB.prepare(
-      "SELECT COUNT(*) c FROM sponsors WHERE founding=1 AND status IN ('accepted','live','paid')")
+      "SELECT COUNT(*) c FROM sponsors WHERE founding=1 AND (status IN ('live','paid') OR (status='accepted' AND (reserved_until IS NULL OR reserved_until>?)))").bind(Date.now())
       .first())?.c || 0; } catch { /* sponsors table absent */ }
     return json(foundingBonus(taken));
   }

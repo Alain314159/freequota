@@ -80,14 +80,14 @@ test("changes since/until/service/type/offset", async () => {
 
 test("cycle5 groq generosity/completeness/API parity explicit nulls", () => {
   const s = handleApi("/api/v1/services/groq", params("")).body.service;
-  // Ciclo11: known points only, never rescaled (80 at 80% coverage).
-  assert.equal(s.generosity_score, 80);
-  assert.equal(s.generosity_score_min, 80);
-  assert.equal(s.generosity_score_max, 100);
+  // Cycle23: monthly text, expires null = known expiry (90, full coverage).
+  assert.equal(s.generosity_score, 90);
+  assert.equal(s.generosity_score_min, 90);
+  assert.equal(s.generosity_score_max, 90);
   assert.equal(s.generosity_basis, "terms_not_quota");
   assert.equal(s.offer_type, "recurring_free");
-  assert.equal(s.generosity_coverage, 0.8);
-  assert.equal(s.generosity_provisional, true);
+  assert.equal(s.generosity_coverage, 1);
+  assert.equal(s.generosity_provisional, false);
   const ai21 = handleApi("/api/v1/services/ai21", params("")).body.service;
   assert.equal(ai21.has_free_tier, false);
   assert.equal(ai21.generosity_score, null);
