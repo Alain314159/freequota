@@ -438,3 +438,47 @@ check("cycle16 lite search fields, country ISO, noscript pages", () => {
   }
 });
 console.log("cycle16 checks passed");
+
+check("cycle17 country selector 249, status, ignoreCat, negation, claude/cloud", () => {
+  const opts = app.countryOptions();
+  assert.strictEqual(opts.length, 249);
+  assert.strictEqual(new Set(opts.map(o => o[0])).size, 249);
+  assert.strictEqual(opts[0][0], "CU");
+  // ignoreCat: category counts ignore the selected category itself.
+  Object.assign(app.state,{q:"",cat:"hosting",commercial:false,sort:"relevance",nocard:false,noexpire:false,notrain:false,noads:false,nowatermark:false,free:"all",access:"all",country:"",stackOnly:false,sharedStack:null,includeUnknown:false});
+  const cats = app.categoryCounts();
+  assert.strictEqual(cats.reduce((a,c)=>a+c[1],0), data.length);
+  assert.ok(cats.length >= 50);
+  for (const q of ["no free","sin gratis","paid only"]) {
+    const r = search(q);
+    assert.ok(r.list.length && r.list.every(s=>s.has_free_tier===false), q);
+    assert.strictEqual(r.parsed.noFreeOnly, true, q);
+  }
+  const claude = search("claude").list.map(s=>s.id);
+  assert.ok(claude.includes("claude-app") && !claude.some(id=>id.endsWith("-cloud")));
+  const cloud = search("cloud").list.map(s=>s.id);
+  assert.ok(!cloud.includes("claude-app"));
+  const closedSvc = data.find(s=>s.service_status==="closed");
+  assert.ok(closedSvc, "a closed listing exists");
+  assert.ok(/Closed/.test(app.cardHtml(closedSvc)));
+  assert.ok(/Closed/.test(app.tableRowHtml(closedSvc)));
+  assert.ok(/Closed/.test(app.summaryLineHtml(closedSvc)));
+  assert.ok(app.compareRows([closedSvc]).some(r=>r.label==="Service status" && /Closed/.test(r.values[0])));
+  const cerrado = search("cerrado").list;
+  assert.ok(cerrado.slice(0,7).every(s=>["closed","winding_down"].includes(s.service_status)));
+  const appSrc = fs.readFileSync(path.join(root,"site","app.js"),"utf8");
+  assert.ok(appSrc.includes('tbody.innerHTML = ""'), "previous table cleared");
+  assert.ok(appSrc.includes('grid.innerHTML = ""'), "previous cards cleared");
+  const redirects = fs.readFileSync(path.join(root,"site","_redirects"),"utf8");
+  assert.ok(/^\/confidence \/confidence\.html 301$/m.test(redirects));
+  const need = fs.readFileSync(path.join(root,"site","need","index.html"),"utf8");
+  assert.ok(need.includes(".catch(") && need.includes("Could not load the dataset"), "need catch");
+  const slo = fs.readFileSync(path.join(root,"site","slo","index.html"),"utf8");
+  assert.ok(!/\b1 days\b/.test(slo), "SLO singular day");
+  const sloEs = fs.readFileSync(path.join(root,"site","es","slo","index.html"),"utf8");
+  assert.ok(!/\b1 días\b/.test(sloEs), "SLO singular día");
+  const weeklyEs = fs.readFileSync(path.join(root,"site","es","changes","weekly","index.html"),"utf8");
+  assert.ok(!/verified changes/.test(weeklyEs) && !/\(\d{4}-\d{2}-\d{2} to /.test(weeklyEs),
+    "weekly ES index in Spanish");
+});
+console.log("cycle17 checks passed");

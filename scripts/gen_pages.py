@@ -2374,7 +2374,9 @@ for _mon, _sun, _items in _weekly:
         weekly_paths.append((_path, _sun.isoformat()))
         written += write_if_changed(
             SITE / _path.strip("/") / "index.html",
-            page(_title, f"{len(_items)} verified free-tier changes, {_mon} to {_sun}, with official sources.",
+            page(_title, (f"{len(_items)} cambios verificados de niveles gratuitos, {_mon} a {_sun}, con fuentes oficiales."
+                          if _lang == "es" else
+                          f"{len(_items)} verified free-tier changes, {_mon} to {_sun}, with official sources."),
                  _body, _path, lang=_lang,
                  indexable=gate(_path, len(_items) >= GATE["weekly_min_changes"]),
                  alternates=(("en", f"/changes/weekly/{_wid}/"),
@@ -2383,7 +2385,7 @@ for _lang, _path, _title in (("en", "/changes/weekly/", "Weekly free tier change
                              ("es", "/es/changes/weekly/", "Informes semanales de cambios")):
     _links = "".join(
         f"<li><a href='{'/es' if _lang=='es' else ''}/changes/weekly/{week_id(m)}/'>"
-        f"{week_id(m)} ({m} to {su})</a> — {len(it)} "
+        f"{week_id(m)} ({m} {'a' if _lang=='es' else 'to'} {su})</a> — {len(it)} "
         f"{'cambios verificados' if _lang=='es' else 'verified changes'}</li>"
         for m, su, it in _weekly)
     _ev = ("<p>Evento semanal: el rango cuenta solo cambios verificados publicados; "
@@ -2396,7 +2398,9 @@ for _lang, _path, _title in (("en", "/changes/weekly/", "Weekly free tier change
     weekly_paths.append((_path, _weekly[0][1].isoformat() if _weekly else latest_verified))
     written += write_if_changed(
         SITE / _path.strip("/") / "index.html",
-        page(_title, "Weekly verified free-tier change reports with official sources.",
+        page(_title, ("Informes semanales de cambios verificados de niveles gratuitos con fuentes oficiales."
+                      if _lang == "es" else
+                      "Weekly verified free-tier change reports with official sources."),
              _body, _path, lang=_lang,
              alternates=(("en", "/changes/weekly/"), ("es", "/es/changes/weekly/"))))
 
@@ -2683,7 +2687,7 @@ def slo_body(lang="en"):
         f"<tr><td>{esc(label_es if es else label_en)}</td>"
         f"<td>{esc(target.replace('days', 'días') if es else target)}</td>"
         f"<td>{measured if whole is None else f'{measured} / {whole} ({pct(measured, whole)})'}"
-        f"{' días' if es and whole is None else ' days' if whole is None else ''}</td>"
+        f"{(' día' if measured == 1 else ' días') if es and whole is None else (' day' if measured == 1 else ' days') if whole is None else ''}</td>"
         f"<td>{met if ok else unmet}</td></tr>"
         for label_en, label_es, target, measured, whole, ok in _slo_targets)
     coverage_rows = "".join(
@@ -2798,8 +2802,8 @@ nunca se adivina; por eso algunos campos no llegan al 100&nbsp;%.</p>
 </thead><tbody>{coverage_rows}</tbody></table>
 <h2>Frescura de la verificación</h2>
 <p>Edad de la última verificación de cada ficha. La más antigua tiene
-{_slo_ages[-1] if _slo_ages else "—"} días; la mediana,
-{_slo_median_age} días.</p>
+{_slo_ages[-1] if _slo_ages else "—"} {'día' if _slo_ages and _slo_ages[-1] == 1 else 'días'}; la mediana,
+{_slo_median_age} {'día' if _slo_median_age == 1 else 'días'}.</p>
 <table><thead><tr><th>Edad</th><th>Fichas</th><th>Proporción</th></tr>
 </thead><tbody>{bucket_rows}</tbody></table>
 <h2>Proceso de revisión</h2>
@@ -2827,8 +2831,8 @@ never guessed, which is why some fields are below 100%.</p>
 </thead><tbody>{coverage_rows}</tbody></table>
 <h2>Verification freshness</h2>
 <p>Age of each listing's last verification. The oldest is
-{_slo_ages[-1] if _slo_ages else "—"} days; the median is
-{_slo_median_age} days.</p>
+{_slo_ages[-1] if _slo_ages else "—"} {'day' if _slo_ages and _slo_ages[-1] == 1 else 'days'}; the median is
+{_slo_median_age} {'day' if _slo_median_age == 1 else 'days'}.</p>
 <table><thead><tr><th>Age</th><th>Listings</th><th>Share</th></tr>
 </thead><tbody>{bucket_rows}</tbody></table>
 <h2>Review pipeline</h2>

@@ -122,7 +122,8 @@ def build():
                  ("image", "Image generation"), ("hosting", "Hosting"),
                  ("database", "Database"), ("ai-app", "AI apps")]
     need_counts = {c: sum(1 for s in services
-                           if s["category"] == c and s.get("has_free_tier"))
+                           if s["category"] == c and s.get("has_free_tier")
+                           and s.get("service_status") not in ("closed", "winding_down"))
                    for c, _ in need_cats}
     options = "".join(
         f'<option value="{c}">{label} ({need_counts[c]} verified free)</option>'
@@ -138,16 +139,16 @@ def build():
       "Or browse <a href=/best/>best-of lists</a> and <a href=/services/>all services</a>.</p></noscript>"
       f"<label>Need <select id=n>{options}</select></label> "
       "<label><input type=checkbox id=nc> No card (confirmed)</label><p id=total role=status></p><ul id=r></ul>"
-      "<script>fetch('/data/services-lite.json').then(r=>r.json()).then(all=>{const s=all.services||all;"
+      "<script>fetch('/data/services-lite.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(all=>{const s=all.services||all;"
       "const run=()=>{const n=document.getElementById('n').value,nc=document.getElementById('nc').checked;"
-      "const m=s.filter(x=>x.has_free_tier&&x.category===n&&(!nc||x.card_required===false));"
+      "const m=s.filter(x=>x.has_free_tier&&x.service_status!=='closed'&&x.service_status!=='winding_down'&&x.category===n&&(!nc||x.card_required===false));"
       "document.getElementById('total').textContent=m.length+' verified match(es) in total, showing '+Math.min(30,m.length)+'. Unknown card never counts as no-card.';"
       "const ul=document.getElementById('r');ul.textContent='';"
       "if(!m.length){const li=document.createElement('li');li.textContent='No verified match.';ul.appendChild(li);}"
       "m.slice(0,30).forEach(x=>{const li=document.createElement('li');const a=document.createElement('a');"
       "a.href='/services/'+x.id+'/';a.textContent=x.name;li.appendChild(a);"
       "li.appendChild(document.createTextNode(' — '+(x.free_tier||'')+' · verified '+(x.verified_at||'')));ul.appendChild(li);})};"
-      "document.getElementById('n').onchange=run;document.getElementById('nc').onchange=run;run()})</script>",
+      "document.getElementById('n').onchange=run;document.getElementById('nc').onchange=run;run()}).catch(()=>{document.getElementById('total').textContent='Could not load the dataset. The static verified lists above still work; check your connection and reload.'})</script>",
       "/need/",
       "Compare verified free tiers by need: LLM API, AI coding, image, hosting, database. Only verified fields filter; unknown card never counts as no-card."))
     for s in services:

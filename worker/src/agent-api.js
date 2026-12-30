@@ -5,6 +5,7 @@
 // to FreeQuota (https://freequota.pages.dev) appreciated.
 import { SERVICES, CHANGES, META } from "./dataset.js";
 import { FQSearch } from "./search-core.js";
+import { CACHE_VERSION } from "./cache-proxy.js";
 
 export const API_VERSION = "v1";
 export const SITE = "https://freequota.pages.dev";
@@ -47,12 +48,13 @@ export function parseIntentQuery(q) {
   return { groups: parsed.groups, require: parsed.require,
     noCard: parsed.noCard, noExpire: parsed.noExpire,
     trialOnly: parsed.trialOnly, freeOnly: parsed.freeOnly,
+    noFreeOnly: parsed.noFreeOnly,
     noMatch: parsed.noMatch };
 }
 
 // view=summary: compact rows for agents that only need to shortlist;
 // full records stay one /services/<slug> (or view=full) away.
-const SUMMARY_FIELDS = ["id","name","category","tagline","has_free_tier",
+const SUMMARY_FIELDS = ["id","name","category","tagline","has_free_tier","service_status",
   "offer_type","free_tier","card_required","card_status","expires",
   "paid_from","access_type","verified_at","source_url","page_url",
   "generosity_score","generosity_coverage","generosity_provisional"];
@@ -84,7 +86,8 @@ export function searchServices({ q = "", category = "", card = null, free = null
     limit_clamped: String(limit) !== String(requestedLimit ?? 20),
     next_offset: offset + page.length < total ? offset + page.length : null,
     intents: { require, no_expire: r.parsed.noExpire, trial_only: r.parsed.trialOnly,
-               free_only: r.parsed.freeOnly, include_unknown: !!includeUnknown },
+               free_only: r.parsed.freeOnly, no_free_only: r.parsed.noFreeOnly,
+               include_unknown: !!includeUnknown },
     rescued: r.rescued, contradiction: r.contradiction,
     hidden_unknown: includeUnknown ? {} : r.hiddenUnknown,
     hidden_unknown_total: includeUnknown ? 0 : r.hiddenUnknownTotal,
@@ -145,7 +148,7 @@ export function datasetStats() {
     latest_verified_at: META.latest_verified_at,
     generated_at: META.generated_at,
     cache: { ttl_seconds: 3600, stale_if_error_seconds: 86400,
-      version: 16, header: "X-FreeQuota-Cache: HIT|MISS",
+      version: Number(CACHE_VERSION), header: "X-FreeQuota-Cache: HIT|MISS",
       note: "public GET /api/v1 responses are cached 1h; errors are no-store" },
   };
 }

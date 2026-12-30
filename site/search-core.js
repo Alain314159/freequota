@@ -155,6 +155,9 @@ const SYN = {
   unlimited: ["unlimited"],
   prueba: ["trial"], pruebas: ["trial"], trial: ["trial"],
   watermark: ["watermark", "no watermark"],
+  cerrado: ["closed"], cerrada: ["closed"], cerrados: ["closed"],
+  cierre: ["closed", "winding down"], closed: ["closed"],
+  nube: ["cloud"], cloud: ["cloud"],
 };
 
 /* Whole task phrases (ES/EN). A matched phrase becomes ONE AND-group whose
@@ -265,14 +268,20 @@ const ALIAS_REWRITE = [
 function parseQuery(q) {
   let raw = norm(q || "").trim();
   for (const [re, to] of ALIAS_REWRITE) raw = raw.replace(re, to);
-  const parsed = { groups: [], freeOnly: false, noCard: false, noExpire: false, trialOnly: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, trialOnly: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
   if (!raw) return parsed;
+  // Negated free ("no free", "sin gratis", "paid only") is a hard
+  // has_free_tier=false intent, never freeOnly: the word "free" inside
+  // the negation must not invert the request.
+  const NO_FREE_RE = /\b(no (recurring )?free tier|without (a )?free tier|sin nivel gratuito|sin tier gratuito|no tiene (nivel )?gratuito|paid only|only paid|solo de pago|de pago solamente|no free|not free|sin gratis|no gratis|no es gratis)\b/;
+  parsed.noFreeOnly = NO_FREE_RE.test(raw);
+  const rawFree = raw.replace(new RegExp(NO_FREE_RE.source, "g"), " ");
   // "prueba gratuita" / "free trial" asks for trials, not free tiers:
   // it must not set freeOnly (which hid every trial) nor match nothing.
-  if (/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(raw)) {
+  if (/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(rawFree)) {
     parsed.trialOnly = true;
-  } else if (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(raw)) parsed.freeOnly = true;
-  let rest = ` ${raw} `;
+  } else if (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(rawFree)) parsed.freeOnly = true;
+  let rest = ` ${rawFree} `;
   // Intent filters first: they consume phrases ("sin marca de agua",
   // "uso comercial") that PHRASES would otherwise turn into text groups.
   for (const [re, key, val] of INTENT_FILTERS) {
@@ -315,7 +324,7 @@ function parseQuery(q) {
   }
   // A non-empty query with no searchable term and no intent ("crear", "x",
   // "!!!") matches nothing — never silently list the whole directory.
-  parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.trialOnly && !parsed.noCard &&
+  parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.noFreeOnly && !parsed.trialOnly && !parsed.noCard &&
     !parsed.noExpire && !Object.keys(parsed.require).length;
   return parsed;
 }
@@ -338,6 +347,8 @@ function decisionKeywords(s) {
   if (s.benchmark) kw.push("benchmark");
   if (s.has_free_tier === false) kw.push("no free tier paid only");
   else kw.push("free tier");
+  if (s.service_status === "closed") kw.push("closed shut down cerrado cerrada service closed");
+  else if (s.service_status === "winding_down") kw.push("winding down closing cerrando cierre");
   if (/\bnever\b|does not expire|do not expire|no expiry|permanent/i.test(s.expires || ""))
     kw.push("never expires no expiry permanent sin vencimiento");
   else if (/trial/i.test(s.expires || "")) kw.push("expires expiry trial");
@@ -379,7 +390,7 @@ function edit1(a, b) { // typo tolerance: edit distance <= 1
 const FIELD_W = [["name", 120], ["use", 75], ["decision", 60], ["tagline", 50], ["text", 14]];
 const PHRASE_W = [["name", 170], ["tagline", 95], ["use", 80], ["decision", 70], ["text", 26]];
 
-function altScore(idx, alt) {
+function altScore(idx, alt, exactNameStems = null) {
   const altStems = stemTokens(alt);
   if (!altStems.length) return 0;
   let best = 0;
@@ -399,27 +410,31 @@ function altScore(idx, alt) {
     // "arte" must not hit Cartesia, "mapas" must not hit LlamaParse.
     if (a.length >= 5 && f.list.some((t) => t.length > a.length && t.startsWith(a))) { best = Math.max(best, w * 0.75); continue; }
     if (field === "name" && a.length >= 4 && f.list.some((t) => t.startsWith(a))) { best = Math.max(best, w * 0.7); continue; }
-    if (a.length >= 5 && (field === "name" || field === "tagline" || field === "use") &&
+    // No fuzzy rescue when the query stem is itself an exact service
+    // name stem somewhere in the corpus: "cloud" is a real word/name,
+    // it must not fuzzy-match Claude (claud), and vice versa.
+    if (a.length >= 5 && !(exactNameStems && exactNameStems.has(a)) &&
+        (field === "name" || field === "tagline" || field === "use") &&
         f.list.some((t) => edit1(a, t))) best = Math.max(best, w * 0.5);
   }
   return best;
 }
-function groupScore(idx, group) {
+function groupScore(idx, group, exactNameStems = null) {
   let best = 0;
   group.alts.forEach((alt, i) => {
     const decay = 1 - Math.min(i, 6) * 0.06; // earlier alternatives are the intended meaning
-    best = Math.max(best, altScore(idx, alt) * decay);
+    best = Math.max(best, altScore(idx, alt, exactNameStems) * decay);
   });
   return best;
 }
 
 /* Score one service against a parsed query; matched = AND-groups satisfied. */
-function scoreService(s, parsed) {
+function scoreService(s, parsed, exactNameStems = null) {
   const idx = indexService(s);
   let score = 0, matched = 0;
   const groupScores = [];
   for (const g of parsed.groups) {
-    const gs = groupScore(idx, g);
+    const gs = groupScore(idx, g, exactNameStems);
     groupScores.push(gs);
     if (gs > 0) matched++;
     score += gs;
@@ -427,7 +442,7 @@ function scoreService(s, parsed) {
   let nameBonus = 0;
   if (parsed.raw) {
     const nameNorm = norm(s.name || "");
-    const qNorm = parsed.raw.replace(/\b(gratis|free)\b/g, "").trim();
+    const qNorm = parsed.raw.replace(/\b(no free|not free|sin gratis|no gratis|gratis|free)\b/g, "").trim();
     if (qNorm && nameNorm === qNorm) nameBonus = 1000;
     else if (qNorm.length >= 3 && nameNorm.startsWith(qNorm)) nameBonus = 500;
     else if (qNorm.length >= 3 && nameNorm.includes(qNorm)) nameBonus = 300;
@@ -494,6 +509,7 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (f.free === "yes" && s.has_free_tier === false) return false;
   if (f.free === "no" && s.has_free_tier !== false) return false;
   if (parsed.freeOnly && s.has_free_tier !== true) return false;
+  if (parsed.noFreeOnly && s.has_free_tier !== false) return false;
   const access = s.access_type || "unknown";
   if (f.access === "api" && !(access === "api" || access === "both")) return false; // API = api \u222a both
   if (f.access === "app" && access !== "app") return false;
@@ -518,15 +534,20 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
    value (no-card / require) is unknown, per field. */
 function coreSearch(services, f = {}) {
   const parsed = parseQuery(f.q || "");
+  const exactNameStems = new Set();
+  for (const s of services)
+    for (const tok of stemTokens(`${s.name || ""} ${String(s.id || "").replace(/-/g, " ")}`))
+      exactNameStems.add(tok);
   const scored = [];
   for (const s of services) {
-    const { score, matched, nameBonus, groupScores } = scoreService(s, parsed);
+    const { score, matched, nameBonus, groupScores } = scoreService(s, parsed, exactNameStems);
     scored.push({ s, score, matched, nameBonus, groupScores });
   }
   // Contradictory hard filters can never match; say so instead of a bare 0.
   const contradiction =
     ((f.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
-    : (f.free === "no" && parsed.freeOnly) ? "free" : null;
+    : ((f.free === "no" && parsed.freeOnly) ||
+       (f.free === "yes" && parsed.noFreeOnly)) ? "free" : null;
   if (parsed.noMatch) return { list: [], rescued: false, base: [], parsed, hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction };
   const total = parsed.groups.length;
   const andMatch = (r) => total === 0 || r.matched === total;
@@ -534,14 +555,14 @@ function coreSearch(services, f = {}) {
   // alone ("app", "ai", "platform"...) never manufactures closest matches.
   const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
   let rescued = false;
-  let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, f));
+  let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
   if (!pool.length && total > 1) { // zero-result rescue: relax AND -> OR
-    pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, f));
+    pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
     rescued = pool.length > 0;
   }
   const inPool = (r) => (rescued ? (r.matched > 0 && specificMatch(r)) : andMatch(r));
   const basePool = scored.filter((r) =>
-    inPool(r) && passesFilters(r.s, parsed, f, { ignoreNocard: true }));
+    inPool(r) && passesFilters(r.s, parsed, f, { ignoreNocard: true, ignoreCat: !!f.ignoreCat }));
   const requireEntries = Object.entries(parsed.require || {});
   const nocardActive = f.nocard || parsed.noCard;
   const decisionActive = f.commercial || f.notrain || f.noads || f.nowatermark;
@@ -552,13 +573,13 @@ function coreSearch(services, f = {}) {
     // they fail now but would pass with include_unknown=1 (a confirmed
     // opposite value still fails that simulation, so it is never counted).
     hiddenUnknownTotal = scored.filter((r) => inPool(r) &&
-      !passesFilters(r.s, parsed, f) &&
-      passesFilters(r.s, parsed, f, { includeUnknown: true })).length;
+      !passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }) &&
+      passesFilters(r.s, parsed, f, { includeUnknown: true, ignoreCat: !!f.ignoreCat })).length;
   }
   if (!f.includeUnknown && (requireEntries.length || nocardActive || parsed.noExpire)) {
     for (const r of scored) {
       if (!inPool(r) || !passesFilters(r.s, parsed, f,
-          { ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true })) continue;
+          { ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true, ignoreCat: !!f.ignoreCat })) continue;
       for (const [k, v] of requireEntries) {
         if (v !== null && r.s[k] === null &&
             requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
@@ -580,7 +601,12 @@ function coreSearch(services, f = {}) {
   // Free tiers first: no-free services stay listed but below every free
   // match, unless the query is the service's own name (exact/starts-with),
   // so searching "midjourney" still finds Midjourney first.
-  const bucket = (r) => (r.s.has_free_tier === false && r.nameBonus < 500 ? 0 : 1);
+  // Closed/winding-down listings sink below every open one (exact-name
+  // search still finds them first); no-free open listings sit between.
+  const wantsClosed = /\b(cerrad\w*|closed|winding|cierre)\b/.test(parsed.raw);
+  const bucket = (r) => (r.nameBonus >= 500 || wantsClosed ? 1
+    : (r.s.service_status === "closed" || r.s.service_status === "winding_down") ? -1
+    : r.s.has_free_tier === false ? 0 : 1);
   const rank = (a, b) =>
     (rescued ? (b.matched - a.matched) * 10000 : 0) +
     (bucket(b) - bucket(a)) * 10000 +

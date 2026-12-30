@@ -198,7 +198,13 @@ const freeTierText = (s) => {
 };
 /* Rows of the side-by-side comparison: [label, value(service)].
    Missing dataset values read "unknown"/"—", never invented. */
+const statusLabel = (s) => s.service_status === "closed"
+  ? t("Closed — service shut down", "Cerrado — servicio clausurado")
+  : s.service_status === "winding_down"
+  ? t("Winding down / closed to new users", "Cerrando / cerrado a usuarios nuevos")
+  : null;
 const COMPARE_ROWS = [
+  ["Service status", (s) => statusLabel(s) || "open (no closure recorded)"],
   ["Category", (s) => categoryLabel(s.category)],
   ["Use cases", (s) => (s.use_cases || []).join(", ") || "—"],
   ["Free tier", freeTierText],
@@ -274,7 +280,10 @@ function qualityBadge(s) {
   return `<span class="badge warn quality" title="Whether the benchmarked model is the free one is unknown">Quality: ${esc(s.quality_tier)} · benchmark: free model unknown</span>`;
 }
 function badges(s) {
-  const b = [`<span class="badge">${esc(categoryLabel(s.category))}</span>`, `<span class="badge">${accessLabel(s)}</span>`];
+  const b = [];
+  const st = statusLabel(s);
+  if (st) b.push(`<span class="badge warn">${esc(st)}</span>`);
+  b.push(`<span class="badge">${esc(categoryLabel(s.category))}</span>`, `<span class="badge">${accessLabel(s)}</span>`);
   // Specialty only when it says something: generalists anywhere, specialists
   // only among LLM/app general-purpose tools (elsewhere it is the routine case).
   if (s.specialty === "generalist") b.push('<span class="badge">Generalist</span>');
@@ -383,14 +392,15 @@ function summaryLineHtml(s){
   const offer = s.has_free_tier === false
     ? (trial === "only" ? "trial/credit only, no recurring free tier" : "no recurring free tier")
     : (trial ? "free tier incl. trial/credit" : "free tier");
-  const full = `${s.name} · ${categoryLabel(s.category)} · ${offer} · ${s.free_tier || ""} · ${card} · ${s.expires || "expiry unknown"} · verified ${s.verified_at || "—"}`;
-  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a> · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires || "expiry unknown")} · verified ${esc(s.verified_at || "—")}</div>`;
+  const st = statusLabel(s);
+  const full = `${s.name} · ${st ? st + " · " : ""}${categoryLabel(s.category)} · ${offer} · ${s.free_tier || ""} · ${card} · ${s.expires || "expiry unknown"} · verified ${s.verified_at || "—"}`;
+  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a>${st ? ` · <strong>${esc(st)}</strong>` : ""} · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires || "expiry unknown")} · verified ${esc(s.verified_at || "—")}</div>`;
 }
 function tableRowHtml(s) {
   const benchSource = safeUrl(s.benchmark_source_url);
   return `
       <tr>
-        <th scope="row"><a href="${esc(servicePath(s))}">${esc(s.name)}</a></th>
+        <th scope="row"><a href="${esc(servicePath(s))}">${esc(s.name)}</a>${statusLabel(s) ? `<br><strong>${esc(statusLabel(s))}</strong>` : ""}</th>
         <td>${esc(categoryLabel(s.category))}</td>
         <td>${s.has_free_tier === false
           ? (trialLabel(s) === "only" ? "⚠️ Trial/credit only · no recurring free tier: " : "❌ No recurring free tier: ")
@@ -411,8 +421,8 @@ function contradictionText(kind) {
     "These filters contradict each other: “No card required” is on, but your search asks for services that require a card. Remove one of the two.",
     "Estos filtros se contradicen: «Sin tarjeta» está activado, pero tu búsqueda pide servicios que requieren tarjeta. Quita uno de los dos.");
   if (kind === "free") return t(
-    "These filters contradict each other: the free-tier filter is set to “No free tier”, but your search asks for free services. Remove one of the two.",
-    "Estos filtros se contradicen: el filtro de nivel gratuito está en «Sin nivel gratuito», pero tu búsqueda pide servicios gratis. Quita uno de los dos.");
+    "These filters contradict each other: the free-tier filter and your search ask for opposite things (free vs no free tier). Remove one of the two.",
+    "Estos filtros se contradicen: el filtro de nivel gratuito y tu búsqueda piden cosas opuestas (gratis frente a sin nivel gratuito). Quita uno de los dos.");
   return "";
 }
 function emptyHtml(contradiction = null) {
@@ -516,6 +526,29 @@ function readUrlState() {
   state.stackOnly = !!state.sharedStack || params.get("mystack") === "1";
   state.shown = PAGE_SIZE;
 }
+/* Country selector: every ISO code the core accepts (249), curated
+   countries first (the static markup order), the rest by display name.
+   Without this a valid ?country=AD filtered the list while the selector
+   showed "any" — state and control disagreed. */
+function countryOptions() {
+  const curated = ["CU","MX","ES","CO","AR","CL","PE","BR","US","CA","GB","DE","FR","IN","ID","NG","PK","BD","PH","VN","TR","UA","RU","CN","JP","KR","AU","ZA","EG","KE"];
+  let names = null;
+  try { names = new Intl.DisplayNames([ES() ? "es" : "en"], { type: "region" }); } catch { names = null; }
+  const label = (c) => { try { return names ? names.of(c) : c; } catch { return c; } };
+  const rest = [...FQSearch.ISO_COUNTRIES].filter((c) => !curated.includes(c))
+    .sort((a, b) => NAME_COLLATOR.compare(label(a), label(b)) || (a < b ? -1 : 1));
+  return [...curated, ...rest].map((c) => [c, label(c)]);
+}
+function populateCountryFilter() {
+  const sel = $("#countryfilter");
+  if (!sel || sel.dataset.populated) return;
+  const current = sel.value;
+  sel.innerHTML = `<option value="">${t("Country: any", "País: cualquiera")}</option>` +
+    countryOptions().map(([c, name]) =>
+      `<option value="${c}">${esc(name)} (${c}) — ${t("not known excluded", "no consta excluido")}</option>`).join("");
+  sel.dataset.populated = "1";
+  sel.value = current;
+}
 /* Reflect state into the controls (load from URL + Back/Forward). */
 function reflectControls() {
   const q = $("#q"); if (q && q.value !== state.q) q.value = state.q;
@@ -524,6 +557,7 @@ function reflectControls() {
   const free = $("#freefilter"); if (free) free.value = state.free;
   const access = $("#accessfilter"); if (access) access.value = state.access;
   const sort = $("#sortfilter"); if (sort) sort.value = state.sort;
+  populateCountryFilter();
   const country = $("#countryfilter"); if (country) country.value = state.country;
   for (const k of ["commercial","notrain","noads","nowatermark"]) { const el = $("#"+k); if (el) el.checked = state[k]; }
   // Segmented view control: three destination-labelled buttons, one pressed.
@@ -933,7 +967,7 @@ function render() {
                   `Filtro «Nunca vence»: solo se muestran niveles confirmados sin vencimiento; ${n} servicio${n === 1 ? "" : "s"} con vencimiento desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
     if (state.country) {
-      const n = base.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
+      const n = list.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
       msgs.push(t(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services, so inclusion is not confirmed availability.`,
                   `País ${state.country}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes, así que aparecer no confirma disponibilidad.`));
     }
@@ -981,10 +1015,12 @@ function render() {
   grid.hidden = state.view==="table"; grid.classList.toggle("summary-list", state.view==="summary");
   const tablewrap = $("#tablewrap");
   if (tablewrap) tablewrap.hidden = state.view!=="table";
+  const tbody = document.querySelector("#compare tbody");
   if (state.view==="table") {
-    const tbody = document.querySelector("#compare tbody");
+    grid.innerHTML = ""; // no previous cards left in the DOM
     if (tbody) tbody.innerHTML = visible.map(tableRowHtml).join("");
   } else {
+    if (tbody) tbody.innerHTML = ""; // no previous table left in the DOM
     grid.innerHTML = visible.map(state.view==="summary"?summaryLineHtml:cardHtml).join("");
   }
   if (more) {
@@ -1481,5 +1517,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch };
+    compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter };
 }
