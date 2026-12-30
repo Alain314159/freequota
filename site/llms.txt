@@ -18,6 +18,7 @@
 - [Changes](https://freequota.pages.dev/changes/): tracked free-tier cuts and changes
 - [Free tier changes in 2026](https://freequota.pages.dev/changes/2026/): recap of documented cuts, shutdowns and expansions
 - [Statistics](https://freequota.pages.dev/statistics/): free-tier statistics computed from the dataset
+- [Public SLO](https://freequota.pages.dev/slo/): coverage and freshness targets measured from the real dataset (also in Spanish at https://freequota.pages.dev/es/slo/)
 - [Methodology](https://freequota.pages.dev/methodology/): how verification works
 - [Dataset downloads](https://freequota.pages.dev/data/): JSON and CSV (MIT)
 - [Badge](https://freequota.pages.dev/badge/): embeddable verified-free-tier badge

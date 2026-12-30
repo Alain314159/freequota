@@ -14,10 +14,10 @@ import io
 import json
 import re
 import shutil
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from weekly_report import LABELS as WEEKLY_LABELS, TYPES as WEEKLY_TYPES, reports as weekly_reports, summary_counts, week_id
@@ -80,6 +80,139 @@ def trunc(text, limit=160):
     if len(text) <= limit:
         return text
     return text[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
+# ------------------------------------------- text-fragment source links
+# Deep-link the official source to the exact quota with a W3C text
+# fragment (#:~:text=...): supporting browsers scroll to and highlight
+# the quota on the official page; others just open the page. The phrase
+# is the first numeric quota expression in the verified free_tier text
+# (number + unit, e.g. "10 requests/min"); services whose quota has no
+# published number (or no free tier) keep the plain source link — a
+# fragment is never invented for them.
+_QUOTA_UNIT = (
+    r"(?:requests?|req|tokens?|credits?|images?|messages?|users?|projects?|"
+    r"GB|MB|TB|hours?|minutes?|days?|months?|RPM|RPD|TPM|%|words?|"
+    r"characters?|queries|calls?|runs?|seats?|apps?|sites?|databases?|"
+    r"rows?|records?|emails?|videos?|seconds?|searches|completions?|"
+    r"identities|members?|pixels?|generations?|prompts?|documents?|"
+    r"files?|builds?|deployments?|functions?|workflows?|tasks?|"
+    r"contacts?|subscribers?|visitors?|pageviews?|events?|monitors?|"
+    r"checks?|domains?|agents?|chats?|conversations?|transcriptions?|"
+    r"results?|items?|products?|orders?|customers?|teams?|workspaces?|"
+    r"channels?|posts?|comments?|downloads?|uploads?|exports?|"
+    r"reports?|dashboards?|integrations?|webhooks?|endpoints?|keys?|"
+    r"models?)"
+)
+
+
+def quota_phrase(service):
+    text = re.sub(r"\s+", " ", service.get("free_tier") or "")
+    m = re.search(
+        r"(?<![\w.\-])\d[\d,\.]*[KMB]?\s+(?:[A-Za-z][\w\-]*\s+){0,2}?"
+        + _QUOTA_UNIT
+        + r"\b(?:\s*/\s*(?:min|minute|hour|day|month|year|user)"
+          r"|\s+per\s+(?:minute|hour|day|month|year|user))?",
+        text, re.I)
+    if m:
+        return m.group(0).strip()
+    m = re.search(
+        r"(?<![\w.\-])\d[\d,\.]*[KMB]?\s*/\s*"
+        r"(?:min|minute|hour|day|month|year)\b", text, re.I)
+    if m:
+        return m.group(0).strip()
+    for m in re.finditer(
+            r"(?<![\w.\-])\$(\d[\d,\.]*)(?:\s+[A-Za-z][\w\-]*){0,2}", text):
+        if float(m.group(1).replace(",", "")) > 0:
+            return re.sub(r"\s+(?:per|for|and|or|to|in|on)$", "",
+                          m.group(0).strip(), flags=re.I)
+    return None
+
+
+def quota_source_url(service):
+    """Official source URL, deep-linked to the exact quota when the
+    verified quota text carries a numeric expression."""
+    url = safe_https_url(service.get("source_url"))
+    if not url:
+        return None
+    phrase = quota_phrase(service)
+    if not phrase:
+        return url
+    # Text-fragment syntax: -, & and , must be percent-encoded (quote
+    # with safe="" encodes all three); an existing #anchor is kept and
+    # the fragment directive appended after it.
+    frag = ":~:text=" + quote(phrase, safe="")
+    if "#:~:" in url:
+        url = url.split("#:~:")[0]
+    return url + (frag if "#" in url else "#" + frag)
+
+
+# ------------------------------------------------- Waze-style reporting
+# One-tap report buttons on every service page (like Waze hazard
+# reports): tapping a quick option POSTs JSON to the worker
+# /api/report endpoint as {service_id, option, note, source_url,
+# website} — the exact contract of worker/src/trust.js REPORT_OPTIONS
+# ("website" is the honeypot, same convention as the newsletter form).
+# A report never edits the listing by itself; it queues for review.
+REPORT_KINDS = (
+    ("still_correct", "Still correct"),
+    ("free_tier_gone", "Free tier gone"),
+    ("limits_changed", "Limits changed"),
+    ("card_now_required", "Card now required"),
+    ("price_changed", "Price changed"),
+    ("link_broken", "Link broken"),
+    ("other", "Something else"),
+)
+
+
+def report_section(service):
+    buttons = "".join(
+        f'<button type="button" data-report-option="{kind}">{label}</button> '
+        for kind, label in REPORT_KINDS)
+    return f"""<section aria-label="Report a change">
+<h2>Spot a change? Report it in one tap</h2>
+<form data-report-form data-service="{esc(service['id'])}"
+data-source-url="{esc(safe_https_url(service.get('source_url')) or '')}">
+<p>Like a Waze report: tap what you saw on {esc(service['name'])} and it
+is sent for review. A report never edits this listing by itself —
+FreeQuota re-verifies against the official page first. No account, no
+personal data; please keep personal data out of the note.</p>
+<p><label>Optional note <input name="note" maxlength="280"
+placeholder="e.g. pricing page now says 50/day"></label></p>
+<p style="display:none" aria-hidden="true"><label>Website
+<input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p>{buttons}<span data-report-status role="status"></span></p>
+</form>
+<script>
+(function () {{
+  var f = document.querySelector("[data-report-form]");
+  var st = f.querySelector("[data-report-status]");
+  f.querySelectorAll("[data-report-option]").forEach(function (b) {{
+    b.addEventListener("click", async function () {{
+      f.querySelectorAll("[data-report-option]").forEach(function (x) {{
+        x.disabled = true;
+      }});
+      st.textContent = "Sending…";
+      try {{
+        var r = await fetch("{WORKER}/api/report", {{method: "POST",
+          headers: {{"Content-Type": "application/json"}},
+          body: JSON.stringify({{service_id: f.dataset.service,
+            option: b.dataset.reportOption, note: f.note.value.trim(),
+            source_url: f.dataset.sourceUrl, website: f.website.value}})}});
+        var d = await r.json();
+        st.textContent = d.note || d.error || ("HTTP " + r.status);
+        if (!r.ok) throw new Error(st.textContent);
+      }} catch (err) {{
+        if (!st.textContent || st.textContent === "Sending…")
+          st.textContent = "Network error; please retry.";
+        f.querySelectorAll("[data-report-option]").forEach(function (x) {{
+          x.disabled = false;
+        }});
+      }}
+    }});
+  }});
+}})();
+</script></section>"""
 
 
 def write_if_changed(path, content):
@@ -921,7 +1054,9 @@ for s in services:
         f"<li><strong>Over the limit:</strong> {esc(over_limit)}</li>"
         + trap_items
         + f"<li><strong>Verified:</strong> {esc(s.get('verified_at'))} against the "
-        + (f'<a href="{esc(safe_https_url(s["source_url"]))}" rel="noopener">official source</a>'
+        + (f'<a href="{esc(quota_source_url(s))}" rel="noopener">official source'
+           + (f' (jump to the exact quota: “{esc(quota_phrase(s))}”)</a>'
+              if quota_phrase(s) else "</a>")
            if safe_https_url(s.get("source_url")) else "official source")
         + "</li></ul></section>"
     )
@@ -993,7 +1128,8 @@ for s in services:
         + f"<h1>{esc(h1)}</h1><p class='sub'>{esc(s.get('tagline'))}</p>"
         + banner + trust + actions + "<h2>Details</h2>" + table
         + f"<p>{' · '.join(source_bits)}</p>"
-        + history_html + alt_html + follow_section + claim_section
+        + history_html + alt_html + report_section(s) + follow_section
+        + claim_section
         + SUPPORT_LINE
     )
     hub_slug = service_hub.get(s["id"])
@@ -1865,6 +2001,8 @@ says so and the statistic above excludes it from the denominator —
 unknown is never counted as "no". The full dataset is downloadable
 (MIT) from the <a href="/data/">dataset page</a>; methodology is on the
 <a href="/methodology/">methodology page</a>.</p>
+<p>Coverage and freshness targets, measured from this same dataset:
+the <a href="/slo/">public SLO page</a>.</p>
 {SUPPORT_LINE}"""
 written += write_if_changed(
     SITE / "statistics" / "index.html",
@@ -1930,6 +2068,8 @@ lo dicen y la estadística lo excluye del denominador: lo desconocido
 nunca cuenta como «no». Los datos completos se descargan (MIT) desde la
 <a href="/es/data/">página de datos</a>; la metodología está en la
 <a href="/es/methodology/">página de metodología</a>.</p>
+<p>Objetivos de cobertura y frescura, medidos desde estos mismos datos:
+la <a href="/es/slo/">página pública de SLO</a>.</p>
 {SUPPORT_LINE_ES}"""
 written += write_if_changed(
     SITE / "es" / "statistics" / "index.html",
@@ -1942,6 +2082,218 @@ written += write_if_changed(
          json_ld=breadcrumb_ld([("Inicio", "/es/"),
                                 ("Estadísticas de niveles gratuitos", None)])),
 )
+
+# ------------------------------------------------- public SLO page
+# Coverage/freshness targets with the measured column computed from the
+# real dataset (and bot/queue state files when present) at generation
+# time. This is a current snapshot recomputed on every generation, not
+# a historical uptime record; targets are ours, measurements are data.
+def _load_data_json(name, default):
+    path = ROOT / "data" / name
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text())
+    except (ValueError, OSError):
+        return default
+
+
+_slo_today = datetime.now(timezone.utc).date()
+_slo_ages = sorted(
+    (_slo_today - date.fromisoformat(s["verified_at"])).days
+    for s in services if s.get("verified_at"))
+_slo_median_age = (_slo_ages[len(_slo_ages) // 2] if _slo_ages else None)
+_slo_within_30 = sum(1 for a in _slo_ages if a <= 30)
+_slo_buckets = [(0, 7), (8, 14), (15, 30), (31, 90), (91, None)]
+_slo_bot = _load_data_json("bot-status.json", {})
+_slo_review = _load_data_json("review-queue.json", {})
+_slo_pending = _load_data_json("pending-flags.json", [])
+_slo_snapshots = _load_data_json("snapshots.json", {})
+_slo_coverage = [
+    ("Official source URL recorded", "URL de fuente oficial registrada",
+     sum(1 for s in services if safe_https_url(s.get("source_url")))),
+    ("Verification date recorded", "Fecha de verificación registrada",
+     sum(1 for s in services if s.get("verified_at"))),
+    ("Exact free-quota text recorded",
+     "Texto exacto de la cuota gratuita registrado",
+     sum(1 for s in services if s.get("free_tier"))),
+    ("Card requirement known (yes or no, not guessed)",
+     "Tarjeta conocida (sí o no, sin adivinar)",
+     sum(1 for s in services if s.get("card_required") is not None)),
+    ("Expiry recorded", "Vencimiento registrado",
+     sum(1 for s in services if s.get("expires"))),
+    ("Paid-from price recorded", "Precio de pago registrado",
+     sum(1 for s in services if s.get("paid_from"))),
+]
+_slo_targets = [
+    ("Listings with an official source URL",
+     "Fichas con URL de fuente oficial", "100%",
+     _slo_coverage[0][2], len(services),
+     _slo_coverage[0][2] == len(services)),
+    ("Listings with a verification date",
+     "Fichas con fecha de verificación", "100%",
+     _slo_coverage[1][2], len(services),
+     _slo_coverage[1][2] == len(services)),
+    ("Listings verified within the last 30 days",
+     "Fichas verificadas en los últimos 30 días", "≥95%",
+     _slo_within_30, len(services),
+     bool(services) and _slo_within_30 / len(services) >= 0.95),
+    ("Median verification age", "Edad mediana de verificación",
+     "≤14 days", _slo_median_age, None,
+     _slo_median_age is not None and _slo_median_age <= 14),
+]
+if _slo_bot.get("selected"):
+    _slo_targets.append((
+        "Listings checked by the latest bot run",
+        "Fichas comprobadas en la última pasada del bot", "≥95%",
+        _slo_bot.get("checked") or 0, _slo_bot["selected"],
+        (_slo_bot.get("checked") or 0) / _slo_bot["selected"] >= 0.95))
+
+
+def slo_body(lang="en"):
+    es = lang == "es"
+    n = len(services)
+    met = "✓ cumplido" if es else "✓ met"
+    unmet = "✗ no cumplido" if es else "✗ not met"
+    target_rows = "".join(
+        f"<tr><td>{esc(label_es if es else label_en)}</td>"
+        f"<td>{esc(target.replace('days', 'días') if es else target)}</td>"
+        f"<td>{measured if whole is None else f'{measured} / {whole} ({pct(measured, whole)})'}"
+        f"{' días' if es and whole is None else ' days' if whole is None else ''}</td>"
+        f"<td>{met if ok else unmet}</td></tr>"
+        for label_en, label_es, target, measured, whole, ok in _slo_targets)
+    coverage_rows = "".join(
+        f"<tr><td>{esc(label_es if es else label_en)}</td>"
+        f"<td>{count} / {n}</td><td>{pct(count, n)}</td></tr>"
+        for label_en, label_es, count in _slo_coverage)
+    bucket_rows = "".join(
+        f"<tr><td>{lo}–{hi if hi is not None else '∞'} "
+        f"{'días' if es else 'days'}</td>"
+        f"<td>{sum(1 for a in _slo_ages if a >= lo and (hi is None or a <= hi))}</td>"
+        f"<td>{pct(sum(1 for a in _slo_ages if a >= lo and (hi is None or a <= hi)), n)}</td></tr>"
+        for lo, hi in _slo_buckets)
+    pipeline = []
+    if _slo_bot.get("date"):
+        pipeline.append(
+            (f"Última pasada del bot ({_slo_bot['date']}): "
+             f"{_slo_bot.get('checked')} de {_slo_bot.get('selected')} "
+             f"fichas comprobadas, {_slo_bot.get('ok')} correctas y "
+             f"{_slo_bot.get('failed')} con fallo de lectura. Un fallo "
+             "de lectura no significa que el dato esté mal: entra en "
+             "cola de revisión, nunca se publica sin verificar."
+             if es else
+             f"Latest bot run ({_slo_bot['date']}): "
+             f"{_slo_bot.get('checked')} of {_slo_bot.get('selected')} "
+             f"listings checked, {_slo_bot.get('ok')} fetched OK and "
+             f"{_slo_bot.get('failed')} failed to fetch. A fetch "
+             "failure does not mean the data is wrong: it queues for "
+             "review and is never published unverified."))
+    if _slo_review.get("classes"):
+        classes = ", ".join(
+            f"{k}: {v}" for k, v in sorted(_slo_review["classes"].items()))
+        pipeline.append(
+            (f"Cola de revisión ({str(_slo_review.get('generated_at', ''))[:10]}): "
+             f"{classes}. Nada se autopublica: cada cambio lo revisa una "
+             "persona o un agente antes de tocar los datos."
+             if es else
+             f"Review queue ({str(_slo_review.get('generated_at', ''))[:10]}): "
+             f"{classes}. Nothing auto-publishes: every change is "
+             "reviewed before it touches the dataset."))
+    if isinstance(_slo_pending, list) and _slo_pending:
+        pipeline.append(
+            (f"{len(_slo_pending)} avisos del bot pendientes de revisión."
+             if es else
+             f"{len(_slo_pending)} bot flags pending review."))
+    if isinstance(_slo_snapshots, dict) and _slo_snapshots:
+        pipeline.append(
+            (f"Instantáneas de páginas oficiales guardadas: "
+             f"{len(_slo_snapshots)} de {n} fichas."
+             if es else
+             f"Stored official-page snapshots: "
+             f"{len(_slo_snapshots)} of {n} listings."))
+    latest_change_date = max((c.get("date") or "" for c in changes),
+                             default="")
+    if es:
+        return f"""<h1>SLO público: cobertura y frescura</h1>
+<p class="sub">Medido el {_slo_today.isoformat()} desde los datos reales
+de FreeQuota ({n} servicios en {len(by_category)} categorías,
+{len(_free)} con nivel gratuito real; verificados entre
+{_verified_dates[0] if _verified_dates else "—"} y
+{_verified_dates[-1] if _verified_dates else "—"}). Esta página se
+recalcula en cada generación: es la foto actual, no un historial de
+disponibilidad. Los objetivos son nuestros; la columna medida sale de
+los datos, y si un objetivo no se cumple, aquí se ve.</p>
+<h2>Objetivos y medición actual</h2>
+<table><thead><tr><th>Objetivo</th><th>Meta</th><th>Medido hoy</th>
+<th>Estado</th></tr></thead><tbody>{target_rows}</tbody></table>
+<h2>Cobertura de campos</h2>
+<p>Lo que la página oficial no declara se registra como desconocido y
+nunca se adivina; por eso algunos campos no llegan al 100&nbsp;%.</p>
+<table><thead><tr><th>Campo</th><th>Fichas</th><th>Cobertura</th></tr>
+</thead><tbody>{coverage_rows}</tbody></table>
+<h2>Frescura de la verificación</h2>
+<p>Edad de la última verificación de cada ficha. La más antigua tiene
+{_slo_ages[-1] if _slo_ages else "—"} días; la mediana,
+{_slo_median_age} días.</p>
+<table><thead><tr><th>Edad</th><th>Fichas</th><th>Proporción</th></tr>
+</thead><tbody>{bucket_rows}</tbody></table>
+<h2>Proceso de revisión</h2>
+<ul>{''.join(f'<li>{esc(item)}</li>' for item in pipeline)}
+<li>{len(changes)} cambios verificados registrados; el más reciente,
+{esc(latest_change_date)}. Ver el <a href="/es/changes/">registro de
+cambios</a> y las <a href="/es/statistics/">estadísticas</a>.</li></ul>
+{SUPPORT_LINE_ES}"""
+    return f"""<h1>Public SLO: coverage &amp; freshness</h1>
+<p class="sub">Measured {_slo_today.isoformat()} from the real FreeQuota
+dataset ({n} services in {len(by_category)} categories, {len(_free)}
+with a real free tier; verified between
+{_verified_dates[0] if _verified_dates else "—"} and
+{_verified_dates[-1] if _verified_dates else "—"}). This page is
+recomputed on every generation: it is the current snapshot, not a
+historical uptime record. The targets are ours; the measured column
+comes from the data, and if a target is missed, it shows here.</p>
+<h2>Targets vs current measurement</h2>
+<table><thead><tr><th>Objective</th><th>Target</th><th>Measured today</th>
+<th>Status</th></tr></thead><tbody>{target_rows}</tbody></table>
+<h2>Field coverage</h2>
+<p>What an official page does not state is recorded as unknown and
+never guessed, which is why some fields are below 100%.</p>
+<table><thead><tr><th>Field</th><th>Listings</th><th>Coverage</th></tr>
+</thead><tbody>{coverage_rows}</tbody></table>
+<h2>Verification freshness</h2>
+<p>Age of each listing's last verification. The oldest is
+{_slo_ages[-1] if _slo_ages else "—"} days; the median is
+{_slo_median_age} days.</p>
+<table><thead><tr><th>Age</th><th>Listings</th><th>Share</th></tr>
+</thead><tbody>{bucket_rows}</tbody></table>
+<h2>Review pipeline</h2>
+<ul>{''.join(f'<li>{esc(item)}</li>' for item in pipeline)}
+<li>{len(changes)} verified changes recorded; latest
+{esc(latest_change_date)}. See the <a href="/changes/">change log</a>
+and <a href="/statistics/">statistics</a>.</li></ul>
+{SUPPORT_LINE}"""
+
+
+for _lang, _path, _title, _desc in (
+        ("en", "/slo/", "Public SLO: coverage & freshness",
+         f"FreeQuota coverage and freshness SLO measured from the real "
+         f"dataset: {len(services)} services, "
+         f"{_slo_within_30} verified within 30 days, median "
+         f"verification age {_slo_median_age} days."),
+        ("es", "/es/slo/", "SLO público: cobertura y frescura",
+         f"SLO de cobertura y frescura de FreeQuota medido desde los "
+         f"datos reales: {len(services)} servicios, "
+         f"{_slo_within_30} verificados en 30 días, edad mediana "
+         f"{_slo_median_age} días.")):
+    written += write_if_changed(
+        SITE / _path.strip("/") / "index.html",
+        page(_title, _desc, slo_body(_lang), _path, lang=_lang,
+             alternates=(("en", "/slo/"), ("es", "/es/slo/")),
+             json_ld=breadcrumb_ld([
+                 ("Inicio" if _lang == "es" else "Home",
+                  "/es/" if _lang == "es" else "/"),
+                 (_title, None)])),
+    )
 
 # 2026 recap: changes.json also holds verification corrections (entries
 # catching up with what an official page already said), which are not
@@ -3340,6 +3692,7 @@ llms_lines += [
     f"- [Changes]({BASE}/changes/): tracked free-tier cuts and changes",
     f"- [Free tier changes in 2026]({BASE}/changes/2026/): recap of documented cuts, shutdowns and expansions",
     f"- [Statistics]({BASE}/statistics/): free-tier statistics computed from the dataset",
+    f"- [Public SLO]({BASE}/slo/): coverage and freshness targets measured from the real dataset (also in Spanish at {BASE}/es/slo/)",
     f"- [Methodology]({BASE}/methodology/): how verification works",
     f"- [Dataset downloads]({BASE}/data/): JSON and CSV (MIT)",
     f"- [Badge]({BASE}/badge/): embeddable verified-free-tier badge",
@@ -3478,7 +3831,7 @@ segments = {
             + [(f"{BASE}/{slug}/", latest_verified)
                for slug in ("methodology", "about", "sponsor", "privacy",
                             "developers", "newsletter", "claim", "account",
-                            "stack0", "quiz")],
+                            "stack0", "quiz", "slo")],
     "services": [(f"{BASE}/services/{s['id']}/",
                   s.get("verified_at") or latest_verified)
                  for s in services],
@@ -3510,7 +3863,7 @@ segments = {
              for slug in ("developers", "sponsor", "privacy",
                           "methodology", "about", "data", "badge",
                           "newsletter", "claim", "account", "stack0",
-                          "quiz")],
+                          "quiz", "slo")],
 }
 urls = []
 for _segment, _segment_urls in segments.items():
