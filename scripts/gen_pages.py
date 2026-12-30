@@ -1914,7 +1914,13 @@ for _lang, _path, _title in (("en", "/changes/weekly/", "Weekly free tier change
         f"{week_id(m)} ({m} to {su})</a> — {len(it)} "
         f"{'cambios verificados' if _lang=='es' else 'verified changes'}</li>"
         for m, su, it in _weekly)
-    _body = f"<h1>{esc(_title)}</h1><ul>{_links}</ul>" + (SUPPORT_LINE_ES if _lang == "es" else SUPPORT_LINE)
+    _ev = ("<p>Evento semanal: el rango cuenta solo cambios verificados publicados; "
+           "los votos y señales sociales nunca deciden rango, orden ni publicación. "
+           "Insignia en vivo: <code>/api/community/weekly/badge.svg</code></p>" if _lang == "es" else
+           "<p>Weekly event: rank counts verified published changes only; votes and "
+           "social signals never decide rank, order or publication. Live badge: "
+           "<code>/api/community/weekly/badge.svg</code></p>")
+    _body = f"<h1>{esc(_title)}</h1>{_ev}<ul>{_links}</ul>" + (SUPPORT_LINE_ES if _lang == "es" else SUPPORT_LINE)
     weekly_paths.append((_path, _weekly[0][1].isoformat() if _weekly else latest_verified))
     written += write_if_changed(
         SITE / _path.strip("/") / "index.html",
@@ -2295,6 +2301,52 @@ for _lang, _path, _title, _desc in (
                  (_title, None)])),
     )
 
+
+# Startup credits / deals: labelled trial/credits, expiry explicit or
+# not stated, expired separated. Derived from verified dataset fields.
+def _deal_kind(s):
+    text = f"{s.get('free_tier') or ''} {s.get('expires') or ''}"
+    if re.search(r"startup", text, re.I): return "startup-credits"
+    if re.search(r"trial", text, re.I): return "trial"
+    if re.search(r"credits?", text, re.I) and not s.get("has_free_tier"):
+        return "one-time-credits"
+    return None
+_deals = []
+for _s in services:
+    _k = _deal_kind(_s)
+    if not _k: continue
+    _m = re.search(r"20\d\d-\d\d-\d\d", f"{_s.get('free_tier') or ''} {_s.get('expires') or ''}")
+    _exp = _m.group(0) if _m else None
+    _deals.append((_s, _k, _exp, bool(_exp and _exp < max(s.get('verified_at') or '' for s in services))))
+for _lang, _path, _title in (("en", "/deals/", "Startup credits, trials and deals"),
+                             ("es", "/es/deals/", "Créditos startup, trials y ofertas")):
+    def _rows(items):
+        return "".join(
+            f"<li><a href='/services/{esc(s['id'])}/'><b>{esc(s['name'])}</b></a> "
+            f"[{esc(k)}] {esc(s.get('free_tier') or '')} — "
+            f"{'caducidad' if _lang=='es' else 'expiry'}: {esc(exp or ('no consta' if _lang=='es' else 'not stated'))}; "
+            f"{'verificado' if _lang=='es' else 'verified'} {esc(s.get('verified_at') or '')} · "
+            f"<a href='{esc(s.get('source_url') or '')}' rel='noopener'>"
+            f"{'fuente oficial' if _lang=='es' else 'official source'}</a></li>"
+            for s, k, exp, _x in items)
+    _live = sorted([d for d in _deals if not d[3]], key=lambda d: (d[2] or "9999", d[0]["name"]))
+    _dead = [d for d in _deals if d[3]]
+    _note = ("Los trials y créditos únicos/startup se etiquetan como tales y nunca se "
+             "presentan como free tier recurrente. La caducidad se muestra cuando la "
+             "página oficial la dice; si no, no consta, nunca se adivina."
+             if _lang == "es" else
+             "Trials and one-time/startup credits are labelled as such and never "
+             "presented as a recurring free tier. Expiry is shown when the official "
+             "page states it; otherwise not stated, never guessed.")
+    _body = (f"<h1>{esc(_title)}</h1><p>{_note}</p>"
+             f"<h2>{'Vigentes' if _lang=='es' else 'Live'} ({len(_live)})</h2><ul>{_rows(_live)}</ul>"
+             + (f"<h2>{'Caducadas' if _lang=='es' else 'Expired'} ({len(_dead)})</h2><ul>{_rows(_dead)}</ul>" if _dead else "")
+             + (SUPPORT_LINE_ES if _lang == "es" else SUPPORT_LINE))
+    written += write_if_changed(
+        SITE / _path.strip("/") / "index.html",
+        page(_title, _note, _body, _path, lang=_lang,
+             alternates=(("en", "/deals/"), ("es", "/es/deals/"))))
+
 # 2026 recap: changes.json also holds verification corrections (entries
 # catching up with what an official page already said), which are not
 # 2026 policy changes. Only entries whose summary plainly describes a
@@ -2627,6 +2679,7 @@ Sponsorship keeps that verification work going.</p>
 Current and past founding sponsors are listed in the archive below.</p>
 <h2>What you get</h2>
 <ul>
+<li><strong>Founding bonus:</strong> the first 3 founding sponsors get 30 paid days + 30 bonus days in the same rotating slot, founding price locked 6 months. The bonus never buys ranking, order or verdict.</li>
 <li><strong>One of 3 rotating founding slots.</strong> Up to three
 sponsors share the rotation; one labelled card is shown per pageview,
 chosen at random among the live sponsors. No slot is exclusive.</li>
@@ -2830,6 +2883,7 @@ espacios…</span></strong> Los patrocinadores fundadores actuales y
 pasados aparecen en el archivo de abajo.</p>
 <h2>Qué recibes</h2>
 <ul>
+<li><strong>Bonus founding:</strong> los 3 primeros patrocinadores fundadores reciben 30 días pagados + 30 días bonus en el mismo espacio rotativo, precio fundador bloqueado 6 meses. El bonus nunca compra ranking, orden ni veredicto.</li>
 <li><strong>Uno de 3 espacios fundadores en rotación.</strong> Hasta tres
 patrocinadores comparten la rotación; se muestra una tarjeta etiquetada
 por visita, elegida al azar entre los patrocinadores activos. Ningún

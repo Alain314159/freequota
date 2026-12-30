@@ -279,6 +279,13 @@ export function ownerReportData(service, claimRow, { now = Date.now(), changes =
     recent_changes: changes.filter(x => x.service_id === service.id)
       .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10)
       .map(x => ({ date: x.date, summary: x.summary, source_url: x.source_url })),
+    next_actions: [
+      ...(c.missing.length ? [{ action: "complete_listing", detail: "Fill the missing fields from an official page via POST /api/service-claim/suggest; human review, nothing auto-edits." }] : []),
+      { action: "embed_badges", detail: "Embed the verified free-tier badge and the owner-claimed completeness badge; both update live." },
+      { action: "reconfirm", detail: due ? `Reconfirm ownership by ${new Date(due).toISOString().slice(0,10)} (1 click link by email) or the claim goes stale.` : "Reconfirm ownership quarterly (1 click)." },
+      { action: "weekly_event", detail: "Verified changes to your listing appear in the weekly event rank and live badge; votes never decide it." },
+    ],
+    embeds: badgeEmbedSnippet(service.id),
     ranking_note: "Claiming is free and does not change ranking, order, scores or the verified free-tier badge. Those come only from FreeQuota's check of official pages.",
   };
 }
@@ -682,7 +689,7 @@ export async function handleClaim(req, env, { now = Date.now(), fetchImpl = fetc
     return emailConfirm(req, env, now);
   if (p === "/api/service-claim/reconfirm" && ["GET", "POST"].includes(req.method))
     return reconfirm(req, env, now);
-  if (p === "/api/service-claim/report" && req.method === "GET") return report(req, env, now);
+  if ((p === "/api/service-claim/report" || p === "/api/service-claim/panel") && req.method === "GET") return report(req, env, now);
   if (p === "/api/service-claim/suggest" && req.method === "POST") return suggest(req, env, now);
   if (p === "/api/service-claim/status" && req.method === "GET") return status(req, env, now);
   if (p === "/api/service-claim/outbox" && ["GET", "POST"].includes(req.method))
