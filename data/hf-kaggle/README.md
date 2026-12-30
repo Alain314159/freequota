@@ -24,7 +24,7 @@ configs:
 # FreeQuota dataset
 
 Verified free tiers (and confirmed absences of one) for **628
-services** — 437 with a free tier, 191 without.
+services** — 431 with a free tier, 197 without.
 Every row carries the official `source_url` proving the claim and a
 `verified_at` date (latest: 2026-12-30); a daily bot re-checks sources
 for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota
@@ -42,6 +42,7 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `tagline` — One-line summary
 - `has_free_tier` — true if a real free tier exists (not just a trial)
 - `offer_type` — Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed
+- `service_status` — Derived closure state: closed | winding_down only when has_free_tier=false and the verified text says so; open = no closure recorded in the verified text (not a guarantee the service is up)
 - `free_tier` — Free-tier limits as published by the provider
 - `card_required` — true/false if a payment card is required; empty = unknown
 - `expires` — When the free tier expires ('never', a duration, ...); empty = unknown

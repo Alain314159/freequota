@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from weekly_report import LABELS as WEEKLY_LABELS, TYPES as WEEKLY_TYPES, reports as weekly_reports, summary_counts, week_id
 from export_dataset import offer_type as derived_offer_type
+from export_dataset import service_status as derived_service_status
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1245,7 +1246,12 @@ for s in services:
         + (f"; explicitly excluded: {', '.join(s['excluded_countries'])}" if s.get("excluded_countries") else "")
         + (f"; supported list states {s['supported_country_count']} countries" if s.get("supported_country_count") else "")
         + ("; unknown never means available everywhere" if s.get("region_scope") == "unknown" else ""))
+    _status = derived_service_status(s)
     quota_rows = [
+        ("Service status", {"closed": "Closed — service shut down (see verified text below)",
+                            "winding_down": "Winding down / closed to new users (see verified text below)",
+                            "open": "Open — no closure recorded in the verified text"}[_status]),
+        ("Offer type", derived_offer_type(s)),
         ("Expires", s.get("expires") or "Unknown (not stated on the official page)"),
         ("Free models", s.get("free_models")),
         ("Paid unlocks", s.get("paid_models")),
@@ -2606,12 +2612,21 @@ def slo_body(lang="en"):
         f"<tr><td>{esc(label_es if es else label_en)}</td>"
         f"<td>{count} / {n}</td><td>{pct(count, n)}</td></tr>"
         for label_en, label_es, count in _slo_coverage)
+    _bucket_counts = [sum(1 for a in _slo_ages if a >= lo and (hi is None or a <= hi))
+                      for lo, hi in _slo_buckets]
+    _age_unknown = n - len(_slo_ages)
+    assert sum(_bucket_counts) + _age_unknown == n, "SLO freshness buckets must add up to n"
     bucket_rows = "".join(
         f"<tr><td>{lo}–{hi if hi is not None else '∞'} "
         f"{'días' if es else 'days'}</td>"
-        f"<td>{sum(1 for a in _slo_ages if a >= lo and (hi is None or a <= hi))}</td>"
-        f"<td>{pct(sum(1 for a in _slo_ages if a >= lo and (hi is None or a <= hi)), n)}</td></tr>"
-        for lo, hi in _slo_buckets)
+        f"<td>{count}</td><td>{pct(count, n)}</td></tr>"
+        for (lo, hi), count in zip(_slo_buckets, _bucket_counts))
+    if _age_unknown:
+        bucket_rows += (f"<tr><td>{'sin fecha' if es else 'no date recorded'}</td>"
+                        f"<td>{_age_unknown}</td><td>{pct(_age_unknown, n)}</td></tr>")
+    bucket_rows += (f"<tr><td><strong>Total</strong></td>"
+                    f"<td><strong>{sum(_bucket_counts) + _age_unknown} / {n}</strong></td>"
+                    f"<td><strong>{pct(sum(_bucket_counts) + _age_unknown, n)}</strong></td></tr>")
     pipeline = []
     if _slo_bot.get("date"):
         pipeline.append(
@@ -2736,22 +2751,35 @@ for _lang, _path, _title, _desc in (
     )
 
 
-# Startup credits / deals: labelled trial/credits, expiry explicit or
-# not stated, expired separated. Derived from verified dataset fields.
-def _deal_kind(s):
-    text = f"{s.get('free_tier') or ''} {s.get('expires') or ''}"
-    if re.search(r"startup", text, re.I): return "startup-credits"
-    if re.search(r"trial", text, re.I): return "trial"
-    if re.search(r"credits?", text, re.I) and not s.get("has_free_tier"):
-        return "one-time-credits"
-    return None
-_deals = []
+# Startup credits / deals (cycle14): membership comes from the derived
+# offer_type only -- trial_credit / one_time_package are deals, a
+# recurring_free tier with a signup bonus is listed separately as a
+# bonus (never as a deal), and closed/winding-down/expired offers are
+# excluded entirely. Expiry shown is the real recorded expires text;
+# a dated expiry already past excludes the deal, and no date is ever
+# scraped from unrelated free_tier prose.
+def _deal_expiry(s):
+    exp = (s.get("expires") or "").strip()
+    return exp or None
+def _deal_expired(s):
+    exp = _deal_expiry(s) or ""
+    today = datetime.now(timezone.utc).date().isoformat()
+    return any(m.group(0) < today and re.search(
+        r"through|until|ends?\b|expired|valid", exp[max(0, m.start()-45):m.end()+45], re.I)
+        for m in re.finditer(r"20\d\d-\d\d-\d\d", exp))
+_deals, _bonuses = [], []
 for _s in services:
-    _k = _deal_kind(_s)
-    if not _k: continue
-    _m = re.search(r"20\d\d-\d\d-\d\d", f"{_s.get('free_tier') or ''} {_s.get('expires') or ''}")
-    _exp = _m.group(0) if _m else None
-    _deals.append((_s, _k, _exp, bool(_exp and _exp < max(s.get('verified_at') or '' for s in services))))
+    if derived_service_status(_s) != "open" or _deal_expired(_s):
+        continue  # closed / winding down / expired: out, not "dead deals"
+    _kind = derived_offer_type(_s)
+    if _kind in ("trial_credit", "one_time_package"):
+        _deals.append((_s, _kind, _deal_expiry(_s)))
+    elif _kind == "recurring_free" and re.search(
+            r"\b(sign-?up (?:credit|bonus)|welcome credits?|trial|one-time (?:credit|bonus))\b",
+            f"{_s.get('free_tier') or ''} {_s.get('expires') or ''}", re.I) \
+            and not re.search(r"\bno (?:free )?trial\b|\bno sign-?up credits?\b",
+                              f"{_s.get('free_tier') or ''}", re.I):
+        _bonuses.append((_s, "recurring+bonus", _deal_expiry(_s)))
 for _lang, _path, _title in (("en", "/deals/", "Startup credits, trials and deals"),
                              ("es", "/es/deals/", "Créditos startup, trials y ofertas")):
     def _rows(items):
@@ -2762,19 +2790,21 @@ for _lang, _path, _title in (("en", "/deals/", "Startup credits, trials and deal
             f"{'verificado' if _lang=='es' else 'verified'} {esc(s.get('verified_at') or '')} · "
             f"<a href='{esc(s.get('source_url') or '')}' rel='noopener'>"
             f"{'fuente oficial' if _lang=='es' else 'official source'}</a></li>"
-            for s, k, exp, _x in items)
-    _live = sorted([d for d in _deals if not d[3]], key=lambda d: (d[2] or "9999", d[0]["name"]))
-    _dead = [d for d in _deals if d[3]]
-    _note = ("Los trials y créditos únicos/startup se etiquetan como tales y nunca se "
-             "presentan como free tier recurrente. La caducidad se muestra cuando la "
-             "página oficial la dice; si no, no consta, nunca se adivina."
+            for s, k, exp in items)
+    _live = sorted(_deals, key=lambda d: (d[1], d[0]["name"]))
+    _bonus = sorted(_bonuses, key=lambda d: d[0]["name"])
+    _note = ("Solo trials y paquetes únicos (offer_type trial/one-time): nunca se "
+             "presentan como free tier recurrente. Los niveles recurrentes con bono "
+             "de registro van aparte. Cerrados, en cierre y caducados quedan fuera. "
+             "La caducidad es la registrada en la ficha; si no consta, no se adivina."
              if _lang == "es" else
-             "Trials and one-time/startup credits are labelled as such and never "
-             "presented as a recurring free tier. Expiry is shown when the official "
-             "page states it; otherwise not stated, never guessed.")
+             "Trials and one-time packages only (offer_type trial/one-time): never "
+             "presented as a recurring free tier. Recurring tiers with a signup "
+             "bonus are listed separately. Closed, winding-down and expired offers "
+             "are excluded. Expiry is the recorded expiry; if not stated, never guessed.")
     _body = (f"<h1>{esc(_title)}</h1><p>{_note}</p>"
-             f"<h2>{'Vigentes' if _lang=='es' else 'Live'} ({len(_live)})</h2><ul>{_rows(_live)}</ul>"
-             + (f"<h2>{'Caducadas' if _lang=='es' else 'Expired'} ({len(_dead)})</h2><ul>{_rows(_dead)}</ul>" if _dead else "")
+             f"<h2>{'Trials y paquetes únicos vigentes' if _lang=='es' else 'Live trials and one-time packages'} ({len(_live)})</h2><ul>{_rows(_live)}</ul>"
+             + (f"<h2>{'Nivel recurrente con bono aparte' if _lang=='es' else 'Recurring free tier with a separate bonus'} ({len(_bonus)})</h2><ul>{_rows(_bonus)}</ul>" if _bonus else "")
              + (SUPPORT_LINE_ES if _lang == "es" else SUPPORT_LINE))
     written += write_if_changed(
         SITE / _path.strip("/") / "index.html",
@@ -4073,7 +4103,7 @@ verification date.</p>
 <p>Markdown:</p>
 <pre><code>[![Free tier verified by FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge/free-tier-verified.svg'" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge-static/free-tier-unknown.svg'" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <p>Every service page also carries its own ready-to-copy embed snippet
 with its id and date filled in. A badge is never sold and never affects
 ranking or verification — it only reports what the dataset already
@@ -4085,7 +4115,7 @@ dated live badge above:</p>
 <p><img src="/badge-static/free-tier-verified.svg"
 alt="free tier: verified by FreeQuota"></p>
 <pre><code>[![Free tier verified by FreeQuota]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/)</code></pre>
-<pre><code>&lt;a href="{BASE}/"&gt;&lt;img src="{BASE}/badge/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>Not listed yet?</h2>
 <p>If your service is missing or its limits changed, open an issue or PR
 on <a href="{GITHUB}">GitHub</a> — every entry needs an official page
@@ -4131,7 +4161,7 @@ fecha de verificación.</p>
 <p>Markdown:</p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge/free-tier-verified.svg'" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge-static/free-tier-unknown.svg'" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <p>Cada ficha de servicio lleva también su propio código listo para
 copiar, con su id y su fecha. La insignia nunca se vende y nunca afecta
 la clasificación ni la verificación: solo informa, con fecha, de lo que
@@ -4141,7 +4171,7 @@ los datos ya dicen.</p>
 <p><img src="/badge-static/free-tier-verified.svg"
 alt="nivel gratuito: verificado por FreeQuota"></p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/es/)</code></pre>
-<pre><code>&lt;a href="{BASE}/es/"&gt;&lt;img src="{BASE}/badge/free-tier-verified.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/es/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>¿Todavía no estás en la lista?</h2>
 <p>Si tu servicio falta o sus límites cambiaron, abre un issue o PR en
 <a href="{GITHUB}">GitHub</a>: cada entrada necesita una página oficial
@@ -4538,7 +4568,7 @@ segments = {
             + [(f"{BASE}/{slug}/", latest_verified)
                for slug in ("methodology", "about", "sponsor", "privacy",
                             "developers", "newsletter", "claim", "account",
-                            "stack0", "quiz", "slo")],
+                            "stack0", "quiz", "slo", "deals", "ceiling")],
     "services": [(f"{BASE}/services/{s['id']}/",
                   s.get("verified_at") or latest_verified)
                  for s in services],
@@ -4572,7 +4602,7 @@ segments = {
              for slug in ("developers", "sponsor", "privacy",
                           "methodology", "about", "data", "badge",
                           "newsletter", "claim", "account", "stack0",
-                          "quiz", "slo")],
+                          "quiz", "slo", "deals", "ceiling")],
 }
 urls = []
 for _segment, _segment_urls in segments.items():

@@ -1,11 +1,9 @@
 {
  "errors": [],
- "warnings": [
-  "hreflang en without counterpart: es/cuarentena/index.html"
- ],
- "warning_count": 1,
+ "warnings": [],
+ "warning_count": 0,
  "services": 628,
- "changes": 143,
+ "changes": 149,
  "levels": {
   "A": 433,
   "B": 195,

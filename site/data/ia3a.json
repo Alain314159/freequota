@@ -2,11 +2,11 @@
  "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
  "metrics": {
   "services": 628,
-  "free": 437,
+  "free": 431,
   "card_unknown": 195,
   "categories": 59,
-  "accepted_changes": 143,
-  "corrections": 19
+  "accepted_changes": 149,
+  "corrections": 25
  },
  "access_modes": {
   "api": 203,
@@ -14,11 +14,11 @@
   "both": 158
  },
  "expirations_separate": {
-  "never-expires": 286,
-  "not-stated": 73,
-  "no-free-tier": 191,
+  "never-expires": 284,
+  "not-stated": 71,
+  "no-free-tier": 197,
   "recurring-reset": 42,
-  "other-stated": 34,
+  "other-stated": 32,
   "trial": 2
  },
  "knowledge_state": {
@@ -152,9 +152,9 @@
   ]
  ],
  "impact_of_changes": {
-  "other": 62,
-  "price": 45,
-  "quota": 12,
+  "price": 49,
+  "other": 63,
+  "quota": 13,
   "card": 13,
   "closure": 11
  },
@@ -382,7 +382,7 @@
   },
   "image": {
    "services": 22,
-   "free": 14,
+   "free": 13,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -478,7 +478,7 @@
   },
   "speech": {
    "services": 19,
-   "free": 16,
+   "free": 12,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -496,7 +496,7 @@
   },
   "translation": {
    "services": 2,
-   "free": 2,
+   "free": 1,
    "indexable": false,
    "reason": "thin category: noindex until 5 verified services"
   },
@@ -544,14 +544,14 @@
   {
    "slug": "image-free",
    "intent": "Free image generation",
-   "verified_matches": 30,
+   "verified_matches": 29,
    "url": "/search/image-free/",
    "unknown_never_counted_as_match": true
   },
   {
    "slug": "never-expires",
    "intent": "Free tiers that never expire",
-   "verified_matches": 286,
+   "verified_matches": 284,
    "url": "/search/never-expires/",
    "unknown_never_counted_as_match": true
   }
@@ -661,9 +661,9 @@
   },
   {
    "entity_id": "deepgram",
-   "offer_hash": "27580be1280e7436",
+   "offer_hash": "82d9a0dac0a2ca69",
    "verified_at": "2026-12-18",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "assemblyai",
@@ -1207,9 +1207,9 @@
   },
   {
    "entity_id": "deepl-api-developer",
-   "offer_hash": "55fb8c93a5321a55",
+   "offer_hash": "e94b7157de2d0892",
    "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "better-stack",
@@ -1435,9 +1435,9 @@
   },
   {
    "entity_id": "runware",
-   "offer_hash": "2094b3f15d51b86a",
+   "offer_hash": "6a5dd300e8b2470a",
    "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "segmind",
@@ -1447,21 +1447,21 @@
   },
   {
    "entity_id": "gladia",
-   "offer_hash": "ed11ae66cd2216e5",
+   "offer_hash": "dd2f1f24f13b0c03",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "speechmatics",
-   "offer_hash": "a0d0ef33db57b6da",
+   "offer_hash": "88e9246dbf21cb94",
    "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "rev-ai",
-   "offer_hash": "1075a181462e4ce5",
+   "offer_hash": "bb3f89cf903648c2",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "otter-ai",
@@ -3631,7 +3631,7 @@
   },
   {
    "entity_id": "claap",
-   "offer_hash": "1e31333e1cb14e05",
+   "offer_hash": "aa5ad540551b5179",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3691,7 +3691,7 @@
   },
   {
    "entity_id": "alai",
-   "offer_hash": "86c71da71202e612",
+   "offer_hash": "a2b75d98cfd8f957",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -4329,6 +4329,48 @@
  "corrections": [
   {
    "date": "2026-12-30",
+   "service": "Deepgram",
+   "service_id": "deepgram",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
+   "source_url": "https://deepgram.com/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Runware",
+   "service_id": "runware",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+   "source_url": "https://runware.ai/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Gladia",
+   "service_id": "gladia",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
+   "source_url": "https://www.gladia.io/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Rev AI",
+   "service_id": "rev-ai",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
+   "source_url": "https://www.rev.ai/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Speechmatics",
+   "service_id": "speechmatics",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
+   "source_url": "https://www.speechmatics.com/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "DeepL API Developer",
+   "service_id": "deepl-api-developer",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
+   "source_url": "https://developers.deepl.com/docs/resources/usage-limits"
+  },
+  {
+   "date": "2026-12-30",
    "service": "Perplexity API / Sonar",
    "service_id": "perplexity-api",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
@@ -4478,12 +4520,12 @@
  },
  "signed_manifest": {
   "files": {
-   "data/services.json": "33ec01b6cbced3ec921e2af01d55b8b9eb9f38fd6bbb1a6bc466d0965429c6d6",
-   "data/changes.json": "7059bcddab02507539173960bb5b2ddeb14b9b147e26a848a33fadf0959235cf"
+   "data/services.json": "4c629053a3ae5bdb3e5c7d6a0fa17d66dbb1e90ac1c4b9ca35d7dfccdcf5aa75",
+   "data/changes.json": "55e23dda8abf004712c2a6d1aa795cb29b4f495608f3ee5a0718e975bee77549"
   },
   "algorithm": "sha256",
   "signer": "zorvanx",
-  "manifest_hash": "10a2eeb70d5e53def326e2fb5f4c277c6d431f7dc08c097bc15ed8e97fb99328"
+  "manifest_hash": "87c0bfec3dc3d79a77fbb8eb07d45ba5fba2a8e811d4a0029d4b18bc8df52c6b"
  },
  "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
 }

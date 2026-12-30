@@ -1,6 +1,48 @@
 [
  {
   "date": "2026-12-30",
+  "service": "Deepgram",
+  "service_id": "deepgram",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
+  "source_url": "https://deepgram.com/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Runware",
+  "service_id": "runware",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+  "source_url": "https://runware.ai/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Gladia",
+  "service_id": "gladia",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
+  "source_url": "https://www.gladia.io/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Rev AI",
+  "service_id": "rev-ai",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
+  "source_url": "https://www.rev.ai/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Speechmatics",
+  "service_id": "speechmatics",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
+  "source_url": "https://www.speechmatics.com/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "DeepL API Developer",
+  "service_id": "deepl-api-developer",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
+  "source_url": "https://developers.deepl.com/docs/resources/usage-limits"
+ },
+ {
+  "date": "2026-12-30",
   "service": "Perplexity API / Sonar",
   "service_id": "perplexity-api",
   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",

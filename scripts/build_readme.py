@@ -246,7 +246,7 @@ def main() -> None:
     import json as _json
     keep = ("id","name","category","tagline","free_tier","card_required","expires",
             "url","source_url","verified_at","has_free_tier","offer_type","access_type","paid_from",
-            "use_cases","specialty","free_models","context_window","trains_on_data_free",
+            "use_cases","specialty","free_models","benchmark","service_status","context_window","trains_on_data_free",
             "ads_free_tier","commercial_use_free","watermark_free","quality_tier",
             "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count",
             "generosity_score","generosity_coverage","generosity_provisional",
@@ -259,9 +259,15 @@ def main() -> None:
                      "quality_tier", "is_free_model_benchmarked",
                      "generosity_score", "generosity_score_min",
                      "generosity_score_max", "generosity_basis")
-    lite = [{k: (s.get(k) if k in explicit_null else s[k])
+    # Benchmark text truncated in lite (search index only; full text
+    # arrives with the services.json enrich and reindex).
+    lite = [{k: (s.get(k) if k in explicit_null else
+                 s[k][:140] if k == "benchmark" and isinstance(s[k], str)
+                 else s[k])
              for k in keep
-             if k in explicit_null or (k in s and s[k] not in (None, "", []))}
+             if k in explicit_null or (k in s and s[k] not in (None, "", [])
+                                        and not (k == "service_status"
+                                                 and s[k] == "open"))}
             for s in enriched]
     (site_data / "services-lite.json").write_text(
         _json.dumps(lite, separators=(",", ":"), ensure_ascii=False))

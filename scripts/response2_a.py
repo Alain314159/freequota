@@ -33,12 +33,25 @@ def lint(root=ROOT):
  if not key.exists() or key.read_text().strip()!=INDEXNOW_KEY: errors.append("IndexNow key file mismatch")
  for rel in ("site/sitemap.xml","site/robots.txt","site/llms.txt"):
   if not (root/rel).exists(): errors.append(f"missing {rel}")
- # hreflang reciprocity sample: every ES page linking EN must have EN counterpart file
+ # hreflang reciprocity: the EN href an ES page declares must exist
+ # (slugs may differ, e.g. es/cuarentena -> /quarantine/) and link back.
+ import re as _re
  for p in (root/"site/es").rglob("index.html"):
   t=p.read_text(errors="ignore")
-  if 'hreflang="en"' in t:
-   rel=p.relative_to(root/"site/es")
-   if not (root/"site"/rel).exists(): warnings.append(f"hreflang en without counterpart: es/{rel}")
+  m=_re.search(r'hreflang="en" href="https://freequota\.pages\.dev([^"]*)"',t)
+  if m:
+   rel=m.group(1).strip("/")
+   en=root/"site"/rel/"index.html" if rel else root/"site/index.html"
+   if not en.exists(): warnings.append(f"hreflang en without counterpart: es/{p.relative_to(root/'site/es')} -> {m.group(1)}")
+   elif 'hreflang="es"' not in en.read_text(errors="ignore"):
+    warnings.append(f"hreflang es not reciprocal: {m.group(1)}")
+ # sitemap must never list a noindex page
+ for sm in (root/"site").glob("sitemap-*.xml"):
+  for loc in _re.findall(r"<loc>https://freequota\.pages\.dev([^<]*)</loc>",sm.read_text()):
+   rel=loc.strip("/")
+   f=root/"site"/rel/"index.html" if rel else root/"site/index.html"
+   if f.exists() and "noindex" in f.read_text(errors="ignore"):
+    warnings.append(f"sitemap lists noindex page: {loc}")
  levels={x:sum(level(s)==x for s in sv) for x in "ABC"}
  return {"errors":errors,"warnings":warnings[:50],"warning_count":len(warnings),
          "services":len(sv),"changes":len(ch),"levels":levels,"ok":not errors}

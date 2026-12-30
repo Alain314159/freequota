@@ -521,6 +521,20 @@ function parseQuery(q) {
       rest = rest.replace(p.re, " ");
     }
   }
+  // Exact card tokens: "tarjetas" = flashcards only (never card),
+  // bare "tarjeta" = card required, bare "unknown" = card unknown.
+  if (/\btarjetas\b/.test(rest)) {
+    parsed.groups.push({ alts: ["flashcards"], phrase: false });
+    rest = rest.replace(/\btarjetas\b/g, " ");
+  }
+  if (/\btarjeta\b/.test(rest)) {
+    parsed.require.card_required = true;
+    rest = rest.replace(/\btarjeta\b/g, " ");
+  }
+  if (/\bunknown\b/.test(rest)) {
+    parsed.require.card_required = null;
+    rest = rest.replace(/\bunknown\b/g, " ");
+  }
   const tokens = tokenize(rest).filter((t) => t.length >= 2 && !STOP.has(t));
   // "ai"/"ia" is filler in an AI directory when anything else is present
   // ("agentes ia" must not also require an AI match); alone it still searches.
@@ -551,6 +565,7 @@ function decisionKeywords(s) {
   if (s.card_required === true) kw.push("card required credit card");
   if (s.card_required === null || s.card_required === undefined)
     kw.push("card unknown tarjeta desconocida card requirement not stated requisito de tarjeta no consta");
+  if (s.benchmark) kw.push("benchmark");
   if (s.has_free_tier === false) kw.push("no free tier paid only");
   else kw.push("free tier");
   if (/\bnever\b|does not expire|do not expire|no expiry|permanent/i.test(s.expires || ""))
@@ -1925,7 +1940,8 @@ async function load() {
     const enrich = () => fetch("data/services.json").then(r=>r.ok?r.json():null).then(full=>{
       if (!Array.isArray(full)) return;
       const by = new Map(full.map(s=>[s.id,s]));
-      for (const s of state.services) { const f = by.get(s.id); if (f) Object.assign(s, f, {_idx: s._idx}); }
+      for (const s of state.services) { const f = by.get(s.id);
+        if (f) { Object.assign(s, f); delete s._idx; indexService(s); } }
       render();
     }).catch(()=>{});
     if (typeof requestIdleCallback !== "undefined") requestIdleCallback(enrich, {timeout: 4000});

@@ -6,14 +6,26 @@
 export const WORKER = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev";
 export const LS_STACK = "freequota.stack.v1", LS_SESSION = "freequota.session.v1";
 
-const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|expires? (on|after)|winding down|ended \d{4}|does not reset|no reset|total [^.]*limit|lifetime (total|cap|credit)|until [^.]*used|no free tier for (the )?api|free app (plan|only)|app[- ]only/i;
+const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|credit[^.]*\b(\d+|three|two|one) (day|week|month)s?\b|expires? (on|after)|winding down|ended \d{4}|no free tier for (the )?api|free app (plan|only)|app[- ]only/i;
+// Finite quotas never replenish: out of Stack-0/ceiling, labelled in quiz.
+const FINITE_RE = /does not reset|no reset|no renewals?|never renew|does not replenish|finite|total [^.]*limit|lifetime (total|cap|credit|allowance)|until [^.]*used|in total \(not per month\)|not per month|credits? with no renewals/i;
+export function isFiniteFree(s) {
+  return FINITE_RE.test(String(s.expires || "")) ||
+    FINITE_RE.test(String(s.free_tier || ""));
+}
 export function isSustainableFree(s) {
-  // A $0/month stack needs a recurring free tier: trials, one-time
-  // credits and dated expiries are excluded, never relabelled.
+  // A $0/month stack needs a recurring free tier. A recurring tier plus
+  // a one-time signup bonus stays in (the bonus is extra, the tier
+  // replenishes); finite totals, trials and dated expiries are out.
   if (!s.has_free_tier) return false;
+  if (s.service_status && s.service_status !== "open") return false;
+  if (s.offer_type && s.offer_type !== "recurring_free") return false;
   const exp = String(s.expires || "");
   if (/\d{4}-\d{2}-\d{2}/.test(exp) && !/never/i.test(exp)) return false;
-  return !TRIAL_RE.test(exp) && !TRIAL_RE.test(String(s.free_tier || ""));
+  if (isFiniteFree(s)) return false;
+  // Trial wording in expires excludes; trial/bonus wording in the
+  // free_tier text of a recurring tier is a bonus, not the tier itself.
+  return !TRIAL_RE.test(exp);
 }
 // Human labels for every category / use case in the dataset: raw slugs
 // (ai-image-editing, real-estate, ...) are values, never visible text.
@@ -167,10 +179,17 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
           (es ? "tarjeta requerida" : "card required"),
       es ? `nivel gratuito verificado el ${s.verified_at}`
          : `free tier verified ${s.verified_at}`,
+      isSustainableFree(s)
+        ? (es ? "recurrente sostenible (se renueva)" : "sustainable recurring (replenishes)")
+        : isFiniteFree(s)
+          ? (es ? "cuota finita: no se renueva, no sostenible como stack 0"
+                : "finite quota: does not replenish, not a sustainable $0 stack")
+          : (es ? "sostenibilidad no confirmada" : "sustainability not confirmed"),
     ].filter(Boolean) }))
     // Order criterion (stated in the UI): verified no-card first, then
     // most recently verified; name breaks ties deterministically.
     .sort((a, b) =>
+      (isSustainableFree(b.service) ? 1 : 0) - (isSustainableFree(a.service) ? 1 : 0) ||
       (a.service.card_required === false ? 0 : 1) - (b.service.card_required === false ? 0 : 1) ||
       String(b.service.verified_at).localeCompare(String(a.service.verified_at)) ||
       a.service.name.localeCompare(b.service.name));
@@ -494,7 +513,7 @@ async function init(root) {
           r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category, lang))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
           (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}</p>` : "") +
           `<p><button type="button" data-copy-stack0>${t("Copy share link", "Copiar enlace")}</button> <span data-copy-status role="status"></span></p>` +
-          `<p><small>${t("Recurring free tiers only — trials and one-time credits are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes: pruebas temporales y créditos únicos quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
+          `<p><small>${t("Recurring free tiers only (a signup bonus on top is fine) — trials, one-time credits and finite non-renewing quotas are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes (un bono de registro encima vale): pruebas temporales, créditos únicos y cuotas finitas que no se renuevan quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
         const r = quiz(services, { useCase: fd.get("use") || "",
           noCardOnly: fd.get("nocard") === "on",

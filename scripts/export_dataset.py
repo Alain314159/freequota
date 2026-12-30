@@ -35,7 +35,7 @@ REPO = "https://github.com/Alain314159/freequota"
 
 # Preferred column order; any extra keys in the data are appended sorted.
 COLUMNS = [
-    "id", "name", "category", "tagline", "has_free_tier", "offer_type",
+    "id", "name", "category", "tagline", "has_free_tier", "offer_type", "service_status",
     "free_tier",
     "card_required", "expires", "access_type", "paid_from", "url",
     "source_url", "verified_at", "use_cases", "specialty", "free_models",
@@ -55,6 +55,7 @@ DESCRIPTIONS = {
     "tagline": "One-line summary",
     "has_free_tier": "true if a real free tier exists (not just a trial)",
     "offer_type": "Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed",
+    "service_status": "Derived closure state: closed | winding_down only when has_free_tier=false and the verified text says so; open = no closure recorded in the verified text (not a guarantee the service is up)",
     "free_tier": "Free-tier limits as published by the provider",
     "card_required": "true/false if a payment card is required; empty = unknown",
     "expires": "When the free tier expires ('never', a duration, ...); empty = unknown",
@@ -246,6 +247,18 @@ def offer_type(s):
         r"|\bstart with \d+ free credits?\b"
         r"|\b\d+ free (?:api )?credits? on sign-?up\b"
         r"|\bone free try\b|\bfree start only\b"
+        # Cycle14 clear one-time shapes: one-time N free queries (Serper),
+        # one-time starting credits (Baseten), daily refill up to a
+        # lifetime allowance that then stops (Genspark), free credit(s)
+        # for new accounts/users (Deepgram/Runware), finite total that
+        # does not reset (DeepL Developer).
+        r"|\bone-time (?:[\d,]+ )?(?:free )?(?:queries|requests|credits?|starting credits?)\b"
+        r"|\bone-time starting credits?\b"
+        r"|\blifetime (?:free-credit )?allowance\b[^.;]*\brefill\b"
+        r"|\brefill then stops\b"
+        r"|\bfree credits? for new (?:accounts?|users?)\b"
+        r"|\b[\d,]+ [a-z ]*total\b[^.]*\bdoes not reset\b"
+        r"|\bdoes not reset\b[^.]*\btotal\b"
         r"|\bcredit for phone verification\b"
         r"|\blimited free runs\b|\bfree account: \d+ \w+ total\b"
         r"|\bone[- ]time \$[\d.,]+ (?:free |usage )?credits?\b",
@@ -297,6 +310,27 @@ def offer_type(s):
     return "unknown"
 
 
+_CLOSED_RE = re.compile(
+    r"shut ?down|service closed|fully retired|nothing to sign up for|"
+    r"offline;|free plan sunset|plan sunset", re.IGNORECASE)
+_WINDING_RE = re.compile(
+    r"winding down|closed to new|sunsetting|sunset announced",
+    re.IGNORECASE)
+
+
+def service_status(s):
+    """Closure state from the verified text. Only a no-free-tier entry
+    can be closed/winding_down: a live free tier mentioning a retired
+    predecessor (Deno Deploy) is not a closed service."""
+    if s.get("has_free_tier") is not False:
+        return "open"
+    text = f"{s.get('free_tier') or ''} {s.get('expires') or ''}"
+    if _CLOSED_RE.search(text):
+        return "closed"
+    if _WINDING_RE.search(text):
+        return "winding_down"
+    return "open"
+
 def listing_completeness(s, today=None):
     """Same 10 checks as worker claim completeness(): percent + missing.
     Unknown (null/absent) never counts as present."""
@@ -336,6 +370,7 @@ def enrich_derived(s, trap_entry=None):
     """
     tr = trap_entry or {}
     s["offer_type"] = offer_type(s)
+    s["service_status"] = service_status(s)
     if s.get("has_free_tier") is not True:
         s["generosity_score"] = None
         s["generosity_coverage"] = 0
@@ -543,7 +578,7 @@ Hugging Face mirror:
     # Agent API/MCP bundle: decision fields only (full record stays in
     # services.json), each with verified_at + official source_url.
     fields = ["id", "name", "category", "tagline", "has_free_tier",
-              "offer_type", "free_tier", "card_required", "expires", "access_type",
+              "offer_type", "service_status", "free_tier", "card_required", "expires", "access_type",
               "paid_from", "url", "source_url", "verified_at", "use_cases",
               "specialty", "over_limit_behavior", "benchmark",
               "benchmark_source_url", "is_free_model_benchmarked", "regions",

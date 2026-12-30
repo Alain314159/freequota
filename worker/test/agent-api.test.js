@@ -132,5 +132,48 @@ test("cycle13 card=unknown, MCP card_status, since 400/isError", () => {
   assert.equal(handleApi("/api/v1/changes", params("since=2026-02-30")).status, 400);
   const bad = handleMcp({ jsonrpc: "2.0", id: 10, method: "tools/call",
     params: { name: "cambios_recientes", arguments: { since: "banana" } } });
-  assert.equal(bad.body.result.isError, true);
+  assert.equal(bad.body.error.code, -32602); // cycle14: invalid params
+});
+
+test("cycle14 validation 400, ES intents/synonyms, hidden_unknown, MCP -32602, openapi", () => {
+  for (const q of ["card=banana", "free=banana", "limit=abc", "limit=0", "limit=-1",
+                   "offset=-1", "country=ESP", "category=nope-xyz", "bogus=1", "include_unknown=banana"])
+    assert.equal(handleApi("/api/v1/services", params(q)).status, 400, q);
+  assert.equal(handleApi("/api/v1/changes", params("since=2026-12-30&until=2026-12-01")).status, 400);
+  assert.equal(handleApi("/api/v1/services/Bad_Slug", params("")).status, 400);
+  const es = handleApi("/api/v1/services", params("q=" + encodeURIComponent("llm api sin tarjeta") + "&limit=100"));
+  assert.equal(es.status, 200);
+  assert.ok(es.body.results.length && es.body.results.every(s => s.card_required === false));
+  assert.ok(es.body.hidden_unknown_total > 0 && es.body.hidden_unknown.card_required > 0);
+  const inc = handleApi("/api/v1/services", params("q=" + encodeURIComponent("llm api sin tarjeta") + "&include_unknown=true&limit=100"));
+  assert.ok(inc.body.total > es.body.total && inc.body.hidden_unknown_total === 0);
+  const fotos = handleApi("/api/v1/services", params("q=fotos&limit=5"));
+  assert.ok(fotos.body.results.length);
+  const unk = handleApi("/api/v1/services", params("q=unknown&limit=100"));
+  assert.ok(unk.body.results.every(s => s.card_required === null));
+  const tarj = handleApi("/api/v1/services", params("q=tarjeta&limit=100"));
+  assert.ok(tarj.body.results.length && tarj.body.results.every(s => s.card_required === true));
+  const flash = handleApi("/api/v1/services", params("q=tarjetas&limit=100"));
+  assert.ok(flash.body.results.every(s => /flashcard|study/i.test(JSON.stringify(s))));
+  for (const [name, args] of [["buscar_servicios", { card_status: "banana" }],
+      ["buscar_servicios", { limit: "3" }], ["buscar_servicios", { bogus: 1 }],
+      ["obtener_servicio", {}], ["obtener_servicio", { slug: "Bad_Slug" }],
+      ["nope_tool", {}], ["cambios_recientes", { since: "banana" }]]) {
+    const r = handleMcp({ jsonrpc: "2.0", id: 20, method: "tools/call", params: { name, arguments: args } });
+    assert.equal(r.body.error?.code, -32602, name + JSON.stringify(args));
+  }
+  const oa = handleApi("/api/v1/openapi.json", params("")).body;
+  assert.ok(oa.servers?.length);
+  assert.ok(oa.paths["/api/v1/services"].get.responses[400]);
+  assert.ok(oa.paths["/api/v1/services/{slug}"].get.responses[404]);
+  assert.ok(oa.paths["/api/v1/services/{slug}"].get.parameters[0].in === "path");
+  // cycle14 data reclassifications in bundled dataset
+  for (const id of ["serper", "baseten", "genspark", "deepgram", "runware", "gladia",
+                    "rev-ai", "speechmatics", "deepl-api-developer"]) {
+    const s = handleApi(`/api/v1/services/${id}`, params("")).body.service;
+    assert.equal(s.has_free_tier, false, id);
+    assert.equal(s.offer_type, "one_time_package", id);
+  }
+  assert.equal(handleApi("/api/v1/services/trae", params("")).body.service.offer_type, "unknown");
+  assert.equal(handleApi("/api/v1/services/playht", params("")).body.service.service_status, "closed");
 });

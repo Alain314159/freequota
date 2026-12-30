@@ -114,10 +114,12 @@ def build():
       "<p>Pick a need; only verified fields filter, unknown never counts as a match.</p>"
       "<label>Need <select id=n><option value=llm-api>LLM API</option><option value=ai-coding>AI coding</option>"
       "<option value=image>Image</option><option value=hosting>Hosting</option></select></label> "
-      "<label><input type=checkbox id=nc> No card (confirmed)</label><ul id=r></ul>"
+      "<label><input type=checkbox id=nc> No card (confirmed)</label><p id=total role=status></p><ul id=r></ul>"
       "<script>fetch('/data/services-lite.json').then(r=>r.json()).then(all=>{const s=all.services||all;"
       "const run=()=>{const n=document.getElementById('n').value,nc=document.getElementById('nc').checked;"
-      "document.getElementById('r').innerHTML=s.filter(x=>x.has_free_tier&&x.category.includes(n)&&(!nc||x.card_required===false))"
+      "const m=s.filter(x=>x.has_free_tier&&x.category.includes(n)&&(!nc||x.card_required===false));"
+      "document.getElementById('total').textContent=m.length+' verified match(es) in total, showing '+Math.min(30,m.length)+'. Unknown card never counts as no-card.';"
+      "document.getElementById('r').innerHTML=m"
       ".slice(0,30).map(x=>'<li><a href=/services/'+x.id+'>'+x.name+'</a> — '+(x.free_tier||'')+'</li>').join('')||'<li>No verified match.</li>'};"
       "document.getElementById('n').onchange=run;document.getElementById('nc').onchange=run;run()})</script>"))
     for s in services:

@@ -29,7 +29,7 @@ check("placeholder examples all find relevant services", () => {
   assert.strictEqual(names(search("DeepSeek"), 1)[0], "DeepSeek Chat");
   assert.ok(search("quitar fondo").list.length >= 5);
   assert.ok(search("quitar fondo").list.every((s) => /background|erase|photoroom|pixelcut|clipdrop|snapedit|picwish|fal/i.test(s.name + s.tagline)));
-  assert.ok(names(search("transcribir audio")).includes("Deepgram"));
+  assert.ok(search("transcribir audio").list.some(s=>s.id==="deepgram")); // one-time credit now, sinks below recurring
   assert.ok(search("clonar voz").list.length >= 5);
   assert.deepStrictEqual(names(search("estudiar inglés"), 2), ["Duolingo", "Memrise"]);
   assert.ok(search("crear logo").list.length <= 20, "logo search stays focused");
@@ -353,3 +353,17 @@ check("cycle13 ES intents, aliases, card select, lite nulls", () => {
   assert.equal(data.find(x=>x.id==="kilo-code").card_required, null);
 });
 console.log("cycle13 checks passed");
+
+check("cycle14 tarjeta/tarjetas/unknown exact, benchmark index", () => {
+  app.state.includeUnknown = false; app.state.card = "all";
+  assert.ok(search("tarjeta").list.length && search("tarjeta").list.every(s=>s.card_required===true));
+  assert.ok(search("unknown").list.length && search("unknown").list.every(s=>s.card_required===null));
+  assert.ok(search("tarjetas").list.every(s=>/flashcard|study/i.test(JSON.stringify(s))));
+  const bench = search("benchmark");
+  assert.ok(bench.list.length && bench.list.slice(0,20).every(s=>s.benchmark), "benchmark only benchmarked");
+  for (const id of ["serper","baseten","genspark","deepgram","runware","gladia","rev-ai","speechmatics","deepl-api-developer"]) {
+    const s=data.find(x=>x.id===id); assert.equal(s.has_free_tier,false,id); assert.equal(s.offer_type,"one_time_package",id);
+  }
+  assert.equal(data.find(x=>x.id==="trae").offer_type,"unknown");
+});
+console.log("cycle14 checks passed");

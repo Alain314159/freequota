@@ -3,6 +3,96 @@
   "changes": [
     {
       "date": "2026-12-30",
+      "service": "Deepgram",
+      "service_id": "deepgram",
+      "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
+      "source_url": "https://deepgram.com/pricing",
+      "evidence": {
+        "source_url": "https://deepgram.com/pricing",
+        "evidence_url": "https://deepgram.com/pricing",
+        "archive_url": null,
+        "quote": null,
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "service": "Runware",
+      "service_id": "runware",
+      "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+      "source_url": "https://runware.ai/pricing",
+      "evidence": {
+        "source_url": "https://runware.ai/pricing",
+        "evidence_url": "https://runware.ai/pricing",
+        "archive_url": null,
+        "quote": null,
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "service": "Gladia",
+      "service_id": "gladia",
+      "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
+      "source_url": "https://www.gladia.io/pricing",
+      "evidence": {
+        "source_url": "https://www.gladia.io/pricing",
+        "evidence_url": "https://www.gladia.io/pricing",
+        "archive_url": null,
+        "quote": null,
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "service": "Rev AI",
+      "service_id": "rev-ai",
+      "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
+      "source_url": "https://www.rev.ai/pricing",
+      "evidence": {
+        "source_url": "https://www.rev.ai/pricing",
+        "evidence_url": "https://www.rev.ai/pricing",
+        "archive_url": null,
+        "quote": null,
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "service": "Speechmatics",
+      "service_id": "speechmatics",
+      "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
+      "source_url": "https://www.speechmatics.com/pricing",
+      "evidence": {
+        "source_url": "https://www.speechmatics.com/pricing",
+        "evidence_url": "https://www.speechmatics.com/pricing",
+        "archive_url": null,
+        "quote": null,
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "service": "DeepL API Developer",
+      "service_id": "deepl-api-developer",
+      "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
+      "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
+      "evidence": {
+        "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
+        "evidence_url": "https://developers.deepl.com/docs/resources/usage-limits",
+        "archive_url": null,
+        "quote": null,
+        "before": null,
+        "after": null
+      }
+    },
+    {
+      "date": "2026-12-30",
       "service": "Perplexity API / Sonar",
       "service_id": "perplexity-api",
       "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
@@ -2155,6 +2245,12 @@
   ],
   "conflicts": [],
   "git": [
+    {
+      "commit": "43567b071a08042371fccf916f595f345d285f90",
+      "date": "2026-12-30",
+      "subject": "Cycle13: reclassify trial/one-time, card unknown 3-state, hub buckets, ES intents, count gate, derived pipeline",
+      "url": "https://github.com/Alain314159/freequota/commit/43567b071a08042371fccf916f595f345d285f90"
+    },
     {
       "commit": "7ead6fffd9f92eaa125b1ed82eda0cbe796da974",
       "date": "2026-12-30",

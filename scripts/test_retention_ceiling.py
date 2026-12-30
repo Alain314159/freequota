@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
 NODE = r"""
-import { parseCeilings, ceiling, CEILING_UNITS } from "./site/retention.js";
+import { parseCeilings, ceiling, CEILING_UNITS, stack0, quiz, isSustainableFree, isFiniteFree } from "./site/retention.js";
 import fs from "fs";
 const assert = (c, m) => { if (!c) throw new Error(m); };
 const byUnit = (t, u) => parseCeilings(t).filter(c => c.unit === u);
@@ -79,6 +79,27 @@ const gap = real("database", 9999, "storage-gb");
 assert(gap.status === "gap" && gap.shortfall > 0 && gap.best, "real gap");
 assert(real("hosting", 50000, "requests-day").status === "covered");
 assert(real("email", 2000, "emails-month").status === "covered");
+
+// Cycle14 stack0/quiz: recurring+bonus in, finite out/labelled, legal quiz.
+const bonus = { ...svc("bonus", "database", "5 GB storage, plus one-time signup credit $10"),
+  offer_type: "recurring_free", expires: "never" };
+const finite = { ...svc("finite", "database", "300 credits with no renewals"),
+  offer_type: "recurring_free", expires: "AI credits finite: 300 with no renewals" };
+assert(isSustainableFree(bonus), "recurring+bonus sustainable");
+assert(!isSustainableFree(finite) && isFiniteFree(finite), "finite out");
+let st = stack0([finite, bonus], ["database"]);
+assert(st.picks[0].service.id === "bonus" && st.complete, "stack0 picks bonus over finite");
+st = stack0([finite], ["database"]);
+assert(st.missing.length === 1 && !st.complete, "stack0 finite-only missing");
+const legal = quiz(services, { useCase: "legal", limit: 50 });
+// No ai-legal service has a verified recurring free tier today: quiz
+// must report total 0 honestly, never invent a legal match.
+assert(legal.total === 0 && legal.length === 0, "quiz legal honest 0");
+const anyQuiz = quiz(services, { limit: 50 });
+assert(anyQuiz.every(x => x.why.some(w => /sustainable|finite|not confirmed/.test(w))), "quiz sustainability label");
+const alai = services.find(s => s.id === "alai"), claap = services.find(s => s.id === "claap");
+assert(alai && claap && isFiniteFree(alai) && isFiniteFree(claap), "alai/claap finite");
+assert(!isSustainableFree(alai) && !isSustainableFree(claap), "alai/claap not stack0");
 console.log("ceiling node checks ok");
 """
 

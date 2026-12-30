@@ -69,6 +69,14 @@
    "external_url": "https://steel.dev/docs/platform/pricing"
   },
   {
+   "id": "2026-12-30-speechmatics-c8eb9786",
+   "url": "https://freequota.pages.dev/services/speechmatics/",
+   "title": "Speechmatics: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free. Source: https://www.speechmatics.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.speechmatics.com/pricing"
+  },
+  {
    "id": "2026-12-30-serper-d9d16ffb",
    "url": "https://freequota.pages.dev/services/serper/",
    "title": "Serper: Reclassified as no recurring free tier: signup grants a one-time 2,500 free queries, with no recurring free plan.",
@@ -83,6 +91,22 @@
    "content_text": "Reclassified as no recurring free tier: the free plan's 125 credits are one-time and do not refill monthly; also moved to the AI video category. Source: https://runway.com/pricing",
    "date_published": "2026-12-30T00:00:00Z",
    "external_url": "https://runway.com/pricing"
+  },
+  {
+   "id": "2026-12-30-runware-5cc51102",
+   "url": "https://freequota.pages.dev/services/runware/",
+   "title": "Runware: Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation. Source: https://runware.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://runware.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-rev-ai-617fc910",
+   "url": "https://freequota.pages.dev/services/rev-ai/",
+   "title": "Rev AI: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour). Source: https://www.rev.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.rev.ai/pricing"
   },
   {
    "id": "2026-12-30-reka-b32edf98",
@@ -165,6 +189,14 @@
    "external_url": "https://www.greptile.com/pricing"
   },
   {
+   "id": "2026-12-30-gladia-f4de57d6",
+   "url": "https://freequota.pages.dev/services/gladia/",
+   "title": "Gladia: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests. Source: https://www.gladia.io/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.gladia.io/pricing"
+  },
+  {
    "id": "2026-12-30-genspark-de80fc72",
    "url": "https://freequota.pages.dev/services/genspark/",
    "title": "Genspark: Reclassified as no recurring free tier: the 100 credits/day refill only up to an unpublished lifetime free-credit allowance and then stops permanently, so it is not a standing recurring free tier; expiry is no longer recorded as never.",
@@ -187,6 +219,22 @@
    "content_text": "Reclassified as no recurring free tier: free generations are a 7-day trial for new fal Agent signups only, and the API itself is pay-as-you-go with no standing free tier. Source: https://fal.ai/learn/tools/how-to-use-seedance-for-free",
    "date_published": "2026-12-30T00:00:00Z",
    "external_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free"
+  },
+  {
+   "id": "2026-12-30-deepl-api-developer-aacc68a4",
+   "url": "https://freequota.pages.dev/services/deepl-api-developer/",
+   "title": "DeepL API Developer: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset Source: https://developers.deepl.com/docs/resources/usage-limits",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://developers.deepl.com/docs/resources/usage-limits"
+  },
+  {
+   "id": "2026-12-30-deepgram-1cca0da9",
+   "url": "https://freequota.pages.dev/services/deepgram/",
+   "title": "Deepgram: Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go Source: https://deepgram.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://deepgram.com/pricing"
   },
   {
    "id": "2026-12-30-copymonkey-1eebdd90",

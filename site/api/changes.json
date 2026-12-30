@@ -1,7 +1,49 @@
 {
  "canonical": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/changes",
- "total": 143,
+ "total": 149,
  "changes": [
+  {
+   "date": "2026-12-30",
+   "service": "Deepgram",
+   "service_id": "deepgram",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
+   "source_url": "https://deepgram.com/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Runware",
+   "service_id": "runware",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+   "source_url": "https://runware.ai/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Gladia",
+   "service_id": "gladia",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
+   "source_url": "https://www.gladia.io/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Rev AI",
+   "service_id": "rev-ai",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
+   "source_url": "https://www.rev.ai/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Speechmatics",
+   "service_id": "speechmatics",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
+   "source_url": "https://www.speechmatics.com/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "DeepL API Developer",
+   "service_id": "deepl-api-developer",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
+   "source_url": "https://developers.deepl.com/docs/resources/usage-limits"
+  },
   {
    "date": "2026-12-30",
    "service": "Perplexity API / Sonar",
@@ -659,48 +701,6 @@
    "service": "Twelve Data",
    "summary": "Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated.",
    "source_url": "https://twelvedata.com/pricing"
-  },
-  {
-   "date": "2026-12-19",
-   "service_id": "brilliant",
-   "service": "Brilliant",
-   "summary": "Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff.",
-   "source_url": "https://brilliant.org/subscribe/"
-  },
-  {
-   "date": "2026-12-19",
-   "service_id": "hostinger-ai-builder",
-   "service": "Hostinger AI Builder",
-   "summary": "Free trial credits rose from 250 (entry) to 500; paid price unchanged.",
-   "source_url": "https://www.hostinger.com/horizons-ai"
-  },
-  {
-   "date": "2026-12-19",
-   "service_id": "inworld-ai",
-   "service": "Inworld AI",
-   "summary": "Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page.",
-   "source_url": "https://inworld.ai/pricing"
-  },
-  {
-   "date": "2026-12-19",
-   "service_id": "lindy",
-   "service": "Lindy",
-   "summary": "Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo.",
-   "source_url": "https://www.lindy.ai/pricing"
-  },
-  {
-   "date": "2026-12-19",
-   "service_id": "livekit",
-   "service": "LiveKit Cloud",
-   "summary": "Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page.",
-   "source_url": "https://livekit.com/pricing"
-  },
-  {
-   "date": "2026-12-19",
-   "service_id": "runpod",
-   "service": "RunPod",
-   "summary": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
-   "source_url": "https://docs.runpod.io/accounts-billing/billing"
   }
  ]
 }

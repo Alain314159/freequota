@@ -291,7 +291,7 @@ class Cycle12Test(unittest.TestCase):
         self.assertIn("Sí —", es)
         self.assertIn("Pide tarjeta", es)
         transp = (SITE / "transparency/index.html").read_text()
-        self.assertIn("628 services, 437 with a free tier", transp)
+        self.assertIn("628 services, 431 with a free tier", transp)
     def test_account_signed_in_controls_hidden_html(self):
         for path in ("account/index.html", "es/account/index.html"):
             html = (SITE / path).read_text()
@@ -323,3 +323,32 @@ class OrgTanda2Test(unittest.TestCase):
             self.assertIn(x,t)
         self.assertLess(t.index("Visit Groq"), t.index("For owners"))
         self.assertLess(t.index("Verified facts"), t.index("Visit Groq"))
+
+
+class Cycle14Test(unittest.TestCase):
+    def test_deals_offer_type_closed_out_bonus_aparte(self):
+        deals = (SITE / "deals/index.html").read_text()
+        self.assertIn("Live trials and one-time packages", deals)
+        self.assertIn("Recurring free tier with a separate bonus", deals)
+        for closed in ("playht", "tome", "github-models", "chroma-cloud"):
+            self.assertNotIn(f"/services/{closed}/", deals, closed)
+        for one in ("serper", "baseten", "genspark", "deepgram", "deepl-api-developer"):
+            self.assertIn(f"/services/{one}/", deals, one)
+        es = (SITE / "es/deals/index.html").read_text()
+        self.assertIn("Trials y paquetes únicos vigentes", es)
+    def test_badge_snippet_fallback_grey(self):
+        for path in ("badge/index.html", "es/badge/index.html"):
+            t = (SITE / path).read_text()
+            self.assertNotIn("onerror=\"this.onerror=null;this.src='https://freequota.pages.dev/badge/free-tier-verified.svg'\"", t)
+            self.assertIn("badge-static/free-tier-unknown.svg", t)
+    def test_slo_total_and_sitemap_deals_ceiling(self):
+        slo = (SITE / "slo/index.html").read_text()
+        self.assertIn("<strong>628 / 628</strong>", slo)
+        core = (SITE / "sitemap-core.xml").read_text()
+        es = (SITE / "sitemap-es.xml").read_text()
+        for u in ("/deals/", "/ceiling/"):
+            self.assertIn(f"https://freequota.pages.dev{u}", core)
+            self.assertIn(f"https://freequota.pages.dev/es{u}", es)
+    def test_need_total(self):
+        need = (SITE / "need/index.html").read_text()
+        self.assertIn("verified match(es) in total, showing", need)

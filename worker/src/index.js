@@ -28,7 +28,7 @@ const RPC_ENDPOINTS = [
 // so a lying log source cannot create a donation or a paid sponsor.
 const LOGS_ENDPOINT = RPC_ENDPOINTS[1];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Owner-Token, Authorization, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", ...CORS } });
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", ...(s >= 400 ? { "Cache-Control": "no-store" } : {}), ...CORS } });
 async function rpc(url, method, params) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 6000);
@@ -953,9 +953,10 @@ async function agentGate(req, env, kind, key) {
     await countEvent(env, dayOf(Date.now()), kind, key); } catch {} }
   return n <= 120;
 }
+// Errors are never cached: no-store on every >=400 agent response.
 const agentJson = (o, status = 200) => new Response(JSON.stringify(o), { status,
   headers: { "Content-Type": "application/json",
-    "Cache-Control": "public, max-age=3600", ...CORS } });
+    "Cache-Control": status >= 400 ? "no-store" : "public, max-age=3600", ...CORS } });
 
 export default {
   async scheduled(_e, env, ctx) { ctx.waitUntil(poll(env).catch(e => console.error("poll", e.message))); },
@@ -973,7 +974,9 @@ export default {
         const r = handleMcp(body);
         return r.body === null ? new Response(null, { status: r.status, headers: CORS })
           : new Response(JSON.stringify(r.body), { status: r.status,
-              headers: { "Content-Type": "application/json", ...CORS } });
+              headers: { "Content-Type": "application/json",
+                "Cache-Control": (r.status >= 400 || r.body.error) ? "no-store" : "no-cache",
+                ...CORS } });
       }
       if (url.pathname.startsWith("/api/v1")) {
         if (req.method !== "GET") return json({ error: "read-only API: GET only" }, 405);
