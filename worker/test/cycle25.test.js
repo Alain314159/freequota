@@ -64,8 +64,8 @@ test("cycle25 API free partition + offer_type reaches the neither set", () => {
   assert.equal(ok.body.results[0].offer_type, "trial_credit");
 });
 
-test("cycle25 MCP offer_type + cache25 + ES UI strings", () => {
-  assert.equal(CACHE_VERSION, "25");
+test("cycle25 MCP offer_type + cache27 + ES UI strings", () => {
+  assert.equal(CACHE_VERSION, "27");
   const out = handleMcp({ jsonrpc: "2.0", id: 1, method: "tools/call",
     params: { name: "buscar_servicios",
               arguments: { offer_type: "finite_free", limit: 5 } } });

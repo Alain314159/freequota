@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "26"
+ASSET_VERSION = "27"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
@@ -674,9 +674,14 @@ def claim_body(lang="en"):
   f.service_id.addEventListener("change", showStatus); showStatus();
   function line(text) {{ var p = document.createElement("p"); p.textContent = text; out.appendChild(p); return p; }}
   function code(text) {{ var pre = document.createElement("pre"); pre.textContent = text; out.appendChild(pre); return pre; }}
+  var busy = false;
   f.addEventListener("submit", async function (e) {{
-    e.preventDefault(); out.textContent = ""; pending = null;
-    if (!f.service_id.value) {{ line("{esc(t['choose'])}"); return; }}
+    e.preventDefault();
+    // Double click / double submit must not start two claims (the
+    // second token would orphan the first TXT/badge the user pasted).
+    if (busy) return; busy = true; startBtn.disabled = true;
+    out.textContent = ""; pending = null;
+    if (!f.service_id.value) {{ line("{esc(t['choose'])}"); busy = false; syncStart(); return; }}
     var method = f.querySelector('input[name="method"]:checked').value;
     var body = {{service_id: f.service_id.value, method: method,
       contact_email: f.contact_email.value, consent: f.consent.checked,
@@ -687,7 +692,7 @@ def claim_body(lang="en"):
       var r = await fetch("{WORKER}/api/service-claim/start", {{method: "POST",
         headers: {{"Content-Type": "application/json"}}, body: JSON.stringify(body)}});
       var d = await r.json();
-      if (!r.ok) {{ line(d.error || ("HTTP " + r.status)); return; }}
+      if (!r.ok) {{ line(d.error || ("HTTP " + r.status)); busy = false; syncStart(); return; }}
       line(d.note); line(d.next);
       if (method === "dns_txt")
         code("_freequota-claim." + d.domain + "  TXT  freequota-claim=" + d.token);
@@ -702,15 +707,23 @@ def claim_body(lang="en"):
         b.addEventListener("click", verify);
         out.appendChild(b);
       }}
-    }} catch (err) {{ line("{t['neterr']}"); }}
+      busy = false; syncStart();
+    }} catch (err) {{ line("{t['neterr']}"); busy = false; syncStart(); }}
   }});
-  async function verify() {{
+  var verifying = false;
+  async function verify(ev) {{
+    // Double-clicking Verify must not verify twice: the second call
+    // could rotate/show a different owner token than the one saved.
+    if (verifying || !pending) return; verifying = true;
+    var btn = ev && ev.currentTarget; if (btn) btn.disabled = true;
     try {{
       var r = await fetch("{WORKER}/api/service-claim/verify", {{method: "POST",
         headers: {{"Content-Type": "application/json"}},
         body: JSON.stringify({{claim_id: pending.claim_id, token: pending.token, locale: "{lang}"}})}});
       var d = await r.json();
-      if (!r.ok) {{ line(d.error || ("HTTP " + r.status)); return; }}
+      if (!r.ok) {{ line(d.error || ("HTTP " + r.status));
+        verifying = false; if (btn) btn.disabled = false; return; }}
+      pending = null; // token consumed; Verify stays disabled
       line(d.note);
       var p = line("{t['ownertoken']}");
       var c = document.createElement("code"); c.textContent = d.owner_token; p.appendChild(c);
@@ -719,7 +732,8 @@ def claim_body(lang="en"):
       copy.addEventListener("click", function () {{ navigator.clipboard.writeText(d.owner_token); }});
       out.appendChild(copy);
       showStatus();
-    }} catch (err) {{ line("{t['neterr']}"); }}
+    }} catch (err) {{ line("{t['neterr']}");
+      verifying = false; if (btn) btn.disabled = false; }}
   }}
 }})();
 </script>

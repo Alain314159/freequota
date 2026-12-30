@@ -43,9 +43,9 @@ test("cycle20 router: newsletter confirm POST is not 405", async () => {
   assert.notEqual(g.status, 405);
 });
 
-test("cycle20 magic TTL outlives 30min dispatch; cache25; badge stale/removed", () => {
+test("cycle20 magic TTL outlives 30min dispatch; cache27; badge stale/removed", () => {
   assert.ok(MAGIC_TTL_MS >= 60 * 60e3);
-  assert.equal(CACHE_VERSION, "25"); // cycle25
+  assert.equal(CACHE_VERSION, "27"); // cycle27
   const stale = serviceBadge({ name: "X", free: true, verified_at: "2026-01-01" },
     Date.parse("2026-12-30T00:00:00Z"));
   assert.match(stale.svg, /stale/);
@@ -67,7 +67,7 @@ test("cycle24 newsletter pending prefs NOT planted while throttled + prune by la
   assert.equal((await r.json()).throttled, true);
   const row = env.DB.sqlite.prepare(
     "SELECT categories,pending_categories FROM newsletter_subscribers WHERE email='a@b.co'").get();
-  assert.notDeepEqual(JSON.parse(row.pending_categories || "[]"), ["database"]); // cycle25 anti-plant
+  assert.notDeepEqual(JSON.parse(row.pending_categories || "[]"), ["database"]); // cycle27 anti-plant
   // Old created_at but recent last_confirm_sent_at survives pruning.
   env.DB.sqlite.prepare(`UPDATE newsletter_subscribers
     SET created_at=?, last_confirm_sent_at=?`).run(t0 - 40 * 86400e3, t0);

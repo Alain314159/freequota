@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Action pins are full SHAs; Dependabot proposes the bumps.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # Hash-pinned weekly pip deps (.github/requirements-weekly.txt).
+  - package-ecosystem: pip
+    directory: /.github
+    schedule:
+      interval: weekly

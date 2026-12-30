@@ -472,7 +472,7 @@ check("cycle17 country selector 249, status, ignoreCat, negation, claude/cloud",
   assert.ok(appSrc.includes('tbody.innerHTML = ""'), "previous table cleared");
   assert.ok(appSrc.includes('grid.innerHTML = ""'), "previous cards cleared");
   const redirects = fs.readFileSync(path.join(root,"site","_redirects"),"utf8");
-  assert.ok(/^\/confidence \/confidence\.html 301$/m.test(redirects));
+  assert.ok(/^\/confidence\.html \/confidence\/ 301$/m.test(redirects));
   const need = fs.readFileSync(path.join(root,"site","need","index.html"),"utf8");
   assert.ok(need.includes(".catch(") && need.includes("Could not load the dataset"), "need catch");
   const slo = fs.readFileSync(path.join(root,"site","slo","index.html"),"utf8");

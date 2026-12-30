@@ -28,6 +28,7 @@ const state = {
   stackOnly: false,
   changes: [],
   stackNotice: "",        // Mi Stack cap/truncation notice (never silent)
+  linkNotice: "",         // unknown compare/stack ids in a shared link
   newChanges: [],         // unseen changes snapshot for this visit
 };
 
@@ -225,10 +226,23 @@ const statusLabel = (s) => s.service_status === "closed"
   : s.service_status === "winding_down"
   ? t("Winding down / closed to new users", "Cerrando / cerrado a usuarios nuevos")
   : null;
+/* Lite rows omit notes/benchmark/regions/... until enrichment lands:
+   an absent key is "not loaded yet", never "—" (which reads as none)
+   and never unknown. Raw dataset field names never reach the UI. */
+const litePending = (s, k) => !(k in s)
+  ? t("loading details…", "cargando detalles…") : null;
+const FIELD_LABELS = { card_required: ["card requirement", "requisito de tarjeta"],
+  expires: ["expiry", "vencimiento"], paid_from: ["paid-from price", "precio de pago"],
+  free_tier: ["free tier", "nivel gratuito"], tagline: ["tagline", "descripción"],
+  category: ["category", "categoría"], access_type: ["access", "acceso"],
+  verified_at: ["verification date", "fecha de verificación"],
+  url: ["website", "web"], source_url: ["official source", "fuente oficial"] };
+const fieldLabel = (k) => { const v = FIELD_LABELS[k];
+  return v ? t(v[0], v[1]) : String(k).replace(/_/g, " "); };
 const COMPARE_ROWS = [
   [() => t("Service status", "Estado del servicio"),
-   (s) => statusLabel(s) || t("open (no closure recorded)",
-                               "abierto (sin cierre registrado)")],
+   (s) => litePending(s, "service_status") || statusLabel(s) ||
+     t("open (no closure recorded)", "abierto (sin cierre registrado)")],
   [() => t("Category", "Categoría"), (s) => categoryLabel(s.category)],
   [() => t("Use cases", "Usos"),
    (s) => (s.use_cases || []).map(useCaseLabel).join(", ") || "—"],
@@ -243,22 +257,23 @@ const COMPARE_ROWS = [
       unknown: s.has_free_tier === false
         ? t("no free tier (offer kind unknown)",
             "sin nivel gratuito (tipo de oferta desconocido)")
-        : unknownText() }[s.offer_type] || s.offer_type || unknownText())],
+        : unknownText() }[s.offer_type] ||
+      (s.offer_type ? String(s.offer_type).replace(/_/g, " ") : unknownText()))],
   [() => t("Free tier", "Nivel gratuito"), freeTierText],
-  [() => t("Free models", "Modelos gratuitos"), (s) => s.free_models || "—"],
-  [() => t("Paid models", "Modelos de pago"), (s) => s.paid_models || "—"],
-  [() => "Benchmark", (s) => s.benchmark || "—"],
+  [() => t("Free models", "Modelos gratuitos"), (s) => litePending(s, "free_models") || s.free_models || "—"],
+  [() => t("Paid models", "Modelos de pago"), (s) => litePending(s, "paid_models") || s.paid_models || "—"],
+  [() => "Benchmark", (s) => litePending(s, "benchmark") || s.benchmark || "—"],
   [() => t("Quality tier", "Nivel de calidad"),
-   (s) => s.quality_tier || unknownText()],
+   (s) => s.quality_tier ? String(s.quality_tier).replace(/_/g, " ") : unknownText()],
   [() => t("Terms score (not quota size)",
            "Puntuación de condiciones (no tamaño de cuota)"),
    (s) => s.generosity_score == null ? t("not scored", "sin puntuar") :
     `${s.generosity_score}/100${s.generosity_provisional ? t(" (provisional)", " (provisional)") : ""} · ${t("coverage", "cobertura")} ${s.generosity_coverage == null ? unknownText() : Math.round(s.generosity_coverage * 100) + "%"}`],
   [() => t("Listing completeness", "Completitud de la ficha"),
    (s) => s.listing_completeness_percent == null ? unknownText() :
-    `${s.listing_completeness_percent}%${(s.listing_completeness_missing||[]).length ? t(" (missing: ", " (falta: ")+s.listing_completeness_missing.join(", ")+")" : ""}`],
-  [() => t("Best for", "Ideal para"), (s) => s.best_for || "—"],
-  [() => t("Regions", "Regiones"), (s) => s.regions || unknownText()],
+    `${s.listing_completeness_percent}%${(s.listing_completeness_missing||[]).length ? t(" (missing: ", " (falta: ")+(s.listing_completeness_missing||[]).map(fieldLabel).join(", ")+")" : ""}`],
+  [() => t("Best for", "Ideal para"), (s) => litePending(s, "best_for") || s.best_for || "—"],
+  [() => t("Regions", "Regiones"), (s) => litePending(s, "regions") || s.regions || unknownText()],
   [() => t("Card required", "Pide tarjeta"), (s) => yesNo(s.card_required)],
   [() => t("Expires", "Vencimiento"), (s) => s.expires || unknownText()],
   [() => t("Paid from", "Pago desde"), (s) => s.paid_from || unknownText()],
@@ -277,10 +292,10 @@ const COMPARE_ROWS = [
      : s.specialty === "specialist" ? t("specialist", "especialista")
      : s.specialty || unknownText()],
   [() => t("Context window", "Ventana de contexto"),
-   (s) => s.context_window || "—"],
-  [() => t("Notes", "Notas"), (s) => s.notes || "—"],
+   (s) => litePending(s, "context_window") || s.context_window || "—"],
+  [() => t("Notes", "Notas"), (s) => litePending(s, "notes") || s.notes || "—"],
   [() => t("Decision notes", "Notas de decisión"),
-   (s) => s.decision_notes || "—"],
+   (s) => litePending(s, "decision_notes") || s.decision_notes || "—"],
   [() => t("Verified", "Verificado"), (s) => s.verified_at || "—"],
 ];
 /* [{label, values:[...], differs}] — differs when not all values are equal. */
@@ -345,7 +360,7 @@ function badges(s) {
   const b = [];
   const st = statusLabel(s);
   if (st) b.push(`<span class="badge warn">${esc(st)}</span>`);
-  b.push(`<span class="badge">${esc(categoryLabel(s.category))}</span>`, `<span class="badge">${accessLabel(s)}</span>`);
+  b.push(`<span class="badge">${esc(categoryLabel(s.category))}</span>`, `<span class="badge">${accessLabel(s) === "unknown" ? unknownText() : accessLabel(s)}</span>`);
   // Specialty only when it says something: generalists anywhere, specialists
   // only among LLM/app general-purpose tools (elsewhere it is the routine case).
   if (s.specialty === "generalist") b.push(`<span class="badge">${t("Generalist","Generalista")}</span>`);
@@ -430,14 +445,14 @@ function cardHtml(s) {
   const benchSource = safeUrl(s.benchmark_source_url);
   const regionsSource = safeUrl(s.regions_source_url);
   const more = [
-    s.free_models ? `<p class="notes">🆓 Models: ${esc(s.free_models)}</p>` : "",
-    s.paid_models ? `<p class="notes">💳 Paid unlocks: ${esc(s.paid_models)}</p>` : "",
+    s.free_models ? `<p class="notes">🆓 ${t("Models", "Modelos")}: ${esc(s.free_models)}</p>` : "",
+    s.paid_models ? `<p class="notes">💳 ${t("Paid unlocks", "El pago desbloquea")}: ${esc(s.paid_models)}</p>` : "",
     decisionLines(s),
     s.decision_notes ? `<p class="notes decision-notes">${esc(s.decision_notes)}</p>` : "",
-    s.benchmark ? `<p class="benchmark notes"><strong>Benchmark (quality, not free quota):</strong> 📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : "",
-    s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">regions source</a>)</span>` : ""}</p>` : "",
+    s.benchmark ? `<p class="benchmark notes"><strong>${t("Benchmark (quality, not free quota)", "Benchmark (calidad, no cuota gratuita)")}:</strong> 📊 ${esc(s.benchmark)}${s.best_for ? " · " + t("Best for", "Ideal para") + ": " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">${t("benchmark source", "fuente del benchmark")}</a>)</span>` : ""}</p>` : "",
+    s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">${t("regions source", "fuente de regiones")}</a>)</span>` : ""}</p>` : "",
     // Terms score (NN/100) lives in compare/service page only, not home cards.
-    s.listing_completeness_percent != null ? `<p class="notes">Listing completeness ${esc(s.listing_completeness_percent)}%${(s.listing_completeness_missing||[]).length ? " (missing: "+esc(s.listing_completeness_missing.join(", "))+")" : ""}</p>` : "",
+    s.listing_completeness_percent != null ? `<p class="notes">${t("Listing completeness", "Completitud de la ficha")} ${esc(s.listing_completeness_percent)}%${(s.listing_completeness_missing||[]).length ? t(" (missing: ", " (falta: ")+esc((s.listing_completeness_missing||[]).map(fieldLabel).join(", "))+")" : ""}</p>` : "",
     s.notes ? `<p class="notes">${esc(s.notes)}</p>` : "",
   ].join("");
   return `
@@ -448,10 +463,10 @@ function cardHtml(s) {
         ${cardActionsHtml(s)}
       </div>
       <p class="tagline">${esc(s.tagline)}</p>
-      <p class="limit"><strong>${trialLabel(s) === "only" ? "One-time trial/credit (not a recurring free tier):" : s.has_free_tier === false ? "Offer:" : trialLabel(s) === "includes" ? "Free quota (incl. trial/credit):" : "Free quota:"}</strong> ${esc(s.free_tier)}</p>
+      <p class="limit"><strong>${trialLabel(s) === "only" ? t("One-time trial/credit (not a recurring free tier):", "Prueba/crédito único (no es nivel gratuito recurrente):") : s.has_free_tier === false ? t("Offer:", "Oferta:") : trialLabel(s) === "includes" ? t("Free quota (incl. trial/credit):", "Cuota gratuita (incl. prueba/crédito):") : t("Free quota:", "Cuota gratuita:")}</strong> ${esc(s.free_tier)}</p>
       <div class="badges">${badges(s)}</div>
       ${more ? `<details class="card-more" data-service="${esc(s.id)}"><summary>${t("More details", "Más detalles")}</summary>${more}</details>` : ""}
-      <p class="verified">${t("Verified", "Verificado")} ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
+      <p class="verified">${t("Verified", "Verificado")} ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">${t("official source", "fuente oficial")}</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">${t("report an error", "reportar un error")}</a></p>
     </article>`;
 }
 
@@ -641,6 +656,7 @@ function readUrlState() {
   state.compareTruncated = Math.max(0,
     new Set(compareRaw.map(x => x.trim().toLowerCase())).size - compare.length);
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
+  const unknownCompare = state.loaded ? compare.filter((id) => !byId(id)) : [];
   state.compareFromUrl = compare.length > 0;
   state.compareOpen = state.compare.length >= 2;
   state.compareDiff = state.compare.length > 0 && params.get("diff") === "1";
@@ -649,6 +665,14 @@ function readUrlState() {
   state.stackTruncated = Math.max(0, new Set(stackRaw.map(x => x.trim().toLowerCase())).size - stack.length);
   state.sharedStack = stack.length
     ? (state.loaded ? stack.filter((id) => byId(id)) : stack) : null;
+  const unknownStack = state.loaded ? stack.filter((id) => !byId(id)) : [];
+  // Unknown ids in a shared link are dropped WITH a visible notice
+  // (load + popstate both land here), never silently.
+  const unknownIds = [...new Set([...unknownCompare, ...unknownStack])];
+  state.linkNotice = unknownIds.length
+    ? t(`${unknownIds.length} service${unknownIds.length === 1 ? "" : "s"} in this link ${unknownIds.length === 1 ? "is" : "are"} not in the directory and ${unknownIds.length === 1 ? "was" : "were"} not loaded: ${unknownIds.join(", ")}.`,
+        `${unknownIds.length} servicio${unknownIds.length === 1 ? "" : "s"} de este enlace no ${unknownIds.length === 1 ? "está" : "están"} en el directorio y no se ${unknownIds.length === 1 ? "cargó" : "cargaron"}: ${unknownIds.join(", ")}.`)
+    : "";
   state.stackOnly = !!state.sharedStack || params.get("mystack") === "1";
   state.shown = PAGE_SIZE;
 }
@@ -867,7 +891,7 @@ function renderTray() {
       <button type="button" class="icon-btn" data-compare-remove="${esc(id)}"
         aria-label="${t("Remove", "Quitar")} ${esc(s ? s.name : id)} ${t("from comparison", "de la comparación")}">×</button></span>`;
   }).join("");
-  tray.innerHTML = `<span class="tray-label">${t("Compare", "Comparar")} ${state.compare.length}/${MAX_COMPARE}${state.compareTruncated ? " (" + state.compareTruncated + t(" more in the link were not loaded", " más del enlace no se cargaron") + ")" : ""}</span>
+  tray.innerHTML = `${state.linkNotice ? `<span class="tray-label" role="status">${esc(state.linkNotice)}</span>` : ""}<span class="tray-label">${t("Compare", "Comparar")} ${state.compare.length}/${MAX_COMPARE}${state.compareTruncated ? " (" + state.compareTruncated + t(" more in the link were not loaded", " más del enlace no se cargaron") + ")" : ""}</span>
     <button type="button" class="icon-btn tray-toggle" data-tray-toggle="1"
       aria-expanded="${!state.trayCollapsed}"
       aria-label="${state.trayCollapsed ? t("Expand comparison tray", "Expandir bandeja del comparador") : t("Collapse comparison tray", "Contraer bandeja del comparador")}"
@@ -898,6 +922,7 @@ function renderCompareSection() {
         <button type="button" class="btn btn-secondary" id="compare-diff" aria-pressed="${state.compareDiff}">${t("Only differences", "Solo diferencias")}</button><button type="button" class="btn btn-secondary" id="compare-close">${t("Close", "Cerrar")}</button>
       </span>
     </div>
+    ${state.linkNotice ? `<p class="unknown-count" role="status">${esc(state.linkNotice)}</p>` : ""}
     <p class="unknown-count">${t("Rows marked ≠ differ between these services.", "Las filas marcadas ≠ difieren entre estos servicios.")}</p>
     <div class="compare-scroll">${compareTableHtml(services)}</div>
     <p class="copy-status" id="compare-status" role="status" aria-live="polite"></p>`;
@@ -926,6 +951,7 @@ function renderStackBar() {
       </span>
     </div>
     ${state.stackNotice ? `<p class="unknown-count" role="status">${esc(state.stackNotice)}</p>` : ""}
+    ${state.linkNotice ? `<p class="unknown-count" role="status">${esc(state.linkNotice)}</p>` : ""}
     ${state.sharedStack ? `<p class="unknown-count">${t("This stack came from a shared link; it is not saved in your browser and is not your Mi Stack unless you save it. Your own Mi Stack is unchanged.", "Esta lista viene de un enlace compartido: no está guardada en tu navegador ni es tu Mi Stack hasta que la guardes. Tu Mi Stack no cambia.")}</p>` : `<p class="unknown-count">${t("Your starred services, saved only in this browser.", "Tus servicios con estrella, guardados solo en este navegador.")}</p>`}
     ${state.stackTruncated ? `<p class="unknown-count">${t(`This shared link listed more than 1000 services; ${state.stackTruncated} were not loaded.`, `Este enlace compartido listaba más de 1000 servicios; ${state.stackTruncated} no se cargaron.`)}</p>` : ""}
     ${freshHtml}
@@ -1079,7 +1105,7 @@ function activeFilters() {
       (parsed.taxonomyKind === "use" ? useCaseLabel(parsed.taxonomy)
         : categoryLabel(parsed.taxonomy)));
     const REQUIRE_LABELS = {
-      card_required: [t("Card required", "Tarjeta requerida"), t("No card required", "Sin tarjeta")],
+      card_required: [t("Card required", "Tarjeta requerida"), t("No card required", "Sin tarjeta"), t("Card requirement unknown", "Requisito de tarjeta desconocido")],
       watermark_free: [t("Watermark on free tier", "Marca de agua en el nivel gratuito"), t("No watermark", "Sin marca de agua")],
       ads_free_tier: [t("Ads on free tier", "Anuncios en el nivel gratuito"), t("No ads", "Sin anuncios")],
       trains_on_data_free: [t("Trains on free-tier data", "Entrena con datos del nivel gratuito"), t("Does not train on free-tier data", "No entrena con datos del nivel gratuito")],
@@ -1087,8 +1113,14 @@ function activeFilters() {
     };
     for (const [k, v] of Object.entries(parsed.require || {})) {
       const pair = REQUIRE_LABELS[k];
-      intent(pair ? (v === null ? `${pair[0]}: ${t("unknown", "no consta")}` : pair[v ? 0 : 1])
-        : `${INTENT_LABELS[k] || k}: ${v === null ? t("unknown", "no consta") : v}`);
+      // Unknown chip names the REQUIREMENT as unknown ("Card
+      // requirement unknown"), never the positive value + unknown;
+      // every search-intent chip says it came from the search, and
+      // removing it clears that search text (the intent's source).
+      intent((pair ? (v === null ? (pair[2] ||
+          `${pair[0]}: ${t("unknown", "no consta")}`) : pair[v ? 0 : 1])
+        : `${INTENT_LABELS[k] || k}: ${v === null ? t("unknown", "no consta") : v}`)
+        + t(" (from search)", " (de la búsqueda)"));
     }
   }
   if (state.cat !== "all") out.push(["cat", categoryLabel(state.cat)]);
@@ -1166,9 +1198,9 @@ function render() {
     if (empty) {
       empty.hidden = !state.loadError;
       if (state.loadError) {
-        empty.innerHTML = `<div class="rescue"><h3>Could not load the dataset</h3>
-          <p>Check your connection and try again. Anything you typed in the search box is kept.</p>
-          <div class="rescue-actions"><button type="button" class="chip" data-retry="1">Retry</button></div></div>`;
+        empty.innerHTML = `<div class="rescue"><h3>${t("Could not load the dataset", "No se pudieron cargar los datos")}</h3>
+          <p>${t("Check your connection and try again. Anything you typed in the search box is kept.", "Revisa tu conexión e inténtalo de nuevo. Lo que escribiste en el buscador se conserva.")}</p>
+          <div class="rescue-actions"><button type="button" class="chip" data-retry="1">${t("Retry", "Reintentar")}</button></div></div>`;
       }
     }
     if (more) more.hidden = true;
@@ -1659,8 +1691,8 @@ function bindSupport() {
       if (addr && data.address) addr.textContent = data.address;
       showAmount();
       say(data.name
-        ? `Send exactly ${exactAmount} USDT within 24 hours and “${data.name}” appears on the donors wall automatically.`
-        : `Send exactly ${exactAmount} USDT within 24 hours. No name given, so it stays anonymous.`);
+        ? `Send exactly ${exactAmount} USDT within 72 hours and “${data.name}” appears on the donors wall automatically.`
+        : `Send exactly ${exactAmount} USDT within 72 hours. No name given, so it stays anonymous.`);
     } catch (e) {
       sendEvent("error", { key: "pledge_error" });
       say("Could not get an exact amount (" + e.message + "). You can still donate any amount to the address below; use the transaction-hash claim to add your name after.");
@@ -1759,7 +1791,15 @@ async function load() {
         !state.services.some((s) => s.category === state.cat)) state.cat = "all";
     if (state.use !== "all" &&
         !state.services.some((s) => (s.use_cases || []).includes(state.use))) state.use = "all";
-    // Drop ids that no longer exist (stale shared links / old favorites).
+    // Drop ids that no longer exist (stale shared links / old favorites),
+    // with the same visible notice readUrlState gives on popstate.
+    const droppedIds = [...new Set([
+      ...state.compare.filter((id) => !byId(id)),
+      ...(state.sharedStack || []).filter((id) => !byId(id))])];
+    if (droppedIds.length && !state.linkNotice)
+      state.linkNotice = t(
+        `${droppedIds.length} service${droppedIds.length === 1 ? "" : "s"} in this link ${droppedIds.length === 1 ? "is" : "are"} not in the directory and ${droppedIds.length === 1 ? "was" : "were"} not loaded: ${droppedIds.join(", ")}.`,
+        `${droppedIds.length} servicio${droppedIds.length === 1 ? "" : "s"} de este enlace no ${droppedIds.length === 1 ? "está" : "están"} en el directorio y no se ${droppedIds.length === 1 ? "cargó" : "cargaron"}: ${droppedIds.join(", ")}.`);
     state.compare = state.compare.filter((id) => byId(id));
     state.stack = state.stack.filter((id) => byId(id));
     if (state.sharedStack) {
@@ -1824,7 +1864,7 @@ async function load() {
     state.loaded = false;
     state.loadError = true;
     const meta = $("#meta");
-    if (meta) meta.textContent = "Could not load the dataset. Check your connection and retry below.";
+    if (meta) meta.textContent = t("Could not load the dataset. Check your connection and retry below.", "No se pudieron cargar los datos. Revisa tu conexión y reintenta abajo.");
     render();
     return;
   }
@@ -1884,5 +1924,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, MAX_STACK, parseIdList, toggleCompare, toggleStack, toggleStackInfo, changeId, unseenChanges,
-    lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter, categoryLabel, useCaseLabel };
+    lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter, categoryLabel, useCaseLabel, fieldLabel, litePending, readUrlState };
 }

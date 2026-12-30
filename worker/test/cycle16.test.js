@@ -30,8 +30,8 @@ test("cycle16: no _* internal keys leave the API/MCP (no _idx)", () => {
   assert.ok(getService("groq").page_url.endsWith("/services/groq/"));
 });
 
-test("cycle16: cache key versioned __fqv=25 with version header", async () => {
-  assert.equal(CACHE_VERSION, "25"); // cycle25
+test("cycle16: cache key versioned __fqv=27 with version header", async () => {
+  assert.equal(CACHE_VERSION, "27"); // cycle27
   const store = new Map();
   const cache = {
     match: async (k) => store.get(k.url) || undefined,
@@ -42,8 +42,8 @@ test("cycle16: cache key versioned __fqv=25 with version header", async () => {
   const produce = async () => new Response("{}", { status: 200 });
   const miss = await withCache(req, url, produce, cache);
   assert.equal(miss.headers.get("X-FreeQuota-Cache"), "MISS");
-  assert.equal(miss.headers.get("X-FreeQuota-Cache-Version"), "25");
-  assert.ok([...store.keys()].some((u) => u.includes("__fqv=25")));
+  assert.equal(miss.headers.get("X-FreeQuota-Cache-Version"), "27");
+  assert.ok([...store.keys()].some((u) => u.includes("__fqv=27")));
   const hit = await withCache(req, url, produce, cache);
   assert.equal(hit.headers.get("X-FreeQuota-Cache"), "HIT");
 });
@@ -82,7 +82,7 @@ test("cycle16: view=summary compact, view invalid 400, stats cache", () => {
   assert.equal(full.body.view, "full");
   assert.equal(api("/api/v1/services", "view=banana").status, 400);
   const stats = api("/api/v1/stats").body.stats;
-  assert.equal(stats.cache.version, 25);
+  assert.equal(stats.cache.version, 27);
   assert.equal(stats.cache.ttl_seconds, 3600);
   const spec = api("/api/v1/openapi.json").body;
   const params = spec.paths["/api/v1/services"].get.parameters.map((p) => p.name);
@@ -97,7 +97,7 @@ test("cycle16: API response headers carry cache/dataset contract", async () => {
     new Request("https://x.test/api/v1/stats"), {});
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("X-FreeQuota-Api-Version"), "v1");
-  assert.equal(res.headers.get("X-FreeQuota-Cache-Version"), "25");
+  assert.equal(res.headers.get("X-FreeQuota-Cache-Version"), "27");
   assert.ok(res.headers.get("X-FreeQuota-Dataset-Generated"));
   assert.match(res.headers.get("Cache-Control"), /stale-if-error=86400/);
   assert.match(res.headers.get("Access-Control-Expose-Headers"),

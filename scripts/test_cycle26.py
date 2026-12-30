@@ -97,13 +97,16 @@ class Cycle26Data(unittest.TestCase):
     def test_service_status_dates(self):
         cases = {"inception-labs-mercury": "closed",   # wound down/ended
                  "copy-ai": "open",        # free PLAN sunset, service live
-                 "mem": "winding_down",    # shutdown 2027-01-15 (future)
                  "visily": "closed",       # shutdown 2026-10-31 (past)
                  "deno-deploy": "winding_down",
                  "cline": "winding_down",
                  "drift-salesloft": "winding_down"}
+        # Explicit as-of date: status-by-calendar must not rot as
+        # shutdown dates pass (Mem 2027-01-15 broke this class).
         for sid, want in cases.items():
-            self.assertEqual(service_status(BY_ID[sid]), want, sid)
+            self.assertEqual(
+                service_status(BY_ID[sid], datetime.date(2026, 12, 30)),
+                want, sid)
         self.assertEqual(offer_type(BY_ID["copy-ai"]), "paid_only")
         # The calendar decides: Mem is closed after its shutdown date.
         self.assertEqual(

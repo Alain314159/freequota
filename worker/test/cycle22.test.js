@@ -94,7 +94,7 @@ test("cycle22 ceiling/quiz/stack0/sustainable", () => {
 });
 
 test("cycle22 API offset_clamped/intents, MCP id, cache22", () => {
-  assert.equal(CACHE_VERSION, "25");
+  assert.equal(CACHE_VERSION, "27");
   const r = searchServices({ q: "cuba", offset: -5, limit: 5 });
   assert.equal(r.offset, 0);
   assert.equal(r.offset_clamped, true);
@@ -109,7 +109,7 @@ test("cycle22 API offset_clamped/intents, MCP id, cache22", () => {
 
 test("cycle22 app chips/focus/catAll/ES + account/newsletter guards", () => {
   const app = fs.readFileSync(new URL("../../site/app.js", import.meta.url), "utf8");
-  assert.ok(!app.includes("noRescue: true")); // cycle25: category map counts rescue
+  assert.ok(!app.includes("noRescue: true")); // cycle27: category map counts rescue
   assert.ok(app.includes('set("cats"'));
   assert.ok(app.includes("data-cat-all"));
   assert.ok(app.includes("sin tarjeta"));

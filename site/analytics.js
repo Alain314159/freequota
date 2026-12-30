@@ -191,10 +191,30 @@
     }
     sponsorView();
   }
+  function sponsorFailed() {
+    // API failure must not leave "checking slots..."/"Loading live
+    // inventory..." forever or render undefined counts: say so.
+    var status = document.querySelector("[data-sponsor-status]");
+    if (status) status.textContent = ES
+      ? "no se pudo comprobar ahora (error de la API); abre un issue en GitHub para confirmar disponibilidad."
+      : "could not be checked right now (API error); open a GitHub issue to confirm availability.";
+    document.querySelectorAll("[data-sponsor-inventory]").forEach(function (box) {
+      box.innerHTML = "<p>" + (ES
+        ? "Inventario en vivo no disponible ahora (error de la API). Las condiciones de arriba siguen valiendo; confirma disponibilidad en un issue de GitHub antes de pagar."
+        : "Live inventory unavailable right now (API error). The terms above still apply; confirm availability in a GitHub issue before paying.") + "</p>";
+    });
+    document.querySelectorAll("[data-sponsor-slot],[data-sponsor-category]").forEach(function (slot) { slot.hidden = true; });
+  }
   function loadSponsors() {
     if (!document.querySelector("[data-sponsor-slot],[data-sponsor-category],[data-sponsor-archive],[data-sponsor-status],[data-sponsor-inventory]")) return;
-    fetch(WORKER + "/api/sponsor/status").then(function (r) { return r.json(); })
-      .then(renderSponsors).catch(function () { send("error", { key: "sponsor_load" }); });
+    fetch(WORKER + "/api/sponsor/status").then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (data) {
+        if (!data || typeof data.slots_total !== "number" ||
+            typeof data.slots_available !== "number") throw new Error("bad sponsor payload");
+        renderSponsors(data);
+      }).catch(function () { send("error", { key: "sponsor_load" }); sponsorFailed(); });
   }
 
   document.addEventListener("click", function (e) {

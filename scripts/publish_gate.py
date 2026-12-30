@@ -9,10 +9,14 @@ the gate instead of publishing a wrong number.
 import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
+LOAD_ERRORS = []
 def load(p, d):
+    # A corrupt/missing JSON surface is a gate failure with its name,
+    # never a silent default that counts then "disagree" about.
     try:
         return json.loads((ROOT / p).read_text())
-    except Exception:
+    except Exception as e:
+        LOAD_ERRORS.append(f"{p}: {type(e).__name__}: {e}")
         return d
 
 def text(p):
@@ -66,6 +70,8 @@ def gate():
     services = load("data/services.json", [])
     changes = load("data/changes.json", [])
     queue = load("data/review-queue.json", {})
+    add("load_no_errors", not LOAD_ERRORS,
+        "; ".join(LOAD_ERRORS[:10]) or "every JSON surface parsed")
     add("dataset_nonempty", len(services) >= 100, f"{len(services)} services")
     add("official_source_all",
         all(s.get("source_url") and s.get("verified_at") for s in services),
@@ -111,6 +117,38 @@ def gate():
     # /free/* hub counts are real-free, never has_free_tier.
     site = ROOT / "site"
     segment_files = sorted(site.glob("sitemap-*.xml"))
+    # Sitemaps must be well-formed XML with real, non-future lastmod
+    # dates on every entry (regex <loc> scraping hid both).
+    import datetime as _dt
+    import xml.etree.ElementTree as _ET
+    _today = _dt.datetime.now(_dt.timezone.utc).date()
+    sitemap_xml_bad = []
+    for sm in [site / "sitemap.xml", *segment_files]:
+        try:
+            root_el = _ET.parse(sm).getroot()
+        except Exception as e:
+            sitemap_xml_bad.append(f"{sm.name}: XML {e}")
+            continue
+        for entry in root_el:
+            locs = [c.text for c in entry if c.tag.endswith("}loc")]
+            mods = [c.text for c in entry if c.tag.endswith("}lastmod")]
+            if len(locs) != 1 or not locs[0]:
+                sitemap_xml_bad.append(f"{sm.name}: entry without one loc")
+            if len(mods) != 1:
+                sitemap_xml_bad.append(
+                    f"{sm.name}: {locs} lastmod count {len(mods)}")
+                continue
+            try:
+                when = _dt.date.fromisoformat((mods[0] or "")[:10])
+                if when > _today:
+                    sitemap_xml_bad.append(
+                        f"{sm.name}: {locs[0]} future lastmod {mods[0]}")
+            except ValueError:
+                sitemap_xml_bad.append(
+                    f"{sm.name}: {locs} bad lastmod {mods[0]!r}")
+    add("sitemap_xml_lastmod", not sitemap_xml_bad,
+        "; ".join(sitemap_xml_bad[:10])
+        or "all sitemaps well-formed, lastmod real and not future")
     segment_urls = {}
     for sm in segment_files:
         segment_urls[sm.name] = [
@@ -141,12 +179,27 @@ def gate():
             path = f"/{rel}"
         body = f.read_text(errors="ignore")
         head = body.split("</head>")[0]
+        # noindex only from a robots meta content token: the word in a
+        # title/description/comment must not de-index a page in the gate.
+        robots = re.findall(
+            r'<meta[^>]+name=["\']?robots["\']?[^>]+content=["\']([^"\']*)["\']'
+            r'|<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']?robots["\']?',
+            head, re.I)
+        noindex = any("noindex" in (a or b).lower().replace(" ", ",").split(",")
+                      for a, b in robots)
         pages[path] = {"file": f, "head": head, "body": body,
-                       "noindex": "noindex" in head,
-                       "alts": re.findall(
-                           r'hreflang="([^"]+)" '
-                           r'href="https://freequota\.pages\.dev([^"]*)"',
-                           head)}
+                       "noindex": noindex,
+                       "canonicals": re.findall(
+                           r'<link[^>]+rel=["\']canonical["\'][^>]+'
+                           r'href=["\']([^"\']*)["\']'
+                           r'|<link[^>]+href=["\']([^"\']*)["\'][^>]+'
+                           r'rel=["\']canonical["\']', head),
+                       "alts": [(c, t) for c, t in re.findall(
+                           r'hreflang=["\']([^"\']+)["\']\s+'
+                           r'href=["\']https://freequota\.pages\.dev([^"\']*)["\']',
+                           head)],
+                       "ids": set(re.findall(
+                           r'\bid=["\']([^"\']+)["\']', body))}
     orphans, bad_hreflang, sitemap_bad, bad_recip = [], [], [], []
     for path, pg in sorted(pages.items()):
         if pg["noindex"]:
@@ -186,13 +239,33 @@ def gate():
     add("hreflang_reciprocal", not bad_recip,
         f"{len(bad_recip)} non-reciprocal alternates"
         + (": " + ", ".join(sorted(set(bad_recip))[:10]) if bad_recip else ""))
+    # Canonical: exactly one per indexable page, self-referencing;
+    # no duplicate hreflang code; x-default points at the EN version.
+    canon_bad = []
+    for path, pg in sorted(pages.items()):
+        if pg["noindex"]:
+            continue
+        cans = [a or b for a, b in pg["canonicals"]]
+        want = "https://freequota.pages.dev" + path
+        if cans != [want]:
+            canon_bad.append(f"{path} canonical={cans} want [{want}]")
+        codes = [c for c, _ in pg["alts"]]
+        if len(codes) != len(set(codes)):
+            canon_bad.append(f"{path} duplicate hreflang {codes}")
+        en = [t for c, t in pg["alts"] if c == "en"]
+        xd = [t for c, t in pg["alts"] if c == "x-default"]
+        if en and xd != en:
+            canon_bad.append(f"{path} x-default={xd} en={en}")
+    add("canonical_self_no_duplicates_xdefault_en", not canon_bad,
+        f"{len(canon_bad)} canonical/hreflang faults"
+        + (": " + ", ".join(canon_bad[:10]) if canon_bad else ""))
     # Assets on ALL pages: local .js/.css refs versioned, one version,
     # target exists, _headers carries a cache rule for each asset.
     headers = text("site/_headers")
     asset_versions, asset_bad = set(), []
     for path, pg in pages.items():
-        for ref in re.findall(r'(?:src|href)="([^"]+\.(?:js|css)'
-                              r'(?:\?[^"]*)?)"', pg["body"]):
+        for ref in re.findall(r"(?:src|href)=[\"']?([^\"' >]+\.(?:js|css)"
+                              r"(?:\?[^\"' >]*)?)[\"' >]", pg["body"]):
             if ref.startswith(("http://", "https://", "//")):
                 continue
             m = re.search(r"\?v=(\d+)$", ref)
@@ -214,10 +287,12 @@ def gate():
     # rule (exact or * wildcard). Relative links resolve from the page.
     import urllib.parse as _up
     redirect_rules = []
+    redirect_dests = []
     for line in text("site/_redirects").splitlines():
         parts = line.split()
         if len(parts) >= 2 and parts[0].startswith("/"):
             redirect_rules.append(parts[0])
+            redirect_dests.append((parts[0], parts[1]))
     def _resolves(path):
         rel = path.strip("/")
         if not rel:
@@ -233,18 +308,39 @@ def gate():
     broken = []
     for path, pg in pages.items():
         base_dir = path if path.endswith("/") else path.rsplit("/", 1)[0] + "/"
-        for href in re.findall(r'href="([^"]+)"', pg["body"]):
-            if href.startswith(("#", "mailto:", "tel:", "data:",
+        # href, src AND form action, single or double quotes: a broken
+        # <img src='...'> or <form action='...'> is a broken link too.
+        refs = re.findall(r"(?:href|src|action)=[\"']([^\"']+)[\"']"
+                          r"|(?:href|src|action)=(/[^\"' >]+)",
+                          pg["body"])
+        for href in [a or b for a, b in refs]:
+            if href.startswith(("mailto:", "tel:", "data:",
                                 "javascript:", "http://", "https://",
                                 "//")):
                 continue
+            frag = href.split("#", 1)[1] if "#" in href else ""
             target = _up.unquote(href.split("#")[0].split("?")[0])
             if not target:
+                # Same-page anchor must name an id on this page.
+                if frag and _up.unquote(frag) not in pg["ids"]:
+                    broken.append(f"{path} -> #{frag} (no such id)")
                 continue
             if not target.startswith("/"):
                 target = _up.urljoin(base_dir, target)
             if not _resolves(target):
                 broken.append(f"{path} -> {target}")
+            elif frag and target in pages and \
+                    _up.unquote(frag) not in pages[target]["ids"]:
+                broken.append(f"{path} -> {target}#{frag} (no such id)")
+    # Redirect destinations: internal ones must resolve (a rule to a
+    # missing page is a broken link with extra steps); splat dests
+    # resolve their static prefix.
+    for src_rule, dest in redirect_dests:
+        if dest.startswith(("http://", "https://")):
+            continue
+        dpath = dest.split(":splat")[0].split("#")[0].split("?")[0]
+        if dpath and not _resolves(dpath):
+            broken.append(f"_redirects {src_rule} -> {dest} (missing dest)")
     add("internal_links_resolve", not broken,
         f"{len(broken)} broken internal links"
         + (": " + ", ".join(sorted(set(broken))[:10]) if broken else ""))

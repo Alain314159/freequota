@@ -76,9 +76,9 @@ export function searchServices({ q = "", category = "", card = null, free = null
     nocard: card === false,
     free: free === true ? "yes" : free === false ? "no" : "all",
     country: String(country || "").toUpperCase(),
-    includeUnknown: !!includeUnknown, access, use, commercial, notrain, noads, nowatermark, sort,
+    includeUnknown: !!includeUnknown, access, use, commercial, notrain, noads, nowatermark, sort, offerType,
   });
-  const rows = offerType ? r.list.filter(s => s.offer_type === offerType) : r.list;
+  const rows = r.list; // offer_type scoped in core: hidden_unknown bounded by it
   const total = rows.length;
   const requestedLimit = limit, requestedOffset = offset;
   limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);

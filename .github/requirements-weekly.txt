@@ -1,0 +1,8 @@
+# Weekly workflow Python deps, hash-pinned (pip --require-hashes).
+# pyarrow has no runtime dependencies; hashes cover the cp312
+# manylinux wheels GitHub runners select (x86_64 + aarch64).
+pyarrow==18.1.0 \
+    --hash=sha256:0743e503c55be0fdb5c08e7d44853da27f19dc854531c0570f9f394ec9671d54 \
+    --hash=sha256:c52f81aa6f6575058d8e2c782bf79d4f9fdc89887f16825ec3a66607a5dd8e30 \
+    --hash=sha256:543ad8459bc438efc46d29a759e1079436290bd583141384c6f7a1068ed6f992 \
+    --hash=sha256:d4b3d2a34780645bed6414e22dda55a92e0fcd1b8a637fba86800ad737057e33

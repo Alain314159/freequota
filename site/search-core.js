@@ -146,6 +146,11 @@ const TAXONOMY_LABELS = (() => {
   m.set("base de datos", { slug: "database", kind: "both" });
   m.set("voz", { slug: "voice", kind: "use" });
   m.set("imagenes", { slug: "images", kind: "use" });
+  // Bare "codigo"/"videos" are the code use case / video taxonomy,
+  // exactly like "code"/"video" -- a synonym bag returned a different,
+  // larger set for the Spanish/plural spelling of the same intent.
+  m.set("codigo", { slug: "code", kind: "use" });
+  m.set("videos", { slug: "video", kind: "both" });
   m.set("images", { slug: "images", kind: "use" });
   return [...m.entries()].sort((a, b) => b[0].length - a[0].length);
 })();
@@ -424,7 +429,7 @@ const STOP = new Set(("crear crea hacer haz generar genera disenar disena make c
   "the for with and herramienta herramientas tool tools servicio servicios service services such gratis gratuito gratuita free sin no online barato barata cheap economico economica " +
   "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about " +
   "please favor gracias thanks thing things stuff algo alguna alguno algunos algunas hay existe existen tiene tienen ofrece ofrecen muy mas menos tambien really very just solo solamente " +
-  "encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus pero ni que quiero" ).split(" "));
+  "encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus pero ni que quiero but neither nor realmente totalmente completamente completely totally fully libre" ).split(" "));
 /* Generic tokens may narrow an AND search but must never, on their own,
    rescue a zero-result query into "closest matches" (zzzqqq-no-such-service
    must return 0, not every service mentioning a generic word). */
@@ -471,11 +476,11 @@ const INTENT_FILTERS = [
   // Negations before the positive phrases they contain ("sin uso
   // comercial" must not become commercial_use_free=true, "card not
   // required" must not become card_required=true).
-  [/\b(sin uso comercial|uso no comercial|no comercial|sin fines comerciales|non[- ]?commercial|not for commercial use|no commercial use)\b/, "commercial_use_free", false],
+  [/\b(sin uso comercial|uso no comercial|no comercial|sin fines comerciales|non[- ]?commercial|not for commercial use|no commercial use|no commercial|sin commercial|not commercial|commercial( use)? not (allowed|permitted)|uso comercial no (permitido|autorizado)|comercial no permitido)\b/, "commercial_use_free", false],
   [/\b(card not required|no card required|credit card not required|tarjeta no requerida|no requiere tarjeta|sin tarjeta requerida)\b/, null, null],
   [/\b(sin marca de agua|sin watermark|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
-  [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
-  [/\b(no entren\w+|sin entrenar|sin entrenamiento|que no entren\w+|sin que entren\w+|no (usa|usen|utiliza|utilicen) (mis|tus|sus|los) datos( para entrenar)?|does ?n['’]?t train|doesnt train|does not train|do not train|never trains?|not train|no training|without training|no train)( con (mis|tus|sus|los )?datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
+  [/\b(sin anuncios|sin publicidad|sin ads|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
+  [/\b(no entren\w+|sin entrenar|sin entrenamiento|que no entren\w+|sin que entren\w+|no (usa|usen|utiliza|utilicen) (mis|tus|sus|los) datos( para entrenar)?|does ?n['’]?t train|doesnt train|does not train|do not train|never trains?|not train|no training|sin training|without training|no train)( con (mis|tus|sus|los )?datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
   // "no quiero/necesito/busco X", "nada de X", "evitar X" are the same
   // hard negation as "sin X" for decision nouns: "no quiero tarjeta"
   // must never become the bare-tarjeta card-required filter below.
@@ -496,7 +501,7 @@ const INTENT_FILTERS = [
   [/\b(entrenamiento|training)\b/, "trains_on_data_free", true],
   [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
   [/\b(card unknown|card requirement (unknown|not stated)|tarjeta desconocida|requisito de tarjeta (desconocido|no consta))\b/, "card_required", null],
-  [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
+  [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( credit)? card|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
   [/\b((credit )?card (required|needed)|requiere( una)? tarjeta|tarjeta (requerida|necesaria|de credito requerida))\b/, "card_required", true],
   // Bare "credit card" / "tarjeta de credito" asks who requires one;
   // it is never a search for credits (negated forms consumed above).
@@ -542,24 +547,36 @@ function parseQuery(q) {
   // (the word "free" inside them never sets freeOnly).
   raw = raw.replace(/\b(ads|ad)[- ]free\b/g, "sin anuncios")
            .replace(/\b(credit[- ]card|card)[- ]free\b/g, "sin tarjeta")
-           .replace(/\bwatermark[- ]free\b/g, "sin marca de agua");
+           .replace(/\bwatermark[- ]free\b/g, "sin marca de agua")
+           // training-free negates training; it is not a free-tier
+           // request plus a bare positive "training" noun.
+           .replace(/\btraining[- ]free\b/g, "sin entrenamiento")
+           // "libre de anuncios/tarjeta/..." = free OF that thing.
+           .replace(/\blibre de (una? |un |la |el |los |las )?(tarjeta( de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial)\b/g, "sin $2")
+           // "but" is a plain connector like "pero", never a text group
+           // ("ads-free but commercial", "free but no card").
+           .replace(/\bbut\b/g, " ");
   // Connector propagation: "sin tarjeta ni anuncios", "no quiero
   // anuncios ni tarjeta", "sin tarjeta o anuncios" negate BOTH nouns;
   // "pero" is a plain connector ("sin tarjeta pero con anuncios").
-  const DECISION_NOUN = "(tarjeta(?: de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)";
+  const DECISION_NOUN = "(tarjeta(?: de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial)";
   // Slash lists: "no watermark/ads/training" negates all three nouns,
   // never just the first (the rest read as bare positive nouns).
   raw = raw.replace(new RegExp(
-    "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no)\\s+(?:una?\\s+)?" +
+    "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no)\\s+(?:a\\s+|an\\s+|una?\\s+|the\\s+)?" +
     DECISION_NOUN + "((?:\\s*/\\s*" + DECISION_NOUN + ")+)\\b", "g"),
     (m, neg, a, rest) => neg + " " + a + rest.replace(/\s*\/\s*/g, " " + neg + " "));
   // Loop: a triple list ("sin tarjeta ni anuncios ni entrenamiento")
   // needs the propagation applied again to the rewritten text.
   for (let i = 0; i < 4; i++) {
+    // Connectors: ni/nor/o/or/and/y AND comma lists ("sin tarjeta,
+    // anuncios ni entrenamiento", "no card, ads, training") negate
+    // every noun in the list, never just the first. "neither A nor B"
+    // and a leading "ni A ni B" are the same negation.
     const next = raw.replace(new RegExp(
-      "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no)\\s+(?:una?\\s+)?" +
-      DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
-      (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
+      "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no|neither|ni)\\s+(?:a\\s+|an\\s+|una?\\s+|the\\s+)?" +
+      DECISION_NOUN + "(?:\\s*,\\s*|\\s+(?:ni|nor|o|or|and|y)\\s+)(?:a\\s+|an\\s+|una?\\s+|the\\s+)?" + DECISION_NOUN + "\\b", "g"),
+      (m, neg, a, b) => `${neg === "neither" || neg === "ni" ? "sin" : neg} ${a} ${neg === "neither" || neg === "ni" ? "sin" : neg} ${b}`);
     if (next === raw) break;
     raw = next;
   }
@@ -643,7 +660,7 @@ function parseQuery(q) {
   // "bases de datos gratis", "sin tarjeta chat" is the taxonomy
   // filter AND the intent (monotone subset), not a text search.
   {
-    const INTENT_WORDS = /^(sin|con|no|gratis|gratuito|gratuita|free|de|pago|paid|tarjeta|card|anuncios|ads|marca|agua|watermark|uso|comercial|commercial|use|entrenamiento|training|prueba|trial|creditos|credits|vencimiento|expiry|never|nunca|vence|pero|but|y|and|only|solo|disponible|available|en|in|the|los|las|el|la|credito|requerida|required|desconocida|unknown|importa|igual|quiero|necesito|busco|evitar|without|not|o|or|ni|me|da|hace|que|para|una|un|a|an)$/;
+    const INTENT_WORDS = /^(sin|con|no|gratis|gratuito|gratuita|free|de|pago|paid|tarjeta|card|anuncios|ads|marca|agua|watermark|uso|comercial|commercial|use|entrenamiento|training|prueba|trial|creditos|credits|vencimiento|expiry|never|nunca|vence|pero|but|y|and|only|solo|disponible|available|en|in|the|los|las|el|la|credito|requerida|required|desconocida|unknown|importa|igual|quiero|necesito|busco|evitar|without|not|o|or|ni|nor|neither|me|da|hace|que|para|una|un|a|an|realmente|totalmente|completamente|completely|totally|fully|libre|100|%)$/;
     const normRaw = raw.replace(/&/g, " y ").replace(/[-/]/g, " ").replace(/\s+/g, " ").trim();
     for (const [label, hit] of TAXONOMY_LABELS) {
       if (normRaw === label) {
@@ -719,7 +736,7 @@ function parseQuery(q) {
   // Negated trial/closed are opposite intents, never positive matches:
   // "sin prueba gratuita" wants a recurring tier, "sin cerrado" wants
   // open services. Consume them before the positive detectors run.
-  const NO_TRIAL_RE = /\b(sin|no|not|without|nunca)\s+(prueba gratuita|prueba gratis|trial gratuito|free trial|trial|prueba)\b|\b(no trial|sin trial)\b|\b(prueba gratuita|prueba gratis|free trial|trial|prueba) no (quiero|necesito|busco)\b|\b(prueba|trial) no\b(?!\s+(quiero|necesito|busco|importa|me importa)\b)|\b(no quiero|no necesito|no busco|nada de|evitar)\s+(una?\s+)?(prueba gratuita|prueba|trial)\b|\btrial[- ]free\b/;
+  const NO_TRIAL_RE = /\b(sin|no|not|without|nunca)\s+(prueba gratuita|prueba gratis|trial gratuito|free trial|trial|prueba)\b|\b(no trial|sin trial)\b|\b(prueba gratuita|prueba gratis|free trial|trial|prueba) no (quiero|necesito|busco)\b|\b(prueba|trial) no\b(?!\s+(quiero|necesito|busco|importa|me importa|tarjeta|credit card|card|anuncios|ads|marca de agua|watermark|uso comercial|commercial|entrenamiento|training|creditos|credits)\b)|\b(no quiero|no necesito|no busco|nada de|evitar)\s+(una?\s+)?(prueba gratuita|prueba|trial)\b|\btrial[- ]free\b/;
   if (NO_TRIAL_RE.test(rawFree)) {
     parsed.noTrial = true;
     rawFree = rawFree.replace(new RegExp(NO_TRIAL_RE.source, "g"), " ");
@@ -734,7 +751,7 @@ function parseQuery(q) {
   // so verdad/truly/real never become text groups (0 results, or
   // real-estate listings for "real"). "real estate" is untouched:
   // the phrase needs "free" right after "real".
-  const REAL_FREE_RE = /\b(gratis|gratuito|gratuita) de verdad\b|\bde verdad (gratis|gratuito|gratuita)\b|\b(nivel|plan) gratuito de verdad\b|\b(truly|genuinely|really) free( tier| plan)?\b|\breal free( tier| plan)?\b|\bfree for real\b/;
+  const REAL_FREE_RE = /\b(gratis|gratuito|gratuita) de verdad\b|\bde verdad (gratis|gratuito|gratuita)\b|\b(nivel|plan) gratuito de verdad\b|\b(truly|genuinely|really|completely|totally|fully) free( tier| plan)?\b|\b(realmente|totalmente|completamente) (gratis|gratuito|gratuita)\b|\b100\s*%\s*(free|gratis|gratuito|gratuita)\b|\b(free|gratis|gratuito|gratuita)\s*100\s*%\b|\breal free( tier| plan)?\b|\bfree for real\b/;
   if (REAL_FREE_RE.test(rawFree) &&
       !/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(rawFree)) {
     parsed.freeOnly = true;
@@ -1067,7 +1084,7 @@ const isNeverExpires = s => {
    noads, nowatermark, country, includeUnknown, sort, stackIds} */
 /* Real free tier = recurring + open. Finite quotas, trials and
    closed/winding-down offers are labelled, never counted or
-   filtered as "gratis/free" (431 has_free_tier vs 417 real). */
+   filtered as "gratis/free" (430 has_free_tier vs 417 real). */
 const isRealFree = (s) => s.has_free_tier === true &&
   s.offer_type === "recurring_free" &&
   (!s.service_status || s.service_status === "open");
@@ -1105,6 +1122,10 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   // "prueba/trial" = trial_credit only: one-time packages are
   // credits, paid-only/unknown text mentions are not trials.
   if (parsed.trialOnly && s.offer_type !== "trial_credit") return false;
+  // offer_type scope applies inside the core so hidden_unknown counts
+  // are bounded by it (API post-filtering counted unknowns outside
+  // the requested offer class).
+  if (f.offerType && s.offer_type !== f.offerType) return false;
   if (parsed.noTrial && s.has_free_tier === false && isTrialOffer(s)) return false;
   if (parsed.excludeClosed &&
       (s.service_status === "closed" || s.service_status === "winding_down")) return false;
@@ -1243,6 +1264,10 @@ function coreSearch(services, f = {}) {
   }
   // Contradictory hard filters can never match; say so instead of a bare 0.
   const contradiction = parsed.contradiction || slugContradiction ||
+    // Selector country vs query known-excluded country contradicts
+    // exactly like both phrases inside the query.
+    ((f.country && (parsed.excludedCountries || []).includes(f.country))
+      ? "country" : null) ||
     (((f.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
     : ((f.card === "unknown" && (f.nocard || parsed.noCard)) ||
        (f.card === "true" && parsed.noCard) ||

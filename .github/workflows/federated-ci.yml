@@ -30,7 +30,7 @@ jobs:
             validate) python3 scripts/validate.py ;;
             ia4b) python3 -m unittest scripts.test_ia4b -v ;;
             seo) python3 -m unittest scripts.test_gen_pages_seo -v ;;
-            gate) python3 scripts/export_dataset.py --check && python3 scripts/publish_gate.py ;;
+            gate) python3 scripts/export_dataset.py --check && python3 scripts/sync_search_core.py --check && python3 scripts/publish_gate.py ;;
             worker) node --test worker/test/*.test.js ;;
-            app) node scripts/test_app.js && for f in scripts/test_*.py; do echo "== $f"; python3 "$f" || exit 1; done ;;
+            app) node scripts/test_app.js && for f in scripts/test_*.py; do echo "== $f"; python3 "$f" || exit 1; done && python3 scripts/observatorio/tests/test_observatorio.py ;;
           esac
