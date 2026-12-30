@@ -99,7 +99,7 @@ const anyQuiz = quiz(services, { limit: 50 });
 assert(anyQuiz.every(x => x.why.some(w => /sustainable|finite|not confirmed/.test(w))), "quiz sustainability label");
 const alai = services.find(s => s.id === "alai"), claap = services.find(s => s.id === "claap");
 assert(alai && claap && isFiniteFree(alai) && isFiniteFree(claap), "alai/claap finite");
-assert(!isSustainableFree(alai) && !isSustainableFree(claap), "alai/claap not stack0");
+assert(isSustainableFree(alai) && !isSustainableFree(claap), "alai unlimited core sustainable, claap finite totals not");
 console.log("ceiling node checks ok");
 """
 

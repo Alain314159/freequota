@@ -36,7 +36,7 @@ FreeQuota.</p>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
-<p><code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
+<p>En REST, <code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. En MCP es distinto: <code>limit</code> por defecto es 20, debe estar entre 1 y 100, y un limit/offset fuera de rango se rechaza con error JSON-RPC -32602, nunca se ajusta. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
 cachean 1 hora, cachea tú también. <code>card=false|true|unknown</code>
 filtra los tres estados de tarjeta (<code>unknown</code> = la página oficial
 no lo dice, <code>card_required: null</code>, también como

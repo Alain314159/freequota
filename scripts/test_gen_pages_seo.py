@@ -25,7 +25,7 @@ class SeoPagesTest(unittest.TestCase):
         cls.changes = [c for c in json.loads(
             (ROOT / "data/changes.json").read_text())
             if c.get("type") != "flagged"]
-        cls.stats = (SITE / "statistics/index.html").read_text()
+        cls.stats = " ".join((SITE / "statistics/index.html").read_text().split())
         cls.recap = (SITE / "changes/2026/index.html").read_text()
 
     def test_statistics_numbers_match_dataset(self):
@@ -371,14 +371,22 @@ class Cycle15Test(unittest.TestCase):
         esmap = (SITE / "sitemap-es.xml").read_text()
         self.assertIn("https://freequota.pages.dev/ending-soon/", core)
         self.assertIn("https://freequota.pages.dev/es/ending-soon/", esmap)
-        stats = (SITE / "statistics/index.html").read_text()
-        self.assertIn("195 of", stats)
-        self.assertIn("31.1%", stats)
-        self.assertIn("115 of the", stats)
-        self.assertIn("26.7%", stats)
-        es = (SITE / "es/statistics/index.html").read_text()
-        self.assertIn("31.1", es)
-        self.assertIn("26.7", es)
+        stats = " ".join((SITE / "statistics/index.html").read_text().split())
+        # Expected counts come from the dataset, never a hardcoded
+        # snapshot that rots as verification fills unknowns in.
+        import json as _json
+        services = _json.loads((ROOT / "data/services.json").read_text())
+        unknown = sum(1 for s in services if s.get("card_required") is None)
+        total = len(services)
+        free = [s for s in services if s.get("has_free_tier")]
+        free_unknown = sum(1 for s in free if s.get("card_required") is None)
+        self.assertIn(f"{unknown} of {total}", stats)
+        self.assertIn(f"{unknown / total * 100:.1f}%", stats)
+        self.assertIn(f"{free_unknown} of the {len(free)}", stats)
+        self.assertIn(f"{free_unknown / len(free) * 100:.1f}%", stats)
+        es = " ".join((SITE / "es/statistics/index.html").read_text().split())
+        self.assertIn(f"{unknown / total * 100:.1f}", es)
+        self.assertIn(f"{free_unknown / len(free) * 100:.1f}", es)
     def test_es_home_noscript(self):
         self.assertIn("<noscript>", (SITE / "es/index.html").read_text())
 

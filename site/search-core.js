@@ -18,7 +18,46 @@ const compareName = (a, b) =>
 const accessLabel = (s) => ({ api: "API", app: "App / web", both: "API + app" }[s.access_type] || "unknown");
 /* Human category label; word-wise so "email" never becomes "emAIl". */
 const ACRONYMS = { ai: "AI", llm: "LLM", api: "API", ci: "CI", ocr: "OCR", cms: "CMS", sms: "SMS" };
-const categoryLabel = (c) => String(c || "service").split("-").map((w) => ACRONYMS[w] || w).join(" ");
+const CATEGORY_LABELS_ES = {
+  "ai-agents":"Agentes de IA","ai-app":"Apps de IA","ai-audio":"Audio con IA",
+  "ai-coding":"Programación con IA","ai-data":"Datos con IA","ai-design":"Diseño con IA",
+  "ai-ecommerce":"Comercio electrónico con IA","ai-education":"Educación con IA",
+  "ai-finance":"Finanzas con IA","ai-health":"Salud con IA",
+  "ai-image-editing":"Edición de imágenes con IA","ai-infra":"Infraestructura de IA",
+  "ai-legal":"Legal con IA","ai-marketing":"Marketing con IA",
+  "ai-presentations":"Presentaciones con IA","ai-productivity":"Productividad con IA",
+  "ai-real-estate":"Inmobiliaria con IA","ai-resume":"Currículums con IA",
+  "ai-support":"Soporte con IA","ai-translation":"Traducción con IA",
+  "ai-video":"Vídeo con IA","ai-writing":"Escritura con IA",analytics:"Analítica",
+  auth:"Autenticación",chat:"Chat",ci:"CI/CD",cms:"CMS",database:"Bases de datos",
+  design:"Diseño",docs:"Documentos",email:"Correo",embeddings:"Embeddings",
+  "error-tracking":"Seguimiento de errores","feature-flags":"Feature flags",
+  forms:"Formularios",hosting:"Alojamiento web",image:"Imágenes",
+  "llm-api":"API de LLM",maps:"Mapas",monitoring:"Monitorización",
+  "music-audio":"Música y audio",observability:"Observabilidad",ocr:"OCR",
+  "other-dev":"Otras herramientas de desarrollo",payments:"Pagos",queues:"Colas",
+  scheduling:"Citas y horarios",scraping:"Extracción web",
+  "search-api":"API de búsqueda",secrets:"Gestión de secretos",
+  security:"Seguridad",sms:"SMS",speech:"Voz",storage:"Almacenamiento",
+  testing:"Pruebas",translation:"Traducción",
+  uptime:"Monitorización de disponibilidad",video:"Vídeo",
+  "workflow-automation":"Automatización de flujos"};
+const USE_LABELS_ES = {agents:"Agentes",analytics:"Analítica",auth:"Autenticación",
+  automation:"Automatización",career:"Carrera profesional",chat:"Chat",ci:"CI/CD",
+  cms:"CMS",code:"Programación",data:"Datos",database:"Bases de datos",
+  design:"Diseño",docs:"Documentos",ecommerce:"Comercio electrónico",email:"Correo",
+  finance:"Finanzas",forms:"Formularios",health:"Salud",hosting:"Alojamiento web",
+  images:"Imágenes",legal:"Legal",maps:"Mapas",marketing:"Marketing",
+  meetings:"Reuniones",monitoring:"Monitorización",music:"Música",payments:"Pagos",
+  presentations:"Presentaciones",productivity:"Productividad",queues:"Colas",
+  "real-estate":"Inmobiliaria",realtime:"Tiempo real",research:"Investigación",
+  scheduling:"Citas y horarios",security:"Seguridad",storage:"Almacenamiento",
+  study:"Estudio",support:"Soporte",testing:"Pruebas",translate:"Traducción",
+  video:"Vídeo",voice:"Voz",write:"Escritura"};
+const categoryLabel = (c, lang) => (lang === "es" && CATEGORY_LABELS_ES[c]) ||
+  String(c || "service").split("-").map((w) => ACRONYMS[w] || w).join(" ");
+const useCaseLabel = (u, lang) => (lang === "es" && USE_LABELS_ES[u]) ||
+  String(u || "").split("-").map((w) => ACRONYMS[w] || w).join(" ");
 
 /* One-time trial/credit/package is not a recurring free tier: label it as
    such instead of a bare "No free tier" beside "1M free tokens". */
@@ -88,7 +127,7 @@ const SYN = {
   redactar: ["write", "writing"], texto: ["write", "text", "writing"], text: ["text", "write"],
   ensayo: ["write", "essay", "writing"], ensayos: ["write", "essay", "writing"], essay: ["write", "essay"], essays: ["write", "essay"],
   escritura: ["write", "writing"], redaccion: ["write", "writing"], textos: ["write", "text", "writing"],
-  chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chat", "chatbot"],
+  chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chatbot", "ai-support", "chat", "support"], chatbots: ["chatbot", "ai-support", "chat"],
   asistente: ["assistant"], assistant: ["assistant", "chat"],
   investigar: ["research", "search"], investigacion: ["research", "search"], investigaciones: ["research", "search"],
   research: ["research", "search"], buscar: ["search", "research"], busqueda: ["search", "research"], search: ["search", "research"],
@@ -117,7 +156,7 @@ const SYN = {
   tienda: ["ecommerce", "store", "shop"], vender: ["ecommerce", "store", "shop"], shop: ["ecommerce", "shop", "store"],
   store: ["ecommerce", "store"], ecommerce: ["ecommerce", "store"],
   datos: ["data", "database", "analytics"], data: ["data", "database"],
-  database: ["database", "postgres", "sql"], sql: ["database", "sql", "postgres"],
+  database: ["database", "postgres", "sql"], bases: ["database"], sql: ["database", "sql", "postgres"],
   alojar: ["hosting", "deploy"], hosting: ["hosting", "deploy"], desplegar: ["hosting", "deploy", "deployment"],
   deploy: ["hosting", "deploy", "deployment"],
   web: ["website", "web", "builder"], website: ["website", "web", "builder"],
@@ -162,7 +201,7 @@ const SYN = {
   grafico: ["design", "graphic"], grafica: ["design", "graphic"], graphic: ["design", "graphic"],
   generativa: ["ai", "llm"], generative: ["ai", "llm"], app: ["app", "apps"],
   aplicacion: ["app", "apps"], aplicaciones: ["app", "apps"],
-  soporte: ["support", "customer"], support: ["support", "customer"],
+  soporte: ["support", "ai-support", "customer support"], support: ["support", "ai-support", "customer support"],
   cliente: ["customer", "support", "ecommerce"], clientes: ["customer", "support"],
   redes: ["social", "marketing"], social: ["social", "marketing"],
   ruido: ["noise cancellation", "noise", "cleanup"], noise: ["noise cancellation", "noise"],
@@ -171,7 +210,16 @@ const SYN = {
   cara: ["face", "portrait", "photo"], face: ["face", "portrait"],
   doblar: ["dubbing", "voice cloning", "translation"], dubbing: ["dubbing", "lip-sync"],
   podcast: ["podcast", "audio", "voice"],
-  ocr: ["ocr", "document", "pdf"],
+  ocr: ["ocr"], raspado: ["scraping", "web scraping"], scraping: ["scraping", "web scraping"],
+  extraccion: ["scraping", "extraction"], incrustaciones: ["embeddings", "embedding"],
+  vectores: ["embeddings", "vector"], vectorial: ["embeddings", "vector"],
+  disponibilidad: ["uptime", "monitoring"], monitoreo: ["monitoring", "uptime", "observability"],
+  monitorizacion: ["monitoring", "uptime"], creditos: ["credits", "credit"], credito: ["credits", "credit"],
+  credits: ["credits", "credit"], indefinidamente: ["never expires", "permanent"],
+  indefinitely: ["never expires", "permanent"], permanente: ["never expires", "permanent"],
+  permanent: ["never expires", "permanent"], clausurado: ["closed", "shut down"],
+  clausurada: ["closed", "shut down"], cerro: ["closed", "shut down"],
+  cerraron: ["closed", "shut down"],
   mapas: ["maps", "map"], maps: ["maps", "map"], map: ["maps", "map"],
   autenticacion: ["auth", "authentication"], auth: ["auth", "authentication"],
   almacenamiento: ["storage"], storage: ["storage"],
@@ -179,7 +227,7 @@ const SYN = {
   alojamiento: ["hosting", "deploy"], hospedaje: ["hosting"],
   ilimitado: ["unlimited"], ilimitada: ["unlimited"], ilimitados: ["unlimited"],
   unlimited: ["unlimited"],
-  prueba: ["trial"], pruebas: ["trial"], trial: ["trial"],
+  prueba: ["trial"], pruebas: ["testing"], testing: ["testing"], test: ["testing"], tests: ["testing"], trial: ["trial"],
   watermark: ["watermark", "no watermark"],
   cerrado: ["closed"], cerrada: ["closed"], cerrados: ["closed"],
   cierre: ["closed", "winding down"], closed: ["closed"],
@@ -223,6 +271,15 @@ const PHRASES = [
     alts: ["logo maker", "logo generator", "logo", "logos"] },
   { re: /\b(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)\b|\bimage (generator|generation)\b|\bgenerador de imagenes\b/,
     alts: ["image generator", "images", "image", "photo", "art"] },
+  { re: /\b(crear|hacer|generar|create|make|generate) (videos|video|clips)\b|\bvideo (generator|generation)\b|\bgenerador de videos\b/,
+    alts: ["ai-video", "video generator", "video", "videos"] },
+  { re: /\bgenerador de imagenes\b|\bcrear imagenes con ia\b/,
+    alts: ["image generator", "images", "image", "photo", "art"] },
+  { re: /\b(raspado|extraccion) (web|de datos|de paginas)\b|\bweb scraping\b|\bscraper\b/,
+    alts: ["scraping", "web scraping", "scraper"] },
+  { re: /\b(monitorizacion|monitoreo) de (disponibilidad|uptime)\b|\btiempo de actividad\b|\buptime monitoring\b/,
+    alts: ["uptime", "uptime monitoring", "monitoring"] },
+  { re: /\b(base|bases) de datos\b|\bdatabase\b/, alts: ["database", "postgres", "sql"] },
   { re: /\bmarca de agua\b|\bwatermark(ed|s)?\b/, alts: ["no watermark", "watermark", "watermarked"] },
   { re: /\bsin anuncios\b|\bno ads\b|\bad free\b/, alts: ["no ads", "ads", "advertising"] },
   { re: /\buso comercial\b|\bcommercial use\b/, alts: ["commercial use", "commercial"] },
@@ -253,14 +310,14 @@ const PHRASES = [
   { re: /\balojamiento (web|de sitios|de paginas)\b|\bweb hosting\b/,
     alts: ["hosting", "deploy", "website"] },
   { re: /\b(escribir|redactar|crear) (un |una )?(correo|email|mensaje de correo)\b|\bwrite (an? )?email\b|\bemail writ\w+\b/,
-    alts: ["ai writing", "email writing", "email", "writing"] },
+    alts: ["ai writing", "email writing", "writing"] },
 ];
 
 const STOP = new Set(("crear crea hacer haz generar genera disenar disena make create generate para con de del la el los las una uno unos unas que como quiero necesito buscar busca busco " +
   "the for with and herramienta herramientas tool tools servicio servicios service services such gratis gratuito gratuita free sin no online barato barata cheap economico economica " +
   "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about " +
   "please favor gracias thanks thing things stuff algo alguna alguno algunos algunas hay existe existen tiene tienen ofrece ofrecen muy mas menos tambien really very just solo solamente " +
-  "encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus").split(" "));
+  "encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus pero ni que quiero" ).split(" "));
 /* Generic tokens may narrow an AND search but must never, on their own,
    rescue a zero-result query into "closest matches" (zzzqqq-no-such-service
    must return 0, not every service mentioning a generic word). */
@@ -273,6 +330,19 @@ const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|bui
    [pattern, field, required value]; field null = the no-card filter.
    Unknown values are hidden and counted in the UI note (see render). */
 const INTENT_FILTERS = [
+  // Postposed negation (ES/EN word order people actually type):
+  // "tarjeta no", "anuncios no", "marca de agua no", "uso comercial
+  // no", "card no" mean the same hard negation as "sin tarjeta".
+  [/\b(tarjeta( de credito)?|credit card|card) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, null, null],
+  [/\b(anuncios|publicidad|ads|advertising) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "ads_free_tier", false],
+  [/\b(marca de agua|watermark) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "watermark_free", false],
+  [/\b(uso comercial|commercial use|comercial|commercial) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "commercial_use_free", false],
+  [/\b(entrenamiento|training) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "trains_on_data_free", false],
+  [/\b(creditos|credits) no\b(?!\s+(quiero|necesito|busco|me importa|tiene|hay|es|son)\b)/, "noCredits", true],
+  // "con o sin X" / "no me importa X" / "me da igual X" / "with or
+  // without X" is NEUTRAL: consume the phrase, apply no filter at all
+  // (the bare noun must not become a positive requirement).
+  [/\b(con o sin|with or without|no me importa( la| el| los| las)?|me da igual( la| el| los| las)?|da igual( la| el)?|i don['’]?t care( about)?( the)?|either way)\s+(tarjeta( de credito)?|credit card|card|anuncios|publicidad|ads|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits)?\b/, "neutral", true],
   // Negations before the positive phrases they contain ("sin uso
   // comercial" must not become commercial_use_free=true, "card not
   // required" must not become card_required=true).
@@ -293,11 +363,18 @@ const INTENT_FILTERS = [
   [/\b(con marca de agua|con watermark|with( a)? watermark|watermarked exports?)\b/, "watermark_free", true],
   [/\b(con anuncios|con publicidad|with ads|ads on( the)? free tier)\b/, "ads_free_tier", true],
   [/\b(entrena(n)? con (mis|tus|sus) datos|trains on (my|your) data|training on (my|your) data)\b/, "trains_on_data_free", true],
+  [/\b(con entrenamiento|que entren\w+|entren\w+ con (mis|tus|sus|los) datos|usa(n)? (mis|tus|sus) datos para entrenar|trains on data|training on data|with training)\b/, "trains_on_data_free", true],
   [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
   [/\b(card unknown|card requirement (unknown|not stated)|tarjeta desconocida|requisito de tarjeta (desconocido|no consta))\b/, "card_required", null],
   [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
   [/\b((credit )?card (required|needed)|requiere( una)? tarjeta|tarjeta (requerida|necesaria|de credito requerida))\b/, "card_required", true],
-  [/\b(never expires?|does not expire|do not expire|no expiry|sin vencimiento|nunca (vence|caduca|expira)|no (vence|caduca|expira)|permanent( free)? tier)\b/, "noExpire", true],
+  // Bare "credit card" / "tarjeta de credito" asks who requires one;
+  // it is never a search for credits (negated forms consumed above).
+  [/\b(credit card|tarjeta de credito)\b/, "card_required", true],
+  [/\b(never expires?|expires never|does not expire|do not expire|no expiry|sin vencimiento|sin caducidad|que no (caduque|venza|expire)|no (vence|caduca|expira|caduque|venza)|nunca (vence|caduca|expira)|permanente|permanent( free)?( tier)?|indefinidamente|indefinitely|para siempre|forever)\b/, "noExpire", true],
+  // Opposite expiry intent: a stated, finite expiry (never-expiring
+  // and unknown-expiry both excluded, unknown counted).
+  [/\b(con vencimiento|con caducidad|que (caduque|venza|expire)|with expiry|expires soon|expiring)\b/, "hasExpire", true],
 ];
 const INTENT_LABELS = {
   card_required: "card required / unknown",
@@ -319,18 +396,41 @@ const ALIAS_REWRITE = [
   [/\bconvertkit\b/g, "kit"],
   [/\bfreepik\b/g, "magnific"],
   [/\broo( code)?\b/g, "roomote"],
+  [/\bmake\.com\b/g, "make"],
+  [/\beleven labs\b/g, "elevenlabs"],
+  [/\bx\.ai\b/g, "grok"],
+  [/\bmid journey\b/g, "midjourney"],
+  [/\brunwayml\b/g, "runway"],
+  [/\bchat gpt\b/g, "chatgpt"],
+  [/\bopen ai\b/g, "openai"],
 ];
 function parseQuery(q) {
   let raw = norm(q || "").trim();
   for (const [re, to] of ALIAS_REWRITE) raw = raw.replace(re, to);
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null };
+  // "-free" compounds are negations, not a free-tier request:
+  // ads-free / credit-card-free must not invert into ads/card services
+  // (the word "free" inside them never sets freeOnly).
+  raw = raw.replace(/\b(ads|ad)[- ]free\b/g, "sin anuncios")
+           .replace(/\b(credit[- ]card|card)[- ]free\b/g, "sin tarjeta")
+           .replace(/\bwatermark[- ]free\b/g, "sin marca de agua");
+  // Connector propagation: "sin tarjeta ni anuncios", "no quiero
+  // anuncios ni tarjeta", "sin tarjeta o anuncios" negate BOTH nouns;
+  // "pero" is a plain connector ("sin tarjeta pero con anuncios").
+  const DECISION_NOUN = "(tarjeta(?: de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|creditos|credits)";
+  raw = raw.replace(new RegExp(
+    "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no)\\s+(?:una?\\s+)?" +
+    DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
+    (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
+  raw = raw.replace(/\bpero\b/g, " ");
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false };
   if (!raw) return parsed;
   // Negated free ("no free", "sin gratis", "paid only") is a hard
   // has_free_tier=false intent, never freeOnly: the word "free" inside
   // the negation must not invert the request.
-  const NO_FREE_RE = /\b(no (recurring )?free tier|without (a )?free tier|sin nivel gratuito|sin tier gratuito|no tiene (nivel )?gratuito|paid only|only paid|solo de pago|de pago solamente|no free|not free|sin gratis|no gratis|no es gratis)\b/;
-  parsed.noFreeOnly = NO_FREE_RE.test(raw);
+  const NO_FREE_RE = /\b(no (recurring )?free tier|without (a )?free tier|sin nivel gratuito|sin tier gratuito|no tiene (nivel )?gratuito|paid only|only paid|solo de pago|de pago solamente|es de pago|son de pago|pagado|pagada|planes? de pago|servicios? de pago|no free|not free|sin gratis|no gratis|no es gratis)\b/;
+  parsed.noFreeOnly = NO_FREE_RE.test(raw) || raw === "de pago";
   let rawFree = raw.replace(new RegExp(NO_FREE_RE.source, "g"), " ");
+  if (raw === "de pago") rawFree = " ";
   // Negated trial/closed are opposite intents, never positive matches:
   // "sin prueba gratuita" wants a recurring tier, "sin cerrado" wants
   // open services. Consume them before the positive detectors run.
@@ -355,13 +455,23 @@ function parseQuery(q) {
   }
   if (parsed.trialOnly && /\b(gratis|gratuito|gratuita|free)\b/.test(rawFree.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " ")))
     parsed.freeOnly = false;
-  if (!parsed.trialOnly && (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(rawFree))) parsed.freeOnly = true;
+  if (!parsed.trialOnly && (/\b(nivel gratuito|plan gratuito|gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(rawFree))) parsed.freeOnly = true;
+  // "nivel gratuito" is the free-tier intent itself, not a text group.
+  rawFree = rawFree.replace(/\b(nivel|plan|tier) gratuito\b/g, " gratuito ");
   let rest = ` ${rawFree} `;
   // Intent filters first: they consume phrases ("sin marca de agua",
   // "uso comercial") that PHRASES would otherwise turn into text groups.
   for (const [re, key, val] of INTENT_FILTERS) {
     if (re.test(rest)) {
-      if (key === "noExpire") parsed.noExpire = true;
+      if (key === "neutral") parsed.neutral = true; // con o sin / no me importa: no filter
+      else if (key === "noExpire") {
+        if (parsed.hasExpire) parsed.contradiction = "expiry";
+        parsed.noExpire = true;
+      }
+      else if (key === "hasExpire") {
+        if (parsed.noExpire) parsed.contradiction = "expiry";
+        parsed.hasExpire = true;
+      }
       else if (key === "noCredits") { parsed.noTrial = true; if (!parsed.noFreeOnly) parsed.freeOnly = true; }
       else if (key) {
         // Same field required both ways in one query ("sin anuncios con
@@ -412,8 +522,8 @@ function parseQuery(q) {
   }
   // A non-empty query with no searchable term and no intent ("crear", "x",
   // "!!!") matches nothing — never silently list the whole directory.
-  parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.noFreeOnly && !parsed.trialOnly && !parsed.noCard &&
-    !parsed.noExpire && !parsed.noTrial && !parsed.excludeClosed && !Object.keys(parsed.require).length;
+  parsed.noMatch = !parsed.neutral && !parsed.groups.length && !parsed.freeOnly && !parsed.noFreeOnly && !parsed.trialOnly && !parsed.noCard &&
+    !parsed.noExpire && !parsed.hasExpire && !parsed.noTrial && !parsed.excludeClosed && !Object.keys(parsed.require).length;
   return parsed;
 }
 
@@ -530,8 +640,7 @@ function scoreService(s, parsed, exactNameStems = null) {
   // Exact category/use-case slug match ("sms", "payments", "forms")
   // outranks a tagline mention in another category.
   for (const g of parsed.groups) {
-    if (g.phrase) continue; // phrase alts already carry their weight
-    if (g.alts.some((a) => a === s.category)) score += 90;
+    if (g.alts.some((a) => a === s.category)) score += 150;
     else if (g.alts.some((a) => (s.use_cases || []).includes(a))) score += 30;
   }
   let nameBonus = 0;
@@ -562,8 +671,10 @@ function scoreService(s, parsed, exactNameStems = null) {
   const sttAt = tag.search(/speech-to-text|transcri/);
   if (/transcri|speech to text|voz a texto/.test(parsed.raw) &&
       ttsAt >= 0 && (sttAt < 0 || ttsAt < sttAt)) score -= 90;
-  if (/(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)/.test(parsed.raw) &&
+  if (/(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)|image (generator|generation)|generador de imagenes/.test(parsed.raw) &&
       ["video", "ai-video"].includes(s.category)) score -= 70;
+  if (/(crear|hacer|generar|create|make|generate) (videos|video|clips)|video (generator|generation)|generador de videos/.test(parsed.raw) &&
+      ["image", "ai-image-editing"].includes(s.category)) score -= 70;
   // Writing text is not text-to-speech; summarizing a PDF is not a
   // meeting notetaker that merely summarizes calls.
   if (/\b(escribir|redactar|escritura|writing|write)\b/.test(parsed.raw) &&
@@ -589,7 +700,12 @@ const normalizeCountry = (c) => {
 
 /* ---------- filtering ---------- */
 const NEVER_RE = /^\s*(never|never expires|does not expire|do not expire|no expiry|permanent( free)?( tier)?)\s*[.;]?\s*$/i;
-const isNeverExpires = s => NEVER_RE.test(String(s.expires||"")) && !/reset|cap|bonus|credit|trial|lifetime/i.test(String(s.expires||""));
+const isNeverExpires = s => {
+  const e = String(s.expires || "").trim();
+  if (NEVER_RE.test(e)) return true;
+  // "never (after 7-day trial)", "Never (open source)": still never.
+  return /^never\b/i.test(e) && !/reset|bonus/i.test(e);
+};
 
 /* ---------- filtering + search (pure; UI state arrives as opts) ---------- */
 /* opts: {q, cat, card ("any"|"true"|"false"|"unknown"), nocard,
@@ -620,6 +736,9 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   }
   if (!ignoreNoExpire && (f.noexpire || parsed.noExpire) &&
       !isNeverExpires(s) && !(includeUnknown && !s.expires)) return false;
+  if (!ignoreNoExpire && parsed.hasExpire &&
+      !(s.expires && !isNeverExpires(s)) &&
+      !(includeUnknown && !s.expires)) return false;
   if (f.free === "yes" && s.has_free_tier === false) return false;
   if (f.free === "no" && s.has_free_tier !== false) return false;
   if (parsed.freeOnly && s.has_free_tier !== true) return false;
@@ -648,6 +767,17 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
    value (no-card / require) is unknown, per field. */
 function coreSearch(services, f = {}) {
   const parsed = parseQuery(f.q || "");
+  // Exact category slug ("ai-video", "llm-api") is a category filter,
+  // not a bag of words matching neighbouring categories.
+  const slugCat = /^[a-z0-9]+(-[a-z0-9]+)+$/.test(parsed.raw) &&
+    services.some((s) => s.category === parsed.raw) ? parsed.raw : null;
+  let slugContradiction = null;
+  if (slugCat) {
+    if (f.cat && f.cat !== "all" && f.cat !== slugCat) slugContradiction = "category";
+    else f = { ...f, cat: slugCat };
+    parsed.groups = [];
+    parsed.noMatch = false;
+  }
   const exactNameStems = new Set();
   for (const s of services)
     for (const tok of stemTokens(`${s.name || ""} ${String(s.id || "").replace(/-/g, " ")}`))
@@ -658,11 +788,15 @@ function coreSearch(services, f = {}) {
     scored.push({ s, score, matched, nameBonus, groupScores });
   }
   // Contradictory hard filters can never match; say so instead of a bare 0.
-  const contradiction = parsed.contradiction ||
+  const contradiction = parsed.contradiction || slugContradiction ||
     (((f.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
     : ((f.card === "unknown" && (f.nocard || parsed.noCard)) ||
        (f.card === "true" && parsed.noCard) ||
-       (f.card === "false" && parsed.require.card_required === true)) ? "card"
+       (f.card === "false" && parsed.require.card_required === true) ||
+       (parsed.require.card_required === null && (f.nocard || parsed.noCard)) ||
+       (parsed.require.card_required === null && f.card === "true") ||
+       (parsed.require.card_required === true && f.card === "unknown") ||
+       (parsed.require.card_required === false && f.card === "unknown")) ? "card"
     : ((f.free === "no" && parsed.freeOnly) ||
        (f.free === "yes" && parsed.noFreeOnly) ||
        (f.free === "yes" && parsed.trialOnly) ||
@@ -672,7 +806,13 @@ function coreSearch(services, f = {}) {
     : (f.notrain && parsed.require.trains_on_data_free === true) ? "train"
     : (f.noads && parsed.require.ads_free_tier === true) ? "ads"
     : (f.nowatermark && parsed.require.watermark_free === true) ? "watermark"
-    : ((f.noexpire || parsed.noExpire) && parsed.trialOnly) ? "expiry" : null);
+    : ((f.noexpire || parsed.noExpire) && parsed.trialOnly) ? "expiry"
+    : ((f.noexpire || parsed.noExpire) && parsed.hasExpire) ? "expiry" : null);
+  // Contradictory hard filters match NOTHING on every surface (web,
+  // API, MCP): never a list beside a contradiction message.
+  if (contradiction)
+    return { list: [], rescued: false, base: [], parsed,
+      hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction };
   if (parsed.noMatch) {
     // A stop-word query that is exactly a service name/id ("Make")
     // finds that service; other content-free queries still match 0.
@@ -689,7 +829,7 @@ function coreSearch(services, f = {}) {
   const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
   let rescued = false;
   let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
-  if (!pool.length && total > 1 && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count)
+  if (!pool.length && total > 1 && !f.noRescue && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count)
     pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
     rescued = pool.length > 0;
   }
@@ -702,7 +842,7 @@ function coreSearch(services, f = {}) {
   const hiddenUnknown = {};
   let hiddenUnknownTotal = 0;
   if (!f.includeUnknown && (requireEntries.length || nocardActive ||
-      parsed.noExpire || f.noexpire || decisionActive)) {
+      parsed.noExpire || parsed.hasExpire || f.noexpire || decisionActive)) {
     // Distinct services hidden ONLY because a decision value is unknown:
     // they fail now but would pass with include_unknown=1 (a confirmed
     // opposite value still fails that simulation, so it is never counted).
@@ -716,7 +856,7 @@ function coreSearch(services, f = {}) {
         ["trains_on_data_free", f.notrain], ["ads_free_tier", f.noads],
         ["watermark_free", f.nowatermark]])
       if (on && !fields.includes(k)) fields.push(k);
-    if (parsed.noExpire || f.noexpire) fields.push("expires");
+    if (parsed.noExpire || parsed.hasExpire || f.noexpire) fields.push("expires");
     for (const r of scored) {
       if (!inPool(r) || passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }) ||
           !passesFilters(r.s, parsed, f, { includeUnknown: true, ignoreCat: !!f.ignoreCat }))
@@ -732,7 +872,7 @@ function coreSearch(services, f = {}) {
   // Closed/winding-down listings sink below every open one (exact-name
   // search still finds them first); no-free open listings sit between.
   const wantsClosed = !parsed.excludeClosed &&
-    /\b(cerrad\w*|closed|winding|cierre)\b/.test(parsed.raw);
+    /\b(cerrad\w*|clausurad\w*|cerro|cerraron|closed|shut down|winding|cierre)\b/.test(parsed.raw);
   const bucket = (r) => (r.nameBonus >= 500 || wantsClosed ? 1
     : (r.s.service_status === "closed" || r.s.service_status === "winding_down") ? -1
     : r.s.has_free_tier === false ? 0 : 1);
@@ -754,7 +894,8 @@ function coreSearch(services, f = {}) {
 
 const FQSearch = { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC,
   INTENT_FILTERS, INTENT_LABELS, parseQuery, decisionKeywords, indexService,
-  scoreService, isNeverExpires, isTrialOffer, categoryLabel, accessLabel,
+  scoreService, isNeverExpires, isTrialOffer, categoryLabel, useCaseLabel,
+  CATEGORY_LABELS_ES, USE_LABELS_ES, accessLabel,
   compareName, NAME_COLLATOR, passesFilters, coreSearch,
   ISO_COUNTRIES, isIsoCountry, normalizeCountry };
 if (typeof module !== "undefined" && module.exports) module.exports = FQSearch;

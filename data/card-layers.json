@@ -2,11 +2,11 @@
  "generated": "2026-12-30",
  "total": 628,
  "counts": {
-  "verified": 422,
+  "verified": 420,
   "inferred": 108,
-  "unknown": 98
+  "unknown": 100
  },
- "unknown_pct": 15.6,
+ "unknown_pct": 15.9,
  "goal_unknown_pct_below": 15,
  "note": "Inferred is marked and never verified; verify queue = inferred+unknown.",
  "services": [
@@ -4826,11 +4826,11 @@
   },
   {
    "id": "cline",
-   "layer": "verified",
-   "card_required": false,
+   "layer": "unknown",
+   "card_required": null,
    "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "confidence": "unknown",
+   "basis": "official page checked and silent; inference explicitly not made",
    "source_url": "https://docs.cline.bot/getting-started/free-models",
    "verified_at": "2026-12-29"
   },
@@ -5316,11 +5316,11 @@
   },
   {
    "id": "tana",
-   "layer": "verified",
-   "card_required": false,
+   "layer": "unknown",
+   "card_required": null,
    "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "confidence": "unknown",
+   "basis": "official page checked and silent; inference explicitly not made",
    "source_url": "https://tana.inc/pricing",
    "verified_at": "2026-12-30"
   },

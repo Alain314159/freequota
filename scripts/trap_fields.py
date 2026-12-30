@@ -53,11 +53,17 @@ def expires_points(exp):
     # Finite/shutdown/trial wording is known-bad expiry, never points
     # via substring ("never renews" is not "never expires", "not
     # monthly" is not a monthly reset).
-    if any(k in t for k in ("finite", "does not replenish", "no renew",
+    if "indefinitely" in t or "permanent" in t:
+        return 20
+    if any(k in t for k in ("does not replenish", "no renew",
             "never renew", "does not renew", "one-time", "one time",
             "shutdown", "shut down", "winding down", "trial",
             "not monthly", "not per month", "first 12 months",
-            "first 6 months", "lifetime total")):
+            "first 6 months", "lifetime", "valid for", "valid ",
+            "until used", "does not reset", "never resets",
+            "no monthly reset", "finite total", "finite totals",
+            "closed", "ends ", "until 20")) or \
+            __import__("re").search(r"\bfinite\b|\bvalid \d|\b\d+ days\b|\bone year\b", t):
         return 0
     if t.startswith("never") or "does not expire" in t or "never expires" in t:
         return 20

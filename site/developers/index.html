@@ -35,7 +35,7 @@ guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
-<p><code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. Soft limit 120 requests/minute per client; responses cache 1 hour —
+<p>REST <code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. MCP tools differ: <code>limit</code> defaults to 20, must be 1–100, and an out-of-range limit/offset is rejected with JSON-RPC error -32602, never clamped. Soft limit 120 requests/minute per client; responses cache 1 hour —
 please cache too. <code>card=false|true|unknown</code> filters the three
 card states (<code>unknown</code> = official page silent, <code>card_required: null</code>,
 also exposed as <code>card_status</code>); MCP <code>buscar_servicios</code>

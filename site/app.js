@@ -37,7 +37,8 @@ const state = {
 const FQSearch = (typeof module !== "undefined" && module.exports)
   ? require("./search-core.js") : globalThis.FQSearch;
 const { parseQuery, scoreService, indexService, decisionKeywords,
-  isNeverExpires, isTrialOffer, categoryLabel, accessLabel, compareName,
+  isNeverExpires, isTrialOffer, categoryLabel: coreCategoryLabel,
+  useCaseLabel: coreUseCaseLabel, accessLabel, compareName,
   NAME_COLLATOR, stem, INTENT_LABELS, coreSearch } = FQSearch;
 
 const $ = (s) => document.querySelector(s);
@@ -46,6 +47,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
    empty state and basic chips in Spanish; service data stays as verified. */
 const ES = () => state.lang === "es";
 const t = (en, es) => (ES() ? es : en);
+const categoryLabel = (c) => coreCategoryLabel(c, state.lang);
+const useCaseLabel = (u) => coreUseCaseLabel(u, state.lang);
 
 /* Only http/https URLs from the dataset may become links. */
 function safeUrl(u) {
@@ -213,7 +216,7 @@ const statusLabel = (s) => s.service_status === "closed"
 const COMPARE_ROWS = [
   ["Service status", (s) => statusLabel(s) || "open (no closure recorded)"],
   ["Category", (s) => categoryLabel(s.category)],
-  ["Use cases", (s) => (s.use_cases || []).join(", ") || "—"],
+  ["Use cases", (s) => (s.use_cases || []).map(useCaseLabel).join(", ") || "—"],
   ["Free tier", freeTierText],
   ["Free models", (s) => s.free_models || "—"],
   ["Paid models", (s) => s.paid_models || "—"],
@@ -401,7 +404,7 @@ function summaryLineHtml(s){
     : (trial ? "free tier incl. trial/credit" : "free tier");
   const st = statusLabel(s);
   const full = `${s.name} · ${st ? st + " · " : ""}${categoryLabel(s.category)} · ${offer} · ${s.free_tier || ""} · ${card} · ${s.expires || "expiry unknown"} · verified ${s.verified_at || "—"}`;
-  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a>${st ? ` · <strong>${esc(st)}</strong>` : ""} · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires || "expiry unknown")} · verified ${esc(s.verified_at || "—")}</div>`;
+  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a>${cardActionsHtml(s)}${st ? ` · <strong>${esc(st)}</strong>` : ""} · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires || "expiry unknown")} · verified ${esc(s.verified_at || "—")}</div>`;
 }
 function tableRowHtml(s) {
   const benchSource = safeUrl(s.benchmark_source_url);
@@ -418,6 +421,7 @@ function tableRowHtml(s) {
         <td>${esc(s.paid_from || "unknown")}</td>
         <td>${esc(s.free_models || "—")}</td>
         <td>${esc(s.benchmark || "—")}${benchSource ? ` (<a href="${esc(benchSource)}" rel="noopener" target="_blank">source</a>)` : ""}</td>
+        <td>${cardActionsHtml(s)}</td>
       </tr>`;
 }
 
@@ -431,6 +435,8 @@ function contradictionText(kind) {
     "These filters contradict each other: the free-tier filter and your search ask for opposite things (free vs no free tier). Remove one of the two.",
     "Estos filtros se contradicen: el filtro de nivel gratuito y tu búsqueda piden cosas opuestas (gratis frente a sin nivel gratuito). Quita uno de los dos.");
   const generic = {
+    category: ["These filters contradict each other: the category chip and the category slug in your search differ. Remove one of the two.",
+            "Estos filtros se contradicen: la etiqueta de categoría y el slug de categoría de tu búsqueda difieren. Quita uno de los dos."],
     trial: ["These filters contradict each other: your search asks for trials and for no trial at once. Remove one of the two.",
             "Estos filtros se contradicen: tu búsqueda pide pruebas y sin prueba a la vez. Quita uno de los dos."],
     commercial: ["These filters contradict each other: “Commercial use OK” is on, but your search asks for non-commercial use. Remove one of the two.",
@@ -504,7 +510,7 @@ function syncUrl(push = false) {
     set("noexpire", state.noexpire ? "1" : "");
     set("free", state.free !== "all" ? state.free : "");
     set("access", state.access !== "all" ? state.access : "");
-    set("cat", state.cat !== "all" ? state.cat : "");
+    set("cat", state.cat !== "all" ? state.cat : ""); set("use", state.use !== "all" ? state.use : "");
     set("sort", state.sort !== "relevance" ? state.sort : ""); set("country", state.country);
     for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
     set("view", state.view && state.view!=="cards" ? state.view : "");
@@ -530,6 +536,7 @@ function readUrlState() {
   state.access = ["api", "app", "both"].includes(params.get("access")) ? params.get("access") : "all";
   state.view = ["table","summary"].includes(params.get("view")) ? params.get("view") : "cards"; state.table = state.view==="table";
   state.cat = params.get("cat") || "all";
+  state.use = params.get("use") || "all";
   state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
   // Shared ISO validation: ?country=ZZ is not a country, canonicalize away.
   state.country = FQSearch.normalizeCountry(params.get("country") || "");
@@ -570,14 +577,70 @@ function populateCountryFilter() {
   sel.dataset.populated = "1";
   sel.value = current;
 }
+function populateUseFilter() {
+  const sel = $("#usefilter");
+  if (!sel || !state.services.length) return;
+  const uses = [...new Set(state.services.flatMap((s) => s.use_cases || []))]
+    .sort((a, b) => useCaseLabel(a).localeCompare(useCaseLabel(b)));
+  const key = state.lang + ":" + uses.join(",");
+  if (sel.dataset.populated === key) { sel.value = state.use; return; }
+  sel.innerHTML = `<option value="all">${t("Use case: all", "Caso de uso: todos")}</option>` +
+    uses.map((u) => `<option value="${esc(u)}">${esc(useCaseLabel(u))}</option>`).join("");
+  sel.dataset.populated = key;
+  sel.value = uses.includes(state.use) ? state.use : "all";
+  if (sel.value === "all") state.use = "all";
+}
+/* Static controls follow ?lang=es too, not just the results text. */
+function translateControls() {
+  const q = $("#q");
+  if (q) { q.placeholder = t("Search services…", "Buscar servicios…");
+    q.setAttribute("aria-label", t("Search services", "Buscar servicios")); }
+  const help = $("#search-help");
+  if (help) help.textContent = t("Try: crear fotos, code, DeepSeek, no card…",
+    "Prueba: crear fotos, código, DeepSeek, sin tarjeta…");
+  const opt = (sel, map) => { const el = $(sel); if (!el) return;
+    el.setAttribute("aria-label", map._label || el.getAttribute("aria-label"));
+    el.querySelectorAll("option").forEach((o) => { if (map[o.value]) o.textContent = map[o.value]; }); };
+  opt("#cardfilter", { _label: t("Card requirement", "Requisito de tarjeta"),
+    any: t("any", "cualquiera"), false: t("no card required", "sin tarjeta"),
+    true: t("card required", "tarjeta requerida"), unknown: t("card unknown", "tarjeta no consta") });
+  const cardLabel = $("#cardfilter")?.closest("label");
+  if (cardLabel && cardLabel.firstChild) cardLabel.firstChild.textContent = t("Card ", "Tarjeta ");
+  opt("#freefilter", { _label: t("Free tier filter", "Filtro de nivel gratuito"),
+    all: t("Free tier: all", "Nivel gratuito: todos"),
+    yes: t("Has free tier", "Con nivel gratuito"), no: t("No free tier", "Sin nivel gratuito") });
+  opt("#accessfilter", { _label: t("Access filter", "Filtro de acceso"),
+    all: t("Access: all", "Acceso: todo"), api: "API (incl. API + app)",
+    app: t("App / web only", "Solo app / web"), both: "API + app" });
+  opt("#sortfilter", { _label: t("Sort services", "Ordenar servicios"),
+    relevance: t("Sort: relevance", "Orden: relevancia"),
+    free: t("Sort: free first, A–Z", "Orden: gratis primero, A–Z"),
+    name: t("Sort: name A–Z", "Orden: nombre A–Z"),
+    verified: t("Sort: recently verified", "Orden: verificación reciente") });
+  for (const [id, en, es] of [["noexpire", " Never expires", " Nunca vence"],
+      ["commercial", " Commercial use OK", " Uso comercial OK"],
+      ["notrain", " Doesn't train on data", " No entrena con datos"],
+      ["noads", " No ads", " Sin anuncios"],
+      ["nowatermark", " No watermark", " Sin marca de agua"]]) {
+    const el = $("#" + id)?.closest("label");
+    if (el && el.lastChild) el.lastChild.textContent = t(en, es);
+  }
+  const catmap = $("#catmap");
+  if (catmap) catmap.setAttribute("aria-label", t("Category map", "Mapa de categorías"));
+  const af = $("#active-filters");
+  if (af) af.setAttribute("aria-label", t("Active filters", "Filtros activos"));
+}
 /* Reflect state into the controls (load from URL + Back/Forward). */
 function reflectControls() {
+  translateControls();
+  populateUseFilter();
   const q = $("#q"); if (q && q.value !== state.q) q.value = state.q;
   const cardSel = $("#cardfilter"); if (cardSel) cardSel.value = state.card || "any";
   const noexpire = $("#noexpire"); if (noexpire) noexpire.checked = state.noexpire;
   const free = $("#freefilter"); if (free) free.value = state.free;
   const access = $("#accessfilter"); if (access) access.value = state.access;
   const sort = $("#sortfilter"); if (sort) sort.value = state.sort;
+  const useSel = $("#usefilter"); if (useSel) useSel.value = state.use;
   populateCountryFilter();
   const country = $("#countryfilter"); if (country) country.value = state.country;
   for (const k of ["commercial","notrain","noads","nowatermark"]) { const el = $("#"+k); if (el) el.checked = state[k]; }
@@ -793,7 +856,7 @@ function categoryCounts() {
     state.country, state.stackOnly, state.sharedStack, state.stack, state.includeUnknown]);
   if (catCountsCache.key === key) return catCountsCache.cats;
   const m = new Map();
-  for (const s of searchServices({ ignoreCat: true }).list)
+  for (const s of searchServices({ ignoreCat: true, noRescue: true }).list)
     m.set(s.category, (m.get(s.category) || 0) + 1);
   // Stable pill order: count desc, then label collation, then category id.
   const cats = [...m.entries()].sort((a, b) => b[1] - a[1] ||
@@ -858,6 +921,7 @@ function activeFilters() {
   const out = [];
   if (state.q.trim()) out.push(["q", `“${state.q.trim()}”`]);
   if (state.cat !== "all") out.push(["cat", categoryLabel(state.cat)]);
+  if (state.use !== "all") out.push(["use", t("Use case: ", "Caso de uso: ") + useCaseLabel(state.use)]);
   for (const k of Object.keys(FILTER_LABELS)) if (state[k])
     out.push([k, ES() ? FILTER_LABELS_ES[k] : FILTER_LABELS[k]]);
   if (state.card === "true") out.push(["card", t("Card required", "Tarjeta requerida")]);
@@ -978,6 +1042,12 @@ function render() {
   if (unknown) {
     const unknownCount = base.filter((s) => s.card_required !== true && s.card_required !== false).length;
     const msgs = [];
+    const partitionParts = Object.entries(hiddenUnknown)
+      .filter(([, n]) => n > 0)
+      .map(([k, n]) => `${k === "expires" ? t("expiry", "vencimiento") : (INTENT_LABELS[k] || k)}: ${n}`);
+    if (!state.includeUnknown && hiddenUnknownTotal > 0 && partitionParts.length > 1)
+      msgs.push(t(`Hidden only because a value is unknown: ${hiddenUnknownTotal} in total (counted once each, by first unknown field — ${partitionParts.join(", ")}).`,
+                  `Ocultos solo porque un valor es desconocido: ${hiddenUnknownTotal} en total (contados una vez, por el primer campo desconocido: ${partitionParts.join(", ")}).`));
     for (const k of Object.keys(parsed.require || {})) {
       const n = hiddenUnknown[k] || 0;
       msgs.push(t(`“${INTENT_LABELS[k] || k}” filter: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`,
@@ -1010,8 +1080,9 @@ function render() {
     }
     if (state.country) {
       const n = list.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
-      msgs.push(t(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services, so inclusion is not confirmed availability.`,
-                  `País ${state.country}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes, así que aparecer no confirma disponibilidad.`));
+      const termsN = list.filter((s) => s.region_scope === "terms-restricted" || s.region_scope === "supported-list").length;
+      msgs.push(t(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services and ${termsN} carry terms/supported-list restrictions without a recorded exclusion for ${state.country}, so inclusion is not confirmed availability.`,
+                  `País ${state.country}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes y ${termsN} tienen restricciones en términos o lista de países sin exclusión registrada para ${state.country}, así que aparecer no confirma disponibilidad.`));
     }
     if (contradiction) msgs.unshift(contradictionText(contradiction));
     // One distinct count + button for every unknown-hiding filter (no-card
@@ -1130,6 +1201,7 @@ function bindControls() {
   on("#accessfilter", "change", (e) => { state.access = e.target.value; sendEvent("filter_use", { key: "access:" + state.access }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#countryfilter", "change", (e) => { state.country = e.target.value; sendEvent("filter_use", { key: "country:" + (state.country || "any") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#sortfilter", "change", (e) => { state.sort = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#usefilter", "change", (e) => { state.use = e.target.value; sendEvent("filter_use", { key: "use:" + state.use }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   for (const k of ["commercial","notrain","noads","nowatermark"])
     on("#"+k, "change", (e) => { state[k] = e.target.checked; sendEvent("filter_use", { key: k+":"+(state[k]?"on":"off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   document.addEventListener("click", (e) => {
@@ -1140,6 +1212,7 @@ function bindControls() {
     const k = c.dataset.removeFilter;
     if (k === "q") { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
     else if (k === "cat") state.cat = "all";
+    else if (k === "use") state.use = "all";
     else if (k === "free") state.free = "all";
     else if (k === "access") state.access = "all";
     else if (k === "sort") state.sort = "relevance";
@@ -1173,7 +1246,7 @@ function bindControls() {
     state.shown += PAGE_SIZE;
     render();
     if (e.target.hidden) { // button gone: land on the last card, not <body>
-      const links = document.querySelectorAll("#grid .card h3 a, #compare tbody th a");
+      const links = document.querySelectorAll("#grid .card h3 a, #grid .summary-line > a, #compare tbody th a");
       if (links.length) links[links.length - 1].focus();
     }
   });
@@ -1577,5 +1650,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter };
+    lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter, categoryLabel, useCaseLabel };
 }

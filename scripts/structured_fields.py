@@ -47,6 +47,34 @@ def region_fields(s):
             for name,code in COUNTRIES.items():
                 if re.search(r"\b"+re.escape(name)+r"\b", seg, re.I) and code not in excluded:
                     excluded.append(code)
+    # Sentence-level: a country named inside a restriction sentence
+    # ("Cuba is not on the supported list", "must not be based in
+    # Cuba", "except Cuba", sanctioned-country lists naming Cuba) is
+    # excluded even without an explicit "excluded countries:" list.
+    # Positive-availability and deployment/data-region sentences are
+    # never exclusions.
+    _CUES = ("not on the", "not listed", "not supported", "not available",
+             "except ", "must not be based", "cannot register",
+             "cannot use", "can not use", "not permitted", "prohibited",
+             "sanction", "embargo", "restricted", "excluded",
+             "unavailable", "blocked", "not eligible")
+    _POSITIVE = ("generally available", "available to developers in",
+                 "data region", "deployment region", "hosted in",
+                 "servers in", "region is", "payments only",
+                 "payment methods", "payout")
+    for sentence in re.split(r"[.;]", r):
+        sl = sentence.lower()
+        if any(x in sl for x in _POSITIVE):
+            continue
+        _eff = re.search(r"effective[^.]*\b(20\d\d)\b", sl)
+        if _eff and int(_eff.group(1)) > 2026:
+            continue  # future terms are not a current exclusion
+        if not any(cue in sl for cue in _CUES):
+            continue
+        for name, code in COUNTRIES.items():
+            if re.search(r"\b" + re.escape(name) + r"\b", sentence, re.I) \
+                    and code not in excluded:
+                excluded.append(code)
     if "oblasts of ukraine" in low and "UA" in excluded: excluded.remove("UA")
     m=re.search(r"\b(\d{2,3})\s+countries", low)
     count=int(m.group(1)) if m else None

@@ -3,7 +3,7 @@
  "metrics": {
   "services": 628,
   "free": 431,
-  "card_unknown": 206,
+  "card_unknown": 208,
   "categories": 59,
   "accepted_changes": 149,
   "corrections": 25
@@ -15,16 +15,17 @@
  },
  "expirations_separate": {
   "never-expires": 284,
-  "not-stated": 71,
+  "not-stated": 70,
   "no-free-tier": 197,
   "recurring-reset": 42,
   "other-stated": 32,
-  "trial": 2
+  "trial": 2,
+  "dated-expiry": 1
  },
  "knowledge_state": {
   "well-known": 24,
-  "partially-known": 398,
-  "card-unknown": 206
+  "partially-known": 396,
+  "card-unknown": 208
  },
  "cohorts_verified_month": {
   "2026-12": 628
@@ -3355,7 +3356,7 @@
   },
   {
    "entity_id": "cline",
-   "offer_hash": "c2a12ba7c409d821",
+   "offer_hash": "7f7d7abc7305664e",
    "verified_at": "2026-12-29",
    "accepted_changes": 1
   },
@@ -3643,7 +3644,7 @@
   },
   {
    "entity_id": "tana",
-   "offer_hash": "8d6e854a5290ab12",
+   "offer_hash": "2a1f92dc09b29857",
    "verified_at": "2026-12-30",
    "accepted_changes": 1
   },
@@ -4332,175 +4333,200 @@
    "service": "Deepgram",
    "service_id": "deepgram",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
-   "source_url": "https://deepgram.com/pricing"
+   "source_url": "https://deepgram.com/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Runware",
    "service_id": "runware",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
-   "source_url": "https://runware.ai/pricing"
+   "source_url": "https://runware.ai/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Gladia",
    "service_id": "gladia",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
-   "source_url": "https://www.gladia.io/pricing"
+   "source_url": "https://www.gladia.io/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Rev AI",
    "service_id": "rev-ai",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
-   "source_url": "https://www.rev.ai/pricing"
+   "source_url": "https://www.rev.ai/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Speechmatics",
    "service_id": "speechmatics",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
-   "source_url": "https://www.speechmatics.com/pricing"
+   "source_url": "https://www.speechmatics.com/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "DeepL API Developer",
    "service_id": "deepl-api-developer",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
-   "source_url": "https://developers.deepl.com/docs/resources/usage-limits"
+   "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Perplexity API / Sonar",
    "service_id": "perplexity-api",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
-   "source_url": "https://docs.perplexity.ai/docs/getting-started/projects"
+   "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Captions",
    "service_id": "captions",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features",
-   "source_url": "https://captions.ai/pricing"
+   "source_url": "https://captions.ai/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "LTX Studio",
    "service_id": "ltx-studio",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
-   "source_url": "https://ltx.io/studio/pricing"
+   "source_url": "https://ltx.io/studio/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Steel.dev",
    "service_id": "steel-dev",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes",
-   "source_url": "https://steel.dev/docs/platform/pricing"
+   "source_url": "https://steel.dev/docs/platform/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "AgentGPT",
    "service_id": "agentgpt",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search",
-   "source_url": "https://agentgpt.reworkd.ai/plan"
+   "source_url": "https://agentgpt.reworkd.ai/plan",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Beatoven.ai",
    "service_id": "beatoven",
    "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence",
-   "source_url": "https://www.beatoven.ai/"
+   "source_url": "https://www.beatoven.ai/",
+   "type": "correction"
   },
   {
    "date": "2026-12-30",
    "service": "Kilo Code",
    "service_id": "kilo-code",
    "summary": "Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card.",
-   "source_url": "https://kilo.ai/pricing"
+   "source_url": "https://kilo.ai/pricing",
+   "type": "correction"
   },
   {
    "date": "2026-12-29",
    "service_id": "fathom",
    "service": "Fathom",
    "summary": "Paid-from corrected: Team is $15/user/mo billed annually (2-user minimum), below Premium at $16.",
-   "source_url": "https://www.fathom.ai/pricing"
+   "source_url": "https://www.fathom.ai/pricing",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-29",
    "service_id": "ltx-studio",
    "service": "LTX Studio",
    "summary": "Paid-from corrected: Lite is $12/mo billed yearly ($144/year); $15/mo is monthly billing.",
-   "source_url": "https://ltx.io/studio/pricing"
+   "source_url": "https://ltx.io/studio/pricing",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-29",
    "service_id": "rask-ai",
    "service": "Rask AI",
    "summary": "Paid-from corrected: entry plan is $28/mo billed yearly ($329/year); $39/mo is monthly billing.",
-   "source_url": "https://www.rask.ai/pricing"
+   "source_url": "https://www.rask.ai/pricing",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-29",
    "service_id": "topaz-photo",
    "service": "Topaz Photo",
    "summary": "Paid-from corrected: Topaz Image Web listed at $12 with annual commitment and Topaz Photo at $39/month; former $19/$199 figures no longer listed.",
-   "source_url": "https://topazlabs.com/pricing"
+   "source_url": "https://topazlabs.com/pricing",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-29",
    "service_id": "pictory",
    "service": "Pictory",
    "summary": "Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects.",
-   "source_url": "https://pictory.ai/pricing/"
+   "source_url": "https://pictory.ai/pricing/",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-29",
    "service_id": "read-ai",
    "service": "Read AI",
    "summary": "Card requirement corrected to not required: official pricing page says Free is always free, no credit card required.",
-   "source_url": "https://www.read.ai/plans-pricing"
+   "source_url": "https://www.read.ai/plans-pricing",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-29",
    "service_id": "akash-network",
    "service": "Akash Network",
    "summary": "Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial.",
-   "source_url": "https://akash.network/docs/getting-started/"
+   "source_url": "https://akash.network/docs/getting-started/",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-27",
    "service_id": "zenrows",
    "service": "ZenRows",
    "summary": "Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture.",
-   "source_url": "https://www.zenrows.com/pricing"
+   "source_url": "https://www.zenrows.com/pricing",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-24",
    "service_id": "clerk",
    "service": "Clerk",
    "summary": "Hobby (Free) limits are unchanged except for monthly retained organizations: 100, now specified as up to 20 members per organization. The rest stays the same: 50,000 monthly retained users per app, unlimited applications, up to 3 dashboard seats, up to 3 social connections, custom domain, fixed 7-day session lifetime and 1-day log retention.",
-   "source_url": "https://clerk.com/pricing"
+   "source_url": "https://clerk.com/pricing",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-19",
    "service": "Poe",
    "service_id": "poe-app",
    "summary": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
-   "source_url": "https://poe.com/subscription_plans"
+   "source_url": "https://poe.com/subscription_plans",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-19",
    "service": "AI/ML API (AIMLAPI)",
    "service_id": "aiml-api",
    "summary": "Set expires to 12-month inactivity expiry and correct notes.",
-   "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
+   "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire",
+   "type": "provider_change"
   },
   {
    "date": "2026-12-18",
    "service": "Redfin",
    "service_id": "redfin",
    "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
-   "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
+   "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling",
+   "type": "provider_change"
   }
  ],
  "public_private_plane": {
@@ -4520,12 +4546,12 @@
  },
  "signed_manifest": {
   "files": {
-   "data/services.json": "96018491c1fc014506ea6c08d3fe3d6f833cddb0594c0ea28bfc02b0c690a3b4",
-   "data/changes.json": "a8432784c4fc10e37e2b3932ff572d02f7ed024b9db17752d2fedc5534992bd9"
+   "data/services.json": "1606498f1c65db54b1964f816e072d6dd452046241e4d175d21ed418a570c25d",
+   "data/changes.json": "b41aa4329f3e80c3979c9f4412b14fe32d755127c6a1cfdad195a1adee52032c"
   },
   "algorithm": "sha256",
   "signer": "zorvanx",
-  "manifest_hash": "0940ba75d39f64f5561f843bb21ec7182d897f3b071577d777be8bed61396e11"
+  "manifest_hash": "af50441a2fc6a83361eeee4ca9119d5bb66acdd84e806469825bb6006e792200"
  },
  "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
 }

@@ -484,3 +484,66 @@ check("cycle17 country selector 249, status, ignoreCat, negation, claude/cloud",
     "weekly ES index in Spanish");
 });
 console.log("cycle17 checks passed");
+
+check("cycle20 postposed/compound/neutral/connector negations", () => {
+  assert.ok(search("tarjeta no").list.length && search("tarjeta no").list.every(s=>s.card_required===false));
+  assert.ok(search("anuncios no").list.every(s=>s.ads_free_tier===false));
+  assert.ok(search("ads-free").list.every(s=>s.ads_free_tier===false));
+  assert.ok(search("credit-card-free").list.every(s=>s.card_required===false));
+  assert.strictEqual(search("con o sin tarjeta").list.length, data.length);
+  assert.strictEqual(search("no me importa la tarjeta").list.length, data.length);
+  const ni = search("sin tarjeta ni anuncios");
+  assert.ok(ni.list.length && ni.list.every(s=>s.card_required===false && s.ads_free_tier===false));
+  const ni2 = search("no quiero anuncios ni tarjeta");
+  assert.ok(ni2.list.every(s=>s.card_required===false && s.ads_free_tier===false));
+  const pero = search("sin tarjeta pero con anuncios");
+  assert.ok(pero.list.every(s=>s.card_required===false && s.ads_free_tier===true));
+  assert.ok(search("uso comercial no").list.every(s=>s.commercial_use_free===false));
+  assert.ok(search("marca de agua no").list.every(s=>s.watermark_free===false));
+});
+check("cycle20 contradiction lists are empty, card-unknown contradiction", () => {
+  for (const q of ["sin anuncios con anuncios", "tarjeta desconocida sin tarjeta",
+                   "sin tarjeta con tarjeta"]) {
+    const r = search(q);
+    assert.ok(r.contradiction, q);
+    assert.strictEqual(r.list.length, 0, q);
+  }
+});
+check("cycle20 ES intents, names, ranking, slug", () => {
+  assert.ok(search("nivel gratuito").list.every(s=>s.has_free_tier===true));
+  assert.ok(search("pagado").list.every(s=>s.has_free_tier===false));
+  assert.ok(search("de pago").list.every(s=>s.has_free_tier===false));
+  assert.ok(search("que no caduque").list.length > 0);
+  assert.ok(search("con vencimiento").list.every(s=>s.expires && !/^never/i.test(s.expires)));
+  assert.ok(search("permanente").list.length > 0);
+  assert.ok(search("expires never").list.length > 0);
+  assert.strictEqual(search("make.com").list[0].id, "make");
+  assert.strictEqual(search("eleven labs").list[0].id, "elevenlabs");
+  assert.ok(["grok-app","xai-grok-api"].includes(search("x.ai").list[0].id));
+  assert.strictEqual(search("mid journey").list[0].id, "midjourney");
+  assert.strictEqual(search("runwayml").list[0].id, "runway");
+  assert.strictEqual(search("chat gpt").list[0].id, "chatgpt-app");
+  assert.strictEqual(search("chatbot").list[0].category, "ai-support");
+  assert.strictEqual(search("soporte").list[0].category, "ai-support");
+  assert.ok(!search("image generator").list.slice(0,5).some(s=>["video","ai-video"].includes(s.category)));
+  assert.strictEqual(search("base de datos").list[0].category, "database");
+  assert.ok(search("ai-video").list.every(s=>s.category==="ai-video"));
+  assert.strictEqual(search("pruebas").list[0].category, "testing");
+  assert.strictEqual(search("incrustaciones").list[0].category, "embeddings");
+  assert.strictEqual(search("disponibilidad").list[0].category, "uptime");
+  assert.strictEqual(search("raspado web").list[0].category, "scraping");
+  assert.ok(search("credit card").list.every(s=>s.card_required===true));
+  assert.ok(search("con entrenamiento").list.every(s=>s.trains_on_data_free===true));
+  assert.strictEqual(app.categoryLabel("database"), "database");
+});
+check("cycle20 use filter + table/summary actions + ES controls wiring", () => {
+  const idx = fs.readFileSync(path.join(root,"site","index.html"),"utf8");
+  assert.ok(idx.includes('id="usefilter"'));
+  const src = fs.readFileSync(path.join(root,"site","app.js"),"utf8");
+  assert.ok(src.includes('set("use"') && src.includes("populateUseFilter"));
+  assert.ok(src.includes("translateControls") && src.includes("noRescue: true"));
+  const s = data[0];
+  assert.ok(app.tableRowHtml(s).includes("data-compare"));
+  assert.ok(app.summaryLineHtml(s).includes("data-compare"));
+});
+console.log("cycle20 checks passed");

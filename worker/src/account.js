@@ -1,11 +1,11 @@
 // Light passwordless account: magic-link sign-in (outbox -> Himalaya),
 // favorites sync, opt-in public stack + README card. No password is ever
-// stored; magic tokens are single-use/15min, sessions hashed/30d.
+// stored; magic tokens are single-use/2h (outbox dispatch can take ~30min), sessions hashed/30d.
 // Self-contained: parent wires handleAccount() into index.js routes and
 // adds /api/account/outbox to follow_dispatch.py (see data/RETENTION.md).
 import { SERVICES } from "./dataset.js";
 import { timingSafeEqualStr, validateEmail } from "./lib.js";
-export const MAGIC_TTL_MS=15*60e3, SESSION_TTL_MS=30*86400e3, MAX_FAVORITES=200;
+export const MAGIC_TTL_MS=2*60*60e3, SESSION_TTL_MS=30*86400e3, MAX_FAVORITES=200;
 const IDS=new Set(SERVICES.map(s=>s.id)), BY_ID=new Map(SERVICES.map(s=>[s.id,s]));
 const SLUG_RE=/^[a-z0-9][a-z0-9-]{2,39}$/;
 const SITE="https://freequota.pages.dev";
@@ -46,7 +46,8 @@ export function stackCardSvg(stack){
   return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" role="img" aria-label="${esc(stack.title)} on FreeQuota"><rect width="640" height="120" rx="12" fill="#171221"/><text x="24" y="38" font-family="system-ui" font-size="20" fill="#fff">${esc(stack.title)}</text><text x="24" y="66" font-family="system-ui" font-size="14" fill="#cbb8ff">${esc(names)}</text><text x="24" y="94" font-family="system-ui" font-size="13" fill="#9a8fb5">${freeCount} of ${stack.services.length} with a verified free tier · FreeQuota · updated ${esc(stack.updated_at.slice(0,10))}</text></svg>`;
 }
 export function readmeSnippet(stack,origin){
-  return `[![${stack.title} — my stack on FreeQuota](${origin}/api/account/stack/${stack.slug}/card.svg)](${SITE}/account/?stack=${stack.slug})`;
+  const title=String(stack.title||"").replace(/[\[\]()\\]/g,"\\$&").replace(/\s+/g," ");
+  return `[![${title} — my stack on FreeQuota](${origin}/api/account/stack/${stack.slug}/card.svg)](${SITE}/account/?stack=${stack.slug})`;
 }
 const ready=new WeakSet();
 export async function ensureAccount(env){
@@ -95,9 +96,9 @@ async function requestLink(req,env,now){
     await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at,pending_favorites,pending_locale) VALUES(?,'magic',?,?,?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now,JSON.stringify(v.favorites),v.locale).run();
     const link=`${SITE}/account/?token=${token}`;
     const es=v.locale==="es";
-    await env.DB.prepare("INSERT INTO account_outbox(account_id,kind,payload,created_at) VALUES(?,'magic',?,?)").bind(a.id,JSON.stringify({to:v.email,subject:es?"Tu enlace de acceso a FreeQuota (15 minutos)":"Your FreeQuota sign-in link (15 minutes)",body:[es?"Abre este enlace para entrar sin contraseña y sincronizar tus favoritos:":"Open this link to sign in without a password and sync your favorites:","",link,"",es?"Caduca en 15 minutos y sirve una sola vez. Si no fuiste tú, ignora este correo.":"It expires in 15 minutes and works once. If this was not you, ignore this email.","","— zorvanx, FreeQuota"].join("\n"),magic_url:link}),now).run();
+    await env.DB.prepare("INSERT INTO account_outbox(account_id,kind,payload,created_at) VALUES(?,'magic',?,?)").bind(a.id,JSON.stringify({to:v.email,subject:es?"Tu enlace de acceso a FreeQuota (2 horas)":"Your FreeQuota sign-in link (2 hours)",body:[es?"Abre este enlace para entrar sin contraseña y sincronizar tus favoritos:":"Open this link to sign in without a password and sync your favorites:","",link,"",es?"Caduca en 2 horas y sirve una sola vez. Si no fuiste tú, ignora este correo.":"It expires in 2 hours and works once. If this was not you, ignore this email.","","— zorvanx, FreeQuota"].join("\n"),magic_url:link}),now).run();
   }
-  return json({ok:true,status:"magic_link_queued",note:"If that address can sign in, a one-time link (15 minutes) was queued. No password needed."});
+  return json({ok:true,status:"magic_link_queued",note:"If that address can sign in, a one-time link (2 hours) was queued. No password needed."});
 }
 async function exchange(req,env,now){
   const b=await req.json().catch(()=>null);const token=String(b?.token||"");
@@ -111,16 +112,20 @@ async function exchange(req,env,now){
   if(!claim.meta.changes)return json({error:"link expired or already used; request a new one"},401);
   // Inbox proven: now (and only now) merge the pending favorites/locale
   // that rode along with the magic-link request.
+  let mergedTruncated=0;
   if(t.pending_favorites||t.pending_locale){
     const cur=await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(t.account_id).first();
     let pending=[];try{pending=JSON.parse(t.pending_favorites||"[]")}catch{pending=[]}
-    const merged=[...new Set([...favs(cur),...pending.filter(id=>IDS.has(id))])].slice(0,MAX_FAVORITES);
+    const allMerged=[...new Set([...favs(cur),...pending.filter(id=>IDS.has(id))])];
+    const merged=allMerged.slice(0,MAX_FAVORITES);
+    if(allMerged.length>MAX_FAVORITES)mergedTruncated=allMerged.length-MAX_FAVORITES;
     await env.DB.prepare("UPDATE accounts SET favorites=?,locale=?,updated_at=? WHERE id=?").bind(JSON.stringify(merged),["en","es"].includes(t.pending_locale)?t.pending_locale:cur.locale,now,t.account_id).run();
   }
   const session=tok();
   await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at) VALUES(?,'session',?,?,?)").bind(t.account_id,await sha(session),now+SESSION_TTL_MS,now).run();
   const a=await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(t.account_id).first();
-  return json({ok:true,session_token:session,expires_at:new Date(now+SESSION_TTL_MS).toISOString(),email:a.email,favorites:favs(a),stack:a.stack_slug?publicStack(a,new URL(req.url).origin):null});
+  return json({ok:true,session_token:session,expires_at:new Date(now+SESSION_TTL_MS).toISOString(),email:a.email,favorites:favs(a),stack:a.stack_slug?publicStack(a,new URL(req.url).origin):null,
+    ...(mergedTruncated?{favorites_truncated:mergedTruncated,note:`Favorites capped at ${MAX_FAVORITES}; ${mergedTruncated} were not kept.`}:{})});
 }
 export async function handleAccount(req,env,{now=Date.now()}={}){
   const url=new URL(req.url),p=url.pathname;
@@ -139,12 +144,14 @@ export async function handleAccount(req,env,{now=Date.now()}={}){
     return json({ok:true,marked});
   }
   const stackMatch=/^\/api\/account\/stack\/([a-z0-9-]+)(\/card\.svg)?$/.exec(p);
-  if(stackMatch&&(req.method==="GET"||(req.method==="HEAD"&&stackMatch[2]))){
+  if(stackMatch&&["GET","HEAD"].includes(req.method)){
     await ensureAccount(env);
     const a=await env.DB.prepare("SELECT * FROM accounts WHERE stack_slug=? AND stack_public=1").bind(stackMatch[1]).first();
     if(!a)return json({error:"public stack not found"},404);
     const stack=publicStack(a,url.origin);
-    return stackMatch[2]?new Response(req.method==="HEAD"?null:stackCardSvg(stack),{headers:{"Content-Type":"image/svg+xml","Cache-Control":"public, max-age=3600",...CORS}}):json({ok:true,stack});
+    if(stackMatch[2])return new Response(req.method==="HEAD"?null:stackCardSvg(stack),{headers:{"Content-Type":"image/svg+xml","Cache-Control":"public, max-age=3600",...CORS}});
+    const body=JSON.stringify({ok:true,stack});
+    return new Response(req.method==="HEAD"?null:body,{headers:{"Content-Type":"application/json","Content-Length":String(new TextEncoder().encode(body).length),...CORS}});
   }
   const a=await sessionAccount(req,env,now);
   if(!a)return json({error:"sign-in required (magic link)"},401);
@@ -152,9 +159,12 @@ export async function handleAccount(req,env,{now=Date.now()}={}){
   if(p==="/api/account/favorites"&&req.method==="GET")return json({ok:true,favorites:favs(a)});
   if(p==="/api/account/favorites"&&req.method==="PUT"){
     const b=await req.json().catch(()=>null);const v=validateFavorites(b?.favorites);if(v.error)return json({error:v.error},400);
-    const next=b.merge?[...new Set([...favs(a),...v.favorites])].slice(0,MAX_FAVORITES):v.favorites;
+    const all=b.merge?[...new Set([...favs(a),...v.favorites])]:v.favorites;
+    const next=all.slice(0,MAX_FAVORITES);
     await env.DB.prepare("UPDATE accounts SET favorites=?,updated_at=? WHERE id=?").bind(JSON.stringify(next),now,a.id).run();
-    return json({ok:true,favorites:next});
+    return json({ok:true,favorites:next,
+      ...(all.length>MAX_FAVORITES?{favorites_truncated:all.length-MAX_FAVORITES,
+        note:`Favorites capped at ${MAX_FAVORITES}; ${all.length-MAX_FAVORITES} were not kept.`}:{})});
   }
   if(p==="/api/account/public-stack"&&req.method==="PUT"){
     const v=validatePublicStack(await req.json().catch(()=>null));if(v.error)return json({error:v.error},400);

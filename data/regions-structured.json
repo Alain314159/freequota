@@ -1,6 +1,6 @@
 {
   "google-gemini-api": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "China",
@@ -34,7 +34,7 @@
     "note": "No supported-country list published; terms state certain model providers do not authorize users located in certain countries or regions to access their models (Restricted Models), such models may not be accessed through OpenRouter, and using VPNs/proxies or circumventing safeguards to reach them is prohibited; countries are not named."
   },
   "mistral-la-plateforme": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Iran",
@@ -458,7 +458,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "mailchimp": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Russia",
@@ -596,7 +596,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "paddle": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Russia",
@@ -735,7 +735,7 @@
     "note": "Make's master services agreement bars exporting or transferring services to prohibited countries, persons or entities, or permitting access or use in or from a U.S.-embargoed country or region, and allows blocking access by anyone subject to applicable sanctions or embargoes; no country list is published there."
   },
   "zapier": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Russia",
@@ -748,7 +748,7 @@
     "note": "Zapier states that, due to U.S. sanctions, it no longer provides services in sanctioned countries from 12 September 2024, listing Russia, Belarus, Iran, North Korea, Syria, Cuba and the Crimea region."
   },
   "openai-api": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "China",
@@ -765,7 +765,7 @@
     "note": "Available only in the countries and territories on OpenAI's official supported list (shared with ChatGPT); if a country is not listed, the API is not available there and access may result in the account being blocked or suspended. Cuba, mainland China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria and Venezuela are not on the list; Ukraine is listed with certain exceptions."
   },
   "anthropic-api": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [],
     "source_url": "https://www.anthropic.com/legal/archive/ec08a1e7-a194-462d-9159-4ee41c553a28",
     "note": "Available only in the 185 countries/regions on Anthropic's Supported Regions list, which also covers the API/developer platform and Claude via cloud platforms/resellers; any unlisted country/region is unsupported, including for people physically there and entities incorporated, headquartered or majority-owned/controlled there. Cuba, China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria, Venezuela, Afghanistan, Yemen and Myanmar are not listed; Ukraine is listed except Crimea, Donetsk, Kherson, Luhansk and Zaporizhzhia."
@@ -1001,7 +1001,7 @@
     "note": "Cognition's acceptable use policy prohibits use where restricted by applicable export control laws, economic sanctions or other trade compliance regulations; no country list is published there."
   },
   "github-copilot-free": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [],
     "source_url": "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls",
     "note": "GitHub says Copilot may not be sold, exported or re-exported without authorisation to embargoed/Country Group E:1 destinations, listing Cuba, Iran, North Korea, Russia, Belarus, Crimea/Sevastopol and the separatist Donetsk/Luhansk regions; this differs from GitHub cloud services generally, which GitHub says are generally available to developers in Cuba."
@@ -1019,7 +1019,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "jetbrains-ai-assistant": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [],
     "source_url": "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/1.0/1.0.pdf",
     "note": "JetBrains AI may be used only in locations on its official territory list (which includes the US, UK, EU states, India, Japan, Canada, Australia, Brazil and Mexico); Cuba is not listed."
@@ -1169,7 +1169,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "exa": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Russia",
@@ -1250,7 +1250,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "chatgpt-app": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "China",
@@ -1267,13 +1267,13 @@
     "note": "Available only in the countries and territories on OpenAI's official supported list (shared with the OpenAI API); access from outside the list may result in the account being blocked or suspended. Cuba, mainland China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria and Venezuela are not on the list; Ukraine is listed with certain exceptions."
   },
   "claude-app": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [],
     "source_url": "https://www.anthropic.com/legal/archive/ec08a1e7-a194-462d-9159-4ee41c553a28",
     "note": "Available only in the 185 countries/regions on Anthropic's Supported Regions list (territories/dependencies of a listed country are also supported); any unlisted country/region is unsupported, including for people physically there and entities incorporated, headquartered or majority-owned/controlled there. Cuba, China, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria, Venezuela, Afghanistan, Yemen and Myanmar are not listed; Ukraine is listed except Crimea, Donetsk, Kherson, Luhansk and Zaporizhzhia."
   },
   "gemini-app": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Russia",
@@ -1286,7 +1286,7 @@
     "note": "Gemini web app is available in over 230 countries and territories (mobile app availability may differ). The official list includes Hong Kong, Macau and Venezuela, and lists mainland China as Workspace only; Cuba, Russia, Belarus, Iran, North Korea and Syria are not on the list."
   },
   "microsoft-copilot-app": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "China",
       "Hong Kong"
@@ -1361,7 +1361,7 @@
     "note": "Terms state the platform version may differ by jurisdiction and the services, in full or in part, may not be available in all jurisdictions, devices or languages; no country list is published there."
   },
   "descript-app": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "China",
@@ -1895,7 +1895,7 @@
     "note": "Shopify Payments is available only if the business is located in a supported country; businesses elsewhere must use a third-party payment provider. This limit applies to Shopify Payments, not to Sidekick itself."
   },
   "wix-ai": {
-    "status": "supported-list",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Iran",
@@ -2092,7 +2092,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "intercom-fin": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "China",
       "Hong Kong",
@@ -2148,7 +2148,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "voiceflow": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "Canada"
     ],
@@ -2204,7 +2204,7 @@
     "note": "No regional availability note published in the verified record."
   },
   "khanmigo": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [],
     "source_url": "https://support.khanacademy.org/hc/en-us/articles/28467553186317-What-locales-are-Khanmigo-s-Free-Teacher-Tools-available-in",
     "note": "Free Teacher Tools are available to educators in nearly every country or region except Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions of Ukraine; paid Khanmigo subscriptions and the free Writing Coach are only available in the United States."
@@ -2360,7 +2360,7 @@
     "note": "US-based application requires a US-registered corporation, LLC or LP, most operations and corporate spending in the US, a physical US address and an EIN; individuals, sole proprietors and unregistered businesses are not accepted."
   },
   "quickbooks-online": {
-    "status": "terms-restricted",
+    "status": "excluded-list",
     "excluded": [
       "Cuba",
       "Russia",

@@ -8,11 +8,12 @@ export const LS_STACK = "freequota.stack.v1", LS_SESSION = "freequota.session.v1
 
 const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|credit[^.]*\b(\d+|three|two|one) (day|week|month)s?\b|expires? (on|after)|winding down|ended \d{4}|no free tier for (the )?api|free app (plan|only)|app[- ]only/i;
 // Finite quotas never replenish: out of Stack-0/ceiling, labelled in quiz.
-const FINITE_RE = /does not reset|no reset|no renewals?|never renew|does not renew|do not renew|does not replenish|finite|total [^.]*limit|credits? total|lifetime (total|cap|credit|allowance|quota)|until [^.]*used|in total \(not per month\)|not per month|credits? with no renewals|one-time (signup )?(allocation|grant) only|0 recurring/i;
+const FINITE_RE = /does not reset|no reset|no renewals?|never renew|does not renew|do not renew|does not replenish|\bfinite\b|total [^.]*limit|credits? total|lifetime (total|cap|credit|allowance|quota)|until [^.]*used|in total \(not per month\)|not per month|credits? with no renewals|one-time (signup )?(allocation|grant) only|0 recurring/i;
 export function isFiniteFree(s) {
   return FINITE_RE.test(String(s.expires || "")) ||
     FINITE_RE.test(String(s.free_tier || ""));
 }
+const RECURRING_CUE_RE = /per month|\/month|\/mo\b|monthly|per day|\/day|daily|per week|weekly|unlimited|free forever|forever free|\$0\s*\/\s*(mo|month)|free plan|free tier|reset|indefinitely/i;
 export function isSustainableFree(s) {
   // A $0/month stack needs a recurring free tier. A recurring tier plus
   // a one-time signup bonus stays in (the bonus is extra, the tier
@@ -24,9 +25,20 @@ export function isSustainableFree(s) {
   if (/\d{4}-\d{2}-\d{2}/.test(exp) && !/never/i.test(exp)) return false;
   // Dated/shutdown/trial expiries are not sustainable even when the
   // quota itself resets monthly (Polly first 12 months, Deno shutdown).
-  if (/shutdown|shut down|winding down|first \d+ months|valid for|trial/i.test(exp))
+  if (/shutdown|shut down|winding down|first \d+ months/i.test(exp))
     return false;
-  if (isFiniteFree(s)) return false;
+  // Trial/finite wording about a BONUS beside a recurring tier
+  // ("never (after 7-day trial)", "$5 one-time credit; $5/month plan
+  // does not expire", "60 credits/month, projects expire after 3
+  // days") does not kill the standing tier.
+  const ft0 = String(s.free_tier || "");
+  const recurring = RECURRING_CUE_RE.test(ft0) ||
+    /does not expire|never/i.test(exp);
+  if (/valid for|trial/i.test(exp) && !recurring) return false;
+  if (isFiniteFree(s) && !recurring) return false;
+  if (/finite totals|not per month|lifetime of the account|credits total|300 ai credits total/i.test(exp + " " + ft0) &&
+      !/per month|\/month|monthly|per day|daily|unlimited/i.test(
+        ft0.replace(/not per month/gi, ""))) return false;
   // Trial-key / one-time-credit offers with no recurring cue in the
   // quota text (Cohere trial key, Daytona/Mixedbread credits) are not
   // a standing tier; recurring + bonus (cue present) stays in.
@@ -37,7 +49,7 @@ export function isSustainableFree(s) {
     return false;
   // Trial wording in expires excludes; trial/bonus wording in the
   // free_tier text of a recurring tier is a bonus, not the tier itself.
-  return !TRIAL_RE.test(exp);
+  return recurring || !TRIAL_RE.test(exp);
 }
 // Human labels for every category / use case in the dataset: raw slugs
 // (ai-image-editing, real-estate, ...) are values, never visible text.
@@ -165,8 +177,9 @@ export function hasFreeApi(s) {
   // free app plan" never satisfies an API request, whatever access says.
   if (!s.has_free_tier) return false;
   if (!["api", "both"].includes(s.access_type)) return false;
-  return !/no free (tier|api|usage)[^.]*\bapi\b|free app (plan|only)|app[- ]only/i
-    .test(String(s.free_tier || ""));
+  const text = `${s.free_tier || ""} ${s.notes || ""}`;
+  return !/no free (tier|api|usage)[^.]*\bapi\b|\bapi\b[^.]*\bno free (tier|signup credits?)\b|api itself has no|free app (plan|only)|app[- ]only|consumer app (free|only)|cloud [a-z ]*api is a separate paid|api is (a )?separate paid|paid product/i
+    .test(text) || /free api|api free tier/i.test(String(s.free_tier || ""));
 }
 export function quiz(services, { useCase = "", noCardOnly = false, accessType = "", noTrain = false, limit = 8, lang = "en" } = {}) {
   const es = lang === "es";
@@ -273,7 +286,7 @@ export function parseCeilings(text) {
     const after = t.slice(m.index + m[0].length, m.index + m[0].length + 45);
     if (/^-hours?\b/i.test(after)) continue; // GB-hours is compute, not storage
     const before = t.slice(Math.max(0, m.index - 30), m.index);
-    const kw = /storage|disk|stored|ssd|\bblock\b|volume|database|data size|\bfiles?\b|bucket|\brows?\b|columnar|egress|bandwidth|transfer|traffic|ram|memory|sync/i;
+    const kw = /storage|disk|stored|ssd|\bblock\b|volume|database|data size|\bfiles?\b|bucket|\brows?\b|columnar|egress|bandwidth|transfer|traffic|uploads?|ram|memory|sync/i;
     const am = after.match(kw);
     // The keyword must label this figure, not a later clause's.
     const a = am && !/[;,\d]/.test(after.slice(0, am.index)) ? am : null;
@@ -295,8 +308,8 @@ export function parseCeilings(text) {
   ];
   for (const [base, word] of period) {
     for (const m of t.matchAll(new RegExp(
-        NUM + String.raw`\s*` + word + String.raw`\s*(?:/|per\s+)(day|month)\b`, "gi")))
-      add(`${base}-${m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0], m.index, m[0].length);
+        NUM + String.raw`\s*` + word + String.raw`\s*(?:/|per\s+)(day|month|mo)\b`, "gi")))
+      add(`${base}-${m[3].toLowerCase() === "mo" ? "month" : m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0], m.index, m[0].length);
     for (const m of t.matchAll(new RegExp(
         NUM + String.raw`\s+(monthly|daily)\s+` + word + String.raw`\b`, "gi")))
       add(`${base}-${m[3].toLowerCase() === "monthly" ? "month" : "day"}`,
@@ -305,8 +318,8 @@ export function parseCeilings(text) {
   for (const [base, word] of period) {
     for (const m of t.matchAll(new RegExp(
         word + String.raw`\s*(?::|limit of|up to)?\s*` + NUM +
-        String.raw`\s*(?:/|per\s+)(day|month)\b`, "gi")))
-      add(`${base}-${m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0], m.index, m[0].length);
+        String.raw`\s*(?:/|per\s+)(day|month|mo)\b`, "gi")))
+      add(`${base}-${m[3].toLowerCase() === "mo" ? "month" : m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0], m.index, m[0].length);
   }
   for (const m of t.matchAll(new RegExp(
       NUM + String.raw`\s*(?:monthly active users|MAU)\b`, "gi")))
@@ -380,6 +393,11 @@ export function ceiling(services, needs, { noCardOnly = false } = {}) {
 }
 export function mergeFavorites(local, remote, max = 200) {
   return [...new Set([...(remote || []), ...(local || [])])].slice(0, max);
+}
+export function mergeFavoritesReport(local, remote, max = 200) {
+  const all = [...new Set([...(remote || []), ...(local || [])])];
+  return { favorites: all.slice(0, max),
+    truncated: Math.max(0, all.length - max) };
 }
 
 if (typeof document !== "undefined") {
@@ -565,7 +583,7 @@ async function init(root) {
             ? t("No verified no-card free option for", "Sin opción gratuita sin tarjeta verificada para")
             : t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}${fd.get("nocard") === "on" ? t(" (card-unknown services are not counted as no-card).", " (los servicios con tarjeta desconocida no cuentan como sin tarjeta).") : ""}</p>` : "") +
           `<p><button type="button" data-copy-stack0>${t("Copy share link", "Copiar enlace")}</button> <span data-copy-status role="status"></span></p>` +
-          `<p><small>${t("Recurring free tiers only (a signup bonus on top is fine) — trials, one-time credits and finite non-renewing quotas are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes (un bono de registro encima vale): pruebas temporales, créditos únicos y cuotas finitas que no se renuevan quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
+          `<p><small>${t("Pick order per category: verified no-card first, then card-unknown, then card-required; inside each group, most recently verified first (name breaks ties). ", "Orden por categoría: primero sin tarjeta verificada, luego tarjeta desconocida, luego tarjeta requerida; dentro de cada grupo, verificación más reciente primero (el nombre desempata). ")}${t("Recurring free tiers only (a signup bonus on top is fine) — trials, one-time credits and finite non-renewing quotas are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes (un bono de registro encima vale): pruebas temporales, créditos únicos y cuotas finitas que no se renuevan quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
         const r = quiz(services, { useCase: fd.get("use") || "",
           noCardOnly: fd.get("nocard") === "on",
@@ -616,8 +634,8 @@ async function init(root) {
   const signedOutNote = document.createElement("p");
   signedOutNote.dataset.signedOut = "";
   signedOutNote.textContent = t(
-    "You are not signed in. There is no password: enter your email and we send a one-time sign-in link (valid 15 minutes). Sync, public stack and account deletion appear here only after you sign in.",
-    "No has iniciado sesión. No hay contraseña: escribe tu correo y te enviamos un enlace de acceso de un solo uso (válido 15 minutos). La sincronización, el stack público y el borrado de cuenta aparecen aquí solo después de iniciar sesión.");
+    "You are not signed in. There is no password: enter your email and we send a one-time sign-in link (valid 2 hours). Sync, public stack and account deletion appear here only after you sign in.",
+    "No has iniciado sesión. No hay contraseña: escribe tu correo y te enviamos un enlace de acceso de un solo uso (válido 2 horas). La sincronización, el stack público y el borrado de cuenta aparecen aquí solo después de iniciar sesión.");
   const signedInBar = document.createElement("p");
   signedInBar.dataset.signedIn = "";
   signedInBar.innerHTML =
@@ -654,9 +672,12 @@ async function init(root) {
     signedInEls.forEach(el => { el.hidden = false; });
     if (message && status) status.textContent = message;
   }
-  signedInBar.querySelector("[data-sign-out]").addEventListener("click", () => {
-    showSignedOut(t("Signed out on this device. Your favorites stay saved locally; request a new link to sync again.",
-      "Sesión cerrada en este dispositivo. Tus favoritos quedan guardados localmente; pide un enlace nuevo para sincronizar otra vez."));
+  signedInBar.querySelector("[data-sign-out]").addEventListener("click", async () => {
+    // Revoke the session server-side too: clearing localStorage alone
+    // left a live 30-day token anyone holding it could reuse.
+    try { await api("/api/account/logout", { method: "POST" }); } catch { /* still sign out locally */ }
+    showSignedOut(t("Signed out. Your favorites stay saved locally; request a new link to sync again.",
+      "Sesión cerrada. Tus favoritos quedan guardados localmente; pide un enlace nuevo para sincronizar otra vez."));
   });
   const params = new URLSearchParams(location.search);
   if (params.get("stack")) { // public stack view (opt-in only server-side)
@@ -679,12 +700,13 @@ async function init(root) {
       const d = await api("/api/account/session", { method: "POST", body: JSON.stringify({ token: params.get("token") }) });
       localStorage.setItem(LS_SESSION, d.session_token);
       history.replaceState(null, "", location.pathname);
-      const merged = mergeFavorites(localFavs(), d.favorites);
-      const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: merged }) });
+      const mergeReport = mergeFavoritesReport(localFavs(), d.favorites);
+      const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: mergeReport.favorites }) });
       localStorage.setItem(LS_STACK, JSON.stringify(synced.favorites));
+      const trunc = (d.favorites_truncated || 0) + (synced.favorites_truncated || 0) + mergeReport.truncated;
       showSignedIn(d.email, t(
-        `Signed in as ${d.email}. ${synced.favorites.length} favorites synced.`,
-        `Sesión iniciada como ${d.email}. ${synced.favorites.length} favoritos sincronizados.`));
+        `Signed in as ${d.email}. ${synced.favorites.length} favorites synced.${trunc ? ` ${trunc} over the 200 cap were not kept.` : ""}`,
+        `Sesión iniciada como ${d.email}. ${synced.favorites.length} favoritos sincronizados.${trunc ? ` ${trunc} por encima del tope de 200 no se guardaron.` : ""}`));
     } catch (err) {
       history.replaceState(null, "", location.pathname);
       showSignedOut(errText(err));
@@ -706,18 +728,19 @@ async function init(root) {
         email: f.email.value, consent: f.consent.checked, favorites: localFavs(),
         locale: es ? "es" : "en", website: f.website.value }) });
       if (status) status.textContent = t(
-        "If that email can sign in, a one-time link is on its way (valid 15 minutes). Check your inbox and spam folder.",
-        "Si ese correo puede iniciar sesión, un enlace de un solo uso va en camino (válido 15 minutos). Revisa tu bandeja de entrada y spam.");
+        "If that email can sign in, a one-time link is on its way (valid 2 hours). Check your inbox and spam folder.",
+        "Si ese correo puede iniciar sesión, un enlace de un solo uso va en camino (válido 2 horas). Revisa tu bandeja de entrada y spam.");
     } catch (err) { if (status) status.textContent = errText(err); }
   });
   syncBtn?.addEventListener("click", async () => {
     try {
       const me = await api("/api/account/me");
-      const merged = mergeFavorites(localFavs(), me.favorites);
-      const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: merged }) });
+      // Explicit sync: this device's list wins, deletions included.
+      // Merging here resurrected every favorite deleted locally.
+      const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: localFavs() }) });
       localStorage.setItem(LS_STACK, JSON.stringify(synced.favorites));
-      showSignedIn(me.email, t(`${synced.favorites.length} favorites synced for ${me.email}.`,
-        `${synced.favorites.length} favoritos sincronizados para ${me.email}.`));
+      showSignedIn(me.email, t(`${synced.favorites.length} favorites synced for ${me.email} (this device's list, deletions included).${synced.favorites_truncated ? ` ${synced.favorites_truncated} over the 200 cap were not kept.` : ""}`,
+        `${synced.favorites.length} favoritos sincronizados para ${me.email} (lista de este dispositivo, borrados incluidos).${synced.favorites_truncated ? ` ${synced.favorites_truncated} por encima del tope de 200 no se guardaron.` : ""}`));
     } catch (err) {
       if (err?.status === 401) showSignedOut(errText(err));
       else if (status) status.textContent = errText(err);

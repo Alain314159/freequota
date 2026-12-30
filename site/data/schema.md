@@ -16,8 +16,8 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `offer_type` | str | 628/628 | Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed |
 | `service_status` | str | 628/628 | Derived closure state: closed | winding_down only when has_free_tier=false and the verified text says so; open = no closure recorded in the verified text (not a guarantee the service is up) |
 | `free_tier` | str | 628/628 | Free-tier limits as published by the provider |
-| `card_required` | bool | 422/628 | true/false if a payment card is required; empty = unknown |
-| `expires` | str | 466/628 | When the free tier expires ('never', a duration, ...); empty = unknown |
+| `card_required` | bool | 420/628 | true/false if a payment card is required; empty = unknown |
+| `expires` | str | 467/628 | When the free tier expires ('never', a duration, ...); empty = unknown |
 | `access_type` | str | 628/628 | How it is accessed (api, web, app, ...) |
 | `paid_from` | str | 532/628 | Cheapest paid entry point, as published |
 | `url` | str | 628/628 | Official product/pricing URL |
@@ -36,7 +36,7 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `regions` | str | 114/628 | Regional availability notes, as published |
 | `regions_source_url` | str | 114/628 | Source for the regions claim |
 | `region_scope` | str | 628/628 | unknown | terms-restricted | supported-list | excluded-list, from sourced regions text; unknown never means global |
-| `excluded_countries` | list | 4/628 | ISO codes explicitly excluded in sourced regions text; empty = none recorded, not proof of availability |
+| `excluded_countries` | list | 24/628 | ISO codes explicitly excluded in sourced regions text; empty = none recorded, not proof of availability |
 | `supported_country_count` | int | 6/628 | Country count stated for a supported list, when published |
 | `commercial_use_free` | bool | 54/628 | Commercial use allowed on free tier; empty = unknown |
 | `trains_on_data_free` | bool | 60/628 | Provider may train on free-tier data; empty = unknown |
@@ -52,4 +52,4 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `generosity_score_max` | int | 431/628 | Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored |
 | `generosity_basis` | str | 431/628 | terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored |
 | `listing_completeness_percent` | int | 628/628 | Listing completeness % over 10 checks; unknown never counts as present |
-| `listing_completeness_missing` | list | 298/628 | Semicolon-separated completeness checks not met |
+| `listing_completeness_missing` | list | 299/628 | Semicolon-separated completeness checks not met |

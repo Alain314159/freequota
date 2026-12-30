@@ -165,7 +165,14 @@ def human_change_summary(summary, lang="en"):
                     chunk += "…"  # source summary itself was truncated
                 fields.append((m.group(1), chunk))
     if fields is None:
-        return _scrub_change_text(text)
+        out = _scrub_change_text(text)
+        if lang == "es" and out.startswith("Correction:"):
+            out = ("Corrección de verificación de FreeQuota (no un "
+                   "cambio del proveedor esa semana): " +
+                   out[len("Correction:"):].strip()
+                   .replace("reclassified as no recurring free tier",
+                            "reclasificado como sin nivel gratuito recurrente"))
+        return out
     parts = []
     for field, value in fields:
         if field in _CHANGE_SUPPRESS or "run" in field:
@@ -341,10 +348,19 @@ placeholder="e.g. pricing page now says 50/day"></label></p>
 
 def write_if_changed(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists() or path.read_text() != content:
-        path.write_text(content)
-        return 1
-    return 0
+    if path.exists():
+        old = path.read_text()
+        # Preserve the ia3a block injected by scripts/ia3_a.py: regen
+        # must be idempotent, never delete another generator's block.
+        if "<!--ia3a-->" not in content and "<!--ia3a-->" in old:
+            m = re.search(r"<!--ia3a-->.*?<!--/ia3a-->", old, re.S)
+            if m:
+                content = (content.replace("</main>", m.group(0) + "</main>", 1)
+                           if "</main>" in content else content.rstrip("\n") + "\n" + m.group(0))
+        if old == content:
+            return 0
+    path.write_text(content)
+    return 1
 
 
 written = 0
@@ -441,8 +457,8 @@ document.querySelector("[data-newsletter-form]").addEventListener("submit", asyn
     st.textContent = r.ok
       ? "{'Revisa tu correo y confirma: sin ese clic no empieza nada.' if es else 'Check your email and confirm: nothing starts without that click.'}"
       : ("{'Algo falló; inténtalo de nuevo.' if es else 'Something went wrong; please retry.'}" + " (HTTP " + r.status + ")");
-  }} catch (err) {{ st.textContent = "{'Error de red; inténtalo de nuevo.' if es else 'Network error; please retry.'}";
-    delete f.dataset.sending; if (btn) btn.disabled = false; }}
+  }} catch (err) {{ st.textContent = "{'Error de red; inténtalo de nuevo.' if es else 'Network error; please retry.'}"; }}
+  finally {{ delete f.dataset.sending; if (btn) btn.disabled = false; }}
 }});
 </script>"""
 
@@ -2268,6 +2284,16 @@ def change_rows_html(entries, lang="en"):
             name = f"<a href='/services/{esc(sid)}/'><b>{name}</b></a>"
         else:
             name = f"<b>{name}</b>"
+            if first.get("historical"):
+                name += (" (servicio histórico/retirado, ya no está en el "
+                         "directorio)" if lang == "es" else
+                         " (historical/removed service, no longer listed)")
+        if first.get("type") == "correction":
+            name += (" [corrección de verificación]" if lang == "es"
+                     else " [verification correction]")
+        elif first.get("type") == "provider_change":
+            name += (" [cambio del proveedor]" if lang == "es"
+                     else " [provider change]")
         seen_text, bullets = set(), []
         for c in items:
             text = human_change_summary(
@@ -2333,7 +2359,8 @@ written += write_if_changed(
 # older empty weeks get no page.
 _weekly = weekly_reports(
     [{**c, "_date": datetime.strptime(c["date"], "%Y-%m-%d").date(),
-      "kind": __import__("weekly_report").classify(c.get("summary") or c.get("change"))}
+      "kind": ("correction" if c.get("type") == "correction" else
+               __import__("weekly_report").classify(c.get("summary") or c.get("change")))}
      for c in changes if c.get("date")],
     today=datetime.now(timezone.utc).date())
 weekly_paths = []
@@ -2362,7 +2389,9 @@ for _mon, _sun, _items in _weekly:
             _body = (f"<h1>Cambios de niveles gratuitos: semana {_wid}</h1>"
                      f"<p class='sub'>{_mon} a {_sun}. Solo cambios verificados y "
                      f"publicados, cada uno con su fuente oficial; los avisos del bot "
-                     f"sin revisar nunca se publican aquí. Resúmenes en su texto "
+                     f"sin revisar nunca se publican aquí. Las correcciones de "
+                     f"verificación son arreglos de la ficha de FreeQuota, no "
+                     f"necesariamente cambios del proveedor esa semana. Resúmenes en su texto "
                      f"original en inglés.</p>"
                      + (f"<p><strong>{len(_items)} cambios verificados.</strong></p><ul>{_summary}</ul>"
                         if _items else "<p><strong>Cero cambios verificados esta semana.</strong> "
@@ -2374,7 +2403,9 @@ for _mon, _sun, _items in _weekly:
             _body = (f"<h1>Free tier changes: week {_wid}</h1>"
                      f"<p class='sub'>{_mon} to {_sun}. Verified published changes "
                      f"only, each with its official source; unreviewed bot flags "
-                     f"are never published here.</p>"
+                     f"are never published here. Verification corrections are "
+                     f"FreeQuota record fixes, not necessarily provider changes "
+                     f"that week.</p>"
                      + (f"<p><strong>{len(_items)} verified changes.</strong></p><ul>{_summary}</ul>"
                         if _items else "<p><strong>Zero verified changes this week.</strong> "
                         "That is the honest count.</p>")
@@ -3943,7 +3974,7 @@ guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
 <li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
-<p><code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. Soft limit 120 requests/minute per client; responses cache 1 hour —
+<p>REST <code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. MCP tools differ: <code>limit</code> defaults to 20, must be 1–100, and an out-of-range limit/offset is rejected with JSON-RPC error -32602, never clamped. Soft limit 120 requests/minute per client; responses cache 1 hour —
 please cache too. <code>card=false|true|unknown</code> filters the three
 card states (<code>unknown</code> = official page silent, <code>card_required: null</code>,
 also exposed as <code>card_status</code>); MCP <code>buscar_servicios</code>
@@ -3984,7 +4015,7 @@ FreeQuota.</p>
 <li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
-<p><code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
+<p>En REST, <code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. En MCP es distinto: <code>limit</code> por defecto es 20, debe estar entre 1 y 100, y un limit/offset fuera de rango se rechaza con error JSON-RPC -32602, nunca se ajusta. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
 cachean 1 hora, cachea tú también. <code>card=false|true|unknown</code>
 filtra los tres estados de tarjeta (<code>unknown</code> = la página oficial
 no lo dice, <code>card_required: null</code>, también como
@@ -4659,7 +4690,7 @@ for _cat in sorted(_by_cat):
     _items = sorted(_by_cat[_cat], key=lambda s: s["name"].lower())
     if len(_items) < 8:
         continue
-    _label = _cat.replace("-", " ")
+    _label = category_label(_cat)
     for _suffix, _subset, _title in (
             ("", _items, f"Free {_label} services"),
             ("-no-card", [s for s in _items if s.get("card_required") is False],
@@ -4684,6 +4715,16 @@ for _cat in sorted(_by_cat):
                  _body, f"/free/{_slug}/",
                  json_ld=item_list_ld(_title, _subset)))
         longtail_paths.append(f"/free/{_slug}/")
+# Delete stale longtail pages whose category no longer qualifies
+# (e.g. video-no-card fell below 5 confirmed no-card): a generated
+# hub must never keep claiming a filler list.
+import shutil as _shutil
+_free_dir = SITE / "free"
+if _free_dir.exists():
+    _expected = {pth.split("/")[2] for pth in longtail_paths}
+    for _d in _free_dir.iterdir():
+        if _d.is_dir() and _d.name not in _expected:
+            _shutil.rmtree(_d)
 
 # ---------------------------------------------------------------- sitemap
 # Segmented by template: sitemap.xml is a sitemap index over

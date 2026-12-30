@@ -690,10 +690,12 @@ async function followByToken(env, token) {
   return env.DB.prepare("SELECT * FROM follows WHERE token_hash=?")
     .bind(await sha(token)).first();
 }
+const escPage = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const followPage = (title, text) => new Response(
-  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title} | FreeQuota</title></head>` +
+  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${escPage(title)} | FreeQuota</title></head>` +
   `<body style="font-family:system-ui;max-width:560px;margin:40px auto;padding:0 16px">` +
-  `<h1>${title}</h1><p>${text}</p><p><a href="https://freequota.pages.dev/">FreeQuota</a></p></body></html>`,
+  `<h1>${escPage(title)}</h1><p>${escPage(text)}</p><p><a href="https://freequota.pages.dev/">FreeQuota</a></p></body></html>`,
   { headers: { "Content-Type": "text/html; charset=utf-8", ...CORS } });
 async function followConfirm(req, env) {
   const row = await followByToken(env, new URL(req.url).searchParams.get("token"));
@@ -994,7 +996,7 @@ async function badge(id, env, { count = true } = {}) {
   // _redirects rule sends /badge/*.svg here, so serve the same SVG
   // instead of "unknown service".
   let b = id === "free-tier-verified"
-    ? { status: 200, svg: badgeSvg("free tier", "unknown", "#999") }
+    ? { status: 200, svg: badgeSvg("free tier", "snapshot · undated", "#999") }
     : serviceBadge(BADGE_SERVICES[id]);
   try { // D1/review failure degrades to the normal badge, never a 500
     const review = await badgeReviewState(env, id);
@@ -1049,7 +1051,8 @@ const ROUTES = [
   [/^\/api\/follow\/confirm$/, ["GET"]],
   [/^\/api\/follow\/(unsubscribe|outbox)$/, ["GET", "POST"]],
   [/^\/api\/(newsletter|notify)\/subscribe$/, ["POST"]],
-  [/^\/api\/(newsletter|notify)\/confirm$/, ["GET"]],
+  [/^\/api\/newsletter\/confirm$/, ["GET", "POST"]],
+  [/^\/api\/notify\/confirm$/, ["GET"]],
   [/^\/api\/(newsletter|notify)\/(unsubscribe|outbox)$/, ["GET", "POST"]],
   [/^\/api\/newsletter\/queue-weekly$/, ["POST"]],
   [/^\/api\/notify\/queue-alerts$/, ["POST"]],

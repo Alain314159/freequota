@@ -228,9 +228,15 @@ async function subscribe(req, env, now) {
     if (same) return json({ ok: true, status: "active", already: true,
       note: "Already subscribed; one issue a week at most, only with verified changes." });
     if (existing.last_confirm_sent_at &&
-        now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS)
+        now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS) {
+      // Newest preferences win even while the email is throttled:
+      // silently keeping the older pending prefs lost the change.
+      await env.DB.prepare(`UPDATE newsletter_subscribers SET
+        pending_categories=?, pending_locale=? WHERE id=?`)
+        .bind(JSON.stringify(v.categories), v.locale, existing.id).run();
       return json({ ok: true, status: "active", throttled: true,
-        note: "A preference-confirmation email was already queued recently." });
+        note: "A preference-confirmation email was already queued recently; your newest preferences are saved and apply when you click that link." });
+    }
     const token = newToken();
     await env.DB.prepare(`UPDATE newsletter_subscribers SET pending_categories=?,
       pending_locale=?, confirm_token_hash=?, confirm_expires_at=?,
@@ -250,9 +256,13 @@ async function subscribe(req, env, now) {
       note: "Preference change queued for confirmation; current preferences stay until you click the link." });
   }
   if (existing && existing.last_confirm_sent_at &&
-      now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS)
+      now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS) {
+    await env.DB.prepare(`UPDATE newsletter_subscribers SET categories=?,
+      locale=?, consent_at=? WHERE id=?`)
+      .bind(JSON.stringify(v.categories), v.locale, now, existing.id).run();
     return json({ ok: true, status: "pending_confirmation", throttled: true,
-      note: "A confirmation email was already queued recently; check the inbox (and spam) before retrying." });
+      note: "A confirmation email was already queued recently; your newest preferences are saved. Check the inbox (and spam) before retrying." });
+  }
   const token = newToken();
   let id;
   if (existing) {
@@ -371,34 +381,50 @@ async function unsubscribe(req, env) {
 // running this from every cron tick is safe and sends at most once.
 export async function queueWeeklyIssue(env, { now = Date.now(), changes = CHANGES } = {}) {
   await ensureNewsletter(env);
+  // Prune by last confirmation attempt, not row creation: a pending
+  // row re-requested yesterday is not 30 days stale.
   await env.DB.prepare(`DELETE FROM newsletter_outbox WHERE subscriber_id IN
-    (SELECT id FROM newsletter_subscribers WHERE status='pending' AND created_at<?)`)
+    (SELECT id FROM newsletter_subscribers WHERE status='pending'
+     AND COALESCE(last_confirm_sent_at, created_at)<?)`)
     .bind(now - PENDING_TTL_MS).run();
   await env.DB.prepare(
-    "DELETE FROM newsletter_subscribers WHERE status='pending' AND created_at<?")
+    `DELETE FROM newsletter_subscribers WHERE status='pending'
+     AND COALESCE(last_confirm_sent_at, created_at)<?`)
     .bind(now - PENDING_TTL_MS).run();
-  const week = previousIsoWeek(now);
-  const all = weeklyChanges(changes, week);
-  if (!all.length) return { issue_key: week.key, changes: 0, queued: 0, skipped: "no verified changes" };
-  const subs = (await env.DB.prepare(
-    "SELECT * FROM newsletter_subscribers WHERE status='active' AND confirmed_at<=?")
-    .bind(week.end).all()).results;
-  let queued = 0;
-  for (const s of subs) {
-    const cats = JSON.parse(s.categories || "[]");
-    const mine = weeklyChanges(changes, week, cats);
-    if (!mine.length) continue;
-    const unsub = await signedUnsub(env, s);
-    const ins = await env.DB.prepare(`INSERT OR IGNORE INTO newsletter_outbox
-      (subscriber_id,kind,issue_key,payload,created_at) VALUES(?,'issue',?,?,?)`)
-      .bind(s.id, week.key, JSON.stringify({
-        to: s.email, issue_key: week.key, change_count: mine.length,
-        ...issueEmail(week, mine, unsub, s.locale || "en"),
-        unsubscribe_url: unsub, list_unsubscribe_post: true,
-      }), now).run();
-    queued += ins.meta.changes;
+  // Queue the last FOUR completed weeks, not only the previous one:
+  // a missed cron week must not silently lose that issue forever.
+  // UNIQUE(subscriber_id, issue_key) dedupes every re-run.
+  const issues = [];
+  let totalQueued = 0;
+  for (let back = 4; back >= 1; back--) {
+    const week = isoWeek(now - back * 7 * 86400e3);
+    const all = weeklyChanges(changes, week);
+    if (!all.length) { issues.push({ issue_key: week.key, changes: 0, queued: 0,
+      skipped: "no verified changes" }); continue; }
+    const subs = (await env.DB.prepare(
+      "SELECT * FROM newsletter_subscribers WHERE status='active' AND confirmed_at<=?")
+      .bind(week.end).all()).results;
+    let queued = 0;
+    for (const s of subs) {
+      const cats = JSON.parse(s.categories || "[]");
+      const mine = weeklyChanges(changes, week, cats);
+      if (!mine.length) continue;
+      const unsub = await signedUnsub(env, s);
+      const ins = await env.DB.prepare(`INSERT OR IGNORE INTO newsletter_outbox
+        (subscriber_id,kind,issue_key,payload,created_at) VALUES(?,'issue',?,?,?)`)
+        .bind(s.id, week.key, JSON.stringify({
+          to: s.email, issue_key: week.key, change_count: mine.length,
+          ...issueEmail(week, mine, unsub, s.locale || "en"),
+          unsubscribe_url: unsub, list_unsubscribe_post: true,
+        }), now).run();
+      queued += ins.meta.changes;
+    }
+    totalQueued += queued;
+    issues.push({ issue_key: week.key, changes: all.length,
+      subscribers: subs.length, queued });
   }
-  return { issue_key: week.key, changes: all.length, subscribers: subs.length, queued };
+  const latest = issues[issues.length - 1];
+  return { ...latest, queued: totalQueued, issues };
 }
 
 async function outbox(req, env) {

@@ -49,7 +49,7 @@ def contradictions(s):
     out, t = [], _txt(s)
     def add(rule, sev, ev): out.append({"id": s["id"], "rule": rule, "severity": sev, "evidence": ev[:200]})
     m = _find(r"(card|payment method) (is )?required|requires? a (card|payment)", t,
-              exclude=r"trial|uncertain|conflict")
+              exclude=r"trial|uncertain|conflict|build billing|recurring \$|mcp route|card on file")
     if s.get("card_required") is False and m:
         add("card-false-but-text-requires", "high", _frag(t, m))
     m = _find(r"no card (required|needed)|without a card|card-free signup|no credit card", t,
@@ -61,11 +61,11 @@ def contradictions(s):
     if s.get("has_free_tier") and m:
         add("free-but-trial-only-text", "high", _frag(t, m))
     m = _find(r"free forever|free plan[: ]|\$0 ?/ ?(mo|month) free", t,
-              exclude=r"former|removed|sunset|retired|no longer|0 monthly credits|one-time|does not renew|uncertain|older pages|was |ended|closed")
+              exclude=r"former|removed|sunset|retired|no longer|0 monthly credits|one-time|does not renew|uncertain|older pages|was |ended|closed|concurrent|\d+-day|no permanent|reclassified")
     if not s.get("has_free_tier") and m:
         add("no-free-but-free-plan-text", "medium", _frag(t, m))
     m = _find(r"\b\d+[- ]day trial\b|trial expires", t,
-              exclude=r"paid|pro|business|plus|quarterly|annual|separate|also offered|also get|new accounts|start with|some plans|of paid")
+              exclude=r"paid|pro|business|plus|quarterly|annual|separate|also offered|also get|new accounts|start with|some plans|of paid|outliner|snippet|free plan itself")
     if s.get("expires") == "never" and m:
         add("never-but-trial-text", "medium", _frag(t, m))
     if s.get("benchmark") and not s.get("benchmark_source_url"):

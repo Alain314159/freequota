@@ -173,8 +173,13 @@ export function badgeSvg(label, value, color = "#2ea44f") {
     + `<g fill="#fff" font-family="Verdana,Geneva,sans-serif" font-size="11" text-anchor="middle">`
     + `<text x="${lw / 2}" y="14">${escXml(label)}</text><text x="${lw + vw / 2}" y="14">${escXml(value)}</text></g></svg>`;
 }
-export function serviceBadge(entry) { // entry: {name, free, verified_at} | undefined
-  if (!entry) return { status: 404, svg: badgeSvg("free tier", "unknown service", "#999") };
+export function serviceBadge(entry, now = Date.now()) { // entry: {name, free, verified_at} | undefined
+  if (!entry) return { status: 404, svg: badgeSvg("free tier", "unknown / removed service", "#999") };
+  const verifiedMs = Date.parse(entry.verified_at || "");
+  const stale = !Number.isFinite(verifiedMs) || now - verifiedMs > 90 * 86400e3;
+  if (stale)
+    return { status: 200, svg: badgeSvg("free tier",
+      `stale · last verified ${entry.verified_at || "unknown"}`, "#d4a017") };
   return entry.free
     ? { status: 200, svg: badgeSvg("free tier", `verified ${entry.verified_at || ""}`.trim(), "#2ea44f") }
     : { status: 200, svg: badgeSvg("free tier", `none · verified ${entry.verified_at || ""}`.trim(), "#c0392b") };

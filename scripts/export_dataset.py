@@ -197,6 +197,31 @@ def offer_type(s):
                 or re.match(r"trial \d", expires, re.IGNORECASE) \
                 or _expires_one_time_only(s):
             return "unknown"
+        # Finite-only shapes recorded as free (signup/one-time credits,
+        # valid-N-days, first-12-months, lifetime/finite totals, trial
+        # key) are not a recurring quota: unknown for human review
+        # unless a recurring quota cue stands beside the bonus.
+        finite_shape = re.search(
+            r"\bone[- ]time\b[^.;]*\bcredits?\b|\bcredits? (?:at|on) sign-?up\b"
+            r"|\bfree credits? to start\b|\bvalid (?:for )?\d+ days\b"
+            r"|\bfirst 12 months\b|\bfinite totals?\b|\blifetime\b[^.;]*\b(?:credits?|allowance|total)\b"
+            r"|\bfree trial (?:key|plan)\b|\btrial key\b"
+            r"|\$[\d.,]+ (?:in )?free (?:compute|credits?)\b"
+            r"|\b[\d,]+ (?:ai )?credits? at signup\b"
+            r"|\b\d+ days from issuance\b|\blifetime of the account\b"
+            r"|\bnew sign-?ups closed\b|\bfree starter: [\d,]+ credits\b",
+
+            low)
+        recurring_quota = re.search(
+            r"\b(?:credits?|requests?|tokens?|calls?|minutes?|messages?|queries|runs?|generations?|images?|videos?)\b[^.;]{0,40}\b(?:per month|/month|/mo\b|monthly|per day|/day|daily|reset)\b"
+            r"|\bunlimited\b|\bfree forever\b|\breset(?:s)? monthly\b"
+            r"|\$[\d.,]+ (?:of usage )?/month\b|\bplan itself does not expire\b",
+            low)
+        hard_finite = re.search(
+            r"\bfree trial (?:key|plan)\b|\btrial key\b|\bfinite totals?\b"
+            r"|\blifetime of the account\b|\bnew sign-?ups closed\b", low)
+        if hard_finite or (finite_shape and not recurring_quota):
+            return "unknown"
         return "recurring_free"
     if s.get("has_free_tier") is not False:
         return "unknown"

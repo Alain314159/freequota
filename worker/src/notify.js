@@ -315,10 +315,10 @@ export async function queueNotifyAlerts(env,
     { now = Date.now(), changes = CHANGES, services = SERVICES } = {}) {
   await ensureNotify(env);
   await env.DB.prepare(`DELETE FROM notify_outbox WHERE subscriber_id IN
-    (SELECT id FROM notify_subscribers WHERE status='pending' AND created_at<?)`)
+    (SELECT id FROM notify_subscribers WHERE status='pending' AND COALESCE(last_confirm_sent_at, created_at)<?)`)
     .bind(now - PENDING_TTL_MS).run();
   await env.DB.prepare(
-    "DELETE FROM notify_subscribers WHERE status='pending' AND created_at<?")
+    "DELETE FROM notify_subscribers WHERE status='pending' AND COALESCE(last_confirm_sent_at, created_at)<?")
     .bind(now - PENDING_TTL_MS).run();
   const byId = new Map(services.map(s => [s.id, s]));
   const ids = new Set(byId.keys());

@@ -2,7 +2,7 @@
  "generated": "2026-12-30",
  "services": 628,
  "free_tier": 431,
- "card_unknown": 206,
+ "card_unknown": 208,
  "field_audit": {
   "access_type": {
    "present": 628,
@@ -30,9 +30,9 @@
    "coverage_pct": 18.0
   },
   "card_required": {
-   "present": 422,
-   "missing_or_unknown": 206,
-   "coverage_pct": 67.2
+   "present": 420,
+   "missing_or_unknown": 208,
+   "coverage_pct": 66.9
   },
   "category": {
    "present": 628,
@@ -60,14 +60,14 @@
    "coverage_pct": 24.8
   },
   "excluded_countries": {
-   "present": 4,
-   "missing_or_unknown": 624,
-   "coverage_pct": 0.6
+   "present": 24,
+   "missing_or_unknown": 604,
+   "coverage_pct": 3.8
   },
   "expires": {
-   "present": 466,
-   "missing_or_unknown": 162,
-   "coverage_pct": 74.2
+   "present": 467,
+   "missing_or_unknown": 161,
+   "coverage_pct": 74.4
   },
   "free_models": {
    "present": 107,
@@ -588,7 +588,7 @@
    "source_url": "https://www.erase.bg/pricing"
   }
  ],
- "debt_total_score": 35183,
+ "debt_total_score": 35213,
  "products": {
   "sponsors": {
    "slots": 3,

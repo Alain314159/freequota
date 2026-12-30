@@ -85,7 +85,7 @@ def load_changes(root=ROOT):
             d = date.fromisoformat(c.get("date") or "")
         except ValueError:
             continue
-        out.append({**c, "_date": d, "kind": classify(c.get("summary") or c.get("change"))})
+        out.append({**c, "_date": d, "kind": "correction" if c.get("type") == "correction" else classify(c.get("summary") or c.get("change"))})
     return out
 
 
