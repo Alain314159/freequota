@@ -2246,6 +2246,12 @@
   "conflicts": [],
   "git": [
     {
+      "commit": "616c9518ed83d29847b32afccc6271650516752d",
+      "date": "2026-12-30",
+      "subject": "Cycle14: deals by offer_type, one-time reclassifications, API/MCP ES validation, badge fallback, stack0 finite, search exact",
+      "url": "https://github.com/Alain314159/freequota/commit/616c9518ed83d29847b32afccc6271650516752d"
+    },
+    {
       "commit": "43567b071a08042371fccf916f595f345d285f90",
       "date": "2026-12-30",
       "subject": "Cycle13: reclassify trial/one-time, card unknown 3-state, hub buckets, ES intents, count gate, derived pipeline",

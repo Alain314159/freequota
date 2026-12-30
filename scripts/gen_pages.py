@@ -458,6 +458,11 @@ def newsletter_body(lang="en"):
                 "lleva baja de un clic que borra tu dirección al instante; "
                 "las solicitudes sin confirmar se borran en 30 días. Ver "
                 "<a href=\"/es/privacy/\">privacidad</a>.</p>"
+                "<noscript><p><strong>Sin JavaScript</strong> este "
+                "formulario no puede enviarse. La misma información, sin "
+                "suscripción: <a href=\"/es/changes/\">registro de "
+                "cambios verificados</a> y <a href=\"/feed.xml\">RSS</a>."
+                "</p></noscript>"
                 + newsletter_form("es") + SUPPORT_LINE_ES)
     return ("<h1>Weekly verified-change newsletter</h1>"
             "<p class='sub'>One email a week at most, and only when "
@@ -469,6 +474,10 @@ def newsletter_body(lang="en"):
             "unsubscribe that deletes your address immediately; "
             "unconfirmed requests are deleted within 30 days. See "
             "<a href=\"/privacy/\">privacy</a>.</p>"
+            "<noscript><p><strong>Without JavaScript</strong> this form "
+            "cannot be submitted. The same information, no subscription: "
+            "<a href=\"/changes/\">verified change log</a> and "
+            "<a href=\"/feed.xml\">RSS</a>.</p></noscript>"
             + newsletter_form("en") + SUPPORT_LINE)
 
 
@@ -534,8 +543,24 @@ def claim_body(lang="en"):
                 "FreeQuota's own check of your official page. One-click "
                 "reconfirmation every 90 days."),
     }
+    noscript = (
+        "<noscript><p><strong>Sin JavaScript</strong> la reclamación no "
+        "puede iniciarse desde esta página: el formulario verifica el "
+        "control de tu dominio en tu navegador. El resto de FreeQuota "
+        "(<a href=\"/services/\">servicios</a>, "
+        "<a href=\"/es/badge/\">insignia</a>) funciona sin JavaScript, "
+        "y reclamar es gratis: nunca compra posición ni dice "
+        "«verificado».</p></noscript>" if es else
+        "<noscript><p><strong>Without JavaScript</strong> a claim "
+        "cannot be started from this page: the form verifies domain "
+        "control in your browser. The rest of FreeQuota "
+        "(<a href=\"/services/\">services</a>, "
+        "<a href=\"/badge/\">badge</a>) works without JavaScript, and "
+        "claiming is free: it never buys ranking and never says "
+        "“verified”.</p></noscript>")
     return f"""<h1>{esc(t['h1'])}</h1>
 <p class="sub">{esc(t['sub'])}</p>
+{noscript}
 <p role="note" style="border:2px solid currentColor;border-radius:8px;padding:12px 16px"><strong>{esc(t['free'])}</strong></p>
 <p>{esc(t['how'])}</p>
 <form data-claim-form>
@@ -744,7 +769,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> '
             '· <a href="/es/newsletter/">Boletín semanal</a> '
             '· <a href="/es/claim/">Reclamar ficha</a> '
-            '· <a href="/es/account/">Cuenta</a> · <a href="/es/stack0/">Stack-0</a> '
+            '· <a href="/es/account/">Cuenta</a> · <a href="/es/guides/">Guías</a> · <a href="/es/stack0/">Stack-0</a> '
             '· <a href="/es/quiz/">Quiz</a> '
             '· <a href="/es/privacy/">Privacidad</a> '
             '· <a href="/#support">Apoyar (en inglés)</a> '
@@ -764,7 +789,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> '
             '· <a href="/newsletter/">Weekly newsletter</a> '
             '· <a href="/claim/">Claim listing</a> '
-            '· <a href="/account/">Account</a> · <a href="/stack0/">Stack-0</a> '
+            '· <a href="/account/">Account</a> · <a href="/guides/">Guides</a> · <a href="/stack0/">Stack-0</a> '
             '· <a href="/quiz/">Quiz</a> '
             '· <a href="/privacy/">Privacy</a> '
             '· <a href="/#support">♥ Support</a> '
@@ -2567,7 +2592,13 @@ _slo_today = datetime.now(timezone.utc).date()
 _slo_ages = sorted(
     (_slo_today - date.fromisoformat(s["verified_at"])).days
     for s in services if s.get("verified_at"))
-_slo_median_age = (_slo_ages[len(_slo_ages) // 2] if _slo_ages else None)
+_slo_median_age = (
+    (_slo_ages[len(_slo_ages) // 2] if len(_slo_ages) % 2
+     else (_slo_ages[len(_slo_ages) // 2 - 1]
+           + _slo_ages[len(_slo_ages) // 2]) / 2)
+    if _slo_ages else None)
+if isinstance(_slo_median_age, float) and _slo_median_age.is_integer():
+    _slo_median_age = int(_slo_median_age)
 _slo_within_30 = sum(1 for a in _slo_ages if a <= 30)
 _slo_buckets = [(0, 7), (8, 14), (15, 30), (31, 90), (91, None)]
 _slo_bot = _load_data_json("bot-status.json", {})
@@ -2585,9 +2616,11 @@ _slo_coverage = [
     ("Card requirement known (yes or no, not guessed)",
      "Tarjeta conocida (sí o no, sin adivinar)",
      sum(1 for s in services if s.get("card_required") is not None)),
-    ("Expiry recorded", "Vencimiento registrado",
+    ("Expiry recorded (not stated ≠ missing: a tier may never expire)",
+     "Vencimiento registrado (no consta ≠ falta: puede no vencer nunca)",
      sum(1 for s in services if s.get("expires"))),
-    ("Paid-from price recorded", "Precio de pago registrado",
+    ("Paid-from price recorded (only where the official page states one)",
+     "Precio de pago registrado (solo si la página oficial lo declara)",
      sum(1 for s in services if s.get("paid_from"))),
 ]
 _slo_targets = [
@@ -2607,12 +2640,38 @@ _slo_targets = [
      "≤14 days", _slo_median_age, None,
      _slo_median_age is not None and _slo_median_age <= 14),
 ]
+# Honest targets (cycle16): a target that cannot fail is decoration.
+# Card-known and review-backlog targets are currently missed and show
+# as missed; the bot read rate counts fetch failures AGAINST it
+# (checked=selected used to read as 100% with 23 failures inside).
+_slo_card_known = _slo_coverage[3][2]
+_slo_targets.append((
+    "Listings whose card rule is known (yes or no, not guessed)",
+    "Fichas con regla de tarjeta conocida (sí o no, sin adivinar)",
+    "≥90%", _slo_card_known, len(services),
+    bool(services) and _slo_card_known / len(services) >= 0.90))
+_slo_backlog = (len(_slo_pending) if isinstance(_slo_pending, list) else 0)
+_slo_targets.append((
+    "Bot flags pending human/agent review (backlog)",
+    "Avisos del bot pendientes de revisión humana/agente (cola)",
+    "0", _slo_backlog, len(services), _slo_backlog == 0))
 if _slo_bot.get("selected"):
+    _slo_read = (_slo_bot.get("ok") or 0) + (_slo_bot.get("flagged_today") or 0)
     _slo_targets.append((
-        "Listings checked by the latest bot run",
-        "Fichas comprobadas en la última pasada del bot", "≥95%",
-        _slo_bot.get("checked") or 0, _slo_bot["selected"],
-        (_slo_bot.get("checked") or 0) / _slo_bot["selected"] >= 0.95))
+        "Listings the latest bot run could read (fetch failures count against)",
+        "Fichas que la última pasada del bot pudo leer (los fallos cuentan en contra)",
+        "≥95%", _slo_read, _slo_bot["selected"],
+        _slo_read / _slo_bot["selected"] >= 0.95))
+    try:
+        _slo_bot_age = (_slo_today - date.fromisoformat(
+            str(_slo_bot.get("date")))).days
+    except (TypeError, ValueError):
+        _slo_bot_age = None
+    _slo_targets.append((
+        "Age of the latest bot run",
+        "Edad de la última pasada del bot",
+        "≤2 days", _slo_bot_age, None,
+        _slo_bot_age is not None and _slo_bot_age <= 2))
 
 
 def slo_body(lang="en"):
@@ -4620,7 +4679,15 @@ segments = {
                for slug in ("methodology", "about", "sponsor", "privacy",
                             "developers", "newsletter", "claim", "account",
                             "stack0", "quiz", "slo", "deals", "ceiling",
-                            "ending-soon")],
+                            "ending-soon", "guides", "need", "positioning",
+                            "transparency", "transparency-report",
+                            "quarantine", "core", "discrepancies",
+                            "quality", "data-boundary")]
+            + [(f"{BASE}/search/{slug}/", latest_verified)
+               for slug in ("free-llm-api-no-credit-card",
+                            "free-ai-coding-tools", "free-tier-no-card",
+                            "free-image-generation",
+                            "free-hosting-database")],
     "services": [(f"{BASE}/services/{s['id']}/",
                   s.get("verified_at") or latest_verified)
                  for s in services],
@@ -4655,7 +4722,9 @@ segments = {
                           "methodology", "about", "data", "badge",
                           "newsletter", "claim", "account", "stack0",
                           "quiz", "slo", "deals", "ceiling",
-                          "ending-soon")],
+                          "ending-soon", "guides", "transparency",
+                          "transparency-report", "cuarentena", "core",
+                          "discrepancias", "calidad", "limite-datos")],
 }
 urls = []
 for _segment, _segment_urls in segments.items():

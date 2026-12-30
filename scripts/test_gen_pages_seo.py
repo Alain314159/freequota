@@ -381,3 +381,77 @@ class Cycle15Test(unittest.TestCase):
         self.assertIn("26.7", es)
     def test_es_home_noscript(self):
         self.assertIn("<noscript>", (SITE / "es/index.html").read_text())
+
+
+class Cycle16Test(unittest.TestCase):
+    """Secondary-page classification: indexable = desc+canonical+OG+
+    x-default+sitemap; noindex = robots noindex and no sitemap."""
+
+    INDEXABLE = [
+        "guides", "es/guides", "need", "positioning", "transparency",
+        "es/transparency", "transparency-report", "es/transparency-report",
+        "quarantine", "es/cuarentena", "core", "es/core", "discrepancies",
+        "es/discrepancias", "quality", "es/calidad", "data-boundary",
+        "es/limite-datos", "account", "es/account", "quiz", "es/quiz",
+        "ceiling", "es/ceiling", "stack0", "es/stack0", "ending-soon",
+        "es/ending-soon", "claim", "es/claim", "newsletter",
+        "es/newsletter", "search/free-llm-api-no-credit-card",
+        "search/free-tier-no-card",
+    ]
+    NOINDEX = ["jobs", "es/jobs", "review-console"]
+
+    @classmethod
+    def setUpClass(cls):
+        for script in ("scripts/response_a.py", "scripts/ideas2.py",
+                       "scripts/ia3_b.py", "scripts/response3_a.py",
+                       "scripts/response3_b.py", "scripts/ia4b.py",
+                       "scripts/ia3_a.py", "scripts/quarantine.py",
+                       "scripts/gen_pages.py"):
+            subprocess.run([sys.executable, script], cwd=ROOT, check=True,
+                           capture_output=True, text=True)
+        cls.sitemaps = "".join(
+            p.read_text() for p in SITE.glob("sitemap*.xml"))
+
+    def test_secondary_indexable_seo_and_sitemap(self):
+        for rel in self.INDEXABLE:
+            t = (SITE / rel / "index.html").read_text()
+            for needle in ('name="description"', 'rel="canonical"',
+                           'property="og:title"', 'property="og:image"',
+                           'hreflang="x-default"'):
+                self.assertIn(needle, t, f"{rel} missing {needle}")
+            self.assertNotIn('content="noindex', t, rel)
+            self.assertIn(f"https://freequota.pages.dev/{rel}/",
+                          self.sitemaps, f"{rel} not in sitemap")
+
+    def test_secondary_noindex_not_in_sitemap(self):
+        for rel in self.NOINDEX:
+            t = (SITE / rel / "index.html").read_text()
+            self.assertIn('name="robots" content="noindex,follow"', t, rel)
+            self.assertNotIn(f"https://freequota.pages.dev/{rel}/",
+                             self.sitemaps, f"{rel} must not be in sitemap")
+
+    def test_noscript_need_account_claim_newsletter(self):
+        for rel in ("need", "account", "es/account", "claim", "es/claim",
+                    "newsletter", "es/newsletter"):
+            t = (SITE / rel / "index.html").read_text()
+            self.assertIn("<noscript>", t, rel)
+
+    def test_guides_real_content_and_jobs_honest(self):
+        guides = (SITE / "guides/index.html").read_text()
+        self.assertIn("/best/free-llm-apis/", guides)
+        self.assertIn("/stack0/", guides)
+        self.assertGreater(len(guides), 1500)
+        jobs = (SITE / "jobs/index.html").read_text()
+        bot = json.loads((ROOT / "data/bot-status.json").read_text())
+        self.assertIn(str(bot["date"]), jobs)
+        self.assertIn("no autopublish", jobs)
+
+    def test_slo_honest_targets_can_fail(self):
+        slo = (SITE / "slo/index.html").read_text()
+        # Bot read rate counts fetch failures against it (not checked=100%).
+        self.assertIn("fetch failures count against", slo)
+        self.assertNotIn("Listings checked by the latest bot run", slo)
+        # Missed targets show as missed, not hidden.
+        self.assertIn("card rule is known", slo)
+        self.assertIn("✗ not met", slo)
+        self.assertIn("backlog", slo)

@@ -250,9 +250,14 @@ def main() -> None:
     # Lite dataset for first paint: search/card fields only; heavy fields
     # (notes, benchmark, regions...) load lazily from services.json.
     import json as _json
+    # paid_models/best_for/regions ride in lite too (cycle16): they are
+    # search-index text, so first paint must find them before the lazy
+    # enrich delta lands. regions is truncated like benchmark; the full
+    # text arrives in the delta and reindexes.
     keep = ("id","name","category","tagline","free_tier","card_required","expires",
             "url","source_url","verified_at","has_free_tier","offer_type","access_type","paid_from",
-            "use_cases","specialty","free_models","benchmark","service_status","context_window","trains_on_data_free",
+            "use_cases","specialty","free_models","paid_models","best_for","regions",
+            "benchmark","service_status","context_window","trains_on_data_free",
             "ads_free_tier","commercial_use_free","watermark_free","quality_tier",
             "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count",
             "generosity_score","generosity_coverage","generosity_provisional",
@@ -268,7 +273,7 @@ def main() -> None:
     # Benchmark text truncated in lite (search index only; full text
     # arrives with the services.json enrich and reindex).
     lite = [{k: (s.get(k) if k in explicit_null else
-                 s[k][:140] if k == "benchmark" and isinstance(s[k], str)
+                 s[k][:140] if k in ("benchmark", "regions") and isinstance(s[k], str)
                  else s[k])
              for k in keep
              if k in explicit_null or (k in s and s[k] not in (None, "", [])

@@ -2,7 +2,9 @@
 """Ideas2 A: search landing pages, transparency+donation goal, data
 journalism draft, IndexNow, dataset mirror manifest. Honest numbers only
 from data/services.json + data/changes.json; unknown stays unknown."""
-import datetime, hashlib, html, json, re, urllib.request
+import datetime, hashlib, html, json, re, sys, urllib.request
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from seo_head import seo_head
 from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,10 +26,13 @@ def stats(sv):
       "no_card":sum(s["card_required"] is False for s in sv),
       "card_unknown":sum(s["card_required"] is None for s in sv),
       "verified_through":max(s["verified_at"] for s in sv)}
-def page(title,body,lang="en"):
+def page(title,body,lang="en",path="/",description="",alternates=()):
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
       f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-      f'<title>{html.escape(title)} — FreeQuota</title></head><body>'
+      f'<title>{html.escape(title)} — FreeQuota</title>'
+      + seo_head(title, description or title, path, lang=lang,
+                 alternates=alternates)
+      + f'<link rel="stylesheet" href="/styles.css"></head><body>'
       f'<nav><a href="/">FreeQuota</a></nav><h1>{html.escape(title)}</h1>{body}'
       f'<footer>Verified against official pages · signed zorvanx · '
       f'<a href="/transparency/">Transparency</a></footer></body></html>\n')
@@ -42,7 +47,9 @@ def build(root=ROOT):
           f'verified through {st["verified_through"]}. Card unknown is never '
           f'counted as no-card. <a href="/?q={slug}">Open in search</a></p><ul>{items}</ul>')
         p=root/f"site/search/{slug}/index.html"; p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(page(title,body)); out.append(str(p.relative_to(root)))
+        p.write_text(page(title,body,path=f"/search/{slug}/",
+          description=f"{len(rows)} verified matches of {st['services']} tracked services, verified through {st['verified_through']}. Card unknown is never counted as no-card."))
+        out.append(str(p.relative_to(root)))
     goal=100; raised=0
     body=(f'<p>Dataset: {st["services"]} services, {st["free"]} with a free tier, '
       f'{st["no_card"]} confirmed no-card, {st["card_unknown"]} card unknown, '
@@ -67,10 +74,17 @@ def build(root=ROOT):
       '<li><a href="/data/manifest.json">Manifiesto de espejos con hashes</a></li>'
       '<li><a href="https://huggingface.co/datasets/zorvanx/freequota-free-tiers">Hugging Face</a></li>'
       '<li><a href="https://doi.org/10.5281/zenodo.25769525">DOI de Zenodo</a></li></ul>')
-    for rel,lang,title,bd in [("site/transparency/index.html","en","Transparency",body),
-                           ("site/es/transparency/index.html","es","Transparencia",body_es)]:
+    for rel,lang,title,bd,path,desc in [
+            ("site/transparency/index.html","en","Transparency",body,
+             "/transparency/",
+             f"Dataset: {st['services']} services, {st['free']} with a free tier, {st['no_card']} confirmed no-card, {st['card_unknown']} card unknown. Donation goal and dataset mirrors."),
+            ("site/es/transparency/index.html","es","Transparencia",body_es,
+             "/es/transparency/",
+             f"Datos: {st['services']} servicios, {st['free']} con nivel gratuito, {st['no_card']} confirmados sin tarjeta, {st['card_unknown']} con tarjeta desconocida. Meta de donaciones y espejos.")]:
         p=root/rel; p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(page(title,bd,lang)); out.append(rel)
+        p.write_text(page(title,bd,lang,path=path,description=desc,
+             alternates=(("en","/transparency/"),("es","/es/transparency/"))))
+        out.append(rel)
     (root/f"site/{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY+"\n")
     out.append(f"site/{INDEXNOW_KEY}.txt")
     cats=Counter(s["category"] for s in sv)

@@ -2,7 +2,10 @@
 """Response3 B: mutation, change classification, accuracy, budgets, claims,
 separate qualities, 5-state geography, infra expansion, DuckDB-compatible SQL.
 Honest unknowns; never blends quality dimensions into one score."""
-import json, re, sqlite3, copy
+import json, re, sqlite3, copy, sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent))
+from seo_head import seo_head
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -126,7 +129,9 @@ def page(d):
               f"<p>Qualities are separate, never blended. Reverify budget "
               f"{d['provider_budget']['total_reverify_hours']} hours, infra $0. "
               f"The category SQL cross-check runs when this page is generated.</p>")
-        p.write_text(f"<!doctype html><html lang='{lang}'><meta charset='utf-8'><title>{title} — FreeQuota</title><link rel='stylesheet' href='/styles.css'><main>{nav}<h1>{title}</h1>{body}<p><a href='/data/response3-b.json'>{'Datos JSON' if es else 'Data JSON'}</a></p></main></html>")
+        _desc=(f"{d['services']} servicios: calidades separadas, estados de geografía, correcciones publicadas y presupuesto de reverificación. Nunca una nota única mezclada." if es else f"{d['services']} services: separate qualities, geography states, published corrections and reverify budget. Never one blended score.")
+        _head=seo_head(title,_desc,'/es/calidad/' if es else '/quality/',lang=lang,alternates=(('en','/quality/'),('es','/es/calidad/')))
+        p.write_text(f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{title} — FreeQuota</title>{_head}<link rel='stylesheet' href='/styles.css'></head><body><main>{nav}<h1>{title}</h1>{body}<p><a href='/data/response3-b.json'>{'Datos JSON' if es else 'Data JSON'}</a></p></main></body></html>")
     # expose json under site/data
     q=ROOT/'site'/'data'/'response3-b.json'; q.parent.mkdir(exist_ok=True); q.write_text((ROOT/'data'/'response3-b.json').read_text())
 if __name__=='__main__':

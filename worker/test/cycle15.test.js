@@ -67,14 +67,14 @@ test("cycle15: duplicate API parameter is a 400 on every endpoint", () => {
   assert.equal(handleApi("/api/v1/services",
     new URLSearchParams("limit=2")).status, 200);
 });
-test("cycle15: API cache key is versioned __fqv=15", async () => {
+test("cycle15: API cache key is versioned __fqv=16", async () => {
   const store = new Map();
   const cache = { match: async k => store.get(k.url)?.clone(),
     put: async (k, v) => store.set(k.url, v) };
   await withCache(new Request("https://x/api/v1/services?q=fotos"),
     new URL("https://x/api/v1/services?q=fotos"),
     async () => new Response("{}"), cache);
-  assert.ok([...store.keys()].some(u => u.includes("__fqv=15")),
+  assert.ok([...store.keys()].some(u => u.includes("__fqv=16")),
     [...store.keys()].join(","));
 });
 

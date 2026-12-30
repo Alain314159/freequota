@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Starter stacks + ending-soon pages from verified fields only."""
-import json, re, html
+import json, re, html, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seo_head import seo_head
 ROOT=Path(__file__).resolve().parent.parent
 sv=json.loads((ROOT/'data/services.json').read_text())
 by={s['id']:s for s in sv}
@@ -14,7 +16,7 @@ STACKS={
 def esc(x): return html.escape(str(x or ''))
 def page(title,body,lang='en',path='/',description='',alternates=(),footer=None):
  es=lang=='es'
- alt=''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}">' for l,p in alternates)
+ alt=seo_head(title, description, path, lang=lang, alternates=alternates)
  if footer is None:
   footer=('Solo niveles gratuitos verificados; la tarjeta desconocida se muestra como desconocida, nunca se adivina. Los benchmarks describen calidad, no cuota gratuita.'
           if es else
@@ -22,8 +24,7 @@ def page(title,body,lang='en',path='/',description='',alternates=(),footer=None)
  return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
   f'<meta name="viewport" content="width=device-width,initial-scale=1">'
   f'<title>{esc(title)} — FreeQuota</title>'
-  f'<meta name="description" content="{esc(description)}">'
-  f'<link rel="canonical" href="{BASE}{path}">{alt}'
+  f'{alt}'
   f'<link rel="stylesheet" href="/styles.css"></head><body><main class="wrap">'
   f'<p><a href="{"/es/" if es else "/"}">FreeQuota</a></p>'
   f'<h1>{esc(title)}</h1>{body}<p>{footer}</p></main></body></html>')

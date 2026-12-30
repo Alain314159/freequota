@@ -500,7 +500,8 @@ function readUrlState() {
   state.view = ["table","summary"].includes(params.get("view")) ? params.get("view") : "cards"; state.table = state.view==="table";
   state.cat = params.get("cat") || "all";
   state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
-  state.country = /^[A-Z]{2}$/.test(params.get("country") || "") ? params.get("country") : "";
+  // Shared ISO validation: ?country=ZZ is not a country, canonicalize away.
+  state.country = FQSearch.normalizeCountry(params.get("country") || "");
   state.lang = params.get("lang") === "es" ? "es" : "en";
   state.includeUnknown = params.get("include_unknown") === "1";
   for (const k of ["commercial","notrain","noads","nowatermark"]) state[k] = params.get(k) === "1";

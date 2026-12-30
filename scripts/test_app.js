@@ -215,8 +215,12 @@ check("org: compact card details collapsed, lite dataset smaller", () => {
   assert.ok(html.includes('class="card-more"') && html.includes("More details"));
   const lite = JSON.parse(fs.readFileSync(path.join(root,"site","data","services-lite.json"),"utf8"));
   assert.strictEqual(lite.length, data.length);
-  assert.ok(fs.statSync(path.join(root,"site","data","services-lite.json")).size <
-            fs.statSync(path.join(root,"site","data","services.json")).size * 0.65);
+  // Cycle16: lite also carries paid_models/best_for/regions so search
+  // works at first paint; budget is on gzip (what phones download).
+  const zlib = require("node:zlib");
+  const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(root,"site","data",f))).length;
+  assert.ok(gz("services-lite.json") < gz("services.json") * 0.70,
+    "lite gzip " + gz("services-lite.json") + " vs full " + gz("services.json"));
   const idx = fs.readFileSync(path.join(root,"site","index.html"),"utf8");
   for (const id of ["catmap","active-filters","sortfilter","commercial","notrain","noads","nowatermark"])
     assert.ok(idx.includes(`id="${id}"`), id);
@@ -407,3 +411,30 @@ check("cycle15 duplicate params canonicalize, noscript, enrich delta", () => {
     "changes.json deferred to idle, not fetched with the dataset");
 });
 console.log("cycle15 checks passed");
+
+check("cycle16 lite search fields, country ISO, noscript pages", () => {
+  const lite = JSON.parse(fs.readFileSync(
+    path.join(root, "site", "data", "services-lite.json"), "utf8"));
+  const full = data;
+  // First paint: paid_models/best_for/regions are in lite, so search
+  // finds them before the enrich delta lands.
+  for (const k of ["paid_models", "best_for", "regions"]) {
+    const withField = full.filter(s => s[k]);
+    assert.ok(withField.length > 50, k + " present in dataset");
+    for (const s of withField) {
+      const l = lite.find(x => x.id === s.id);
+      assert.ok(l[k], `lite ${s.id} missing ${k} at first paint`);
+    }
+  }
+  const FQ = require(path.join(root, "site", "search-core.js"));
+  assert.equal(FQ.isIsoCountry("CU"), true);
+  assert.equal(FQ.isIsoCountry("ZZ"), false);
+  assert.equal(FQ.normalizeCountry("zz"), "");
+  assert.equal(FQ.ISO_COUNTRIES.size, 249);
+  for (const p of ["need", "account", "es/account", "claim", "es/claim",
+                   "newsletter", "es/newsletter"]) {
+    const h = fs.readFileSync(path.join(root, "site", p, "index.html"), "utf8");
+    assert.ok(h.includes("<noscript>"), p + " noscript");
+  }
+});
+console.log("cycle16 checks passed");

@@ -20,9 +20,16 @@ const EXPLICIT_NULL = ["card_required","expires","commercial_use_free","trains_o
   "generosity_basis","generosity_coverage","generosity_provisional",
   "listing_completeness","free_models","paid_models","best_for",
   "context_window"];
+// Internal keys (search index _idx, any _*) never leave the API.
+export function stripInternal(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {}))
+    if (!k.startsWith("_")) out[k] = v;
+  return out;
+}
 export function publicService(s) {
   // Unknown is explicit null, never a missing key and never false.
-  const out = { ...s, page_url: `${SITE}/services/${s.id}/` };
+  const out = { ...stripInternal(s), page_url: `${SITE}/services/${s.id}/` };
   for (const k of EXPLICIT_NULL) if (!(k in out)) out[k] = null;
   out.card_status = out.card_required === true ? "required"
     : out.card_required === false ? "not_required" : "unknown";
@@ -43,7 +50,18 @@ export function parseIntentQuery(q) {
     noMatch: parsed.noMatch };
 }
 
-export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0, includeUnknown = false } = {}) {
+// view=summary: compact rows for agents that only need to shortlist;
+// full records stay one /services/<slug> (or view=full) away.
+const SUMMARY_FIELDS = ["id","name","category","tagline","has_free_tier",
+  "offer_type","free_tier","card_required","card_status","expires",
+  "paid_from","access_type","verified_at","source_url","page_url",
+  "generosity_score","generosity_coverage","generosity_provisional"];
+export function summaryService(s) {
+  const full = publicService(s), out = {};
+  for (const k of SUMMARY_FIELDS) out[k] = full[k] ?? null;
+  return out;
+}
+export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0, includeUnknown = false, view = "full" } = {}) {
   // card: true = required, false = confirmed not required,
   // "unknown" = official page silent (card_required null). null = any.
   const r = FQSearch.coreSearch(SERVICES, {
@@ -70,7 +88,8 @@ export function searchServices({ q = "", category = "", card = null, free = null
     rescued: r.rescued, contradiction: r.contradiction,
     hidden_unknown: includeUnknown ? {} : r.hiddenUnknown,
     hidden_unknown_total: includeUnknown ? 0 : r.hiddenUnknownTotal,
-    results: page.map(publicService) };
+    view: view === "summary" ? "summary" : "full",
+    results: page.map(view === "summary" ? summaryService : publicService) };
 }
 
 export function getService(id) {
@@ -106,12 +125,12 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
   const requestedLimit = limit; limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
   const page = rows.slice(offset, offset + limit);
   return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100, limit_clamped: String(limit) !== String(requestedLimit ?? 20), since: since||null, until: until||null,
-    next_offset: offset + page.length < rows.length ? offset + page.length : null, results: page };
+    next_offset: offset + page.length < rows.length ? offset + page.length : null, results: page.map(stripInternal) };
 }
 
 export function serviceHistory(id){const s=getService(id);if(!s)return null;
  const rows=CHANGES.filter(c=>c.service_id===s.id||String(c.service||"").toLowerCase()===s.name.toLowerCase())
- .sort((a,b)=>b.date.localeCompare(a.date)).map(c=>({...c,evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
+ .sort((a,b)=>b.date.localeCompare(a.date)).map(c=>({...stripInternal(c),evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
  return {service:s,total:rows.length,changes:rows,conflicts:rows.filter(c=>c.conflict)};}
 export function datasetStats() {
   return {
@@ -125,6 +144,9 @@ export function datasetStats() {
     changes_tracked: CHANGES.length,
     latest_verified_at: META.latest_verified_at,
     generated_at: META.generated_at,
+    cache: { ttl_seconds: 3600, stale_if_error_seconds: 86400,
+      version: 16, header: "X-FreeQuota-Cache: HIT|MISS",
+      note: "public GET /api/v1 responses are cached 1h; errors are no-store" },
   };
 }
 
@@ -166,7 +188,7 @@ function boolParamStrict(params, name) {
   return b;
 }
 function validateServicesParams(params) {
-  checkParams(params, ["q", "category", "card", "free", "country", "limit", "offset", "include_unknown"]);
+  checkParams(params, ["q", "category", "card", "free", "country", "limit", "offset", "include_unknown", "view"]);
   const cardRaw = params.get("card");
   let card = null;
   if (cardRaw === "unknown") card = "unknown";
@@ -179,12 +201,15 @@ function validateServicesParams(params) {
   if (category && !SERVICES.some(s => s.category === category))
     throw bad(`unknown category: ${category} (see /api/v1/categories)`);
   const country = params.get("country") || "";
-  if (country && !/^[A-Za-z]{2}$/.test(country)) throw bad("country must be a 2-letter ISO code");
+  if (country && !FQSearch.isIsoCountry(country))
+    throw bad(`country must be an ISO 3166-1 alpha-2 code (got ${country.toUpperCase()}); ZZ/XX are not countries`);
+  const view = params.get("view") || "full";
+  if (!["full", "summary"].includes(view)) throw bad("view must be full or summary");
   return { q: params.get("q") || "", category, card,
     free: boolParamStrict(params, "free"), country,
     limit: intParam(params, "limit", { min: 1 }),
     offset: intParam(params, "offset", { min: 0 }),
-    includeUnknown: boolParamStrict(params, "include_unknown") === true };
+    includeUnknown: boolParamStrict(params, "include_unknown") === true, view };
 }
 function validateChangesParams(params) {
   checkParams(params, ["limit", "offset", "since", "until", "service", "type"]);
@@ -258,10 +283,12 @@ function openApi() {
         q("category", "Category slug (see /categories); unknown category is a 400"),
         q("card", "Card requirement filter", { type: "string", enum: ["true", "false", "unknown"] }),
         q("free", "Has a recurring free tier", { type: "boolean" }),
-        q("country", "ISO 3166-1 alpha-2; excludes only known-excluded, unknown region included",
+        q("country", "ISO 3166-1 alpha-2 (non-ISO is a 400); excludes only known-excluded, unknown region included",
           { type: "string", pattern: "^[A-Za-z]{2}$" }),
         q("include_unknown", "Let unknown intent values pass instead of hiding+counting them",
           { type: "boolean", default: false }),
+        q("view", "summary = compact shortlist rows; full = complete records (default). Internal _* keys are never returned",
+          { type: "string", enum: ["full", "summary"], default: "full" }),
         limit, offset]),
       [`/api/${API_VERSION}/services/{slug}`]: get("One service by slug", [slug],
         { 404: err("Service not found; Cache-Control: no-store") }),
@@ -286,7 +313,10 @@ export const MCP_TOOLS = [
       card_required: { type: "boolean", description: "false = no card required (confirmed); omit for any (see card_status for unknown)" },
       card_status: { type: "string", enum: ["required", "not_required", "unknown"],
         description: "required | not_required (confirmed) | unknown (official page silent); wins over card_required" },
-      has_free_tier: { type: "boolean" }, include_unknown: { type: "boolean", description: "let unknown intent values pass (counted in hidden_unknown otherwise)" }, limit: { type: "integer", minimum: 1, maximum: 100 }, offset: { type: "integer", minimum: 0 } } } },
+      has_free_tier: { type: "boolean" }, include_unknown: { type: "boolean", description: "let unknown intent values pass (counted in hidden_unknown otherwise)" },
+      country: { type: "string", description: "ISO 3166-1 alpha-2, e.g. CU; excludes only known-excluded, unknown region included and disclosed. A non-ISO value is warned about (warnings) and ignored, never silently applied" },
+      view: { type: "string", enum: ["full", "summary"], description: "summary = compact shortlist rows" },
+      limit: { type: "integer", minimum: 1, maximum: 100 }, offset: { type: "integer", minimum: 0 } } } },
   { name: "obtener_servicio", description: "Get one service by slug with free-tier limits, card requirement, verified_at and official source_url.",
     inputSchema: { type: "object", required: ["slug"], properties: { slug: { type: "string" } } } },
   { name: "listar_categorias", description: "List categories with service / free-tier / no-card counts.",
@@ -333,12 +363,22 @@ function validateToolArgs(name, args) {
 export function callTool(name, args = {}) {
   validateToolArgs(name, args);
   switch (name) {
-    case "buscar_servicios": return searchServices({ q: args.q || "", category: args.category || "",
+    case "buscar_servicios": {
+      const warnings = [];
+      let country = "";
+      if (args.country) {
+        if (FQSearch.isIsoCountry(args.country)) country = args.country.toUpperCase();
+        else warnings.push(`country '${args.country}' is not an ISO 3166-1 alpha-2 code; country filter ignored (the REST API answers 400 for this)`);
+      }
+      const out = searchServices({ q: args.q || "", category: args.category || "", country, view: args.view || "full",
       card: args.card_status === "unknown" ? "unknown"
         : args.card_status === "required" ? true
         : args.card_status === "not_required" ? false
         : typeof args.card_required === "boolean" ? args.card_required : null,
       free: typeof args.has_free_tier === "boolean" ? args.has_free_tier : null, limit: args.limit, offset: args.offset, includeUnknown: args.include_unknown === true });
+      if (country) out.country_notice = `country=${country}: only services known to exclude it are hidden; unknown-region services are included, so inclusion is not confirmed availability`;
+      if (warnings.length) out.warnings = warnings;
+      return out; }
     case "obtener_servicio": { const s = getService(args.slug);
       if (!s) throw new Error(`service not found: ${args.slug}`); return { service: s }; }
     case "listar_categorias": return { results: categories() };

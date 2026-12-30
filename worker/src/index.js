@@ -6,14 +6,14 @@ import { ADDR, USDT, TRANSFER, filterName, pledgeAmountMicro, formatMicro, match
 import { BADGE_SERVICES } from "./services-badge.js";
 import { handleApi, handleMcp } from "./agent-api.js";
 import { validateFollow, isAlertableChange, changeKey, alertPayload, alertEmail } from "./follow.js";
-import { SERVICES, CHANGES } from "./dataset.js";
+import { SERVICES, CHANGES, META } from "./dataset.js";
 import { handleNewsletter, queueWeeklyIssue } from "./newsletter.js";
 import { handleNotify, queueNotifyAlerts } from "./notify.js";
 import { handleClaim } from "./claim.js";
 import { handleAccount } from "./account.js";
 import { handleTrust, badgeReviewState } from "./trust.js";
 import { handleCommunity } from "./community.js";
-import { withCache } from "./cache-proxy.js";
+import { withCache, CACHE_VERSION } from "./cache-proxy.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
 // create a false positive nor block a real payment on its own.
@@ -27,7 +27,7 @@ const RPC_ENDPOINTS = [
 // it reports is then verified by receipt quorum before being recorded,
 // so a lying log source cannot create a donation or a paid sponsor.
 const LOGS_ENDPOINT = RPC_ENDPOINTS[1];
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Owner-Token, Authorization, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, X-Owner-Token, Authorization, MCP-Protocol-Version, Mcp-Session-Id", "Access-Control-Expose-Headers": "Mcp-Session-Id, X-FreeQuota-Cache, X-FreeQuota-Cache-Version, X-FreeQuota-Dataset-Generated, X-FreeQuota-Api-Version" };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", ...(s >= 400 ? { "Cache-Control": "no-store" } : {}), ...CORS } });
 async function rpc(url, method, params) {
   const ctl = new AbortController();
@@ -958,7 +958,11 @@ async function agentGate(req, env, kind, key) {
 // Errors are never cached: no-store on every >=400 agent response.
 const agentJson = (o, status = 200) => new Response(JSON.stringify(o), { status,
   headers: { "Content-Type": "application/json",
-    "Cache-Control": status >= 400 ? "no-store" : "public, max-age=3600", ...CORS } });
+    "Cache-Control": status >= 400 ? "no-store" : "public, max-age=3600, stale-if-error=86400",
+    "X-FreeQuota-Api-Version": "v1",
+    "X-FreeQuota-Cache-Version": CACHE_VERSION,
+    "X-FreeQuota-Dataset-Generated": String(META.generated_at || ""),
+    ...CORS } });
 
 
 // ---- Routing table: unknown routes are 404, known routes with a

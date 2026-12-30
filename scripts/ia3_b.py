@@ -3,8 +3,10 @@
 Existing: 3 rotating sponsors, Mi Stack account sync, free domain claim,
 category-segmented newsletter. This adds the public audit layer over them.
 Unknown stays unknown; debt is counted, never hidden."""
-import json, html
+import json, html, sys
 from collections import Counter
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from seo_head import seo_head
 from datetime import date
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -72,7 +74,13 @@ def page(r,es=False):
           f"<h2>Verification debt</h2><p>Freshness {fresh}; total debt score {r['debt_total_score']} "
           "(age days + 30 per key unknown).</p>")
         audit_h="Field-by-field audit"; cols=("Field","Present","Missing/unknown","Coverage")
-    return f"""<!doctype html><html lang="{'es' if es else 'en'}"><head><meta charset=utf-8><title>{t} — FreeQuota</title><link rel=stylesheet href=/styles.css></head><body>
+    _desc = (f"{r['services']} servicios, {r['free_tier']} con nivel gratuito recurrente, tarjeta desconocida {r['card_unknown']}: auditoría campo a campo y deuda de verificación."
+             if es else
+             f"{r['services']} services, {r['free_tier']} with a recurring free tier, card unknown {r['card_unknown']}: field-by-field audit and verification debt.")
+    _head = seo_head(t, _desc, "/es/transparency-report/" if es else "/transparency-report/",
+                     lang="es" if es else "en",
+                     alternates=(("en", "/transparency-report/"), ("es", "/es/transparency-report/")))
+    return f"""<!doctype html><html lang="{'es' if es else 'en'}"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} — FreeQuota</title>{_head}<link rel=stylesheet href=/styles.css></head><body>
 {nav}<h1>{t}</h1>{intro}<ol>{debt}</ol>
 <h2>{audit_h}</h2><table><tr><th>{cols[0]}</th><th>{cols[1]}</th><th>{cols[2]}</th><th>{cols[3]}</th></tr>{rows}</table>
 <p><a href="/data/ia3-b.json">JSON</a> · <a href="/{'es/' if es else ''}transparency/">{'Transparencia' if es else 'Transparency'}</a> · <a href="/sponsor/">Sponsor</a> · <a href="/claim/">Claim</a> · <a href="/newsletter/">Newsletter</a> · <a href="/account/">Mi Stack</a></p></body></html>"""

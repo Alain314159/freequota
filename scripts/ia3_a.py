@@ -3,8 +3,10 @@
 entity/offer versions, public/private plane, signed manifest, corrections,
 dependencies, cohorts, impact, complexity, category gate, SEO intent,
 Parquet (pyarrow when available), metrics. Derived only; never guesses."""
-import collections, hashlib, html, json, re
+import collections, hashlib, html, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seo_head import seo_head
 ROOT = Path(__file__).resolve().parent.parent
 def load(p, d=None):
     p = ROOT / p
@@ -101,27 +103,53 @@ def build():
     for rel in ("data/ia3a.json","site/data/ia3a.json"):
         (ROOT/rel).write_text(json.dumps(data, indent=1, ensure_ascii=False))
     # Pages: positioning/need + 6 blocks injected into service pages (idempotent)
-    page = lambda title, body: (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
-      f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)} — FreeQuota</title>"
-      f"<link rel=stylesheet href=/styles.css></head><body><main><h1>{esc(title)}</h1>{body}"
-      f"<p><a href=/>FreeQuota home</a></p></main></body></html>")
+    def page(title, body, path, description):
+        return (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
+          f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)} — FreeQuota</title>"
+          + seo_head(title, description, path, lang="en")
+          + f"<link rel=stylesheet href=/styles.css></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
+          f"<p><a href=/>FreeQuota home</a> · <a href=/services/>All services</a> · <a href=/best/>Categories</a></p></main></body></html>")
     d = ROOT/"site/positioning"; d.mkdir(parents=True, exist_ok=True)
     (d/"index.html").write_text(page("What FreeQuota is",
       f"<p>{esc(data['positioning'])}</p><p>{data['metrics']['services']} services, {data['metrics']['free']} with a free tier, "
-      f"{data['metrics']['card_unknown']} where the card rule is honestly not stated. Payment never buys ranking.</p>"))
+      f"{data['metrics']['card_unknown']} where the card rule is honestly not stated. Payment never buys ranking.</p>"
+      "<p>Start from the <a href=/best/>best-of lists by task</a>, the <a href=/guides/>guides</a> "
+      "or the <a href=/methodology/>methodology</a>; every claim links its official source.</p>",
+      "/positioning/",
+      f"Verified free tiers, not a directory of claims: {data['metrics']['services']} services checked against official pages, dated, unknown stays unknown. Payment never buys ranking."))
     d = ROOT/"site/need"; d.mkdir(parents=True, exist_ok=True)
+    need_cats = [("llm-api", "LLM API"), ("ai-coding", "AI coding"),
+                 ("image", "Image generation"), ("hosting", "Hosting"),
+                 ("database", "Database"), ("ai-app", "AI apps")]
+    need_counts = {c: sum(1 for s in services
+                           if s["category"] == c and s.get("has_free_tier"))
+                   for c, _ in need_cats}
+    options = "".join(
+        f'<option value="{c}">{label} ({need_counts[c]} verified free)</option>'
+        for c, label in need_cats)
+    static_links = " · ".join(
+        f'<a href="/free/{c}/">{label}: {need_counts[c]} verified free</a>'
+        for c, label in need_cats)
     (d/"index.html").write_text(page("Compare by need",
-      "<p>Pick a need; only verified fields filter, unknown never counts as a match.</p>"
-      "<label>Need <select id=n><option value=llm-api>LLM API</option><option value=ai-coding>AI coding</option>"
-      "<option value=image>Image</option><option value=hosting>Hosting</option></select></label> "
+      "<p>Pick a need; only verified fields filter, unknown never counts as a match. "
+      "Counts are services with a recurring free tier in that exact category.</p>"
+      "<noscript><p><strong>Without JavaScript</strong> this comparator cannot filter, "
+      f"but the same verified lists are static: {static_links}. "
+      "Or browse <a href=/best/>best-of lists</a> and <a href=/services/>all services</a>.</p></noscript>"
+      f"<label>Need <select id=n>{options}</select></label> "
       "<label><input type=checkbox id=nc> No card (confirmed)</label><p id=total role=status></p><ul id=r></ul>"
       "<script>fetch('/data/services-lite.json').then(r=>r.json()).then(all=>{const s=all.services||all;"
       "const run=()=>{const n=document.getElementById('n').value,nc=document.getElementById('nc').checked;"
-      "const m=s.filter(x=>x.has_free_tier&&x.category.includes(n)&&(!nc||x.card_required===false));"
+      "const m=s.filter(x=>x.has_free_tier&&x.category===n&&(!nc||x.card_required===false));"
       "document.getElementById('total').textContent=m.length+' verified match(es) in total, showing '+Math.min(30,m.length)+'. Unknown card never counts as no-card.';"
-      "document.getElementById('r').innerHTML=m"
-      ".slice(0,30).map(x=>'<li><a href=/services/'+x.id+'>'+x.name+'</a> — '+(x.free_tier||'')+'</li>').join('')||'<li>No verified match.</li>'};"
-      "document.getElementById('n').onchange=run;document.getElementById('nc').onchange=run;run()})</script>"))
+      "const ul=document.getElementById('r');ul.textContent='';"
+      "if(!m.length){const li=document.createElement('li');li.textContent='No verified match.';ul.appendChild(li);}"
+      "m.slice(0,30).forEach(x=>{const li=document.createElement('li');const a=document.createElement('a');"
+      "a.href='/services/'+x.id+'/';a.textContent=x.name;li.appendChild(a);"
+      "li.appendChild(document.createTextNode(' — '+(x.free_tier||'')+' · verified '+(x.verified_at||'')));ul.appendChild(li);})};"
+      "document.getElementById('n').onchange=run;document.getElementById('nc').onchange=run;run()})</script>",
+      "/need/",
+      "Compare verified free tiers by need: LLM API, AI coding, image, hosting, database. Only verified fields filter; unknown card never counts as no-card."))
     for s in services:
         p = ROOT/"site/services"/s["id"]/"index.html"
         if not p.exists(): continue

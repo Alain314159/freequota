@@ -82,7 +82,7 @@
   {
    "id": "agentgpt",
    "category": "ai-agents",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://agentgpt.reworkd.ai/plan",
    "verified_at": "2026-12-17",
    "check": [
@@ -137,19 +137,6 @@
    "has_free_tier": true,
    "source_url": "https://aiven.io/free-tier",
    "verified_at": "2026-12-17",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
-   "id": "akash-network",
-   "category": "ai-infra",
-   "has_free_tier": true,
-   "source_url": "https://akash.network/docs/getting-started/",
-   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -305,20 +292,7 @@
    "category": "ai-image-editing",
    "has_free_tier": false,
    "source_url": "https://www.aragon.ai/pricing",
-   "verified_at": "2026-12-29",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
-   "id": "arcads",
-   "category": "ai-video",
-   "has_free_tier": false,
-   "source_url": "https://help.arcads.ai/en/articles/17595066-how-does-arcads-pricing-work",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -433,7 +407,7 @@
   {
    "id": "baseten",
    "category": "ai-infra",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://docs.baseten.co/organization/billing",
    "verified_at": "2026-12-29",
    "check": [
@@ -446,7 +420,7 @@
   {
    "id": "beatoven",
    "category": "ai-audio",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://www.beatoven.ai/",
    "verified_at": "2026-12-17",
    "check": [
@@ -475,19 +449,6 @@
    "has_free_tier": true,
    "source_url": "https://bolt.new/~/pricing",
    "verified_at": "2026-12-18",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
-   "id": "botpress",
-   "category": "ai-support",
-   "has_free_tier": true,
-   "source_url": "https://botpress.com/blog/pricing-update-may-2026",
-   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -537,9 +498,9 @@
   {
    "id": "byword",
    "category": "ai-writing",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://byword.ai/pricing/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -901,7 +862,7 @@
   {
    "id": "deepgram",
    "category": "speech",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://deepgram.com/pricing",
    "verified_at": "2026-12-18",
    "check": [
@@ -914,7 +875,7 @@
   {
    "id": "deepl-api-developer",
    "category": "translation",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
    "verified_at": "2026-12-29",
    "check": [
@@ -1016,6 +977,19 @@
    ]
   },
   {
+   "id": "drift-salesloft",
+   "category": "ai-support",
+   "has_free_tier": false,
+   "source_url": "https://www.salesloft.com/company/newsroom/1-mind-partnership",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
    "id": "duolingo",
    "category": "ai-education",
    "has_free_tier": true,
@@ -1085,7 +1059,7 @@
    "category": "ai-resume",
    "has_free_tier": false,
    "source_url": "https://enhancv.com/pricing/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -1251,10 +1225,10 @@
   },
   {
    "id": "gamma-app",
-   "category": "ai-app",
-   "has_free_tier": true,
+   "category": "ai-presentations",
+   "has_free_tier": false,
    "source_url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
-   "verified_at": "2026-12-18",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -1449,7 +1423,7 @@
    "category": "ai-coding",
    "has_free_tier": false,
    "source_url": "https://www.greptile.com/pricing",
-   "verified_at": "2026-12-29",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -1486,7 +1460,7 @@
   {
    "id": "hailuo-minimax",
    "category": "video",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://hailuoai.video/doc/payment-policy.html",
    "verified_at": "2026-12-17",
    "check": [
@@ -1653,6 +1627,19 @@
    ]
   },
   {
+   "id": "io-net",
+   "category": "ai-infra",
+   "has_free_tier": true,
+   "source_url": "https://io.net/docs/guides/payment/io-intelligence-payments",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
    "id": "jetbrains-ai-assistant",
    "category": "ai-coding",
    "has_free_tier": true,
@@ -1744,6 +1731,19 @@
    ]
   },
   {
+   "id": "kimi-app",
+   "category": "ai-app",
+   "has_free_tier": true,
+   "source_url": "https://www.kimi.ai/resources/kimi-k3-pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
    "id": "kinde",
    "category": "auth",
    "has_free_tier": true,
@@ -1796,19 +1796,6 @@
    ]
   },
   {
-   "id": "krisp",
-   "category": "ai-audio",
-   "has_free_tier": false,
-   "source_url": "https://krisp.ai/pricing",
-   "verified_at": "2026-12-29",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
    "id": "lalal-ai",
    "category": "ai-audio",
    "has_free_tier": true,
@@ -1839,6 +1826,19 @@
    "category": "ai-audio",
    "has_free_tier": false,
    "source_url": "https://landr.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "lara-translate-api",
+   "category": "translation",
+   "has_free_tier": true,
+   "source_url": "https://developers.laratranslate.com/docs/pricing-page",
    "verified_at": "2026-12-17",
    "check": [
     "free_tier",
@@ -1918,6 +1918,19 @@
    "has_free_tier": true,
    "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
    "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "livekit",
+   "category": "video",
+   "has_free_tier": true,
+   "source_url": "https://livekit.com/pricing",
+   "verified_at": "2026-12-19",
    "check": [
     "free_tier",
     "card_required",
@@ -2147,19 +2160,6 @@
    ]
   },
   {
-   "id": "mixedbread",
-   "category": "embeddings",
-   "has_free_tier": true,
-   "source_url": "https://www.mixedbread.com/pricing",
-   "verified_at": "2026-12-17",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
    "id": "mixo",
    "category": "ai-design",
    "has_free_tier": true,
@@ -2269,6 +2269,19 @@
    "has_free_tier": true,
    "source_url": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
    "verified_at": "2026-12-29",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
+   "id": "naturalreader",
+   "category": "ai-audio",
+   "has_free_tier": true,
+   "source_url": "https://www.naturalreaders.com/webapp.html",
+   "verified_at": "2026-12-17",
    "check": [
     "free_tier",
     "card_required",
@@ -2411,19 +2424,6 @@
    "category": "ai-education",
    "has_free_tier": true,
    "source_url": "https://www.numerade.com",
-   "verified_at": "2026-12-17",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
-   "id": "nvidia-nim",
-   "category": "llm-api",
-   "has_free_tier": true,
-   "source_url": "https://build.nvidia.com/ibm",
    "verified_at": "2026-12-17",
    "check": [
     "free_tier",
@@ -2576,6 +2576,19 @@
    ]
   },
   {
+   "id": "perplexity-api",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
+   "verified_at": "2026-12-19",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
    "id": "perplexity-app",
    "category": "ai-app",
    "has_free_tier": true,
@@ -2671,19 +2684,6 @@
    "category": "ai-audio",
    "has_free_tier": false,
    "source_url": "https://play.ht/pricing",
-   "verified_at": "2026-12-17",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
-   "id": "plus-ai",
-   "category": "ai-presentations",
-   "has_free_tier": false,
-   "source_url": "https://plusai.com/pricing",
    "verified_at": "2026-12-17",
    "check": [
     "free_tier",
@@ -2941,10 +2941,10 @@
   },
   {
    "id": "reka",
-   "category": "llm-api",
-   "has_free_tier": true,
+   "category": "ai-video",
+   "has_free_tier": false,
    "source_url": "https://docs.reka.ai/vision/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -3072,7 +3072,7 @@
   {
    "id": "rev-ai",
    "category": "speech",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://www.rev.ai/pricing",
    "verified_at": "2026-12-17",
    "check": [
@@ -3137,7 +3137,7 @@
   {
    "id": "runware",
    "category": "image",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://runware.ai/pricing",
    "verified_at": "2026-12-29",
    "check": [
@@ -3149,23 +3149,10 @@
   },
   {
    "id": "runway",
-   "category": "video",
-   "has_free_tier": true,
+   "category": "ai-video",
+   "has_free_tier": false,
    "source_url": "https://runway.com/pricing",
-   "verified_at": "2026-12-19",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
-   "id": "sambanova-cloud",
-   "category": "llm-api",
-   "has_free_tier": true,
-   "source_url": "https://docs.sambanova.ai/docs/en/models/rate-limits.md",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -3293,7 +3280,7 @@
   {
    "id": "serper",
    "category": "search-api",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://serper.dev",
    "verified_at": "2026-12-17",
    "check": [
@@ -3395,6 +3382,19 @@
    ]
   },
   {
+   "id": "squarespace-ai",
+   "category": "ai-ecommerce",
+   "has_free_tier": false,
+   "source_url": "https://www.squarespace.com/pricing",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
    "id": "starryai",
    "category": "image",
    "has_free_tier": true,
@@ -3462,9 +3462,9 @@
   {
    "id": "submagic",
    "category": "ai-video",
-   "has_free_tier": true,
+   "has_free_tier": false,
    "source_url": "https://www.submagic.co/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -3987,8 +3987,8 @@
   "models": {
    "pay-as-you-go": 74,
    "unknown": 96,
-   "other": 56,
-   "subscription": 402
+   "other": 55,
+   "subscription": 403
   }
  },
  "candidates_reverify": [

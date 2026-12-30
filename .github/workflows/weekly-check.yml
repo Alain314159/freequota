@@ -110,6 +110,8 @@ jobs:
           python3 scripts/response3_a.py
           python3 scripts/response3_b.py
           pip install -q pyarrow && python3 scripts/ia3_a.py
+          python3 scripts/ia4b.py
+          python3 scripts/quarantine.py
       - name: Publish gate (counts agree on every surface)
         run: |
           python3 scripts/export_dataset.py --check

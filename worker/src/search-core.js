@@ -450,6 +450,18 @@ function scoreService(s, parsed) {
   return { score, matched, nameBonus, groupScores };
 }
 
+
+/* ISO 3166-1 alpha-2 country codes, shared by web/API/MCP so a country
+   filter means the same everywhere: the web canonicalizes an invalid
+   ?country= away, the API answers 400, MCP warns and ignores it.
+   "ZZ"/"XX" are not countries and never silently filter. */
+const ISO_COUNTRIES = new Set("AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" "));
+const isIsoCountry = (c) => ISO_COUNTRIES.has(String(c || "").toUpperCase());
+const normalizeCountry = (c) => {
+  const v = String(c || "").trim().toUpperCase();
+  return isIsoCountry(v) ? v : "";
+};
+
 /* ---------- filtering ---------- */
 const NEVER_RE = /^\s*(never|never expires|does not expire|do not expire|no expiry|permanent( free)?( tier)?)\s*[.;]?\s*$/i;
 const isNeverExpires = s => NEVER_RE.test(String(s.expires||"")) && !/reset|cap|bonus|credit|trial|lifetime/i.test(String(s.expires||""));
@@ -584,7 +596,8 @@ function coreSearch(services, f = {}) {
 const FQSearch = { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC,
   INTENT_FILTERS, INTENT_LABELS, parseQuery, decisionKeywords, indexService,
   scoreService, isNeverExpires, isTrialOffer, categoryLabel, accessLabel,
-  compareName, NAME_COLLATOR, passesFilters, coreSearch };
+  compareName, NAME_COLLATOR, passesFilters, coreSearch,
+  ISO_COUNTRIES, isIsoCountry, normalizeCountry };
 if (typeof module !== "undefined" && module.exports) module.exports = FQSearch;
 if (typeof globalThis !== "undefined") globalThis.FQSearch = FQSearch;
 

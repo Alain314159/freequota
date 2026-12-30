@@ -2,7 +2,9 @@
 """Response3 A: static no-JS core, ES layer, card/over-limit states,
 public dataset vs private engine, discrepancies/contradictions.
 Generates only its own pages; never guesses unknown fields."""
-import html, json, collections, datetime, pathlib
+import html, json, collections, datetime, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from seo_head import seo_head
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CARD={False:("no card required","sin tarjeta"),True:("card required","tarjeta requerida"),None:("card not stated","tarjeta no consta")}
 OVER={"stop":"stops","queue":"queues","degrade":"degrades","bill":"bills overage","unknown":"not stated"}
@@ -23,8 +25,15 @@ def contradictions(rows,today=None):
   if s.get("has_free_tier") and not s.get("free_tier"): out.append((s["id"],"free tier claimed, quota empty"))
   if not s.get("source_url"): out.append((s["id"],"missing official source"))
  return out
-def page(title,lang,body):
- return f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{esc(title)} · FreeQuota</title><link rel='stylesheet' href='/styles.css'></head><body><main>{body}</main><footer><a href='/'>FreeQuota</a> · <a href='/core/'>Core (no JS)</a> · <a href='/es/core/'>Núcleo ES</a> · <a href='/discrepancies/'>Discrepancies</a> · <a href='/data-boundary/'>Data boundary</a></footer></body></html>"
+SEO={('core','en'):('/core/','Static no-JavaScript core: every tracked service by category, card in 3 states, over-limit only when stated, verified date and official source.',(('en','/core/'),('es','/es/core/'))),
+('core','es'):('/es/core/','Núcleo estático sin JavaScript: cada servicio por categoría, tarjeta en 3 estados, al agotar solo si consta, fecha y fuente oficial.',(('en','/core/'),('es','/es/core/'))),
+('discrepancies','en'):('/discrepancies/','Discrepancies and contradictions published, not hidden: validator errors, open review warnings and internal contradictions with counts.',(('en','/discrepancies/'),('es','/es/discrepancias/'))),
+('discrepancies','es'):('/es/discrepancias/','Discrepancias y contradicciones publicadas, no ocultas: errores del validador, avisos de revisión abiertos y contradicciones internas con conteos.',(('en','/discrepancies/'),('es','/es/discrepancias/'))),
+('boundary','en'):('/data-boundary/','Data boundary: the public MIT dataset versus the private engine. What is published, what never is.',(('en','/data-boundary/'),('es','/es/limite-datos/'))),
+('boundary','es'):('/es/limite-datos/','Límite de datos: el dataset público MIT frente al motor privado. Qué se publica y qué nunca.',(('en','/data-boundary/'),('es','/es/limite-datos/')))}
+def page(title,lang,body,kind='core'):
+ path,desc,alts=SEO[(kind,lang)]
+ return f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{esc(title)} · FreeQuota</title>{seo_head(title,desc,path,lang=lang,alternates=alts)}<link rel='stylesheet' href='/styles.css'></head><body><main>{body}</main><footer><a href='/'>FreeQuota</a> · <a href='/core/'>Core (no JS)</a> · <a href='/es/core/'>Núcleo ES</a> · <a href='/discrepancies/'>Discrepancies</a> · <a href='/data-boundary/'>Data boundary</a></footer></body></html>"
 def core(rows,lang):
  es=lang=="es"; by=collections.defaultdict(list)
  for s in rows: by[s.get("category") or "other"].append(s)
@@ -38,7 +47,7 @@ def core(rows,lang):
    card=card_state(s.get("card_required"))[1 if es else 0]
    parts.append(f"<li><a href='/services/{esc(s['id'])}/'><b>{esc(s['name'])}</b></a> — {esc(s.get('free_tier') or ('sin nivel gratuito' if es else 'no free tier'))} · {card} · {'al agotar' if es else 'over limit'}: {esc(over_state(s))} · {'verificado' if es else 'verified'} {esc(s.get('verified_at'))} · <a href='{esc(s.get('source_url'))}' rel='noopener'>{'fuente oficial' if es else 'official source'}</a></li>")
   parts.append("</ul>")
- return page("Núcleo" if es else "Core",lang,"".join(parts))
+ return page("Núcleo" if es else "Core",lang,"".join(parts),kind="core")
 def discrepancies(rows,conflicts,lang="en"):
  es=lang=="es"; contra=contradictions(rows)
  counts=collections.Counter(str(s.get("card_required")) for s in rows)
@@ -66,12 +75,12 @@ def discrepancies(rows,conflicts,lang="en"):
  body+="<ul>"+"".join(f"<li><a href='/services/{esc(i)}/'>{esc(i)}</a>: {esc(r)}</li>" for i,r in contra[:200])+"</ul>"
  if conflicts: body+="<pre>"+esc(json.dumps(conflicts,indent=1)[:8000])+"</pre>"
  body+=f"<p>{'Nada se corrige en silencio: cada discrepancia queda publicada hasta resolverla con fuente oficial.' if es else 'Nothing is silently fixed: each discrepancy stays published until resolved with an official source.'}</p>"
- return page("Discrepancias" if es else "Discrepancies",lang,body)
+ return page("Discrepancias" if es else "Discrepancies",lang,body,kind="discrepancies")
 def boundary(lang="en"):
  es=lang=="es"
  body=("<h1>Límite de datos: público vs motor privado</h1><h2>Público (MIT)</h2><p>Dataset de servicios, cuotas, tarjeta en 3 estados, al-agotar si consta, fecha y fuente oficial, historial de cambios aceptados, API/MCP de lectura.</p><h2>Privado (nunca publicado)</h2><p>Colas internas de revisión, señales sin verificar, secretos, analítica cruda, correos de suscriptores/dueños. El motor privado propone; solo lo verificado y aceptado entra al dataset público.</p>" if es else
  "<h1>Data boundary: public dataset vs private engine</h1><h2>Public (MIT)</h2><p>Service dataset, quotas, 3-state card, over-limit when stated, verification date and official source, accepted-change history, read-only API/MCP.</p><h2>Private (never published)</h2><p>Internal review queues, unverified signals, secrets, raw analytics, subscriber/owner emails. The private engine proposes; only verified, accepted facts enter the public dataset.</p>")
- return page("Data boundary",lang,body)
+ return page("Límite de datos" if es else "Data boundary",lang,body,kind="boundary")
 def main():
  rows=json.loads((ROOT/"data/services.json").read_text())
  conflicts=json.loads((ROOT/"data/conflicts.json").read_text()) if (ROOT/"data/conflicts.json").exists() else []
