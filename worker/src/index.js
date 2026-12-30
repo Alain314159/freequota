@@ -13,6 +13,7 @@ import { handleClaim } from "./claim.js";
 import { handleAccount } from "./account.js";
 import { handleTrust, badgeReviewState } from "./trust.js";
 import { handleCommunity } from "./community.js";
+import { withCache } from "./cache-proxy.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
 // create a false positive nor block a real payment on its own.
@@ -971,8 +972,10 @@ export default {
         if (req.method !== "GET") return json({ error: "read-only API: GET only" }, 405);
         if (!(await agentGate(req, env, "api_request", url.pathname.slice(0, 60))))
           return json({ error: "rate limit: 120/min" }, 429);
-        const r = handleApi(url.pathname, url.searchParams);
-        if (r) return agentJson(r.body, r.status);
+        return withCache(req, url, async () => {
+          const r = handleApi(url.pathname, url.searchParams);
+          return r ? agentJson(r.body, r.status) : json({ error: "not found" }, 404);
+        });
       }
       if (url.pathname === "/api/pledge" && req.method === "POST") return pledge(req, env);
       if (url.pathname === "/api/claim" && req.method === "POST") return claim(req, env);
