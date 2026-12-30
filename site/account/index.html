@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passwordless account | FreeQuota</title><meta name="description" content="Sync favorites with a magic link; optional public stack."><link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://freequota.pages.dev/account/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/account/"><link rel="alternate" hreflang="es" href="https://freequota.pages.dev/es/account/">
+<link rel="stylesheet" href="/styles.css"></head><body><div class="wrap">
+<header style="padding:24px 0"><a href="/">← FreeQuota</a> <span style="float:right"><a href="/es/account/">Español</a></span></header>
+<main data-retention="account"><h1>Passwordless account</h1><p>No password: we email a one-time link (15 minutes). Your favorites (Mi Stack) sync across devices. A public stack is optional and published only if you tick it.</p>
+<form data-request><p><label>Email <input type="email" name="email" required autocomplete="email"></label></p>
+<p style="display:none"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><label><input type="checkbox" name="consent" required> Email me the sign-in link.</label></p>
+<button type="submit">Send sign-in link</button></form>
+<p><button type="button" data-sync>Sync favorites now</button></p>
+<h2>Public stack & README card</h2>
+<form data-public><p><label>Slug <input name="slug" required pattern="[a-z0-9][a-z0-9-]{2,39}" placeholder="my-stack"></label>
+<label>Title <input name="title" required maxlength="80"></label></p>
+<p><label><input type="checkbox" name="public"> Make public (anyone with the link can see it)</label></p>
+<button type="submit">Save stack</button></form>
+<p><label>README Markdown<br><textarea data-readme rows="3" cols="70" readonly></textarea></label></p>
+<p><button type="button" data-delete>Delete my account</button></p><p data-status role="status"></p><div data-out></div></main>
+<footer><a href="/account/">Account</a> · <a href="/stack0/">Stack-0</a> · <a href="/quiz/">Quiz</a> · <a href="/privacy/">Privacy</a></footer>
+</div><script type="module" src="/retention.js"></script><script defer src="/analytics.js"></script></body></html>

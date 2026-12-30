@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuenta sin contraseña | FreeQuota</title><meta name="description" content="Sincroniza favoritos con enlace mágico; stack público opcional."><link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://freequota.pages.dev/es/account/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/account/"><link rel="alternate" hreflang="es" href="https://freequota.pages.dev/es/account/">
+<link rel="stylesheet" href="/styles.css"></head><body><div class="wrap">
+<header style="padding:24px 0"><a href="/es/">← FreeQuota</a> <span style="float:right"><a href="/account/">English</a></span></header>
+<main data-retention="account"><h1>Cuenta sin contraseña</h1><p>Sin contraseña: te enviamos un enlace de un solo uso (15 minutos). Tus favoritos (Mi Stack) se sincronizan entre dispositivos. El stack público es opcional y solo se publica si lo marcas.</p>
+<form data-request><p><label>Email <input type="email" name="email" required autocomplete="email"></label></p>
+<p style="display:none"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><label><input type="checkbox" name="consent" required> Envíame el enlace de acceso.</label></p>
+<button type="submit">Enviar enlace</button></form>
+<p><button type="button" data-sync>Sincronizar favoritos ahora</button></p>
+<h2>Stack público y tarjeta README</h2>
+<form data-public><p><label>Slug <input name="slug" required pattern="[a-z0-9][a-z0-9-]{2,39}" placeholder="my-stack"></label>
+<label>Título <input name="title" required maxlength="80"></label></p>
+<p><label><input type="checkbox" name="public"> Hacer público (visible para cualquiera con el enlace)</label></p>
+<button type="submit">Guardar stack</button></form>
+<p><label>README Markdown<br><textarea data-readme rows="3" cols="70" readonly></textarea></label></p>
+<p><button type="button" data-delete>Borrar mi cuenta</button></p><p data-status role="status"></p><div data-out></div></main>
+<footer><a href="/account/">Cuenta</a> · <a href="/stack0/">Stack-0</a> · <a href="/quiz/">Quiz</a> · <a href="/privacy/">Privacidad</a></footer>
+</div><script type="module" src="/retention.js"></script><script defer src="/analytics.js"></script></body></html>
