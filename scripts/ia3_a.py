@@ -85,7 +85,7 @@ def build():
     data["signed_manifest"] = manifest
     for rel in ("data/ia3a.json","site/data/ia3a.json"):
         p = ROOT/rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(data, indent=1, ensure_ascii=False))
-    (ROOT/"site/data/manifest.json").write_text(json.dumps(manifest, indent=1))
+    (ROOT/"site/data/signed-manifest.json").write_text(json.dumps(manifest, indent=1))
     # Parquet when pyarrow exists (CI installs it); honest status otherwise.
     status = "pyarrow unavailable locally; CI writes site/data/services.parquet"
     try:

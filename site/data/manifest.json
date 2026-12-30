@@ -1,9 +1,52 @@
 {
- "files": {
-  "data/services.json": "7b0836ade6edeb3906b40a00e211618874765499f572832bd00555cf7ddf061b",
-  "data/changes.json": "89a50db8edee072760de6660a2da55ab71a8e7584c1a1e5acae7041cb59a96fa"
- },
- "algorithm": "sha256",
- "signer": "zorvanx",
- "manifest_hash": "bcee0fff1decef44e84d8fa3d66fe590e52655cb8762799ce65f46613d93ad39"
+  "dataset": "FreeQuota — verified free tiers",
+  "source": "data/services.json",
+  "site": "https://freequota.pages.dev",
+  "repo": "https://github.com/Alain314159/freequota",
+  "services": 628,
+  "with_free_tier": 462,
+  "without_free_tier": 166,
+  "latest_verified_at": "2026-12-29",
+  "license": "MIT",
+  "zenodo": {
+    "concept_doi": "10.5281/zenodo.25769525",
+    "version_doi": "10.5281/zenodo.25769526",
+    "creator": "zorvanx",
+    "url": "https://doi.org/10.5281/zenodo.25769525"
+  },
+  "huggingface": "https://huggingface.co/datasets/zorvanx/freequota-free-tiers",
+  "files": {
+    "data/hf-kaggle/LICENSE.md": {
+      "sha256": "f360fbeb2ad6ac765a1a3291439f32a4eb78cc9a031a293d6b56911be9ea694a",
+      "bytes": 213
+    },
+    "data/hf-kaggle/README.md": {
+      "sha256": "dcaf3f58f47e8061492263bc277cbbe5e240b09ac177ed4feb59d1a0e343e13c",
+      "bytes": 4768
+    },
+    "data/hf-kaggle/kaggle-dataset-metadata.json": {
+      "sha256": "58df32e5915a2c7a156b2fbaa37a83796a35935822fbe265014ae9e199c5052e",
+      "bytes": 509
+    },
+    "data/hf-kaggle/services.csv": {
+      "sha256": "f04933e6a7d6fc65967acc62a4b830afa4e2f1b15b6ec85e1de347df713ce35e",
+      "bytes": 459641
+    },
+    "data/hf-kaggle/services.json": {
+      "sha256": "7b0836ade6edeb3906b40a00e211618874765499f572832bd00555cf7ddf061b",
+      "bytes": 770455
+    },
+    "data/regions-structured.json": {
+      "sha256": "a7b30e2a9453c16435be1070f5b346e1d0db9c4247854bcc4d75914b1610ee1f",
+      "bytes": 133045
+    },
+    "site/data/schema.md": {
+      "sha256": "2bf9d26d8b2adc6f40c7cc2a71f77d80eb70f758a9647f1f90c8e0ebb0e2db7d",
+      "bytes": 3501
+    },
+    "site/data/services.csv": {
+      "sha256": "f04933e6a7d6fc65967acc62a4b830afa4e2f1b15b6ec85e1de347df713ce35e",
+      "bytes": 459641
+    }
+  }
 }

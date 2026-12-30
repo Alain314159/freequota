@@ -1,5 +1,5 @@
 import { ADDR, USDT, TRANSFER, filterName, pledgeAmountMicro, formatMicro, matchesPledge, parseTransferLog,
-  validateEvent, serviceBadge, MIN_CONFIRMATIONS, RPC_QUORUM, SPONSOR_AMOUNT_MICRO, SPONSOR_PERIOD_DAYS, SPONSOR_RESERVE_MS,
+  validateEvent, serviceBadge, badgeSvg, MIN_CONFIRMATIONS, RPC_QUORUM, SPONSOR_AMOUNT_MICRO, SPONSOR_PERIOD_DAYS, SPONSOR_RESERVE_MS,
   decideQuorum, sponsorPaymentCheck, validateSponsorCopy, sponsorEffectiveStatus, sponsorBlocksSlot,
   SPONSOR_SLOTS, SPONSOR_CLICK_GUARANTEE, SPONSOR_PRICE_LOCK_MONTHS, sponsorGuarantee, addMonthsMs,
   timingSafeEqualStr } from "./lib.js";
@@ -10,7 +10,7 @@ import { SERVICES, CHANGES } from "./dataset.js";
 import { handleNewsletter, queueWeeklyIssue } from "./newsletter.js";
 import { handleClaim } from "./claim.js";
 import { handleAccount } from "./account.js";
-import { handleTrust } from "./trust.js";
+import { handleTrust, badgeReviewState } from "./trust.js";
 import { handleCommunity } from "./community.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
@@ -915,7 +915,10 @@ async function stats(env) {
     privacy: "Daily IP-hash uniques for all except DNT/opt-out; cookie ID only with consent, stored hashed; IP never raw (daily-rotating salted hash); country aggregate; no fingerprint/cross-site; retention max 13 months; DNT/opt-out respected." });
 }
 async function badge(id, env) {
-  const b = serviceBadge(BADGE_SERVICES[id]);
+  let b = serviceBadge(BADGE_SERVICES[id]);
+  const review = await badgeReviewState(env, id);
+  if (review.under_review && BADGE_SERVICES[id])
+    b = { status: 200, svg: badgeSvg("FreeQuota", "under review", "#d4a017") };
   if (env?.DB) { // aggregate badge fetches per service; no IP/ID stored
     try { await ensureAnalytics(env); await countEvent(env, dayOf(Date.now()), "badge_fetch", id); }
     catch { /* badge must never break */ }

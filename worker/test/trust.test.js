@@ -295,3 +295,11 @@ test("index wiring: seal, verify.json and report routes answer", async () => {
       "/badge/<service-id>/verify.json", "/api/report"])
     assert.ok(root.endpoints.includes(ep), ep);
 });
+
+test("reporter reputation tiers + badge under review threshold", async () => {
+  const { reputationTier, BADGE_UNDER_REVIEW_MIN_REPORTERS } = await import("../src/trust.js");
+  assert.equal(reputationTier(0, 0).tier, "new");
+  assert.equal(reputationTier(9, 1).tier, "trusted");
+  assert.equal(reputationTier(1, 9).tier, "low");
+  assert.equal(BADGE_UNDER_REVIEW_MIN_REPORTERS, 3);
+});

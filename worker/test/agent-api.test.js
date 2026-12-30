@@ -64,3 +64,15 @@ test("mcp initialize/tools/list/call + errors", () => {
   assert.equal(handleMcp({ jsonrpc: "2.0", id: 5, method: "nope" }).body.error.code, -32601);
   assert.equal(handleMcp({ nope: true }).status, 400);
 });
+
+test("changes since/until/service/type/offset", async () => {
+  const { recentChanges } = await import("../src/agent-api.js");
+  const all = recentChanges({ limit: 100 });
+  assert.ok(all.total >= 100 && all.next_offset === 100 || all.total <= 100);
+  const since = recentChanges({ since: "2026-12-29", limit: 100 });
+  assert.ok(since.results.every(c => c.date >= "2026-12-29"));
+  assert.equal(recentChanges({ since: "29-12-2026" }).error, "since/until must be YYYY-MM-DD");
+  const page2 = recentChanges({ limit: 5, offset: 5 });
+  assert.notEqual(page2.results[0].date + page2.results[0].service,
+                  all.results[0].date + all.results[0].service);
+});

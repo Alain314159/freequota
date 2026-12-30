@@ -241,6 +241,35 @@ async function reportCreate(req, env, now) {
     note: "Stored for human review against the official source; nothing changes automatically." }, 201);
 }
 
+export function reputationTier(accepted, dismissed) {
+  const reviewed = accepted + dismissed;
+  const score = reviewed ? Math.round(100 * accepted / reviewed) : null;
+  const tier = reviewed < 3 ? "new" : score >= 80 ? "trusted" : score >= 50 ? "mixed" : "low";
+  return { accepted, dismissed, reviewed, score, tier,
+    note: "Reputation only orders the human review queue; it never edits data, ranking or badges by itself." };
+}
+export async function reporterReputation(env, reporterHash) {
+  await ensureReports(env);
+  const rows = (await env.DB.prepare(`SELECT status,COUNT(*) c FROM service_reports
+    WHERE reporter_hash=? AND status IN ('accepted','dismissed') GROUP BY status`)
+    .bind(reporterHash).all()).results;
+  const m = Object.fromEntries(rows.map(r => [r.status, r.c]));
+  return reputationTier(m.accepted || 0, m.dismissed || 0);
+}
+export const BADGE_UNDER_REVIEW_MIN_REPORTERS = 3;
+export async function badgeReviewState(env, serviceId) {
+  if (!env?.DB) return { service_id: serviceId, under_review: false, pending_reporters: 0 };
+  try {
+    await ensureReports(env);
+    const row = await env.DB.prepare(`SELECT COUNT(DISTINCT reporter_hash) c
+      FROM service_reports WHERE service_id=? AND status='pending_review'`)
+      .bind(serviceId).first();
+    const n = row?.c || 0;
+    return { service_id: serviceId, under_review: n >= BADGE_UNDER_REVIEW_MIN_REPORTERS,
+      pending_reporters: n, threshold: BADGE_UNDER_REVIEW_MIN_REPORTERS,
+      note: "Under review means several independent reports await human checking against the official source; the verified badge text does not change until a human accepts a change." };
+  } catch { return { service_id: serviceId, under_review: false, pending_reporters: 0 }; }
+}
 async function reportQueue(req, env) {
   const gate = adminGate(req, env); if (gate) return gate;
   await ensureReports(env);
@@ -248,9 +277,14 @@ async function reportQueue(req, env) {
   if (!["pending_review", "accepted", "dismissed"].includes(status))
     return json({ error: "status must be pending_review, accepted or dismissed" }, 400);
   const rows = (await env.DB.prepare(`SELECT id,service_id,option,note,source_url,
-    status,created_at,reviewed_at,review_note FROM service_reports
+    status,created_at,reviewed_at,review_note,reporter_hash FROM service_reports
     WHERE status=? ORDER BY created_at,id LIMIT 100`).bind(status).all()).results;
-  return json({ status, reports: rows.map(r => ({ ...r,
+  const reps = {};
+  for (const r of rows) if (!(r.reporter_hash in reps))
+    reps[r.reporter_hash] = await reporterReputation(env, r.reporter_hash);
+  const sorted = [...rows].sort((a,b) => (reps[b.reporter_hash].score ?? 50) - (reps[a.reporter_hash].score ?? 50) || a.created_at - b.created_at);
+  return json({ status, reports: sorted.map(r => ({ ...r, reporter_hash: undefined,
+    reporter_reputation: reps[r.reporter_hash],
     service: SERVICE_BY_ID.get(r.service_id)?.name || r.service_id,
     created_at: new Date(r.created_at).toISOString(),
     reviewed_at: r.reviewed_at ? new Date(r.reviewed_at).toISOString() : null })) });
@@ -315,6 +349,11 @@ export async function handleTrust(req, env, { now = Date.now() } = {}) {
     return json({ options: REPORT_OPTIONS,
       note: "One-tap reports are stored for human review; nothing changes automatically." }, 200, true);
   if (p === "/api/report" && req.method === "POST") return reportCreate(req, env, now);
+  const badgeStatus = p.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\/status\.json$/);
+  if (badgeStatus && req.method === "GET") {
+    if (!BADGE_SERVICES[badgeStatus[1]]) return json({ error: "unknown service_id" }, 404);
+    return json(await badgeReviewState(env, badgeStatus[1]), 200, true);
+  }
   if (p === "/api/report/queue" && req.method === "GET") return reportQueue(req, env);
   if (p === "/api/report/review" && req.method === "POST") return reportReview(req, env, now);
   if (p.startsWith("/api/provider-seal/") || p.startsWith("/api/report"))

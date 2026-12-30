@@ -1,0 +1,9 @@
+{
+ "files": {
+  "data/services.json": "7b0836ade6edeb3906b40a00e211618874765499f572832bd00555cf7ddf061b",
+  "data/changes.json": "89a50db8edee072760de6660a2da55ab71a8e7584c1a1e5acae7041cb59a96fa"
+ },
+ "algorithm": "sha256",
+ "signer": "zorvanx",
+ "manifest_hash": "bcee0fff1decef44e84d8fa3d66fe590e52655cb8762799ce65f46613d93ad39"
+}
