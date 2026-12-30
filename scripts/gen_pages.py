@@ -953,9 +953,9 @@ for s in services:
     if not free:
         banner = (
             '<p role="note" style="border:2px solid currentColor;'
-            'border-radius:8px;padding:12px 16px"><strong>No free tier.</strong> '
-            f"{esc(s['name'])} does not currently offer a free tier. "
-            "Any trial, credit or paid details below are listed so you can "
+            'border-radius:8px;padding:12px 16px"><strong>No recurring free tier.</strong> '
+            f"{esc(s['name'])} does not currently offer a recurring free tier. "
+            "Any one-time trial, credit or paid details below are labelled as such so you can "
             'compare — see the <a href="#alternatives">alternatives</a> '
             "for options with a real free tier.</p>"
         )
@@ -1101,7 +1101,7 @@ for s in services:
         '<section aria-label="Verified free-tier facts" style="border:1px solid '
         'currentColor;border-radius:8px;padding:12px 16px;margin:16px 0">'
         "<h2>Verified facts</h2><ul>"
-        f"<li><strong>Exact free quota:</strong> {esc(s.get('free_tier'))}</li>"
+        f"<li><strong>{'Exact free quota' if free else 'Trial/credit or offer (not a recurring free tier)'}:</strong> {esc(s.get('free_tier'))}</li>"
         f"<li><strong>Card required:</strong> {esc(card_label)}</li>"
         f"<li><strong>Over the limit:</strong> {esc(over_limit)}</li>"
         + trap_items
@@ -1130,7 +1130,8 @@ for s in services:
         '<span data-follow-status role="status"></span></form></section>'
     )
     owner_badge = (
-        f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} free tier '
+        f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} '
+        f'{"free tier" if free else "no recurring free tier"} '
         f'verified {esc(s.get("verified_at"))}]'
         f'(https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg)]'
         f'({BASE}/services/{esc(s["id"])}/)</code></p>'

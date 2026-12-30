@@ -265,3 +265,24 @@ check("cycle7 donate/stack/search/compare/css regressions", () => {
   assert.ok(data.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_provisional===true));
 });
 console.log("cycle7 checks passed");
+
+check("cycle9 tencent trial label, short pills, disabled css, stack0/compare state", () => {
+  const ten = data.find(s=>s.id==="tencent-tokenhub-hunyuan");
+  assert.equal(ten.has_free_tier, false);
+  assert.ok(app.isTrialOffer(ten));
+  assert.ok(/No recurring free tier\. One-time trial\/credit: New-user package: 1M/.test(app.freeTierText(ten)));
+  assert.ok(!/No free tier\. No free tier/.test(app.freeTierText(ten)));
+  const card = app.cardHtml(ten);
+  assert.ok(/One-time trial\/credit \(not a recurring free tier\)/.test(card));
+  assert.ok(/Trial\/credit only/.test(card) && /Expires 2026-12-31/.test(card));
+  assert.ok(!/Paid: pay-as-you-go per token, e\.g\./.test(card), "long paid prose not a pill");
+  const css = fs.readFileSync(path.join(root,"site","styles.css"),"utf8");
+  assert.ok(/\.btn:disabled,button\.copy:disabled/.test(css));
+  const appSrc = fs.readFileSync(path.join(root,"site","app.js"),"utf8");
+  assert.ok(/state\.compareOpen = state\.compare\.length >= 2 && state\.compareFromUrl/.test(appSrc));
+  assert.ok(/Add one more service to compare/.test(appSrc));
+  assert.ok(/finally \{ showAmount\(\); \}/.test(appSrc));
+  const ret = fs.readFileSync(path.join(root,"site","retention.js"),"utf8");
+  assert.ok(/Unknown category in the link/.test(ret) && /rejected/.test(ret));
+});
+console.log("cycle9 checks passed");

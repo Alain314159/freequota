@@ -273,9 +273,18 @@ async function init(root) {
         `<label style="display:inline-block;margin:2px 10px 2px 0"><input type="checkbox" name="cat" value="${esc(c)}"> ${esc(categoryLabel(c))}</label>`).join("");
       // Shareable state: ?cats=llm-api,database&nocard=1 rebuilds the stack.
       const qp = new URLSearchParams(location.search);
-      const wanted = (qp.get("cats") || "").split(",").filter(c => cats.includes(c));
+      const asked = [...new Set((qp.get("cats") || "").split(",").map(c => c.trim()).filter(Boolean))];
+      const wanted = asked.filter(c => cats.includes(c));
+      const rejected = asked.filter(c => !cats.includes(c));
       wanted.forEach(c => { const box = form.querySelector(`input[name="cat"][value="${CSS.escape(c)}"]`); if (box) box.checked = true; });
       if (qp.get("nocard") === "1" && form.nocard) form.nocard.checked = true;
+      if (rejected.length) {
+        const warn = document.createElement("p");
+        warn.setAttribute("role", "alert");
+        warn.textContent = t("Unknown category in the link (ignored, no verified free tier there): ",
+          "Categoría desconocida en el enlace (ignorada, sin nivel gratuito verificado ahí): ") + rejected.join(", ");
+        form.before(warn);
+      }
       if (wanted.length) setTimeout(() => form.requestSubmit(), 0);
     } else {
       const uses = [...new Set(services.flatMap(s => s.use_cases || []))].sort();

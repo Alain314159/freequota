@@ -161,12 +161,25 @@ const byId = (id) => state.services.find((s) => s.id === id) || null;
 const activeStackIds = () => state.sharedStack || state.stack;
 
 const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "unknown");
+/* One-time trial/credit/package is not a recurring free tier: label it as
+   such instead of a bare "No free tier" beside "1M free tokens". */
+const isTrialOffer = (s) => s.has_free_tier === false &&
+  !/^no free tier/i.test(s.free_tier || "") &&
+  /trial|credit|package|one-time|one-off|new-user|promo/i.test(s.free_tier || "");
+const freeTierText = (s) => {
+  const text = s.free_tier || "—";
+  if (s.has_free_tier !== false) return text;
+  if (/^no (recurring )?free tier/i.test(text)) return text; // never duplicate
+  return isTrialOffer(s)
+    ? "No recurring free tier. One-time trial/credit: " + text
+    : "No recurring free tier. " + text;
+};
 /* Rows of the side-by-side comparison: [label, value(service)].
    Missing dataset values read "unknown"/"—", never invented. */
 const COMPARE_ROWS = [
   ["Category", (s) => categoryLabel(s.category)],
   ["Use cases", (s) => (s.use_cases || []).join(", ") || "—"],
-  ["Free tier", (s) => (s.has_free_tier === false ? "No free tier. " : "") + (s.free_tier || "—")],
+  ["Free tier", freeTierText],
   ["Free models", (s) => s.free_models || "—"],
   ["Paid models", (s) => s.paid_models || "—"],
   ["Benchmark", (s) => s.benchmark || "—"],
@@ -685,16 +698,21 @@ function badges(s) {
   const q = qualityBadge(s);
   if (q) b.push(q);
   b.push(s.has_free_tier === false
-    ? '<span class="badge warn">No free tier</span>'
+    ? `<span class="badge warn">${isTrialOffer(s) ? "Trial/credit only · no recurring free tier" : "No recurring free tier"}</span>`
     : '<span class="badge good">Free tier</span>');
   if (s.card_required === false) b.push('<span class="badge good">No card</span>');
   else if (s.card_required === true) b.push('<span class="badge warn">Card required</span>');
   else b.push('<span class="badge unknown">Card: unknown</span>');
   if (s.expires) {
     const never = isNeverExpires(s);
-    b.push(`<span class="badge ${never ? "good" : "warn"}">${esc(s.expires)}</span>`);
+    // Long expiry prose duplicates the quota line as a giant pill: shorten.
+    const date = (s.expires.match(/20\d\d-\d\d-\d\d/) || [])[0];
+    const label = never ? "Never expires"
+      : s.expires.length <= 32 ? s.expires
+      : date ? `Expires ${date}` : "Expiry: see details";
+    b.push(`<span class="badge ${never ? "good" : "warn"}" title="${esc(s.expires)}">${esc(label)}</span>`);
   } else b.push('<span class="badge unknown">Expiry: unknown</span>');
-  if (s.paid_from) b.push(`<span class="badge">Paid: ${esc(s.paid_from)}</span>`);
+  if (s.paid_from) b.push(`<span class="badge" title="${esc(s.paid_from)}">Paid: ${esc(s.paid_from.length <= 32 ? s.paid_from : "see details")}</span>`);
   else b.push('<span class="badge unknown">Paid: unknown</span>');
   return b.join("");
 }
@@ -762,7 +780,7 @@ function cardHtml(s) {
         ${cardActionsHtml(s)}
       </div>
       <p class="tagline">${esc(s.tagline)}</p>
-      <p class="limit"><strong>Free quota:</strong> ${esc(s.free_tier)}</p>
+      <p class="limit"><strong>${isTrialOffer(s) ? "One-time trial/credit (not a recurring free tier):" : s.has_free_tier === false ? "Offer:" : "Free quota:"}</strong> ${esc(s.free_tier)}</p>
       <div class="badges">${badges(s)}</div>
       ${more ? `<details class="card-more"><summary>More details</summary>${more}</details>` : ""}
       <p class="verified">Verified ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
@@ -949,6 +967,7 @@ function renderTray() {
   }).join("");
   tray.innerHTML = `<span class="tray-label">Compare ${state.compare.length}/${MAX_COMPARE}</span>
     <span class="tray-chips">${chips}</span>
+    ${state.compare.length < 2 ? '<span class="tray-label">Add one more service to compare</span>' : ""}
     <button type="button" class="btn" id="tray-compare" ${state.compare.length < 2 ? "disabled" : ""}>Compare side by side</button>
     <button type="button" class="btn btn-secondary" id="tray-copy">Copy link</button>
     <button type="button" class="btn btn-secondary" id="tray-clear">Clear</button>
@@ -1517,7 +1536,7 @@ function bindSupport() {
     } catch (e) {
       sendEvent("error", { key: "pledge_error" });
       say("Could not get an exact amount (" + e.message + "). You can still donate any amount to the address below; use the transaction-hash claim to add your name after.");
-    } finally { pledgeBtn.disabled = false; }
+    } finally { showAmount(); }
   });
   showAmount();
   const claimBtn = $("#claim-btn");
@@ -1604,9 +1623,8 @@ async function load() {
       state.sharedStack = state.sharedStack.filter((id) => byId(id));
       if (!state.sharedStack.length) { state.sharedStack = null; state.stackOnly = false; }
     }
-    if (state.compare.length >= 2 && state.compareOpen === false && state.compareFromUrl) {
-      state.compareOpen = true;
-    }
+    // Invalid shared slugs may leave 1 valid: tray must show, not dead state.
+    state.compareOpen = state.compare.length >= 2 && state.compareFromUrl;
     syncUrl();
     render();
     syncCompareStackUi();
@@ -1663,5 +1681,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, cardActionsHtml, COMPARE_ROWS, tableRowHtml, emptyHtml, categoryCounts, activeFilters };
+    compareRows, compareTableHtml, isTrialOffer, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, emptyHtml, categoryCounts, activeFilters };
 }
