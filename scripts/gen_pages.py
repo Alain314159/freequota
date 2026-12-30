@@ -4925,7 +4925,7 @@ segments = {
              (BASE + "/services/", latest_verified),
              (BASE + "/data/", latest_verified),
              (BASE + "/badge/", latest_verified),
-             (BASE + "/confidence.html", latest_verified)]
+             (BASE + "/confidence/", latest_verified)]
             + [(f"{BASE}/{slug}/", latest_verified)
                for slug in ("methodology", "about", "sponsor", "privacy",
                             "developers", "newsletter", "claim", "account",

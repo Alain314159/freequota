@@ -8,7 +8,7 @@ rot the day after it was written, while these inputs are already kept
 current by the daily bot and by reviewers.
 
 Subcommands (default: build = all of them):
-  confidence  site/data/confidence.json + site/confidence.html (subtle page)
+  confidence  site/data/confidence.json + site/confidence/index.html (subtle page)
   staleness   data/staleness-report.md   (verified_at age tiers)
   queue       data/reverify-queue.json   (oldest / least-confident first)
   digest      data/alert-digest.md       (weekly summary, issue-body ready)
@@ -264,12 +264,12 @@ def write_confidence(scored, today):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data confidence — FreeQuota</title>
 <meta name="description" content="How confident is each FreeQuota entry? Scores from field completeness, official sourcing and verification recency, with the entries that most need a second look.">
-<link rel="canonical" href="https://freequota.pages.dev/confidence.html"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/confidence.html"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/confidence.html">
+<link rel="canonical" href="https://freequota.pages.dev/confidence/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/confidence/"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/confidence/">
 <link rel="stylesheet" href="/styles.css?v=26">
 <meta property="og:title" content="Data confidence — FreeQuota">
 <meta property="og:description" content="Per-entry confidence scores for the FreeQuota dataset: completeness, official sourcing and verification recency.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://freequota.pages.dev/confidence.html">
+<meta property="og:url" content="https://freequota.pages.dev/confidence/">
 <meta property="og:image" content="https://freequota.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://freequota.pages.dev/og.png">
@@ -281,7 +281,7 @@ completeness, official sourcing and verification recency.
 {len(scored)} entries: {tiers.get('high', 0)} high,
 {tiers.get('medium', 0)} medium, {tiers.get('low', 0)} low.
 Generated {today.isoformat()}. Raw data:
-<a href="data/confidence.json">data/confidence.json</a>.</p>
+<a href="/data/confidence.json">data/confidence.json</a>.</p>
 <h2>Lowest-confidence entries</h2>
 <table><thead><tr><th>Service</th><th>Score</th><th>Tier</th>
 <th>Verified</th><th>Missing core fields</th></tr></thead>
@@ -291,7 +291,13 @@ Generated {today.isoformat()}. Raw data:
 <script>try{{fetch('https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/event',{{method:'POST',mode:'cors',keepalive:true,headers:{{'Content-Type':'text/plain'}},body:JSON.stringify({{type:'pageview',path:location.pathname}})}}).catch(function(){{}});}}catch(e){{}}</script>
 </body></html>
 """
-    (SITE / "confidence.html").write_text(page)
+    (SITE / "confidence").mkdir(parents=True, exist_ok=True)
+    (SITE / "confidence" / "index.html").write_text(page)
+    # Legacy standalone file: Pages pretty-URL 308 + the old
+    # _redirects rule looped /confidence.html <-> /confidence.
+    legacy = SITE / "confidence.html"
+    if legacy.exists():
+        legacy.unlink()
     return payload["tiers"]
 
 

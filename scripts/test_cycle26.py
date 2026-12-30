@@ -139,9 +139,9 @@ class Cycle26Qa(unittest.TestCase):
                            src.index("class Cycle16Test"))
 
     def test_confidence_hreflang_and_gate_coverage(self):
-        conf = (ROOT / "site/confidence.html").read_text()
+        conf = (ROOT / "site/confidence/index.html").read_text()
         self.assertIn('hreflang="en" '
-                      'href="https://freequota.pages.dev/confidence.html"',
+                      'href="https://freequota.pages.dev/confidence/"',
                       conf)
         self.assertIn('hreflang="x-default"', conf)
         gate = (ROOT / "scripts/publish_gate.py").read_text()
@@ -152,6 +152,9 @@ class Cycle26Qa(unittest.TestCase):
                       "assets_versioned_and_cached"):
             self.assertIn(check, gate)
         self.assertIn('rglob("*.html")', gate)
+        self.assertFalse((ROOT / "site/confidence.html").exists())
+        self.assertIn("/confidence.html /confidence/ 301",
+                      (ROOT / "site/_redirects").read_text())
 
     def test_weekly_suite_after_regeneration_full(self):
         weekly = (ROOT / ".github/workflows/weekly-check.yml").read_text()

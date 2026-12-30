@@ -9,8 +9,9 @@
 # live badge must not claim verification.
 /badge/free-tier-verified.svg /badge-static/free-tier-unknown.svg 200
 /badge/*.svg https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/:splat.svg 302
-# Confidence page canonical URL is /confidence.html; bare paths redirect there.
-/confidence /confidence.html 301
-/confidence/ /confidence.html 301
-/es/confidence /confidence.html 301
-/es/confidence/ /confidence.html 301
+# Confidence page canonical URL is /confidence/ (directory index).
+# The old /confidence.html file looped live: Pages pretty-URL 308
+# stripped .html and _redirects added it back.
+/confidence.html /confidence/ 301
+/es/confidence /confidence/ 301
+/es/confidence/ /confidence/ 301
