@@ -40,6 +40,118 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
       String(b.service.verified_at).localeCompare(String(a.service.verified_at)))
     .slice(0, limit);
 }
+// Ceiling calculator: a need (category + amount + unit) is covered only
+// by an explicit number in the verified free_tier text. Storage is never
+// confused with RAM/bandwidth, MAU never with seats, and a need no
+// verified ceiling reaches is reported as a gap, never rounded up.
+export const CEILING_UNITS = ["storage-gb", "bandwidth-gb-month",
+  "requests-day", "requests-month", "tokens-day", "tokens-month",
+  "emails-day", "emails-month", "users", "mau", "projects"];
+const NUM = String.raw`(\d[\d,]*(?:\.\d+)?)\s*(million|billion|[KM])?`;
+const numVal = (n, suf) => parseFloat(String(n).replace(/,/g, "")) *
+  ({ K: 1e3, M: 1e6, million: 1e6, billion: 1e9 }[suf] || 1);
+
+export function parseCeilings(text) {
+  const t = String(text || ""), out = [];
+  const add = (unit, amount, raw) => {
+    if (amount > 0) out.push({ unit, amount, raw: raw.trim() });
+  };
+  // GB-family: classify by the nearest keyword, so RAM/egress figures
+  // never pose as storage (and vice versa).
+  for (const m of t.matchAll(new RegExp(
+      NUM + String.raw`\s*(TB|TiB|GB|GiB|MB|MiB)\b`, "gi"))) {
+    const gb = numVal(m[1], m[2]) *
+      (/^T/i.test(m[3]) ? 1024 : /^M/i.test(m[3]) ? 1 / 1024 : 1);
+    const after = t.slice(m.index + m[0].length, m.index + m[0].length + 45);
+    if (/^-hours?\b/i.test(after)) continue; // GB-hours is compute, not storage
+    const before = t.slice(Math.max(0, m.index - 30), m.index);
+    const kw = /storage|disk|stored|ssd|\bblock\b|volume|database|data size|\bfiles?\b|bucket|\brows?\b|columnar|egress|bandwidth|transfer|traffic|ram|memory|sync/i;
+    const am = after.match(kw);
+    // The keyword must label this figure, not a later clause's.
+    const a = am && !/[;,\d]/.test(after.slice(0, am.index)) ? am : null;
+    // A keyword before the number counts only when it directly labels it
+    // ("storage: 5 GB"), not when it belongs to an earlier clause.
+    const b = [...before.matchAll(new RegExp(kw, "gi"))].pop();
+    const bOk = b && !/[;,\d]/.test(before.slice(b.index + b[0].length));
+    const word = (a ? a[0] : bOk ? b[0] : "").toLowerCase();
+    if (/egress|bandwidth|transfer|traffic/.test(word)) {
+      if (/month|\/mo\b/i.test(after + before)) add("bandwidth-gb-month", gb, m[0] + after.split(/[;,]/)[0]);
+    } else if (word && !/ram|memory|sync/.test(word)) {
+      add("storage-gb", gb, m[0] + after.split(/[;,]/)[0]);
+    }
+  }
+  const period = [
+    ["requests", String.raw`(?:CDN\s+|API\s+)?requests?`],
+    ["tokens", String.raw`tokens?`],
+    ["emails", String.raw`emails?(?:\s+sends?)?`],
+  ];
+  for (const [base, word] of period) {
+    for (const m of t.matchAll(new RegExp(
+        NUM + String.raw`\s*` + word + String.raw`\s*(?:/|per\s+)(day|month)\b`, "gi")))
+      add(`${base}-${m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0]);
+    for (const m of t.matchAll(new RegExp(
+        NUM + String.raw`\s+(monthly|daily)\s+` + word + String.raw`\b`, "gi")))
+      add(`${base}-${m[3].toLowerCase() === "monthly" ? "month" : "day"}`,
+        numVal(m[1], m[2]), m[0]);
+  }
+  for (const m of t.matchAll(new RegExp(
+      NUM + String.raw`\s*(?:monthly active users|MAU)\b`, "gi")))
+    add("mau", numVal(m[1], m[2]), m[0]);
+  for (const m of t.matchAll(new RegExp(
+      NUM + String.raw`\s*(?:user\s+)?(?:users|seats|members)(?![\w/])`, "gi"))) {
+    if (/active\s*$/i.test(t.slice(Math.max(0, m.index - 8), m.index))) continue;
+    add("users", numVal(m[1], m[2]), m[0]);
+  }
+  for (const m of t.matchAll(new RegExp(
+      NUM + String.raw`\s*projects?(?![\w-])`, "gi")))
+    add("projects", numVal(m[1], m[2]), m[0]);
+  for (const m of t.matchAll(
+      /unlimited\s+(users|seats|members|projects|storage|requests|emails)\b/gi)) {
+    const w = m[1].toLowerCase();
+    if (w === "requests" || w === "emails")
+      for (const p of ["day", "month"]) add(`${w}-${p}`, Infinity, m[0]);
+    else add(w === "storage" ? "storage-gb" :
+      w === "projects" ? "projects" : "users", Infinity, m[0]);
+  }
+  return out;
+}
+
+export function ceiling(services, needs, { noCardOnly = false } = {}) {
+  const results = (needs || []).map(need => {
+    const amount = Number(need?.amount);
+    if (!need?.category || !CEILING_UNITS.includes(need.unit) ||
+        !(amount > 0) || !isFinite(amount))
+      return { need, status: "invalid" };
+    const pool = services.filter(s => s.category === need.category &&
+      s.has_free_tier && (!noCardOnly || s.card_required === false));
+    const entries = pool.map(service => {
+      const hits = parseCeilings(service.free_tier)
+        .filter(c => c.unit === need.unit)
+        .sort((a, b) => b.amount - a.amount);
+      return hits.length ? { service, ceiling: hits[0] } : null;
+    }).filter(Boolean).sort((a, b) =>
+      (a.service.card_required === false ? 0 : a.service.card_required === null ? 1 : 2) -
+      (b.service.card_required === false ? 0 : b.service.card_required === null ? 1 : 2) ||
+      b.ceiling.amount - a.ceiling.amount ||
+      String(b.service.verified_at).localeCompare(String(a.service.verified_at)));
+    const covering = entries.filter(e => e.ceiling.amount >= amount)
+      .map(e => ({ ...e, headroom: e.ceiling.amount - amount }));
+    if (covering.length)
+      return { need: { ...need, amount }, status: "covered",
+        checked: pool.length, pick: covering[0],
+        alternatives: covering.slice(1, 4) };
+    const best = entries.slice().sort((a, b) =>
+      b.ceiling.amount - a.ceiling.amount)[0] || null;
+    return { need: { ...need, amount }, status: "gap", checked: pool.length,
+      best, shortfall: best ? amount - best.ceiling.amount : null,
+      reason: best ? "below-need" : "no-verified-ceiling" };
+  });
+  const covered = results.filter(r => r.status === "covered").length;
+  const all = results.length > 0 && covered === results.length;
+  // $0 is claimed only when every need is covered by a verified ceiling.
+  return { results, covered, total: results.length,
+    all_covered: all, monthly_usd: all ? 0 : null };
+}
 export function mergeFavorites(local, remote, max = 200) {
   return [...new Set([...(remote || []), ...(local || [])])].slice(0, max);
 }
@@ -58,6 +170,83 @@ async function init(root) {
     s.card_required === null ? t("card unknown", "tarjeta desconocida") : t("card required", "tarjeta requerida");
   const row = s => `<li><a href="/services/${esc(s.id)}/">${esc(s.name)}</a> — ${esc(s.free_tier)} <small>(${card(s)} · ${t("verified", "verificado")} ${esc(s.verified_at)} · <a href="${esc(s.source_url)}" rel="noopener">${t("official source", "fuente oficial")}</a>)</small></li>`;
   const kind = root.dataset.retention;
+
+  if (kind === "ceiling") {
+    const form = root.querySelector("form"), out = root.querySelector("[data-out]");
+    const cats = [...new Set(services.filter(s => s.has_free_tier)
+      .map(s => s.category))].sort();
+    const unitLabel = {
+      "storage-gb": t("GB storage", "GB de almacenamiento"),
+      "bandwidth-gb-month": t("GB bandwidth/month", "GB de ancho de banda/mes"),
+      "requests-day": t("requests/day", "peticiones/día"),
+      "requests-month": t("requests/month", "peticiones/mes"),
+      "tokens-day": t("tokens/day", "tokens/día"),
+      "tokens-month": t("tokens/month", "tokens/mes"),
+      "emails-day": t("emails/day", "correos/día"),
+      "emails-month": t("emails/month", "correos/mes"),
+      users: t("users/seats", "usuarios/asientos"),
+      mau: t("monthly active users", "usuarios activos/mes"),
+      projects: t("projects", "proyectos"),
+    };
+    const fmt = n => n === Infinity ? t("unlimited", "ilimitado") :
+      Math.round(n * 100) / 100 >= 1000
+        ? Math.round(n).toLocaleString(es ? "es" : "en")
+        : String(Math.round(n * 100) / 100);
+    const addRow = () => {
+      const div = document.createElement("div");
+      div.innerHTML =
+        `<label>${t("Category", "Categoría")} <select name="cat">` +
+        cats.map(c => `<option>${esc(c)}</option>`).join("") + `</select></label> ` +
+        `<label>${t("I need", "Necesito")} <input name="amount" type="number" min="0" step="any" required style="width:7em"></label> ` +
+        `<select name="unit" aria-label="${t("Unit", "Unidad")}">` +
+        CEILING_UNITS.map(u => `<option value="${u}">${esc(unitLabel[u])}</option>`).join("") +
+        `</select> <button type="button" data-del aria-label="${t("Remove need", "Quitar necesidad")}">×</button>`;
+      div.querySelector("[data-del]").addEventListener("click", () => div.remove());
+      form.querySelector("[data-needs]").append(div);
+    };
+    addRow(); addRow();
+    form.querySelector("[data-add]").addEventListener("click", addRow);
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const needs = fd.getAll("cat").map((category, i) => ({
+        category, amount: fd.getAll("amount")[i], unit: fd.getAll("unit")[i] }));
+      if (!needs.length) { status.textContent = t("Add at least one need.", "Añade al menos una necesidad."); return; }
+      const r = ceiling(services, needs, { noCardOnly: fd.get("nocard") === "on" });
+      const ceilLine = e =>
+        `${t("verified ceiling", "techo verificado")}: <strong>${fmt(e.ceiling.amount)} ${esc(unitLabel[e.ceiling.unit])}</strong> ` +
+        `<small>(“${esc(e.ceiling.raw)}”)</small>`;
+      out.innerHTML = `<h2>${r.all_covered
+        ? t("Covered at $0/month", "Cubierto por 0 USD/mes")
+        : t(`Covered ${r.covered}/${r.total} — the rest is an honest gap, not $0`,
+            `Cubierto ${r.covered}/${r.total}: el resto es un hueco honesto, no 0 USD`)}</h2>` +
+        r.results.map(x => {
+          const head = `<h3>${esc(x.need.category)} · ${fmt(x.need.amount)} ${esc(unitLabel[x.need.unit] || x.need.unit)}</h3>`;
+          if (x.status === "invalid")
+            return head + `<p>${t("Enter an amount above zero.", "Escribe una cantidad mayor que cero.")}</p>`;
+          if (x.status === "covered")
+            return head + `<ul>${row(x.pick.service)}</ul><p>${ceilLine(x.pick)} · ` +
+              `${t("headroom", "margen")}: ${fmt(x.pick.headroom)}</p>` +
+              (x.alternatives.length ? `<p><small>${t("Also covers", "También cubre")}: ` +
+                x.alternatives.map(a => `${esc(a.service.name)} (${fmt(a.ceiling.amount)})`).join(", ") +
+                `</small></p>` : "");
+          return head + (x.best
+            ? `<p>${t("Gap", "Hueco")}: ${t("best verified ceiling checked", "mejor techo verificado revisado")} ` +
+              `(${x.checked} ${t("free services", "servicios gratuitos")}) ${t("is", "es")} ` +
+              `<strong>${fmt(x.best.ceiling.amount)} ${esc(unitLabel[x.need.unit])}</strong> ` +
+              `${t("from", "de")} ${esc(x.best.service.name)} — ${t("short by", "faltan")} ${fmt(x.shortfall)}. ` +
+              `${t("No verified free tier in this category covers this need; paying, splitting or lowering the need are the real options.",
+                  "Ningún nivel gratuito verificado de esta categoría cubre esta necesidad; pagar, repartir o bajar la necesidad son las opciones reales.")}</p>`
+            : `<p>${t("Gap", "Hueco")}: ${t("none of the", "ninguno de los")} ${x.checked} ` +
+              `${t("verified free services in this category states a comparable ceiling in its official quota text, so coverage cannot be verified — check the service pages before assuming $0.",
+                  "servicios gratuitos verificados de esta categoría indica un techo comparable en su cuota oficial, así que la cobertura no se puede verificar: revisa las fichas antes de asumir 0 USD.")}</p>`);
+        }).join("") +
+        `<p><small>${t("Only explicit numbers in the verified free-quota text count; storage, bandwidth, RAM, seats and monthly active users are never mixed. $0 holds inside the stated quota.",
+          "Solo cuentan cifras explícitas del texto verificado de la cuota gratuita; almacenamiento, ancho de banda, RAM, asientos y usuarios activos nunca se mezclan. 0 USD vale dentro de la cuota indicada.")}</small></p>`;
+      status.textContent = "";
+    });
+    return;
+  }
 
   if (kind === "stack0" || kind === "quiz") {
     const form = root.querySelector("form"), out = root.querySelector("[data-out]");
