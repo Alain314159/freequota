@@ -57,6 +57,10 @@ export function recentChanges({ limit = 20, since = "" } = {}) {
   return { total: rows.length, results: rows.slice(0, clampInt(limit, 20, 1, 100)) };
 }
 
+export function serviceHistory(id){const s=getService(id);if(!s)return null;
+ const rows=CHANGES.filter(c=>c.service_id===s.id||String(c.service||"").toLowerCase()===s.name.toLowerCase())
+ .sort((a,b)=>b.date.localeCompare(a.date)).map(c=>({...c,evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
+ return {service:s,total:rows.length,changes:rows,conflicts:rows.filter(c=>c.conflict)};}
 export function datasetStats() {
   return {
     services: SERVICES.length,
@@ -81,7 +85,7 @@ export function handleApi(pathname, params) {
     name: "FreeQuota agent API", docs: `${SITE}/developers/`, mcp: "/mcp",
     endpoints: [`/api/${API_VERSION}/services?q=&category=&card=false&free=true&limit=&offset=`,
       `/api/${API_VERSION}/services/<slug>`, `/api/${API_VERSION}/categories`,
-      `/api/${API_VERSION}/changes?limit=&since=YYYY-MM-DD`, `/api/${API_VERSION}/stats`,
+      `/api/${API_VERSION}/changes?limit=&since=YYYY-MM-DD`, `/api/${API_VERSION}/services/<slug>/history`, `/api/${API_VERSION}/stats`,
       `/api/${API_VERSION}/openapi.json`],
     rate_limit: "120 requests/minute per client (soft, in-memory); cache responses 1h",
     stats: datasetStats() }) };
@@ -89,6 +93,8 @@ export function handleApi(pathname, params) {
     q: params.get("q") || "", category: params.get("category") || "",
     card: boolParam(params.get("card")), free: boolParam(params.get("free")),
     limit: params.get("limit"), offset: params.get("offset") })) };
+  const hm=p.match(new RegExp(`^/api/${API_VERSION}/services/([a-z0-9][a-z0-9-]*)/history$`));
+  if(hm){const h=serviceHistory(hm[1]);return h?{status:200,body:envelope(h)}:{status:404,body:envelope({error:"service not found",slug:hm[1]})};}
   const sm = p.match(new RegExp(`^/api/${API_VERSION}/services/([a-z0-9][a-z0-9-]*)$`));
   if (sm) { const s = getService(sm[1]);
     return s ? { status: 200, body: envelope({ service: s }) }
@@ -112,6 +118,7 @@ function openApi() {
       [`/api/${API_VERSION}/services`]: get("Search/filter services", [q("q", "free text"), q("category", "category slug"), q("card", "true|false"), q("free", "true|false"), q("limit", "1-100"), q("offset", ">=0")]),
       [`/api/${API_VERSION}/services/{slug}`]: get("One service by slug"),
       [`/api/${API_VERSION}/categories`]: get("Categories with counts"),
+      [`/api/${API_VERSION}/services/{slug}/history`]: get("Verified history with evidence/archive/conflict"),
       [`/api/${API_VERSION}/changes`]: get("Recent verified changes", [q("limit", "1-100"), q("since", "YYYY-MM-DD")]),
       [`/api/${API_VERSION}/stats`]: get("Dataset statistics"),
     } };
@@ -132,6 +139,7 @@ export const MCP_TOOLS = [
   { name: "cambios_recientes", description: "Recent verified free-tier changes (cuts, expansions, corrections) with date and source.",
     inputSchema: { type: "object", properties: { limit: { type: "integer", minimum: 1, maximum: 100 },
       since: { type: "string", description: "YYYY-MM-DD" } } } },
+  { name: "historial_servicio", description: "Verified change history for one service with evidence, archive and conflicts.", inputSchema:{type:"object",required:["slug"],properties:{slug:{type:"string"}}} },
   { name: "estadisticas", description: "Dataset statistics: totals, free vs none, card counts, latest verification date.",
     inputSchema: { type: "object", properties: {} } },
 ];
@@ -145,6 +153,7 @@ export function callTool(name, args = {}) {
       if (!s) throw new Error(`service not found: ${args.slug}`); return { service: s }; }
     case "listar_categorias": return { results: categories() };
     case "cambios_recientes": return recentChanges({ limit: args.limit, since: args.since || "" });
+    case "historial_servicio": {const h=serviceHistory(args.slug);if(!h)throw new Error(`service not found: ${args.slug}`);return h;}
     case "estadisticas": return { stats: datasetStats() };
     default: throw new Error(`unknown tool: ${name}`);
   }

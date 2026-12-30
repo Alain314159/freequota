@@ -38,6 +38,7 @@ jobs:
           python3 scripts/test_gen_pages_seo.py
           python3 scripts/test_weekly_report.py
           python3 scripts/test_review_queue.py
+          python3 scripts/test_history_tools.py
           python3 scripts/observatorio/tests/test_observatorio.py
       - name: Validate dataset schema
         id: validate
@@ -87,7 +88,9 @@ jobs:
       - name: Rebuild README and site data
         run: python3 scripts/build_readme.py
       - name: Regenerate site pages
-        run: python3 scripts/gen_pages.py
+        run: |
+          python3 scripts/history_tools.py build
+          python3 scripts/gen_pages.py
       - name: System improvements (confidence/staleness/queue; digest weekly)
         # Derived only, stdlib, no network: see data/IMPROVEMENTS.md.
         # Confidence/staleness/queue refresh daily; the alert digest is

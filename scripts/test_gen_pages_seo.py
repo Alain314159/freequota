@@ -179,6 +179,53 @@ class SeoPagesTest(unittest.TestCase):
         self.assertIn("boletín semanal es aparte", privacy_es)
         self.assertIn("Reclamar una ficha", privacy_es)
 
+    def test_slo_report_form_and_text_fragment(self):
+        from datetime import date, datetime, timezone
+        from urllib.parse import unquote
+        today = datetime.now(timezone.utc).date()
+        ages = sorted(
+            (today - date.fromisoformat(s["verified_at"])).days
+            for s in self.services if s.get("verified_at"))
+        within_30 = sum(1 for a in ages if a <= 30)
+        n = len(self.services)
+        slo = (SITE / "slo/index.html").read_text()
+        slo_es = (SITE / "es/slo/index.html").read_text()
+        for text in (slo, slo_es):
+            self.assertIn(f"{n}", text)
+            self.assertIn(f"{within_30} / {n}", text)
+            self.assertIn(f"{ages[len(ages) // 2]}", text)
+            self.assertIn('rel="canonical"', text)
+        self.assertIn('lang="es"', slo_es)
+        self.assertIn('hreflang="es" href="https://freequota.pages.dev/es/slo/"', slo)
+        self.assertIn('hreflang="en" href="https://freequota.pages.dev/slo/"', slo_es)
+        _segments, urls = self.sitemap_urls()
+        self.assertIn("https://freequota.pages.dev/slo/", urls)
+        self.assertIn("https://freequota.pages.dev/es/slo/", urls)
+        self.assertIn("https://freequota.pages.dev/slo/",
+                      (SITE / "llms.txt").read_text())
+        self.assertIn('href="/slo/"', self.stats)
+        # Service page: text-fragment deep link to the exact quota and
+        # the one-tap report form posting to the worker /api/report.
+        groq = (SITE / "services/groq/index.html").read_text()
+        self.assertIn("#:~:text=", groq)
+        fragment = groq.split("#:~:text=", 1)[1].split('"', 1)[0]
+        self.assertIn("10 requests/min", unquote(fragment))
+        self.assertIn("jump to the exact quota", groq)
+        self.assertIn('data-report-form data-service="groq"', groq)
+        self.assertIn("/api/report", groq)
+        for option in ("still_correct", "free_tier_gone",
+                       "limits_changed", "card_now_required",
+                       "price_changed", "link_broken", "other"):
+            self.assertIn(f'data-report-option="{option}"', groq)
+        self.assertIn("option: b.dataset.reportOption", groq)
+        self.assertIn('name="website"', groq)  # honeypot
+        self.assertIn("service_id: f.dataset.service", groq)
+        # No published numeric quota -> plain source link, no fragment
+        # invented; the report form is still there.
+        openai = (SITE / "services/openai-api/index.html").read_text()
+        self.assertNotIn("#:~:text=", openai)
+        self.assertIn('data-report-form data-service="openai-api"', openai)
+
     def test_dataset_mirrors_in_sync(self):
         result = subprocess.run(
             [sys.executable, "scripts/export_dataset.py",
