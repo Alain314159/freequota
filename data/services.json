@@ -14523,5 +14523,26 @@
       "images"
     ],
     "specialty": "specialist"
+  },
+  {
+    "id": "zipline",
+    "name": "Zipline",
+    "category": "ci",
+    "tagline": "Hosted Linux x86-64 runners for GitHub Actions jobs",
+    "free_tier": "12,000 vCPU-minutes/month on any runner size (6,000 minutes on 2 vCPU, 3,000 on 4 vCPU), 500 GiB Actions cache per organization",
+    "has_free_tier": true,
+    "access_type": "api",
+    "paid_from": "$0.001 per vCPU-minute beyond the free amount, billed by the millisecond",
+    "card_required": null,
+    "expires": "monthly reset",
+    "url": "https://zipline.fast/pricing",
+    "source_url": "https://zipline.fast/pricing",
+    "verified_at": "2026-12-28",
+    "notes": "Linux x86-64 only: no macOS, Windows, Arm or GPU runners. Docker layer cache and sticky disks are billed separately ($0.250 per GiB a month each). Card requirement not stated on the pricing page.",
+    "use_cases": [
+      "ci",
+      "automation"
+    ],
+    "specialty": "specialist"
   }
 ]
