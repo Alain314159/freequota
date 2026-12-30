@@ -124,7 +124,7 @@ def build(root=ROOT):
  (pf/"index.html").write_text("<!doctype html><html lang=en><head><meta charset=utf-8>"
   "<meta name=viewport content='width=device-width,initial-scale=1'>"
   "<meta name=robots content='noindex,follow'>"
-  "<title>Search — FreeQuota</title><link rel=stylesheet href=/styles.css?v=32></head>"
+  "<title>Search — FreeQuota</title><link rel=stylesheet href=/styles.css?v=33></head>"
   "<body><main class=wrap><h1>Search FreeQuota</h1>"
   "<p><input id=q aria-label=Search placeholder='Search services'></p><ul id=r></ul>"
   "<p><a href=/>FreeQuota home</a></p></main><script>"

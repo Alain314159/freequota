@@ -1,4 +1,5 @@
 "use strict";
+const FQSearch = (() => {
 /* FreeQuota shared search core: ONE implementation for the web UI
    (site/app.js, classic script global FQSearch), Node tests
    (CommonJS) and the Worker API/MCP (worker/src/search-core.js is a
@@ -562,7 +563,8 @@ function parseQueryCore(q) {
   // can never invert into the positive noun or a union.
   const N29 = "(tarjeta(?: de credito)?|credit cards?|cards?|anuncios|publicidad|ads|advertising|advertisements|adverts|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial|registro|registrarse|signup|sign up|registration|cuenta|account|vencimiento|caducidad|expiry|expiration|cerrado|cerrada|closed)";
   const A29 = "(?:una? |un |la |el |los |las |a |an |the |any )?";
-  raw = raw.replace(/\b(expiry|expiration|expiracion|caducidad|caducidades)\b/g, "vencimiento")
+  raw = raw.replace(/\b(not requiring|never asks for|without needing|without requiring|sin pedir|sin requerir|no pidiendo)\b/g, "sin")
+           .replace(/\b(expiry|expiration|expiracion|caducidad|caducidades)\b/g, "vencimiento")
            .replace(/\b(expiry|expiration) date\b/g, "vencimiento")
            .replace(/\bfecha de expiracion\b/g, "fecha de vencimiento");
   raw = raw
@@ -1761,11 +1763,12 @@ function coreSearch(services, f = {}) {
   return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown, hiddenUnknownTotal, contradiction };
 }
 
-const FQSearch = { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC,
+return { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC,
   INTENT_FILTERS, INTENT_LABELS, parseQuery, decisionKeywords, indexService,
   scoreService, isNeverExpires, isTrialOffer, categoryLabel, useCaseLabel,
   CATEGORY_LABELS_ES, USE_LABELS_ES, CATEGORY_LABELS_EN, USE_LABELS_EN, accessLabel, TAXONOMY_LABELS,
   compareName, NAME_COLLATOR, passesFilters, coreSearch, isRealFree, offerRank, intentKeys,
   ISO_COUNTRIES, isIsoCountry, normalizeCountry };
+})();
 if (typeof module !== "undefined" && module.exports) module.exports = FQSearch;
 if (typeof globalThis !== "undefined") globalThis.FQSearch = FQSearch;

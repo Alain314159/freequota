@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "32"
+ASSET_VERSION = "33"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')

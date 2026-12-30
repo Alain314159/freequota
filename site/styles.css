@@ -269,3 +269,5 @@ section[id]{scroll-margin-top:144px}
 .limit,.tagline,.notes,.active-chip,.tray-chip,.badge{overflow-wrap:anywhere;max-width:100%}
 
 a,p,li{overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;max-width:100%}
+.fq-consent{max-width:calc(100vw - 24px);box-sizing:border-box}

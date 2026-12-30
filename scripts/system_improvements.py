@@ -265,7 +265,7 @@ def write_confidence(scored, today):
 <title>Data confidence — FreeQuota</title>
 <meta name="description" content="How confident is each FreeQuota entry? Scores from field completeness, official sourcing and verification recency, with the entries that most need a second look.">
 <link rel="canonical" href="https://freequota.pages.dev/confidence/"><link rel="alternate" hreflang="en" href="https://freequota.pages.dev/confidence/"><link rel="alternate" hreflang="x-default" href="https://freequota.pages.dev/confidence/">
-<link rel="stylesheet" href="/styles.css?v=32">
+<link rel="stylesheet" href="/styles.css?v=33">
 <meta property="og:title" content="Data confidence — FreeQuota">
 <meta property="og:description" content="Per-entry confidence scores for the FreeQuota dataset: completeness, official sourcing and verification recency.">
 <meta property="og:type" content="website">

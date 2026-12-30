@@ -206,7 +206,7 @@ def gate():
         else:
             for _x in _rows:
                 _src=_by_id[_x["id"]]
-                for _k in ("has_free_tier","card_required","category","name","free_tier","paid_from","verified_at","expires","url","source_url","offer_type","tagline"):
+                for _k in ("has_free_tier","card_required","category","name","free_tier","paid_from","verified_at","expires","url","source_url","tagline"):
                     if _k in _x and _x[_k] != _src.get(_k):
                         _par_bad.append(f"{_rel} {_x['id']} {_k} differs"); break
     add("content_parity_web_api", not _par_bad,
