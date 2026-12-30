@@ -71,6 +71,17 @@ def gate():
     services = load("data/services.json", [])
     changes = load("data/changes.json", [])
     queue = load("data/review-queue.json", {})
+    # Wrong-type JSON is a named load failure, never a crash.
+    for _name, _obj, _typ in (("services", services, list),
+                              ("changes", changes, list),
+                              ("review-queue", queue, dict)):
+        if not isinstance(_obj, _typ):
+            LOAD_ERRORS.append(f"{_name}: expected {_typ.__name__}")
+    if not isinstance(services, list): services = []
+    if not isinstance(changes, list): changes = []
+    if not isinstance(queue, dict): queue = {}
+    services = [x for x in services if isinstance(x, dict)]
+    changes = [x for x in changes if isinstance(x, dict)]
     for _dir in ("site/data", "site/api"):
         for _f in sorted((ROOT / _dir).glob("*.json")):
             load(_f.relative_to(ROOT).as_posix(), None)
@@ -186,6 +197,20 @@ def gate():
         _path=ROOT/("site"+_rel if _rel.startswith("/data/") else _rel)
         if not _path.exists() or _hl.sha256(_path.read_bytes()).hexdigest()!=_hash:
             _sm_bad.append(f"hash {_rel}")
+    _par_bad=[]
+    _by_id={x.get("id"):x for x in services}
+    for _rel in ("site/data/services.json","site/data/services-lite.json"):
+        _rows=load(_rel,[])
+        if not isinstance(_rows,list) or {x.get("id") for x in _rows if isinstance(x,dict)} != set(_by_id):
+            _par_bad.append(f"{_rel} id set differs")
+        else:
+            for _x in _rows:
+                _src=_by_id[_x["id"]]
+                for _k in ("has_free_tier","card_required","category"):
+                    if _k in _x and _x[_k] != _src.get(_k):
+                        _par_bad.append(f"{_rel} {_x['id']} {_k} differs"); break
+    add("content_parity_web_api", not _par_bad,
+        "; ".join(_par_bad[:10]) or "served id sets and core fields match dataset")
     add("signed_manifest_honest", not _sm_bad,
         "; ".join(_sm_bad[:10]) or "unsigned legacy manifest hashes served bytes")
     _lic_bad=[]

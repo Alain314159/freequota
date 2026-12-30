@@ -3326,6 +3326,7 @@
       "MO",
       "RU",
       "SY",
+      "UA-43",
       "VE"
     ],
     "supported_country_count": null
@@ -3367,6 +3368,7 @@
     "is_free_model_benchmarked": false,
     "region_scope": "excluded-list",
     "excluded_countries": [
+      "AF",
       "BY",
       "CN",
       "CU",
@@ -3378,7 +3380,8 @@
       "RU",
       "SY",
       "UA-43",
-      "VE"
+      "VE",
+      "YE"
     ],
     "supported_country_count": 185
   },
@@ -5602,7 +5605,6 @@
       "RU",
       "SY",
       "UA",
-      "UA-43",
       "VE"
     ],
     "supported_country_count": null
@@ -5950,6 +5952,7 @@
       "MO",
       "RU",
       "SY",
+      "UA-43",
       "VE"
     ],
     "supported_country_count": null
@@ -5989,6 +5992,7 @@
     "is_free_model_benchmarked": true,
     "region_scope": "excluded-list",
     "excluded_countries": [
+      "AF",
       "BY",
       "CN",
       "CU",
@@ -6000,7 +6004,8 @@
       "RU",
       "SY",
       "UA-43",
-      "VE"
+      "VE",
+      "YE"
     ],
     "supported_country_count": 185
   },
@@ -6476,6 +6481,7 @@
     "is_free_model_benchmarked": null,
     "region_scope": "excluded-list",
     "excluded_countries": [
+      "AE",
       "CN",
       "CU",
       "IR",

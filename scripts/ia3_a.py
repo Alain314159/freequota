@@ -53,7 +53,7 @@ def build():
     deps = collections.Counter()
     for s in services:
         for u in s.get("use_cases") or []: deps[f'{s["category"]} -> {u}'] += 1
-    corrections = [c for c in changes if re.search(r"correct|fix|wrong|error", c.get("summary",""), re.I)]
+    corrections = [c for c in changes if c.get("type") == "correction"]
     impact = collections.Counter()
     for c in changes:
         t = c.get("summary","").lower()
@@ -91,7 +91,7 @@ def build():
     import datetime
     manifest = {"files": {}, "algorithm": "sha256", "signed": False,
                 "note": "Legacy unsigned hash manifest over the SERVED bytes; no cryptographic signature exists. Prefer /data/manifest.json.",
-                "generated_at": datetime.date.today().isoformat()}
+                "generated_at": datetime.date.today().isoformat(), "manifest_hash_recipe": "sha256(json.dumps(files, sort_keys=True).encode()) with default separators"}
     for rel, served in (("/data/services.json","site/data/services.json"),
                         ("/data/changes.json","site/data/changes.json")):
         manifest["files"][rel] = hashlib.sha256((ROOT/served).read_bytes()).hexdigest()
@@ -101,7 +101,7 @@ def build():
         p = ROOT/rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(data, indent=1, ensure_ascii=False))
     (ROOT/"site/data/signed-manifest.json").write_text(json.dumps(manifest, indent=1))
     # Parquet when pyarrow exists (CI installs it); honest status otherwise.
-    status = "pyarrow unavailable locally; CI writes site/data/services.parquet"
+    status = "parquet served at /data/services.parquet (written by CI with pyarrow)"
     try:
         import pyarrow as pa, pyarrow.parquet as pq
         cols = ["id","name","category","has_free_tier","card_required","expires","access_type","verified_at","source_url"]
@@ -117,7 +117,7 @@ def build():
         return (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
           f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)} — FreeQuota</title>"
           + seo_head(title, description, path, lang="en")
-          + f"<link rel=stylesheet href=/styles.css?v=29></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
+          + f"<link rel=stylesheet href=/styles.css?v=30></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
           f"<p><a href=/>FreeQuota home</a> · <a href=/services/>All services</a> · <a href=/best/>Categories</a></p></main></body></html>")
     d = ROOT/"site/positioning"; d.mkdir(parents=True, exist_ok=True)
     (d/"index.html").write_text(page("What FreeQuota is",

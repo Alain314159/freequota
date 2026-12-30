@@ -25,7 +25,7 @@ def page(title,body,lang='en',path='/',description='',alternates=(),footer=None)
   f'<meta name="viewport" content="width=device-width,initial-scale=1">'
   f'<title>{esc(title)} — FreeQuota</title>'
   f'{alt}'
-  f'<link rel="stylesheet" href="/styles.css?v=29"></head><body><main class="wrap">'
+  f'<link rel="stylesheet" href="/styles.css?v=30"></head><body><main class="wrap">'
   f'<p><a href="{"/es/" if es else "/"}">FreeQuota</a></p>'
   f'<h1>{esc(title)}</h1>{body}<p>{footer}</p></main></body></html>')
 def li(s,lang='en'):

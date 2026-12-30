@@ -18,7 +18,7 @@ COUNTRIES = {
  "India":"IN","Indonesia":"ID","Nigeria":"NG","Pakistan":"PK","Bangladesh":"BD",
  "Philippines":"PH","Vietnam":"VN","Turkey":"TR","Ukraine":"UA","United Kingdom":"GB",
  "Germany":"DE","France":"FR","Italy":"IT","Japan":"JP","South Korea":"KR",
- "Australia":"AU","South Africa":"ZA","Egypt":"EG","Kenya":"KE","Chile":"CL","Peru":"PE","Lebanon":"LB","Macau":"MO",
+ "Australia":"AU","Afghanistan":"AF","Yemen":"YE","United Arab Emirates":"AE","South Africa":"ZA","Egypt":"EG","Kenya":"KE","Chile":"CL","Peru":"PE","Lebanon":"LB","Macau":"MO",
 }
 def benchmark_flag(s):
     b = (s.get("benchmark") or "").strip()
@@ -93,6 +93,12 @@ def region_fields(s):
             whole_ua = True
         if not whole_ua:
             excluded.remove("UA")
+    # "Ukraine is listed with certain exceptions" = territorial
+    # exception (UA-43 bucket), never whole UA, never nothing.
+    if re.search(r"ukraine is listed with (certain )?exceptions", low) and "UA-43" not in excluded:
+        excluded.append("UA-43")
+    if "UA" in excluded and "UA-43" in excluded:
+        excluded.remove("UA-43")
     # Sanctioning authorities are not excluded countries: "embargoed
     # by Canada", "sanctions by the EU, United States or Singapore",
     # "U.S. sanctions" name who sanctions, not who is excluded.

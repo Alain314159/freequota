@@ -51,7 +51,7 @@ SEO={('core','en'):('/core/','Static no-JavaScript core: every tracked service b
 ('boundary','es'):('/es/limite-datos/','Límite de datos: el dataset público MIT frente al motor privado. Qué se publica y qué nunca.',(('en','/data-boundary/'),('es','/es/limite-datos/')))}
 def page(title,lang,body,kind='core'):
  path,desc,alts=SEO[(kind,lang)]
- return f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{esc(title)} · FreeQuota</title>{seo_head(title,desc,path,lang=lang,alternates=alts)}<link rel='stylesheet' href='/styles.css?v=29'></head><body><main>{body}</main><footer><a href='/'>FreeQuota</a> · <a href='/core/'>Core (no JS)</a> · <a href='/es/core/'>Núcleo ES</a> · <a href='/discrepancies/'>Discrepancies</a> · <a href='/data-boundary/'>Data boundary</a></footer></body></html>"
+ return f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{esc(title)} · FreeQuota</title>{seo_head(title,desc,path,lang=lang,alternates=alts)}<link rel='stylesheet' href='/styles.css?v=30'></head><body><main>{body}</main><footer><a href='/'>FreeQuota</a> · <a href='/core/'>Core (no JS)</a> · <a href='/es/core/'>Núcleo ES</a> · <a href='/discrepancies/'>Discrepancies</a> · <a href='/data-boundary/'>Data boundary</a></footer></body></html>"
 def core(rows,lang):
  es=lang=="es"; by=collections.defaultdict(list)
  for s in rows: by[s.get("category") or "other"].append(s)

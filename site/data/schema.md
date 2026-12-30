@@ -81,5 +81,6 @@ Code: MIT (`LICENSE` in the repo). Dataset compilation (this file, services.json
 | `generosity_score_min` | int | 430/628 | Generosity floor: known points (score if every unknown input were unfavourable); empty = not scored |
 | `generosity_score_max` | int | 430/628 | Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored |
 | `generosity_basis` | str | 430/628 | terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored |
-| `listing_completeness_percent` | int | 628/628 | Listing completeness % over 10 checks; unknown never counts as present |
+| `listing_completeness_percent` | int | 628/628 | Listing completeness % over applicable checks (10, or 9 when expires is not_applicable for no-free-tier); unknown never counts as present; percent = present/(present+missing) |
 | `listing_completeness_missing` | list | 325/628 | Semicolon-separated completeness checks not met |
+| `listing_completeness_not_applicable` | list | 198/628 |  |

@@ -880,6 +880,7 @@
       "MO",
       "RU",
       "SY",
+      "UA-43",
       "VE"
     ],
     "excluded_format": "ISO 3166 codes; UA-43 = Crimea and the Ukrainian oblasts named in the note, never whole Ukraine (UA)",
@@ -889,6 +890,7 @@
   "anthropic-api": {
     "status": "excluded-list",
     "excluded": [
+      "AF",
       "BY",
       "CN",
       "CU",
@@ -900,7 +902,8 @@
       "RU",
       "SY",
       "UA-43",
-      "VE"
+      "VE",
+      "YE"
     ],
     "excluded_format": "ISO 3166 codes; UA-43 = Crimea and the Ukrainian oblasts named in the note, never whole Ukraine (UA)",
     "source_url": "https://www.anthropic.com/legal/archive/ec08a1e7-a194-462d-9159-4ee41c553a28",
@@ -1386,7 +1389,6 @@
       "RU",
       "SY",
       "UA",
-      "UA-43",
       "VE"
     ],
     "excluded_format": "ISO 3166 codes; UA-43 = Crimea and the Ukrainian oblasts named in the note, never whole Ukraine (UA)",
@@ -1482,6 +1484,7 @@
       "MO",
       "RU",
       "SY",
+      "UA-43",
       "VE"
     ],
     "excluded_format": "ISO 3166 codes; UA-43 = Crimea and the Ukrainian oblasts named in the note, never whole Ukraine (UA)",
@@ -1491,6 +1494,7 @@
   "claude-app": {
     "status": "excluded-list",
     "excluded": [
+      "AF",
       "BY",
       "CN",
       "CU",
@@ -1502,7 +1506,8 @@
       "RU",
       "SY",
       "UA-43",
-      "VE"
+      "VE",
+      "YE"
     ],
     "excluded_format": "ISO 3166 codes; UA-43 = Crimea and the Ukrainian oblasts named in the note, never whole Ukraine (UA)",
     "source_url": "https://www.anthropic.com/legal/archive/ec08a1e7-a194-462d-9159-4ee41c553a28",
@@ -1604,6 +1609,7 @@
   "descript-app": {
     "status": "excluded-list",
     "excluded": [
+      "AE",
       "CN",
       "CU",
       "IR",

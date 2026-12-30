@@ -47,7 +47,7 @@ COLUMNS = [
     "watermark_free", "over_limit_behavior", "decision_notes", "notes", "check_url",
     "generosity_score", "generosity_coverage", "generosity_provisional",
     "generosity_score_min", "generosity_score_max", "generosity_basis",
-    "listing_completeness_percent", "listing_completeness_missing",
+    "listing_completeness_percent", "listing_completeness_missing","listing_completeness_not_applicable",
 ]
 DESCRIPTIONS = {
     "id": "Stable slug; page at /services/<id>/ and badge at /badge/<id>.svg",
@@ -96,7 +96,7 @@ DESCRIPTIONS = {
     "generosity_score_max": "Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored",
     "generosity_basis": "terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored",
     "region_structured": "API-only: {status, excluded (same ISO codes as excluded_countries, named subset only, never complement-derived; UA-43 = Crimea + named oblasts, not whole UA), excluded_format, source_url, note}; excluded=[] with status unknown means no note published, never available everywhere",
-    "listing_completeness_percent": "Listing completeness % over 10 checks; unknown never counts as present",
+    "listing_completeness_percent": "Listing completeness % over applicable checks (10, or 9 when expires is not_applicable for no-free-tier); unknown never counts as present; percent = present/(present+missing)",
     "listing_completeness_missing": "Semicolon-separated completeness checks not met",
 }
 
@@ -560,6 +560,7 @@ def main(argv=None):
         _c = listing_completeness(_s)
         _s["listing_completeness_percent"] = _c["percent"]
         _s["listing_completeness_missing"] = _c["missing"]
+        _s["listing_completeness_not_applicable"] = _c.get("not_applicable",[])
     assert isinstance(services, list) and services, "services.json must be a non-empty list"
     ids = [s["id"] for s in services]
     assert len(ids) == len(set(ids)), "duplicate service ids"

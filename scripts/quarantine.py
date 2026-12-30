@@ -440,11 +440,11 @@ def render(services, quarantine, today, lang):
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:site_name" content="FreeQuota">
 <meta property="og:image" content="{BASE}/og.png">
-<link rel="stylesheet" href="/styles.css?v=29"></head>
+<link rel="stylesheet" href="/styles.css?v=30"></head>
 <body><div class="wrap"><header style="padding:24px 0"><a href="{t['home']}">← FreeQuota</a> <span style="float:right"><a href="{t['other']}" hreflang="{'es' if lang == 'en' else 'en'}">{esc(t['other_label'])}</a></span></header>
 {chr(10).join(body)}
 <footer>{t['footer']}</footer>
-</div><script defer src="/analytics.js?v=29"></script></body></html>
+</div><script defer src="/analytics.js?v=30"></script></body></html>
 """
 
 

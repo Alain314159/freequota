@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "29"
+ASSET_VERSION = "30"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
@@ -3396,7 +3396,7 @@ not renew, {_winding_free_count} a free tier but are winding down and
 entry is verified against the official pricing page, and a bot watches
 official pages for changes daily where they can be fetched (see the
 coverage split in the <a href="/methodology/">methodology</a>).</p>
-<p>The dataset is open source under the MIT licence on
+<p>The dataset compilation is CC BY 4.0 (attribution required); code is MIT, on
 <a href="{GITHUB}">GitHub</a>, so anyone can reuse it, audit it or correct
 it. Aggregate numbers are on the
 <a href="/statistics/">statistics page</a>. Recent free-tier cuts and
@@ -4320,7 +4320,7 @@ data_body = f"""<h1>FreeQuota dataset</h1>
 {_part_finite} with a finite free quota, {_part_winding} winding down
 with a free tier, {_part_none} with no free tier), verified
 against official pricing pages, latest verification {latest_verified},
-checked for changes daily by a bot. MIT licence; attribution
+checked for changes daily by a bot. Dataset compilation CC BY 4.0, attribution required; code MIT. Attribution
 appreciated: link back to <a href="{BASE}/">freequota.pages.dev</a>.</p>
 <h2>Downloads</h2>
 <ul>
@@ -4384,7 +4384,7 @@ data_body_es = f"""<h1>Datos de FreeQuota</h1>
 {_part_finite} con cuota gratuita finita, {_part_winding} en cierre
 con nivel gratuito, {_part_none} sin nivel gratuito), verificados en las páginas oficiales de precios, última
 verificación el {latest_verified}, con comprobación diaria de cambios
-por un bot. Licencia MIT; se agradece la atribución enlazando a
+por un bot. Dataset CC BY 4.0, atribución obligatoria; código MIT enlazando a
 <a href="{BASE}/es/">freequota.pages.dev/es</a>. Los datos en sí están en
 inglés, como se verifican.</p>
 <h2>Descargas</h2>
@@ -4721,7 +4721,7 @@ llms_lines = [
     "card is required and when it expires, verified against the "
     "official pricing page (source URL and verification date on every "
     "record). Services with no free tier are listed as such; trials are "
-    "never presented as free tiers. Dataset is MIT-licensed.",
+    "never presented as free tiers. Dataset compilation CC BY 4.0, attribution required; code MIT.",
     "",
     "## Key pages",
     "",
@@ -4782,7 +4782,7 @@ llms_full_lines = [
     f"> {len(services)} services, {free_count} with a real free tier, "
     f"verified up to {latest_verified}. Format: name | category | "
     "free tier | card (yes/no/unknown) | verified_at | official source. "
-    "MIT; attribution FreeQuota. API/MCP: " + WORKER + "/api/v1 , " + WORKER + "/mcp",
+    "Dataset CC BY 4.0, attribution required: FreeQuota by zorvanx; code MIT. API/MCP: " + WORKER + "/api/v1 , " + WORKER + "/mcp",
     "",
 ]
 for _s in sorted(services, key=lambda x: x["name"].lower()):

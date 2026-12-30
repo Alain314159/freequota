@@ -41,6 +41,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -83,7 +86,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "axiom-ai-browser",
@@ -125,7 +131,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "bardeen",
@@ -169,7 +178,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "browse-ai",
@@ -211,7 +221,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "coze",
@@ -258,7 +269,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "crewai",
@@ -304,7 +316,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "dify",
@@ -348,7 +361,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "dust",
@@ -390,7 +404,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "flowise",
@@ -435,7 +452,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "genspark",
@@ -483,7 +501,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "gumloop",
@@ -525,7 +546,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "ifttt-ai",
@@ -569,7 +593,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "langflow",
@@ -614,7 +639,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "lindy",
@@ -664,7 +690,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "manus",
@@ -712,7 +741,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "mindstudio",
@@ -756,7 +786,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "n8n-ai",
@@ -801,7 +832,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "relay-app",
@@ -846,6 +878,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -891,7 +926,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "stackai",
@@ -936,7 +974,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -986,7 +1025,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1034,7 +1074,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1082,7 +1123,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1129,6 +1171,7 @@
    "MO",
    "RU",
    "SY",
+   "UA-43",
    "VE"
   ],
   "supported_country_count": null,
@@ -1147,7 +1190,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1184,6 +1228,7 @@
   "is_free_model_benchmarked": true,
   "region_scope": "excluded-list",
   "excluded_countries": [
+   "AF",
    "BY",
    "CN",
    "CU",
@@ -1195,7 +1240,8 @@
    "RU",
    "SY",
    "UA-43",
-   "VE"
+   "VE",
+   "YE"
   ],
   "supported_country_count": 185,
   "watermark_free": null,
@@ -1211,7 +1257,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1264,7 +1311,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1300,6 +1348,7 @@
   "is_free_model_benchmarked": null,
   "region_scope": "excluded-list",
   "excluded_countries": [
+   "AE",
    "CN",
    "CU",
    "IR",
@@ -1322,7 +1371,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1381,7 +1431,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1430,7 +1481,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1481,7 +1533,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -1535,7 +1588,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1587,7 +1641,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "kindroid",
@@ -1630,6 +1685,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -1680,7 +1738,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1730,7 +1789,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "muse",
@@ -1782,7 +1842,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "nomi-ai",
@@ -1824,7 +1885,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1875,7 +1937,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -1927,7 +1992,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -1976,7 +2042,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -2028,7 +2095,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -2079,7 +2147,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -2132,7 +2201,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "replika",
@@ -2175,6 +2245,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -2227,7 +2300,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -2279,6 +2353,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -2323,7 +2400,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "aiva",
@@ -2365,7 +2443,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -2408,7 +2487,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "beatoven",
@@ -2452,6 +2532,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -2493,7 +2576,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -2535,7 +2621,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "krisp",
@@ -2580,7 +2667,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "lalal-ai",
@@ -2625,7 +2715,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -2668,6 +2759,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -2711,7 +2805,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "mubert",
@@ -2755,7 +2850,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "murf",
@@ -2800,7 +2896,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "naturalreader",
@@ -2842,7 +2939,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "playht",
@@ -2888,6 +2986,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -2933,7 +3034,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "riverside",
@@ -2975,7 +3079,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "soundraw",
@@ -3017,7 +3124,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "speechify",
@@ -3067,7 +3175,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -3110,7 +3219,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "aider",
@@ -3154,7 +3264,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -3206,7 +3317,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -3253,7 +3365,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -3301,7 +3414,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "base44",
@@ -3345,7 +3461,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -3394,7 +3511,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "claude-code",
@@ -3437,6 +3555,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -3480,7 +3601,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "coderabbit",
@@ -3523,7 +3645,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -3571,7 +3694,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -3623,7 +3747,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "dyad",
@@ -3666,7 +3791,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "emergent",
@@ -3709,7 +3835,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "factory-droid",
@@ -3753,7 +3880,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "gitlab-duo",
@@ -3796,6 +3924,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -3840,7 +3971,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -3891,7 +4023,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "goose",
@@ -3935,7 +4068,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "greptile",
@@ -3978,6 +4112,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -4031,7 +4168,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "kilo-code",
@@ -4075,7 +4213,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -4126,7 +4265,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -4173,7 +4313,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -4229,7 +4370,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "openai-codex",
@@ -4273,7 +4415,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "opencode",
@@ -4316,7 +4459,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "openhands",
@@ -4360,7 +4504,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -4406,6 +4551,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -4447,7 +4595,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "roomote",
@@ -4490,7 +4641,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -4534,6 +4686,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -4581,6 +4736,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -4632,6 +4790,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -4683,7 +4844,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "warp",
@@ -4727,7 +4889,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -4776,7 +4939,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -4824,7 +4988,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "akkio",
@@ -4867,7 +5032,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "datarobot",
@@ -4910,6 +5076,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -4951,7 +5120,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "h2o-ai",
@@ -4992,7 +5162,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "levity",
@@ -5036,6 +5207,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -5077,7 +5251,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -5118,7 +5293,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "obviously-ai",
@@ -5161,6 +5337,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -5204,7 +5383,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "polymer-search",
@@ -5245,7 +5425,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -5286,7 +5469,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -5329,7 +5513,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "adobe-express",
@@ -5371,7 +5556,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "brandmark",
@@ -5415,6 +5601,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -5459,6 +5648,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -5504,7 +5696,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "dorik",
@@ -5546,7 +5739,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -5588,7 +5784,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -5633,7 +5830,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -5677,7 +5875,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -5719,7 +5918,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "interior-ai",
@@ -5763,6 +5965,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -5806,7 +6011,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -5849,7 +6055,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -5893,6 +6100,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -5936,7 +6146,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "piktochart",
@@ -5978,7 +6189,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "planner-5d",
@@ -6020,7 +6232,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6062,7 +6275,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "softr",
@@ -6105,7 +6319,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "tailor-brands",
@@ -6151,7 +6366,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6192,7 +6408,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "venngage",
@@ -6236,7 +6453,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6281,6 +6499,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -6323,7 +6544,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "vistacreate",
@@ -6365,7 +6587,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6407,7 +6630,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6449,7 +6673,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -6491,7 +6718,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -6535,6 +6765,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -6579,7 +6812,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6622,7 +6856,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -6671,7 +6908,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "anki",
@@ -6712,7 +6950,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "brainly",
@@ -6754,7 +6993,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6797,7 +7037,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "brilliant",
@@ -6838,7 +7079,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -6880,7 +7122,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "chegg",
@@ -6923,6 +7166,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -6966,7 +7212,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "consensus",
@@ -7008,7 +7255,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7052,7 +7300,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "duolingo",
@@ -7096,7 +7345,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "elicit",
@@ -7138,7 +7388,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7179,7 +7430,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7221,7 +7473,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "khanmigo",
@@ -7273,7 +7526,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7316,7 +7570,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7359,7 +7614,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7402,7 +7658,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7445,7 +7702,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "photomath",
@@ -7486,7 +7744,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "quizlet",
@@ -7529,7 +7788,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7570,7 +7830,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "researchrabbit",
@@ -7611,7 +7872,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7653,7 +7915,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -7696,6 +7959,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -7739,7 +8005,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "solvely",
@@ -7780,7 +8047,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -7823,7 +8091,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "symbolab",
@@ -7866,7 +8135,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "wolfram-alpha",
@@ -7909,7 +8179,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -7953,7 +8224,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -7994,7 +8266,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "digits",
@@ -8037,6 +8310,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -8080,7 +8356,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "pilot",
@@ -8123,6 +8400,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -8173,7 +8453,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "ramp",
@@ -8218,7 +8499,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -8259,7 +8541,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "xero",
@@ -8302,7 +8585,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "fitbod",
@@ -8344,7 +8630,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "flo",
@@ -8385,7 +8674,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "freeletics",
@@ -8428,7 +8718,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "myfitnesspal",
@@ -8469,7 +8760,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "wysa",
@@ -8510,7 +8802,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -8566,7 +8859,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "aragon-ai",
@@ -8608,7 +8902,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -8648,7 +8945,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -8696,7 +8994,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -8737,7 +9036,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -8783,7 +9085,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -8825,7 +9128,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -8868,6 +9172,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -8911,7 +9218,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "facetune",
@@ -8954,6 +9262,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -8999,7 +9310,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -9040,7 +9352,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "headshotpro",
@@ -9082,7 +9395,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -9125,7 +9441,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "letsenhance",
@@ -9166,7 +9483,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -9210,7 +9530,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -9253,6 +9574,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -9297,7 +9621,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -9341,7 +9666,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -9385,7 +9711,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -9428,7 +9755,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "reface",
@@ -9471,6 +9799,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -9514,7 +9845,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -9557,7 +9889,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "topaz-photo",
@@ -9600,6 +9933,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -9645,6 +9981,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -9688,7 +10027,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -9733,7 +10075,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -9776,7 +10119,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -9821,7 +10167,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -9866,6 +10213,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -9911,6 +10261,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -9956,6 +10309,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -9999,7 +10355,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -10044,6 +10403,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10087,7 +10449,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -10130,7 +10495,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "cocounsel",
@@ -10174,6 +10542,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10217,6 +10588,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10263,6 +10637,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10307,6 +10684,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10351,6 +10731,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10395,6 +10778,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10439,7 +10825,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -10484,7 +10871,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -10525,7 +10913,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -10569,6 +10958,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10611,7 +11003,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -10655,6 +11050,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -10697,7 +11095,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -10742,7 +11143,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -10788,7 +11190,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -10830,7 +11233,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -10876,7 +11280,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -10919,7 +11324,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -10961,7 +11367,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -11003,7 +11412,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -11045,7 +11457,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -11087,7 +11500,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -11129,7 +11545,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -11173,7 +11592,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -11215,7 +11635,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -11257,7 +11680,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -11300,7 +11726,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -11343,7 +11772,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -11385,7 +11815,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "alai",
@@ -11427,7 +11860,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "beautiful-ai",
@@ -11470,7 +11904,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "decktopus",
@@ -11514,6 +11949,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -11565,7 +12003,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "pitch",
@@ -11607,7 +12048,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "plus-ai",
@@ -11649,7 +12091,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "presentations-ai",
@@ -11693,7 +12138,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "prezi",
@@ -11736,7 +12182,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "slidebean",
@@ -11778,7 +12225,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "slidesai",
@@ -11820,7 +12268,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "storydoc",
@@ -11862,7 +12311,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "tome",
@@ -11907,6 +12359,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -11948,7 +12403,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "asana-ai",
@@ -11990,7 +12448,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "avoma",
@@ -12032,7 +12491,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "circleback",
@@ -12076,7 +12538,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "claap",
@@ -12120,7 +12583,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "clickup-ai",
@@ -12165,7 +12629,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "fathom",
@@ -12207,7 +12672,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "fellow",
@@ -12251,7 +12717,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "gong",
@@ -12296,6 +12763,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -12340,7 +12810,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "granola",
@@ -12385,7 +12856,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "hex",
@@ -12432,7 +12904,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "julius-ai",
@@ -12476,7 +12949,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "meetgeek",
@@ -12518,7 +12992,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "mem",
@@ -12563,6 +13038,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -12605,7 +13083,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "motion",
@@ -12647,7 +13126,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "notta",
@@ -12689,7 +13171,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "read-ai",
@@ -12731,7 +13214,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "recall",
@@ -12773,7 +13257,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "reclaim-ai",
@@ -12814,7 +13299,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "rows",
@@ -12859,7 +13345,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "saner-ai",
@@ -12903,7 +13390,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "sembly-ai",
@@ -12947,7 +13435,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "sunsama",
@@ -12988,7 +13477,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "supernormal",
@@ -13030,7 +13522,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "tactiq",
@@ -13072,7 +13565,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "tana",
@@ -13116,7 +13610,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "tldv",
@@ -13159,7 +13654,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "todoist-ai",
@@ -13202,7 +13698,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "eliseai",
@@ -13246,6 +13743,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -13289,7 +13789,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "realtor-com",
@@ -13332,7 +13833,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "redfin",
@@ -13373,7 +13875,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "zillow",
@@ -13416,7 +13919,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "enhancv",
@@ -13458,7 +13962,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "jobscan",
@@ -13500,7 +14007,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "kickresume",
@@ -13542,7 +14050,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "novoresume",
@@ -13584,7 +14093,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "resume-worded",
@@ -13628,7 +14138,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "resume-io",
@@ -13670,7 +14181,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "rezi",
@@ -13712,7 +14224,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "teal",
@@ -13754,7 +14267,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "zety",
@@ -13799,7 +14313,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "botpress",
@@ -13846,7 +14361,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "chatbase",
@@ -13891,7 +14407,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "crisp-ai",
@@ -13933,7 +14452,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "customgpt",
@@ -13974,7 +14494,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "drift-salesloft",
@@ -14019,6 +14542,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -14061,7 +14587,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "intercom-fin",
@@ -14114,7 +14643,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "sitegpt",
@@ -14155,7 +14687,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "tidio-lyro",
@@ -14200,7 +14735,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "voiceflow",
@@ -14244,7 +14780,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "zendesk-ai",
@@ -14291,7 +14830,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "google-translate",
@@ -14336,7 +14878,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "lingvanex",
@@ -14380,7 +14923,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "microsoft-translator",
@@ -14423,7 +14967,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "papago",
@@ -14466,7 +15011,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "yandex-translate",
@@ -14509,7 +15055,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -14550,7 +15097,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "captions",
@@ -14597,6 +15147,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -14638,7 +15191,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -14679,7 +15233,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "d-id",
@@ -14726,6 +15281,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -14768,7 +15326,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "heygen",
@@ -14814,7 +15373,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "invideo",
@@ -14858,7 +15418,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "kapwing",
@@ -14907,7 +15468,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -14948,7 +15510,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -14989,7 +15554,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "opus-clip",
@@ -15034,7 +15600,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "pictory",
@@ -15075,7 +15642,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -15116,7 +15686,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -15169,6 +15742,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -15218,7 +15794,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "steve-ai",
@@ -15262,7 +15841,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "submagic",
@@ -15306,7 +15886,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -15349,7 +15932,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "synthesia",
@@ -15396,7 +15980,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -15440,7 +16025,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "veed",
@@ -15485,7 +16071,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -15526,7 +16113,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -15569,6 +16157,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -15612,7 +16203,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "anyword",
@@ -15654,6 +16246,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -15696,7 +16291,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "copy-ai",
@@ -15741,7 +16339,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "gptzero",
@@ -15783,7 +16384,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "hyperwrite",
@@ -15826,7 +16428,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "jasper",
@@ -15874,7 +16477,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -15916,7 +16522,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -15958,7 +16565,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -15999,7 +16609,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "lex",
@@ -16043,6 +16654,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -16086,7 +16700,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "rytr",
@@ -16128,7 +16743,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "sudowrite",
@@ -16173,7 +16789,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "textcortex",
@@ -16214,7 +16833,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "undetectable-ai",
@@ -16256,7 +16878,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "wordtune",
@@ -16297,7 +16920,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -16341,6 +16965,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -16388,7 +17015,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "card_required": false,
@@ -16431,7 +17061,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -16475,7 +17106,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "posthog",
@@ -16518,7 +17150,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -16562,7 +17195,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "auth0",
@@ -16604,7 +17238,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "clerk",
@@ -16646,7 +17281,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "kinde",
@@ -16689,7 +17325,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "logto-cloud",
@@ -16733,7 +17370,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "stytch",
@@ -16778,7 +17416,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "workos",
@@ -16822,7 +17461,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "ably",
@@ -16867,7 +17507,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "pusher",
@@ -16911,7 +17552,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "bitbucket-pipelines",
@@ -16955,7 +17597,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -16997,7 +17640,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "github-actions",
@@ -17041,7 +17685,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "gitlab-ci",
@@ -17085,7 +17730,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "contentful",
@@ -17128,7 +17774,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "datocms",
@@ -17174,7 +17821,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "hygraph",
@@ -17216,7 +17864,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "prismic",
@@ -17262,7 +17911,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "sanity",
@@ -17304,7 +17954,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "storyblok",
@@ -17347,7 +17998,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -17392,7 +18044,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cloudflare-d1",
@@ -17433,7 +18086,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cockroachdb-cloud",
@@ -17474,7 +18128,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "convex",
@@ -17517,7 +18174,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "firebase",
@@ -17563,7 +18221,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "mongodb-atlas",
@@ -17606,7 +18265,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "neon",
@@ -17649,7 +18309,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "pinecone",
@@ -17694,7 +18355,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "qdrant-cloud",
@@ -17739,7 +18401,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "redis-cloud",
@@ -17782,7 +18445,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "supabase",
@@ -17830,7 +18494,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "tidb-cloud",
@@ -17873,7 +18538,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "turso",
@@ -17914,7 +18580,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "upstash",
@@ -17956,7 +18623,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -18000,7 +18668,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -18042,7 +18711,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -18088,7 +18758,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -18133,7 +18804,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "brevo",
@@ -18177,7 +18849,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "loops",
@@ -18222,7 +18895,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -18276,7 +18950,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -18319,7 +18994,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "mailgun",
@@ -18361,7 +19037,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "resend",
@@ -18405,7 +19082,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -18453,6 +19131,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -18505,7 +19186,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -18548,7 +19230,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -18591,7 +19274,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "voyage-ai",
@@ -18642,6 +19326,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -18692,7 +19379,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -18740,7 +19428,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -18785,7 +19474,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -18827,7 +19517,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "rollbar",
@@ -18868,7 +19559,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "configcat",
@@ -18912,7 +19604,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "flagsmith",
@@ -18956,7 +19649,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "growthbook",
@@ -18998,7 +19692,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "fillout",
@@ -19044,7 +19739,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "formspree",
@@ -19089,7 +19785,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "web3forms",
@@ -19131,7 +19828,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -19177,7 +19875,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cloudflare-pages",
@@ -19218,7 +19917,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cloudflare-workers",
@@ -19263,7 +19963,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "deno-deploy",
@@ -19306,7 +20007,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "fly-io",
@@ -19351,7 +20053,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "github-pages",
@@ -19396,7 +20099,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "koyeb",
@@ -19437,7 +20141,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "card_required": true,
@@ -19482,7 +20189,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "netlify",
@@ -19525,7 +20233,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": true,
@@ -19566,7 +20275,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "oracle-cloud-always-free",
@@ -19613,7 +20323,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "railway",
@@ -19659,7 +20370,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "render",
@@ -19705,7 +20417,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -19752,7 +20465,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "vercel",
@@ -19797,7 +20511,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -19848,6 +20563,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -19892,7 +20610,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cloudinary",
@@ -19934,7 +20653,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -19982,6 +20702,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -20023,7 +20746,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -20072,6 +20798,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -20116,7 +20845,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -20159,7 +20889,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -20202,7 +20933,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -20252,7 +20984,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -20296,7 +21029,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -20340,7 +21074,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -20381,7 +21118,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -20424,7 +21164,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -20468,7 +21209,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -20515,7 +21257,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "replicate",
@@ -20563,6 +21306,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -20607,7 +21353,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -20650,7 +21399,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -20694,7 +21444,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -20737,7 +21490,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -20782,7 +21536,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "aiml-api",
@@ -20828,6 +21583,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -20881,7 +21639,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -20936,7 +21697,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "aws-bedrock",
@@ -20982,6 +21744,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21021,6 +21786,7 @@
   "is_free_model_benchmarked": false,
   "region_scope": "excluded-list",
   "excluded_countries": [
+   "AF",
    "BY",
    "CN",
    "CU",
@@ -21032,7 +21798,8 @@
    "RU",
    "SY",
    "UA-43",
-   "VE"
+   "VE",
+   "YE"
   ],
   "supported_country_count": 185,
   "watermark_free": null,
@@ -21048,7 +21815,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "azure-openai",
@@ -21092,7 +21862,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "baichuan-api",
@@ -21138,6 +21911,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21184,6 +21960,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21239,6 +22018,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21292,6 +22074,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21338,7 +22123,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cohere",
@@ -21403,6 +22189,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21447,7 +22236,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -21502,6 +22294,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21546,7 +22341,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "featherless-ai",
@@ -21590,7 +22388,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "fireworks-ai",
@@ -21645,6 +22446,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21692,6 +22496,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21745,7 +22552,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "google-gemini-api",
@@ -21808,7 +22616,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "groq",
@@ -21864,7 +22673,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "hugging-face-inference",
@@ -21916,6 +22726,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -21967,7 +22780,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "ibm-watsonx-ai",
@@ -22014,7 +22830,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "iflytek-spark-api",
@@ -22061,7 +22878,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -22112,7 +22930,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "infomaniak-ai-services",
@@ -22156,7 +22977,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -22211,6 +23035,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -22272,6 +23099,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -22327,6 +23157,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -22378,7 +23211,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -22432,7 +23266,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "nvidia-nim",
@@ -22488,7 +23323,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -22536,6 +23372,7 @@
    "MO",
    "RU",
    "SY",
+   "UA-43",
    "VE"
   ],
   "supported_country_count": null,
@@ -22552,7 +23389,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "openrouter-free",
@@ -22605,7 +23445,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "opper-ai",
@@ -22651,7 +23492,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "ovhcloud-ai-endpoints",
@@ -22697,7 +23539,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -22750,7 +23593,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "requesty",
@@ -22796,7 +23642,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "sambanova-cloud",
@@ -22847,7 +23694,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "scaleway-generative-apis",
@@ -22891,7 +23739,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -22945,7 +23796,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -22998,6 +23850,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -23044,6 +23899,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -23099,6 +23957,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -23145,6 +24006,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -23189,7 +24053,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "volcengine-ark-doubao",
@@ -23235,6 +24100,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -23290,6 +24158,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -23343,7 +24214,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -23385,7 +24257,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -23429,7 +24302,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "mapbox",
@@ -23471,7 +24345,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "maptiler",
@@ -23513,7 +24388,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -23555,7 +24431,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "openrouteservice",
@@ -23600,7 +24479,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "sentry",
@@ -23643,7 +24523,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -23687,7 +24568,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -23728,7 +24610,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -23771,7 +24654,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -23822,7 +24706,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -23873,7 +24758,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -23916,7 +24802,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -23961,7 +24848,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "honeycomb",
@@ -24005,7 +24893,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -24048,7 +24937,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "new-relic",
@@ -24090,7 +24980,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -24136,7 +25027,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -24179,7 +25071,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -24220,7 +25113,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -24261,7 +25157,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "ocr-space",
@@ -24305,7 +25204,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "appwrite-cloud",
@@ -24351,7 +25251,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -24394,7 +25295,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "hubspot-crm",
@@ -24442,7 +25344,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -24487,7 +25390,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "ngrok",
@@ -24531,7 +25435,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -24576,7 +25481,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "zoho-crm",
@@ -24619,7 +25525,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "paddle",
@@ -24673,6 +25580,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -24719,7 +25629,8 @@
   "listing_completeness_missing": [
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "svix",
@@ -24764,7 +25675,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -24809,7 +25721,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cal-com",
@@ -24852,7 +25765,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "calendly",
@@ -24895,7 +25809,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "apify",
@@ -24936,7 +25851,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -24977,7 +25893,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "browserless",
@@ -25020,7 +25937,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25061,7 +25979,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25102,7 +26021,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25143,7 +26063,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -25186,6 +26109,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -25227,7 +26153,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "algolia",
@@ -25274,7 +26201,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "brave-search-api",
@@ -25322,7 +26250,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25365,7 +26294,6 @@
    "RU",
    "SY",
    "UA",
-   "UA-43",
    "VE"
   ],
   "supported_country_count": null,
@@ -25383,7 +26311,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -25426,6 +26355,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -25469,7 +26401,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25510,7 +26443,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -25551,7 +26487,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25592,7 +26529,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25642,7 +26580,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -25690,7 +26629,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "tavily",
@@ -25748,7 +26690,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "typesense-cloud",
@@ -25795,6 +26738,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -25836,7 +26782,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "doppler",
@@ -25880,7 +26827,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "infisical",
@@ -25925,7 +26873,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "snyk",
@@ -25970,7 +26919,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "sonarqube-cloud",
@@ -26015,7 +26965,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -26063,6 +27014,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -26106,7 +27060,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "assemblyai",
@@ -26154,7 +27109,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -26197,7 +27155,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -26248,7 +27207,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "deepgram",
@@ -26296,7 +27256,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "id": "elevenlabs",
@@ -26352,7 +27315,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -26401,7 +27365,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -26442,7 +27407,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -26486,7 +27452,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "api",
@@ -26527,7 +27496,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -26571,7 +27541,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -26614,6 +27585,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -26659,7 +27633,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -26705,6 +27680,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -26746,7 +27724,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -26789,7 +27768,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "api",
@@ -26833,7 +27813,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -26874,7 +27857,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -26917,6 +27901,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -26961,7 +27948,8 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "cloudflare-r2",
@@ -27002,7 +27990,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "tigris",
@@ -27045,7 +28034,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "uploadthing",
@@ -27088,7 +28078,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "chromatic",
@@ -27131,7 +28122,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "codecov",
@@ -27176,7 +28168,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "deepl-api-developer",
@@ -27222,6 +28215,9 @@
   "listing_completeness_missing": [
    "card_required",
    "paid_from"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -27263,7 +28259,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": null,
@@ -27309,7 +28306,8 @@
    "card_required",
    "expires",
    "paid_from"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "healthchecks-io",
@@ -27353,7 +28351,8 @@
   "listing_completeness_missing": [
    "card_required",
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -27394,7 +28393,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "daily",
@@ -27439,7 +28439,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -27480,7 +28481,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -27523,7 +28525,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -27569,7 +28572,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "both",
@@ -27612,6 +28618,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -27655,7 +28664,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "app",
@@ -27698,6 +28708,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -27745,7 +28758,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "livekit",
@@ -27792,7 +28806,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -27833,7 +28848,10 @@
   "generosity_basis": null,
   "generosity_provisional": false,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": [
+   "expires"
+  ]
  },
  {
   "access_type": "app",
@@ -27883,6 +28901,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -27934,6 +28955,9 @@
   "listing_completeness_percent": 89,
   "listing_completeness_missing": [
    "card_required"
+  ],
+  "listing_completeness_not_applicable": [
+   "expires"
   ]
  },
  {
@@ -27977,7 +29001,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "access_type": "both",
@@ -28020,7 +29045,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "card_required"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "activepieces",
@@ -28062,7 +29088,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -28107,7 +29134,8 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  },
  {
   "id": "pipedream",
@@ -28151,7 +29179,8 @@
   "listing_completeness_percent": 90,
   "listing_completeness_missing": [
    "expires"
-  ]
+  ],
+  "listing_completeness_not_applicable": []
  },
  {
   "card_required": false,
@@ -28204,6 +29233,7 @@
   "generosity_basis": "terms_not_quota",
   "generosity_provisional": true,
   "listing_completeness_percent": 100,
-  "listing_completeness_missing": []
+  "listing_completeness_missing": [],
+  "listing_completeness_not_applicable": []
  }
 ]

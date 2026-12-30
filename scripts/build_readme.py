@@ -255,6 +255,7 @@ def main() -> None:
         c = _lc(e)
         e["listing_completeness_percent"] = c["percent"]
         e["listing_completeness_missing"] = c["missing"]
+        e["listing_completeness_not_applicable"] = c.get("not_applicable",[])
         enriched.append(e)
     (site_data / "services.json").write_text(json.dumps(enriched, ensure_ascii=False, indent=1))
     src = ROOT / "data" / "changes.json"
@@ -276,7 +277,7 @@ def main() -> None:
             "generosity_score","generosity_coverage","generosity_provisional",
             "generosity_score_min","generosity_score_max","generosity_basis",
             "over_limit_behavior",
-            "listing_completeness_percent","listing_completeness_missing")
+            "listing_completeness_percent","listing_completeness_missing","listing_completeness_not_applicable")
     # Decision fields ship as explicit null when unknown: a missing key
     # must never be read as a confirmed value (or as unknown by accident).
     explicit_null = ("card_required", "expires", "commercial_use_free",

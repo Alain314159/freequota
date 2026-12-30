@@ -574,6 +574,8 @@ function parseQueryCore(q) {
     .replace(/\bsignups\b/g, "signup")
     .replace(/\bregistrations\b/g, "registration")
     .replace(/\bexpiries\b/g, "expiry")
+    .replace(/^vencimientos$/, "con vencimiento")
+    .replace(/^vencimiento$/, "con vencimiento")
     .replace(/\btrials\b/g, "trial")
     .replace(new RegExp("\\b(sin|con|no|quiero|necesito|busco|evita|evitar|cero|nunca|without|with|zero|never|avoid)\\s+" + A29 + "(tarjetas|registros|vencimientos|caducidades|pruebas|publicidades|cuentas)\\b", "g"),
       (m, neg, noun) => neg + " " + ({tarjetas:"tarjeta",registros:"registro",vencimientos:"vencimiento",caducidades:"caducidad",pruebas:"prueba",publicidades:"publicidad",cuentas:"cuenta"})[noun])
@@ -605,18 +607,43 @@ function parseQueryCore(q) {
     .replace(/\b(no es|no esta|no son|no estan|isn['’]?t|is not|aren['’]?t|are not) (cerrado|cerrada|cerrados|cerradas|closed)\b/g, "sin cerrado")
     .replace(/\b(no es|isn['’]?t|is not) (comercial|commercial)\b/g, "sin uso comercial")
     // Verbal negation ES: no tiene/pide/hace falta/requiere/exige X.
-    .replace(new RegExp("\\b(no|nunca|jamas)\\s+(tiene|tienen|tenga|tengan|hay|pide|piden|pida|pidan|requiere|requieren|exige|exigen|necesita|necesitan|incluye|incluyen|muestra|muestran|pone|ponen|usa|usan)\\s+" + A29 + N29 + "\\b", "g"), "sin $3")
+    .replace(new RegExp("\\b(no|nunca|jamas)\\s+(tiene|tienen|tenga|tengan|hay|pide|piden|pida|pidan|requiere|requieren|exige|exigen|necesita|necesitan|incluye|incluyen|muestra|muestran|pone|ponen|usa|usan|solicita|solicitan|permite|permiten|acepta|aceptan|te pide|te solicita)\\s+" + A29 + N29 + "\\b", "g"), "sin $3")
     .replace(new RegExp("\\b(no hace falta|no es necesario|no es necesaria|no necesitas|no necesito|sin necesidad de|sin que (?:pida|tenga|requiera|exija)|que no (?:tenga|pida|requiera|exija))\\s+" + A29 + N29 + "\\b", "g"), "sin $2")
     .replace(/\bno hace falta (registrarse|registro)\b/g, "sin registro")
     // Verbal negation EN: isn't/doesn't (have/require/need) X.
-    .replace(new RegExp("\\b(doesn['’]?t|does not|don['’]?t|do not|isn['’]?t|is not|aren['’]?t|are not|has no|have no|never)\\s+(?:have |require |need |include |show |use |ask for )?" + A29 + N29 + "\\b", "g"), "sin $2")
+    .replace(new RegExp("\\b(doesn['’]?t|does not|don['’]?t|do not|isn['’]?t|is not|aren['’]?t|are not|has no|have no|never)\\s+(?:have |require |need |include |show |use |ask for |allow |accept )?" + A29 + N29 + "\\b", "g"), "sin $2")
     .replace(/\b(doesn['’]?t|does not|don['’]?t|do not|never) train( on (my |your )?data)?\b/g, "sin entrenamiento")
     .replace(new RegExp("\\bnever\\s+(?:has|have|requires|needs|includes|shows)\\s+" + A29 + N29 + "\\b", "g"), "sin $1")
     // Quantifiers: cero/0/nunca/evita/zero/never/avoid X = sin X.
     .replace(new RegExp("\\b(cero|0|nunca|jamas|evita|evitar|evitando|evito|quiero evitar|zero|never|avoid|avoiding)\\s+" + A29 + N29 + "\\b", "g"), "sin $2")
     .replace(/\b(cero|zero) (coste|costo|cost|charge)\b/g, "gratis")
     // Positive verbal requirement: hace falta / pide / exige X.
-    .replace(new RegExp("\\b(hace falta|es necesario|es necesaria|se requiere|requiere|pide|exige)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(new RegExp("\\b(hace falta|es necesario|es necesaria|se requiere|requiere|pide|exige|solicita|permite|acepta|muestra)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(new RegExp("\\b(requires?|needs?|shows?|allows?|accepts?|asks for)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(/\b(si|yes) con\b/g, "con")
+    .replace(/\bnever asks for\b/g, "sin")
+    .replace(/\bno te (pide|solicita|requiere)\b/g, "sin")
+    // Expiry positive forms, never inverted to no-expire.
+    .replace(/\bcon fecha de (vencimiento|caducidad)\b/g, "con vencimiento")
+    .replace(/\bfecha de (vencimiento|caducidad)\b/g, "con vencimiento")
+    .replace(/\b(caduca|expira|vence) (si|yes)\b/g, "con vencimiento")
+    .replace(/\b(si|yes) (caduca|expira|vence)\b/g, "con vencimiento")
+    .replace(/\bque (caduca|expira|vence)\b/g, "con vencimiento")
+    .replace(/\bdoesn['’]?t expire\b/g, "never expires")
+    .replace(/\bdoesnt expire\b/g, "never expires")
+    .replace(/\b(entrena|entrenan) (si|yes)\b/g, "con entrenamiento")
+    .replace(/\b(si|yes) (entrena|entrenan)\b/g, "con entrenamiento")
+    // Singular anuncio, registro/cuenta postposed no, tarjeta obligatoria
+    .replace(/\bcon anuncio\b/g, "con anuncios")
+    .replace(/\banuncio (si|yes)\b/g, "con anuncios")
+    .replace(/\b(registro|cuenta|account|signup) no\b/g, "sin registro")
+    .replace(/\btarjeta (no requerida|no necesaria)\b/g, "sin tarjeta")
+    .replace(/\btarjeta (obligatoria|requerida|necesaria)\b/g, "con tarjeta")
+    .replace(/\bapto para uso comercial\b/g, "uso comercial")
+    .replace(/\bsin periodo de prueba\b/g, "sin prueba")
+    .replace(/\bsin periodo\b/g, "sin prueba")
+    // not a trial inversion
+    .replace(/\b(not a|not an|no es una?) (trial|prueba)\b/g, "sin prueba")
     // Postposed si/yes: "anuncios si" / "ads yes" = con anuncios;
     // "gratis si" / "free yes" is just gratis/free.
     .replace(new RegExp("\\b" + N29 + "\\s+(si|yes)\\b", "g"), "con $1")
@@ -633,7 +660,9 @@ function parseQueryCore(q) {
     .replace(new RegExp("\\b" + N29 + "\\s+not (needed|required|wanted)\\b", "g"), "sin $1")
     // Anteposed si/yes and "pero si X": consume, intent is con X.
     .replace(new RegExp("\\b(?:pero |but )?(?:si|yes)\\s+" + A29 + N29 + "\\b", "g"), "con $1");
-  raw = raw.replace(/\banuncios publicitarios\b/g, "anuncios")
+  raw = raw.replace(/\bpdfs\b/g, "pdf").replace(/\baud\b/g,"audio")
+           .replace(/\baudios\b/g, "audio").replace(/\bfondos\b/g, "fondo")
+           .replace(/\banuncios publicitarios\b/g, "anuncios")
            .replace(/\btarjeta (bancaria|de debito|de pago)\b/g, "tarjeta")
            .replace(/\b(entrenamiento con datos|training data|data training)\b/g, "entrenamiento")
            .replace(/\b(uso comercial|commercial use|commercial usage) (permitido|autorizado|allowed|permitted)\b/g, "$1")

@@ -40,19 +40,19 @@
  "changes_classified": {
   "total": 149,
   "by_kind": {
-   "price": 49,
-   "quota": 35,
-   "free_tier_status": 11,
-   "card": 13,
-   "other": 30,
-   "correction": 2,
+   "correction": 13,
+   "quota": 29,
+   "free_tier_status": 10,
+   "price": 44,
+   "card": 12,
+   "other": 32,
    "closure": 6,
    "expiry": 3
   },
   "by_severity": {
-   "medium": 87,
-   "high": 30,
-   "low": 32
+   "low": 45,
+   "medium": 76,
+   "high": 28
   },
   "items": [
    {
@@ -62,8 +62,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
     "source_url": "https://deepgram.com/pricing",
     "type": "correction",
-    "kind": "price",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -72,8 +72,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
     "source_url": "https://runware.ai/pricing",
     "type": "correction",
-    "kind": "price",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -82,8 +82,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
     "source_url": "https://www.gladia.io/pricing",
     "type": "correction",
-    "kind": "quota",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -92,8 +92,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
     "source_url": "https://www.rev.ai/pricing",
     "type": "correction",
-    "kind": "price",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -102,8 +102,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
     "source_url": "https://www.speechmatics.com/pricing",
     "type": "correction",
-    "kind": "price",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -112,8 +112,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
     "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
     "type": "correction",
-    "kind": "quota",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -122,8 +122,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
     "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
     "type": "correction",
-    "kind": "free_tier_status",
-    "severity": "high"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -132,8 +132,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features",
     "source_url": "https://captions.ai/pricing",
     "type": "correction",
-    "kind": "quota",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -142,8 +142,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
     "source_url": "https://ltx.io/studio/pricing",
     "type": "correction",
-    "kind": "quota",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -152,8 +152,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes",
     "source_url": "https://steel.dev/docs/platform/pricing",
     "type": "correction",
-    "kind": "price",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -162,8 +162,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search",
     "source_url": "https://agentgpt.reworkd.ai/plan",
     "type": "correction",
-    "kind": "quota",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -172,8 +172,8 @@
     "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence",
     "source_url": "https://www.beatoven.ai/",
     "type": "correction",
-    "kind": "quota",
-    "severity": "medium"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -182,8 +182,8 @@
     "summary": "Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card.",
     "source_url": "https://kilo.ai/pricing",
     "type": "correction",
-    "kind": "card",
-    "severity": "high"
+    "kind": "correction",
+    "severity": "low"
    },
    {
     "date": "2026-12-30",
@@ -492,7 +492,7 @@
     "summary": "Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects.",
     "source_url": "https://pictory.ai/pricing/",
     "type": "provider_change",
-    "kind": "correction",
+    "kind": "other",
     "severity": "low"
    },
    {
@@ -1122,7 +1122,7 @@
     "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
     "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling",
     "type": "provider_change",
-    "kind": "correction",
+    "kind": "other",
     "severity": "low"
    },
    {
@@ -1555,10 +1555,10 @@
  },
  "accuracy_history": {
   "verified_changes": 149,
-  "corrections": 2,
+  "corrections": 13,
   "note": "Corrections are published, not hidden; audit samples in data/AUDIT-DATA-ACCURACY.md"
  },
- "geography_5_states": {
+ "geography_states": {
   "available_list_published": 14,
   "restricted_countries_named": 8,
   "sanctions_generic_no_list": 49,

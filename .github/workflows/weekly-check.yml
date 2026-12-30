@@ -293,6 +293,7 @@ jobs:
                 f"stale={status['stale_snapshot']}")
           PY
       - name: Commit changes
+        id: commit
         # Persist partial progress even when check failed: the runner is
         # ephemeral, skipping this would discard the day's snapshots/flags.
         # Explicit paths only: never sweep unrelated files into the bot commit.
@@ -303,6 +304,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           GATE_OUTCOME: ${{ steps.gate.outcome }}
+          HEARTBEAT_OUTCOME: ${{ steps.heartbeat.outcome }}
         run: |
           git config user.name "freequota-bot"
           git config user.email "actions@github.com"
@@ -322,7 +324,7 @@ jobs:
                    data/CARD-OVERLIMIT-STATES.md \
                    worker/src/dataset.js worker/src/services-badge.js \
                    README.md site"
-          if [ "$GATE_OUTCOME" = "success" ]; then
+          if [ "$GATE_OUTCOME" = "success" ] && [ "$HEARTBEAT_OUTCOME" = "success" ]; then
             PATHS="$BOT_PATHS $DERIVED_PATHS"
           else
             echo "::warning::Publish gate outcome=$GATE_OUTCOME: committing bot state only, derived surfaces (site/README/exports) withheld."
@@ -347,7 +349,9 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           }
 
-      - name: Flag budget (>20 flags created in one run)
+      - name: Flag budget
+        id: flagbudget
+        # (>20 flags created in one run)
         # 191-flag incident (2026-12-19) must never silently repeat:
         # if this run created >20 flags, open/update ONE deduped issue
         # (label + title "bot-flag-budget") with counts by class and
@@ -530,7 +534,7 @@ jobs:
         # (issue #2, opened 2026-12-18, still open after a week of
         # green runs). Only a run where validate, check and heartbeat
         # all succeeded closes it; anything else leaves it open.
-        if: ${{ !cancelled() && steps.validate.outcome == 'success' && steps.check.outcome == 'success' && steps.tests.outcome == 'success' && steps.gate.outcome == 'success' && steps.heartbeat.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.validate.outcome == 'success' && steps.check.outcome == 'success' && steps.tests.outcome == 'success' && steps.gate.outcome == 'success' && steps.heartbeat.outcome == 'success' && steps.commit.outcome == 'success' && steps.flagbudget.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

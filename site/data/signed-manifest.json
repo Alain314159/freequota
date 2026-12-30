@@ -1,11 +1,12 @@
 {
  "files": {
-  "/data/services.json": "fe2d2b974768afd4826204b668ac7d65b8938ccffaa2f7aed97d8a422f3e72f9",
+  "/data/services.json": "512aa754913572f33b7bbbf7ab2cd924f76018804c72bb1d111c079b60eb5957",
   "/data/changes.json": "b41aa4329f3e80c3979c9f4412b14fe32d755127c6a1cfdad195a1adee52032c"
  },
  "algorithm": "sha256",
  "signed": false,
  "note": "Legacy unsigned hash manifest over the SERVED bytes; no cryptographic signature exists. Prefer /data/manifest.json.",
  "generated_at": "2026-12-30",
- "manifest_hash": "5871387fae54bffeeea24dfe9a1317cbee11701660c66e64f84c84ad69deff1d"
+ "manifest_hash_recipe": "sha256(json.dumps(files, sort_keys=True).encode()) with default separators",
+ "manifest_hash": "e96cd03cdfc25c586982598be9cf7b958c34603e505be755b6ccc15d9285fbc1"
 }

@@ -1,6 +1,6 @@
 # FreeQuota — full service list
 
-> 628 services, 417 with a real free tier, verified up to 2026-12-30. Format: name | category | free tier | card (yes/no/unknown) | verified_at | official source. MIT; attribution FreeQuota. API/MCP: https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1 , https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp
+> 628 services, 417 with a real free tier, verified up to 2026-12-30. Format: name | category | free tier | card (yes/no/unknown) | verified_at | official source. Dataset CC BY 4.0, attribution required: FreeQuota by zorvanx; code MIT. API/MCP: https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1 , https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp
 
 - 10Web (https://freequota.pages.dev/services/10web/) | ai-design | Free plan: 5 AI credits/day up to 30/month, 1 project on a 10Web subdomain, 7% store transaction fee | card: no | verified 2026-12-17 | source https://10web.io/pricing
 - Ably (https://freequota.pages.dev/services/ably/) | chat | Free package: 500 monthly active users, 6,000,000 messages/month, 500 concurrent connections, 500 concurrent channels, full platform access | card: no | verified 2026-12-17 | source https://ably.com/docs/platform/pricing/free.md

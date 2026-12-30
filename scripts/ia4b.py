@@ -168,7 +168,7 @@ def build():
             f"<!doctype html><html lang='{'es' if lang else 'en'}'><head>"
             f"<meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>{title} — FreeQuota</title>{head}"
-            f"<link rel=stylesheet href=/styles.css?v=29></head><body><main class=wrap>"
+            f"<link rel=stylesheet href=/styles.css?v=30></head><body><main class=wrap>"
             f"<p><a href='/{lang}'>FreeQuota</a> · <a href=/guides/>EN</a> · "
             f"<a href=/es/guides/>ES</a></p><h1>{title}</h1>{body}"
             f"</main></body></html>")
@@ -200,7 +200,7 @@ def build():
             f"<!doctype html><html lang='{'es' if es else 'en'}'><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>{title} — FreeQuota</title>{head}"
-            f"<link rel=stylesheet href=/styles.css?v=29></head><body><main class=wrap>"
+            f"<link rel=stylesheet href=/styles.css?v=30></head><body><main class=wrap>"
             f"<p><a href='/{lang}'>FreeQuota</a></p><h1>{title}</h1>"
             f"<p>{'Página operativa interna (noindex): estado real, sin afirmar salud que no consta.' if es else 'Internal operational page (noindex): real state, no health claimed beyond what is recorded.'}</p>"
             f"{bot_line}{queue_line}<h2>Jobs</h2><ul>{rows}</ul>"
@@ -217,7 +217,7 @@ def build():
         "<!doctype html><html lang=en><head><meta charset=utf-8>"
         "<meta name=viewport content='width=device-width,initial-scale=1'>"
         f"<title>Review console — FreeQuota</title>{head}"
-        "<link rel=stylesheet href=/styles.css?v=29></head><body><main class=wrap>"
+        "<link rel=stylesheet href=/styles.css?v=30></head><body><main class=wrap>"
         f"<h1>Review console (read-only)</h1><p>{len(candidates)} candidates awaiting human/agent review. "
         f"Internal queue (noindex); nothing here is published data.</p><ul>{items}</ul></main></body></html>")
     # crosspost drafts (prepare only)

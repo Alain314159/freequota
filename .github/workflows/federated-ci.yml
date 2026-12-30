@@ -33,7 +33,7 @@ jobs:
             seo) python3 -m unittest scripts.test_gen_pages_seo -v ;;
             gate) python3 scripts/export_dataset.py --check && python3 scripts/sync_search_core.py --check && python3 scripts/publish_gate.py ;;
             worker) node --test worker/test/*.test.js ;;
-            deps) pip install -q --require-hashes -r .github/requirements-weekly.txt && python3 scripts/ia3_a.py && python3 -c "import json,pyarrow.parquet as pq; rows=pq.read_table('site/data/services.parquet').to_pylist(); svc=json.load(open('data/services.json')); assert len(rows)==len(svc) and {r['id'] for r in rows}=={x['id'] for x in svc}; print('parquet ok',len(rows))" ;;
+            deps) pip install -q --require-hashes -r .github/requirements-weekly.txt && cp site/data/services.parquet /tmp/committed.parquet && python3 scripts/ia3_a.py && python3 -c "import pyarrow.parquet as pq; a=pq.read_table('/tmp/committed.parquet').to_pylist(); b=pq.read_table('site/data/services.parquet').to_pylist(); assert a==b, 'committed parquet differs from regenerated'" && python3 -c "import json,pyarrow.parquet as pq; rows=pq.read_table('site/data/services.parquet').to_pylist(); svc=json.load(open('data/services.json')); assert len(rows)==len(svc) and {r['id'] for r in rows}=={x['id'] for x in svc}; print('parquet ok',len(rows))" ;;
             app) node scripts/test_app.js && for f in scripts/test_*.py; do echo "== $f"; python3 "$f" || exit 1; done && python3 scripts/observatorio/tests/test_observatorio.py ;;
           esac
       - if: matrix.shard == 'deps'

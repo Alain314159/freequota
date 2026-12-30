@@ -30,8 +30,8 @@ def geography(svc):
 GEO_STATES=['available_list_published','restricted_countries_named','sanctions_generic_no_list','no_list_published','unknown','other_official_statement']
 def classify_change(c):
     t=(c.get('summary') or '').lower()
-    rules=[('closure',('closed','shutdown','discontinued','sunset')),('card',('card',)),('price',('price','$','paid from','cost')),('quota',('quota','limit','credits','requests','tokens')),('free_tier_status',('free tier','no longer free','now free')),('correction',('corrected','correction','was wrong')),('expiry',('expir','trial ends','ends on'))]
-    kind=next((k for k,ws in rules if any(w in t for w in ws)),'other')
+    rules=[('correction',('__type_correction__',)),('closure',('closed','shutdown','discontinued','sunset')),('card',('card',)),('price',('price','$','paid from','cost')),('quota',('quota','limit','credits','requests','tokens')),('free_tier_status',('free tier','no longer free','now free')),('expiry',('expir','trial ends','ends on'))]
+    kind='correction' if c.get('type')=='correction' else next((k for k,ws in rules[1:] if any(w in t for w in ws)),'other')
     severity='high' if kind in ('closure','free_tier_status','card') else 'medium' if kind in ('price','quota','expiry') else 'low'
     return {**c,'kind':kind,'severity':severity}
 def lint_record(s):
@@ -81,7 +81,7 @@ def build():
     data={'generated_for':'response3-b','generated_at':date.today().isoformat(),'services':len(services),'mutation':mutation_report(services),
       'changes_classified':{'total':len(changes),'by_kind':dict(Counter(c['kind'] for c in changes)),'by_severity':dict(Counter(c['severity'] for c in changes)),'items':changes},
       'accuracy_history':{'verified_changes':len(changes),'corrections':sum(1 for c in changes if c['kind']=='correction'),'note':'Corrections are published, not hidden; audit samples in data/AUDIT-DATA-ACCURACY.md'},
-      'geography_5_states':{k:geo.get(k,0) for k in GEO_STATES},
+      'geography_states':{k:geo.get(k,0) for k in GEO_STATES},
       'degradation_freshness_buckets':dict(buckets),
       'provider_budget':{'total_reverify_minutes':total_min,'total_reverify_hours':round(total_min/60,1),'infra_cost_usd':0,'maintenance_note':'Cloudflare free tier + GitHub Actions; cost is agent/human minutes, not cash','items':sorted(budget,key=lambda x:x['due_in_days'])[:50]},
       'infra_expansion':{'infra_services':sum(cats[c] for c in INFRA),'by_category':{c:cats.get(c,0) for c in INFRA},'thin_categories':[c for c in INFRA if cats.get(c,0)<5]},
@@ -111,7 +111,7 @@ GEO_LABELS={'available_list_published':('Supported-country list published','List
 def page(d):
     for path,title,lang in [('site/quality/index.html','Quality, accuracy and geography','en'),('site/es/calidad/index.html','Calidad, precisión y geografía','es')]:
         es=lang=='es'; p=ROOT/path; p.parent.mkdir(parents=True,exist_ok=True)
-        geo=''.join(f"<li>{GEO_LABELS.get(k,(k,k))[1 if es else 0]}: {v}</li>" for k,v in d['geography_5_states'].items())
+        geo=''.join(f"<li>{GEO_LABELS.get(k,(k,k))[1 if es else 0]}: {v}</li>" for k,v in d['geography_states'].items())
         nav=(f"<nav><a href='/{'es/' if es else ''}'>FreeQuota</a> · "
              f"<a href='/quality/'>EN</a> · <a href='/es/calidad/'>ES</a> · "
              f"<a href='/{'es/' if es else ''}transparency/'>{'Transparencia' if es else 'Transparency'}</a></nav>")
@@ -131,8 +131,8 @@ def page(d):
               f"The category SQL cross-check runs when this page is generated.</p>")
         _desc=(f"{d['services']} servicios: calidades separadas, estados de geografía, correcciones publicadas y presupuesto de reverificación. Nunca una nota única mezclada." if es else f"{d['services']} services: separate qualities, geography states, published corrections and reverify budget. Never one blended score.")
         _head=seo_head(title,_desc,'/es/calidad/' if es else '/quality/',lang=lang,alternates=(('en','/quality/'),('es','/es/calidad/')))
-        p.write_text(f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{title} — FreeQuota</title>{_head}<link rel='stylesheet' href='/styles.css?v=29'></head><body><main>{nav}<h1>{title}</h1>{body}<p><a href='/data/response3-b.json'>{'Datos JSON' if es else 'Data JSON'}</a></p></main></body></html>")
+        p.write_text(f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{title} — FreeQuota</title>{_head}<link rel='stylesheet' href='/styles.css?v=30'></head><body><main>{nav}<h1>{title}</h1>{body}<p><a href='/data/response3-b.json'>{'Datos JSON' if es else 'Data JSON'}</a></p></main></body></html>")
     # expose json under site/data
     q=ROOT/'site'/'data'/'response3-b.json'; q.parent.mkdir(exist_ok=True); q.write_text((ROOT/'data'/'response3-b.json').read_text())
 if __name__=='__main__':
-    d=build(); print(d['mutation'],d['geography_5_states'],d['duckdb']['engine'])
+    d=build(); print(d['mutation'],d['geography_states'],d['duckdb']['engine'])
