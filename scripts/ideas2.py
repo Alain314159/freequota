@@ -2,7 +2,7 @@
 """Ideas2 A: search landing pages, transparency+donation goal, data
 journalism draft, IndexNow, dataset mirror manifest. Honest numbers only
 from data/services.json + data/changes.json; unknown stays unknown."""
-import hashlib, html, json, urllib.request
+import datetime, hashlib, html, json, re, urllib.request
 from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,6 +13,10 @@ QUERIES = [("free-llm-api-no-credit-card","Free LLM APIs with no credit card",la
 ("free-tier-no-card","Free tiers that need no card",lambda s:s["has_free_tier"] and s["card_required"] is False),
 ("free-image-generation","Free image generation",lambda s:"image" in s["category"] and s["has_free_tier"]),
 ("free-hosting-database","Free hosting and databases",lambda s:s["category"] in("hosting","database","backend") and s["has_free_tier"])]
+def expired(s):
+    text=" ".join(str(s.get(k) or "") for k in ("free_tier","expires","notes")).lower()
+    today=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    return any(d<today for d in re.findall(r"20\d\d-\d\d-\d\d",text)) and any(w in text for w in ("through","until","retired","winding down","ends","expired"))
 def load():
     return json.loads((ROOT/"data/services.json").read_text())
 def stats(sv):
@@ -30,7 +34,7 @@ def page(title,body,lang="en"):
 def build(root=ROOT):
     sv=load(); st=stats(sv); out=[]
     for slug,title,f in QUERIES:
-        rows=[s for s in sv if f(s)]
+        rows=[s for s in sv if f(s) and not expired(s)]
         items="".join(f'<li><a href="/services/{s["id"]}/">{html.escape(s["name"])}</a> — '
           f'{html.escape((s["free_tier"] or "")[:160])} <small>verified {s["verified_at"]}</small></li>'
           for s in sorted(rows,key=lambda x:x["name"].lower())[:60])
