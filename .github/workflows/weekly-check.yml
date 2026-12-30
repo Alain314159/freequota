@@ -91,6 +91,8 @@ jobs:
         run: |
           python3 scripts/history_tools.py build
           python3 scripts/gen_pages.py
+          python3 scripts/ideas2.py
+          python3 scripts/ideas2.py --check-mirrors
       - name: System improvements (confidence/staleness/queue; digest weekly)
         # Derived only, stdlib, no network: see data/IMPROVEMENTS.md.
         # Confidence/staleness/queue refresh daily; the alert digest is
