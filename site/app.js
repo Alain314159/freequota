@@ -527,30 +527,34 @@ const EXAMPLES = ["quitar fondo", "transcribir audio", "resumir PDF", "clonar vo
   "estudiar inglés", "crear logo", "make music", "code for free"];
 function contradictionText(kind) {
   if (kind === "card") return t(
-    "These filters contradict each other: “No card required” is on, but your search asks for services that require a card. Remove one of the two.",
-    "Estos filtros se contradicen: «Sin tarjeta» está activado, pero tu búsqueda pide servicios que requieren tarjeta. Quita uno de los dos.");
+    "These filters contradict each other: no-card and card-required are both requested. Remove one of the two.",
+    "Estos filtros se contradicen: se pide sin tarjeta y con tarjeta a la vez. Quita uno de los dos.");
   if (kind === "free") return t(
-    "These filters contradict each other: the free-tier filter and your search ask for opposite things (free vs no free tier). Remove one of the two.",
-    "Estos filtros se contradicen: el filtro de nivel gratuito y tu búsqueda piden cosas opuestas (gratis frente a sin nivel gratuito). Quita uno de los dos.");
+    "These filters contradict each other: free tier and no free tier are both requested. Remove one of the two.",
+    "Estos filtros se contradicen: se pide nivel gratuito y sin nivel gratuito a la vez. Quita uno de los dos.");
   const generic = {
-    country: ["These filters contradict each other: your search asks for services available in a country and known-excluded in the same country. Remove one of the two.",
-            "Estos filtros se contradicen: tu búsqueda pide servicios disponibles en un país y excluidos confirmados en el mismo país. Quita uno de los dos."],
-    category: ["These filters contradict each other: the category chip and the category slug in your search differ. Remove one of the two.",
-            "Estos filtros se contradicen: la etiqueta de categoría y el slug de categoría de tu búsqueda difieren. Quita uno de los dos."],
-    trial: ["These filters contradict each other: your search asks for trials and for no trial at once. Remove one of the two.",
-            "Estos filtros se contradicen: tu búsqueda pide pruebas y sin prueba a la vez. Quita uno de los dos."],
-    commercial: ["These filters contradict each other: “Commercial use OK” is on, but your search asks for non-commercial use. Remove one of the two.",
-            "Estos filtros se contradicen: «Uso comercial OK» está activado, pero tu búsqueda pide uso no comercial. Quita uno de los dos."],
-    train: ["These filters contradict each other: “Doesn't train on data” is on, but your search asks for services that train on data. Remove one of the two.",
-            "Estos filtros se contradicen: «No entrena con datos» está activado, pero tu búsqueda pide servicios que entrenan con datos. Quita uno de los dos."],
-    ads: ["These filters contradict each other: “No ads” is on, but your search asks for ads on the free tier. Remove one of the two.",
-            "Estos filtros se contradicen: «Sin anuncios» está activado, pero tu búsqueda pide anuncios en el nivel gratuito. Quita uno de los dos."],
-    watermark: ["These filters contradict each other: “No watermark” is on, but your search asks for a watermark. Remove one of the two.",
-            "Estos filtros se contradicen: «Sin marca de agua» está activado, pero tu búsqueda pide marca de agua. Quita uno de los dos."],
-    access: ["These filters contradict each other: the access filter and the exact access in your search differ. Remove one of the two.",
-             "Estos filtros se contradicen: el filtro de acceso y el acceso exacto de tu búsqueda difieren. Quita uno de los dos."],
-    expiry: ["These filters contradict each other: “Never expires” cannot match a trial-only offer. Remove one of the two.",
-            "Estos filtros se contradicen: «Nunca vence» no puede coincidir con una oferta solo de prueba. Quita uno de los dos."],
+    country: ["These filters contradict each other: available and known-excluded in the same country are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide disponible y excluido confirmado en el mismo país a la vez. Quita uno de los dos."],
+    category: ["These filters contradict each other: two different categories are requested. Remove one of the two.",
+            "Estos filtros se contradicen: se piden dos categorías distintas. Quita uno de los dos."],
+    trial: ["These filters contradict each other: trials and no-trial are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide prueba y sin prueba a la vez. Quita uno de los dos."],
+    commercial: ["These filters contradict each other: commercial use and non-commercial use are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide uso comercial y sin uso comercial a la vez. Quita uno de los dos."],
+    train: ["These filters contradict each other: no-training and trains-on-data are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide que no entrene y que entrene con datos a la vez. Quita uno de los dos."],
+    ads: ["These filters contradict each other: no-ads and ads-on-free-tier are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide sin anuncios y con anuncios a la vez. Quita uno de los dos."],
+    watermark: ["These filters contradict each other: no-watermark and watermark are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide sin marca de agua y con marca de agua a la vez. Quita uno de los dos."],
+    access: ["These filters contradict each other: two different exact accesses are requested. Remove one of the two.",
+             "Estos filtros se contradicen: se piden dos accesos exactos distintos. Quita uno de los dos."],
+    expiry: ["These filters contradict each other: never-expires and an expiring/trial-only offer are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide que nunca venza y una oferta con vencimiento o solo de prueba a la vez. Quita uno de los dos."],
+    closed: ["These filters contradict each other: closed services and open-only are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide servicios cerrados y solo abiertos a la vez. Quita uno de los dos."],
+    signup: ["These filters contradict each other: no-signup and signup-required are both requested. Remove one of the two.",
+            "Estos filtros se contradicen: se pide sin registro y con registro requerido a la vez. Quita uno de los dos."],
   }[kind];
   return generic ? t(generic[0], generic[1]) : "";
 }
@@ -1071,37 +1075,122 @@ const FILTER_LABELS = { nocard:"No card", noexpire:"Never expires", commercial:"
   notrain:"Doesn't train on data", noads:"No ads", nowatermark:"No watermark" };
 const FILTER_LABELS_ES = { nocard:"Sin tarjeta", noexpire:"Nunca vence", commercial:"Uso comercial OK",
   notrain:"No entrena con datos", noads:"Sin anuncios", nowatermark:"Sin marca de agua" };
+/* Removing a search-intent chip removes ONLY that intent's phrase
+   from the query ("chat sin tarjeta" -> "chat"; "sin tarjeta ni
+   anuncios" minus no-card -> "sin anuncios"), never the whole
+   search text the user typed. Token-based so the remaining words
+   keep their original spelling/accents. */
+const INTENT_STRIP = {
+  freeOnly: [/\b(gratis|gratuito|gratuita|free|nivel gratuito|plan gratuito|free tier|realmente gratis|totalmente gratis|completamente gratis|completely free|totally free|fully free|truly free|real free|gratis de verdad|100\s*%\s*(free|gratis)|free of charge|free of cost|sin coste|sin costo)\b/g],
+  noFreeOnly: [/\b(no free tier|without a free tier|sin nivel gratuito|paid only|only paid|solo de pago|de pago|no free|not free|sin gratis|no gratis|no es gratis|pagado|pagada)\b/g],
+  noExpire: [/\b(sin vencimiento|sin caducidad|no vencimiento|without expiry|without expiration|no expiry|never expires?|does not expire|no vence|no caduca|nunca vence|permanente|permanent|indefinidamente|indefinitely|para siempre|forever|expiry-free|libre de vencimiento|free of expiry)\b/g],
+  hasExpire: [/\b(con vencimiento|con caducidad|with expiry|expires soon|expiring|vencimiento|caducidad|expiry|expiration)\b/g],
+  excludeClosed: [/\b(sin cerrado|sin cerrada|no cerrado|not closed|without closed|sin cierre|abierto|abierta|open only|only open|solo abiertos?|free of closed|libre de cerrado)\b/g],
+  closedOnly: [/\b(cerrado|cerrada|cerrados|closed|shut down|clausurado|clausurada)\b/g],
+  noCard: [/\b(ni|nor|and|y)\s+(tarjeta( de credito)?|credit cards?|cards?)\b/g, /\b(sin tarjeta( de credito)?|no tarjeta( de credito)?|without( a| an| any)?( credit)? cards?|no( credit)? cards?( required| needed)?|card not required|tarjeta no requerida|no requiere tarjeta|libre de tarjeta|free (of|from) (a |any )?(credit )?cards?|card-free|credit-card-free|ninguna tarjeta|tampoco tarjeta|tarjeta tampoco|tarjeta no quiero|no quiero( una)? tarjeta)\b/g],
+  trialOnly: [/\b(prueba gratuita|prueba gratis|free trial|trial gratuito|trial|prueba)\b/g],
+  noTrial: [/\b(sin prueba gratuita|sin prueba|no prueba|without trial|no trial|not trial|trial-free|libre de prueba|free of trial|no quiero( una)? prueba)\b/g],
+  creditOnly: [/\b(free credits?|creditos gratis|creditos gratuitos|credito gratis|signup credits?|creditos de registro|creditos|credits)\b/g],
+  freeApi: [/\b(free api|api gratis|api gratuita|api gratuito|free api tier|api free tier)\b/g],
+  openSource: [/\b(codigo abierto|open source|open-source|fuente abierta)\b/g],
+  noSignup: [/\b(sin registrarse|sin registrar|no registrarse|sin registro|sin necesidad de registro|no hace falta registrarse|no signup|no sign up|without signup|without signing up|without registering|without registration|no registration|no need to sign up|sin cuenta|no account|sin crear cuenta|registro libre|libre de registro|signup-free|sign-up-free|registration-free|account-free|free (of|from) (signup|registration|account))\b/g],
+  signupRequired: [/\b(con registro|registro requerido|registro obligatorio|con cuenta|cuenta requerida|signup required|sign up required|registration required|account required|with signup|with registration)\b/g],
+  sortFreeFirst: [/\b(free first|gratis primero|gratuito primero|free tiers first|niveles gratuitos primero)\b/g],
+  accessExact: [/\b(api only|only api|solo api|solamente api|unicamente api|app only|only app|solo app|solamente app|unicamente app|solo web|web only|api \+ app|api and app|api y app|ambos accesos)\b/g],
+  access: [/^(api|app)$/g],
+  neutral: [/\b(con o sin|with or without|no me importa|me da igual|da igual|either way|tarjeta no importa|anuncios no importa|card does not matter|ads do not matter)\b[^,;]*/g],
+};
+const REQUIRE_STRIP = {
+  "card_required:true": [/\b(tarjeta requerida|tarjeta necesaria|card required|credit card required|requiere( una)? tarjeta|credit card|tarjeta de credito|tarjeta|card)\b/g],
+  "card_required:false": INTENT_STRIP.noCard,
+  "card_required:null": [/\b(tarjeta desconocida|requisito de tarjeta desconocido|card unknown|card requirement unknown|unknown|desconocida|desconocido)\b/g],
+  "ads_free_tier:false": [/\b(ni|nor|and|y)\s+(anuncios|publicidad|ads|advertising)\b/g, /\b(sin anuncios|sin publicidad|no anuncios|no ads|without ads|without advertising|without advertisements|without adverts|libre de anuncios|free (of|from) ads|ads-free|ad-free|ningun anuncio|tampoco anuncios|anuncios tampoco|no quiero anuncios)\b/g],
+  "ads_free_tier:true": [/\b(con anuncios|con publicidad|with ads|anuncios|publicidad|ads|advertising)\b/g],
+  "watermark_free:false": [/\b(ni|nor|and|y)\s+(marca de agua|watermark)\b/g, /\b(sin marca de agua|no marca de agua|no watermark|without( a)? watermark|libre de marca de agua|free (of|from) watermark|watermark-free)\b/g],
+  "watermark_free:true": [/\b(con marca de agua|with( a)? watermark|marca de agua|watermark)\b/g],
+  "trains_on_data_free:false": [/\b(ni|nor|and|y)\s+(entrenamiento|training)\b/g, /\b(sin entrenamiento|no entrenamiento|no entrena|sin entrenar|que no entrena|no training|without training|libre de entrenamiento|free (of|from) training|training-free|does not train|doesn't train|no entrenan)\b/g],
+  "trains_on_data_free:true": [/\b(con entrenamiento|entrena con datos|entrenan con datos|trains on data|training on data|with training|entrenamiento|training)\b/g],
+  "commercial_use_free:false": [/\b(ni|nor|and|y)\s+(uso comercial|commercial use)\b/g, /\b(sin uso comercial|uso no comercial|no comercial|no uso comercial|non-commercial|not commercial|no commercial( use)?|without commercial( use)?|commercial not allowed|uso comercial no permitido|libre de uso comercial)\b/g],
+  "commercial_use_free:true": [/\b(con uso comercial|uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/g],
+};
+function removeIntentFromQuery(q, intentKey) {
+  const normWord = (w) => String(w || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  // Work on a normalized copy but keep a map back to original tokens:
+  // patterns match normalized text, removal drops whole tokens.
+  const tokens = String(q || "").split(/(\s+|[,;:&+])/).filter((x) => x !== "");
+  const norm = tokens.map(normWord).join("");
+  let patterns = INTENT_STRIP[intentKey] || [];
+  if (intentKey.startsWith("req:")) patterns = REQUIRE_STRIP[intentKey.slice(4)] || [];
+  if (intentKey.startsWith("country:") || intentKey.startsWith("excluded:") ||
+      intentKey === "taxonomy" || intentKey === "union") {
+    // Country/taxonomy/union phrases are the query's own words; the
+    // chip removal clears those words via the parsed labels below.
+    patterns = [];
+  }
+  let out = norm;
+  for (const re of patterns) out = out.replace(re, " ");
+  if (!patterns.length) {
+    // Fallback for country/taxonomy: drop the label words the parser
+    // consumed (country names / taxonomy label), keep the rest.
+    const parsed = parseQuery(q);
+    const drop = new Set();
+    if (intentKey === "taxonomy" && parsed.taxonomy)
+      for (const w of parsed.taxonomy.split("-")) drop.add(w);
+    out = out.split(/\s+/).filter((w) => !drop.has(w)).join(" ");
+    if (intentKey.startsWith("country:") || intentKey.startsWith("excluded:"))
+      out = out.replace(/\b(disponible en|available in|funciona en|works in|no disponible en|not available in|en|in|desde)\b/g, " ");
+  }
+  // List repair: a dangling connector before a decision noun keeps
+  // the negation ("sin tarjeta ni anuncios" - noCard -> the leftover
+  // "ni anuncios" means "sin anuncios"); other dangling connectors go.
+  out = out.replace(/^\s*(ni|nor)\s+(?=(anuncios|publicidad|ads|tarjeta|card|marca de agua|watermark|uso comercial|commercial|entrenamiento|training|creditos|credits|prueba|trial|registro|signup|vencimiento|expiry|cerrado|closed)\b)/, "sin ")
+           .replace(/\b(sin|no|without)\s+(ni|nor|and|y|o|or)\b/g, "$1")
+           .replace(/(^|\s)(ni|nor|and|y|o|or|pero|but)(?=\s|$)/g, " ")
+           .replace(/\s*[,;:&+]\s*/g, " ")
+           .replace(/\s+/g, " ").trim();
+  // Restore original spelling for surviving tokens (match by norm).
+  const originals = new Map();
+  for (const tok of tokens)
+    if (/[^\s,;:&+]/.test(tok) && !originals.has(normWord(tok)))
+      originals.set(normWord(tok), tok);
+  return out.split(" ").filter(Boolean)
+    .map((w) => originals.get(w) || w).join(" ");
+}
 function activeFilters() {
   const out = [];
   if (state.q.trim()) out.push(["q", `“${state.q.trim()}”`]);
   // Parsed query intents are visible too: a hard filter hiding in the
   // search text must never be invisible (country, trial, exact access,
-  // decision values, free API, union).
+  // decision values, free API, union). Chip keys name the intent so
+  // removing one chip strips only that intent from the query.
   if (state.q.trim()) {
     const parsed = parseQuery(state.q);
-    let _ik = 0; const intent = (label) => out.push(["q:" + (++_ik), label]);
-    if (parsed.union) intent(t("any of: ", "cualquiera de: ") + parsed.union.join(" / "));
+    const intent = (key, label) => out.push(["q:" + key, label]);
+    if (parsed.union) intent("union", t("any of: ", "cualquiera de: ") + parsed.union.join(" / "));
     for (const c of parsed.countries || [])
-      intent(t("Not known excluded: ", "No consta excluido: ") + c);
+      intent("country:" + c, t("Not known excluded: ", "No consta excluido: ") + c);
     for (const c of parsed.excludedCountries || [])
-      intent(t("Known excluded: ", "Excluido confirmado: ") + c);
-    if (parsed.freeOnly) intent(t("Free tier (from search)", "Nivel gratuito (de la búsqueda)"));
-    if (parsed.noFreeOnly) intent(t("No free tier (from search)", "Sin nivel gratuito (de la búsqueda)"));
-    if (parsed.noExpire) intent(t("Never expires (from search)", "Nunca vence (de la búsqueda)"));
-    if (parsed.hasExpire) intent(t("Has expiry (from search)", "Con vencimiento (de la búsqueda)"));
-    if (parsed.excludeClosed) intent(t("Open only (from search)", "Solo abiertos (de la búsqueda)"));
-    if (parsed.access) intent(t("Access: ", "Acceso: ") + parsed.access + t(" (incl. API + app)", " (incl. API + app)"));
-    if (parsed.neutral) intent(t("No preference stated (from search)", "Sin preferencia (de la búsqueda)"));
-    if (parsed.noCard) intent(t("No card (from search)", "Sin tarjeta (de la búsqueda)"));
-    if (parsed.trialOnly) intent(t("Trial/credit only (from search)", "Solo prueba/crédito (de la búsqueda)"));
-    if (parsed.noTrial) intent(t("No trial (from search)", "Sin prueba (de la búsqueda)"));
-    if (parsed.creditOnly) intent(t("Credit offers (from search)", "Ofertas con créditos (de la búsqueda)"));
-    if (parsed.freeApi) intent(t("Free API (from search)", "API gratuita (de la búsqueda)"));
-    if (parsed.openSource) intent(t("Open source (from search)", "Código abierto (de la búsqueda)"));
-    if (parsed.noSignup) intent(t("No signup (from search)", "Sin registro (de la búsqueda)"));
-    if (parsed.sortFreeFirst) intent(t("Free first ordering (from search)", "Orden gratis primero (de la búsqueda)"));
-    if (parsed.accessExact) intent(t("Access exactly: ", "Acceso exacto: ") + parsed.accessExact);
-    if (parsed.taxonomy) intent(t("Category/use: ", "Categoría/uso: ") +
+      intent("excluded:" + c, t("Known excluded: ", "Excluido confirmado: ") + c);
+    if (parsed.freeOnly) intent("freeOnly", t("Free tier (from search)", "Nivel gratuito (de la búsqueda)"));
+    if (parsed.noFreeOnly) intent("noFreeOnly", t("No free tier (from search)", "Sin nivel gratuito (de la búsqueda)"));
+    if (parsed.noExpire) intent("noExpire", t("Never expires (from search)", "Nunca vence (de la búsqueda)"));
+    if (parsed.hasExpire) intent("hasExpire", t("Has expiry (from search)", "Con vencimiento (de la búsqueda)"));
+    if (parsed.excludeClosed) intent("excludeClosed", t("Open only (from search)", "Solo abiertos (de la búsqueda)"));
+    if (parsed.closedOnly) intent("closedOnly", t("Closed (from search)", "Cerrado (de la búsqueda)"));
+    if (parsed.access) intent("access", t("Access: ", "Acceso: ") + parsed.access + t(" (incl. API + app)", " (incl. API + app)"));
+    if (parsed.neutral) intent("neutral", t("No preference stated (from search)", "Sin preferencia (de la búsqueda)"));
+    if (parsed.noCard) intent("noCard", t("No card (from search)", "Sin tarjeta (de la búsqueda)"));
+    if (parsed.trialOnly) intent("trialOnly", t("Trial/credit only (from search)", "Solo prueba/crédito (de la búsqueda)"));
+    if (parsed.noTrial) intent("noTrial", t("No trial (from search)", "Sin prueba (de la búsqueda)"));
+    if (parsed.creditOnly) intent("creditOnly", t("Credit offers (from search)", "Ofertas con créditos (de la búsqueda)"));
+    if (parsed.freeApi) intent("freeApi", t("Free API (from search)", "API gratuita (de la búsqueda)"));
+    if (parsed.openSource) intent("openSource", t("Open source (from search)", "Código abierto (de la búsqueda)"));
+    if (parsed.noSignup) intent("noSignup", t("No signup (from search)", "Sin registro (de la búsqueda)"));
+    if (parsed.signupRequired) intent("signupRequired", t("Signup required (from search)", "Registro requerido (de la búsqueda)"));
+    if (parsed.sortFreeFirst) intent("sortFreeFirst", t("Free first ordering (from search)", "Orden gratis primero (de la búsqueda)"));
+    if (parsed.accessExact) intent("accessExact", t("Access exactly: ", "Acceso exacto: ") + parsed.accessExact);
+    if (parsed.taxonomy) intent("taxonomy", t("Category/use: ", "Categoría/uso: ") +
       (parsed.taxonomyKind === "use" ? useCaseLabel(parsed.taxonomy)
         : categoryLabel(parsed.taxonomy)));
     const REQUIRE_LABELS = {
@@ -1116,8 +1205,8 @@ function activeFilters() {
       // Unknown chip names the REQUIREMENT as unknown ("Card
       // requirement unknown"), never the positive value + unknown;
       // every search-intent chip says it came from the search, and
-      // removing it clears that search text (the intent's source).
-      intent((pair ? (v === null ? (pair[2] ||
+      // removing it strips only that intent phrase from the query.
+      intent("req:" + k + ":" + v, (pair ? (v === null ? (pair[2] ||
           `${pair[0]}: ${t("unknown", "no consta")}`) : pair[v ? 0 : 1])
         : `${INTENT_LABELS[k] || k}: ${v === null ? t("unknown", "no consta") : v}`)
         + t(" (from search)", " (de la búsqueda)"));
@@ -1427,7 +1516,8 @@ function bindControls() {
       const b = document.querySelector(`[data-cat="${CSS.escape(cat)}"]`);
       if (b) b.focus({ preventScroll: true }); return; }
     const k = c.dataset.removeFilter;
-    if (k === "q" || k.startsWith("q:")) { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
+    if (k === "q") { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
+    else if (k.startsWith("q:")) { state.q = removeIntentFromQuery(state.q, k.slice(2)); const q = $("#q"); if (q) q.value = state.q; }
     else if (k === "cat") state.cat = "all";
     else if (k === "use") state.use = "all";
     else if (k === "free") state.free = "all";
@@ -1924,5 +2014,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, MAX_STACK, parseIdList, toggleCompare, toggleStack, toggleStackInfo, changeId, unseenChanges,
-    lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter, categoryLabel, useCaseLabel, fieldLabel, litePending, readUrlState };
+    lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, removeIntentFromQuery, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter, categoryLabel, useCaseLabel, fieldLabel, litePending, readUrlState };
 }

@@ -23,7 +23,7 @@ test("cycle24 router: claim email-confirm POST is not 405, report POST is", asyn
   const report = await worker.fetch(new Request(
     "https://x/api/service-claim/report", { method: "POST" }), env);
   assert.equal(report.status, 405);
-  assert.equal(CACHE_VERSION, "27");
+  assert.ok(Number(CACHE_VERSION) >= 27, CACHE_VERSION);
 });
 
 test("cycle24 taxonomy ES=EN parity and labels", () => {

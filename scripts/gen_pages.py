@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "27"
+ASSET_VERSION = "28"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
@@ -1705,14 +1705,25 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
 # offers never inflate the headline count.
 free_total = sum(1 for s in services if offer_kind(s) == "free"
                  and derived_service_status(s) == "open")
+# Exact partition (cycle28): real + finite-open + winding-with-free +
+# no-free-tier = total. "211 with none" (total - real) conflated the
+# last three groups on /services/ and /data/; name every group.
+_part_finite = sum(1 for s in services
+                   if derived_offer_type(s) == "finite_free"
+                   and derived_service_status(s) == "open")
+_part_winding = sum(1 for s in services if s.get("has_free_tier")
+                    and derived_service_status(s) == "winding_down")
+_part_none = sum(1 for s in services if not s.get("has_free_tier"))
+assert free_total + _part_finite + _part_winding + _part_none == len(services)
 by_category = {}
 for s in services:
     by_category.setdefault(s.get("category") or "other", []).append(s)
 services_index_body = (
     "<h1>All services</h1>"
     f"<p class='sub'>All {len(services)} services tracked by FreeQuota "
-    f"({free_total} with a real free tier, "
-    f"{len(services) - free_total} honestly listed with none), grouped "
+    f"({free_total} with a real free tier, {_part_finite} with a "
+    f"finite free quota, {_part_winding} winding down with a free "
+    f"tier, {_part_none} with no free tier), grouped "
     "by category and verified against official pages.</p>"
     '<form action="/" method="get" role="search">'
     '<label>Search the directory <input type="search" name="q" '
@@ -4306,7 +4317,8 @@ _badge_example = by_id.get("google-gemini-api", {})
 data_body = f"""<h1>FreeQuota dataset</h1>
 <p class="sub">Every free tier we track, as data you can reuse:
 {len(services)} services ({free_count} with a real free tier,
-{len(services) - free_count} honestly listed with none), verified
+{_part_finite} with a finite free quota, {_part_winding} winding down
+with a free tier, {_part_none} with no free tier), verified
 against official pricing pages, latest verification {latest_verified},
 checked for changes daily by a bot. MIT licence; attribution
 appreciated: link back to <a href="{BASE}/">freequota.pages.dev</a>.</p>
@@ -4316,13 +4328,15 @@ appreciated: link back to <a href="{BASE}/">freequota.pages.dev</a>.</p>
 full dataset ({len(services)} services, all fields).</li>
 <li><a href="/data/services.csv"><strong>services.csv</strong></a> —
 flat table for spreadsheets and pandas.</li>
+<li><a href="/data/services.parquet"><strong>services.parquet</strong></a> —
+same services table in Parquet for pandas/pyarrow.</li>
 <li><a href="/data/changes.json"><strong>changes.json</strong></a> —
 confirmed free-tier changes and cuts.</li>
 <li><a href="/data/schema.md"><strong>schema.md</strong></a> — column
 definitions and fill rates.</li>
 <li><a href="/data/manifest.json"><strong>manifest.json</strong></a> —
-mirror manifest: counts, latest verification date and SHA-256 of every
-mirror file, so any copy can be checked for drift.</li>
+manifest: counts, generated_at, latest verification date and
+SHA-256 of every served data/API file, so any copy can be checked for drift.</li>
 </ul>
 <p>Fields include the real free-tier limits, whether a card is
 required, when it expires, free vs paid models, benchmarks, regions and
@@ -4367,8 +4381,8 @@ written += write_if_changed(
 data_body_es = f"""<h1>Datos de FreeQuota</h1>
 <p class="sub">Cada nivel gratuito que seguimos, como datos reutilizables:
 {len(services)} servicios ({free_count} con nivel gratuito real,
-{len(services) - free_count} listados con honestidad como sin nivel
-gratuito), verificados en las páginas oficiales de precios, última
+{_part_finite} con cuota gratuita finita, {_part_winding} en cierre
+con nivel gratuito, {_part_none} sin nivel gratuito), verificados en las páginas oficiales de precios, última
 verificación el {latest_verified}, con comprobación diaria de cambios
 por un bot. Licencia MIT; se agradece la atribución enlazando a
 <a href="{BASE}/es/">freequota.pages.dev/es</a>. Los datos en sí están en
@@ -4379,13 +4393,15 @@ inglés, como se verifican.</p>
 datos completos ({len(services)} servicios, todos los campos).</li>
 <li><a href="/data/services.csv"><strong>services.csv</strong></a> —
 tabla plana para hojas de cálculo y pandas.</li>
+<li><a href="/data/services.parquet"><strong>services.parquet</strong></a> —
+la misma tabla de servicios en Parquet para pandas/pyarrow.</li>
 <li><a href="/data/changes.json"><strong>changes.json</strong></a> —
 cambios y recortes confirmados.</li>
 <li><a href="/data/schema.md"><strong>schema.md</strong></a> —
 definición de columnas y tasas de relleno (en inglés).</li>
 <li><a href="/data/manifest.json"><strong>manifest.json</strong></a> —
-manifiesto de espejos: conteos, fecha de última verificación y SHA-256
-de cada archivo espejo, para detectar copias desactualizadas.</li>
+manifiesto: conteos, generated_at, fecha de última verificación y
+SHA-256 de cada archivo de datos/API servido, para detectar copias desactualizadas.</li>
 </ul>
 <p>Los campos incluyen los límites reales, si pide tarjeta, cuándo
 vence, modelos gratuitos y de pago, benchmarks, regiones y la URL
@@ -4615,11 +4631,25 @@ headers = """/*
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 /data/*.json
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 /data/*.csv
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 /data/*.md
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+/data/*.parquet
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+/api/*.json
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 /app.js
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /styles.css
@@ -5027,7 +5057,7 @@ sitemap = (
 written += write_if_changed(SITE / "sitemap.xml", sitemap)
 
 print(
-    f"services={len(services)} free={free_count} no_free={len(services) - free_count} "
+    f"services={len(services)} free={free_count} finite={_part_finite} winding={_part_winding} no_free={_part_none} "
     f"hubs={len(HUBS)} hub_members="
     + ",".join(f"{slug}:{len(hub_items[slug])}"
                f"({sum(1 for s in hub_items[slug] if offer_kind(s) == 'free')} free)"

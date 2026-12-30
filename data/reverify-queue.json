@@ -199,19 +199,6 @@
    ]
   },
   {
-   "id": "alpha-vantage",
-   "name": "Alpha Vantage",
-   "verified_at": "2026-12-17",
-   "age_days": 13,
-   "staleness": "fresh",
-   "confidence": 81,
-   "tier": "medium",
-   "source_url": "https://www.alphavantage.co/support/",
-   "reasons": [
-    "missing:card_required,paid_from"
-   ]
-  },
-  {
    "id": "alwaysdata",
    "name": "alwaysdata",
    "verified_at": "2026-12-17",
@@ -643,14 +630,27 @@
    ]
   },
   {
-   "id": "mem",
-   "name": "Mem",
+   "id": "obviously-ai",
+   "name": "Obviously AI (now Zams)",
    "verified_at": "2026-12-17",
    "age_days": 13,
    "staleness": "fresh",
    "confidence": 81,
    "tier": "medium",
-   "source_url": "https://get.mem.ai/pricing",
+   "source_url": "https://zams.com/pricing",
+   "reasons": [
+    "missing:card_required,expires"
+   ]
+  },
+  {
+   "id": "ocr-space",
+   "name": "OCR.Space",
+   "verified_at": "2026-12-17",
+   "age_days": 13,
+   "staleness": "fresh",
+   "confidence": 81,
+   "tier": "medium",
+   "source_url": "https://ocr.space/ocrapi",
    "reasons": [
     "missing:card_required,paid_from"
    ]
