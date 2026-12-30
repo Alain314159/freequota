@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "31"
+ASSET_VERSION = "32"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
@@ -2045,7 +2045,7 @@ es_landing_body = (
       "<a href=\"/es/best/\">Categorías</a> · "
       "<a href=\"/es/changes/\">Cambios recientes</a> · "
       "<a href=\"/es/ending-soon/\">Termina pronto</a> · "
-      "<a href=\"/es/data/\">Datos (JSON/CSV, MIT)</a></p></noscript>"
+      "<a href=\"/es/data/\">Datos (JSON/CSV, CC BY 4.0)</a></p></noscript>"
     + '<form action="/?lang=es" method="get" role="search">'
       '<input type="hidden" name="lang" value="es">'
       '<label>Buscar en el directorio (buscador en inglés) '
@@ -2519,7 +2519,7 @@ for _mon, _sun, _items in _weekly:
                      f"verificación son arreglos de la ficha de FreeQuota, no "
                      f"necesariamente cambios del proveedor esa semana. Resúmenes en su texto "
                      f"original en inglés.</p>"
-                     + (f"<p><strong>{len(_items)} cambios verificados.</strong></p><ul>{_summary}</ul>"
+                     + (f"<p><strong>{len(_items)} cambio{'' if len(_items)==1 else 's'} verificado{'' if len(_items)==1 else 's'}.</strong></p><ul>{_summary}</ul>"
                         if _items else "<p><strong>Cero cambios verificados esta semana.</strong> "
                         "Ese es el conteo honesto.</p>")
                      + "".join(_rows) + SUPPORT_LINE_ES)
@@ -2532,7 +2532,7 @@ for _mon, _sun, _items in _weekly:
                      f"are never published here. Verification corrections are "
                      f"FreeQuota record fixes, not necessarily provider changes "
                      f"that week.</p>"
-                     + (f"<p><strong>{len(_items)} verified changes.</strong></p><ul>{_summary}</ul>"
+                     + (f"<p><strong>{len(_items)} verified change{'' if len(_items)==1 else 's'}.</strong></p><ul>{_summary}</ul>"
                         if _items else "<p><strong>Zero verified changes this week.</strong> "
                         "That is the honest count.</p>")
                      + "".join(_rows) + SUPPORT_LINE)
@@ -2541,9 +2541,9 @@ for _mon, _sun, _items in _weekly:
         weekly_paths.append((_path, _sun.isoformat()))
         written += write_if_changed(
             SITE / _path.strip("/") / "index.html",
-            page(_title, (f"{len(_items)} cambios verificados de niveles gratuitos, {_mon} a {_sun}, con fuentes oficiales."
+            page(_title, (f"{len(_items)} cambio{'' if len(_items)==1 else 's'} verificado{'' if len(_items)==1 else 's'} de niveles gratuitos, {_mon} a {_sun}, con fuentes oficiales."
                           if _lang == "es" else
-                          f"{len(_items)} verified free-tier changes, {_mon} to {_sun}, with official sources."),
+                          f"{len(_items)} verified free-tier change{'' if len(_items)==1 else 's'}, {_mon} to {_sun}, with official sources."),
                  _body, _path, lang=_lang,
                  indexable=gate(_path, len(_items) >= GATE["weekly_min_changes"]),
                  alternates=(("en", f"/changes/weekly/{_wid}/"),
@@ -4329,7 +4329,7 @@ full dataset ({len(services)} services, all fields).</li>
 <li><a href="/data/services.csv"><strong>services.csv</strong></a> —
 flat table for spreadsheets and pandas.</li>
 <li><a href="/data/services.parquet"><strong>services.parquet</strong></a> —
-9-column subset (id/name/category/free/card/expires/access/verified/source) in Parquet for pandas/pyarrow.</li>
+9-column subset in Parquet: id, name, category, has_free_tier (bool), card_required (bool/null), expires, access_type, verified_at, source_url (rest string/null) for pandas/pyarrow.</li>
 <li><a href="/data/changes.json"><strong>changes.json</strong></a> —
 confirmed free-tier changes and cuts.</li>
 <li><a href="/data/schema.md"><strong>schema.md</strong></a> — column
@@ -4394,7 +4394,7 @@ datos completos ({len(services)} servicios, todos los campos).</li>
 <li><a href="/data/services.csv"><strong>services.csv</strong></a> —
 tabla plana para hojas de cálculo y pandas.</li>
 <li><a href="/data/services.parquet"><strong>services.parquet</strong></a> —
-subconjunto de 9 columnas en Parquet para pandas/pyarrow.</li>
+subconjunto de 9 columnas en Parquet: id, name, category, has_free_tier (bool), card_required (bool/null), expires, access_type, verified_at, source_url (resto string/null) para pandas/pyarrow.</li>
 <li><a href="/data/changes.json"><strong>changes.json</strong></a> —
 cambios y recortes confirmados.</li>
 <li><a href="/data/schema.md"><strong>schema.md</strong></a> —

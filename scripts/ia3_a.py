@@ -117,7 +117,7 @@ def build():
         return (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
           f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)} — FreeQuota</title>"
           + seo_head(title, description, path, lang="en")
-          + f"<link rel=stylesheet href=/styles.css?v=31></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
+          + f"<link rel=stylesheet href=/styles.css?v=32></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
           f"<p><a href=/>FreeQuota home</a> · <a href=/services/>All services</a> · <a href=/best/>Categories</a></p></main></body></html>")
     d = ROOT/"site/positioning"; d.mkdir(parents=True, exist_ok=True)
     (d/"index.html").write_text(page("What FreeQuota is",

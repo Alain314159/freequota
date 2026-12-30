@@ -563,6 +563,9 @@ function parseQueryCore(q) {
   // can never invert into the positive noun or a union.
   const N29 = "(tarjeta(?: de credito)?|credit cards?|cards?|anuncios|publicidad|ads|advertising|advertisements|adverts|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial|registro|registrarse|signup|sign up|registration|cuenta|account|vencimiento|caducidad|expiry|expiration|cerrado|cerrada|closed)";
   const A29 = "(?:una? |un |la |el |los |las |a |an |the |any )?";
+  raw = raw.replace(/\b(expiry|expiration|expiracion|caducidad|caducidades)\b/g, "vencimiento")
+           .replace(/\b(expiry|expiration) date\b/g, "vencimiento")
+           .replace(/\bfecha de expiracion\b/g, "fecha de vencimiento");
   raw = raw
     // Plurals of decision nouns (bare "tarjetas" stays flashcards:
     // only decision contexts and "tarjetas de credito" rewrite).
@@ -575,13 +578,16 @@ function parseQueryCore(q) {
     .replace(/\bsignups\b/g, "signup")
     .replace(/\bregistrations\b/g, "registration")
     .replace(/\bexpiries\b/g, "expiry")
-    .replace(/\b(nunca|no|que no) (caducan|expiran|vencen)\b/g, "sin vencimiento")
+    .replace(/\b(nunca|no|que no) (caducan|expiran|vencen|caduquen|expiren|venzan|caduca|expira|vence)\b/g, "sin vencimiento")
+    .replace(/\b(que )?(caducan|expiran|vencen|caduca|expira|vence|caducando|por vencer|por caducar)\b/g, "con vencimiento")
+    .replace(/\b(not expiring|no expiration)\b/g, "sin vencimiento")
     .replace(/\bsin (caducar|vencer|expirar)\b/g, "sin vencimiento")
     .replace(/\bexpiring soon\b/g, "con vencimiento")
     .replace(/^vencimientos$/, "con vencimiento")
     .replace(/^(caducidad|expiration|expirations|expiry)$/, "con vencimiento")
     .replace(/\bsin expiry\b/g, "sin vencimiento")
     .replace(/^vencimiento$/, "con vencimiento")
+    .replace(/(^|,\s*| y | and )vencimiento(?=\s*(,| y | and |$))/g, "$1con vencimiento")
     .replace(/\btrials\b/g, "trial")
     .replace(new RegExp("\\b(sin|con|no|quiero|necesito|busco|evita|evitar|cero|nunca|without|with|zero|never|avoid)\\s+" + A29 + "(tarjetas|registros|vencimientos|caducidades|pruebas|publicidades|cuentas)\\b", "g"),
       (m, neg, noun) => neg + " " + ({tarjetas:"tarjeta",registros:"registro",vencimientos:"vencimiento",caducidades:"caducidad",pruebas:"prueba",publicidades:"publicidad",cuentas:"cuenta"})[noun])
@@ -598,6 +604,8 @@ function parseQueryCore(q) {
     // a positive union side.
     .replace(new RegExp("\\b(con o sin|sin o con|with or without|without or with)\\s+" + A29 + N29 + "\\s+(ni|y|and)\\s+" + A29 + N29 + "\\b", "g"), "neutral $2 sin $4")
     .replace(new RegExp("\\b(con o sin|sin o con|with or without|without or with)\\s+" + A29 + N29 + "\\s+(o|or)\\s+" + A29 + N29 + "\\b", "g"), "neutral $2 neutral $4")
+    .replace(new RegExp("\\b(con/sin|sin/con)\\s+" + A29 + N29 + "\\b", "g"), "neutral $2")
+    .replace(new RegExp("\\b" + N29 + "\\s+(con o sin|with or without)\\b", "g"), "neutral $1")
     // Neutral both-ways, every decision noun, both orders/languages.
     .replace(new RegExp("\\b(con o sin|sin o con|with or without|without or with)\\s+" + A29 + N29 + "\\b", "g"), "neutral $2")
     .replace(/\b(con o sin|sin o con|with or without|without or with)\b/g, "neutral")
@@ -613,19 +621,19 @@ function parseQueryCore(q) {
     .replace(/\b(no es|no esta|no son|no estan|isn['’]?t|is not|aren['’]?t|are not) (cerrado|cerrada|cerrados|cerradas|closed)\b/g, "sin cerrado")
     .replace(/\b(no es|isn['’]?t|is not) (comercial|commercial)\b/g, "sin uso comercial")
     // Verbal negation ES: no tiene/pide/hace falta/requiere/exige X.
-    .replace(new RegExp("\\b(no|nunca|jamas)\\s+(tiene|tienen|tenga|tengan|hay|pide|piden|pida|pidan|requiere|requieren|exige|exigen|necesita|necesitan|incluye|incluyen|muestra|muestran|pone|ponen|usa|usan|solicita|solicitan|permite|permiten|acepta|aceptan|te pide|te solicita)\\s+" + A29 + N29 + "\\b", "g"), "sin $3")
+    .replace(new RegExp("\\b(no|nunca|jamas)\\s+(tiene|tienen|tenga|tengan|hay|pide|piden|pida|pidan|requiere|requieren|exige|exigen|necesita|necesitan|incluye|incluyen|muestra|muestran|pone|ponen|usa|usan|solicita|solicitan|permite|permiten|acepta|aceptan|ofrece|ofrecen|trae|traen|lleva|llevan|contiene|contienen|presenta|presentan|te pide|te solicita)\\s+" + A29 + N29 + "\\b", "g"), "sin $3")
     .replace(new RegExp("\\b(no hace falta|no es necesario|no es necesaria|no necesitas|no necesito|sin necesidad de|sin que (?:pida|tenga|requiera|exija)|que no (?:tenga|pida|requiera|exija))\\s+" + A29 + N29 + "\\b", "g"), "sin $2")
     .replace(/\bno hace falta (registrarse|registro)\b/g, "sin registro")
     // Verbal negation EN: isn't/doesn't (have/require/need) X.
-    .replace(new RegExp("\\b(doesn['’]?t|does not|don['’]?t|do not|isn['’]?t|is not|aren['’]?t|are not|has no|have no|never)\\s+(?:have |require |need |include |show |use |ask for |allow |accept )?" + A29 + N29 + "\\b", "g"), "sin $2")
+    .replace(new RegExp("\\b(doesn['’]?t|does not|don['’]?t|do not|isn['’]?t|is not|aren['’]?t|are not|has no|have no|never)\\s+(?:have |require |need |include |show |use |ask for |allow |accept |offer |display |contain |feature |bring |carry |present |run )?" + A29 + N29 + "\\b", "g"), "sin $2")
     .replace(/\b(doesn['’]?t|does not|don['’]?t|do not|never) train( on (my |your )?data)?\b/g, "sin entrenamiento")
-    .replace(new RegExp("\\bnever\\s+(?:has|have|requires|needs|includes|shows)\\s+" + A29 + N29 + "\\b", "g"), "sin $1")
+    .replace(new RegExp("\\bnever\\s+(?:has|have|requires|needs|includes|shows|offers|displays|contains|features|brings|carries|presents|runs|allows|accepts)\\s+" + A29 + N29 + "\\b", "g"), "sin $1")
     // Quantifiers: cero/0/nunca/evita/zero/never/avoid X = sin X.
     .replace(new RegExp("\\b(cero|0|nunca|jamas|evita|evitar|evitando|evito|quiero evitar|zero|never|avoid|avoiding)\\s+" + A29 + N29 + "\\b", "g"), "sin $2")
     .replace(/\b(cero|zero) (coste|costo|cost|charge)\b/g, "gratis")
     // Positive verbal requirement: hace falta / pide / exige X.
-    .replace(new RegExp("\\b(hace falta|es necesario|es necesaria|se requiere|requiere|requieren|pide|piden|exige|exigen|solicita|solicitan|permite|permiten|acepta|aceptan|muestra|muestran|incluye|incluyen|pone|ponen)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
-    .replace(new RegExp("\\b(requires?|needs?|shows?|allows?|accepts?|asks for|has|have|includes?|displays?|contains?)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(new RegExp("\\b(hace falta|es necesario|es necesaria|se requiere|requiere|requieren|pide|piden|exige|exigen|solicita|solicitan|permite|permiten|acepta|aceptan|muestra|muestran|incluye|incluyen|pone|ponen|ofrece|ofrecen|necesita|necesitan|usa|usan|trae|traen|lleva|llevan|contiene|contienen|presenta|presentan|tiene|tienen|hay)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(new RegExp("\\b(requires?|needs?|shows?|allows?|accepts?|asks for|has|have|includes?|displays?|contains?|offers?|brings?|carr(?:y|ies)|presents?|features?|runs?|uses?)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
     .replace(/\b(si|yes) con\b/g, "con")
     .replace(/\bnever asks for\b/g, "sin")
     .replace(/\bno te (pide|solicita|requiere)\b/g, "sin")
@@ -821,7 +829,7 @@ function parseQueryCore(q) {
     iran: "IR", bielorrusia: "BY", belarus: "BY", siria: "SY", syria: "SY",
     myanmar: "MM", sudan: "SD", "hong kong": "HK", taiwan: "TW",
     tailandia: "TH", thailand: "TH", malasia: "MY", malaysia: "MY",
-    singapur: "SG", singapore: "SG", israel: "IL", emiratos: "AE",
+    singapur: "SG", singapore: "SG", israel: "IL", "emiratos arabes unidos": "AE", emiratos: "AE", "united arab emirates": "AE", uae: "AE", afganistan: "AF", afghanistan: "AF", yemen: "YE",
     "arabia saudita": "SA", "saudi arabia": "SA", qatar: "QA", catar: "QA",
     marruecos: "MA", morocco: "MA", argelia: "DZ", algeria: "DZ",
     etiopia: "ET", ethiopia: "ET", ghana: "GH", angola: "AO" };
@@ -860,7 +868,7 @@ function parseQueryCore(q) {
   // "bases de datos gratis", "sin tarjeta chat" is the taxonomy
   // filter AND the intent (monotone subset), not a text search.
   {
-    const INTENT_WORDS = /^(sin|con|no|gratis|gratuito|gratuita|free|de|pago|paid|tarjeta|card|anuncios|ads|marca|agua|watermark|uso|comercial|commercial|use|entrenamiento|training|prueba|trial|creditos|credits|vencimiento|expiry|never|nunca|vence|pero|but|y|and|only|solo|disponible|available|en|in|the|los|las|el|la|credito|requerida|required|desconocida|unknown|importa|igual|quiero|necesito|busco|evitar|without|not|o|or|ni|nor|neither|me|da|hace|que|para|una|un|a|an|realmente|totalmente|completamente|completely|totally|fully|libre|100|%)$/;
+    const INTENT_WORDS = /^(neutral|sin|con|no|gratis|gratuito|gratuita|free|de|pago|paid|tarjeta|card|anuncios|ads|marca|agua|watermark|uso|comercial|commercial|use|entrenamiento|training|prueba|trial|creditos|credits|vencimiento|expiry|never|nunca|vence|pero|but|y|and|only|solo|disponible|available|en|in|the|los|las|el|la|credito|requerida|required|desconocida|unknown|importa|igual|quiero|necesito|busco|evitar|without|not|o|or|ni|nor|neither|me|da|hace|que|para|una|un|a|an|realmente|totalmente|completamente|completely|totally|fully|libre|100|%)$/;
     const normRaw = raw.replace(/&/g, " y ").replace(/[-/]/g, " ").replace(/\s+/g, " ").trim();
     for (const [label, hit] of TAXONOMY_LABELS) {
       if (normRaw === label) {

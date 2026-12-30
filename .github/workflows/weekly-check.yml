@@ -292,6 +292,14 @@ jobs:
               print("::error::uncovered_ids does not match coverage"); sys.exit(1)
           if status.get("ai_label_status") not in (None,"ok","skipped-no-key","partial-failure","capped","failed"):
               print(f"::error::unknown ai_label_status {status.get('ai_label_status')!r}"); sys.exit(1)
+          _ids={x["id"] for x in json.loads(Path("data/services.json").read_text())}
+          if split[2] != len(_ids) or status["selected"] != len(_ids):
+              print("::error::coverage denominator/selected != services count"); sys.exit(1)
+          for _k,_v in status.items():
+              if isinstance(_v,bool) or (isinstance(_v,(int,float)) and _v<0):
+                  print(f"::error::heartbeat {_k} negative/bool"); sys.exit(1)
+          if len(set(status["uncovered_ids"]))!=len(status["uncovered_ids"]) or not set(status["uncovered_ids"])<=_ids:
+              print("::error::uncovered_ids not real unique ids"); sys.exit(1)
           print(f"heartbeat ok: date={raw} coverage={coverage!r} "
                 f"fetched_today={status['fetched_today']} "
                 f"(primary {status['fetched_today_primary']} + "

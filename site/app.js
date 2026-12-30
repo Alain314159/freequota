@@ -36,12 +36,12 @@ const state = {
    home page; required directly under Node tests). The Worker API/MCP
    runs a generated mirror of the same file, so web and API search
    cannot drift: phrases, intents, ranking, hidden unknowns. */
-const FQSearch = (typeof module !== "undefined" && module.exports)
+const FQ = (typeof module !== "undefined" && module.exports)
   ? require("./search-core.js") : globalThis.FQSearch;
 const { parseQuery, scoreService, indexService, decisionKeywords,
   isNeverExpires, isTrialOffer, categoryLabel: coreCategoryLabel,
   useCaseLabel: coreUseCaseLabel, accessLabel, compareName,
-  NAME_COLLATOR, stem, INTENT_LABELS, coreSearch } = FQSearch;
+  NAME_COLLATOR, stem, INTENT_LABELS, coreSearch } = FQ;
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -647,7 +647,7 @@ function readUrlState() {
   state.use = params.get("use") || "all";
   state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
   // Shared ISO validation: ?country=ZZ is not a country, canonicalize away.
-  state.country = FQSearch.normalizeCountry(params.get("country") || "");
+  state.country = FQ.normalizeCountry(params.get("country") || "");
   state.lang = params.get("lang") === "es" ? "es" : "en";
   state.includeUnknown = params.get("include_unknown") === "1";
   for (const k of ["commercial","notrain","noads","nowatermark"]) state[k] = params.get(k) === "1";
@@ -689,7 +689,7 @@ function countryOptions() {
   let names = null;
   try { names = new Intl.DisplayNames([ES() ? "es" : "en"], { type: "region" }); } catch { names = null; }
   const label = (c) => { try { return names ? names.of(c) : c; } catch { return c; } };
-  const rest = [...FQSearch.ISO_COUNTRIES].filter((c) => !curated.includes(c))
+  const rest = [...FQ.ISO_COUNTRIES].filter((c) => !curated.includes(c))
     .sort((a, b) => NAME_COLLATOR.compare(label(a), label(b)) || (a < b ? -1 : 1));
   return [...curated, ...rest].map((c) => [c, label(c)]);
 }

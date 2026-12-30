@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "FreeQuota — verified free tiers of 628 AI APIs and developer services"
-abstract: "Dataset of 628 AI APIs and developer services recording free-tier limits, card requirements and expiry, re-checked daily against official pricing pages. 462 services have a free tier; 166 are documented as having none."
+abstract: "Dataset of 628 AI APIs and developer services recording free-tier limits, card requirements and expiry, re-checked daily against official pricing pages. 430 services have a free tier; 198 are documented as having none."
 authors:
   - name: "zorvanx"
 license: CC-BY-4.0
