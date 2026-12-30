@@ -280,8 +280,8 @@ Hugging Face mirror:
               "trains_on_data_free", "ads_free_tier", "quality_tier"]
     trap={}
     try:
-        trap={x["id"]:x for x in json.loads((ROOT/"data/trap-fields.json").read_text())}
-    except Exception: pass
+        _tf=json.loads((ROOT/"data/trap-fields.json").read_text()); trap={x["id"]:x for x in _tf.get("services",_tf)}
+    except Exception as e: raise SystemExit(f"trap-fields unreadable: {e}")
     slim = [{**{k: s.get(k) for k in fields},
              "generosity_score": trap.get(s["id"],{}).get("generosity_score"),
              "generosity_coverage": trap.get(s["id"],{}).get("generosity_coverage"),
