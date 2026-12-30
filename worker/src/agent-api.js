@@ -122,10 +122,10 @@ export function useCases() {
 export function categories() {
   const m = new Map();
   for (const s of SERVICES) {
-    const c = m.get(s.category) || { category: s.category, total: 0, with_free_tier: 0, with_real_free_tier: 0, no_card: 0 };
+    const c = m.get(s.category) || { category: s.category, total: 0, with_free_tier: 0, with_real_free_tier: 0, no_card: 0, no_card_real_free: 0 };
     c.total++; if (s.has_free_tier) c.with_free_tier++;
     if (isRealFree(s)) c.with_real_free_tier++;
-    if (s.card_required === false) c.no_card++;
+    if (s.card_required === false) { c.no_card++; if (isRealFree(s)) c.no_card_real_free++; }
     m.set(s.category, c);
   }
   return [...m.values()].sort((a, b) => b.total - a.total);
@@ -137,6 +137,23 @@ export function validDate(v) {
   const d = new Date(v + "T00:00:00Z");
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
 }
+/* Weekly-report kind, mirrored so API type (provider_change |
+   correction) and weekly kind never contradict silently: both ship. */
+export const classifyChange = (summary, type) => {
+  const t = String(summary || "");
+  if (type === "correction" || /^\s*correction\s*:/i.test(t)) return "correction";
+  if (/\b(free tier (removed|ended|discontinued|cut|gone)|no longer free|removed the free|free plan (removed|ended))\b/i.test(t)) return "free_removed";
+  if (/card (now |requirement |is )?(required|removed|dropped|added|no longer)|now requires? (a )?(credit )?card/i.test(t) &&
+      !/^\s*(correct|update|set |note|added|add )/i.test(t)) return "card";
+  if (/\b(limit (cut|reduced)|reduced|lowered|decreased|tightened|watermark (now|added))\b/i.test(t)) return "free_worsened";
+  if (/price (increased|decreased|changed|raised|cut|now)|\$[\d.]+\s*(->|→|to)\s*\$/i.test(t)) return "price";
+  if (/^(add|update|set|remove|change|replace|correct)\b.*\b(free_tier|paid_from|check_url|notes|expires|card_required)\b/i.test(t)) return "correction";
+  if (/\b(added|raised|increased|expanded|now free|new free|doubled)\b/i.test(t)) return "free_improved";
+  return "other";
+};
+export const scrubChangeSummary = (x) =>
+  /^(add|update|set|remove|change|replace|correct)\b.*\b(free_tier|paid_from|check_url|notes|expires|card_required)\b/i.test(String(x || ""))
+    ? "Record corrected after re-verification (internal field update)." : x;
 export function recentChanges({ limit = 20, since = "", until = "", service = "", type = "", offset = 0 } = {}) {
   if ((since && !validDate(since)) || (until && !validDate(until)))
     throw Object.assign(new Error("since/until must be a real YYYY-MM-DD date"),
@@ -151,7 +168,7 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
   const page = rows.slice(offset, offset + limit);
   return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 500, limit_clamped: String(limit) !== String(requestedLimit ?? 20), offset_clamped: String(offset) !== String(requestedOffset ?? 0), since: since||null, until: until||null,
     next_offset: offset + page.length < rows.length ? offset + page.length : null,
-    results: page.map(c => { const o = stripInternal(c);
+    results: page.map(c => { const o = stripInternal(c); o.kind = classifyChange(o.summary, o.type); o.summary = scrubChangeSummary(o.summary);
       for (const k of ["date","service","service_id","summary","source_url","type"])
         if (!(k in o)) o[k] = null;
       return o; }) };
@@ -159,7 +176,7 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
 
 export function serviceHistory(id){const s=getService(id);if(!s)return null;
  const rows=CHANGES.filter(c=>c.service_id===s.id||String(c.service||"").toLowerCase()===s.name.toLowerCase())
- .sort((a,b)=>b.date.localeCompare(a.date)||String(a.summary||"").localeCompare(String(b.summary||""))).map(c=>({...stripInternal(c),evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
+ .sort((a,b)=>b.date.localeCompare(a.date)||String(a.summary||"").localeCompare(String(b.summary||""))).map(c=>({...stripInternal(c),summary:scrubChangeSummary(c.summary),evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
  return {service:s,total:rows.length,changes:rows,conflicts:rows.filter(c=>c.conflict)};}
 export function datasetStats() {
   return {
@@ -173,6 +190,7 @@ export function datasetStats() {
     unknown_offer_no_free: SERVICES.filter(s => s.offer_type === "unknown" && s.has_free_tier === false).length,
     without_free_tier: SERVICES.filter(s => !s.has_free_tier).length,
     no_card_required: SERVICES.filter(s => s.card_required === false).length,
+    no_card_real_free: SERVICES.filter(s => s.card_required === false && isRealFree(s)).length,
     card_required: SERVICES.filter(s => s.card_required === true).length,
     card_unknown: SERVICES.filter(s => s.card_required == null).length,
     categories: categories().length,
@@ -318,7 +336,7 @@ export function handleApi(pathname, params) {
   return null;
 }
 
-function openApi() {
+export function openApi() {
   const err = description => ({ description,
     content: { "application/json": { schema: { type: "object",
       properties: { error: { type: "string" } } } } } });
@@ -347,7 +365,7 @@ function openApi() {
           { type: "string", maxLength: 200 }),
         q("category", "Category slug (see /categories); unknown category is a 400"),
         q("card", "Card requirement filter", { type: "string", enum: ["true", "false", "unknown"] }),
-        q("free", "Has a recurring free tier", { type: "boolean" }),
+        q("free", "Real free tier: recurring and open (finite/trial/closed excluded)", { type: "boolean" }),
         q("country", "ISO 3166-1 alpha-2 (non-ISO is a 400); excludes only known-excluded, unknown region included",
           { type: "string", pattern: "^[A-Za-z]{2}$" }),
         q("include_unknown", "Let unknown intent values pass instead of hiding+counting them",
@@ -367,10 +385,10 @@ function openApi() {
       [`/api/${API_VERSION}/services/{slug}/history`]: get("Verified history with evidence/archive/conflict", [slug],
         { 404: err("Service not found; Cache-Control: no-store") }),
       [`/api/${API_VERSION}/categories`]: get("Categories with counts"),
-      [`/api/${API_VERSION}/changes`]: get("Recent verified changes", [limit, offset,
+      [`/api/${API_VERSION}/changes`]: get("Recent verified changes (type provider_change = provider changed; correction = our record fixed)", [q("limit", "Page size, clamped to 1-500 (limit_clamped flags coercion)", { type: "integer", minimum: 1, maximum: 500, default: 20 }), offset,
         q("since", "YYYY-MM-DD inclusive, real date", { type: "string", format: "date" }),
         q("until", "YYYY-MM-DD inclusive, real date, >= since", { type: "string", format: "date" }),
-        q("service", "Service slug"), q("type", "Change type")]),
+        q("service", "Service slug"), q("type", "provider_change | correction", { type: "string", enum: ["provider_change", "correction"] })]),
       [`/api/${API_VERSION}/stats`]: get("Dataset statistics"),
       [`/api/${API_VERSION}/openapi.json`]: get("This OpenAPI document"),
     } };
@@ -396,10 +414,10 @@ export const MCP_TOOLS = [
       limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Page size, default 20, 1-100; out-of-range is rejected (-32602), never clamped (REST clamps instead)" }, offset: { type: "integer", minimum: 0, maximum: 100000 } } } },
   { name: "obtener_servicio", description: "Get one service by slug with free-tier limits, card requirement, verified_at and official source_url.",
     inputSchema: { type: "object", required: ["slug"], properties: { slug: { type: "string" } } } },
-  { name: "listar_categorias", description: "List categories with service / free-tier / no-card counts.",
+  { name: "listar_categorias", description: "List categories and use cases with service / free-tier / no-card counts.",
     inputSchema: { type: "object", properties: {} } },
   { name: "cambios_recientes", description: "Recent verified free-tier changes (cuts, expansions, corrections) with date and source.",
-    inputSchema: { type: "object", properties: { limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Page size, default 20, 1-100; out-of-range is rejected (-32602), never clamped (REST clamps instead)" },
+    inputSchema: { type: "object", properties: { limit: { type: "integer", minimum: 1, maximum: 500, default: 20, description: "Page size, default 20, 1-500; out-of-range is rejected (-32602), never clamped (REST clamps instead)" },
       since: { type: "string", description: "YYYY-MM-DD inclusive" }, until: { type: "string", description: "YYYY-MM-DD inclusive" },
       service: { type: "string" }, type: { type: "string" }, offset: { type: "integer", minimum: 0, maximum: 100000 } } } },
   { name: "historial_servicio", description: "Verified change history for one service with evidence, archive and conflicts.", inputSchema:{type:"object",required:["slug"],properties:{slug:{type:"string"}}} },
@@ -477,7 +495,7 @@ export function callTool(name, args = {}) {
       return out; }
     case "obtener_servicio": { const s = getService(args.slug);
       if (!s) throw new Error(`service not found: ${args.slug}`); return { service: s }; }
-    case "listar_categorias": return { results: categories() };
+    case "listar_categorias": return { results: categories(), use_cases: useCases() };
     case "cambios_recientes": return recentChanges({ limit: args.limit, offset: args.offset, since: args.since || "", until: args.until || "", service: args.service || "", type: args.type || "" });
     case "historial_servicio": {const h=serviceHistory(args.slug);if(!h)throw new Error(`service not found: ${args.slug}`);return h;}
     case "estadisticas": return { stats: datasetStats() };

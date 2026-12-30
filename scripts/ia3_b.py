@@ -7,6 +7,7 @@ import json, html, sys
 from collections import Counter
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from seo_head import seo_head
+from export_dataset import offer_type as _offer, service_status as _status
 from datetime import date
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -33,7 +34,7 @@ def audit(services, today=None):
                      "verified_at":s.get("verified_at"),"source_url":s.get("source_url")})
     debt.sort(key=lambda x:-x["debt_score"])
     return {"generated":today.isoformat(),"services":len(services),
-      "free_tier":sum(bool(s.get("has_free_tier")) for s in services),
+      "free_tier":sum(_offer(s)=="recurring_free" and _status(s)=="open" for s in services),
       "card_unknown":fa.get("card_required",{}).get("missing_or_unknown"),
       "field_audit":fa,"freshness_buckets":buckets,
       "verification_debt_top50":debt[:50],

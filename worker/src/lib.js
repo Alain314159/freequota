@@ -329,6 +329,13 @@ export const sponsorOccupiesSlot = sponsorBlocksSlot;
 // Guarantee state from clicks counted in the FIRST paid period only.
 // Extension clicks never retroactively satisfy the guarantee.
 export function sponsorGuarantee(row, firstPeriodClicks, now) {
+  // Founding-only: regular/category steps never carry the guarantee,
+  // whatever a legacy row's guarantee_target says.
+  if (row && !row.founding && row.step !== "founding")
+    return { target: null, clicks: Math.max(0, Number(firstPeriodClicks) || 0),
+      remaining: null, status: "not_applicable",
+      scope: row?.step === "category_sponsor" ? "category_card_clicks" : "main_card_clicks",
+      extension_ends_at: row?.extension_ends_at ? new Date(row.extension_ends_at).toISOString() : null };
   const target = row?.guarantee_target || SPONSOR_CLICK_GUARANTEE;
   const clicks = Math.max(0, Number(firstPeriodClicks) || 0);
   let status = "not_started";

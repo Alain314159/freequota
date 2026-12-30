@@ -670,8 +670,8 @@
   {
    "id": "2026-12-23-mistral-la-plateforme-studio-b4d987d5",
    "url": "https://freequota.pages.dev/services/mistral-la-plateforme/",
-   "title": "Mistral La Plateforme / Studio: Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan.",
-   "content_text": "Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan. Source: https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
+   "title": "Mistral La Plateforme / Studio: Record corrected after re-verification (internal field update).",
+   "content_text": "Record corrected after re-verification (internal field update). Source: https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
    "date_published": "2026-12-23T00:00:00Z",
    "external_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits"
   },
@@ -694,8 +694,8 @@
   {
    "id": "2026-12-23-sentry-9b8d642b",
    "url": "https://freequota.pages.dev/services/sentry/",
-   "title": "Sentry: Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier).",
-   "content_text": "Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier). Source: https://sentry.io/pricing/",
+   "title": "Sentry: Record corrected after re-verification (internal field update).",
+   "content_text": "Record corrected after re-verification (internal field update). Source: https://sentry.io/pricing/",
    "date_published": "2026-12-23T00:00:00Z",
    "external_url": "https://sentry.io/pricing/"
   },
@@ -733,8 +733,8 @@
   {
    "id": "2026-12-19-ai-ml-api-aimlapi-a1398804",
    "url": "https://freequota.pages.dev/services/aiml-api/",
-   "title": "AI/ML API (AIMLAPI): Set expires to 12-month inactivity expiry and correct notes.",
-   "content_text": "Set expires to 12-month inactivity expiry and correct notes. Source: https://help.aimlapi.com/article/36-does-aiml-token-expire",
+   "title": "AI/ML API (AIMLAPI): Record corrected after re-verification (internal field update).",
+   "content_text": "Record corrected after re-verification (internal field update). Source: https://help.aimlapi.com/article/36-does-aiml-token-expire",
    "date_published": "2026-12-19T00:00:00Z",
    "external_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
   },
@@ -749,8 +749,8 @@
   {
    "id": "2026-12-19-fliki-3d7ae006",
    "url": "https://freequota.pages.dev/services/fliki/",
-   "title": "Fliki: Update free_tier minutes only; paid_from unchanged.",
-   "content_text": "Update free_tier minutes only; paid_from unchanged. Source: https://fliki.ai/pricing",
+   "title": "Fliki: Record corrected after re-verification (internal field update).",
+   "content_text": "Record corrected after re-verification (internal field update). Source: https://fliki.ai/pricing",
    "date_published": "2026-12-19T00:00:00Z",
    "external_url": "https://fliki.ai/pricing"
   },
@@ -805,8 +805,8 @@
   {
    "id": "2026-12-19-kittl-3fd32397",
    "url": "https://freequota.pages.dev/services/kittl/",
-   "title": "Kittl: Update paid_from only; consider updating notes price history when applying.",
-   "content_text": "Update paid_from only; consider updating notes price history when applying. Source: https://www.kittl.com/pricing",
+   "title": "Kittl: Record corrected after re-verification (internal field update).",
+   "content_text": "Record corrected after re-verification (internal field update). Source: https://www.kittl.com/pricing",
    "date_published": "2026-12-19T00:00:00Z",
    "external_url": "https://www.kittl.com/pricing"
   },
@@ -1005,8 +1005,8 @@
   {
    "id": "2026-12-17-northflank-096a5ff4",
    "url": "https://freequota.pages.dev/services/northflank/",
-   "title": "Northflank: Add payment-method requirement; fill paid_from.",
-   "content_text": "Add payment-method requirement; fill paid_from. Source: https://northflank.com/pricing",
+   "title": "Northflank: Record corrected after re-verification (internal field update).",
+   "content_text": "Record corrected after re-verification (internal field update). Source: https://northflank.com/pricing",
    "date_published": "2026-12-17T00:00:00Z",
    "external_url": "https://northflank.com/pricing"
   },

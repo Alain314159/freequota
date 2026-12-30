@@ -31,7 +31,7 @@ def count_surfaces(services):
                     int(m.group(1)) if m else None,
                     int(m.group(2)) if m and m.lastindex >= 2 else None))
     grab("transparency",
-         r"Dataset: (\d+) services, (\d+) with a free tier",
+         r"Dataset: (\d+) services, (\d+) with a real free tier",
          text("site/transparency/index.html"))
     grab("transparency-es",
          r"Datos: (\d+) servicios, (\d+) con nivel gratuito",
@@ -42,20 +42,20 @@ def count_surfaces(services):
     grab("transparency-report-es",
          r"· (\d+) servicios · (\d+) con nivel gratuito recurrente",
          text("site/es/transparency-report/index.html"))
-    grab("readme", r"(\d+) services: (\d+) with a free tier",
+    grab("readme", r"(\d+) services: (\d+) with a real free tier",
          text("README.md"))
-    grab("schema", r"(\d+) services \((\d+) with a free tier",
+    grab("schema", r"(\d+) services \((\d+) with a real free tier",
          text("site/data/schema.md"))
     manifest = load("site/data/manifest.json", {})
     out.append(("manifest", manifest.get("services"),
-                manifest.get("with_free_tier")))
+                manifest.get("with_real_free_tier")))
     api = load("site/api/index.json", {})
-    out.append(("api-index", api.get("services"), api.get("with_free_tier")))
+    out.append(("api-index", api.get("services"), api.get("with_real_free_tier", api.get("with_free_tier"))))
     for surface, rel in (("site-json", "site/data/services.json"),
                          ("lite-json", "site/data/services-lite.json")):
         rows = load(rel, [])
         out.append((surface, len(rows) if isinstance(rows, list) else None,
-                    sum(1 for s in rows if s.get("has_free_tier"))
+                    sum(1 for s in rows if s.get("offer_type") == "recurring_free" and s.get("service_status") in ("open", None))
                     if isinstance(rows, list) else None))
     return out
 
@@ -91,7 +91,9 @@ def gate():
         "never" in txt.lower() and "rank" in txt.lower(), "never-sell list")
     # Count-discrepancy gate over every count-stating surface.
     total = len(services)
-    free = sum(1 for s in services if s.get("has_free_tier"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from export_dataset import offer_type as _offer, service_status as _status
+    free = sum(1 for s in services if _offer(s) == "recurring_free" and _status(s) == "open")
     bad = [f"{name}={t}/{f}" for name, t, f in count_surfaces(services)
            if t != total or f != free]
     add("counts_agree_all_surfaces", not bad,

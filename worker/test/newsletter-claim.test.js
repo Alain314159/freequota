@@ -107,7 +107,7 @@ test("newsletter: double opt-in, resend throttle, issue once, unsubscribe delete
   assert.equal(issues.length, 1);
   const payload = JSON.parse(issues[0].payload);
   assert.match(payload.body, /Free MAU up/);
-  assert.match(payload.body, /Unsubscribe \(one click/);
+  assert.match(payload.body, /Unsubscribe \(immediate/);
   assert.equal(payload.list_unsubscribe_post, true);
   // One-click POST via the signed issue link deletes everything.
   const unsub = new URL(payload.unsubscribe_url);

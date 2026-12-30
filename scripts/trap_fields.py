@@ -73,6 +73,14 @@ def expires_points(exp, free_tier=""):
     if ("per month" in ft or "/month" in ft) and \
             t.startswith("never") and "unlimited" not in ft:
         return 15
+    # Daily quota with never expiry is daily-reset generosity.
+    if ("per day" in ft or "/day" in ft or "daily" in ft) and \
+            t.startswith("never") and "unlimited" not in ft:
+        return 10
+    # A monthly-reset TRIAL key (Cohere) is not a standing tier:
+    # small expiry points, never monthly-reset generosity.
+    if "trial key" in ft or "free trial" in ft:
+        return 5
     if "after" in t and "trial" in t:
         return 10  # permanent only after a trial is not plain never
     if t in EXPIRES_POINTS:
@@ -107,9 +115,9 @@ def _generosity_parts(s):
     """(points, weight) per known component; unknown inputs omitted."""
     _ft = f"{s.get('free_tier') or ''} {s.get('expires') or ''}".lower()
     import re as _re
-    _finite = bool(_re.search(r"\bfinite\b|no renewals|does not renew|credits total", _ft))
+    _finite = bool(_re.search(r"\bfinite\b|no renewals|does not renew|credits total|trial key|free trial", _ft))
     _closed = bool(_re.search(r"\bclosed\b|shut ?down|winding down|discontinued|service (has )?ended", _ft))
-    _recurring = bool(_re.search(r"unlimited|per month|/month|monthly|daily|free forever", _ft))
+    _recurring = bool(_re.search(r"unlimited|per month|/month|monthly|daily|free forever", _ft)) and not _re.search(r"trial key|free trial", _ft)
     # Finite/closed offers are not a standing tier: 0 standing points.
     # A finite component beside a recurring tier (Alai) halves it.
     _standing = 0 if (_closed or (_finite and not _recurring)) else 20 if _finite else 40

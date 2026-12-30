@@ -110,10 +110,17 @@ const TAXONOMY_LABELS = (() => {
     const k = normKey(label);
     if (k && !m.has(k)) m.set(k, { slug, kind });
   };
-  for (const [slug, label] of Object.entries(CATEGORY_LABELS_ES)) add(label, slug, "category");
-  for (const [slug, label] of Object.entries(CATEGORY_LABELS_EN)) add(label, slug, "category");
-  for (const [slug, label] of Object.entries(USE_LABELS_ES)) add(label, slug, "use");
-  for (const [slug, label] of Object.entries(USE_LABELS_EN)) add(label, slug, "use");
+  // ES and EN labels for the same slug mean the same thing: when a
+  // slug is both a category and a use case, its label in EITHER
+  // language is category-or-use ("diseno" = "design", "correo" =
+  // "email"); a category-only ES label beside a both EN slug made
+  // the same search return different counts per language.
+  const kindOf = (slug) => CATEGORY_LABELS_EN[slug] && USE_LABELS_EN[slug]
+    ? "both" : CATEGORY_LABELS_EN[slug] ? "category" : "use";
+  for (const [slug, label] of Object.entries(CATEGORY_LABELS_ES)) add(label, slug, kindOf(slug));
+  for (const [slug, label] of Object.entries(CATEGORY_LABELS_EN)) add(label, slug, kindOf(slug));
+  for (const [slug, label] of Object.entries(USE_LABELS_ES)) add(label, slug, kindOf(slug));
+  for (const [slug, label] of Object.entries(USE_LABELS_EN)) add(label, slug, kindOf(slug));
   for (const slug of Object.keys(CATEGORY_LABELS_EN)) {
     add(slug, slug, "category"); add(slug.replace(/-/g, " "), slug, "category");
   }
@@ -129,6 +136,18 @@ const TAXONOMY_LABELS = (() => {
       m.set(normKey(slug), { slug, kind: "both" });
   m.set("soporte", { slug: "ai-support", kind: "category" });
   m.set("support", { slug: "ai-support", kind: "category" });
+  // Label spellings people type that normalization alone misses:
+  // "&" / "and" / "y" in Music & audio, the slash in CI/CD, the
+  // singular "base de datos", and voz = the voice use case (the
+  // speech category alone hid every voice use-case service).
+  m.set("music and audio", { slug: "music-audio", kind: "category" });
+  m.set("music audio", { slug: "music-audio", kind: "category" });
+  m.set("musica audio", { slug: "music-audio", kind: "category" });
+  m.set("ci cd", { slug: "ci", kind: "both" });
+  m.set("base de datos", { slug: "database", kind: "both" });
+  m.set("voz", { slug: "voice", kind: "use" });
+  m.set("imagenes", { slug: "images", kind: "use" });
+  m.set("images", { slug: "images", kind: "use" });
   return [...m.entries()].sort((a, b) => b[0].length - a[0].length);
 })();
 
@@ -198,7 +217,7 @@ const SYN = {
   desarrolladores: ["code", "developer"], developer: ["code", "developer"], developers: ["code", "developer"],
   escribir: ["write", "writing", "text"], write: ["write", "writing"], writing: ["write", "writing"],
   redactar: ["write", "writing"], texto: ["write", "text", "writing"], text: ["text", "write"],
-  ensayo: ["write", "essay", "writing"], ensayos: ["write", "essay", "writing"], essay: ["write", "essay"], essays: ["write", "essay"],
+  ensayo: ["essay", "essays", "academic writing", "ai-writing", "ai-education"], ensayos: ["essay", "essays", "academic writing", "ai-writing", "ai-education"], essay: ["essay", "essays", "academic writing", "ai-writing", "ai-education"], essays: ["essay", "essays", "academic writing", "ai-writing", "ai-education"],
   escritura: ["write", "writing"], redaccion: ["write", "writing"], textos: ["write", "text", "writing"],
   chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chatbot", "ai-support", "chat", "support"], chatbots: ["chatbot", "ai-support", "chat"],
   asistente: ["assistant"], assistant: ["assistant", "chat"],
@@ -365,7 +384,7 @@ const PHRASES = [
   { re: /\bbase de datos\b/, alts: ["database", "postgres", "sql"] },
   { re: /\binteligencia artificial\b|\bartificial intelligence\b/, alts: ["ai", "llm", "chat"] },
   { re: /\bredes sociales\b|\bsocial media\b/, alts: ["social media", "social"] },
-  { re: /\b(atencion|soporte) (al|de) cliente\b|\bcustomer (support|service)\b/, alts: ["customer support", "support"] },
+  { re: /\b(atencion|soporte) (al|de) cliente\b|\bcustomer (support|service)\b/, alts: ["ai-support", "customer support"] },
   { re: /\bbuscar en (internet|la web)\b|\bweb search\b/, alts: ["search", "research"] },
   { re: /\b(quitar|eliminar) (el )?ruido\b|\bnoise (cancellation|removal)\b/, alts: ["noise cancellation", "noise", "cleanup"] },
   { re: /\bseparar (voces|instrumentos|pistas)\b|\bstem separation\b|\bvocal removal\b/,
@@ -402,7 +421,7 @@ const STOP = new Set(("crear crea hacer haz generar genera disenar disena make c
    must return 0, not every service mentioning a generic word). */
 const GENERIC = new Set(["app", "apps", "aplicacion", "aplicaciones", "ai", "ia",
   "platform", "plataforma", "plataformas", "software", "programa", "programas"]);
-const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|build|construir)\b/;
+const CREATION = /\b(crear|hacer|generar|disenar|diseno|create|make|generate|design|build|construir)\b/;
 
 /* Negation/decision intents are hard filters on CONFIRMED dataset values,
    never text matches: "no entrenan" must not return services that train.
@@ -524,7 +543,7 @@ function parseQuery(q) {
     DECISION_NOUN + "\\s+(?:ni|o|or|and|y)\\s+(?:una?\\s+)?" + DECISION_NOUN + "\\b", "g"),
     (m, neg, a, b) => `${neg} ${a} ${neg} ${b}`);
   raw = raw.replace(/\bpero\b/g, " ");
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", taxonomyKind: "", union: null, access: null, excludedCountries: [] };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", taxonomyKind: "", union: null, access: null, excludedCountries: [], openSource: false, noSignup: false };
   // "fotos o videos" / "images or videos" is a UNION, not an AND that
   // only services doing both survive. Decision connectors were already
   // propagated above ("sin tarjeta o anuncios"); neutral "con o sin"
@@ -593,6 +612,10 @@ function parseQuery(q) {
     }
   }
   if (parsed.countries.length) parsed.country = parsed.countries[0];
+  // Available AND known-excluded in the same country is a
+  // contradiction with an explanation, never a silent empty list.
+  if (parsed.countries.some((c) => parsed.excludedCountries.includes(c)))
+    parsed.contradiction = "country";
   consume(/\b(free api|api gratis|api gratuita|api gratuito|free api tier|api free tier)\b/,
     () => { parsed.freeApi = true; parsed.freeOnly = true; });
   // Taxonomy label/slug + intent: "database sin tarjeta",
@@ -600,7 +623,7 @@ function parseQuery(q) {
   // filter AND the intent (monotone subset), not a text search.
   {
     const INTENT_WORDS = /^(sin|con|no|gratis|gratuito|gratuita|free|de|pago|paid|tarjeta|card|anuncios|ads|marca|agua|watermark|uso|comercial|commercial|use|entrenamiento|training|prueba|trial|creditos|credits|vencimiento|expiry|never|nunca|vence|pero|but|y|and|only|solo|disponible|available|en|in|the|los|las|el|la|credito|requerida|required|desconocida|unknown|importa|igual|quiero|necesito|busco|evitar|without|not|o|or|ni|me|da|hace|que|para|una|un|a|an)$/;
-    const normRaw = raw.replace(/-/g, " ").replace(/\s+/g, " ").trim();
+    const normRaw = raw.replace(/&/g, " y ").replace(/[-/]/g, " ").replace(/\s+/g, " ").trim();
     for (const [label, hit] of TAXONOMY_LABELS) {
       if (normRaw === label) {
         parsed.taxonomy = hit.slug; parsed.taxonomyKind = hit.kind; raw = ""; break;
@@ -647,11 +670,11 @@ function parseQuery(q) {
   consume(/\b(free first|gratis primero|gratuito primero|free tiers first|niveles gratuitos primero)\b/, () => { parsed.sortFreeFirst = true; });
   // "codigo abierto" is open source, not "abierto" = not closed.
   if (/\b(codigo abierto|open source|open-source|fuente abierta)\b/.test(raw)) {
-    parsed.groups.push({ alts: ["open source", "codigo abierto"], phrase: true });
+    parsed.openSource = true; parsed.groups.push({ alts: ["open source", "codigo abierto"], phrase: true });
     raw = raw.replace(/\b(codigo abierto|open source|open-source|fuente abierta)\b/g, " ").trim();
   }
   if (/\b(sin registro|no signup|no sign up|without signup|without registration|no registration|sin cuenta|no account)\b/.test(raw)) {
-    parsed.groups.push({ alts: ["no signup", "sin registro", "no registration"], phrase: true });
+    parsed.noSignup = true; parsed.groups.push({ alts: ["no signup", "sin registro", "no registration"], phrase: true });
     raw = raw.replace(/\b(sin registro|no signup|no sign up|without signup|without registration|no registration|sin cuenta|no account)\b/g, " ").trim();
   }
   // Model versions stay one token: claude 3.5 -> claude + v3x5.
@@ -762,8 +785,12 @@ function parseQuery(q) {
   // ("agentes ia" must not also require an AI match); alone it still searches.
   const kept = tokens.length > 1 ? tokens.filter((t) => t !== "ai" && t !== "ia") : tokens;
   for (const tok of kept) {
-    const alts = SYN[tok] || SYN_STEM[stem(tok)] || [tok];
-    parsed.groups.push({ alts: [...new Set([tok, ...alts])], phrase: false, generic: GENERIC.has(tok) });
+    const syn = SYN[tok] || SYN_STEM[stem(tok)];
+    // A synonym-mapped token does not also match itself: "resumir"
+    // stems to "resum", the CV "resume" stem, and topped the list
+    // with resume builders. The synonyms are the intended meaning.
+    const alts = syn ? [...new Set(syn)] : [tok];
+    parsed.groups.push({ alts, phrase: false, generic: GENERIC.has(tok) });
   }
   // A non-empty query with no searchable term and no intent ("crear", "x",
   // "!!!") matches nothing — never silently list the whole directory.
@@ -955,6 +982,14 @@ function scoreService(s, parsed, exactNameStems = null) {
     if (s.category === "chat" && (s.use_cases || []).includes("realtime") &&
         !(s.use_cases || []).includes("chat")) score -= 90;
   }
+  if (/\b(ensayo|ensayos|essay|essays)\b/.test(parsed.raw)) {
+    if (["ai-writing", "ai-education"].includes(s.category)) score += 120;
+    else if (s.category === "ai-resume") score -= 120;
+  }
+  if (/\b(atencion|soporte) (al|de) cliente\b|\bcustomer (support|service)\b/.test(parsed.raw)) {
+    if (s.category === "ai-support") score += 160;
+    else if (!(s.use_cases || []).includes("support")) score -= 80;
+  }
   if (parsed.taxonomy) {
     if (parsed.taxonomyKind !== "use" && s.category === parsed.taxonomy) score += 150;
     else if (parsed.taxonomyKind !== "category" &&
@@ -989,6 +1024,12 @@ const isNeverExpires = s => {
 /* opts: {q, cat, card ("any"|"true"|"false"|"unknown"), nocard,
    noexpire, free ("all"|"yes"|"no"), access, use, commercial, notrain,
    noads, nowatermark, country, includeUnknown, sort, stackIds} */
+/* Real free tier = recurring + open. Finite quotas, trials and
+   closed/winding-down offers are labelled, never counted or
+   filtered as "gratis/free" (431 has_free_tier vs 417 real). */
+const isRealFree = (s) => s.has_free_tier === true &&
+  s.offer_type === "recurring_free" &&
+  (!s.service_status || s.service_status === "open");
 function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = false,
     ignoreNoExpire = false, ignoreCat = false, includeUnknown = f.includeUnknown } = {}) {
   // Decision value check: confirmed required value passes; unknown passes
@@ -1005,7 +1046,7 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (!ignoreNocard && f.card === "unknown" && s.card_required !== null) return false;
   // "free api" needs a free API: api_free_tier=false (free app only)
   // never passes, whatever access_type says.
-  if (parsed.freeApi && !(s.has_free_tier === true &&
+  if (parsed.freeApi && !(isRealFree(s) &&
       ["api", "both"].includes(s.access_type) && s.api_free_tier !== false))
     return false;
   if (parsed.taxonomy && !(
@@ -1014,11 +1055,15 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
         (s.use_cases || []).includes(parsed.taxonomy)))) return false;
   for (const c of parsed.excludedCountries || [])
     if (!(s.excluded_countries || []).includes(c)) return false;
-  if (parsed.creditOnly && !(isTrialOffer(s) ||
-      /credit|one_time|one-time/.test(String(s.offer_type || "")) ||
-      (s.has_free_tier === true && /\b(free credits?|signup credits?|one[- ]time credits?|credits? at signup)\b/i.test(s.free_tier || "")))) return false;
-  if (parsed.trialOnly && !(s.has_free_tier === false &&
-      (/trial|one_time|one-time/.test(String(s.offer_type || "")) || isTrialOffer(s)))) return false;
+  // "creditos" = credit offers (trial/one-time/finite), never a
+  // recurring tier that merely denominates its quota in credits.
+  if (parsed.creditOnly && !(["trial_credit", "one_time_package", "finite_free"]
+      .includes(s.offer_type) ||
+      (s.has_free_tier === false && isTrialOffer(s) &&
+       s.offer_type !== "paid_only" && s.offer_type !== "unknown"))) return false;
+  // "prueba/trial" = trial_credit only: one-time packages are
+  // credits, paid-only/unknown text mentions are not trials.
+  if (parsed.trialOnly && s.offer_type !== "trial_credit") return false;
   if (parsed.noTrial && s.has_free_tier === false && isTrialOffer(s)) return false;
   if (parsed.excludeClosed &&
       (s.service_status === "closed" || s.service_status === "winding_down")) return false;
@@ -1032,9 +1077,9 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (!ignoreNoExpire && parsed.hasExpire &&
       !(s.expires && !isNeverExpires(s)) &&
       !(includeUnknown && !s.expires)) return false;
-  if (f.free === "yes" && s.has_free_tier === false) return false;
+  if (f.free === "yes" && !isRealFree(s)) return false;
   if (f.free === "no" && s.has_free_tier !== false) return false;
-  if (parsed.freeOnly && s.has_free_tier !== true) return false;
+  if (parsed.freeOnly && !isRealFree(s)) return false;
   if (parsed.noFreeOnly && s.has_free_tier !== false) return false;
   const access = s.access_type || "unknown";
   if (f.access === "api" && !(access === "api" || access === "both")) return false; // API = api + both
@@ -1066,6 +1111,12 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
    filter so the hidden unknown-card count can be reported honestly;
    hiddenUnknown counts services hidden only because a hard intent
    value (no-card / require) is unknown, per field. */
+/* Offer rank for free-first ordering: real recurring > finite >
+   trial/no-free > closed/winding-down (closed never sorts as free). */
+const offerRank = (s) =>
+  (s.service_status === "closed" || s.service_status === "winding_down") ? 0
+  : isRealFree(s) ? 3
+  : s.offer_type === "finite_free" ? 2 : 1;
 const _exactStemsCache = new WeakMap();
 function coreSearch(services, f = {}) {
   const parsed = parseQuery(f.q || "");
@@ -1088,7 +1139,7 @@ function coreSearch(services, f = {}) {
     else if (f.sort === "verified") list = [...list].sort((a, b) =>
       String(b.verified_at || "").localeCompare(String(a.verified_at || "")) || compareName(a, b));
     else if (f.sort === "free") list = [...list].sort((a, b) =>
-      ((b.has_free_tier === false ? 0 : 1) - (a.has_free_tier === false ? 0 : 1)) || compareName(a, b));
+      (offerRank(b) - offerRank(a)) || compareName(a, b));
     const hiddenUnknown = {};
     let hiddenUnknownTotal = 0;
     for (const side of sides) {
@@ -1247,9 +1298,8 @@ function coreSearch(services, f = {}) {
   // search still finds them first); no-free open listings sit between.
   const wantsClosed = !parsed.excludeClosed &&
     /\b(cerrad\w*|clausurad\w*|cerro|cerraron|closed|shut down|winding|cierre)\b/.test(parsed.raw);
-  const bucket = (r) => (r.nameBonus >= 500 || wantsClosed ? 1
-    : (r.s.service_status === "closed" || r.s.service_status === "winding_down") ? -1
-    : r.s.has_free_tier === false ? 0 : 1);
+  const bucket = (r) => (r.nameBonus >= 500 || wantsClosed ? 3
+    : offerRank(r.s) === 0 ? -1 : offerRank(r.s));
   // Bucket is a nudge, not a wall: a category/use-case match (75) in a
   // no-free listing (all ai-legal today) must outrank a body-text word
   // match (14) in a free listing, or "legal" buries every legal service.
@@ -1269,10 +1319,7 @@ function coreSearch(services, f = {}) {
   else if (f.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));
   else if (f.sort === "verified") pool.sort((a,b)=>String(b.s.verified_at||"").localeCompare(String(a.s.verified_at||"")) || rank(a,b) || compareName(a.s, b.s));
   else if (f.sort === "free") {
-    const freeBucket = (r) => !wantsClosed &&
-      (r.s.service_status === "closed" || r.s.service_status === "winding_down") ? -2
-      : r.s.has_free_tier === false ? 0 : 1;
-    pool.sort((a,b)=>(freeBucket(b)-freeBucket(a)) || compareName(a.s, b.s));
+    pool.sort((a,b)=>((wantsClosed ? 0 : offerRank(b.s) - offerRank(a.s))) || compareName(a.s, b.s));
   }
   return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown, hiddenUnknownTotal, contradiction };
 }
@@ -1281,7 +1328,7 @@ const FQSearch = { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC
   INTENT_FILTERS, INTENT_LABELS, parseQuery, decisionKeywords, indexService,
   scoreService, isNeverExpires, isTrialOffer, categoryLabel, useCaseLabel,
   CATEGORY_LABELS_ES, USE_LABELS_ES, CATEGORY_LABELS_EN, USE_LABELS_EN, accessLabel, TAXONOMY_LABELS,
-  compareName, NAME_COLLATOR, passesFilters, coreSearch,
+  compareName, NAME_COLLATOR, passesFilters, coreSearch, isRealFree, offerRank,
   ISO_COUNTRIES, isIsoCountry, normalizeCountry };
 if (typeof module !== "undefined" && module.exports) module.exports = FQSearch;
 if (typeof globalThis !== "undefined") globalThis.FQSearch = FQSearch;

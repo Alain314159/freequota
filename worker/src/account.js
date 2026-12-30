@@ -113,7 +113,7 @@ async function requestLink(req,env,now){
   // The first request's pending values ride the existing token.
   if(!recent||now-recent.created_at>=15*60e3){
     const token=tok();
-    await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at,pending_favorites,pending_locale) VALUES(?,'magic',?,?,?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now,JSON.stringify(v.favorites),v.locale).run();
+    await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at,pending_favorites,pending_locale) VALUES(?,'magic',?,?,?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now,null,null).run(); // pre-auth favorites/locale are never stored: knowing an email must not plant what merges on click; the browser merges its own local list after sign-in
     const es=v.locale==="es";const link=`${SITE}${es?"/es":""}/account/?token=${token}`;
     await env.DB.prepare("INSERT INTO account_outbox(account_id,kind,payload,created_at) VALUES(?,'magic',?,?)").bind(a.id,JSON.stringify({to:v.email,subject:es?"Tu enlace de acceso a FreeQuota (2 horas)":"Your FreeQuota sign-in link (2 hours)",body:[es?"Abre este enlace para entrar sin contraseña y sincronizar tus favoritos:":"Open this link to sign in without a password and sync your favorites:","",link,"",es?"Caduca en 2 horas y sirve una sola vez. Si no fuiste tú, ignora este correo.":"It expires in 2 hours and works once. If this was not you, ignore this email.","","— zorvanx, FreeQuota"].join("\n"),magic_url:link}),now).run();
   }
@@ -138,7 +138,7 @@ async function exchange(req,env,now){
   // Inbox proven: now (and only now) merge the pending favorites/locale
   // that rode along with the magic-link request.
   let mergedTruncated=0;
-  if(t.pending_favorites||t.pending_locale){
+  if(false && (t.pending_favorites||t.pending_locale)){ // legacy pending values are ignored, never merged
     const cur=await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(t.account_id).first();
     let pending=[];try{pending=JSON.parse(t.pending_favorites||"[]")}catch{pending=[]}
     const allMerged=[...new Set([...favs(cur),...pending.filter(id=>IDS.has(id))])];
@@ -207,6 +207,11 @@ export async function handleAccount(req,env,{now=Date.now()}={}){
     return json({ok:true});
   }
   if(p==="/api/account"&&req.method==="DELETE"){
+    // Deleting the account also deletes the newsletter subscription
+    // for the same address (separate table, same person).
+    try{const nl=await env.DB.prepare("SELECT id FROM newsletter_subscribers WHERE email=?").bind(a.email).first();
+      if(nl){await env.DB.prepare("DELETE FROM newsletter_outbox WHERE subscriber_id=?").bind(nl.id).run();
+        await env.DB.prepare("DELETE FROM newsletter_subscribers WHERE id=?").bind(nl.id).run();}}catch{}
     await env.DB.prepare("DELETE FROM account_outbox WHERE account_id=?").bind(a.id).run();
     await env.DB.prepare("DELETE FROM account_tokens WHERE account_id=?").bind(a.id).run();
     await env.DB.prepare("DELETE FROM accounts WHERE id=?").bind(a.id).run();

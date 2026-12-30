@@ -143,6 +143,10 @@ def human_change_summary(summary, lang="en"):
     text = str(summary or "").strip()
     if not text:
         return ""
+    if re.match(r"(?i)(add|update|set|remove|change|replace|correct)\b.*\b(free_tier|paid_from|check_url|notes|expires|card_required)\b", text):
+        return ("Registro corregido tras reverificar (actualización interna de campos)."
+                if lang == "es" else
+                "Record corrected after re-verification (internal field update).")
     labels = _CHANGE_FIELD_LABELS.get(lang, _CHANGE_FIELD_LABELS["en"])
     fields = None
     if text.startswith("{"):
@@ -1503,9 +1507,14 @@ for s in services:
         'out.textContent=msg;f.target.focus();}},true);})();</script>'
         '</section>'
     )
+    _bst = derived_service_status(s); _bof = derived_offer_type(s)
+    _blabel = ("closed" if _bst == "closed" else "winding down" if _bst == "winding_down"
+               else "finite free quota" if _bof == "finite_free"
+               else "free tier" if _bof == "recurring_free" and free
+               else "no recurring free tier")
     owner_badge = (
         f'<p>Embed the dated verified badge (Markdown): <code>[![{esc(s["name"])} '
-        f'{"free tier" if free else "no recurring free tier"} '
+        f'{_blabel} '
         f'verified {esc(s.get("verified_at"))}]'
         f'(https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg)]'
         f'({BASE}/services/{esc(s["id"])}/)</code></p>'
@@ -1514,7 +1523,7 @@ for s in services:
         f'&lt;a href="{BASE}/services/{esc(s["id"])}/"&gt;&lt;img '
         f'src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg" '
         f'onerror="this.onerror=null;this.src=\'{BASE}/badge-static/free-tier-unknown.svg\'" '
-        f'alt="{esc(s["name"])} {"free tier" if free else "no recurring free tier"} verified by FreeQuota"&gt;&lt;/a&gt;</code></p>'
+        f'alt="{esc(s["name"])} {_blabel} verified by FreeQuota"&gt;&lt;/a&gt;</code></p>'
     )
     # Completeness/claim is deliberately a separate section from the
     # verified-facts box above: owner-claimed (domain proof) must never
@@ -1792,7 +1801,7 @@ COMPARE_FIELDS = [
         "paid_only": "paid only, no free tier",
         "unknown": ("no free tier (offer kind unknown)"
                     if s.get("has_free_tier") is False else "unknown"),
-    }.get(s.get("offer_type"), s.get("offer_type") or "unknown")),
+    }.get(derived_offer_type(s), derived_offer_type(s) or "unknown")),
     ("Service status", lambda s: derived_service_status(s)),
     ("Free tier", lambda s: ("Yes — " if s.get("has_free_tier") else "No — ")
      + (s.get("free_tier") or "")),
@@ -3575,8 +3584,7 @@ before acceptance.</p>
 link and logo you want on the card. Do not pay yet.</li>
 <li>Wait for the sponsorship and copy to be accepted in that issue. If it
 is not a fit, you are told before any money moves.</li>
-<li>Send 29 USDT (BNB Smart Chain, BEP-20) to the address below and post
-the transaction hash in the issue.</li>
+<li>Send the exact amount stated in your acceptance (founding 29 USDT, regular 49 USDT, category 19 USDT; small steps as listed above) in USDT on BNB Smart Chain (BEP-20) to the address below and post the transaction hash in the issue.</li>
 <li>The card goes live within 3 days of confirmation, and your 30 days
 start that day.</li>
 </ol>
@@ -3803,8 +3811,7 @@ pagues antes de la aceptación.</p>
 <li>Abre un issue en <a href="{GITHUB}/issues/new?title=Sponsorship">GitHub</a> con nombre, frase,
 enlace y logo. No pagues todavía.</li>
 <li>Espera la aceptación del patrocinio y del texto en ese issue.</li>
-<li>Envía 29 USDT (BNB Smart Chain, BEP-20) a la dirección de abajo y
-publica el hash de la transacción en el issue.</li>
+<li>Envía la cantidad exacta indicada en tu aceptación (fundador 29 USDT, regular 49 USDT, categoría 19 USDT; pasos pequeños según la lista) en USDT en BNB Smart Chain (BEP-20) a la dirección de abajo y publica el hash de la transacción en el issue.</li>
 <li>La tarjeta sale en vivo en 3 días desde la confirmación y tus 30 días
 empiezan ese día.</li>
 </ol>
@@ -4124,7 +4131,7 @@ las comprobaciones diarias.</p>
 <ol>
 <li>Elige una cantidad en USDT. Con nombre público en el muro de
 donantes, pide primero tu cantidad exacta en la página principal: los
-decimales te identifican y vale 24 horas. Anónimo: envía cualquier
+decimales te identifican y vale 72 horas. Anónimo: envía cualquier
 cantidad directamente.</li>
 <li>Envía <strong>USDT solo por BNB Smart Chain (BEP-20)</strong> a:
 <code>0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372</code></li>
@@ -4342,7 +4349,7 @@ snippet below for the automatic grey-unknown fallback, or the static
 snapshot further down):</p>
 <pre><code>[![Free tier verified by FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge-static/free-tier-unknown.svg'" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge-static/free-tier-unknown.svg'" alt="FreeQuota static badge snapshot, undated"&gt;&lt;/a&gt;</code></pre>
 <p>Every service page also carries its own ready-to-copy embed snippet
 with its id and date filled in. A badge is never sold and never affects
 ranking or verification — it only reports what the dataset already
@@ -4354,7 +4361,7 @@ dated badge above; use this only if you re-check it yourself:</p>
 <p><img src="/badge-static/free-tier-verified.svg"
 alt="FreeQuota static badge snapshot (undated, may be stale)"></p>
 <pre><code>[![FreeQuota static badge snapshot, undated]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/)</code></pre>
-<pre><code>&lt;a href="{BASE}/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="FreeQuota static badge snapshot, undated"&gt;&lt;/a&gt;</code></pre>
 <h2>Not listed yet?</h2>
 <p>If your service is missing or its limits changed, open an issue or PR
 on <a href="{GITHUB}">GitHub</a> — every entry needs an official page
@@ -4400,7 +4407,7 @@ de abajo nunca caduca y no lleva fecha, así que puede seguir diciendo
 <p>Markdown:</p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge-static/free-tier-unknown.svg'" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge-static/free-tier-unknown.svg'" alt="Insignia estática de FreeQuota, sin fecha"&gt;&lt;/a&gt;</code></pre>
 <p>Cada ficha de servicio lleva también su propio código listo para
 copiar, con su id y su fecha. La insignia nunca se vende y nunca afecta
 la clasificación ni la verificación: solo informa, con fecha, de lo que
@@ -4410,7 +4417,7 @@ los datos ya dicen.</p>
 <p><img src="/badge-static/free-tier-verified.svg"
 alt="Insignia estática de FreeQuota, sin fecha, puede estar desactualizada"></p>
 <pre><code>[![Insignia estática de FreeQuota, sin fecha]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/es/)</code></pre>
-<pre><code>&lt;a href="{BASE}/es/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/es/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="Insignia estática de FreeQuota, sin fecha"&gt;&lt;/a&gt;</code></pre>
 <h2>¿Todavía no estás en la lista?</h2>
 <p>Si tu servicio falta o sus límites cambiaron, abre un issue o PR en
 <a href="{GITHUB}">GitHub</a>: cada entrada necesita una página oficial

@@ -10,7 +10,7 @@ re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
 📰 **Changes:** https://freequota.pages.dev/changes/ · **En español:** https://freequota.pages.dev/es/ (categorías, alternativas, comparaciones, cambios, estadísticas, datos, insignia, metodología; fichas en inglés) · **Methodology:** https://freequota.pages.dev/methodology/  
-📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 431 with a free tier, 197 tracked with no free tier; last verified 2026-12-30) · CSV/schema/manifest https://freequota.pages.dev/data/ · Hugging Face dataset [zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) (package [`data/hf-kaggle/`](data/hf-kaggle/), synced by `scripts/export_dataset.py`, `--check` reports drift) · Zenodo archive by zorvanx, concept DOI [10.5281/zenodo.25769525](https://doi.org/10.5281/zenodo.25769525) (version DOI 10.5281/zenodo.25769526)  
+📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 417 with a real free tier (recurring, open; +13 finite), 197 tracked with no free tier; last verified 2026-12-30) · CSV/schema/manifest https://freequota.pages.dev/data/ · Hugging Face dataset [zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) (package [`data/hf-kaggle/`](data/hf-kaggle/), synced by `scripts/export_dataset.py`, `--check` reports drift) · Zenodo archive by zorvanx, concept DOI [10.5281/zenodo.25769525](https://doi.org/10.5281/zenodo.25769525) (version DOI 10.5281/zenodo.25769526)  
 📰 **Weekly newsletter:** https://freequota.pages.dev/newsletter/ (one email a week at most, only with verified changes, double opt-in) · **Claim your listing (free):** https://freequota.pages.dev/claim/ (domain proof; never affects ranking or verified status)  
 🏷️ **Verified badge:** embed the dated per-service badge (shows its `verified_at` date) — docs https://freequota.pages.dev/badge/ · en español https://freequota.pages.dev/es/badge/  
 🤖 **Bot coverage:** 610 primary + 17 secondary = 627/628 entries have an automated check. Primary means the
@@ -25,7 +25,7 @@ re-verification — it does not by itself prove the limit changed.
 💛 **Donate:** if this saved you from a surprise bill, a star helps others
 find it. Donations (any amount, optional public donors wall) at https://freequota.pages.dev/#support.
 Donations are voluntary and irreversible, with no live total or progress bar claimed.
-🤖 **For agents:** read-only JSON API `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1` and remote MCP (Streamable HTTP, no auth) `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp` — tools buscar_servicios/obtener_servicio/cambios_recientes/estadisticas; docs https://freequota.pages.dev/developers/ · llms.txt https://freequota.pages.dev/llms.txt · llms-full.txt https://freequota.pages.dev/llms-full.txt  
+🤖 **For agents:** read-only JSON API `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1` and remote MCP (Streamable HTTP, no auth) `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp` — tools buscar_servicios/obtener_servicio/listar_categorias/cambios_recientes/historial_servicio/estadisticas; docs https://freequota.pages.dev/developers/ · llms.txt https://freequota.pages.dev/llms.txt · llms-full.txt https://freequota.pages.dev/llms-full.txt  
 🏢 **Sponsor (businesses):** https://freequota.pages.dev/sponsor/ — founding sponsorship is
 separate from donations: 3 rotating labelled slots, 29 USDT for 30 days,
 50-click guarantee (next month free under 50 clicks), logo/link here and
@@ -44,7 +44,7 @@ changes surface instead of silently breaking your project.
 🚫 marks entries with **no free tier** (trial-only, credits-only or cut),
 kept so the absence is documented instead of rediscovered. Card column:
 ✅ no card, ⚠️ card required, ❔ not stated on the official page.
-Card requirement is unknown (official page silent, never guessed) for 208 of 628 tracked services (33.1%), including 127 of the 431 with a free tier.
+Card requirement is unknown (official page silent, never guessed) for 208 of 628 tracked services (33.1%), including 119 of the 417 with a real free tier.
 
 ## ai-agents
 

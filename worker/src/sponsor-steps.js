@@ -105,9 +105,12 @@ export function validateCoupon(c, now = Date.now()) {
 // no affiliate links, no commissions, no CPA placement — ever.
 
 export const CARD_STEPS = {
-  founding: { price_usdt: 29, period_days: 30, bonus_days: 30, slots: 3 },
-  regular: { price_usdt: 49, period_days: 30, bonus_days: 0 },
-  category_sponsor: { price_usdt: 19, period_days: 30, bonus_days: 0, slots_per_category: 1 },
+  founding: { price_usdt: 29, period_days: 30, bonus_days: 30, slots: 3,
+    click_guarantee: 50, price_lock_months: 6 },
+  regular: { price_usdt: 49, period_days: 30, bonus_days: 0,
+    click_guarantee: null, price_lock_months: null },
+  category_sponsor: { price_usdt: 19, period_days: 30, bonus_days: 0, slots_per_category: 1,
+    click_guarantee: null, price_lock_months: null },
 };
 export function stepsPublic() {
   return { steps: STEPS, card_steps: CARD_STEPS, categories: CATEGORIES, paid_rel: PAID_REL,

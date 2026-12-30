@@ -82,20 +82,19 @@ test("cycle22 ceiling/quiz/stack0/sustainable", () => {
     []);
   assert.ok(!quiz(SERVICES, { accessType: "api", limit: 100 })
     .some((x) => x.service.api_free_tier === false));
-  for (const id of ["durable", "mixedbread", "amazon-polly", "kits-ai",
-      "newsapi-org"])
+  for (const id of ["durable", "mixedbread", "amazon-polly", "newsapi-org"])
     assert.equal(isSustainableFree(byId(id)), false, id);
   for (const id of ["roomote", "undetectable-ai"])
     assert.equal(isSustainableFree(byId(id)), true, id);
   assert.ok(!stack0(SERVICES, ["ai-audio", "ai-data"]).picks
-    .some((p) => ["kits-ai", "newsapi-org"].includes(p.service.id)));
+    .some((p) => ["newsapi-org"].includes(p.service.id)));
   assert.ok(ceiling(SERVICES,
     [{ category: "cms", unit: "requests-month", amount: 50000 }])
     .results[0].status === "covered");
 });
 
 test("cycle22 API offset_clamped/intents, MCP id, cache22", () => {
-  assert.equal(CACHE_VERSION, "23");
+  assert.equal(CACHE_VERSION, "24");
   const r = searchServices({ q: "cuba", offset: -5, limit: 5 });
   assert.equal(r.offset, 0);
   assert.equal(r.offset_clamped, true);
@@ -110,7 +109,7 @@ test("cycle22 API offset_clamped/intents, MCP id, cache22", () => {
 
 test("cycle22 app chips/focus/catAll/ES + account/newsletter guards", () => {
   const app = fs.readFileSync(new URL("../../site/app.js", import.meta.url), "utf8");
-  assert.ok(!app.includes("noRescue: true")); // cycle23: category map counts rescue
+  assert.ok(!app.includes("noRescue: true")); // cycle24: category map counts rescue
   assert.ok(app.includes('set("cats"'));
   assert.ok(app.includes("data-cat-all"));
   assert.ok(app.includes("sin tarjeta"));
@@ -121,5 +120,5 @@ test("cycle22 app chips/focus/catAll/ES + account/newsletter guards", () => {
   assert.ok(account.includes("removed_unknown:favs(a).length"));
   const news = fs.readFileSync(
     new URL("../src/newsletter.js", import.meta.url), "utf8");
-  assert.ok(news.includes("back = 8; back >= 1"));
+  assert.ok(news.includes("back = 2; back >= 1"));
 });

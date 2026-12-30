@@ -8,5 +8,6 @@
  "canonical_api": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1",
  "services": 628,
  "with_free_tier": 431,
- "note": "Static aliases regenerated daily in the pipeline; /api/v1 on this domain redirects to the live canonical API on the Worker."
+ "note": "Static aliases regenerated daily in the pipeline; /api/v1 on this domain redirects to the live canonical API on the Worker.",
+ "with_real_free_tier": 417
 }

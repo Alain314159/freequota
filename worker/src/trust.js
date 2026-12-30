@@ -123,7 +123,11 @@ export async function badgeVerifyRecord(serviceId) {
   const record = { schema: "freequota.badge-verify/v1",
     service_id: serviceId, service: entry.name,
     has_free_tier: !!entry.free,
-    badge_text: entry.free
+    badge_text: (entry.service_status === "closed" || entry.service_status === "winding_down")
+      ? `free tier: ${entry.service_status.replace("_", " ")} · verified ${entry.verified_at || ""}`.trim()
+      : entry.offer_type === "finite_free"
+      ? `free tier: finite quota · verified ${entry.verified_at || ""}`.trim()
+      : entry.free && entry.offer_type === "recurring_free"
       ? `free tier: verified ${entry.verified_at || ""}`.trim()
       : `free tier: none · verified ${entry.verified_at || ""}`.trim(),
     checked_at: entry.verified_at || null,

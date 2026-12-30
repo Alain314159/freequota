@@ -63,8 +63,8 @@ test("cycle23 MCP null params/arguments, batch cap; API unknown params; real fre
     assert.equal(handleApi(p, new URLSearchParams("bogus=1")).status, 400, p);
   const st = datasetStats();
   assert.ok(st.with_real_free_tier < st.with_free_tier);
-  assert.equal(st.cache.version, 23);
-  assert.equal(CACHE_VERSION, "23");
+  assert.equal(st.cache.version, 24);
+  assert.equal(CACHE_VERSION, "24");
   assert.equal(recentChanges({ limit: 500 }).results.length, st.changes_tracked);
 });
 
@@ -103,5 +103,5 @@ test("cycle23 sponsor logo same-origin, guarantee scope, app/retention guards", 
   const acct = fs.readFileSync(new URL("worker/src/account.js", root), "utf8");
   assert.ok(acct.includes('"/es"') && acct.includes("throttled") && acct.includes("real_free_count"));
   const news = fs.readFileSync(new URL("worker/src/newsletter.js", root), "utf8");
-  assert.ok(news.includes("back = 8; back >= 1"));
+  assert.ok(news.includes("back = 2; back >= 1"));
 });

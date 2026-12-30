@@ -299,7 +299,7 @@ class Cycle12Test(unittest.TestCase):
         self.assertIn("Sí —", es)
         self.assertIn("Pide tarjeta", es)
         transp = (SITE / "transparency/index.html").read_text()
-        self.assertIn("628 services, 431 with a free tier", transp)
+        self.assertIn("628 services, 417 with a real free tier", transp)
     def test_account_signed_in_controls_hidden_html(self):
         for path in ("account/index.html", "es/account/index.html"):
             html = (SITE / path).read_text()
@@ -383,10 +383,11 @@ class Cycle15Test(unittest.TestCase):
         # Expected counts come from the dataset, never a hardcoded
         # snapshot that rots as verification fills unknowns in.
         import json as _json
-        services = _json.loads((ROOT / "data/services.json").read_text())
+        services = _json.loads((ROOT / "site/data/services.json").read_text())
         unknown = sum(1 for s in services if s.get("card_required") is None)
         total = len(services)
-        free = [s for s in services if s.get("has_free_tier")]
+        free = [s for s in services if s.get("offer_type") == "recurring_free"
+                and s.get("service_status") == "open"]  # real free: 119/417
         free_unknown = sum(1 for s in free if s.get("card_required") is None)
         self.assertIn(f"{unknown} of {total}", stats)
         self.assertIn(f"{unknown / total * 100:.1f}%", stats)

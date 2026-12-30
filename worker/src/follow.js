@@ -92,7 +92,7 @@ export function alertEmail(payload) {
   lines.push(`Official source: ${payload.source_url}`,
     `Service page: ${payload.page_url}`, "",
     "You get this only because you followed this service on FreeQuota.",
-    `Unsubscribe (one click, immediate): ${payload.unsubscribe_url}`,
+    `Unsubscribe (immediate): ${payload.unsubscribe_url}`,
     "", "— zorvanx, FreeQuota");
   return { subject, body: lines.join("\n") };
 }

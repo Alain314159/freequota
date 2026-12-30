@@ -140,7 +140,7 @@ export function alertEmail({ service, topic, detail, unsubscribeUrl, locale = "e
   lines.push(es
     ? "Recibes esto solo porque confirmaste este aviso en FreeQuota."
     : "You get this only because you confirmed this notification on FreeQuota.",
-    `${es ? "Cancelar (un clic, inmediato)" : "Unsubscribe (one click, immediate)"}: ${unsubscribeUrl}`,
+    `${es ? "Cancelar (inmediato)" : "Unsubscribe (immediate)"}: ${unsubscribeUrl}`,
     "", "— zorvanx, FreeQuota");
   const subjects = {
     quarantine_resolution: es ? `FreeQuota: ${name} salió de cuarentena`

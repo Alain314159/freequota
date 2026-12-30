@@ -162,8 +162,11 @@ function toggleCompare(list, id) {
   if (list.length >= MAX_COMPARE) return { list: list.slice(), added: false, full: true };
   return { list: [...list, id], added: true, full: false };
 }
+const MAX_STACK = 200; // same cap as account sync: local never holds
+// more than the account can keep, so sync cannot silently overwrite.
 function toggleStack(list, id) {
-  return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+  if (list.includes(id)) return list.filter((x) => x !== id);
+  return list.length >= MAX_STACK ? list.slice() : [...list, id];
 }
 /* Stable id for a changes.json entry (entries carry no id of their own). */
 function changeId(c) {
@@ -301,10 +304,10 @@ function searchServices(opts = {}) {
 function qualityBadge(s) {
   if (!s.quality_tier) return "";
   if (s.is_free_model_benchmarked === true)
-    return `<span class="badge quality" title="The benchmarked model is the free one">Quality: ${esc(s.quality_tier)} · free model benchmarked</span>`;
+    return `<span class="badge quality" title="${t("The benchmarked model is the free one","El modelo del benchmark es el gratuito")}">${t("Quality","Calidad")}: ${esc(s.quality_tier)} · ${t("free model benchmarked","modelo gratuito medido")}</span>`;
   if (s.is_free_model_benchmarked === false)
-    return `<span class="badge warn quality" title="The benchmark describes a paid/flagship model, not the free tier">Quality: ${esc(s.quality_tier)} · flagship/paid benchmark</span>`;
-  return `<span class="badge warn quality" title="Whether the benchmarked model is the free one is unknown">Quality: ${esc(s.quality_tier)} · benchmark: free model unknown</span>`;
+    return `<span class="badge warn quality" title="${t("The benchmark describes a paid/flagship model, not the free tier","El benchmark describe un modelo de pago/insignia, no el nivel gratuito")}">${t("Quality","Calidad")}: ${esc(s.quality_tier)} · ${t("flagship/paid benchmark","benchmark de pago/insignia")}</span>`;
+  return `<span class="badge warn quality" title="${t("Whether the benchmarked model is the free one is unknown","No consta si el modelo del benchmark es el gratuito")}">${t("Quality","Calidad")}: ${esc(s.quality_tier)} · ${t("benchmark: free model unknown","benchmark: modelo gratuito no consta")}</span>`;
 }
 function badges(s) {
   const b = [];
@@ -313,9 +316,9 @@ function badges(s) {
   b.push(`<span class="badge">${esc(categoryLabel(s.category))}</span>`, `<span class="badge">${accessLabel(s)}</span>`);
   // Specialty only when it says something: generalists anywhere, specialists
   // only among LLM/app general-purpose tools (elsewhere it is the routine case).
-  if (s.specialty === "generalist") b.push('<span class="badge">Generalist</span>');
+  if (s.specialty === "generalist") b.push(`<span class="badge">${t("Generalist","Generalista")}</span>`);
   else if (s.specialty === "specialist" && (s.category === "llm-api" || s.category === "ai-app")) {
-    b.push('<span class="badge">Specialist</span>');
+    b.push(`<span class="badge">${t("Specialist","Especialista")}</span>`);
   }
   const q = qualityBadge(s);
   if (q) b.push(q);
@@ -326,7 +329,7 @@ function badges(s) {
     ? `<span class="badge warn">${t("Finite free quota · does not renew", "Cuota gratuita finita · no se renueva")}</span>`
     : `<span class="badge good">${t("Free tier", "Nivel gratuito")}</span>`);
   if (s.has_free_tier !== false && trial)
-    b.push(`<span class="badge warn">${trial === "only" ? "Trial/credit only" : "Includes trial/credit"}</span>`);
+    b.push(`<span class="badge warn">${trial === "only" ? t("Trial/credit only","Solo prueba/crédito") : t("Includes trial/credit","Incluye prueba/crédito")}</span>`);
   if (s.card_required === false) b.push(`<span class="badge good">${t("No card", "Sin tarjeta")}</span>`);
   else if (s.card_required === true) b.push(`<span class="badge warn">${t("Card required", "Tarjeta requerida")}</span>`);
   else b.push(`<span class="badge unknown">${t("Card: unknown", "Tarjeta: no consta")}</span>`);
@@ -334,13 +337,13 @@ function badges(s) {
     const never = isNeverExpires(s);
     // Long expiry prose duplicates the quota line as a giant pill: shorten.
     const date = (s.expires.match(/20\d\d-\d\d-\d\d/) || [])[0];
-    const label = never ? "Never expires"
+    const label = never ? t("Never expires", "Nunca vence")
       : s.expires.length <= 32 ? s.expires
-      : date ? `Expires ${date}` : "Expiry: see details";
+      : date ? `${t("Expires", "Vence")} ${date}` : t("Expiry: see details", "Vencimiento: ver detalles");
     b.push(`<span class="badge ${never ? "good" : "warn"}" title="${esc(s.expires)}">${esc(label)}</span>`);
-  } else b.push('<span class="badge unknown">Expiry: unknown</span>');
-  if (s.paid_from) b.push(`<span class="badge" title="${esc(s.paid_from)}">Paid: ${esc(s.paid_from.length <= 32 ? s.paid_from : "see details")}</span>`);
-  else b.push('<span class="badge unknown">Paid: unknown</span>');
+  } else b.push(`<span class="badge unknown">${t("Expiry: unknown", "Vencimiento: no consta")}</span>`);
+  if (s.paid_from) b.push(`<span class="badge" title="${esc(s.paid_from)}">${t("Paid","Pago")}: ${esc(s.paid_from.length <= 32 ? s.paid_from : t("see details","ver detalles"))}</span>`);
+  else b.push(`<span class="badge unknown">${t("Paid: unknown", "Pago: no consta")}</span>`);
   return b.join("");
 }
 
@@ -423,12 +426,18 @@ function summaryLineHtml(s){
   const offer = s.has_free_tier === false
     ? (trial === "only" ? t("trial/credit only, no recurring free tier", "solo prueba/crédito, sin nivel gratuito recurrente")
        : t("no recurring free tier", "sin nivel gratuito recurrente"))
+    : s.offer_type === "finite_free"
+    ? (/monthly reset/i.test(s.expires || "")
+       ? t("finite trial quota, resets monthly, not a standing free tier", "cuota finita de prueba, se reinicia mensual, no es nivel gratuito permanente")
+       : t("finite free quota, does not renew", "cuota gratuita finita, no se renueva"))
     : (trial ? t("free tier incl. trial/credit", "nivel gratuito con prueba/crédito")
        : t("free tier", "nivel gratuito"));
   const st = statusLabel(s);
   const expiry = s.expires || t("expiry unknown", "vencimiento no consta");
   const full = `${s.name} · ${st ? st + " · " : ""}${categoryLabel(s.category)} · ${offer} · ${s.free_tier || ""} · ${card} · ${expiry} · ${t("verified", "verificado")} ${s.verified_at || "—"}`;
-  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a>${cardActionsHtml(s)}${st ? ` · <strong>${esc(st)}</strong>` : ""} · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(expiry)} · ${t("verified", "verificado")} ${esc(s.verified_at || "—")}</div>`;
+  // Compact visible line; the full quota/expiry stay in the title.
+  const short = (x, n) => { x = String(x || ""); return x.length > n ? x.slice(0, n - 1).trimEnd() + "…" : x; };
+  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a>${cardActionsHtml(s)}${st ? ` · <strong>${esc(st)}</strong>` : ""} · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(short(s.free_tier, 110))} · ${card} · ${esc(short(expiry, 42))} · ${t("verified", "verificado")} ${esc(s.verified_at || "—")}</div>`;
 }
 function tableRowHtml(s) {
   const benchSource = safeUrl(s.benchmark_source_url);
@@ -439,6 +448,10 @@ function tableRowHtml(s) {
         <td>${s.has_free_tier === false
           ? (trialLabel(s) === "only" ? t("⚠️ Trial/credit only · no recurring free tier: ", "⚠️ Solo prueba/crédito · sin nivel gratuito recurrente: ")
              : t("❌ No recurring free tier: ", "❌ Sin nivel gratuito recurrente: "))
+          : s.offer_type === "finite_free"
+          ? (/monthly reset/i.test(s.expires || "")
+             ? t("⚠️ Finite trial quota (resets monthly, not standing): ", "⚠️ Cuota finita de prueba (reinicio mensual, no permanente): ")
+             : t("⚠️ Finite free quota (does not renew): ", "⚠️ Cuota gratuita finita (no se renueva): "))
           : (trialLabel(s) ? t("✅ Free tier + trial/credit: ", "✅ Nivel gratuito + prueba/crédito: ")
              : t("✅ Free tier: ", "✅ Nivel gratuito: "))}${esc(s.free_tier)}</td>
         <td>${accessLabel(s)}</td>
@@ -468,6 +481,8 @@ function contradictionText(kind) {
     "These filters contradict each other: the free-tier filter and your search ask for opposite things (free vs no free tier). Remove one of the two.",
     "Estos filtros se contradicen: el filtro de nivel gratuito y tu búsqueda piden cosas opuestas (gratis frente a sin nivel gratuito). Quita uno de los dos.");
   const generic = {
+    country: ["These filters contradict each other: your search asks for services available in a country and known-excluded in the same country. Remove one of the two.",
+            "Estos filtros se contradicen: tu búsqueda pide servicios disponibles en un país y excluidos confirmados en el mismo país. Quita uno de los dos."],
     category: ["These filters contradict each other: the category chip and the category slug in your search differ. Remove one of the two.",
             "Estos filtros se contradicen: la etiqueta de categoría y el slug de categoría de tu búsqueda difieren. Quita uno de los dos."],
     trial: ["These filters contradict each other: your search asks for trials and for no trial at once. Remove one of the two.",
@@ -496,7 +511,7 @@ function emptyHtml(contradiction = null) {
     <div class="rescue-actions"><button type="button" class="chip" data-stack-off="1">${t("Browse all services", "Ver todos los servicios")}</button></div>
   </div>`;
   }
-  const filters = activeFilters().filter(([k]) => k !== "q" && k !== "stackonly");
+  const filters = activeFilters().filter(([k]) => k !== "q" && !k.startsWith("q:") && k !== "stackonly");
   const cause = contradiction ? contradictionText(contradiction)
     : state.q.trim() && filters.length
     ? t(`No services match “${state.q.trim()}” with these filters (${filters.map(([,l])=>l).join(", ")}). The service may exist — a filter is excluding it.`,
@@ -665,7 +680,7 @@ function translateControls() {
   if (cardLabel && cardLabel.firstChild) cardLabel.firstChild.textContent = t("Card ", "Tarjeta ");
   opt("#freefilter", { _label: t("Free tier filter", "Filtro de nivel gratuito"),
     all: t("Free tier: all", "Nivel gratuito: todos"),
-    yes: t("Has free tier", "Con nivel gratuito"), no: t("No free tier", "Sin nivel gratuito") });
+    yes: t("Real free tier (recurring, open)", "Nivel gratuito real (recurrente, abierto)"), no: t("No free tier", "Sin nivel gratuito") });
   opt("#accessfilter", { _label: t("Access filter", "Filtro de acceso"),
     all: t("Access: all", "Acceso: todo"), api: "API (incl. API + app)",
     app: t("App / web (incl. API + app)", "App / web (incl. API + app)"), both: "API + app" });
@@ -996,7 +1011,7 @@ function activeFilters() {
   // decision values, free API, union).
   if (state.q.trim()) {
     const parsed = parseQuery(state.q);
-    const intent = (label) => out.push(["q", label]);
+    let _ik = 0; const intent = (label) => out.push(["q:" + (++_ik), label]);
     if (parsed.union) intent(t("any of: ", "cualquiera de: ") + parsed.union.join(" / "));
     for (const c of parsed.countries || [])
       intent(t("Not known excluded: ", "No consta excluido: ") + c);
@@ -1014,6 +1029,9 @@ function activeFilters() {
     if (parsed.noTrial) intent(t("No trial (from search)", "Sin prueba (de la búsqueda)"));
     if (parsed.creditOnly) intent(t("Credit offers (from search)", "Ofertas con créditos (de la búsqueda)"));
     if (parsed.freeApi) intent(t("Free API (from search)", "API gratuita (de la búsqueda)"));
+    if (parsed.openSource) intent(t("Open source (from search)", "Código abierto (de la búsqueda)"));
+    if (parsed.noSignup) intent(t("No signup (from search)", "Sin registro (de la búsqueda)"));
+    if (parsed.sortFreeFirst) intent(t("Free first ordering (from search)", "Orden gratis primero (de la búsqueda)"));
     if (parsed.accessExact) intent(t("Access exactly: ", "Acceso exacto: ") + parsed.accessExact);
     if (parsed.taxonomy) intent(t("Category/use: ", "Categoría/uso: ") +
       (parsed.taxonomyKind === "use" ? useCaseLabel(parsed.taxonomy)
@@ -1038,7 +1056,7 @@ function activeFilters() {
   if (state.card === "true") out.push(["card", t("Card required", "Tarjeta requerida")]);
   if (state.card === "unknown") out.push(["card", t("Card unknown", "Tarjeta no consta")]);
   if (state.free !== "all") out.push(["free", state.free === "yes"
-    ? t("Has free tier", "Con nivel gratuito") : t("No free tier", "Sin nivel gratuito")]);
+    ? t("Real free tier (recurring, open)", "Nivel gratuito real (recurrente, abierto)") : t("No free tier", "Sin nivel gratuito")]);
   if (state.access !== "all") out.push(["access", t("Access: ", "Acceso: ") +
     ({ api: "API (incl. API + app)", app: t("App / web (incl. API + app)", "App / web (incl. API + app)"), both: "API + app" }[state.access] || state.access)]);
   if (state.country) out.push(["country", t("Not known excluded: ", "No consta excluido: ") + state.country]);
@@ -1129,7 +1147,7 @@ function render() {
   }
   const status = $("#results-status");
   if (status) {
-    const _f = activeFilters().filter(([k]) => k !== "q" && k !== "stackonly");
+    const _f = activeFilters().filter(([k]) => k !== "q" && !k.startsWith("q:") && k !== "stackonly");
     const msg = contradiction ? contradictionText(contradiction)
       : rescued
       ? t(`No exact match for “${state.q.trim()}”; showing ${list.length} closest match${list.length === 1 ? "" : "es"} (any word).`,
@@ -1329,7 +1347,7 @@ function bindControls() {
       const b = document.querySelector(`[data-cat="${CSS.escape(cat)}"]`);
       if (b) b.focus({ preventScroll: true }); return; }
     const k = c.dataset.removeFilter;
-    if (k === "q") { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
+    if (k === "q" || k.startsWith("q:")) { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
     else if (k === "cat") state.cat = "all";
     else if (k === "use") state.use = "all";
     else if (k === "free") state.free = "all";
@@ -1450,7 +1468,7 @@ function bindControls() {
       syncCompareStackUi();
       const title = $("#stack-title"); if (title) title.focus();
     } else if (t.id === "stack-save-shared") {
-      state.stack = [...new Set([...state.stack, ...(state.sharedStack || [])])];
+      state.stack = [...new Set([...state.stack, ...(state.sharedStack || [])])].slice(0, MAX_STACK);
       lsSet(LS_STACK, JSON.stringify(state.stack));
       state.sharedStack = null;
       syncUrl();
@@ -1661,11 +1679,13 @@ async function load() {
     // Re-read controls: typing/filtering during the load is preserved.
     const q = $("#q"); if (q && q.value !== state.q) state.q = q.value;
     const latest = state.services.map((s) => s.verified_at).filter(Boolean).sort().at(-1);
-    const free = state.services.filter((s) => s.has_free_tier !== false).length;
+    const free = state.services.filter((s) => s.offer_type === "recurring_free" &&
+      (!s.service_status || s.service_status === "open")).length;
+    const finite = state.services.filter((s) => s.offer_type === "finite_free").length;
     const meta = $("#meta");
     if (meta) meta.textContent = t(
-      `${state.services.length} services · ${free} with a free tier · last verified ${latest || "—"}`,
-      `${state.services.length} servicios · ${free} con nivel gratuito · última verificación ${latest || "—"}`);
+      `${state.services.length} services · ${free} with a real free tier (+${finite} finite) · last verified ${latest || "—"}`,
+      `${state.services.length} servicios · ${free} con nivel gratuito real (+${finite} finitos) · última verificación ${latest || "—"}`);
     // Invalid ?cat= canonicalizes to all instead of a silent 0 with an
     // invented category chip.
     if (state.cat !== "all" &&
@@ -1784,7 +1804,7 @@ async function load() {
 }
 
 function init() {
-  state.stack = parseIdList(lsJsonArray(LS_STACK).join(","), 1000);
+  state.stack = parseIdList(lsJsonArray(LS_STACK).join(","), MAX_STACK);
   try { readUrlState(); } catch { /* malformed URL: start clean */ }
   syncUrl(); // canonicalize duplicate params before anything renders
   bindControls(); // listeners before fetch: typing during load is kept
@@ -1796,6 +1816,6 @@ if (typeof document !== "undefined") init();
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
-    MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
+    MAX_COMPARE, MAX_STACK, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
     lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter, categoryLabel, useCaseLabel };
 }

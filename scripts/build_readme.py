@@ -6,7 +6,10 @@ layout), never README.md by hand.
 """
 import json
 import shutil
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from export_dataset import offer_type as _offer, service_status as _status
 
 ROOT = Path(__file__).resolve().parent.parent
 DONATION_ADDRESS = "0xBFb17191B4f4E5f18463E6Fb7a3640ff64574372"
@@ -29,6 +32,8 @@ def main() -> None:
     services.sort(key=lambda s: (s["category"], s["name"].lower()))
     latest = max(s["verified_at"] for s in services)
     with_free = sum(1 for s in services if s.get("has_free_tier"))
+    real_free = sum(1 for s in services if _offer(s) == "recurring_free" and _status(s) == "open")
+    finite_free = sum(1 for s in services if _offer(s) == "finite_free")
     without_free = len(services) - with_free
 
     snapshots_path = ROOT / "data/snapshots.json"
@@ -84,7 +89,7 @@ def main() -> None:
         "insignia, metodología; fichas en inglés) · "
         f"**Methodology:** {SITE_URL}methodology/  ",
         f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services: "
-        f"{with_free} with a free tier, {without_free} tracked with no free tier; last verified {latest}) · "
+        f"{real_free} with a real free tier (recurring, open; +{finite_free} finite), {without_free} tracked with no free tier; last verified {latest}) · "
         f"CSV/schema/manifest {SITE_URL}data/ · Hugging Face dataset "
         "[zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) "
         "(package [`data/hf-kaggle/`](data/hf-kaggle/), synced by "
@@ -122,7 +127,7 @@ def main() -> None:
         "`https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1` "
         "and remote MCP (Streamable HTTP, no auth) "
         "`https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp` "
-        f"— tools buscar_servicios/obtener_servicio/cambios_recientes/estadisticas; "
+        f"— tools buscar_servicios/obtener_servicio/listar_categorias/cambios_recientes/historial_servicio/estadisticas; "
         f"docs {SITE_URL}developers/ · llms.txt {SITE_URL}llms.txt · "
         f"llms-full.txt {SITE_URL}llms-full.txt  ",
         f"🏢 **Sponsor (businesses):** {SITE_URL}sponsor/ — founding sponsorship is",
@@ -149,8 +154,8 @@ def main() -> None:
         f"{sum(1 for s in services if s.get('card_required') is None)} of "
         f"{len(services)} tracked services "
         f"({100 * sum(1 for s in services if s.get('card_required') is None) / len(services):.1f}%), "
-        f"including {sum(1 for s in services if s.get('card_required') is None and s.get('has_free_tier'))} "
-        f"of the {sum(1 for s in services if s.get('has_free_tier'))} with a free tier.",
+        f"including {sum(1 for s in services if s.get('card_required') is None and _offer(s) == 'recurring_free' and _status(s) == 'open')} "
+        f"of the {real_free} with a real free tier.",
         "",
     ]
 

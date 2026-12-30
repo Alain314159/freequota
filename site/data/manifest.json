@@ -5,6 +5,7 @@
   "repo": "https://github.com/Alain314159/freequota",
   "services": 628,
   "with_free_tier": 431,
+  "with_real_free_tier": 417,
   "without_free_tier": 197,
   "latest_verified_at": "2026-12-30",
   "license": "MIT",
@@ -21,32 +22,32 @@
       "bytes": 213
     },
     "data/hf-kaggle/README.md": {
-      "sha256": "810de9850e82b55f6b9321f4dd9638a2ecd9f424261f65d5ca679fd15758966a",
-      "bytes": 6432
+      "sha256": "f477a43e408562c907f3230d4d8aa01ab172de03d3531c05428a84ffa297ced7",
+      "bytes": 6454
     },
     "data/hf-kaggle/kaggle-dataset-metadata.json": {
       "sha256": "58df32e5915a2c7a156b2fbaa37a83796a35935822fbe265014ae9e199c5052e",
       "bytes": 509
     },
     "data/hf-kaggle/services.csv": {
-      "sha256": "65fbf09f3e7b3cd9e2c54bb9c808772d3786450d7a75c00d3f302b1be1cafc7c",
-      "bytes": 502145
+      "sha256": "3672450f53b83e195c448339ba2570aed1cdb5ed575b1b09a779d44eeb38a6c8",
+      "bytes": 502123
     },
     "data/hf-kaggle/services.json": {
-      "sha256": "ff5742063307f6f1b1cb0c2317e9ef2d300bc77ed040214fed6c30616829b089",
-      "bytes": 1098580
+      "sha256": "60bec296b5dfb061f0e7a2c1d8bbde660b07b83cecbd4172b2bcbc1c91f05a19",
+      "bytes": 1098558
     },
     "data/regions-structured.json": {
       "sha256": "865bb7b76002e1467726bb1308768128bf94373a2b381559729647fd70cd3df7",
       "bytes": 133515
     },
     "site/data/schema.md": {
-      "sha256": "983c272358a7b072caf157dc3b0e1870f676dba512fa228910a8ed66e66e4005",
-      "bytes": 5351
+      "sha256": "04b639a1b11bf236c757733e3efba6f93c190d05986506d0175fc1e1e418ed8e",
+      "bytes": 5356
     },
     "site/data/services.csv": {
-      "sha256": "65fbf09f3e7b3cd9e2c54bb9c808772d3786450d7a75c00d3f302b1be1cafc7c",
-      "bytes": 502145
+      "sha256": "3672450f53b83e195c448339ba2570aed1cdb5ed575b1b09a779d44eeb38a6c8",
+      "bytes": 502123
     }
   }
 }

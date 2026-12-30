@@ -38,19 +38,19 @@ test("magic link -> session -> favorites sync -> public stack -> card -> delete"
   const token = new URL(out[0].magic_url).searchParams.get("token");
   r = await call("/api/account/session", { token });
   const s = await r.json();
-  assert.equal(s.email, "a@b.co"); assert.deepEqual(s.favorites, ["clerk"]);
+  assert.equal(s.email, "a@b.co"); assert.deepEqual(s.favorites, []); // cycle24: pre-auth favorites never plant/merge
   // Magic token is single-use.
   r = await call("/api/account/session", { token }); assert.equal(r.status, 401);
   const auth = { Authorization: "Bearer " + s.session_token };
   r = await call("/api/account/favorites", { favorites: ["sentry"], merge: true }, auth, "PUT");
-  assert.deepEqual((await r.json()).favorites, ["clerk", "sentry"]);
+  assert.deepEqual((await r.json()).favorites, ["sentry"]);
   // Private by default: not reachable until public:true.
   r = await call("/api/account/public-stack", { slug: "my-stack", title: "My $0 stack", public: false }, auth, "PUT");
   assert.equal((await r.json()).stack.public, false);
   r = await call("/api/account/stack/my-stack"); assert.equal(r.status, 404);
   r = await call("/api/account/public-stack", { slug: "my-stack", title: "My $0 stack", public: true }, auth, "PUT");
   const stack = (await r.json()).stack;
-  assert.equal(stack.services.length, 2);
+  assert.equal(stack.services.length, 1);
   assert.match(stack.readme_markdown, /card\.svg/);
   r = await call("/api/account/stack/my-stack/card.svg");
   assert.match(r.headers.get("Content-Type"), /svg/);

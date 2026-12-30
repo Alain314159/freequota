@@ -125,7 +125,7 @@ export function issueEmail(week, changes, unsubscribeUrl, locale = "en") {
   lines.push("", es
     ? "Recibes esto solo porque confirmaste la suscripción semanal de FreeQuota."
     : "You get this only because you confirmed the FreeQuota weekly subscription.",
-    `${es ? "Cancelar suscripción (un clic, inmediato)" : "Unsubscribe (one click, immediate)"}: ${unsubscribeUrl}`,
+    `${es ? "Cancelar suscripción (inmediato, borra tu dirección)" : "Unsubscribe (immediate, deletes your address)"}: ${unsubscribeUrl}`,
     "", "— zorvanx, FreeQuota");
   return { subject, body: lines.join("\n") };
 }
@@ -233,13 +233,11 @@ async function subscribe(req, env, now) {
       note: v.locale==="es"?"Ya estás suscrito; máximo un correo semanal, solo con cambios verificados.":"Already subscribed; one issue a week at most, only with verified changes." });
     if (existing.last_confirm_sent_at &&
         now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS) {
-      // Newest preferences win even while the email is throttled:
-      // silently keeping the older pending prefs lost the change.
-      await env.DB.prepare(`UPDATE newsletter_subscribers SET
-        pending_categories=?, pending_locale=?, confirm_expires_at=? WHERE id=?`)
-        .bind(JSON.stringify(v.categories), v.locale, now + 7 * 86400e3, existing.id).run();
+      // Throttled pre-auth requests never overwrite pending prefs:
+      // knowing an email must not plant preferences that apply when
+      // the owner clicks the earlier link.
       return json({ ok: true, status: "active", throttled: true,
-        note: v.locale==="es"?"Ya se envió un correo de confirmación hace poco; tus preferencias nuevas están guardadas y se aplican al abrir ese enlace.":"A preference-confirmation email was already queued recently; your newest preferences are saved and apply when you click that link." });
+        note: v.locale==="es"?"Ya se envió un correo de confirmación hace poco; usa ese enlace o espera para pedir otro con preferencias nuevas.":"A preference-confirmation email was already queued recently; use that link, or wait and request a new one with the new preferences." });
     }
     const token = newToken();
     await env.DB.prepare(`UPDATE newsletter_subscribers SET pending_categories=?,
@@ -261,11 +259,10 @@ async function subscribe(req, env, now) {
   }
   if (existing && existing.last_confirm_sent_at &&
       now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS) {
-    await env.DB.prepare(`UPDATE newsletter_subscribers SET pending_categories=?,
-      pending_locale=?, consent_at=?, confirm_expires_at=? WHERE id=?`)
-      .bind(JSON.stringify(v.categories), v.locale, now, now + 7 * 86400e3, existing.id).run();
+    // Same anti-plant rule for pending rows: first pending prefs win
+    // until the link is clicked or expires.
     return json({ ok: true, status: "pending_confirmation", throttled: true,
-      note: v.locale==="es"?"Ya se envió un correo de confirmación hace poco; tus preferencias nuevas están guardadas. Revisa tu bandeja (y spam) antes de reintentar.":"A confirmation email was already queued recently; your newest preferences are saved. Check the inbox (and spam) before retrying." });
+      note: v.locale==="es"?"Ya se envió un correo de confirmación hace poco. Revisa tu bandeja (y spam) antes de reintentar.":"A confirmation email was already queued recently. Check the inbox (and spam) before retrying." });
   }
   const token = newToken();
   let id;
@@ -341,7 +338,7 @@ async function confirm(req, env, now) {
     .bind(now, row.id).run();
   return page(es ? "Suscripción confirmada" : "Subscribed",
     es ? "Máximo un correo semanal, solo cuando haya cambios verificados de niveles gratuitos, cada uno con su fuente oficial. Cada correo tiene baja en un clic que borra tu dirección."
-       : "One email a week at most, only when verified free-tier changes were published, each with its official source. Every issue has a one-click unsubscribe that deletes your address.");
+       : "One email a week at most, only when verified free-tier changes were published, each with its official source. Every issue has an unsubscribe link that deletes your address.");
 }
 
 async function unsubscribe(req, env) {
@@ -378,7 +375,7 @@ async function unsubscribe(req, env) {
   }
   // One-click POST (List-Unsubscribe-Post) and plain GET both land here;
   // unknown tokens also succeed so links never leak who is subscribed.
-  if (req.method === "POST") return json({ ok: true, unsubscribed: !!row });
+  if (req.method === "POST") return json({ ok: true, unsubscribed: true }); // idempotent desired state; unknown tokens never leak false
   return page("Unsubscribed",
     "Done. Your address was deleted; no more weekly issues.");
 }
@@ -400,14 +397,13 @@ export async function queueWeeklyIssue(env, { now = Date.now(), changes = CHANGE
     `DELETE FROM newsletter_subscribers WHERE status='pending'
      AND COALESCE(last_confirm_sent_at, created_at)<?`)
     .bind(now - PENDING_TTL_MS).run();
-  // Queue the last EIGHT completed weeks, oldest first: with the
-  // one-issue-per-7-days guard, newest-first starved older catch-up
-  // weeks until they fell out of the window and were lost. Oldest
-  // first drains the backlog one issue per week per subscriber.
+  // Queue at most the last TWO completed weeks, oldest first: one
+  // missed week is caught up, older stale issues are noise and are
+  // dropped (the changes page keeps the full history).
   // UNIQUE(subscriber_id, issue_key) dedupes every re-run.
   const issues = [];
   let totalQueued = 0;
-  for (let back = 8; back >= 1; back--) {
+  for (let back = 2; back >= 1; back--) {
     const week = isoWeek(now - back * 7 * 86400e3);
     const all = weeklyChanges(changes, week);
     if (!all.length) { issues.push({ issue_key: week.key, changes: 0, queued: 0,

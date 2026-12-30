@@ -52,7 +52,7 @@ test("badge svg escapes and colors", () => {
 });
 
 test("sponsor guarantee states", () => {
-  const row = { starts_at: 0, ends_at: 30 * 86400e3, guarantee_target: 50 };
+  const row = { founding: 1, step: "founding", starts_at: 0, ends_at: 30 * 86400e3, guarantee_target: 50 };
   assert.equal(sponsorGuarantee(row, 10, 1000).status, "in_progress");
   assert.equal(sponsorGuarantee(row, 50, 1000).status, "met");
   assert.equal(sponsorGuarantee(row, 49, 31 * 86400e3).status, "extension_due");

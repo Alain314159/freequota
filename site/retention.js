@@ -58,12 +58,16 @@ export function isSustainableFree(s) {
   if (/\b\d[\d,]* (ai )?credits? total\b|\bone-time credits?\b/i.test(ft) &&
       !/per month|\/month|monthly|per day|\/day|daily|each month|reset/i.test(ft))
     return false;
-  // Listen-only (0 download/export) and development-only quotas are
-  // not a usable $0 stack pick (Kits/NewsAPI shape).
-  if (/\b0 (download|export)/i.test(ft) ||
-      /\bno downloads?\b|downloads? (not included|unavailable|disabled)|listen[- ]only|previews? only \(no downloads?\)/i.test(ft + " " + (s.notes || "")) ||
-      /amount unpublished|unpublished (daily )?(amount|quota|limit)|quota unpublished/i.test(ft) ||
-      /development\/?testing only|development-environment only|not for (staging or )?production/i.test(ft + " " + (s.notes || "")))
+  // Development-only quotas are not a usable $0 stack pick. But a
+  // no-downloads tier is still usable in-app (labelled in quiz), an
+  // unpublished SECONDARY limit beside a published main quota
+  // (ChatGPT unlimited text, Photoroom 100 exports) does not kill
+  // the tier, and a notes-only "not for production" preview caveat
+  // (SambaNova) is not the quota's own restriction.
+  if (/development\/?testing only|development-environment only/i.test(ft))
+    return false;
+  if (/amount unpublished|unpublished (daily )?(amount|quota|limit)|quota unpublished/i.test(ft) &&
+      !/unlimited|\d[\d,]*\s*(exports?|messages?|requests?|credits?|images?|prompts?)\s*(\/|per\s+)(day|month|week)/i.test(ft))
     return false;
   if (/free trial|one-time (credits?|grant)|no card for trial/i.test(ft) &&
       !recurring &&
@@ -167,7 +171,7 @@ export const useCaseLabel = (u, lang) =>
 // free tier flagged so callers can show them disabled instead of hiding
 // them (hiding would imply the category does not exist).
 export function allCategories(services) {
-  const free = new Set(services.filter(s => s.has_free_tier).map(s => s.category));
+  const free = new Set(services.filter(s => isSustainableFree(s)).map(s => s.category));
   return [...new Set(services.map(s => s.category))].sort()
     .map(category => ({ category, hasFree: free.has(category) }));
 }
@@ -182,7 +186,9 @@ export function stack0(services, categories, { noCardOnly = false } = {}) {
         (a.card_required === false ? 0 : a.card_required === null ? 1 : 2) -
         (b.card_required === false ? 0 : b.card_required === null ? 1 : 2) ||
         qualityRank(b) - qualityRank(a) ||
-        (b.generosity_score ?? -1) - (a.generosity_score ?? -1) ||
+        (b.generosity_score_min ?? b.generosity_score ?? -1) -
+          (a.generosity_score_min ?? a.generosity_score ?? -1) ||
+        (a.generosity_provisional ? 1 : 0) - (b.generosity_provisional ? 1 : 0) ||
         String(b.verified_at).localeCompare(String(a.verified_at)) ||
         a.name.localeCompare(b.name));
     if (pool.length) picks.push({ category: cat, service: pool[0], alternatives: pool.slice(1, 4) });
@@ -251,12 +257,29 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
           : (es ? "sostenibilidad no confirmada" : "sustainability not confirmed"),
     ].filter(Boolean) }))
     // Order criterion (stated in the UI): sustainable recurring first,
-    // then verified no-card, then most recently verified; name ties.
-    .sort((a, b) =>
-      (isSustainableFree(b.service) ? 1 : 0) - (isSustainableFree(a.service) ? 1 : 0) ||
-      (a.service.card_required === false ? 0 : 1) - (b.service.card_required === false ? 0 : 1) ||
-      String(b.service.verified_at).localeCompare(String(a.service.verified_at)) ||
-      a.service.name.localeCompare(b.service.name));
+    // then relevance to the use case (primary category for the use,
+    // a free API where one exists -- an app-only 10-prompts/day tier
+    // never tops chat/code), quality, terms floor, verified no-card,
+    // most recently verified; name ties.
+    .sort((a, b) => {
+      const rel = (x) => {
+        const c = x.service.category;
+        const primary = { chat: ["ai-app", "llm-api"], code: ["ai-coding", "llm-api"],
+          images: ["image", "ai-image-editing"], voice: ["speech", "ai-audio"],
+          write: ["ai-writing", "ai-app"], music: ["music-audio", "ai-audio"],
+          database: ["database"], hosting: ["hosting"] }[useCase] || [];
+        return (primary.includes(c) ? 2 : 0) +
+          (x.service.api_free_tier === false ? 0 : 1);
+      };
+      return (isSustainableFree(b.service) ? 1 : 0) - (isSustainableFree(a.service) ? 1 : 0) ||
+        rel(b) - rel(a) ||
+        qualityRank(b.service) - qualityRank(a.service) ||
+        (b.service.generosity_score_min ?? b.service.generosity_score ?? -1) -
+          (a.service.generosity_score_min ?? a.service.generosity_score ?? -1) ||
+        (a.service.card_required === false ? 0 : 1) - (b.service.card_required === false ? 0 : 1) ||
+        String(b.service.verified_at).localeCompare(String(a.service.verified_at)) ||
+        a.service.name.localeCompare(b.service.name);
+    });
   const shown = all.slice(0, limit);
   shown.total = all.length;   // "N match, showing 8" without a second call
   shown.limit = limit;
@@ -281,7 +304,7 @@ const numVal = (n, suf) => parseFloat(
     : String(n).replace(/,/g, "")) *
   ({ k: 1e3, m: 1e6, million: 1e6, billion: 1e9 }[String(suf || "").toLowerCase()] || 1);
 
-export function parseCeilings(text) {
+export function parseCeilings(text, category = "") {
   const t = String(text || ""), out = [];
   const add = (unit, amount, raw, idx = null, len = 0) => {
     if (idx != null && disqualified(idx, len, unit)) return;
@@ -349,6 +372,13 @@ export function parseCeilings(text) {
     const b = [...before.matchAll(new RegExp(kw, "gi"))].pop();
     const bOk = b && !/[;,\d]/.test(before.slice(b.index + b[0].length));
     const word = (a ? a[0] : bOk ? b[0] : "").toLowerCase();
+    // Product-area figures stay in their area: Firebase Hosting
+    // storage is not a database ceiling and Firestore storage is
+    // not a hosting ceiling.
+    const segment = t.slice(Math.max(t.lastIndexOf(";", m.index), 0), m.index).toLowerCase();
+    if (category && category !== "hosting" && /\bhosting\b/.test(segment) &&
+        !/firestore|realtime database|database/.test(segment)) continue;
+    if (category === "hosting" && /firestore|realtime database/.test(segment)) continue;
     if (/egress|bandwidth|transfer|traffic/.test(word)) {
       if (/month|\/mo\b/i.test(after + before)) add("bandwidth-gb-month", gb, m[0] + after.split(/[;,]/)[0], m.index, m[0].length);
     } else if (word && !/ram|memory|sync/.test(word)) {
@@ -422,7 +452,8 @@ export function ceiling(services, needs, { noCardOnly = false } = {}) {
       return { need, status: "invalid" };
     // Sustainability: only recurring free tiers can cover a standing
     // need; trials/one-time credits are excluded, never a $0 ceiling.
-    const inCategory = services.filter(s => s.category === need.category &&
+    const inCategory = services.filter(s =>
+      (s.category === need.category || (s.use_cases || []).includes(need.category)) &&
       isSustainableFree(s));
     // With noCardOnly, card-unknown services are excluded (unknown is not
     // "no card"); count them so the UI can say how many were left out.
@@ -433,7 +464,7 @@ export function ceiling(services, needs, { noCardOnly = false } = {}) {
     const pool = inCategory.filter(s =>
       !noCardOnly || s.card_required === false);
     const entries = pool.map(service => {
-      const hits = parseCeilings(service.free_tier)
+      const hits = parseCeilings(service.free_tier, need.category)
         .filter(c => c.unit === need.unit)
         .sort((a, b) => b.amount - a.amount);
       return hits.length ? { service, ceiling: hits[0] } : null;
@@ -665,7 +696,7 @@ async function init(root) {
           accessType: fd.get("access") || "", noTrain: fd.get("notrain") === "on",
           lang });
         const orderNote = t(
-          "Order: sustainable recurring first, then verified no-card, then most recently verified (name breaks ties). Only verified fields are used; card-unknown is never treated as no-card.",
+          "Order: sustainable recurring first, then relevance to the use case, recorded quality and terms score, verified no-card, then most recently verified (name breaks ties). Only verified fields are used; card-unknown is never treated as no-card.",
           "Orden: primero recurrente sostenible, luego sin tarjeta verificada, luego verificación más reciente (el nombre desempata). Solo se usan campos verificados; tarjeta desconocida nunca cuenta como sin tarjeta.");
         out.innerHTML = r.length
           ? `<h2>${t("Matches (verified fields only)", "Coincidencias (solo campos verificados)")}</h2>` +
@@ -780,7 +811,10 @@ async function init(root) {
       history.replaceState(null, "", location.pathname);
       const mergeReport = mergeFavoritesReport(localFavs(), d.favorites);
       const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: mergeReport.favorites }) });
-      localStorage.setItem(LS_STACK, JSON.stringify(synced.favorites));
+      // Account cap is 200: extras beyond it stay local, never deleted
+      // by the sync overwrite.
+      const localExtras = localFavs().filter(id => !synced.favorites.includes(id));
+      localStorage.setItem(LS_STACK, JSON.stringify([...synced.favorites, ...localExtras].slice(0, 1000)));
       const trunc = (d.favorites_truncated || 0) + (synced.favorites_truncated || 0) + mergeReport.truncated;
       showSignedIn(d.email, t(
         `Signed in as ${d.email}. ${synced.favorites.length} favorites synced.${trunc ? ` ${trunc} over the 200 cap were not kept.` : ""}`,

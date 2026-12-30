@@ -1,8 +1,8 @@
-# 431 of 628 developer services really have a free tier
+# 417 of 628 developer services really have a free tier
 
 AI disclosure: drafted with AI assistance from the FreeQuota dataset, verified through 2026-12-30. Not published automatically.
 
-Of 628 services checked against official pages, 431 have a recurring free tier and 197 do not. 374 confirm no card is required; for 208 the official page is silent, and we say unknown instead of guessing.
+Of 628 services checked against official pages, 417 have a recurring free tier and 211 do not. 374 confirm no card is required; for 208 the official page is silent, and we say unknown instead of guessing.
 
 Largest categories: llm-api (50), ai-coding (37), ai-productivity (30), ai-education (29), ai-app (26).
 

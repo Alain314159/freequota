@@ -5,6 +5,7 @@ from data/services.json + data/changes.json; unknown stays unknown."""
 import datetime, hashlib, html, json, re, sys, urllib.request
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from seo_head import seo_head
+from export_dataset import offer_type as _offer, service_status as _status
 from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +23,7 @@ def expired(s):
 def load():
     return json.loads((ROOT/"data/services.json").read_text())
 def stats(sv):
-    return {"services":len(sv),"free":sum(s["has_free_tier"] for s in sv),
+    return {"services":len(sv),"free":sum(_offer(s)=="recurring_free" and _status(s)=="open" for s in sv),
       "no_card":sum(s["card_required"] is False for s in sv),
       "card_unknown":sum(s["card_required"] is None for s in sv),
       "verified_through":max(s["verified_at"] for s in sv)}
@@ -51,7 +52,7 @@ def build(root=ROOT):
           description=f"{len(rows)} verified matches of {st['services']} tracked services, verified through {st['verified_through']}. Card unknown is never counted as no-card."))
         out.append(str(p.relative_to(root)))
     goal=100; raised=0
-    body=(f'<p>Dataset: {st["services"]} services, {st["free"]} with a free tier, '
+    body=(f'<p>Dataset: {st["services"]} services, {st["free"]} with a real free tier, '
       f'{st["no_card"]} confirmed no-card, {st["card_unknown"]} card unknown, '
       f'verified through {st["verified_through"]}.</p>'
       f'<h2>Donation goal</h2><p>{raised} of {goal} USDT confirmed toward keeping '
@@ -77,7 +78,7 @@ def build(root=ROOT):
     for rel,lang,title,bd,path,desc in [
             ("site/transparency/index.html","en","Transparency",body,
              "/transparency/",
-             f"Dataset: {st['services']} services, {st['free']} with a free tier, {st['no_card']} confirmed no-card, {st['card_unknown']} card unknown. Donation goal and dataset mirrors."),
+             f"Dataset: {st['services']} services, {st['free']} with a real free tier, {st['no_card']} confirmed no-card, {st['card_unknown']} card unknown. Donation goal and dataset mirrors."),
             ("site/es/transparency/index.html","es","Transparencia",body_es,
              "/es/transparency/",
              f"Datos: {st['services']} servicios, {st['free']} con nivel gratuito, {st['no_card']} confirmados sin tarjeta, {st['card_unknown']} con tarjeta desconocida. Meta de donaciones y espejos.")]:

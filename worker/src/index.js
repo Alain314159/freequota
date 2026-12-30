@@ -145,6 +145,7 @@ async function evaluateSponsorExtensions(env, now = Date.now()) {
   const rows = (await env.DB.prepare("SELECT * FROM sponsors WHERE status='live'").all()).results;
   let granted = 0;
   for (const row of rows) {
+    if (!row.founding || !row.guarantee_target) continue; // guarantee is founding-only
     if (!row.ends_at || now <= row.ends_at || row.extension_granted_at) continue;
     if (await firstPeriodClicks(env, row) >= (row.guarantee_target || SPONSOR_CLICK_GUARANTEE)) continue;
     const extStarts = Math.max(row.ends_at, row.bonus_ends_at || 0);
@@ -407,14 +408,14 @@ async function sponsorRegister(req, env) {
     VALUES(?,?,?,?,?,'accepted',?,?,?,?,?,?,?,?,?,?,?)`)
     .bind(copy.name, copy.tagline, copy.link, amountMicro, spec.period_days,
       now, now, now + SPONSOR_RESERVE_MS, txHash, await sha(token), copy.logo_url,
-      founding, SPONSOR_CLICK_GUARANTEE, priceLockedUntil, step, category).run();
+      founding, founding ? SPONSOR_CLICK_GUARANTEE : 0, priceLockedUntil, step, category).run();
   return json({ ok: true, sponsor_id: ins.meta.last_row_id, status: "accepted",
     step, category, amount_usdt: spec.price_usdt.toFixed(6),
     period_days: spec.period_days, bonus_days: spec.bonus_days || 0,
     address: ADDR, network: "BNB Smart Chain (BEP-20)", token: "USDT",
     reserved_until: new Date(now + SPONSOR_RESERVE_MS).toISOString(),
     confirm_token: token, founding: !!founding,
-    click_guarantee: SPONSOR_CLICK_GUARANTEE,
+    click_guarantee: founding ? SPONSOR_CLICK_GUARANTEE : null,
     price_locked_until: priceLockedUntil ? new Date(priceLockedUntil).toISOString() : null,
     note: "Give confirm_token to the sponsor to submit the payment hash; payment is then verified automatically. Copy stays unpublished until /api/sponsor/live." });
 }
@@ -500,9 +501,11 @@ async function sponsorLive(req, env) {
         sponsorEffectiveStatus(r, Math.max(Date.now(), starts)) === "live"))
       return json({ error: "category slot already live" }, 409);
   }
+  const priceLockedUntil = sponsor.founding
+    ? addMonthsMs(starts, SPONSOR_PRICE_LOCK_MONTHS) : null;
   const upd = await env.DB.prepare(`UPDATE sponsors SET status='live', starts_at=?, ends_at=?,
-    bonus_ends_at=?, guarantee_target=COALESCE(guarantee_target,?) WHERE id=? AND status='paid'`)
-    .bind(starts, ends, bonusEnds, SPONSOR_CLICK_GUARANTEE, sponsor.id).run();
+    bonus_ends_at=?, price_locked_until=? WHERE id=? AND status='paid'`)
+    .bind(starts, ends, bonusEnds, priceLockedUntil, sponsor.id).run();
   if (!upd.meta.changes) return json({ error: "sponsor is no longer paid" }, 409);
   return json({ ok: true, sponsor_id: sponsor.id, status: "live",
     starts_at: new Date(starts).toISOString(), ends_at: new Date(ends).toISOString(),
@@ -1074,7 +1077,8 @@ const ROUTES = [
   [/^\/api\/notify\/queue-alerts$/, ["POST"]],
   [/^\/api\/(newsletter|notify)\/stats$/, ["GET"]],
   [/^\/api\/service-claim\/(start|verify|suggest|revoke)$/, ["POST"]],
-  [/^\/api\/service-claim\/(email-confirm|report|panel|status)$/, ["GET"]],
+  [/^\/api\/service-claim\/email-confirm$/, ["GET", "POST"]],
+  [/^\/api\/service-claim\/(report|panel|status)$/, ["GET"]],
   [/^\/api\/service-claim\/(reconfirm|outbox)$/, ["GET", "POST"]],
   [/^\/api\/service-claim\/badge\/[a-z0-9][a-z0-9-]*\.svg$/, ["GET", "HEAD"]],
   [/^\/api\/account$/, ["DELETE"]],

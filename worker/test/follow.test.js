@@ -58,7 +58,7 @@ test("only verified published changes alert; payload honest before/after", () =>
   assert.equal(p.before, null); // not stated -> null, never invented
   assert.equal(p.current_verified.card_required, SVC.card_required);
   const mail = alertEmail(p);
-  assert.match(mail.body, /Unsubscribe \(one click/);
+  assert.match(mail.body, /Unsubscribe \(immediate/);
   assert.match(mail.body, new RegExp(CHANGE.date));
 });
 
