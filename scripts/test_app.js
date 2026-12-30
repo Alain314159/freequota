@@ -299,3 +299,18 @@ check("cycle9 tencent trial label, short pills, disabled css, stack0/compare sta
   assert.ok(/Category in the link ignored \(unknown, or no verified free tier there\)/.test(ret) && /rejected/.test(ret));
 });
 console.log("cycle9 checks passed");
+check("cycle12: card unknown searchable ES/EN, only unknown-card", () => {
+  for (const q of ["card unknown", "tarjeta desconocida"]) {
+    const r = search(q);
+    assert.ok(r.list.length > 0, q);
+    assert.ok(r.list.every(s => s.card_required === null), q);
+  }
+  assert.ok(app.decisionKeywords({card_required:null}).includes("tarjeta desconocida"));
+});
+check("cycle12: category parent groups cover every slug exactly once", () => {
+  const cats = [...new Set(data.map(s => s.category))];
+  const grouped = app.CATEGORY_GROUPS.flatMap(g => g[2]);
+  assert.strictEqual(new Set(grouped).size, grouped.length);
+  for (const c of cats) assert.ok(app.CATEGORY_PARENT[c], c);
+});
+console.log("cycle12 checks passed");

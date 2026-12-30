@@ -238,6 +238,42 @@ class SeoPagesTest(unittest.TestCase):
         self.assertIn("data/hf-kaggle/services.csv", manifest["files"])
 
 
+class Cycle12Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        subprocess.run([sys.executable, "scripts/gen_pages.py"], cwd=ROOT,
+                       check=True, capture_output=True, text=True)
+    def test_developers_lists_every_mcp_tool_en_es(self):
+        import re
+        api = (ROOT / "worker/src/agent-api.js").read_text()
+        tools = re.findall(r'\{ name: "([a-z_]+)"', api)
+        self.assertIn("historial_servicio", tools)
+        for path in ("developers/index.html", "es/developers/index.html"):
+            html = (SITE / path).read_text()
+            for tool in tools:
+                self.assertIn(tool, html, f"{tool} missing from {path}")
+    def test_feed_json_mirrors_rss_same_ids(self):
+        import re
+        rss = (SITE / "feed.xml").read_text()
+        guids = re.findall(r"<guid[^>]*>([^<]+)</guid>", rss)
+        feed = json.loads((SITE / "feed.json").read_text())
+        self.assertEqual([i["id"] for i in feed["items"]], guids)
+        self.assertEqual(len(feed["items"]), rss.count("<item>"))
+    def test_badge_static_and_redirect_order(self):
+        self.assertTrue((SITE / "badge-static/free-tier-verified.svg").exists())
+        redir = (SITE / "_redirects").read_text()
+        self.assertLess(redir.index("/badge/free-tier-verified.svg"),
+                        redir.index("/badge/*.svg"))
+        self.assertIn("/badge-static/free-tier-verified.svg 200", redir)
+        self.assertIn("/badge-static/*.svg", (SITE / "_headers").read_text())
+    def test_account_signed_in_controls_hidden_html(self):
+        for path in ("account/index.html", "es/account/index.html"):
+            html = (SITE / path).read_text()
+            self.assertIn("<p hidden><button type=\"button\" data-sync>", html)
+            self.assertIn("<form data-public hidden>", html)
+            self.assertIn("<p hidden><button type=\"button\" data-delete>", html)
+
+
 if __name__ == "__main__":
     unittest.main()
 

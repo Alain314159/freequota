@@ -268,6 +268,7 @@ def validate(services: object, changes: object = None) -> tuple[list[str], list[
     dead_risk: list[str] = []
     trial_one_time_mentions: list[str] = []
     verified_by_id: dict[str, str] = {}
+    name_to_id: dict[str, str] = {}
     free_models_without_free_tier: list[str] = []
     noncanonical_expires = 0
     host_mismatch = 0
@@ -307,6 +308,8 @@ def validate(services: object, changes: object = None) -> tuple[list[str], list[
                 verified_by_id[sid] = s["verified_at"]
         if isinstance(s.get("name"), str) and s["name"].strip():
             seen_names[normalised_name(s["name"])].append(str(label))
+            if isinstance(sid, str):
+                name_to_id[s["name"].strip().lower()] = sid
         if isinstance(s.get("category"), str):
             category_counts[s["category"]] += 1
 
@@ -584,7 +587,7 @@ def validate(services: object, changes: object = None) -> tuple[list[str], list[
         )
     if changes is not None:
         change_errors, change_warnings = validate_changes(
-            changes, verified_by_id)
+            changes, verified_by_id, name_to_id)
         errors.extend(change_errors)
         warnings.extend(change_warnings)
     if oldest_verified is not None:
@@ -596,8 +599,17 @@ def validate(services: object, changes: object = None) -> tuple[list[str], list[
     return errors, warnings
 
 
+CHANGE_NAME_ALIASES = {
+    "inception mercury api": "inception-labs-mercury",
+    "mistral": "mistral-la-plateforme",
+    "cockroachdb": "cockroachdb-cloud",
+}
+
+
 def validate_changes(changes: object,
-                     verified_by_id: dict[str, str]) -> tuple[list[str], list[str]]:
+                     verified_by_id: dict[str, str],
+                     name_to_id: dict[str, str] | None = None
+                     ) -> tuple[list[str], list[str]]:
     """Schema for data/changes.json (the public changes feed).
 
     Errors: not a list of objects, missing/non-string date/service/
@@ -629,6 +641,35 @@ def validate_changes(changes: object,
             label = f"changes[{index}] {c['service_id']}"
         else:
             without_service_id += 1
+        # service_id discipline: a change whose service name resolves to
+        # a dataset entry MUST carry that id; only genuinely historical
+        # entries (service no longer / never in the dataset) may carry
+        # service_id: null, and then only with historical: true.
+        sid_value = c.get("service_id")
+        resolvable = None
+        if isinstance(c.get("service"), str):
+            key = c["service"].strip().lower()
+            resolvable = (name_to_id or {}).get(key) or CHANGE_NAME_ALIASES.get(key)
+            if resolvable and resolvable not in verified_by_id and name_to_id:
+                resolvable = None
+        if resolvable and not sid_value:
+            errors.append(
+                f"{label}: service_id: {c.get('service')!r} resolves to "
+                f"{resolvable!r} in the dataset; fill service_id "
+                "(null is only for historical entries)")
+        if sid_value is not None and not isinstance(sid_value, str):
+            errors.append(f"{label}: service_id: must be a string or null")
+        elif isinstance(sid_value, str) and name_to_id is not None \
+                and sid_value not in verified_by_id:
+            errors.append(
+                f"{label}: service_id: {sid_value!r} is not in the dataset")
+        if c.get("historical") is True and sid_value:
+            errors.append(
+                f"{label}: historical entries must have service_id: null")
+        if not sid_value and c.get("historical") is not True and not resolvable:
+            errors.append(
+                f"{label}: service_id: null without historical: true; "
+                "fill the id or mark the entry historical")
         seen_exact[json.dumps(c, sort_keys=True, ensure_ascii=False)] += 1
         for field in ("date", "service", "summary", "source_url"):
             if not isinstance(c.get(field), str) or not c[field].strip():

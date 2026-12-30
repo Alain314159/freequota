@@ -2,10 +2,10 @@
  "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
  "metrics": {
   "services": 628,
-  "free": 453,
+  "free": 443,
   "card_unknown": 194,
   "categories": 59,
-  "accepted_changes": 121,
+  "accepted_changes": 136,
   "corrections": 12
  },
  "access_modes": {
@@ -16,9 +16,9 @@
  "expirations_separate": {
   "never-expires": 289,
   "not-stated": 73,
-  "no-free-tier": 175,
-  "recurring-reset": 47,
-  "other-stated": 42,
+  "no-free-tier": 185,
+  "recurring-reset": 43,
+  "other-stated": 36,
   "trial": 2
  },
  "knowledge_state": {
@@ -32,19 +32,19 @@
  "dependencies_top": [
   [
    "llm-api -> chat",
-   51
+   50
   ],
   [
    "llm-api -> write",
-   51
+   50
   ],
   [
    "llm-api -> code",
-   51
+   50
   ],
   [
    "llm-api -> research",
-   51
+   50
   ],
   [
    "ai-coding -> code",
@@ -71,12 +71,12 @@
    25
   ],
   [
-   "ai-marketing -> marketing",
+   "ai-video -> video",
    24
   ],
   [
-   "ai-video -> video",
-   23
+   "ai-marketing -> marketing",
+   24
   ],
   [
    "image -> images",
@@ -119,11 +119,11 @@
    15
   ],
   [
-   "video -> video",
-   15
+   "database -> database",
+   14
   ],
   [
-   "database -> database",
+   "video -> video",
    14
   ],
   [
@@ -143,19 +143,19 @@
    12
   ],
   [
-   "ai-audio -> music",
+   "ai-presentations -> presentations",
    12
   ],
   [
-   "ai-presentations -> presentations",
-   11
+   "ai-presentations -> design",
+   12
   ]
  ],
  "impact_of_changes": {
-  "other": 47,
-  "price": 42,
+  "other": 59,
+  "price": 44,
+  "card": 12,
   "quota": 10,
-  "card": 11,
   "closure": 11
  },
  "complexity": {
@@ -166,13 +166,13 @@
  "category_gate": {
   "ai-agents": {
    "services": 21,
-   "free": 14,
+   "free": 13,
    "indexable": true,
    "reason": ">=5 services"
   },
   "ai-app": {
-   "services": 27,
-   "free": 23,
+   "services": 26,
+   "free": 22,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -184,7 +184,7 @@
   },
   "ai-coding": {
    "services": 37,
-   "free": 29,
+   "free": 28,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -249,7 +249,7 @@
    "reason": ">=5 services"
   },
   "ai-presentations": {
-   "services": 11,
+   "services": 12,
    "free": 7,
    "indexable": true,
    "reason": ">=5 services"
@@ -274,7 +274,7 @@
   },
   "ai-support": {
    "services": 11,
-   "free": 4,
+   "free": 3,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -285,14 +285,14 @@
    "reason": ">=5 services"
   },
   "ai-video": {
-   "services": 23,
-   "free": 17,
+   "services": 25,
+   "free": 16,
    "indexable": true,
    "reason": ">=5 services"
   },
   "ai-writing": {
    "services": 18,
-   "free": 10,
+   "free": 8,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -352,7 +352,7 @@
   },
   "embeddings": {
    "services": 7,
-   "free": 6,
+   "free": 5,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -387,8 +387,8 @@
    "reason": ">=5 services"
   },
   "llm-api": {
-   "services": 51,
-   "free": 21,
+   "services": 50,
+   "free": 20,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -507,8 +507,8 @@
    "reason": "thin category: noindex until 5 verified services"
   },
   "video": {
-   "services": 15,
-   "free": 10,
+   "services": 14,
+   "free": 9,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -530,7 +530,7 @@
   {
    "slug": "ai-coding-free",
    "intent": "Free AI coding tools",
-   "verified_matches": 29,
+   "verified_matches": 28,
    "url": "/search/ai-coding-free/",
    "unknown_never_counted_as_match": true
   },
@@ -567,7 +567,7 @@
    "entity_id": "groq",
    "offer_hash": "fb8ce6ba039c54fc",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "cerebras",
@@ -585,7 +585,7 @@
    "entity_id": "mistral-la-plateforme",
    "offer_hash": "d2c5751bdc382d82",
    "verified_at": "2026-12-23",
-   "accepted_changes": 2
+   "accepted_changes": 3
   },
   {
    "entity_id": "cohere",
@@ -627,13 +627,13 @@
    "entity_id": "github-models",
    "offer_hash": "a992ce74589f5050",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "voyage-ai",
-   "offer_hash": "0313440ad4f009f3",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "6ae912f655585e90",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "jina-ai",
@@ -651,7 +651,7 @@
    "entity_id": "brave-search-api",
    "offer_hash": "8131076baa45e57e",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "elevenlabs",
@@ -711,7 +711,7 @@
    "entity_id": "algolia",
    "offer_hash": "9ecad30399219297",
    "verified_at": "2026-12-18",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "typesense-cloud",
@@ -753,7 +753,7 @@
    "entity_id": "netlify",
    "offer_hash": "3227bf0e44243460",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "render",
@@ -831,7 +831,7 @@
    "entity_id": "firebase",
    "offer_hash": "39e0442a289f8e8d",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "resend",
@@ -873,7 +873,7 @@
    "entity_id": "clerk",
    "offer_hash": "676041fc1da4a28b",
    "verified_at": "2026-12-29",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "auth0",
@@ -1233,7 +1233,7 @@
    "entity_id": "livekit",
    "offer_hash": "3ff59bcf4088fa0e",
    "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "make",
@@ -1305,7 +1305,7 @@
    "entity_id": "stepfun",
    "offer_hash": "d1afc5f21e15be2c",
    "verified_at": "2026-12-24",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "siliconflow",
@@ -1357,15 +1357,15 @@
   },
   {
    "entity_id": "reka",
-   "offer_hash": "a83c2c53193ad839",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "1c6106a58a7e047d",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "inception-labs-mercury",
    "offer_hash": "0a6e58ca8260f6ef",
    "verified_at": "2026-12-30",
-   "accepted_changes": 2
+   "accepted_changes": 3
   },
   {
    "entity_id": "fal-ai",
@@ -1375,9 +1375,9 @@
   },
   {
    "entity_id": "runway",
-   "offer_hash": "96cf3148c85d5c7f",
-   "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "offer_hash": "9dea93060d08f2b6",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "luma-dream-machine",
@@ -1419,7 +1419,7 @@
    "entity_id": "ideogram",
    "offer_hash": "917bffefa7681531",
    "verified_at": "2026-12-23",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "midjourney",
@@ -1567,9 +1567,9 @@
   },
   {
    "entity_id": "trae",
-   "offer_hash": "2e142fdc7a1b8992",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "11b6130c439803af",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "kiro",
@@ -1593,7 +1593,7 @@
    "entity_id": "runpod",
    "offer_hash": "3cdb017ee0dd898e",
    "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "lambda",
@@ -1653,7 +1653,7 @@
    "entity_id": "chroma-cloud",
    "offer_hash": "760a3e81496c5d74",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "exa",
@@ -1795,9 +1795,9 @@
   },
   {
    "entity_id": "gamma-app",
-   "offer_hash": "0c158c95e7c62464",
-   "verified_at": "2026-12-18",
-   "accepted_changes": 0
+   "offer_hash": "0364827b98bd5e48",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "canva-ai-app",
@@ -1857,7 +1857,7 @@
    "entity_id": "you-com-app",
    "offer_hash": "ea8c12bd5948dec2",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "huggingchat-app",
@@ -1881,7 +1881,7 @@
    "entity_id": "writesonic",
    "offer_hash": "a9cb1a06fffebbe4",
    "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "rytr",
@@ -1999,9 +1999,9 @@
   },
   {
    "entity_id": "submagic",
-   "offer_hash": "d670a1215d0ac647",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "30832ba9925a2294",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "captions",
@@ -2157,7 +2157,7 @@
    "entity_id": "visily",
    "offer_hash": "b6da40458a064f0d",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "relume",
@@ -2193,7 +2193,7 @@
    "entity_id": "hostinger-ai-builder",
    "offer_hash": "6f11e1d191bf16c1",
    "verified_at": "2026-12-19",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "photoroom",
@@ -2385,7 +2385,7 @@
    "entity_id": "mem",
    "offer_hash": "60e4976f089b3b4a",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "motion",
@@ -2451,7 +2451,7 @@
    "entity_id": "lindy",
    "offer_hash": "a89194383158a7fc",
    "verified_at": "2026-12-23",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "relevance-ai",
@@ -2467,9 +2467,9 @@
   },
   {
    "entity_id": "genspark",
-   "offer_hash": "3b206b20a092a2f3",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "6e2e0b305a689646",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "crewai",
@@ -2505,13 +2505,13 @@
    "entity_id": "gumloop",
    "offer_hash": "542a1ac45bc2c172",
    "verified_at": "2026-12-23",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "relay-app",
    "offer_hash": "4637086c7cc68db9",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "n8n-ai",
@@ -2527,9 +2527,9 @@
   },
   {
    "entity_id": "intercom-fin",
-   "offer_hash": "155a6f33082f089b",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "d429f2772df0bee3",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "zendesk-ai",
@@ -2575,9 +2575,9 @@
   },
   {
    "entity_id": "voiceflow",
-   "offer_hash": "07f770c48e1aaffc",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "47a46e68c50ef23d",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "botpress",
@@ -2709,7 +2709,7 @@
    "entity_id": "brilliant",
    "offer_hash": "d608031a78d3806e",
    "verified_at": "2026-12-27",
-   "accepted_changes": 2
+   "accepted_changes": 3
   },
   {
    "entity_id": "google-translate",
@@ -2774,7 +2774,7 @@
   {
    "entity_id": "enhancv",
    "offer_hash": "da15cbf2926a9f54",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "accepted_changes": 0
   },
   {
@@ -3141,7 +3141,7 @@
    "entity_id": "inworld-ai",
    "offer_hash": "48c4fbac9de10f0d",
    "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "soniox",
@@ -3391,9 +3391,9 @@
   },
   {
    "entity_id": "greptile",
-   "offer_hash": "af0449141b577b69",
-   "verified_at": "2026-12-29",
-   "accepted_changes": 1
+   "offer_hash": "e4898813cfa4ba3a",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 2
   },
   {
    "entity_id": "qodo",
@@ -3475,15 +3475,15 @@
   },
   {
    "entity_id": "byword",
-   "offer_hash": "871879a183d6a7b7",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "0cd363c2682430e3",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "koala-ai",
-   "offer_hash": "698be43560d24ea4",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "4dd3e02ff7764e25",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "junia-ai",
@@ -3643,9 +3643,9 @@
   },
   {
    "entity_id": "tana",
-   "offer_hash": "d0ce710b7aedcd41",
-   "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "offer_hash": "8d6e854a5290ab12",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "akiflow",
@@ -3951,7 +3951,7 @@
    "entity_id": "koyeb",
    "offer_hash": "ae20040371fd110a",
    "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "tidb-cloud",
@@ -3963,7 +3963,7 @@
    "entity_id": "cockroachdb-cloud",
    "offer_hash": "b620fafeee1941a0",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "redis-cloud",
@@ -4143,7 +4143,7 @@
    "entity_id": "twelve-data",
    "offer_hash": "4ba3345793d97a32",
    "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "finnhub",
@@ -4249,9 +4249,9 @@
   },
   {
    "entity_id": "aragon-ai",
-   "offer_hash": "865e9c5f809d2561",
-   "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "offer_hash": "970e162b8fde15e7",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "solvely",
@@ -4315,9 +4315,9 @@
   },
   {
    "entity_id": "kindroid",
-   "offer_hash": "b3ade4b427672060",
-   "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "offer_hash": "d3b16670b5fb0618",
+   "verified_at": "2026-12-30",
+   "accepted_changes": 1
   },
   {
    "entity_id": "nomi-ai",
@@ -4429,12 +4429,12 @@
  },
  "signed_manifest": {
   "files": {
-   "data/services.json": "2409ffcf9b0b019a0744e4f4b22d7c18bdfbda2dfa3587a980f4e9a78e18e57a",
-   "data/changes.json": "0e9e95e71984297f6181f0a19c43b4562c5777ef1df4b305b21a6ff1485d23e4"
+   "data/services.json": "448b954147fe3dfe60e5832ea06e34bb668f9b9883a25ad1815a4be7c4c625b5",
+   "data/changes.json": "656344d9de4cbffedc397998d874b8a2984196357076ca812a5617e84b048cf9"
   },
   "algorithm": "sha256",
   "signer": "zorvanx",
-  "manifest_hash": "b2a43439617dcbd520fcbb053b129904fb390dc4b3a10f9950f766da6fb884a1"
+  "manifest_hash": "52bbfa4fb766cd53c2d9c9a8b6660012bb7dee6d7af40981fa1b12912c5a93d6"
  },
  "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
 }

@@ -306,7 +306,13 @@ async function init(root) {
   const es = document.documentElement.lang === "es";
   const t = (en, esText) => es ? esText : en;
   const status = root.querySelector("[data-status]");
-  const services = await (await fetch("/data/services.json")).json();
+  // Account page needs the dataset only for a public-stack view;
+  // signed-out / magic-link visits must not download services.json.
+  const _kind0 = root.dataset.retention;
+  const _needsServices = _kind0 !== "account" ||
+    new URLSearchParams(location.search).has("stack");
+  const services = _needsServices
+    ? await (await fetch("/data/services.json")).json() : [];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const card = s => s.card_required === false ? t("no card", "sin tarjeta") :
     s.card_required === null ? t("card unknown", "tarjeta desconocida") : t("card required", "tarjeta requerida");

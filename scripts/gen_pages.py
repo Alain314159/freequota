@@ -2136,6 +2136,11 @@ name_to_id.update({k: v for k, v in ALIASES.items() if v in by_id})
 
 
 def change_service_id(c):
+    sid = c.get("service_id")
+    if sid and sid in by_id:
+        return sid
+    if c.get("historical"):
+        return None
     return name_to_id.get((c.get("service") or "").strip().lower())
 
 
@@ -2819,6 +2824,7 @@ def rfc822(date_str):
 
 
 rss_items = []
+json_items = []  # JSON Feed mirrors RSS exactly: same list, same stable ids
 for _mon, _sun, _items in _weekly:
     _wid = week_id(_mon)
     rss_items.append(
@@ -2829,6 +2835,14 @@ for _mon, _sun, _items in _weekly:
         f"<pubDate>{rfc822(_sun.isoformat())}</pubDate>"
         f"<description>{len(_items)} verified published free-tier changes "
         f"{_mon} to {_sun}, each with its official source.</description></item>")
+    json_items.append({
+        "id": f"weekly-{_wid}",
+        "url": f"{BASE}/changes/weekly/{_wid}/",
+        "title": f"Weekly free tier changes {_wid}: {len(_items)} verified",
+        "content_text": (f"{len(_items)} verified published free-tier "
+                         f"changes {_mon} to {_sun}, each with its "
+                         "official source."),
+        "date_published": f"{_sun.isoformat()}T00:00:00Z"})
 for c in sorted_changes:
     sid = change_service_id(c)
     link = f"{BASE}/services/{sid}/" if sid else (safe_https_url(c.get("source_url")) or BASE + "/changes/")
@@ -2852,6 +2866,13 @@ for c in sorted_changes:
         f"<description>{xml_escape(description)}</description>"
         "</item>"
     )
+    json_items.append({
+        "id": guid, "url": link,
+        "title": f"{c.get('service') or ''}: {summary}",
+        "content_text": description,
+        "date_published": f"{c.get('date') or ''}T00:00:00Z",
+        **({"external_url": safe_https_url(c["source_url"])}
+           if safe_https_url(c.get("source_url")) else {})})
 last_build = rfc822(sorted_changes[0].get("date")) if sorted_changes else rfc822("")
 feed = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -2866,6 +2887,13 @@ feed = (
     + "</channel></rss>\n"
 )
 written += write_if_changed(SITE / "feed.xml", feed)
+assert len(json_items) == len(rss_items)
+written += write_if_changed(SITE / "feed.json", json.dumps({
+    "version": "https://jsonfeed.org/version/1.1",
+    "title": "FreeQuota — free tier changes",
+    "home_page_url": BASE + "/changes/",
+    "feed_url": BASE + "/feed.json",
+    "items": json_items}, indent=1, ensure_ascii=False) + "\n")
 
 # ---------------------------------------------------------------- static pages
 free_count = sum(1 for s in services if s.get("has_free_tier"))
@@ -3717,7 +3745,9 @@ please cache too. Example:</p>
 <p>Endpoint <code>{WORKER}/mcp</code> — stateless JSON-RPC, no auth.
 Tools: <code>buscar_servicios</code>, <code>obtener_servicio</code>,
 <code>listar_categorias</code>, <code>cambios_recientes</code>,
-<code>estadisticas</code> (all read-only).</p>
+<code>historial_servicio</code>, <code>estadisticas</code> (all read-only).
+<code>historial_servicio</code> takes a service <code>slug</code> and returns
+its verified change history with evidence, archive and conflicts.</p>
 <pre>{{"mcpServers": {{"freequota": {{"url": "{WORKER}/mcp"}}}}}}</pre>
 <pre>curl -X POST {WORKER}/mcp -H "Content-Type: application/json" -d @mcp.json</pre>
 <h2>For LLM crawlers</h2>
@@ -3749,7 +3779,10 @@ cachean 1 hora, cachea tú también. Ejemplo:</p>
 <p>Endpoint <code>{WORKER}/mcp</code> — JSON-RPC sin estado, sin auth.
 Herramientas de solo lectura: <code>buscar_servicios</code>,
 <code>obtener_servicio</code>, <code>listar_categorias</code>,
-<code>cambios_recientes</code>, <code>estadisticas</code>.</p>
+<code>cambios_recientes</code>, <code>historial_servicio</code>,
+<code>estadisticas</code>. <code>historial_servicio</code> recibe el
+<code>slug</code> de un servicio y devuelve su historial de cambios
+verificados con evidencia, archivo y conflictos.</p>
 <pre>{{"mcpServers": {{"freequota": {{"url": "{WORKER}/mcp"}}}}}}</pre>
 <h2>Para rastreadores LLM</h2>
 <ul><li><a href="/llms.txt">/llms.txt</a> — índice curado</li>
@@ -4152,6 +4185,8 @@ headers = """/*
   Cache-Control: public, max-age=3600
 /feed.xml
   Cache-Control: public, max-age=3600
+/feed.json
+  Cache-Control: public, max-age=3600
 /llms.txt
   Cache-Control: public, max-age=3600
 /llms-full.txt
@@ -4160,12 +4195,23 @@ headers = """/*
   Cache-Control: public, max-age=3600
 /badge/*.svg
   Cache-Control: public, max-age=604800
+/badge-static/*.svg
+  Cache-Control: public, max-age=604800
 /og.png
   Cache-Control: public, max-age=604800
 /favicon.svg
   Cache-Control: public, max-age=604800
 """
 written += write_if_changed(SITE / "_headers", headers)
+
+# Static badge lives outside /badge/ so the Pages _redirects rewrite
+# (/badge/free-tier-verified.svg -> /badge-static/... 200, before the
+# /badge/*.svg Worker splat) serves it same-origin with no Location.
+_static_badge = SITE / "badge" / "free-tier-verified.svg"
+if _static_badge.exists():
+    written += write_if_changed(
+        SITE / "badge-static" / "free-tier-verified.svg",
+        _static_badge.read_text())
 
 # ---------------------------------------------------------------- assets
 written += write_if_changed(

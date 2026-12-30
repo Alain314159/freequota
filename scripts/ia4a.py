@@ -13,25 +13,47 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-TODAY = date(2026, 12, 29)
+TODAY = date.today()  # real run date; never hardcoded
 WATCH_DAYS = 14
 
 def _txt(s):
     return " ".join(str(s.get(k) or "") for k in ("free_tier", "notes", "decision_notes")).lower()
 
+_NEG = re.compile(r"\b(no|not|never|without|n't|does not|do not|isn't|aren't)\b[^.;]{0,40}$")
+
+def _find(pattern, t):
+    """First match not negated in the preceding clause fragment.
+    'no credit card required' must not read as 'card required'."""
+    for m in re.finditer(pattern, t):
+        if _NEG.search(t[max(0, m.start() - 60):m.start()]):
+            continue
+        return m
+    return None
+
+def _frag(t, m):
+    """Evidence fragment centred on the match, not the text head."""
+    if m is None: return t[:160]
+    a, b = max(0, m.start() - 60), min(len(t), m.end() + 60)
+    return ("…" if a else "") + t[a:b] + ("…" if b < len(t) else "")
+
 def contradictions(s):
     out, t = [], _txt(s)
-    def add(rule, sev, ev): out.append({"id": s["id"], "rule": rule, "severity": sev, "evidence": ev[:160]})
-    if s.get("card_required") is False and re.search(r"(card|payment method) (is )?required|requires? a (card|payment)", t):
-        add("card-false-but-text-requires", "high", t)
-    if s.get("card_required") is True and re.search(r"no card (required|needed)|without a card|card-free signup", t):
-        add("card-true-but-text-no-card", "high", t)
-    if s.get("has_free_tier") and re.search(r"trial only|no (recurring )?free (plan|tier)|one-time (credit|grant) only", t):
-        add("free-but-trial-only-text", "high", t)
-    if not s.get("has_free_tier") and re.search(r"free forever|free plan[: ]|\$0 ?/ ?(mo|month) free", t):
-        add("no-free-but-free-plan-text", "medium", t)
-    if s.get("expires") == "never" and re.search(r"\b\d+[- ]day trial\b|trial expires", t):
-        add("never-but-trial-text", "medium", t)
+    def add(rule, sev, ev): out.append({"id": s["id"], "rule": rule, "severity": sev, "evidence": ev[:200]})
+    m = _find(r"(card|payment method) (is )?required|requires? a (card|payment)", t)
+    if s.get("card_required") is False and m:
+        add("card-false-but-text-requires", "high", _frag(t, m))
+    m = _find(r"no card (required|needed)|without a card|card-free signup|no credit card", t)
+    if s.get("card_required") is True and m:
+        add("card-true-but-text-no-card", "high", _frag(t, m))
+    m = _find(r"trial only|no (recurring )?free (plan|tier)|one-time (credit|grant) only", t)
+    if s.get("has_free_tier") and m:
+        add("free-but-trial-only-text", "high", _frag(t, m))
+    m = _find(r"free forever|free plan[: ]|\$0 ?/ ?(mo|month) free", t)
+    if not s.get("has_free_tier") and m:
+        add("no-free-but-free-plan-text", "medium", _frag(t, m))
+    m = _find(r"\b\d+[- ]day trial\b|trial expires", t)
+    if s.get("expires") == "never" and m:
+        add("never-but-trial-text", "medium", _frag(t, m))
     if s.get("benchmark") and not s.get("benchmark_source_url"):
         add("benchmark-without-source", "medium", str(s["benchmark"]))
     if s.get("regions") and not s.get("regions_source_url"):
@@ -104,7 +126,11 @@ def build():
     services = json.loads((ROOT / "data/services.json").read_text())
     changes = json.loads((ROOT / "data/changes.json").read_text())
     contra = [c for s in services for c in contradictions(s)]
-    return {"generated": str(TODAY), "services": len(services),
+    inputs_hash = hashlib.sha256(
+        (ROOT / "data/services.json").read_bytes()
+        + (ROOT / "data/changes.json").read_bytes()).hexdigest()
+    return {"generated": str(TODAY), "inputs_sha256": inputs_hash,
+            "services": len(services),
             "contradictions": contra,
             "contradiction_counts": dict(Counter(c["rule"] for c in contra)),
             "official_badge": {"eligible": sum(1 for s in services if badge_eligible(s)),

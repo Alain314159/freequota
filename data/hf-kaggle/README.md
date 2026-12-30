@@ -24,7 +24,7 @@ configs:
 # FreeQuota dataset
 
 Verified free tiers (and confirmed absences of one) for **628
-services** — 453 with a free tier, 175 without.
+services** — 443 with a free tier, 185 without.
 Every row carries the official `source_url` proving the claim and a
 `verified_at` date (latest: 2026-12-30); a daily bot re-checks sources
 for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota

@@ -43,7 +43,10 @@ cachean 1 hora, cachea tú también. Ejemplo:</p>
 <p>Endpoint <code>https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp</code> — JSON-RPC sin estado, sin auth.
 Herramientas de solo lectura: <code>buscar_servicios</code>,
 <code>obtener_servicio</code>, <code>listar_categorias</code>,
-<code>cambios_recientes</code>, <code>estadisticas</code>.</p>
+<code>cambios_recientes</code>, <code>historial_servicio</code>,
+<code>estadisticas</code>. <code>historial_servicio</code> recibe el
+<code>slug</code> de un servicio y devuelve su historial de cambios
+verificados con evidencia, archivo y conflictos.</p>
 <pre>{"mcpServers": {"freequota": {"url": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp"}}}</pre>
 <h2>Para rastreadores LLM</h2>
 <ul><li><a href="/llms.txt">/llms.txt</a> — índice curado</li>

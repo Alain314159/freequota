@@ -42,7 +42,9 @@ please cache too. Example:</p>
 <p>Endpoint <code>https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp</code> — stateless JSON-RPC, no auth.
 Tools: <code>buscar_servicios</code>, <code>obtener_servicio</code>,
 <code>listar_categorias</code>, <code>cambios_recientes</code>,
-<code>estadisticas</code> (all read-only).</p>
+<code>historial_servicio</code>, <code>estadisticas</code> (all read-only).
+<code>historial_servicio</code> takes a service <code>slug</code> and returns
+its verified change history with evidence, archive and conflicts.</p>
 <pre>{"mcpServers": {"freequota": {"url": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp"}}}</pre>
 <pre>curl -X POST https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp -H "Content-Type: application/json" -d @mcp.json</pre>
 <h2>For LLM crawlers</h2>

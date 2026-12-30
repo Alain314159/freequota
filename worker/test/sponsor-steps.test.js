@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert";
 import { fastTrackRefund, validateFastTrack, categorySlotState,
-  relaunchEligible, validateCoupon, validateCpaLink, stepsPublic,
-  CPA_DISCLOSURE_EN } from "../src/sponsor-steps.js";
+  relaunchEligible, validateCoupon, stepsPublic } from "../src/sponsor-steps.js";
+import * as sponsorSteps from "../src/sponsor-steps.js";
 
 const T0 = Date.parse("2026-12-29T00:00:00Z");
 test("approved step prices: fast-track 9, category 19/30d, relaunch 15, coupon 19/90d", () => {
@@ -38,10 +38,13 @@ test("coupon needs code, official https, future expiry, checked date", () => {
   assert.equal(validateCoupon({ ...good, expires_at: "2026-01-01" }, T0).ok, false);
   assert.equal(validateCoupon({ ...good, checked_at: null }, T0).ok, false);
 });
-test("CPA link publishable only with disclosure and paid rel, never ranking", () => {
-  const good = { url: "https://x.dev/?ref=fq", rel: "sponsored nofollow noopener", disclosure: CPA_DISCLOSURE_EN };
-  assert.deepEqual(validateCpaLink(good), { ok: true, affects_ranking: false });
-  assert.equal(validateCpaLink({ ...good, disclosure: "" }).ok, false);
-  assert.equal(validateCpaLink({ ...good, rel: "noopener" }).ok, false);
-  assert.ok(stepsPublic().never_buys.includes("ranking"));
+test("no CPA/affiliate placement is sold, ever", () => {
+  assert.equal(sponsorSteps.validateCpaLink, undefined);
+  assert.equal(sponsorSteps.CPA_DISCLOSURE_EN, undefined);
+  assert.equal(sponsorSteps.CPA_DISCLOSURE_ES, undefined);
+  const pub = stepsPublic();
+  assert.equal(pub.cpa_disclosure, undefined);
+  assert.ok(pub.never_buys.includes("affiliate placement"));
+  assert.ok(pub.never_buys.includes("CPA placement"));
+  assert.ok(pub.never_buys.includes("ranking"));
 });

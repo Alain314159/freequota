@@ -362,6 +362,8 @@ const SYN = {
   privacidad: ["privacy", "no training"], privacy: ["privacy", "no training"],
   entrenan: ["training", "trains on data"], entrenamiento: ["training", "trains on data"], training: ["training", "trains on data"],
   tarjeta: ["card"], // tarjetas (plural) = flashcards, defined above; no duplicate key
+  desconocida: ["unknown", "desconocida"], desconocido: ["unknown", "desconocido"],
+  unknown: ["unknown"],
   grafico: ["design", "graphic"], grafica: ["design", "graphic"], graphic: ["design", "graphic"],
   generativa: ["ai", "llm"], generative: ["ai", "llm"], app: ["app", "apps"],
   aplicacion: ["app", "apps"], aplicaciones: ["app", "apps"],
@@ -450,12 +452,13 @@ const INTENT_FILTERS = [
   [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
   [/\b(no entren\w+|sin entrenar|sin entrenamiento|no (usa|usen|utiliza|utilicen) (mis|tus|sus) datos( para entrenar)?|does ?n['’]?t train|doesnt train|do not train|not train on|no training|without training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
   [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
+  [/\b(card unknown|card requirement (unknown|not stated)|tarjeta desconocida|requisito de tarjeta (desconocido|no consta))\b/, "card_required", null],
   [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
   [/\b((credit )?card (required|needed)|requiere( una)? tarjeta|tarjeta (requerida|necesaria|de credito requerida))\b/, "card_required", true],
   [/\b(never expires?|does not expire|do not expire|no expiry|sin vencimiento|nunca (vence|caduca|expira)|no (vence|caduca|expira)|permanent( free)? tier)\b/, "noExpire", true],
 ];
 const INTENT_LABELS = {
-  card_required: "card required",
+  card_required: "card required / unknown",
   watermark_free: "no watermark",
   ads_free_tier: "no ads",
   trains_on_data_free: "does not train on your data",
@@ -513,6 +516,8 @@ function decisionKeywords(s) {
   if (s.watermark_free === false) kw.push("no watermark watermark free exports");
   if (s.card_required === false) kw.push("no card required");
   if (s.card_required === true) kw.push("card required credit card");
+  if (s.card_required === null || s.card_required === undefined)
+    kw.push("card unknown tarjeta desconocida card requirement not stated requisito de tarjeta no consta");
   if (s.has_free_tier === false) kw.push("no free tier paid only");
   else kw.push("free tier");
   if (/\bnever\b|does not expire|do not expire|no expiry|permanent/i.test(s.expires || ""))
@@ -705,8 +710,8 @@ function searchServices(opts = {}) {
     for (const r of scored) {
       if (!inPool(r) || !passesFilters(r.s, parsed,
           { ...opts, ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true })) continue;
-      for (const [k] of requireEntries) {
-        if ((r.s[k] === null || r.s[k] === undefined) &&
+      for (const [k, v] of requireEntries) {
+        if (v !== null && (r.s[k] === null || r.s[k] === undefined) &&
             requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
             (!nocardActive || r.s.card_required === false)) {
           hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
@@ -1205,12 +1210,46 @@ function categoryCounts() {
   catCountsCache = { key, cats };
   return cats;
 }
+/* Parent navigation groups over the 59 category slugs. Display only:
+   slugs, URLs and filters are unchanged; a category belongs to exactly
+   one parent (asserted in scripts/test_app.js). */
+const CATEGORY_GROUPS = [
+  ["AI models & agents", "Modelos y agentes de IA",
+   ["llm-api", "ai-agents", "ai-app", "chat", "embeddings", "search-api"]],
+  ["AI creation", "Creación con IA",
+   ["ai-image-editing", "image", "ai-video", "video", "ai-audio", "speech",
+    "music-audio", "ai-design", "design", "ai-presentations", "ai-writing"]],
+  ["AI work", "Trabajo con IA",
+   ["ai-coding", "ai-productivity", "ai-marketing", "ai-support", "ai-data",
+    "ai-education", "ai-resume", "ai-translation", "translation",
+    "ai-ecommerce", "ocr", "ai-finance", "ai-health", "ai-legal", "ai-real-estate"]],
+  ["Developer infrastructure", "Infraestructura para desarrolladores",
+   ["hosting", "database", "storage", "auth", "ci", "testing", "ai-infra",
+    "observability", "monitoring", "error-tracking", "uptime", "queues",
+    "secrets", "security", "feature-flags", "scraping", "other-dev"]],
+  ["Business & web", "Negocio y web",
+   ["analytics", "cms", "docs", "email", "forms", "maps", "payments",
+    "scheduling", "sms", "workflow-automation"]],
+];
+const CATEGORY_PARENT = Object.fromEntries(
+  CATEGORY_GROUPS.flatMap(([en, es, cats]) => cats.map(c => [c, [en, es]])));
 function renderCatMap() {
   const el = $("#catmap"); if (!el || !state.loaded) return;
   const cats = categoryCounts();
   const shown = state.catAll ? cats : cats.slice(0, 14);
+  const chip = ([c,n])=>`<button type="button" class="cat-chip${state.cat===c?" active":""}" data-cat="${esc(c)}" aria-pressed="${state.cat===c}">${esc(categoryLabel(c))} <span>${n}</span></button>`;
+  // Expanded view groups chips under parent headings (slugs unchanged);
+  // collapsed view keeps the flat top-14 by count.
+  const chipsHtml = state.catAll
+    ? CATEGORY_GROUPS.map(([en, es, cats]) => {
+        const inGroup = shown.filter(([c]) => cats.includes(c));
+        return inGroup.length
+          ? `<span class="catmap-group">${esc(t(en, es))}:</span>` + inGroup.map(chip).join("")
+          : "";
+      }).join("") + shown.filter(([c]) => !CATEGORY_PARENT[c]).map(chip).join("")
+    : shown.map(chip).join("");
   el.innerHTML = `<span class="catmap-label">${t("Categories (matching current search &amp; filters):", "Categorías (según búsqueda y filtros actuales):")}</span>` +
-    shown.map(([c,n])=>`<button type="button" class="cat-chip${state.cat===c?" active":""}" data-cat="${esc(c)}" aria-pressed="${state.cat===c}">${esc(categoryLabel(c))} <span>${n}</span></button>`).join("") +
+    chipsHtml +
     (cats.length>14 ? `<button type="button" class="cat-chip" data-cat-all="1">${state.catAll ? t("Show fewer", "Mostrar menos") : t("All " + cats.length + " categories", "Todas las categorías (" + cats.length + ")")}</button>` : "");
 }
 const FILTER_LABELS = { nocard:"No card", noexpire:"Never expires", commercial:"Commercial use OK",
@@ -1894,5 +1933,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR };
+    compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR };
 }

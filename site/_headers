@@ -19,6 +19,8 @@
   Cache-Control: public, max-age=3600
 /feed.xml
   Cache-Control: public, max-age=3600
+/feed.json
+  Cache-Control: public, max-age=3600
 /llms.txt
   Cache-Control: public, max-age=3600
 /llms-full.txt
@@ -26,6 +28,8 @@
 /robots.txt
   Cache-Control: public, max-age=3600
 /badge/*.svg
+  Cache-Control: public, max-age=604800
+/badge-static/*.svg
   Cache-Control: public, max-age=604800
 /og.png
   Cache-Control: public, max-age=604800

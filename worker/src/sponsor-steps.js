@@ -16,12 +16,6 @@ export const CATEGORIES = ["free-llm-apis", "free-ai-chatbots",
   "free-ai-image-generators", "free-ai-video-generators",
   "free-ai-music-generators", "free-ai-writing-tools"];
 export const PAID_REL = "sponsored nofollow noopener";
-export const CPA_DISCLOSURE_EN =
-  "Affiliate link: FreeQuota may earn a commission if you sign up. " +
-  "Payment never affects ranking, order or recorded limits.";
-export const CPA_DISCLOSURE_ES =
-  "Enlace de afiliación: FreeQuota puede ganar una comisión si te " +
-  "registras. El pago nunca afecta la clasificación, el orden ni los límites registrados.";
 
 // Fast-track: expedited review of a NEW listing submission. Same
 // inclusion criteria as the free queue; rejection or a missed SLA
@@ -82,19 +76,11 @@ export function validateCoupon(c, now = Date.now()) {
     label: "Offer", rel: PAID_REL };
 }
 
-// CPA/affiliation: allowed only with adjacent disclosure + paid rel,
-// and never changes order. A link without disclosure is not publishable.
-export function validateCpaLink(link) {
-  if (!/^https:\/\//.test(link?.url || "")) return { ok: false, error: "https url required" };
-  if (link.rel !== PAID_REL) return { ok: false, error: `rel must be "${PAID_REL}"` };
-  const d = link.disclosure || "";
-  if (d !== CPA_DISCLOSURE_EN && d !== CPA_DISCLOSURE_ES)
-    return { ok: false, error: "adjacent CPA disclosure required" };
-  return { ok: true, affects_ranking: false };
-}
+// Affiliate/CPA placement is not sold at all (removed cycle 12):
+// no affiliate links, no commissions, no CPA placement — ever.
 
 export function stepsPublic() {
   return { steps: STEPS, categories: CATEGORIES, paid_rel: PAID_REL,
-    cpa_disclosure: { en: CPA_DISCLOSURE_EN, es: CPA_DISCLOSURE_ES },
-    never_buys: ["ranking", "inclusion", "verdict", "data-update speed"] };
+    never_buys: ["ranking", "inclusion", "verdict", "data-update speed",
+      "affiliate placement", "CPA placement"] };
 }
