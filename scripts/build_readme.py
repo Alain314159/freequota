@@ -230,7 +230,7 @@ def main() -> None:
             e.setdefault(k, None)
         e["generosity_score"] = tr.get("generosity_score")
         e["generosity_coverage"] = tr.get("generosity_coverage")
-        e["generosity_provisional"] = bool(tr.get("generosity_score") is not None and (tr.get("generosity_coverage") or 0) < 1)
+        e["generosity_provisional"] = (tr.get("generosity_coverage") or 0) < 1
         c = _lc(e)
         e["listing_completeness_percent"] = c["percent"]
         e["listing_completeness_missing"] = c["missing"]

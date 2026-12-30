@@ -3411,7 +3411,7 @@ FreeQuota.</p>
 <li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
-<p>Límite suave de 120 peticiones/minuto por cliente; las respuestas se
+<p><code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
 cachean 1 hora, cachea tú también. Ejemplo:</p>
 <pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
 <h2>Servidor MCP (remoto, Streamable HTTP)</h2>

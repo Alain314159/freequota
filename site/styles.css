@@ -77,6 +77,7 @@ a{color:var(--p700)}
 
 /* Unknown-count note + rescue / empty state */
 .unknown-count,.unknown-note,.count-note{font-size:13px;color:var(--g500);margin:-8px 0 16px}
+.compare-section .unknown-count,.stack-bar .unknown-count{margin:8px 0 12px;line-height:1.45}
 .empty-state,#empty,.no-results,.rescue{background:var(--card);border:1px dashed var(--g300);border-radius:16px;padding:28px 20px;text-align:center;color:var(--g700);margin:0 0 32px}
 .rescue h3,.empty-state h3{margin:0 0 8px;color:var(--g900)}
 .rescue-actions,.empty-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}

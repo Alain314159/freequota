@@ -168,8 +168,7 @@ def main(argv=None):
             _s.setdefault(_k, None)
         _s["generosity_score"] = _tr.get("generosity_score")
         _s["generosity_coverage"] = _tr.get("generosity_coverage")
-        _s["generosity_provisional"] = bool(
-            _tr.get("generosity_score") is not None and (_tr.get("generosity_coverage") or 0) < 1)
+        _s["generosity_provisional"] = (_tr.get("generosity_coverage") or 0) < 1
         _c = listing_completeness(_s)
         _s["listing_completeness_percent"] = _c["percent"]
         _s["listing_completeness_missing"] = _c["missing"]

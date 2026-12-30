@@ -3741,7 +3741,7 @@
   "supported_country_count": null
  },
  {
-  "access_type": "both",
+  "access_type": "app",
   "card_required": false,
   "category": "ai-app",
   "expires": "daily reset",

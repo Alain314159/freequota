@@ -89,3 +89,11 @@ test("cycle5 groq generosity/completeness/API parity explicit nulls", () => {
   assert.equal(s.watermark_free, null);
   assert.equal(s.expires, null);
 });
+
+test("cycle7 limit clamp metadata and provisional coverage0", () => {
+  const lo = searchServices({ limit: 0 }); assert.equal(lo.limit, 1); assert.equal(lo.limit_clamped, true);
+  const hi = searchServices({ limit: 1000 }); assert.equal(hi.limit, 100); assert.equal(hi.limit_clamped, true);
+  assert.equal(searchServices({ limit: 5 }).limit_clamped, false);
+  const noFree = searchServices({ free: false, limit: 100 }).results;
+  assert.ok(noFree.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_score===null && s.generosity_provisional===true));
+});

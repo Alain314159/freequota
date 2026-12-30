@@ -6,7 +6,7 @@
 export const WORKER = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev";
 export const LS_STACK = "freequota.stack.v1", LS_SESSION = "freequota.session.v1";
 
-const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|expires? (on|after)|winding down|ended \d{4}/i;
+const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|expires? (on|after)|winding down|ended \d{4}|does not reset|no reset|total [^.]*limit|lifetime (total|cap|credit)|until [^.]*used|no free tier for (the )?api|free app (plan|only)|app[- ]only/i;
 export function isSustainableFree(s) {
   // A $0/month stack needs a recurring free tier: trials, one-time
   // credits and dated expiries are excluded, never relabelled.

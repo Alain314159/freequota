@@ -833,7 +833,7 @@ function syncUrl(push = false) {
     for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
     set("view", state.view && state.view!=="cards" ? state.view : "");
     set("compare", state.compare.length ? state.compare.join(",") : "");
-    set("diff", state.compareDiff ? "1" : "");
+    set("diff", state.compare.length && state.compareDiff ? "1" : "");
     set("stack", state.sharedStack ? state.sharedStack.join(",") : "");
     set("mystack", state.stackOnly && !state.sharedStack ? "1" : "");
     if (push) history.pushState(null, "", url);
@@ -857,7 +857,7 @@ function readUrlState() {
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
   state.compareFromUrl = compare.length > 0;
   state.compareOpen = state.compare.length >= 2;
-  state.compareDiff = params.get("diff") === "1";
+  state.compareDiff = state.compare.length > 0 && params.get("diff") === "1";
   const stack = parseIdList(params.get("stack"), 1000);
   state.sharedStack = stack.length
     ? (state.loaded ? stack.filter((id) => byId(id)) : stack) : null;
@@ -1015,6 +1015,11 @@ function setCompare(ids, { open = null } = {}) {
     .filter((id) => !state.loaded || byId(id));
   if (open !== null) state.compareOpen = open;
   if (state.compare.length < 2) state.compareOpen = false;
+  if (!state.compare.length) {
+    state.compareDiff = false;
+    const note = $("#search-note");
+    if (note && note.textContent.startsWith("Compare holds")) { note.textContent = ""; note.hidden = true; }
+  }
   syncUrl();
   syncCompareStackUi();
 }
@@ -1145,12 +1150,14 @@ function render() {
   if ($("#results-title")) {
     $("#results-title").textContent = state.stackOnly
       ? `Matching services (${list.length} of ${activeStackIds().length} in ${state.sharedStack ? "the shared stack" : "your Mi Stack"})`
-      : `Services (${list.length})`;
+      : rescued ? `Closest matches (${list.length}) — no exact match` : `Services (${list.length})`;
   }
   const status = $("#results-status");
   if (status) {
     const _f = activeFilters().filter(([k]) => k !== "q" && k !== "stackonly");
-    const msg = list.length
+    const msg = rescued
+      ? `No exact match for “${state.q.trim()}”; showing ${list.length} closest match${list.length === 1 ? "" : "es"} (any word).`
+      : list.length
       ? `${list.length} service${list.length === 1 ? "" : "s"} found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`
       : state.q.trim() && _f.length
         ? `No services match “${state.q.trim()}” with these filters (${_f.map(([,l])=>l).join(", ")}).`
@@ -1433,8 +1440,14 @@ function bindSupport() {
     return c ? c : amount;
   };
   const named = () => !!(nameIn && nameIn.value.trim());
+  const validAmount = () => { const n = Number(chosen()); return Number.isInteger(n) && n >= 1 && n <= 10000; };
   const showAmount = () => {
+    const ok = validAmount() || !!exactAmount;
+    const pledge = $("#pledge-btn"); if (pledge) pledge.disabled = !ok;
+    document.querySelectorAll('[data-copy="amount"]').forEach(b => { b.disabled = !ok; });
+    if (customIn) customIn.setAttribute("aria-invalid", String(!!customIn.value.trim() && !validAmount()));
     if (!amountOut) return;
+    if (!ok) { amountOut.textContent = "a whole amount of 1 USDT or more"; return; }
     // A named donor must never see the round amount as the final amount:
     // only the pledged exact amount (with identifying decimals) is final.
     amountOut.textContent = exactAmount
@@ -1452,10 +1465,19 @@ function bindSupport() {
       showAmount(); say("");
     });
   });
-  if (customIn) customIn.addEventListener("input", () => { exactAmount = null; showAmount(); });
+  if (customIn) customIn.addEventListener("input", () => {
+    exactAmount = null;
+    document.querySelectorAll(".preset[data-amount]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    showAmount();
+    if (customIn.value.trim() && !validAmount()) say("Enter a whole USDT amount of 1 or more.");
+    else say("");
+  });
   if (customIn) customIn.addEventListener("change", () => sendEvent("donation_preset", { key: "custom" }));
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
+      if (btn.dataset.copy === "amount" && !exactAmount && !validAmount()) {
+        say("Enter a whole USDT amount of 1 or more."); return;
+      }
       if (btn.dataset.copy === "amount" && named() && !exactAmount) {
         say("Tap “Get my exact amount” first — sending the round amount will not put your name on the donors wall automatically.");
         return;
@@ -1497,6 +1519,7 @@ function bindSupport() {
       say("Could not get an exact amount (" + e.message + "). You can still donate any amount to the address below; use the transaction-hash claim to add your name after.");
     } finally { pledgeBtn.disabled = false; }
   });
+  showAmount();
   const claimBtn = $("#claim-btn");
   if (claimBtn) claimBtn.addEventListener("click", async () => {
     const name = ($("#claim-name") || {}).value || "";

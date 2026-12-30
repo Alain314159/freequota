@@ -7,7 +7,7 @@ import { SERVICES, CHANGES, META } from "./dataset.js";
 
 export const API_VERSION = "v1";
 export const SITE = "https://freequota.pages.dev";
-const LICENSE = { name: "MIT", attribution: `FreeQuota (${SITE})`, note: "Free-tier limits belong to their services; confirm on source_url before depending on a tier. null = unknown/not stated, never guessed and never false. generosity_provisional=true when coverage<100%. listing_completeness is separate from generosity." };
+const LICENSE = { name: "MIT", attribution: `FreeQuota (${SITE})`, note: "Free-tier limits belong to their services; confirm on source_url before depending on a tier. null = unknown/not stated, never guessed and never false. generosity_provisional=true when coverage<100% (including score null at coverage 0). limit default 20, clamped to 1-100; response limit is effective and limit_clamped flags coercion. listing_completeness is separate from generosity." };
 
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const clampInt = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
@@ -42,8 +42,8 @@ export function searchServices({ q = "", category = "", card = null, free = null
     }).filter(Boolean).sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name)).map(x => x.s);
   } else rows = [...rows].sort((a, b) => a.name.localeCompare(b.name));
   const total = rows.length;
-  limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
-  return { total, limit, offset, results: rows.slice(offset, offset + limit).map(publicService) };
+  const requestedLimit = limit; limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
+  const page = rows.slice(offset, offset + limit); return { total, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100, limit_clamped: String(limit) !== String(requestedLimit ?? 20), next_offset: offset + page.length < total ? offset + page.length : null, results: page.map(publicService) };
 }
 
 export function getService(id) {
@@ -70,9 +70,9 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
       && (!svc || c.service_id === svc || String(c.service||"").toLowerCase() === svc)
       && (!type || c.type === type))
     .sort((a, b) => b.date.localeCompare(a.date) || String(a.service_id||a.service).localeCompare(String(b.service_id||b.service)));
-  limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
+  const requestedLimit = limit; limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
   const page = rows.slice(offset, offset + limit);
-  return { total: rows.length, limit, offset, since: since||null, until: until||null,
+  return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100, limit_clamped: String(limit) !== String(requestedLimit ?? 20), since: since||null, until: until||null,
     next_offset: offset + page.length < rows.length ? offset + page.length : null, results: page };
 }
 

@@ -253,3 +253,15 @@ check("cycle5 zero attribution, generosity card/compare, diff state", () => {
   app.state.compareDiff = false;
 });
 console.log("cycle5 checks passed");
+check("cycle7 donate/stack/search/compare/css regressions", () => {
+  const appSrc = fs.readFileSync(path.join(root,"site","app.js"),"utf8");
+  assert.ok(/validAmount/.test(appSrc) && /a whole amount of 1 USDT or more/.test(appSrc));
+  assert.ok(/Closest matches/.test(appSrc) && /No exact match/.test(appSrc));
+  assert.ok(/state\.compare\.length && state\.compareDiff/.test(appSrc));
+  const css = fs.readFileSync(path.join(root,"site","styles.css"),"utf8");
+  assert.ok(/\.compare-section \.unknown-count,\.stack-bar \.unknown-count\{margin:8px/.test(css));
+  const deepl = data.find(s=>s.id==="deepl-api-developer"), venice = data.find(s=>s.id==="venice-ai");
+  assert.equal(venice.access_type, "app");
+  assert.ok(data.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_provisional===true));
+});
+console.log("cycle7 checks passed");
