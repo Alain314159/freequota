@@ -1,0 +1,45 @@
+{
+ "card_closure": {
+  "total": 628,
+  "unknown": 293,
+  "unknown_pct": 46.7,
+  "goal_pct": 15,
+  "scale_gate": "blocked",
+  "layers": {
+   "unknown": 193,
+   "inferred-marked": 96,
+   "explicit-in-record": 4
+  }
+ },
+ "sources": {
+  "openrouter": {
+   "ok": false,
+   "count": 0,
+   "error": "URLError"
+  },
+  "hn": {
+   "ok": false,
+   "count": 0,
+   "error": "URLError"
+  },
+  "hf": {
+   "ok": false,
+   "count": 0,
+   "error": "URLError"
+  },
+  "github-trending": {
+   "ok": false,
+   "count": 0,
+   "error": "URLError"
+  }
+ },
+ "candidates": [],
+ "hygiene": {
+  "todo_visible": false,
+  "turnstile_worker": true,
+  "turnstile_site_widget": false,
+  "lychee_installed": false,
+  "datasketch_installed": false,
+  "datasketch_fallback": "pure-python MinHash in this script"
+ }
+}
