@@ -168,7 +168,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -267,9 +267,7 @@
       "IR",
       "KP",
       "SY",
-      "UA",
-      "UA-43",
-      "US"
+      "UA-43"
     ],
     "supported_country_count": null,
     "watermark_free": null,
@@ -284,7 +282,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -349,7 +347,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -401,7 +399,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -456,7 +454,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -511,7 +509,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -664,7 +662,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -716,7 +714,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -1074,7 +1072,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -1387,7 +1385,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -4303,7 +4301,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -4791,7 +4789,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -5019,7 +5017,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -5413,7 +5411,6 @@
       "MO",
       "RU",
       "SY",
-      "UA",
       "UA-43",
       "VE"
     ],
@@ -5483,7 +5480,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -5591,7 +5588,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -5754,7 +5751,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -5809,7 +5806,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -5862,7 +5859,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -6126,7 +6123,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -6336,7 +6333,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -6435,7 +6432,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -6534,7 +6531,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -6585,7 +6582,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -6829,7 +6826,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -6924,7 +6921,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -7146,7 +7143,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -7443,7 +7440,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -7841,7 +7838,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -7932,7 +7929,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -8031,7 +8028,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -8261,7 +8258,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -8392,7 +8389,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -8482,7 +8479,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -8527,7 +8524,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -8672,7 +8669,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -8957,7 +8954,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -9223,7 +9220,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -9338,7 +9335,6 @@
       "MO",
       "RU",
       "SY",
-      "UA",
       "UA-43",
       "VE"
     ],
@@ -9447,8 +9443,7 @@
     "is_free_model_benchmarked": null,
     "region_scope": "excluded-list",
     "excluded_countries": [
-      "CN",
-      "HK"
+      "CN"
     ],
     "supported_country_count": null,
     "watermark_free": null,
@@ -10384,7 +10379,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -10709,7 +10704,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -10836,7 +10831,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -11144,7 +11139,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -11502,7 +11497,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -11674,7 +11669,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -11896,7 +11891,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -12122,7 +12117,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -12380,7 +12375,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -12424,7 +12419,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -12596,7 +12591,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -13562,7 +13557,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -13689,7 +13684,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -14080,7 +14075,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -14254,7 +14249,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -15010,7 +15005,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -15182,7 +15177,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -15503,7 +15498,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -15659,10 +15654,8 @@
     "regions": "Terms state users may not use the service if they are a resident of a country embargoed by Canada, or a foreign person or entity blocked or denied by the Canadian government; no country list is published there.",
     "regions_source_url": "https://www.voiceflow.com/legal/terms",
     "is_free_model_benchmarked": null,
-    "region_scope": "excluded-list",
-    "excluded_countries": [
-      "CA"
-    ],
+    "region_scope": "terms-restricted",
+    "excluded_countries": [],
     "supported_country_count": null,
     "watermark_free": null,
     "commercial_use_free": null,
@@ -15851,7 +15844,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -15935,7 +15928,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -15979,7 +15972,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -16057,7 +16050,6 @@
       "IR",
       "KP",
       "SY",
-      "UA",
       "UA-43"
     ],
     "supported_country_count": null,
@@ -16540,7 +16532,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -17273,7 +17265,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -17316,7 +17308,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -17567,7 +17559,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -17612,7 +17604,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -17656,7 +17648,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -17700,7 +17692,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -17744,7 +17736,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -17915,7 +17907,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -18521,7 +18513,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -18692,7 +18684,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -19033,7 +19025,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -19240,7 +19232,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -19408,7 +19400,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20085,7 +20077,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20128,7 +20120,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20171,7 +20163,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -20260,7 +20252,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20306,7 +20298,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20352,7 +20344,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20445,7 +20437,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20671,7 +20663,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -20942,7 +20934,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -21076,7 +21068,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -21165,7 +21157,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -21556,7 +21548,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -21946,7 +21938,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -22078,7 +22070,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -22122,7 +22114,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "paid_from"
     ]
@@ -23321,7 +23313,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 80,
+    "listing_completeness_percent": 78,
     "listing_completeness_missing": [
       "card_required",
       "paid_from"
@@ -23579,7 +23571,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -24705,7 +24697,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -24959,7 +24951,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -27441,7 +27433,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -27527,7 +27519,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -27611,7 +27603,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -28037,7 +28029,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -28081,7 +28073,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -28124,7 +28116,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]
@@ -28167,7 +28159,7 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 89,
     "listing_completeness_missing": [
       "card_required"
     ]

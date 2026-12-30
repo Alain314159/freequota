@@ -78,7 +78,7 @@ def build():
         mins=6+(4 if s.get('card_required') is None else 0)+(3 if not s.get('regions') else 0)+(2 if s.get('benchmark') else 0)
         budget.append({'id':s['id'],'reverify_minutes':mins,'due_in_days':max(0,90-(age_days(s.get('verified_at','')) or 90))})
     total_min=sum(b['reverify_minutes'] for b in budget)
-    data={'generated_for':'response3-b','services':len(services),'mutation':mutation_report(services),
+    data={'generated_for':'response3-b','generated_at':date.today().isoformat(),'services':len(services),'mutation':mutation_report(services),
       'changes_classified':{'total':len(changes),'by_kind':dict(Counter(c['kind'] for c in changes)),'by_severity':dict(Counter(c['severity'] for c in changes)),'items':changes},
       'accuracy_history':{'verified_changes':len(changes),'corrections':sum(1 for c in changes if c['kind']=='correction'),'note':'Corrections are published, not hidden; audit samples in data/AUDIT-DATA-ACCURACY.md'},
       'geography_5_states':{k:geo.get(k,0) for k in GEO_STATES},
@@ -131,7 +131,7 @@ def page(d):
               f"The category SQL cross-check runs when this page is generated.</p>")
         _desc=(f"{d['services']} servicios: calidades separadas, estados de geografía, correcciones publicadas y presupuesto de reverificación. Nunca una nota única mezclada." if es else f"{d['services']} services: separate qualities, geography states, published corrections and reverify budget. Never one blended score.")
         _head=seo_head(title,_desc,'/es/calidad/' if es else '/quality/',lang=lang,alternates=(('en','/quality/'),('es','/es/calidad/')))
-        p.write_text(f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{title} — FreeQuota</title>{_head}<link rel='stylesheet' href='/styles.css?v=28'></head><body><main>{nav}<h1>{title}</h1>{body}<p><a href='/data/response3-b.json'>{'Datos JSON' if es else 'Data JSON'}</a></p></main></body></html>")
+        p.write_text(f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{title} — FreeQuota</title>{_head}<link rel='stylesheet' href='/styles.css?v=29'></head><body><main>{nav}<h1>{title}</h1>{body}<p><a href='/data/response3-b.json'>{'Datos JSON' if es else 'Data JSON'}</a></p></main></body></html>")
     # expose json under site/data
     q=ROOT/'site'/'data'/'response3-b.json'; q.parent.mkdir(exist_ok=True); q.write_text((ROOT/'data'/'response3-b.json').read_text())
 if __name__=='__main__':

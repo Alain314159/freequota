@@ -7,7 +7,7 @@ const params = s => new URLSearchParams(s);
 test("api index + stats carry license and counts", () => {
   const r = handleApi("/api/v1", params(""));
   assert.equal(r.status, 200);
-  assert.equal(r.body.license.name, "MIT");
+  assert.equal(r.body.license.code, "MIT"); assert.equal(r.body.license.dataset, "CC-BY-4.0");
   assert.ok(r.body.stats.services >= 600);
   assert.ok(r.body.stats.with_free_tier > 0);
 });

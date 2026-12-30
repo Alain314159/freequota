@@ -430,7 +430,7 @@ const STOP = new Set(("crear crea hacer haz generar genera disenar disena make c
   "the for with and herramienta herramientas tool tools servicio servicios service services such gratis gratuito gratuita free sin no online barato barata cheap economico economica " +
   "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about " +
   "please favor gracias thanks thing things stuff algo alguna alguno algunos algunas hay existe existen tiene tienen ofrece ofrecen muy mas menos tambien really very just solo solamente " +
-  "encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus pero ni que quiero but neither nor realmente totalmente completamente completely totally fully libre" ).split(" "));
+  "neutral encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus pero ni que quiero but neither nor realmente totalmente completamente completely totally fully libre" ).split(" "));
 /* Generic tokens may narrow an AND search but must never, on their own,
    rescue a zero-result query into "closest matches" (zzzqqq-no-such-service
    must return 0, not every service mentioning a generic word). */
@@ -443,6 +443,10 @@ const CREATION = /\b(crear|hacer|generar|disenar|diseno|create|make|generate|des
    [pattern, field, required value]; field null = the no-card filter.
    Unknown values are hidden and counted in the UI note (see render). */
 const INTENT_FILTERS = [
+  // "con o sin X" / "sin o con X" / "with or without X" / "without
+  // or with X" rewritten to a neutral marker in parseQueryCore
+  // (cycle29): NO filter, and the noun never becomes positive.
+  [/\bneutral (tarjeta(?: de credito)?|credit cards?|cards?|anuncios|publicidad|ads|advertising|advertisements|adverts|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial|registro|signup|sign up|registration|cuenta|account|vencimiento|caducidad|expiry|expiration|cerrado|cerrada|closed)\b/, "neutral", true],
   // Neutral postposed/preposed: "tarjeta no importa", "no importa la
   // tarjeta", "card does not matter" apply NO filter (never no-card).
   [/\b(tarjeta( de credito)?|credit card|card|anuncios|publicidad|ads|advertising|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits) no (me )?importa\b/, "neutral", true],
@@ -510,7 +514,9 @@ const INTENT_FILTERS = [
   [/\b(never expires?|expires never|does not expire|do not expire|no expiry|without expiry|without expiration|sin vencimiento|sin caducidad|que no (caduque|venza|expire)|no (vence|caduca|expira|caduque|venza)|nunca (vence|caduca|expira)|permanente|permanent( free)?( tier)?|indefinidamente|indefinitely|para siempre|forever)\b/, "noExpire", true],
   // Opposite expiry intent: a stated, finite expiry (never-expiring
   // and unknown-expiry both excluded, unknown counted).
-  [/\b(con vencimiento|con caducidad|que (caduque|venza|expire)|with expiry|expires soon|expiring)\b/, "hasExpire", true],
+  [/\b(con vencimiento|con caducidad|con expiry|con expiration|que (caduque|venza|expire)|with expiry|with expiration|expires soon|expiring)\b/, "hasExpire", true],
+  [/\b(con creditos|con credits|with credits)\b/, "creditOnly", true],
+  [/\b(con cards?|with cards?)\b/, "card_required", true],
 ];
 const INTENT_LABELS = {
   card_required: "card required",
@@ -540,7 +546,7 @@ const ALIAS_REWRITE = [
   [/\bchat gpt\b/g, "chatgpt"],
   [/\bopen ai\b/g, "openai"],
 ];
-function parseQuery(q) {
+function parseQueryCore(q) {
   let raw = norm(q || "").trim();
   for (const [re, to] of ALIAS_REWRITE) raw = raw.replace(re, to);
   // "-free" compounds are negations, not a free-tier request:
@@ -550,6 +556,84 @@ function parseQuery(q) {
   // is part of the decision noun, never a separate text group that
   // zeroes the search ("sin anuncios publicitarios", "sin tarjeta
   // bancaria", "without training data", "sin uso comercial permitido").
+  // Cycle29 verbal/plural/quantifier/postposed/neutral forms. All
+  // rewrite to the canonical sin/con forms BEFORE connector
+  // propagation and union detection, so "no tiene anuncios ni
+  // tarjeta", "cero anuncios o tarjeta" and "con o sin registro"
+  // can never invert into the positive noun or a union.
+  const N29 = "(tarjeta(?: de credito)?|credit cards?|cards?|anuncios|publicidad|ads|advertising|advertisements|adverts|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial|registro|registrarse|signup|sign up|registration|cuenta|account|vencimiento|caducidad|expiry|expiration|cerrado|cerrada|closed)";
+  const A29 = "(?:una? |un |la |el |los |las |a |an |the |any )?";
+  raw = raw
+    // Plurals of decision nouns (bare "tarjetas" stays flashcards:
+    // only decision contexts and "tarjetas de credito" rewrite).
+    .replace(/\btarjetas de credito\b/g, "tarjeta de credito")
+    .replace(/\bmarcas de agua\b/g, "marca de agua")
+    .replace(/\busos comerciales\b/g, "uso comercial")
+    .replace(/\bentrenamientos\b/g, "entrenamiento")
+    .replace(/\bpruebas gratuitas\b/g, "prueba gratuita")
+    .replace(/\bwatermarks\b/g, "watermark")
+    .replace(/\bsignups\b/g, "signup")
+    .replace(/\bregistrations\b/g, "registration")
+    .replace(/\bexpiries\b/g, "expiry")
+    .replace(/\btrials\b/g, "trial")
+    .replace(new RegExp("\\b(sin|con|no|quiero|necesito|busco|evita|evitar|cero|nunca|without|with|zero|never|avoid)\\s+" + A29 + "(tarjetas|registros|vencimientos|caducidades|pruebas|publicidades|cuentas)\\b", "g"),
+      (m, neg, noun) => neg + " " + ({tarjetas:"tarjeta",registros:"registro",vencimientos:"vencimiento",caducidades:"caducidad",pruebas:"prueba",publicidades:"publicidad",cuentas:"cuenta"})[noun])
+    .replace(/\b(tarjetas|registros|vencimientos|pruebas) (no|si|yes)\b/g,
+      (m, noun, tail) => ({tarjetas:"tarjeta",registros:"registro",vencimientos:"vencimiento",pruebas:"prueba"})[noun] + " " + tail)
+    // "con X o sin X" / "X o sin X" / "with X or without X": same
+    // noun both sides = neutral, never a union excluding unknowns.
+    .replace(new RegExp("\\b(?:con|with)?\\s*" + A29 + N29 + "\\s+(?:o|or)\\s+(?:sin|without)\\s+" + A29 + N29 + "\\b", "g"),
+      (m,a,b)=>{const canon=x=>x.replace(/s$/,''); return canon(a)===canon(b)?"neutral "+a:m;})
+    .replace(new RegExp("\\b(?:sin|without)\\s+" + A29 + N29 + "\\s+(?:o|or)\\s+(?:con|with)\\s+" + A29 + N29 + "\\b", "g"),
+      (m,a,b)=>{const canon=x=>x.replace(/s$/,''); return canon(a)===canon(b)?"neutral "+a:m;})
+    // Neutral + list: "con o sin tarjeta ni anuncios" = neutral card,
+    // no ads (ni/y propagates sin); "o tarjeta" after neutral is not
+    // a positive union side.
+    .replace(new RegExp("\\b(con o sin|sin o con|with or without|without or with)\\s+" + A29 + N29 + "\\s+(ni|y|and)\\s+" + A29 + N29 + "\\b", "g"), "neutral $2 sin $4")
+    .replace(new RegExp("\\b(con o sin|sin o con|with or without|without or with)\\s+" + A29 + N29 + "\\s+(o|or)\\s+" + A29 + N29 + "\\b", "g"), "neutral $2 neutral $4")
+    // Neutral both-ways, every decision noun, both orders/languages.
+    .replace(new RegExp("\\b(con o sin|sin o con|with or without|without or with)\\s+" + A29 + N29 + "\\b", "g"), "neutral $2")
+    .replace(/\b(con o sin|sin o con|with or without|without or with)\b/g, "neutral")
+    // Double negation: "no es sin anuncios" / "isn't ad-free" HAS ads.
+    .replace(new RegExp("\\b(no es|no son|isn['’]?t|is not|aren['’]?t|are not)\\s+sin\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    .replace(/\b(no es|isn['’]?t|is not) (ads?[- ]free)\b/g, "con anuncios")
+    .replace(/\b(no es|isn['’]?t|is not) ((credit[- ]card|card)[- ]free)\b/g, "con tarjeta")
+    .replace(/\b(no es|isn['’]?t|is not) (watermark[- ]free)\b/g, "con marca de agua")
+    .replace(/\b(no es|isn['’]?t|is not) (training[- ]free)\b/g, "con entrenamiento")
+    // "no es una prueba gratuita" is no-trial, never trialOnly;
+    // "no es cerrado/comercial" negates that adjective.
+    .replace(/\b(no es|no son|isn['’]?t|is not|aren['’]?t|are not) (una? |a |an )?(prueba gratuita|prueba|trial)\b/g, "sin prueba")
+    .replace(/\b(no es|no esta|no son|no estan|isn['’]?t|is not|aren['’]?t|are not) (cerrado|cerrada|cerrados|cerradas|closed)\b/g, "sin cerrado")
+    .replace(/\b(no es|isn['’]?t|is not) (comercial|commercial)\b/g, "sin uso comercial")
+    // Verbal negation ES: no tiene/pide/hace falta/requiere/exige X.
+    .replace(new RegExp("\\b(no|nunca|jamas)\\s+(tiene|tienen|tenga|tengan|hay|pide|piden|pida|pidan|requiere|requieren|exige|exigen|necesita|necesitan|incluye|incluyen|muestra|muestran|pone|ponen|usa|usan)\\s+" + A29 + N29 + "\\b", "g"), "sin $3")
+    .replace(new RegExp("\\b(no hace falta|no es necesario|no es necesaria|no necesitas|no necesito|sin necesidad de|sin que (?:pida|tenga|requiera|exija)|que no (?:tenga|pida|requiera|exija))\\s+" + A29 + N29 + "\\b", "g"), "sin $2")
+    .replace(/\bno hace falta (registrarse|registro)\b/g, "sin registro")
+    // Verbal negation EN: isn't/doesn't (have/require/need) X.
+    .replace(new RegExp("\\b(doesn['’]?t|does not|don['’]?t|do not|isn['’]?t|is not|aren['’]?t|are not|has no|have no|never)\\s+(?:have |require |need |include |show |use |ask for )?" + A29 + N29 + "\\b", "g"), "sin $2")
+    .replace(/\b(doesn['’]?t|does not|don['’]?t|do not|never) train( on (my |your )?data)?\b/g, "sin entrenamiento")
+    .replace(new RegExp("\\bnever\\s+(?:has|have|requires|needs|includes|shows)\\s+" + A29 + N29 + "\\b", "g"), "sin $1")
+    // Quantifiers: cero/0/nunca/evita/zero/never/avoid X = sin X.
+    .replace(new RegExp("\\b(cero|0|nunca|jamas|evita|evitar|evitando|evito|quiero evitar|zero|never|avoid|avoiding)\\s+" + A29 + N29 + "\\b", "g"), "sin $2")
+    .replace(/\b(cero|zero) (coste|costo|cost|charge)\b/g, "gratis")
+    // Positive verbal requirement: hace falta / pide / exige X.
+    .replace(new RegExp("\\b(hace falta|es necesario|es necesaria|se requiere|requiere|pide|exige)\\s+" + A29 + N29 + "\\b", "g"), "con $2")
+    // Postposed si/yes: "anuncios si" / "ads yes" = con anuncios;
+    // "gratis si" / "free yes" is just gratis/free.
+    .replace(new RegExp("\\b" + N29 + "\\s+(si|yes)\\b", "g"), "con $1")
+    .replace(/\b(gratis|gratuito|gratuita|free) (si|yes)\b/g, "$1")
+    // General EN plurals of decision nouns (tarjetas/pruebas keep
+    // their flashcard/testing meaning outside decision contexts).
+    .replace(/\bcredit cards\b/g, "credit card")
+    .replace(/\baccounts\b/g, "account")
+    .replace(/\bexpirations\b/g, "expiration")
+    .replace(/\badvertisements\b/g, "advertising")
+    .replace(/\badverts\b/g, "ads")
+    // Postposed no quiero / not needed for every decision noun.
+    .replace(new RegExp("\\b" + N29 + "\\s+no (quiero|necesito|busco)\\b", "g"), "sin $1")
+    .replace(new RegExp("\\b" + N29 + "\\s+not (needed|required|wanted)\\b", "g"), "sin $1")
+    // Anteposed si/yes and "pero si X": consume, intent is con X.
+    .replace(new RegExp("\\b(?:pero |but )?(?:si|yes)\\s+" + A29 + N29 + "\\b", "g"), "con $1");
   raw = raw.replace(/\banuncios publicitarios\b/g, "anuncios")
            .replace(/\btarjeta (bancaria|de debito|de pago)\b/g, "tarjeta")
            .replace(/\b(entrenamiento con datos|training data|data training)\b/g, "entrenamiento")
@@ -610,6 +694,7 @@ function parseQuery(q) {
     (m, neg, a, rest) => neg + " " + a + rest.replace(/\s*\/\s*/g, " " + neg + " "));
   // Loop: a triple list ("sin tarjeta ni anuncios ni entrenamiento")
   // needs the propagation applied again to the rewritten text.
+  let negatedOrScope = false;
   for (let i = 0; i < 6; i++) {
     // Connectors: ni/nor/o/or/and/y, comma lists, Oxford ", and/y/&",
     // and the ; & + : - separators people type ("sin tarjeta;
@@ -622,6 +707,7 @@ function parseQuery(q) {
       "\\b(sin|no quiero|no necesito|no busco|nada de|evitar|without|no|not|neither|ni)\\s+(?:a\\s+|an\\s+|una?\\s+|the\\s+)?" +
       DECISION_NOUN + "(?:\\s*,\\s*(?:and\\s+|y\\s+|&\\s*)?|\\s*[;:&+]\\s*|\\s+-\\s+|\\s+(?:ni|nor|o|or|and|y)\\s+)(?:a\\s+|an\\s+|una?\\s+|the\\s+)?" + DECISION_NOUN + "\\b", "g"),
       (m, neg, a, b) => { const n = ["neither", "ni", "not"].includes(neg) ? "sin" : neg;
+        if (/\s(o|or)\s/.test(m)) negatedOrScope = true;
         return `${n} ${a} ${n} ${b}`; });
     if (next === raw) break;
     raw = next;
@@ -648,7 +734,12 @@ function parseQuery(q) {
            .replace(/\bwithout (cerrado|cerrada|closed|closing)\b/g, "sin cerrado")
            .replace(/\bwithout (prueba gratuita|prueba|trial)\b/g, "sin prueba");
   raw = raw.replace(/\bpero\b/g, " ");
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", taxonomyKind: "", union: null, access: null, excludedCountries: [], openSource: false, noSignup: false, closedOnly: false, signupRequired: false };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, hasExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null, neutral: false, accessExact: null, country: "", countries: [], creditOnly: false, sortFreeFirst: false, freeApi: false, taxonomy: "", taxonomyKind: "", union: null, access: null, excludedCountries: [], openSource: false, noSignup: false, closedOnly: false, signupRequired: false, negatedOrScope, neutralNouns: [] };
+  parsed.neutralNouns = [...raw.matchAll(/\bneutral (tarjeta(?: de credito)?|credit cards?|cards?|anuncios|publicidad|ads|advertising|advertisements|adverts|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial|registro|signup|sign up|registration|cuenta|account|vencimiento|caducidad|expiry|expiration|cerrado|cerrada|closed)\b/g)].map((m) => m[1]);
+  if (parsed.neutralNouns.length || /\bneutral\b/.test(raw)) parsed.neutral = true;
+  // The neutral noun itself is consumed: "con o sin prueba" must not
+  // leak trialOnly, "con o sin cerrado" must not leak closedOnly.
+  raw = raw.replace(/\bneutral (tarjeta(?: de credito)?|credit cards?|cards?|anuncios|publicidad|ads|advertising|advertisements|adverts|marca de agua|watermark|uso comercial|commercial use|entrenamiento|training|creditos|credits|prueba gratuita|prueba|trial|registro|signup|sign up|registration|cuenta|account|vencimiento|caducidad|expiry|expiration|cerrado|cerrada|closed)\b/g, "neutral");
   // "fotos o videos" / "images or videos" is a UNION, not an AND that
   // only services doing both survive. Decision connectors were already
   // propagated above ("sin tarjeta o anuncios"); neutral "con o sin"
@@ -792,11 +883,11 @@ function parseQuery(q) {
   // Positive signup beside no-signup contradicts ("sin registro con
   // registro", "registro sin registro"): never a silent list that
   // honours only one side.
-  if (/\b(con registro|registro requerido|registro obligatorio|con cuenta|cuenta requerida|signup required|sign up required|registration required|account required|with signup|with registration)\b/.test(raw) ||
+  if (/\b(con registro|con signup|con sign up|con registration|con account|signup requerido|registro requerido|registro obligatorio|con cuenta|cuenta requerida|signup required|sign up required|registration required|account required|with signup|with registration)\b/.test(raw) ||
       (parsed.noSignup && /\b(registro|signup|sign up|registration)\b/.test(raw))) {
     parsed.signupRequired = true;
     if (parsed.noSignup) parsed.contradiction = "signup";
-    raw = raw.replace(/\b(con registro|registro requerido|registro obligatorio|con cuenta|cuenta requerida|signup required|sign up required|registration required|account required|with signup|with registration|registro|signup|sign up|registration)\b/g, " ").trim();
+    raw = raw.replace(/\b(con registro|con signup|con sign up|con registration|con account|signup requerido|registro requerido|registro obligatorio|con cuenta|cuenta requerida|signup required|sign up required|registration required|account required|with signup|with registration|registro|signup|sign up|registration)\b/g, " ").trim();
   }
   // Self-hosted (autohospedado): evidence keyword group, not hosting.
   if (/\b(autohospedad\w*|autohospedar|autoalojad\w*|self[- ]host\w*)\b/.test(raw)) {
@@ -812,7 +903,7 @@ function parseQuery(q) {
   // Negated free ("no free", "sin gratis", "paid only") is a hard
   // has_free_tier=false intent, never freeOnly: the word "free" inside
   // the negation must not invert the request.
-  const NO_FREE_RE = /\b(no (recurring )?free tier|without (a )?free tier|sin nivel gratuito|sin tier gratuito|no tiene (nivel )?gratuito|paid only|only paid|solo de pago|de pago solamente|es de pago|son de pago|pagado|pagada|planes? de pago|servicios? de pago|no free|not free|sin gratis|no gratis|no es gratis)\b/;
+  const NO_FREE_RE = /\b(no (recurring )?free tier|without (a )?free tier|sin nivel gratuito|sin tier gratuito|no tiene (nivel )?gratuito|paid only|only paid|solo de pago|de pago solamente|es de pago|son de pago|pagado|pagada|planes? de pago|servicios? de pago|no free|not free|sin gratis|no gratis|no es gratis|no es gratuito|no es gratuita|no son gratuitos|no son gratuitas|sin gratuito|sin gratuita|isn['’]?t free|is not free|aren['’]?t free|are not free|no tiene nivel gratuito|no tienen nivel gratuito|gratuito no|gratuita no|gratis no|free no|no gratuito|no gratuita|no tiene plan gratuito|no tienen plan gratuito|no hay plan gratuito|doesn['’]?t have a free tier|does not have a free tier|doesnt have a free tier|no tiene free tier)\b/;
   parsed.noFreeOnly = NO_FREE_RE.test(raw) || raw === "de pago";
   let rawFree = raw.replace(new RegExp(NO_FREE_RE.source, "g"), " ");
   if (raw === "de pago") rawFree = " ";
@@ -878,6 +969,7 @@ function parseQuery(q) {
         parsed.hasExpire = true;
       }
       else if (key === "noCredits") { parsed.noTrial = true; if (!parsed.noFreeOnly) parsed.freeOnly = true; }
+      else if (key === "creditOnly") parsed.creditOnly = true;
       else if (key) {
         // Same field required both ways in one query ("sin anuncios con
         // anuncios") is a contradiction, never a silent overwrite.
@@ -891,6 +983,8 @@ function parseQuery(q) {
       rest = rest.replace(new RegExp(re.source, "g"), " ");
     }
   }
+  if (parsed.closedOnly)
+    rest = rest.replace(/\b(con )?(cerrad\w*|clausurad\w*|closed|shut down)\b/g, " ");
   // Bare expiry noun beside never-expires contradicts both orders
   // ("sin vencimiento vencimiento"): the remaining noun is the
   // positive expiry intent, never a text group beside the negation.
@@ -953,6 +1047,137 @@ function parseQuery(q) {
     !parsed.country && !parsed.excludedCountries.length && !parsed.access && !parsed.creditOnly && !parsed.sortFreeFirst && !parsed.freeApi &&
     !parsed.taxonomy && !parsed.noSignup && !parsed.closedOnly &&
     !parsed.signupRequired && !Object.keys(parsed.require).length;
+  return parsed;
+}
+
+/* Intent signature + parser spans (cycle29): removing a chip must
+   remove exactly the tokens that created that intent and must never
+   invert the rest ("sin tarjeta o anuncios" minus no-card is "sin
+   anuncios", never bare positive "anuncios"). Spans are found by
+   re-parsing every token-span removal (with an optional "sin"/
+   "without" repair for negated lists) and keeping the removal that
+   drops the target intent, introduces no opposite/new intent, and
+   preserves the most other intents. */
+function intentKeys(parsed) {
+  const keys = new Set();
+  for (const k of ["freeOnly","noFreeOnly","noCard","noExpire","hasExpire",
+      "trialOnly","noTrial","excludeClosed","closedOnly","noSignup",
+      "signupRequired","creditOnly","freeApi","openSource","sortFreeFirst",
+      "neutral","negatedOrScope"])
+    if (parsed[k]) keys.add(k);
+  if (parsed.access) keys.add("access:" + parsed.access);
+  if (parsed.accessExact) keys.add("accessExact:" + parsed.accessExact);
+  if (parsed.taxonomy) keys.add("taxonomy:" + parsed.taxonomy);
+  if (parsed.union) {
+    keys.add("union");
+    parsed.union.forEach((side, i) => keys.add("unionSide:" + i + ":" + side));
+  }
+  for (const c of parsed.countries || []) keys.add("country:" + c);
+  for (const c of parsed.excludedCountries || []) keys.add("excluded:" + c);
+  for (const [k, v] of Object.entries(parsed.require || {}))
+    keys.add("req:" + k + ":" + v);
+  for (const g of parsed.groups || [])
+    keys.add("group:" + (g.alts || []).join("|"));
+  if (parsed.contradiction) keys.add("contradiction:" + parsed.contradiction);
+  return keys;
+}
+const OPPOSITE_KEYS = {
+  freeOnly: ["noFreeOnly"], noFreeOnly: ["freeOnly"],
+  noCard: ["req:card_required:true"],
+  "req:card_required:true": ["noCard", "req:card_required:false"],
+  "req:card_required:false": ["req:card_required:true"],
+  noExpire: ["hasExpire"], hasExpire: ["noExpire"],
+  trialOnly: ["noTrial"], noTrial: ["trialOnly"],
+  excludeClosed: ["closedOnly"], closedOnly: ["excludeClosed"],
+  noSignup: ["signupRequired"], signupRequired: ["noSignup"],
+};
+function oppositeKeys(key) {
+  const out = [...(OPPOSITE_KEYS[key] || [])];
+  const m = key.match(/^req:([^:]+):(true|false)$/);
+  if (m) out.push("req:" + m[1] + ":" + (m[2] === "true" ? "false" : "true"));
+  return out;
+}
+function computeSpans(q, parsed, onlyKey) {
+  const tokens = norm(q || "").trim().split(/\s+/).filter(Boolean);
+  const base = intentKeys(parsed);
+  const spans = {};
+  // Union sides: explicit token ranges between o/or connectors.
+  if (parsed.union) {
+    const cuts = [];
+    tokens.forEach((t, i) => { if (t === "o" || t === "or") cuts.push(i); });
+    if (cuts.length === parsed.union.length - 1) {
+      let start = 0;
+      parsed.union.forEach((side, i) => {
+        const end = i < cuts.length ? cuts[i] : tokens.length;
+        spans["unionSide:" + i] = { start, end, replacement: "",
+          text: tokens.slice(start, end).join(" ") };
+        start = end + 1;
+      });
+    }
+    spans.union = { start: 0, end: tokens.length, replacement: "",
+      text: tokens.join(" ") };
+  }
+  for (const key of base) {
+    if (onlyKey && key !== onlyKey) continue;
+    if (key === "union" || key.startsWith("unionSide:") ||
+        key.startsWith("group:") || key.startsWith("contradiction:"))
+      continue;
+    let best = null;
+    for (let start = 0; start < tokens.length; start++)
+      for (let end = start + 1; end <= tokens.length; end++)
+        for (const replacement of (/\b(without|or|ads|card|watermark|training|commercial|free|yes)\b/.test(tokens.join(" "))
+              ? ["", "without", "sin"] : ["", "sin", "without"])) {
+          const cand = [...tokens.slice(0, start),
+            ...(replacement ? [replacement] : []),
+            ...tokens.slice(end)].join(" ");
+          const cp = parseQueryCore(cand);
+          const ck = intentKeys(cp);
+          if (ck.has(key)) continue;
+          if (oppositeKeys(key).some((o) => ck.has(o) && !base.has(o)))
+            continue;
+          if (cp.contradiction && !parsed.contradiction) continue;
+          // Taxonomy and its text group are the same intent:
+          // "chat con o sin tarjeta" minus neutral is "chat"
+          // (taxonomy), not a lost group plus a new taxonomy.
+          const equiv = (k, set) => set.has(k) ||
+            (k.startsWith("group:") &&
+             set.has("taxonomy:" + k.slice(6).split("|")[0])) ||
+            (k.startsWith("taxonomy:") &&
+             [...set].some((x) => x.startsWith("group:") &&
+               x.slice(6).split("|").includes(k.slice(9))));
+          let preserved = 0, lost = 0, added = 0;
+          for (const k of base) {
+            if (k === key) continue;
+            if (equiv(k, ck)) preserved++; else lost++;
+          }
+          for (const k of ck) if (!equiv(k, base)) added++;
+          const candToks = cand.split(/\s+/).filter(Boolean);
+          const DANGLING = new Set(["sin","no","ni","o","or","con","without",
+            "with","and","y","pero","but","de","la","el","los","las","una",
+            "un","a","an","the","que","hace","falta","tiene","pide"]);
+          let dangling = 0;
+          if (candToks.length && DANGLING.has(candToks[candToks.length - 1]))
+            dangling++;
+          if (candToks.length > 1 && DANGLING.has(candToks[0]) &&
+              !["sin","without","con","with","no"].includes(candToks[0]))
+            dangling++;
+          // Prefer removing the whole intent phrase over leaving its
+          // negator/verb behind ("no tiene anuncios" -> "", never
+          // "no tiene"), as long as other intents/groups survive.
+          const score = preserved * 10 - lost * 3 - added * 8
+            + (end - start) * 0.1 - dangling * 5
+            - (replacement ? 0.05 : 0);
+          if (!best || score > best.score)
+            best = { start, end, replacement, score,
+              text: tokens.slice(start, end).join(" ") };
+        }
+    if (best) spans[key] = best;
+  }
+  return spans;
+}
+function parseQuery(q, opts) {
+  const parsed = parseQueryCore(q);
+  if (opts && opts.spans) parsed.spans = computeSpans(q, parsed, typeof opts.spans === 'string' ? opts.spans : null);
   return parsed;
 }
 
@@ -1230,6 +1455,8 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (parsed.noTrial && s.has_free_tier === false && isTrialOffer(s)) return false;
   if (parsed.excludeClosed &&
       (s.service_status === "closed" || s.service_status === "winding_down")) return false;
+  if (parsed.closedOnly &&
+      !(s.service_status === "closed" || s.service_status === "winding_down")) return false;
   // Hard intent filters: only the confirmed required value passes;
   // the opposite value and unknown are both excluded (unknowns counted).
   if (!ignoreRequire) {
@@ -1496,7 +1723,7 @@ const FQSearch = { norm, tokenize, stem, stemTokens, SYN, PHRASES, STOP, GENERIC
   INTENT_FILTERS, INTENT_LABELS, parseQuery, decisionKeywords, indexService,
   scoreService, isNeverExpires, isTrialOffer, categoryLabel, useCaseLabel,
   CATEGORY_LABELS_ES, USE_LABELS_ES, CATEGORY_LABELS_EN, USE_LABELS_EN, accessLabel, TAXONOMY_LABELS,
-  compareName, NAME_COLLATOR, passesFilters, coreSearch, isRealFree, offerRank,
+  compareName, NAME_COLLATOR, passesFilters, coreSearch, isRealFree, offerRank, intentKeys,
   ISO_COUNTRIES, isIsoCountry, normalizeCountry };
 if (typeof module !== "undefined" && module.exports) module.exports = FQSearch;
 if (typeof globalThis !== "undefined") globalThis.FQSearch = FQSearch;

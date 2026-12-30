@@ -21,7 +21,7 @@
 - [Statistics](https://freequota.pages.dev/statistics/): free-tier statistics computed from the dataset
 - [Public SLO](https://freequota.pages.dev/slo/): coverage and freshness targets measured from the real dataset (also in Spanish at https://freequota.pages.dev/es/slo/)
 - [Methodology](https://freequota.pages.dev/methodology/): how verification works
-- [Dataset downloads](https://freequota.pages.dev/data/): JSON and CSV (MIT)
+- [Dataset downloads](https://freequota.pages.dev/data/): JSON and CSV (dataset CC BY 4.0, code MIT)
 - [Badge](https://freequota.pages.dev/badge/): embeddable verified-free-tier badge
 - [Weekly newsletter](https://freequota.pages.dev/newsletter/): one email a week at most, only with verified changes, double opt-in
 - [Claim your listing](https://freequota.pages.dev/claim/): free owner claim by domain proof; never affects ranking or verified status
@@ -48,7 +48,7 @@
 ## For agents
 
 - [Developer docs](https://freequota.pages.dev/developers/): JSON API + remote MCP, no auth
-- [API v1](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1): search/filter services, categories, changes, stats (MIT)
+- [API v1](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1): search/filter services, categories, changes, stats (dataset CC BY 4.0, code MIT)
 - [OpenAPI](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json)
 - MCP endpoint (Streamable HTTP, stateless): https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp — tools buscar_servicios, obtener_servicio, listar_categorias, cambios_recientes, estadisticas, historial_servicio
 - [llms-full.txt](https://freequota.pages.dev/llms-full.txt): every service, one line each with verified_at + source

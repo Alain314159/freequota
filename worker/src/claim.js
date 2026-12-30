@@ -144,24 +144,28 @@ export function domainMatchesService(domain, service) {
 // verified_at counts as incomplete until re-checked. This score is
 // about listing data only and is identical claimed or not.
 export function completeness(service, now = Date.now()) {
+  const present = (v) => !!v && !/^(unknown|none listed|not (stated|published|disclosed|listed)|n\/?a)\b/i.test(String(v).trim());
   const checks = [
-    ["tagline", !!service?.tagline],
-    ["category", !!service?.category],
-    ["free_tier", service?.has_free_tier === false || !!service?.free_tier],
+    ["tagline", present(service?.tagline)],
+    ["category", present(service?.category)],
+    ["free_tier", present(service?.free_tier)],
     ["card_required", typeof service?.card_required === "boolean"],
-    ["expires", service?.has_free_tier === false || !!service?.expires],
-    ["paid_from", !!service?.paid_from],
+    ["expires", service?.has_free_tier === false ? null : present(service?.expires)],
+    ["paid_from", present(service?.paid_from)],
     ["url", /^https:\/\//.test(service?.url || "")],
     ["source_url", /^https:\/\//.test(service?.source_url || "")],
-    ["access_type", !!service?.access_type],
+    ["access_type", present(service?.access_type)],
     ["verified_at_fresh", /^\d{4}-\d{2}-\d{2}$/.test(service?.verified_at || "") &&
       now - Date.parse(service.verified_at) >= -86400e3 &&
       now - Date.parse(service.verified_at) <= 90 * 86400e3],
   ];
-  const present = checks.filter(([, ok]) => ok).map(([f]) => f);
-  const missing = checks.filter(([, ok]) => !ok).map(([f]) => f);
-  return { percent: Math.round(100 * present.length / checks.length),
-    present, missing, verified_at: service?.verified_at || null };
+  const presentL = checks.filter(([, ok]) => ok === true).map(([f]) => f);
+  const missing = checks.filter(([, ok]) => ok === false).map(([f]) => f);
+  const not_applicable = checks.filter(([, ok]) => ok === null).map(([f]) => f);
+  const denom = presentL.length + missing.length;
+  return { percent: denom ? Math.round(100 * presentL.length / denom) : 0,
+    present: presentL, missing, not_applicable,
+    verified_at: service?.verified_at || null };
 }
 
 // Effective claim state: verified only inside the reconfirm window.

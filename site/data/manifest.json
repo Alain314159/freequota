@@ -12,7 +12,14 @@
   "partition": "services = with_real_free_tier + finite_free_open + winding_down_with_free_tier + without_free_tier",
   "generated_at": "2026-12-30",
   "latest_verified_at": "2026-12-30",
-  "license": "MIT",
+  "license": {
+    "code": "MIT",
+    "dataset": "CC-BY-4.0",
+    "dataset_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "FreeQuota by zorvanx — https://freequota.pages.dev",
+    "note": "CC BY covers the dataset compilation and requires attribution; it is additional to, and does not revoke, the MIT grant over the repository code."
+  },
+  "manifest_promise": "files{} carries SHA-256+bytes of every served site/data + site/api file and the repo mirrors listed, manifest.json itself excluded; a served file missing from files{} or with a different hash is stale or tampered.",
   "zenodo": {
     "concept_doi": "10.5281/zenodo.25769525",
     "version_doi": "10.5281/zenodo.25769526",
@@ -22,28 +29,28 @@
   "huggingface": "https://huggingface.co/datasets/zorvanx/freequota-free-tiers",
   "files": {
     "data/hf-kaggle/LICENSE.md": {
-      "sha256": "f360fbeb2ad6ac765a1a3291439f32a4eb78cc9a031a293d6b56911be9ea694a",
-      "bytes": 213
+      "sha256": "d0f9227fb57e892065a8d1b0afa5c301e673f869c0b7c6a6ab2dc673662faef6",
+      "bytes": 437
     },
     "data/hf-kaggle/README.md": {
-      "sha256": "b0aac49ca8f2288a41f3da6e699e64bd86c6ab487f9f9293cda67b5becc380b2",
-      "bytes": 6838
+      "sha256": "e4d9eedd72f5dec3bc1f3c5580518177c0e0dabbe3a8569f31e49351b74621a4",
+      "bytes": 7111
     },
     "data/hf-kaggle/kaggle-dataset-metadata.json": {
-      "sha256": "58df32e5915a2c7a156b2fbaa37a83796a35935822fbe265014ae9e199c5052e",
-      "bytes": 509
+      "sha256": "18e5ed68e5e130d2239e7439fb55ab31ec78c1fa79eecdde6b78e20c898539a9",
+      "bytes": 515
     },
     "data/hf-kaggle/services.csv": {
-      "sha256": "f9a4da948d010496d8f31f43fee7f4c701eb063a86a58e8c0a74521ecb7fc8e2",
-      "bytes": 503369
+      "sha256": "a43788efb7ad44ff343d511aa68f4dc815a969b9b4b8a81a0f484a5b62d9ee18",
+      "bytes": 503346
     },
     "data/hf-kaggle/services.json": {
-      "sha256": "0fc37979265bae077b50033d0fc530407d0071da7a72b58401412b70f9a56ad0",
-      "bytes": 1120448
+      "sha256": "f7ad416d013a8a115f724fb8cea27d4b0758eba10d39b60d64163d579f2a7bb8",
+      "bytes": 1120363
     },
     "data/regions-structured.json": {
-      "sha256": "865bb7b76002e1467726bb1308768128bf94373a2b381559729647fd70cd3df7",
-      "bytes": 133515
+      "sha256": "5d555e73a76fb7990422581fa4750dfc9b6ae4f012b3935b9952dc3286c7e486",
+      "bytes": 213309
     },
     "site/api/changes.json": {
       "sha256": "b6633b5374d055fe5e35ce22eede20197fff3e2d8d77e5e072a54443272ff9d5",
@@ -66,48 +73,48 @@
       "bytes": 148545
     },
     "site/data/ia3-b.json": {
-      "sha256": "764dbca954a908d8c9e081b7ea6e17d4244c63a577f29b54bebbd6ec06db6e27",
+      "sha256": "490396d1dac4665ee537548576b4fa7af73ba7bc8910c3e5590c9f8025b3f9bd",
       "bytes": 13320
     },
     "site/data/ia3a.json": {
-      "sha256": "32625a721abad6cf09fad75241c54fa0a14074077508ac9f37d2ecfec2cce886",
-      "bytes": 102593
+      "sha256": "551328f99db6d0fbea15b01c1b0b0b8e0a29feb03cd761417ac1274c05d5cb58",
+      "bytes": 102823
     },
     "site/data/index.html": {
-      "sha256": "cbf6635cf5f7eddd3738c84edbf0c915b2738a78ec93acf5dcf93635232c9aad",
-      "bytes": 7686
+      "sha256": "816355c0ea594b805fe69f59d2473350d282476c94b11fe966b0b75a405bec3f",
+      "bytes": 7719
     },
     "site/data/response3-b.json": {
-      "sha256": "15e5f09e8d4f39c137a2b7e57943a5c469d8d9544950d4aba2e9be31894f2d74",
-      "bytes": 75145
+      "sha256": "acc0c3084e6dab28494c2beae1ab2c1b35a220837697435473731fedd1e56fae",
+      "bytes": 75176
     },
     "site/data/schema.md": {
-      "sha256": "9233387d177ab258282df08ebd4698f1f8575338e67613af98a2a3ce64c1837f",
-      "bytes": 6597
+      "sha256": "7982fa257091631526ad3941eb1312c807ec859a9d8461e25d15e8925e8bfc09",
+      "bytes": 8473
     },
     "site/data/services-enrich.json": {
       "sha256": "ba74f69498a4b4bb1bd5712581bea22a17679badfececba57907a41f7797f4e5",
       "bytes": 199417
     },
     "site/data/services-lite.json": {
-      "sha256": "9e62db333bbd5367a2676246114bf037f28a9f6ea6732de7ca6355781316bb72",
-      "bytes": 730950
+      "sha256": "f099434c28550b0a7f6b92e176be631b299b4af2b81af2bd90f1d1cd8a06432c",
+      "bytes": 730895
     },
     "site/data/services.csv": {
-      "sha256": "f9a4da948d010496d8f31f43fee7f4c701eb063a86a58e8c0a74521ecb7fc8e2",
-      "bytes": 503369
+      "sha256": "a43788efb7ad44ff343d511aa68f4dc815a969b9b4b8a81a0f484a5b62d9ee18",
+      "bytes": 503346
     },
     "site/data/services.json": {
-      "sha256": "bfe3cb0db578d612522c3bf8e96195c4ac676a4b73355edca4253a5c5b6446cd",
-      "bytes": 1063514
+      "sha256": "fe2d2b974768afd4826204b668ac7d65b8938ccffaa2f7aed97d8a422f3e72f9",
+      "bytes": 1063452
     },
     "site/data/services.parquet": {
       "sha256": "be8ef572a282d5969ae6f502152d4bc3792b670bbf3b1c81cc8ac458c37c4d36",
       "bytes": 36515
     },
     "site/data/signed-manifest.json": {
-      "sha256": "e81af98eabe1877e1983379b1d2138d22bbc08b5a5462a0d1a5ff14e5240e9ca",
-      "bytes": 332
+      "sha256": "768ba1030795eaf8db8749c453330d6fb2366f5078bdd5793a0bb9d8d3a93d24",
+      "bytes": 489
     }
   }
 }

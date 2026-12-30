@@ -83,7 +83,7 @@ def main() -> None:
         f"({REPO_URL}/actions/workflows/weekly-check.yml) "
         f"[![Services](https://img.shields.io/badge/services-{len(services)}-blue)]"
         "(data/services.json) "
-        "[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)",
+        "[![License: MIT](https://img.shields.io/badge/code-MIT%20%7C%20dataset-CC%20BY%204.0-green)](LICENSE)",
         "",
         "**Verified free tiers for AI APIs and developer services** — real limits,",
         "whether a card is required, and when they expire. Every entry is checked",
@@ -96,7 +96,7 @@ def main() -> None:
         "(categorías, alternativas, comparaciones, cambios, estadísticas, datos, "
         "insignia, metodología; fichas en inglés) · "
         f"**Methodology:** {SITE_URL}methodology/  ",
-        f"📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, {len(services)} services: "
+        f"📦 **Dataset:** [`data/services.json`](data/services.json) (dataset CC BY 4.0, attribution required; code MIT, {len(services)} services: "
         f"{real_free} with a real free tier (recurring, open), {finite_free} with a finite free quota (open, does not renew), {winding_free} with a free tier but winding down, {without_free} with no free tier; last verified {latest}) · "
         f"CSV/schema/manifest {SITE_URL}data/ · Hugging Face dataset "
         "[zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) "
@@ -224,7 +224,7 @@ def main() -> None:
         "",
         "## License",
         "",
-        "MIT. Limits belong to their respective services; always confirm on the",
+        "Dataset compilation CC BY 4.0, attribution required (FreeQuota by zorvanx); code MIT. CC BY is additional and does not revoke the MIT grant. Limits belong to their respective services; always confirm on the",
         "official page before depending on a free tier in production.",
         "",
     ]

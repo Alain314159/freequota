@@ -1,9 +1,11 @@
 {
  "files": {
-  "data/services.json": "dd048f017b1399012ac92c0d5b0b02baa2eb9195a423b1975e723d222e582050",
-  "data/changes.json": "b41aa4329f3e80c3979c9f4412b14fe32d755127c6a1cfdad195a1adee52032c"
+  "/data/services.json": "fe2d2b974768afd4826204b668ac7d65b8938ccffaa2f7aed97d8a422f3e72f9",
+  "/data/changes.json": "b41aa4329f3e80c3979c9f4412b14fe32d755127c6a1cfdad195a1adee52032c"
  },
  "algorithm": "sha256",
- "signer": "zorvanx",
- "manifest_hash": "e0c7328abd9b19b6c915d77ac0b479fe5e115177fea225d680a505266ed8b682"
+ "signed": false,
+ "note": "Legacy unsigned hash manifest over the SERVED bytes; no cryptographic signature exists. Prefer /data/manifest.json.",
+ "generated_at": "2026-12-30",
+ "manifest_hash": "5871387fae54bffeeea24dfe9a1317cbee11701660c66e64f84c84ad69deff1d"
 }

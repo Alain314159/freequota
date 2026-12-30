@@ -162,6 +162,45 @@ def gate():
     add("manifest_all_served", not _man_bad,
         "; ".join(sorted(_man_bad)[:10])
         or f"{len(_served)} served files hashed, generated_at={_manifest.get('generated_at')}")
+    # Cycle29: region parity, signed-manifest honesty, licence.
+    _reg_bad=[]
+    for _s in services:
+        _rs=_s.get("region_structured") or {}
+        # services.json (repo) may not carry region_structured; the
+        # served/API copy does. Check whichever copy has it, plus
+        # excluded_countries codes are ISO-shaped.
+        for _c in _s.get("excluded_countries") or []:
+            if not re.fullmatch(r"[A-Z]{2}(-[0-9A-Z]+)?", _c):
+                _reg_bad.append(f"{_s.get('id')} bad code {_c}")
+    _served_svc=load("site/data/services.json",[])
+    for _s in _served_svc if isinstance(_served_svc,list) else []:
+        _rs=_s.get("region_structured")
+        if _rs is not None and list(_rs.get("excluded") or []) != list(_s.get("excluded_countries") or []):
+            _reg_bad.append(f"{_s.get('id')} region_structured.excluded != excluded_countries")
+    add("region_structured_parity", not _reg_bad,
+        "; ".join(_reg_bad[:10]) or "region_structured.excluded == excluded_countries, ISO codes")
+    _sm=load("site/data/signed-manifest.json",{})
+    _sm_bad=[]
+    if _sm.get("signed") is not False: _sm_bad.append("signed is not false")
+    for _rel,_hash in (_sm.get("files") or {}).items():
+        _path=ROOT/("site"+_rel if _rel.startswith("/data/") else _rel)
+        if not _path.exists() or _hl.sha256(_path.read_bytes()).hexdigest()!=_hash:
+            _sm_bad.append(f"hash {_rel}")
+    add("signed_manifest_honest", not _sm_bad,
+        "; ".join(_sm_bad[:10]) or "unsigned legacy manifest hashes served bytes")
+    _lic_bad=[]
+    for _rel in ("README.md","site/data/schema.md","site/llms.txt"):
+        _t=text(_rel)
+        if re.search(r"dataset MIT|Dataset MIT|dataset \(MIT",_t): _lic_bad.append(_rel)
+    if "CC BY 4.0" not in text("site/data/schema.md"): _lic_bad.append("schema no CC BY")
+    add("licence_surfaces", not _lic_bad,
+        ", ".join(_lic_bad) or "dataset CC BY 4.0 / code MIT on surfaces")
+    _schema=text("site/data/schema.md")
+    _undoc=[rel for rel in _served if rel.startswith("site/data/")
+            and rel.rsplit("/",1)[-1] not in _schema
+            and not rel.endswith("index.html")]
+    add("schema_documents_served", not _undoc,
+        ", ".join(_undoc[:10]) or "every served /data file described in schema")
     # CORS/cache headers for the public data/API aliases.
     _headers = text("site/_headers")
     _hdr_bad = []

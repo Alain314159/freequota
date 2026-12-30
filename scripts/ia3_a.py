@@ -72,6 +72,7 @@ def build():
         intents.append({"slug": slug, "intent": label, "verified_matches": sum(1 for s in services if pred(s)),
                         "url": f"/search/{slug}/", "unknown_never_counted_as_match": True})
     data = {
+      "generated_at": __import__("datetime").date.today().isoformat(),
       "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
       "metrics": {"services": len(services), "free": sum(1 for s in services if real_free(s)),
                   "finite_open": sum(1 for s in services if _offer(s)=="finite_free" and _status(s)=="open"),
@@ -84,12 +85,16 @@ def build():
       "category_gate": gate, "seo_intent": intents,
       "entity_offer_versions": [offer_version(s, by_id) for s in services],
       "corrections": corrections,
-      "public_private_plane": {"public": ["dataset MIT","accepted history","API/MCP read","signed manifest"],
+      "public_private_plane": {"public": ["dataset CC BY 4.0 (code MIT)","accepted history","API/MCP read","unsigned hash manifest (signed: false)"],
         "private_never_published": ["review queues","unverified signals","secrets","raw analytics","emails"]},
     }
-    manifest = {"files": {}, "algorithm": "sha256", "signer": "zorvanx"}
-    for rel in ("data/services.json","data/changes.json"):
-        manifest["files"][rel] = hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()
+    import datetime
+    manifest = {"files": {}, "algorithm": "sha256", "signed": False,
+                "note": "Legacy unsigned hash manifest over the SERVED bytes; no cryptographic signature exists. Prefer /data/manifest.json.",
+                "generated_at": datetime.date.today().isoformat()}
+    for rel, served in (("/data/services.json","site/data/services.json"),
+                        ("/data/changes.json","site/data/changes.json")):
+        manifest["files"][rel] = hashlib.sha256((ROOT/served).read_bytes()).hexdigest()
     manifest["manifest_hash"] = hashlib.sha256(json.dumps(manifest["files"],sort_keys=True).encode()).hexdigest()
     data["signed_manifest"] = manifest
     for rel in ("data/ia3a.json","site/data/ia3a.json"):
@@ -112,7 +117,7 @@ def build():
         return (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
           f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)} — FreeQuota</title>"
           + seo_head(title, description, path, lang="en")
-          + f"<link rel=stylesheet href=/styles.css?v=28></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
+          + f"<link rel=stylesheet href=/styles.css?v=29></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
           f"<p><a href=/>FreeQuota home</a> · <a href=/services/>All services</a> · <a href=/best/>Categories</a></p></main></body></html>")
     d = ROOT/"site/positioning"; d.mkdir(parents=True, exist_ok=True)
     (d/"index.html").write_text(page("What FreeQuota is",

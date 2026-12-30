@@ -259,13 +259,28 @@ import('./worker/src/agent-api.js').then(m => {
 class Cycle28GateMutation(unittest.TestCase):
     """Mutation tests: break a surface, the gate must name the check."""
 
+    def setUp(self):
+        # Mutations run on a tmp copy, never on served surfaces.
+        import publish_gate, shutil, tempfile
+        self._tmp = tempfile.TemporaryDirectory()
+        root = Path(self._tmp.name)
+        shutil.copytree(ROOT / "site", root / "site")
+        (root / "data").mkdir()
+        for n in ("services.json", "changes.json", "review-queue.json"):
+            shutil.copy2(ROOT / "data" / n, root / "data" / n)
+        shutil.copy2(ROOT / "README.md", root / "README.md")
+        self._root, self._gate = root, publish_gate
+        self._orig_root = publish_gate.ROOT
+        publish_gate.ROOT = root
+    def tearDown(self):
+        self._gate.ROOT = self._orig_root
+        self._tmp.cleanup()
     def _gate_checks(self):
-        import publish_gate
-        return {c["name"]: c for c in publish_gate.gate()["checks"]}
+        return {c["name"]: c for c in self._gate.gate()["checks"]}
 
     def test_mutations_fail_gate(self):
         # 1. Served bytes drift from the manifest.
-        target = ROOT / "site/api/levels.json"
+        target = self._root / "site/api/levels.json"
         original = target.read_bytes()
         try:
             target.write_bytes(original + b" ")
@@ -275,7 +290,7 @@ class Cycle28GateMutation(unittest.TestCase):
         finally:
             target.write_bytes(original)
         # 2. Badge wildcard typo + broken srcset + slash-less fragment.
-        page = ROOT / "site/badge/index.html"
+        page = self._root / "site/badge/index.html"
         original = page.read_bytes()
         try:
             page.write_bytes(original.replace(
@@ -291,7 +306,7 @@ class Cycle28GateMutation(unittest.TestCase):
         finally:
             page.write_bytes(original)
         # 3. Corrupt served JSON is a named load failure.
-        target = ROOT / "site/api/index.json"
+        target = self._root / "site/api/index.json"
         original = target.read_bytes()
         try:
             target.write_bytes(b"{not json")
@@ -326,6 +341,13 @@ class Cycle28MetaGuard(unittest.TestCase):
         self.assertIn("--refresh-manifest", wf["weekly-check.yml"])
         self.assertIn("--require-hashes -r .github/requirements-weekly.txt",
                       wf["weekly-check.yml"])
+        self.assertIn("--require-hashes -r .github/requirements-weekly.txt",
+                      wf["federated-ci.yml"])
+        self.assertIn("actions/upload-artifact@", wf["federated-ci.yml"])
+        self.assertIn("retention-days: 1", wf["federated-ci.yml"])
+        self.assertIn("id: tests", wf["weekly-check.yml"])
+        self.assertIn("steps.tests.outcome == 'success'", wf["weekly-check.yml"])
+        self.assertIn("steps.gate.outcome == 'success'", wf["weekly-check.yml"])
         dep = (ROOT / ".github/dependabot.yml").read_text()
         self.assertIn("github-actions", dep)
         self.assertIn("package-ecosystem: pip", dep)
@@ -334,10 +356,12 @@ class Cycle28MetaGuard(unittest.TestCase):
         self.assertGreaterEqual(req.count("--hash=sha256:"), 2)
 
     def test_cache_asset_v28(self):
-        self.assertIn('CACHE_VERSION = "28"',
-                      (ROOT / "worker/src/cache-proxy.js").read_text())
-        self.assertIn('ASSET_VERSION = "28"',
-                      (ROOT / "scripts/gen_pages.py").read_text())
+        cache = re.search(r'CACHE_VERSION = "(\d+)"',
+                          (ROOT / "worker/src/cache-proxy.js").read_text())
+        asset = re.search(r'ASSET_VERSION = "(\d+)"',
+                          (ROOT / "scripts/gen_pages.py").read_text())
+        self.assertTrue(cache and asset and int(cache.group(1)) >= 28)
+        self.assertEqual(cache.group(1), asset.group(1))
         for f in ("ia3_a", "ia3_b", "ia4b", "ideas2", "quarantine",
                   "response2_a", "response3_a", "response3_b",
                   "response_a", "system_improvements"):

@@ -1,6 +1,6 @@
 # 📡 FreeQuota
 
-[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-628-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Daily check](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml/badge.svg)](https://github.com/Alain314159/freequota/actions/workflows/weekly-check.yml) [![Services](https://img.shields.io/badge/services-628-blue)](data/services.json) [![License: MIT](https://img.shields.io/badge/code-MIT%20%7C%20dataset-CC%20BY%204.0-green)](LICENSE)
 
 **Verified free tiers for AI APIs and developer services** — real limits,
 whether a card is required, and when they expire. Every entry is checked
@@ -10,7 +10,7 @@ re-verification (unreviewed flags are not published).
 
 🌐 **Browse & filter:** https://freequota.pages.dev/  
 📰 **Changes:** https://freequota.pages.dev/changes/ · **En español:** https://freequota.pages.dev/es/ (categorías, alternativas, comparaciones, cambios, estadísticas, datos, insignia, metodología; fichas en inglés) · **Methodology:** https://freequota.pages.dev/methodology/  
-📦 **Dataset:** [`data/services.json`](data/services.json) (MIT, 628 services: 417 with a real free tier (recurring, open), 11 with a finite free quota (open, does not renew), 2 with a free tier but winding down, 198 with no free tier; last verified 2026-12-30) · CSV/schema/manifest https://freequota.pages.dev/data/ · Hugging Face dataset [zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) (package [`data/hf-kaggle/`](data/hf-kaggle/), synced by `scripts/export_dataset.py`, `--check` reports drift) · Zenodo archive by zorvanx, concept DOI [10.5281/zenodo.25769525](https://doi.org/10.5281/zenodo.25769525) (version DOI 10.5281/zenodo.25769526)  
+📦 **Dataset:** [`data/services.json`](data/services.json) (dataset CC BY 4.0, attribution required; code MIT, 628 services: 417 with a real free tier (recurring, open), 11 with a finite free quota (open, does not renew), 2 with a free tier but winding down, 198 with no free tier; last verified 2026-12-30) · CSV/schema/manifest https://freequota.pages.dev/data/ · Hugging Face dataset [zorvanx/freequota-free-tiers](https://huggingface.co/datasets/zorvanx/freequota-free-tiers) (package [`data/hf-kaggle/`](data/hf-kaggle/), synced by `scripts/export_dataset.py`, `--check` reports drift) · Zenodo archive by zorvanx, concept DOI [10.5281/zenodo.25769525](https://doi.org/10.5281/zenodo.25769525) (version DOI 10.5281/zenodo.25769526)  
 📰 **Weekly newsletter:** https://freequota.pages.dev/newsletter/ (one email a week at most, only with verified changes, double opt-in) · **Claim your listing (free):** https://freequota.pages.dev/claim/ (domain proof; never affects ranking or verified status)  
 🏷️ **Verified badge:** embed the dated per-service badge (shows its `verified_at` date) — docs https://freequota.pages.dev/badge/ · en español https://freequota.pages.dev/es/badge/  
 🤖 **Bot coverage:** 610 primary + 17 secondary = 627/628 entries have an automated check. Primary means the
@@ -1006,5 +1006,5 @@ re-verified by a human before the recorded limit is updated.
 
 ## License
 
-MIT. Limits belong to their respective services; always confirm on the
+Dataset compilation CC BY 4.0, attribution required (FreeQuota by zorvanx); code MIT. CC BY is additional and does not revoke the MIT grant. Limits belong to their respective services; always confirm on the
 official page before depending on a free tier in production.

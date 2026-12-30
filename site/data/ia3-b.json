@@ -60,9 +60,9 @@
    "coverage_pct": 24.8
   },
   "excluded_countries": {
-   "present": 24,
-   "missing_or_unknown": 604,
-   "coverage_pct": 3.8
+   "present": 23,
+   "missing_or_unknown": 605,
+   "coverage_pct": 3.7
   },
   "expires": {
    "present": 467,

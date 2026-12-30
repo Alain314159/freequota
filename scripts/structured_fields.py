@@ -75,7 +75,40 @@ def region_fields(s):
             if re.search(r"\b" + re.escape(name) + r"\b", sentence, re.I) \
                     and code not in excluded:
                 excluded.append(code)
-    if "oblasts of ukraine" in low and "UA" in excluded: excluded.remove("UA")
+    # UA is the WHOLE of Ukraine: only excluded when Ukraine itself
+    # is named as an excluded country, never when only Crimea /
+    # Donetsk / Luhansk (regions OF Ukraine, UA-43) are, and never
+    # when Ukraine is listed with regional exceptions.
+    if "UA" in excluded:
+        whole_ua = bool(re.search(
+            r"(?:including|except|restricted from|not available in|"
+            r"blocked from|sanctioned countries[^.]*?)\b[^.;]*"
+            r"(?<!regions of )(?<!oblasts of )(?<!region of )"
+            r"\bukraine\b(?! is listed)", low)) and not re.search(
+            r"ukraine is listed|regions of ukraine|oblasts of ukraine|"
+            r"region of ukraine", low)
+        # Explicit whole-country list item ("..., Ukraine and ...")
+        # still counts even beside a Crimea mention.
+        if re.search(r",\s*ukraine\s*(?:,|and\b)", low):
+            whole_ua = True
+        if not whole_ua:
+            excluded.remove("UA")
+    # Sanctioning authorities are not excluded countries: "embargoed
+    # by Canada", "sanctions by the EU, United States or Singapore",
+    # "U.S. sanctions" name who sanctions, not who is excluded.
+    for name, code in list(COUNTRIES.items()):
+        if code in excluded and re.search(
+                r"(?:embargoed|sanctioned|restricted) by (?:the )?"
+                + re.escape(name.lower()) + r"\b", low):
+            excluded.remove(code)
+    if "US" in excluded and re.search(
+            r"sanctions or embargoes by[^.;]*united states", low):
+        excluded.remove("US")
+    if "CA" in excluded and "embargoed by canada" in low:
+        excluded.remove("CA")
+    # "China (excluding Hong Kong SAR)" excludes China, not Hong Kong.
+    if "HK" in excluded and re.search(r"excluding hong kong", low):
+        excluded.remove("HK")
     m=re.search(r"\b(\d{2,3})\s+countries", low)
     count=int(m.group(1)) if m else None
     if excluded: scope="excluded-list"

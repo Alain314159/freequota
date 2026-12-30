@@ -1114,6 +1114,34 @@ const REQUIRE_STRIP = {
   "commercial_use_free:true": [/\b(con uso comercial|uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/g],
 };
 function removeIntentFromQuery(q, intentKey) {
+  // Parser spans first (cycle29): the span is the exact token range
+  // that created the intent, verified by re-parsing in search-core,
+  // so removal can never invert what remains ("sin tarjeta o
+  // anuncios" minus no-card -> "sin anuncios", never "anuncios";
+  // union minus a side keeps the other side, never AND).
+  try {
+    const parsed = parseQuery(q, { spans: intentKey });
+    const span = parsed.spans && parsed.spans[intentKey];
+    if (span) {
+      const toks = String(q || "").trim().split(/\s+/).filter(Boolean);
+      if (toks.length) {
+        let out = [...toks.slice(0, span.start),
+          ...(span.replacement ? [span.replacement] : []),
+          ...toks.slice(span.end)];
+        // Removing a union side also removes its o/or connector.
+        if (intentKey.startsWith("unionSide:")) {
+          const idx = Number(intentKey.split(":")[1]);
+          const normTok = (w) => String(w).toLowerCase().normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+          if (idx === 0 && out.length && ["o", "or"].includes(normTok(out[0])))
+            out = out.slice(1);
+          else if (out.length && ["o", "or"].includes(normTok(out[out.length - 1])))
+            out = out.slice(0, -1);
+        }
+        return out.join(" ").replace(/\s*[,;:&+]\s*$/g, "").trim();
+      }
+    }
+  } catch (e) { /* fall through to the regex strip below */ }
   const normWord = (w) => String(w || "").toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
   // Work on a normalized copy but keep a map back to original tokens:
@@ -1167,7 +1195,16 @@ function activeFilters() {
   if (state.q.trim()) {
     const parsed = parseQuery(state.q);
     const intent = (key, label) => out.push(["q:" + key, label]);
-    if (parsed.union) intent("union", t("any of: ", "cualquiera de: ") + parsed.union.join(" / "));
+    if (parsed.union) {
+      intent("union", t("any of: ", "cualquiera de: ") + parsed.union.join(" / "));
+      // Each side is its own visible, removable chip: the o/or scope
+      // is never hidden inside the union label alone.
+      parsed.union.forEach((side, i) =>
+        intent("unionSide:" + i, t("any of: ", "cualquiera de: ") + side));
+    }
+    if (parsed.negatedOrScope)
+      intent("negatedOrScope", t("\u201cor\u201d after a negation = neither (both excluded, from search)",
+        "\u00abo\u00bb tras negaci\u00f3n = ninguno (ambos excluidos, de la b\u00fasqueda)"));
     for (const c of parsed.countries || [])
       intent("country:" + c, t("Not known excluded: ", "No consta excluido: ") + c);
     for (const c of parsed.excludedCountries || [])
@@ -1179,7 +1216,11 @@ function activeFilters() {
     if (parsed.excludeClosed) intent("excludeClosed", t("Open only (from search)", "Solo abiertos (de la búsqueda)"));
     if (parsed.closedOnly) intent("closedOnly", t("Closed (from search)", "Cerrado (de la búsqueda)"));
     if (parsed.access) intent("access", t("Access: ", "Acceso: ") + parsed.access + t(" (incl. API + app)", " (incl. API + app)"));
-    if (parsed.neutral) intent("neutral", t("No preference stated (from search)", "Sin preferencia (de la búsqueda)"));
+    if (parsed.neutral) intent("neutral",
+      t("No preference", "Sin preferencia") +
+      ((parsed.neutralNouns || []).length
+        ? t(" on: ", " sobre: ") + parsed.neutralNouns.join(", ") : "") +
+      t(" (from search)", " (de la búsqueda)"));
     if (parsed.noCard) intent("noCard", t("No card (from search)", "Sin tarjeta (de la búsqueda)"));
     if (parsed.trialOnly) intent("trialOnly", t("Trial/credit only (from search)", "Solo prueba/crédito (de la búsqueda)"));
     if (parsed.noTrial) intent("noTrial", t("No trial (from search)", "Sin prueba (de la búsqueda)"));

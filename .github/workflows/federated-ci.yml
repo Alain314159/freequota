@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [validate, ia4b, seo, gate, worker, app]
+        shard: [validate, ia4b, seo, gate, worker, app, deps]
     steps:
       # Actions pinned to full commit SHAs (tags are mutable).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,5 +33,9 @@ jobs:
             seo) python3 -m unittest scripts.test_gen_pages_seo -v ;;
             gate) python3 scripts/export_dataset.py --check && python3 scripts/sync_search_core.py --check && python3 scripts/publish_gate.py ;;
             worker) node --test worker/test/*.test.js ;;
+            deps) pip install -q --require-hashes -r .github/requirements-weekly.txt && python3 scripts/ia3_a.py && python3 -c "import json,pyarrow.parquet as pq; rows=pq.read_table('site/data/services.parquet').to_pylist(); svc=json.load(open('data/services.json')); assert len(rows)==len(svc) and {r['id'] for r in rows}=={x['id'] for x in svc}; print('parquet ok',len(rows))" ;;
             app) node scripts/test_app.js && for f in scripts/test_*.py; do echo "== $f"; python3 "$f" || exit 1; done && python3 scripts/observatorio/tests/test_observatorio.py ;;
           esac
+      - if: matrix.shard == 'deps'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: parquet-qa, path: site/data/services.parquet, retention-days: 1, if-no-files-found: error}

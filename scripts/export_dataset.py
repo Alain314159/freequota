@@ -7,7 +7,7 @@ Generates:
   data/hf-kaggle/services.csv     Hugging Face / Kaggle package (upload manually)
   data/hf-kaggle/services.json    same, JSON copy
   data/hf-kaggle/README.md        dataset card (HF frontmatter + Kaggle notes)
-  data/hf-kaggle/LICENSE.md       license note (MIT, as the repo)
+  data/hf-kaggle/LICENSE.md       license note (dataset CC BY 4.0, code MIT)
   data/hf-kaggle/kaggle-dataset-metadata.json  Kaggle CLI metadata template
   worker/src/services-badge.js    minimal id -> badge info bundled in the Worker
   worker/src/dataset.js           agent API/MCP dataset bundled in the Worker
@@ -95,33 +95,26 @@ DESCRIPTIONS = {
     "generosity_score_min": "Generosity floor: known points (score if every unknown input were unfavourable); empty = not scored",
     "generosity_score_max": "Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored",
     "generosity_basis": "terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored",
+    "region_structured": "API-only: {status, excluded (same ISO codes as excluded_countries, named subset only, never complement-derived; UA-43 = Crimea + named oblasts, not whole UA), excluded_format, source_url, note}; excluded=[] with status unknown means no note published, never available everywhere",
     "listing_completeness_percent": "Listing completeness % over 10 checks; unknown never counts as present",
     "listing_completeness_missing": "Semicolon-separated completeness checks not met",
 }
 
 
-COUNTRIES = ["Cuba","China","Hong Kong","Macau","Russia","Belarus","Iran","North Korea","South Korea","Myanmar","Syria","Venezuela","Ukraine","United States","European Union","EU","UK","United Kingdom","Canada","India","Brazil","Turkey","Vietnam","Indonesia","Pakistan","Bangladesh","Nigeria","Egypt","Iraq","Afghanistan","Sudan","Yemen","Libya","Somalia"]
 def region_structured(s):
-    """Conservative structured region: only what the published note says.
-    Unknown stays unknown; no country is inferred from silence."""
+    """Structured region, derived from the SAME excluded_countries
+    the site/API filter on (ISO codes, UA-43 = Crimea only, never
+    whole UA unless Ukraine itself is excluded). Re-parsing country
+    names from the note invented exclusions ("UK" inside "Ukraine",
+    sanctioning authorities as excluded) and disagreed with
+    excluded_countries; the note is evidence, not a second list."""
     note = (s.get("regions") or "").strip()
-    src = s.get("regions_source_url")
-    if not note:
-        return {"status": "unknown", "excluded": [], "source_url": src,
-                "note": "No regional availability note published in the verified record."}
-    low = note.lower()
-    excluded = []
-    # Countries named after an exclusion cue in the same sentence.
-    for sentence in note.replace(";", ".").split("."):
-        sl = sentence.lower()
-        if any(cue in sl for cue in ("not on the list","not available","excluded","prohibit","restricted","sanction","not supported","unavailable","blocked")):
-            for c in COUNTRIES:
-                if c.lower() in sl and c not in excluded:
-                    excluded.append(c)
-    scope=s.get("region_scope")
-    status = scope if scope and scope!="unknown" else ("restricted" if excluded else "note_only")
-    return {"status": status, "excluded": excluded, "source_url": src, "note": note}
-
+    return {"status": s.get("region_scope") or "unknown",
+            "excluded": list(s.get("excluded_countries") or []),
+            "excluded_format": "ISO 3166 codes; UA-43 = Crimea and the Ukrainian oblasts named in the note, never whole Ukraine (UA)",
+            "source_url": s.get("regions_source_url"),
+            "note": note or "No regional availability note published "
+                            "in the verified record."}
 
 OFFER_TYPES = ("recurring_free", "finite_free", "trial_credit", "one_time_package",
                "paid_only", "unknown")
@@ -447,29 +440,40 @@ def api_free_tier(s):
     return True
 
 def listing_completeness(s, today=None):
-    """Same 10 checks as worker claim completeness(): percent + missing.
-    Unknown (null/absent) never counts as present."""
-    import datetime
+    """Same checks as worker claim completeness(): present/missing/
+    not_applicable. Unknown (null/absent/placeholder) never counts
+    as present; expires is not_applicable without a free tier, and
+    percent is over applicable checks only."""
+    import datetime, re as _re
     today = today or datetime.date.today()
     try:
-        fresh = (today - datetime.date.fromisoformat(s.get("verified_at") or "")).days <= 90
+        age = (today - datetime.date.fromisoformat(s.get("verified_at") or "")).days
+        fresh = 0 <= age <= 90
     except ValueError:
         fresh = False
+    def present(v):
+        return bool(v) and not _re.match(
+            r"(?i)(unknown|none listed|not (stated|published|disclosed|listed)|n/?a)\b",
+            str(v).strip())
     checks = [
-        ("tagline", bool(s.get("tagline"))),
-        ("category", bool(s.get("category"))),
-        ("free_tier", s.get("has_free_tier") is False or bool(s.get("free_tier"))),
+        ("tagline", present(s.get("tagline"))),
+        ("category", present(s.get("category"))),
+        ("free_tier", present(s.get("free_tier"))),
         ("card_required", isinstance(s.get("card_required"), bool)),
-        ("expires", s.get("has_free_tier") is False or bool(s.get("expires"))),
-        ("paid_from", bool(s.get("paid_from"))),
+        ("expires", None if s.get("has_free_tier") is False else present(s.get("expires"))),
+        ("paid_from", present(s.get("paid_from"))),
         ("url", str(s.get("url") or "").startswith("https://")),
         ("source_url", str(s.get("source_url") or "").startswith("https://")),
-        ("access_type", bool(s.get("access_type"))),
+        ("access_type", present(s.get("access_type"))),
         ("verified_at_fresh", fresh),
     ]
-    present=[k for k,ok in checks if ok]; missing=[k for k,ok in checks if not ok]
-    return {"percent": round(100*len(present)/len(checks)), "present": present,
-            "missing": missing, "verified_at": s.get("verified_at")}
+    present_=[k for k,ok in checks if ok is True]
+    missing=[k for k,ok in checks if ok is False]
+    na=[k for k,ok in checks if ok is None]
+    denom=len(present_)+len(missing)
+    return {"percent": round(100*len(present_)/denom) if denom else 0,
+            "present": present_, "missing": missing,
+            "not_applicable": na, "verified_at": s.get("verified_at")}
 
 def enrich_derived(s, trap_entry=None):
     """Set derived fields on a service dict in place and return it.
@@ -618,6 +622,41 @@ def main(argv=None):
         f"`generated_at` (manifest/API): {generated_at} — the date this "
         "export was generated; `latest_verified_at` is the newest "
         "per-service verification date. They are different facts.", "",
+        "## Licence", "",
+        "Code: MIT (`LICENSE` in the repo). Dataset compilation "
+        "(this file, services.json/csv/parquet, changes.json): "
+        "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) — "
+        "attribution required: \"FreeQuota by zorvanx — "
+        "https://freequota.pages.dev\" plus the snapshot date. The "
+        "CC BY grant is additional and does not revoke the MIT grant "
+        "over the repository; individual facts are not copyrighted, "
+        "CC BY covers the compilation/selection/annotations. See "
+        "`data/DATASET-LICENSE.md` in the repo.", "",
+        "## Served artefacts (every file under /data/ and /api/)", "",
+        "- `services.json` / `services-lite.json` / "
+        "`services-enrich.json` / `services.csv` / "
+        "`services.parquet` — the dataset (full / first-paint lite / "
+        "lazy enrich delta / flat CSV / Parquet).",
+        "- `changes.json` — confirmed changes; `confidence.json` — "
+        "per-entry confidence tiers; `schema.md` — this dictionary.",
+        "- `manifest.json` — counts, generated_at, licence and "
+        "SHA-256+bytes of EVERY served /data/ and /api/ file plus "
+        "the repo mirrors listed in `files` (itself excluded: a file "
+        "cannot hash itself). That is the whole promise: if a served "
+        "file is not in `files`, or its hash differs, the copy is "
+        "stale or tampered — regenerate, do not trust it.",
+        "- `signed-manifest.json` — legacy name, honestly UNSIGNED: "
+        "SHA-256 of the SERVED /data/services.json and "
+        "/data/changes.json bytes plus a hash of that map. No "
+        "cryptographic signature exists; `signed: false` says so. "
+        "Prefer manifest.json, which covers every served file.",
+        "- `ia3a.json`, `ia3-b.json`, `response3-b.json` — derived "
+        "analysis artefacts (positioning/metrics, field audit, "
+        "mutation/geography report) generated by scripts/ia3_a.py, "
+        "ia3_b.py and response3_b.py from the same dataset. They are "
+        "reports about the data, not dataset rows; counts in them "
+        "are as of their `generated`/`generated_for` stamp and the "
+        "manifest hash proves which bytes were served.", "",
         "## Changes dictionary (`changes.json` / API `/changes`)", "",
         "| Field | Meaning |", "|---|---|",
         "| `date` | Date the change was confirmed (YYYY-MM-DD) |",
@@ -638,7 +677,7 @@ def main(argv=None):
     write("site/data/schema.md", "\n".join(schema) + "\n")
 
     card = f"""---
-license: mit
+license: cc-by-4.0
 task_categories:
   - tabular-classification
   - text-retrieval
@@ -684,8 +723,12 @@ for changes. Live site: {SITE} · Source repo: {REPO}
 
 ## License
 
-MIT (see LICENSE.md). Free-tier limits belong to their respective services;
-always confirm on the official page before depending on a free tier.
+Dataset compilation: CC BY 4.0 (attribution required: "FreeQuota by
+zorvanx — https://freequota.pages.dev" plus the snapshot date; see
+LICENSE.md). Code in the source repo: MIT. The CC BY grant is
+additional and does not revoke the MIT grant over the repository.
+Free-tier limits belong to their respective services; always confirm
+on the official page before depending on a free tier.
 
 ## Kaggle
 
@@ -712,19 +755,23 @@ Hugging Face mirror:
   title = {{FreeQuota — verified free tiers of {len(services)} AI APIs and developer services}},
   url = {{https://doi.org/10.5281/zenodo.25769525}},
   doi = {{10.5281/zenodo.25769525}},
-  note = {{Dataset verified against official pricing pages; latest verification {verified_max}. MIT. Site: {SITE}}}
+  note = {{Dataset verified against official pricing pages; latest verification {verified_max}. Dataset CC BY 4.0, code MIT. Site: {SITE}}}
 }}
 ```
 """
     write("data/hf-kaggle/README.md", card)
     write("data/hf-kaggle/LICENSE.md",
-          "# License\n\nMIT, same as the FreeQuota repository "
-          f"({REPO}). Attribution appreciated: link {SITE}. "
+          "# License\n\nDataset compilation: CC BY 4.0 "
+          "(https://creativecommons.org/licenses/by/4.0/) — attribution "
+          "required: \"FreeQuota by zorvanx — " + SITE + "\" plus the "
+          "snapshot date. Code in the source repository: MIT "
+          f"({REPO}/blob/main/LICENSE). The CC BY grant is additional "
+          "and does not revoke the MIT grant over the repository. "
           "Service names, limits and trademarks belong to their owners.\n")
     write("data/hf-kaggle/kaggle-dataset-metadata.json", json.dumps({
         "title": "FreeQuota — verified free tiers of online services",
         "id": "YOUR_KAGGLE_USERNAME/freequota-free-tiers",
-        "licenses": [{"name": "MIT"}],
+        "licenses": [{"name": "CC BY 4.0"}],
         "keywords": ["free tier", "saas", "ai tools", "pricing"],
         "resources": [
             {"path": "services.csv", "description": "One row per service; see schema at " + SITE + "/data/schema.md"},
@@ -782,7 +829,7 @@ Hugging Face mirror:
         write("worker/src/dataset.js",
             "// GENERATED by scripts/export_dataset.py — do not edit by hand.\n"
             f"// {len(slim)} services, {free} with a free tier, "
-            f"verified up to {verified_max}. MIT.\n"
+            f"verified up to {verified_max}. Dataset CC BY 4.0, code MIT.\n"
             "export const META = " + json.dumps(meta, ensure_ascii=False) + ";\n"
             "export const SERVICES = "
             + json.dumps(slim, ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -825,7 +872,20 @@ Hugging Face mirror:
                      "+ winding_down_with_free_tier + without_free_tier",
         "generated_at": generated_at,
         "latest_verified_at": verified_max,
-        "license": "MIT",
+        "license": {"code": "MIT",
+                    "dataset": "CC-BY-4.0",
+                    "dataset_url": "https://creativecommons.org/licenses/by/4.0/",
+                    "attribution": "FreeQuota by zorvanx — " + SITE,
+                    "note": "CC BY covers the dataset compilation and "
+                            "requires attribution; it is additional "
+                            "to, and does not revoke, the MIT grant "
+                            "over the repository code."},
+        "manifest_promise": "files{} carries SHA-256+bytes of every "
+                            "served site/data + site/api file and the "
+                            "repo mirrors listed, manifest.json itself "
+                            "excluded; a served file missing from "
+                            "files{} or with a different hash is stale "
+                            "or tampered.",
         "zenodo": {
             "concept_doi": "10.5281/zenodo.25769525",
             "version_doi": "10.5281/zenodo.25769526",

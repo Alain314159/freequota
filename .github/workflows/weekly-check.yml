@@ -123,6 +123,7 @@ jobs:
           python3 scripts/export_dataset.py --refresh-manifest
           python3 scripts/ideas2.py --check-mirrors
       - name: Full test suite (after regeneration, no subset)
+        id: tests
         # Cycle26: the suite used to run BEFORE regeneration and only
         # a subset of test files, so it certified stale surfaces.
         # Every scripts/test_*.py runs here, after README/site/data/
@@ -506,7 +507,7 @@ jobs:
           OUTCOMES: >-
             validate=${{ steps.validate.outcome }}
             check=${{ steps.check.outcome }}
-            heartbeat=${{ steps.heartbeat.outcome }}
+            heartbeat=${{ steps.heartbeat.outcome }} tests=${{ steps.tests.outcome }} gate=${{ steps.gate.outcome }}
         run: |
           set -euo pipefail
           gh label create bot-health --color B60205 \
@@ -529,7 +530,7 @@ jobs:
         # (issue #2, opened 2026-12-18, still open after a week of
         # green runs). Only a run where validate, check and heartbeat
         # all succeeded closes it; anything else leaves it open.
-        if: ${{ !cancelled() && steps.validate.outcome == 'success' && steps.check.outcome == 'success' && steps.heartbeat.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.validate.outcome == 'success' && steps.check.outcome == 'success' && steps.tests.outcome == 'success' && steps.gate.outcome == 'success' && steps.heartbeat.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -540,7 +541,7 @@ jobs:
             --jq '[.[] | select(.title | contains("bot-health"))][0].number // empty')"
           if [ -n "$existing" ]; then
             gh issue comment "$existing" \
-              --body "Resolved on $(date -u +%F): daily free-tier check, validation and heartbeat all succeeded. Run: ${RUN_URL}"
+              --body "Resolved on $(date -u +%F): daily free-tier check, validation, tests, publish gate and heartbeat all succeeded. Run: ${RUN_URL}"
             gh issue close "$existing"
             echo "Closed bot-health issue #${existing} (healthy run)"
           else

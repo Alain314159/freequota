@@ -373,7 +373,7 @@ written = 0
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
 # Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
 # caches immediately; bump with the Worker CACHE_VERSION each cycle.
-ASSET_VERSION = "28"
+ASSET_VERSION = "29"
 PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
@@ -863,7 +863,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/es/apoyar/">Apoyar</a> '
             '· <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/" lang="en">English</a> '
-            f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
+            f'· <a href="{GITHUB}">Datos en GitHub (dataset CC BY 4.0, código MIT)</a>'
         )
         home = "/es/"
     else:
@@ -883,7 +883,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/#support">♥ Support</a> '
             '· <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/es/" lang="es">Español</a> '
-            f'· <a href="{GITHUB}">Dataset on GitHub (MIT)</a>'
+            f'· <a href="{GITHUB}">Dataset on GitHub (dataset CC BY 4.0, code MIT)</a>'
         )
         home = "/"
     return f"""<!DOCTYPE html>
@@ -2675,7 +2675,7 @@ every <a href="/services/">service page</a>). Where an official page
 does not state a card requirement, expiry or data policy, the dataset
 says so and the statistic above excludes it from the denominator —
 unknown is never counted as "no". The full dataset is downloadable
-(MIT) from the <a href="/data/">dataset page</a>; methodology is on the
+(CC BY 4.0, attribution required) from the <a href="/data/">dataset page</a>; methodology is on the
 <a href="/methodology/">methodology page</a>.</p>
 <p>Coverage and freshness targets, measured from this same dataset:
 the <a href="/slo/">public SLO page</a>.</p>
@@ -2752,7 +2752,7 @@ gratuito</th><th>Proporción</th></tr></thead>
 (URL de la fuente y fecha en cada ficha, en inglés). Cuando una página
 oficial no declara tarjeta, vencimiento o política de datos, los datos
 lo dicen y la estadística lo excluye del denominador: lo desconocido
-nunca cuenta como «no». Los datos completos se descargan (MIT) desde la
+nunca cuenta como «no». Los datos completos se descargan (CC BY 4.0, atribución obligatoria) desde la
 <a href="/es/data/">página de datos</a>; la metodología está en la
 <a href="/es/methodology/">página de metodología</a>.</p>
 <p>Objetivos de cobertura y frescura, medidos desde estos mismos datos:
@@ -3602,7 +3602,7 @@ category pages):</p>
 <ul>
 <li><strong>What it is:</strong> verified directory of {len(services)}
 AI/developer services, {free_count} with a real free tier, each record
-dated and sourced; open dataset (MIT; archived on Zenodo, DOI 10.5281/zenodo.25769525), JSON API and MCP for
+dated and sourced; open dataset (CC BY 4.0, attribution required; code MIT; archived on Zenodo, DOI 10.5281/zenodo.25769525), JSON API and MCP for
 agents, EN + ES.</li>
 <li><strong>Audience, honestly:</strong> traffic is still small and
 growing; we do not publish invented reach numbers. Live aggregate
@@ -3829,7 +3829,7 @@ seis páginas de categoría):</p>
 <ul>
 <li><strong>Qué es:</strong> directorio verificado de {len(services)}
 servicios de IA/desarrollo, {free_count} con nivel gratuito real, cada
-dato con fecha y fuente; datos abiertos (MIT; archivado en Zenodo, DOI 10.5281/zenodo.25769525), API JSON y MCP
+dato con fecha y fuente; datos abiertos (CC BY 4.0, atribución obligatoria; código MIT; archivado en Zenodo, DOI 10.5281/zenodo.25769525), API JSON y MCP
 para agentes, EN + ES.</li>
 <li><strong>Audiencia, con honestidad:</strong> el tráfico aún es
 pequeño y crece; no publicamos alcance inventado. Los contadores
@@ -4102,7 +4102,7 @@ dataset_ld = {
     "url": BASE + "/data/",
     "identifier": "https://doi.org/" + ZENODO_CONCEPT_DOI,
     "sameAs": ["https://doi.org/" + ZENODO_CONCEPT_DOI, HF_DATASET],
-    "license": "https://opensource.org/licenses/MIT",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": True,
     "creator": {"@type": "Organization", "name": "FreeQuota",
                 "url": BASE + "/"},
@@ -4124,7 +4124,7 @@ developers_body = f"""<h1>For agents &amp; developers</h1>
 API and a remote MCP server. No auth, no account. Every record carries
 <code>verified_at</code> and the official <code>source_url</code>;
 <code>card_required: null</code> means the official page is silent — never
-guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
+guess. Dataset compilation CC BY 4.0, attribution required (FreeQuota by zorvanx); code MIT.</p>
 <h2>JSON API (v1)</h2>
 <ul>
 <li><code>GET {WORKER}/api/v1</code> — index + stats</li>
@@ -4489,7 +4489,7 @@ alt="FreeQuota static badge snapshot (undated, may be stale)"></p>
 <h2>Not listed yet?</h2>
 <p>If your service is missing or its limits changed, open an issue or PR
 on <a href="{GITHUB}">GitHub</a> — every entry needs an official page
-proving the free tier. The full dataset is free to reuse (MIT) from the
+proving the free tier. The full dataset is free to reuse (CC BY 4.0, attribution required; code MIT) from the
 <a href="/data/">dataset page</a>.</p>
 {SUPPORT_LINE}"""
 written += write_if_changed(
@@ -4546,7 +4546,7 @@ alt="Insignia estática de FreeQuota, sin fecha, puede estar desactualizada"></p
 <p>Si tu servicio falta o sus límites cambiaron, abre un issue o PR en
 <a href="{GITHUB}">GitHub</a>: cada entrada necesita una página oficial
 que pruebe el nivel gratuito. Los datos completos son reutilizables
-(MIT) desde la <a href="/es/data/">página de datos</a>.</p>
+(CC BY 4.0, atribución obligatoria) desde la <a href="/es/data/">página de datos</a>.</p>
 {SUPPORT_LINE_ES}"""
 written += write_if_changed(
     SITE / "es" / "badge" / "index.html",
@@ -4741,7 +4741,7 @@ llms_lines += [
     f"- [Statistics]({BASE}/statistics/): free-tier statistics computed from the dataset",
     f"- [Public SLO]({BASE}/slo/): coverage and freshness targets measured from the real dataset (also in Spanish at {BASE}/es/slo/)",
     f"- [Methodology]({BASE}/methodology/): how verification works",
-    f"- [Dataset downloads]({BASE}/data/): JSON and CSV (MIT)",
+    f"- [Dataset downloads]({BASE}/data/): JSON and CSV (dataset CC BY 4.0, code MIT)",
     f"- [Badge]({BASE}/badge/): embeddable verified-free-tier badge",
     f"- [Weekly newsletter]({BASE}/newsletter/): one email a week at most, only with verified changes, double opt-in",
     f"- [Claim your listing]({BASE}/claim/): free owner claim by domain proof; never affects ranking or verified status",
@@ -4768,7 +4768,7 @@ llms_lines += [
     "## For agents",
     "",
     f"- [Developer docs]({BASE}/developers/): JSON API + remote MCP, no auth",
-    f"- [API v1](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1): search/filter services, categories, changes, stats (MIT)",
+    f"- [API v1](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1): search/filter services, categories, changes, stats (dataset CC BY 4.0, code MIT)",
     f"- [OpenAPI](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json)",
     f"- MCP endpoint (Streamable HTTP, stateless): https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp — tools buscar_servicios, obtener_servicio, listar_categorias, cambios_recientes, estadisticas, historial_servicio",
     f"- [llms-full.txt]({BASE}/llms-full.txt): every service, one line each with verified_at + source",

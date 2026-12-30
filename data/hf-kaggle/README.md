@@ -1,5 +1,5 @@
 ---
-license: mit
+license: cc-by-4.0
 task_categories:
   - tabular-classification
   - text-retrieval
@@ -91,8 +91,12 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 
 ## License
 
-MIT (see LICENSE.md). Free-tier limits belong to their respective services;
-always confirm on the official page before depending on a free tier.
+Dataset compilation: CC BY 4.0 (attribution required: "FreeQuota by
+zorvanx — https://freequota.pages.dev" plus the snapshot date; see
+LICENSE.md). Code in the source repo: MIT. The CC BY grant is
+additional and does not revoke the MIT grant over the repository.
+Free-tier limits belong to their respective services; always confirm
+on the official page before depending on a free tier.
 
 ## Kaggle
 
@@ -119,6 +123,6 @@ Hugging Face mirror:
   title = {FreeQuota — verified free tiers of 628 AI APIs and developer services},
   url = {https://doi.org/10.5281/zenodo.25769525},
   doi = {10.5281/zenodo.25769525},
-  note = {Dataset verified against official pricing pages; latest verification 2026-12-30. MIT. Site: https://freequota.pages.dev}
+  note = {Dataset verified against official pricing pages; latest verification 2026-12-30. Dataset CC BY 4.0, code MIT. Site: https://freequota.pages.dev}
 }
 ```
