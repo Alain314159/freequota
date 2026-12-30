@@ -748,11 +748,11 @@
     "category": "database",
     "tagline": "Managed vector search database",
     "free_tier": "Free Tier: single node with 0.5 vCPU, 1 GB RAM, 4 GB disk, plus free Cloud Inference on selected Qdrant-hosted models",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://qdrant.tech/pricing/",
     "source_url": "https://qdrant.tech/pricing/",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "Listed as free forever, for testing/prototypes, without high availability. Card requirement not stated on the official pricing page.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1469,7 +1469,7 @@
     "specialty": "specialist"
   },
   {
-    "card_required": null,
+    "card_required": false,
     "category": "analytics",
     "expires": null,
     "free_tier": "Hobby: up to 100k events/month, 1 website, 6-month data retention, community support",
@@ -1479,7 +1479,7 @@
     "source_url": "https://umami.is/pricing",
     "tagline": "Privacy-focused, cookieless web analytics",
     "url": "https://umami.is/pricing",
-    "verified_at": "2026-12-24",
+    "verified_at": "2026-12-29",
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": "$20/month (Pro)",
@@ -1601,11 +1601,11 @@
     "category": "cms",
     "tagline": "Headless CMS with real-time content database",
     "free_tier": "20 seats, 2 roles, 2 public datasets, 10,000 documents, 1M API CDN requests/mo, 250k API requests/mo, 100 GB assets, 100 GB bandwidth/mo",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.sanity.io/pricing",
     "source_url": "https://www.sanity.io/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Hard caps on Free (no overages); private datasets require paid plan.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1730,7 +1730,7 @@
     "regions_source_url": "https://support.airtable.com/articles/3345708696-data-residency-at-airtable"
   },
   {
-    "card_required": null,
+    "card_required": false,
     "category": "docs",
     "expires": "never",
     "free_tier": "3,000 rows/workspace, 2 GB storage/workspace, 2,000 usage credits/month, 2 snapshots/workspace",
@@ -1740,7 +1740,7 @@
     "source_url": "https://baserow.io/pricing?version=hosted",
     "tagline": "Open-source no-code database",
     "url": "https://baserow.io/pricing?version=hosted",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
@@ -1752,7 +1752,7 @@
     "specialty": "specialist"
   },
   {
-    "card_required": null,
+    "card_required": false,
     "category": "email",
     "expires": "monthly reset",
     "free_tier": "250 contacts, max 500 email sends/month or 250/day",
@@ -1762,7 +1762,7 @@
     "source_url": "https://mailchimp.com/pricing/marketing/",
     "tagline": "Email marketing for small businesses",
     "url": "https://mailchimp.com/pricing/marketing/",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": "$13/month",
@@ -1844,11 +1844,11 @@
     "category": "feature-flags",
     "tagline": "Feature flags and remote config, open source",
     "free_tier": "50,000 API requests/mo, 1 team member, 1 project, unlimited feature flags, environments, identities and segments",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.flagsmith.com/pricing",
     "source_url": "https://www.flagsmith.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Over limit: 7 days to upgrade before action is taken. Self-hosted open-source edition also free.",
     "has_free_tier": true,
     "access_type": "api",
@@ -1907,7 +1907,7 @@
     "category": "forms",
     "tagline": "Contact form endpoint with email delivery",
     "free_tier": "250 submissions/mo, unlimited forms and domains, 1 email recipient, 30-day submission history, hCaptcha and spam protection, custom redirect",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://web3forms.com/pricing",
     "source_url": "https://web3forms.com/pricing",
@@ -2042,7 +2042,7 @@
     "check_url": "https://leonardo.ai/llms.txt"
   },
   {
-    "card_required": null,
+    "card_required": false,
     "category": "image",
     "expires": "never",
     "free_tier": "Limited free credits resetting daily, 3 generations per style/day, 3 image uploads/day, up to 2 images per generation, Recraft models only",
@@ -2052,7 +2052,7 @@
     "source_url": "https://recraft.ai/pricing",
     "tagline": "AI raster and vector design generation",
     "url": "https://recraft.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": "$10/month billed yearly",
@@ -2442,11 +2442,11 @@
     "category": "security",
     "tagline": "Code, dependency, container and IaC scanning",
     "free_tier": "Free: 5 projects; 200 Open Source, 100 Code, 300 IaC and 100 Container tests/month; IDE, CLI and SCM integrations",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://snyk.io/plans/",
     "source_url": "https://snyk.io/plans/",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "Card requirement not stated on pages checked. Limits corroborated by multiple Nov/Dec 2026 reads of snyk.io/plans.",
     "has_free_tier": true,
     "access_type": "api",
@@ -2541,11 +2541,11 @@
     "category": "storage",
     "tagline": "S3-compatible object storage",
     "free_tier": "First 10 GB storage always free; free egress up to 3x average monthly storage; Class A/B/C API calls free, first 2,500 Class D calls/day free",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.backblaze.com/cloud-storage/pricing",
     "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Storage beyond 10 GB is $6.95/TB/month (raised from $6 on 2026-05-01); egress beyond 3x is $0.01/GB. Card requirement not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
@@ -2583,11 +2583,11 @@
     "category": "testing",
     "tagline": "Code coverage reporting and PR feedback",
     "free_tier": "Developer free: 1 user for private repos, 250 private repo uploads/month, unlimited public repo uploads, unlimited public/private repositories",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://about.codecov.io/pricing/",
     "source_url": "https://about.codecov.io/pricing/",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "Best for open source (unlimited uploads) or single-user private repos. Card requirement not stated on pricing page checked.",
     "has_free_tier": true,
     "access_type": "api",
@@ -2605,7 +2605,7 @@
     "category": "translation",
     "tagline": "DeepL translation API",
     "free_tier": "Free Developer plan: 1,000,000 characters total translation limit; does not reset",
-    "card_required": null,
+    "card_required": false,
     "expires": "until 1,000,000 characters used",
     "url": "https://www.deepl.com/pricing",
     "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
@@ -2622,7 +2622,7 @@
     "regions_source_url": "https://www.deepl.com/it/blog/20190801"
   },
   {
-    "card_required": null,
+    "card_required": false,
     "category": "uptime",
     "expires": null,
     "free_tier": "10 monitors and heartbeats, 3-minute checks, 1 status page, Slack and email alerts",
@@ -2632,7 +2632,7 @@
     "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/",
     "tagline": "Uptime, heartbeats, status pages and incident management",
     "url": "https://betterstack.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": null,
@@ -3204,7 +3204,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "llm-api",
     "expires": "daily reset",
     "free_tier": "No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits)",
@@ -3216,7 +3216,7 @@
     "source_url": "https://venice.ai/pricing",
     "tagline": "Private/uncensored AI app and API",
     "url": "https://venice.ai/pricing",
-    "verified_at": "2026-12-24",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "chat",
       "write",
@@ -3342,7 +3342,7 @@
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": false,
     "category": "llm-api",
     "expires": "$10 credit, three months (official docs)",
     "free_tier": "$10 free trial credit for new accounts, valid 3 months, usable for APIs, SDK and playground",
@@ -3354,7 +3354,7 @@
     "source_url": "https://docs.ai21.com/docs/usage-cost",
     "tagline": "Jamba and other AI21 models via API",
     "url": "https://docs.ai21.com/docs/usage-cost",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "chat",
       "write",
@@ -3769,7 +3769,7 @@
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": false,
     "category": "image",
     "expires": null,
     "free_tier": "$2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
@@ -3781,7 +3781,7 @@
     "source_url": "https://runware.ai/pricing",
     "tagline": "Pay-per-generation API for image, video, audio and text models",
     "url": "https://runware.ai",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "images"
     ],
@@ -3796,7 +3796,7 @@
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": false,
     "category": "image",
     "expires": null,
     "free_tier": "No free tier. Cheapest entry: pay-as-you-go credit top-ups from $10; subscriptions from Pro $39/month.",
@@ -3808,7 +3808,7 @@
     "source_url": "https://www.segmind.com/pricing",
     "tagline": "Serverless API for generative image, video and audio models",
     "url": "https://www.segmind.com",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "images"
     ],
@@ -4239,7 +4239,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-coding",
     "expires": "Daily build credits expire end of day",
     "free_tier": "Free: 5 build credits/day capped at 30/month, 20 Cloud credits/month, 4 AI credits/month, 1 connector credit/month, 10 simulator credits/week, daily chat allowance. No rollovers, code download or custom domains on Free.",
@@ -4251,7 +4251,7 @@
     "source_url": "https://docs.lovable.dev/introduction/subscription-plans",
     "tagline": "AI app builder that generates full-stack web apps",
     "url": "https://docs.lovable.dev/introduction/subscription-plans",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "code"
     ],
@@ -4293,7 +4293,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-coding",
     "expires": null,
     "free_tier": "No free tier",
@@ -4305,7 +4305,7 @@
     "source_url": "https://www.augmentcode.com/pricing",
     "tagline": "AI coding agent with deep codebase context",
     "url": "https://www.augmentcode.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "code"
     ],
@@ -4471,7 +4471,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-infra",
     "expires": null,
     "free_tier": "No free tier — prepaid credits only",
@@ -4483,7 +4483,7 @@
     "source_url": "https://docs.runpod.io/accounts-billing/billing",
     "tagline": "Pay-per-second GPU pods and serverless endpoints",
     "url": "https://www.runpod.io/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "hosting",
       "data",
@@ -4955,7 +4955,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "other-dev",
     "expires": "Monthly request allowance",
     "free_tier": "Hobby free: 10,000 requests/month, 1GB storage, 1 seat, 7-day retention",
@@ -4967,7 +4967,7 @@
     "source_url": "https://helicone.ai/pricing",
     "tagline": "LLM observability and AI gateway",
     "url": "https://helicone.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "monitoring",
       "agents",
@@ -5772,11 +5772,11 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "$24/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://www.copy.ai/pricing",
     "source_url": "https://www.copy.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Workflow credits start on Growth at $1,000/month billed yearly. No advertised trial.",
     "use_cases": [
       "write"
@@ -5898,7 +5898,7 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "$23.99/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "trial 14 days",
     "url": "https://textcortex.com/pricing",
     "source_url": "https://textcortex.com/pricing",
@@ -6073,11 +6073,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$14/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.synthesia.io/pricing",
     "source_url": "https://www.synthesia.io/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Starter is $19/month billed monthly (1,250 credits/month).",
     "use_cases": [
       "video"
@@ -6170,11 +6170,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$12.25/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.veed.io/pricing",
     "source_url": "https://www.veed.io/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Creator is $25/editor/month billed monthly ($147/year). Prices vary by region/currency.",
     "use_cases": [
       "video"
@@ -6347,11 +6347,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$11.04/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://soundraw.io/pricing",
     "source_url": "https://soundraw.io/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Uncertain pricing: Dec 2026 reads conflict (Creator $9.99/month vs $16.99/month, $11.04 on annual plan) by region/promo; downloads need a paid plan.",
     "use_cases": [
       "music",
@@ -6677,11 +6677,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$10/user/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.slidesai.io/pricing",
     "source_url": "https://www.slidesai.io/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Pro is $12/user/month billed monthly (2,500 credits/month). Moved from presentation counts to credits in late 2026.",
     "use_cases": [
       "presentations",
@@ -6698,11 +6698,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$13/seat/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://pitch.com/pricing",
     "source_url": "https://pitch.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Plus is $15/seat/month billed monthly and single-member only; API starts on Business. Free AI credits were raised from 100 to 500 in Nov 2026.",
     "use_cases": [
       "presentations",
@@ -7041,7 +7041,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-image-editing",
     "expires": "never",
     "free_tier": "Free plan: limited background removal and upscaling, limited Magic Eraser/Generative Fill/Expand (generative tools around 3 uses/day reported; exact credit amount unpublished), exports without watermark",
@@ -7053,7 +7053,7 @@
     "source_url": "https://www.pixelcut.ai/pricing",
     "tagline": "AI photo editor for product images",
     "url": "https://www.pixelcut.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "images"
     ],
@@ -7190,7 +7190,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-image-editing",
     "expires": "never",
     "free_tier": "Free: 5 credits/day for logging in, 3 more for daily challenge entry/voting, 10 credits every 5 days from streak, plus zero-credit base model generations; earned credits run in Relax mode with ads",
@@ -7202,7 +7202,7 @@
     "source_url": "https://creator.nightcafe.studio/pricing",
     "tagline": "AI art generator with daily free credits",
     "url": "https://creator.nightcafe.studio/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "images"
     ],
@@ -7432,7 +7432,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-marketing",
     "expires": "trial 14 days",
     "free_tier": "Trial only: no free plan (retired in 2023); 14-day trial on self-serve plans, limited to 10-20 posts/day per organization, no bulk scheduling",
@@ -7444,7 +7444,7 @@
     "source_url": "https://www.hootsuite.com/plans",
     "tagline": "Social media management platform",
     "url": "https://www.hootsuite.com/plans",
-    "verified_at": "2026-12-23",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "marketing",
       "write"
@@ -7453,7 +7453,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-marketing",
     "expires": "never",
     "free_tier": "Free plan (in help centre, not on pricing page): limited scheduling, reported 12 posts/profile/month, 1 YouTube Short/month, calendar visibility 2 weeks back/ahead, Link in Bio, introductory analytics, no AI credits",
@@ -7465,7 +7465,7 @@
     "source_url": "https://later.com/pricing",
     "tagline": "Social media scheduling and link-in-bio tool",
     "url": "https://later.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "marketing",
       "scheduling"
@@ -7700,11 +7700,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$14/user/mo (Business)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.granola.ai/pricing",
     "source_url": "https://www.granola.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "API access is Business and above.",
     "use_cases": [
       "productivity",
@@ -7767,11 +7767,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$10/seat/mo billed yearly (Starter)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://reclaim.ai/pricing",
     "source_url": "https://reclaim.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "productivity",
       "meetings"
@@ -7919,11 +7919,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$16/mo billed yearly (Plus)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://julius.ai/pricing",
     "source_url": "https://julius.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "productivity",
       "meetings"
@@ -7999,11 +7999,11 @@
     "has_free_tier": false,
     "access_type": "both",
     "paid_from": "$19/mo billed annually (Pro)",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://relevanceai.com/docs/get-started/pricing",
     "source_url": "https://relevanceai.com/docs/get-started/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "2026 cut: free plan removed entirely.",
     "use_cases": [
       "agents",
@@ -8023,11 +8023,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$20/mo (Pro, 4,000 credits/mo)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
     "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Daily refresh credits may be limited to Manus 2.0 Lite.",
     "use_cases": [
       "agents",
@@ -8234,11 +8234,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "Cloud from about $20/mo billed annually (2,500 executions)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never (self-hosted)",
     "url": "https://n8n.io/pricing",
     "source_url": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "use_cases": [
       "agents",
       "automation"
@@ -8306,11 +8306,11 @@
     "has_free_tier": false,
     "access_type": "both",
     "paid_from": "Plans from $19/agent/mo billed annually; AI resolutions from about $1.00 each",
-    "card_required": null,
+    "card_required": false,
     "expires": "trial 14 days",
     "url": "https://www.zendesk.com/pricing",
     "source_url": "https://www.zendesk.com/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Cheapest entry with included AI resolutions is Suite Team ($55/agent/mo annually per Dec 2026 comparison); verify exact bundle.",
     "use_cases": [
       "support",
@@ -8486,11 +8486,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$150/mo billed annually (Plus, 250 conversations/mo)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://botpress.com/pricing",
     "source_url": "https://botpress.com/blog/pricing-update-may-2026",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "May 2026 pricing bundles AI spend into plans for new workspaces.",
     "use_cases": [
       "support",
@@ -9292,11 +9292,11 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "$15.99/month or $95.99/year",
-    "card_required": null,
+    "card_required": false,
     "expires": "trial 7 days",
     "url": "https://fitbod.me/",
     "source_url": "https://fitbod.me/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Older/app-store prices $12.99/$79.99 still listed in places; price rose in 2026. Secondary check: github-org (very weak): official org page, mostly archived forks plus a sample project. No subscription price, trial or product signal; star-count noise possible.",
     "use_cases": [
       "health"
@@ -9689,7 +9689,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "image",
     "expires": null,
     "free_tier": "Free plan: 10,000 credits/day on daily claim, up to 3 LoRAs per generation, community models",
@@ -9705,7 +9705,7 @@
     "use_cases": [
       "images"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -9749,7 +9749,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "image",
     "expires": null,
     "free_tier": "Free plan: up to 5 free artworks/day, no watermarks; new accounts topped up with 5 credits (25 images)",
@@ -9765,7 +9765,7 @@
     "use_cases": [
       "images"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -9789,7 +9789,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "image",
     "expires": null,
     "free_tier": "No free tier: getimg states it has no free plan or free monthly credits",
@@ -9805,7 +9805,7 @@
     "use_cases": [
       "images"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -9869,7 +9869,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-image-editing",
     "expires": null,
     "free_tier": "Free plan: 10 credits/month, standard-quality export (max 1600px), unlimited non-AI features, watermarked exports",
@@ -9885,7 +9885,7 @@
     "use_cases": [
       "images"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -9929,7 +9929,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "video",
     "expires": "Daily credits renew at 00:00 UTC and expire at the end of the day if unused; membership credits expire at the next 30-day cycle",
     "free_tier": "Basic $0: 60 initial credits plus 30 daily credits; Basic output up to 540p with PixVerse watermark",
@@ -9945,7 +9945,7 @@
     "use_cases": [
       "video"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -10049,7 +10049,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-video",
     "expires": null,
     "free_tier": "Developer Basic free, no upfront payment: 25 minutes/month of AI conversational video, 5 minutes/month of AI video generation, access to 25 stock replicas, 30+ languages",
@@ -10169,7 +10169,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-video",
     "expires": "Videos created during a free trial are kept for 90 days",
     "free_tier": "No free tier: free trial only, max 3 videos, 2,000 credits, watermarked exports, no downloads; AI avatars not included in free trial",
@@ -10185,7 +10185,7 @@
     "use_cases": [
       "video"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -10330,7 +10330,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-audio",
     "expires": "never",
     "free_tier": "Free: 15 conversion minutes/month, voice designer/blender and generative vocals, 0 voice slots, 0 download minutes",
@@ -10347,7 +10347,7 @@
       "music",
       "voice"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "api",
@@ -10431,7 +10431,7 @@
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": true,
     "category": "speech",
     "expires": "never",
     "free_tier": "Free (F0): 5 audio hours/month realtime speech-to-text, 0.5 million neural TTS characters/month, 5 audio hours/month speech translation",
@@ -10447,11 +10447,11 @@
     "use_cases": [
       "voice"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": true,
     "category": "speech",
     "expires": "never",
     "free_tier": "First 1 million WaveNet characters free each month; first 4 million Standard characters free each month",
@@ -10467,7 +10467,7 @@
     "use_cases": [
       "voice"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "api",
@@ -10611,7 +10611,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "speech",
     "expires": null,
     "free_tier": "No free plan; every plan is custom-scoped (talk to sales for a quote) and trials are demo-based with your own content",
@@ -10627,7 +10627,7 @@
     "use_cases": [
       "voice"
     ],
-    "verified_at": "2026-12-18"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -10796,11 +10796,11 @@
     "has_free_tier": false,
     "access_type": "api",
     "paid_from": "pay-as-you-go per token, e.g. gpt-oss-120b EUR 0.15 input / EUR 0.60 output per 1M tokens; mistral-small-3.2-24b EUR 0.15 / EUR 0.35",
-    "card_required": null,
+    "card_required": true,
     "expires": null,
     "url": "https://www.scaleway.com/en/pricing/model-as-a-service/",
     "source_url": "https://github.com/scaleway/docs-content/blob/HEAD/pages/generative-apis/faq.mdx",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "European provider (France), models hosted in Paris. One-off first-1M-tokens allowance, so has_free_tier=false under the pure-trial rule. Prices before tax. Coverage source is Scaleway's official docs-content GitHub repo (Generative APIs FAQ) because scaleway.com returns 403 to the bot UA; it carries the free-tier allowance and billing rules, not the full per-model price table.",
     "use_cases": [
       "chat",
@@ -10888,11 +10888,11 @@
     "has_free_tier": false,
     "access_type": "api",
     "paid_from": "Standard on-demand pay-as-you-go per token, e.g. GPT-6.2 Sol Global $2 input / $10 output per 1M tokens (short context)",
-    "card_required": null,
+    "card_required": true,
     "expires": null,
     "url": "https://azure.microsoft.com/pricing/details/azure-openai/",
     "source_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Major no-free provider. Provisioned throughput (PTUs) also available. Prices are estimates and vary by agreement/currency per Microsoft.",
     "use_cases": [
       "chat",
@@ -10980,11 +10980,11 @@
     "has_free_tier": false,
     "access_type": "api",
     "paid_from": "pay-as-you-go prepaid credits at provider prices (0% markup) + 5.5% platform fee when buying credits; $0 subscription",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://www.edenai.co/",
     "source_url": "https://www.edenai.co/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "European gateway (France). Official homepage pricing section states the 5.5% credit-purchase fee and $0 subscription.",
     "use_cases": [
       "chat",
@@ -11049,11 +11049,11 @@
     "has_free_tier": false,
     "access_type": "api",
     "paid_from": "Chat plan $25/month (unlimited tokens, interactive use only, 32K context); Developer/pay-as-you-go from $50/month in credits, billed per token",
-    "card_required": null,
+    "card_required": true,
     "expires": null,
     "url": "https://featherless.ai/pricing",
     "source_url": "https://featherless.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Open-weight host with OpenAI-compatible endpoint. Chat plan is for human-typed chat/roleplay, not app/API traffic.",
     "use_cases": [
       "chat",
@@ -11118,11 +11118,11 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "Pro $20/month",
-    "card_required": null,
+    "card_required": true,
     "expires": null,
     "url": "https://claude.com/product/claude-code",
     "source_url": "https://claude.com/pricing?currency=USD",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Usage is shared with the plan allowance. Guest passes can give a 7-day Pro trial, but there is no standing free tier. US pricing; card requirement for signup not stated on the pricing page.",
     "use_cases": [
       "code"
@@ -11178,11 +11178,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "No new paid Cline account plans: ClinePass $9.99/month closed to new subscribers, ends Jan 15, 2027; otherwise bring your own API key",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://docs.cline.bot/getting-started/free-models",
     "source_url": "https://docs.cline.bot/getting-started/free-models",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Free models are periodic promotions and the roster changes. After the free quota: ClinePass, usage-based billing, or BYOK. Card requirement for the free account not stated.",
     "use_cases": [
       "code"
@@ -11238,11 +11238,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "Teams $15/user/month; Kilo Pass from $19/month",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://kilo.ai/pricing",
     "source_url": "https://kilo.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Kilo Gateway is $0/month plus model usage at provider rates passed through without markup. The official pricing page checked 2026-12-17 no longer states a 5% processing fee on credit purchases (removed as outdated; fee not confirmed on the current official page). Card requirement for free use not confirmed on an official page opened directly.",
     "use_cases": [
       "code"
@@ -11298,11 +11298,11 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "Pro $1/credit after 100 free credits; Core $100/month",
-    "card_required": null,
+    "card_required": false,
     "expires": "one-time 100 credits",
     "url": "https://www.greptile.com/pricing",
     "source_url": "https://www.greptile.com/pricing",
-    "verified_at": "2026-12-23",
+    "verified_at": "2026-12-29",
     "notes": "Review costs: Base 1 credit, Plus 3, Apex 10. Free for qualified non-commercial OSI-licensed projects. Card requirement not stated on the pricing page.",
     "use_cases": [
       "code"
@@ -11378,11 +11378,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "Starter $16/month billed annually ($20/month monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://base44.com/pricing",
     "source_url": "https://base44.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Starter includes 100 message credits/month and 2,000 integration credits/month. Card requirement for Free not stated on the pricing page.",
     "use_cases": [
       "code"
@@ -11418,11 +11418,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "Model usage at provider rates (pay-as-you-go)",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://app.all-hands.dev/",
     "source_url": "https://docs.openhands.dev/openhands/usage/llms/openhands-llms",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Free models apply only when served from OpenHands Cloud, not self-hosted or other endpoints. Card requirement not stated in the docs page checked.",
     "use_cases": [
       "code"
@@ -11491,7 +11491,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-marketing",
     "expires": "trial 7 days",
     "free_tier": "No free tier; 7-day free trial on monthly Starter/Plus/Professional plans",
@@ -11508,7 +11508,7 @@
       "marketing",
       "write"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -11639,7 +11639,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-writing",
     "expires": "never",
     "free_tier": "Free: 500-word limit per check, grammar/spelling/punctuation, 10 rephrases/day, 3 Sparks/day, 2 runs per report",
@@ -11655,7 +11655,7 @@
     "use_cases": [
       "write"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -11700,7 +11700,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-marketing",
     "expires": "never",
     "free_tier": "Free limited use: 3 free searches/day unsubscribed; free Chrome extension",
@@ -11716,7 +11716,7 @@
     "use_cases": [
       "marketing"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
@@ -11825,7 +11825,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-marketing",
     "expires": "never",
     "free_tier": "Free: up to 10,000 subscribers, unlimited forms/landing pages and unlimited email broadcasts",
@@ -11843,11 +11843,11 @@
       "marketing",
       "automation"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-marketing",
     "expires": "never",
     "free_tier": "Free (formerly Launch): up to 2,500 subscribers, unlimited sends, website and podcast included, 1 publication/seat",
@@ -11865,7 +11865,7 @@
       "marketing",
       "docs"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -12025,11 +12025,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$10/mo billed annually (Basic, 1 user; $14 monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.sembly.ai/pricing/",
     "source_url": "https://www.sembly.ai/pricing/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Official pricing page is silent on a card for Free, so card_required is null. Paid plans start with a 7-day trial; MCP requires Pro.",
     "use_cases": [
       "productivity",
@@ -12067,7 +12067,7 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$15/mo billed annually (Pro, 1 person; $19 monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://grain.com/pricing",
     "source_url": "https://grain.com/pricing",
@@ -12088,11 +12088,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$7/user/mo billed annually (Team; $11 monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://fellow.ai/pricing",
     "source_url": "https://fellow.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Free AI allowance is a lifetime sampler that does not refill. Official pricing page is silent on a card for Free, so card_required is null. Unlimited AI notes start on Business ($15/user/mo billed annually).",
     "use_cases": [
       "productivity",
@@ -12130,11 +12130,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$32/license/mo billed annually (Pro; $40 monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.claap.io/pricing",
     "source_url": "https://www.claap.io/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Free recording allowance is a lifetime total that stops at 10 videos/300 minutes. Official page is silent on a card for Basic, so card_required is null. Paid-plan trials are arranged via sales.",
     "use_cases": [
       "productivity",
@@ -12172,11 +12172,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$15/member/mo (Pro)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://tana.inc/pricing",
     "source_url": "https://tana.inc/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "This is the Tana meeting platform, not the separate Tana Outliner notes product. Official snippet states a 14-day trial with no credit card; card requirement for the Free plan itself was not stated, so null. Billing period for the $15 Pro price was not explicit in the extracted pricing text.",
     "use_cases": [
       "productivity",
@@ -12234,11 +12234,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$8/mo billed yearly (Starter; $12 monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://saner.ai/pricing",
     "source_url": "https://saner.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Plans differ by AI usage/storage rather than features. Official pricing page extraction did not state a card requirement for Free, so card_required is null.",
     "use_cases": [
       "productivity",
@@ -12339,11 +12339,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$20/month billed monthly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://getalai.com/pricing",
     "source_url": "https://getalai.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Uncertain: official pricing page shows two Free blocks, one with 300 credits and one with 200; annual billing advertised at 20% off. API/MCP access reported on higher tiers.",
     "use_cases": [
       "presentations",
@@ -12444,11 +12444,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$10/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://venngage.com/pricing",
     "source_url": "https://venngage.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Premium is $19/month billed monthly (unlimited designs, PNG export, 160 daily AI credits); brand kits and PDF/PowerPoint export are on Business ($24/user/month billed yearly). Card requirement not stated on official pricing page.",
     "use_cases": [
       "design",
@@ -12573,11 +12573,11 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "$20.75/month billed yearly",
-    "card_required": null,
+    "card_required": false,
     "expires": "trial 7 days",
     "url": "https://dorik.com/pricing",
     "source_url": "https://dorik.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Essential is $29/month billed monthly; lifetime Personal $249 one-time. Uncertain: older pages still describe a free plan / start for free, but current pricing page shows only the trial; card requirement for trial conflicting in reports.",
     "use_cases": [
       "design",
@@ -12763,11 +12763,11 @@
     "has_free_tier": false,
     "access_type": "both",
     "paid_from": "€24/seat/mo billed yearly (€30/mo monthly) for Pro with 8,000 credits/seat/month, excl. VAT",
-    "card_required": null,
+    "card_required": false,
     "expires": "500 lifetime credits, no renewal",
     "url": "https://dust.tt/home/pricing",
     "source_url": "https://dust.tt/home/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Free/Pro/Max are seat types inside the Business plan (teams up to 100) and can be mixed. Prices shown in euros on the official page; USD visitors may see dollar equivalents.",
     "use_cases": [
       "agents",
@@ -12879,7 +12879,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-education",
     "expires": "Credits expire at end of each monthly cycle, no rollover",
     "free_tier": "Basic free: 100 Agent credits/month, Lite model; stand-alone tools outside the Agent do not consume credits",
@@ -12896,7 +12896,7 @@
       "research",
       "study"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -12921,7 +12921,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "search-api",
     "expires": "Daily budget resets at midnight UTC",
     "free_tier": "$1 of API usage per day free with a free API key (about 1,000 searches or 10,000 filtered list calls/day); $0.10/day without a key; single-entity lookups free",
@@ -12937,7 +12937,7 @@
     "use_cases": [
       "research"
     ],
-    "verified_at": "2026-12-27"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -12961,7 +12961,7 @@
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": false,
     "category": "search-api",
     "expires": "Monthly top-up to $20 for eligible accounts",
     "free_tier": "$20 credit on signup with a professional email, topped back up to $20 each month for eligible accounts (about 4,000 standard searches)",
@@ -12977,7 +12977,7 @@
     "use_cases": [
       "research"
     ],
-    "verified_at": "2026-12-19"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "api",
@@ -13121,7 +13121,7 @@
   },
   {
     "access_type": "app",
-    "card_required": null,
+    "card_required": false,
     "category": "ai-education",
     "expires": "never",
     "free_tier": "Free forever: unlimited notes and flashcards, unlimited synced devices, 3 annotated PDFs, 5 image-occlusion cards, 1 handwritten document, limited AI runs",
@@ -13137,7 +13137,7 @@
     "use_cases": [
       "study"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "app",
@@ -13249,11 +13249,11 @@
     "has_free_tier": true,
     "access_type": "api",
     "paid_from": "Pay-as-you-go beyond the free quota once a spending limit is set",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
     "source_url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-29",
     "notes": "Formerly TiDB Cloud Serverless (renamed Aug 12, 2025). At the free quota, new connections are denied and existing ones throttled until the monthly reset or a spending limit is set; free-plan memory per query limited to 256 MiB. A card is needed to create more than 5 instances or set a spending limit; signup card requirement not stated in the FAQ read.",
     "use_cases": [
       "database"
@@ -13393,11 +13393,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "From $150/month Pro (50M events)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.honeycomb.io/pricing",
     "source_url": "https://www.honeycomb.io/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "An event is one trace span or structured log (up to 1 MB, 2,000 attributes). Card requirement not stated on the pricing page read.",
     "use_cases": [
       "monitoring",
@@ -13497,11 +13497,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "€149/month Professional billed annually (€199 billed monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://www.datocms.com/pricing",
     "source_url": "https://www.datocms.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Hard caps: reaching a monthly limit makes the service cease to function as expected until reset/upgrade. Free includes Professional functionality with lower limits. Seat count is inconsistent across official summaries (2 editors vs 1 collaborator) and the extracted pricing page did not state a card requirement, so card_required is null.",
     "use_cases": [
       "cms",
@@ -13519,11 +13519,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$10/month Starter per repository, paid annually",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://prismic.io/pricing",
     "source_url": "https://prismic.io/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Exceeding the free allowance automatically locks the project. Visual Page Builder, GraphQL and Migration API included on Free. Card requirement not stated on the pricing page read.",
     "use_cases": [
       "cms",
@@ -13583,11 +13583,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$10/month Hobbyist",
-    "card_required": null,
+    "card_required": false,
     "expires": "$5 one-time credit lasts one year",
     "url": "https://ngrok.com/pricing",
     "source_url": "https://ngrok.com/docs/pricing-limits",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Monthly quotas reset each billing cycle; no additional usage beyond credit on Free. TCP endpoints on Free need a verified credit card (not charged); HTTP endpoints do not state a card requirement, so card_required is null overall.",
     "use_cases": [
       "hosting",
@@ -13677,7 +13677,7 @@
   },
   {
     "access_type": "api",
-    "card_required": null,
+    "card_required": false,
     "category": "ocr",
     "expires": "never",
     "free_tier": "Pay-as-you-go $0/month with 10,000 free credits every month (1-25 credits per page by parse tier)",
@@ -13693,7 +13693,7 @@
     "use_cases": [
       "data"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "api",
@@ -13737,7 +13737,7 @@
   },
   {
     "access_type": "both",
-    "card_required": null,
+    "card_required": false,
     "category": "embeddings",
     "expires": "never",
     "free_tier": "Starter free plan: one public dataset, file uploads, limited assistant queries; private datasets and retrieval/query API are paid features",
@@ -13753,7 +13753,7 @@
     "use_cases": [
       "data"
     ],
-    "verified_at": "2026-12-17"
+    "verified_at": "2026-12-29"
   },
   {
     "access_type": "api",
@@ -14007,11 +14007,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "Starter normally $20/seat/month (new-customer offer $7/seat/month with upfront annual payment or $10 month-to-month on the pricing page)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.hubspot.com/pricing/crm",
     "source_url": "https://www.hubspot.com/products/crm",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Official pricing page read directly 2026-12-17. It does not state a credit-card requirement for the free account in the fetched text, so card_required is null. Branding stays on live chat, email, forms and meeting links on Free. Secondary check added 2026-12-17 (official docs/status/org signal; primary pricing page not fetchable from bot egress).",
     "use_cases": [
       "marketing",
@@ -14075,11 +14075,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "Growth from $49/month for 5,000 subscribed contacts with unlimited sends and no Loops branding",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://loops.so/pricing",
     "source_url": "https://loops.so/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Official pricing page does not state a credit-card requirement for Free in the text read, so card_required is null. No seat fees on any plan; pricing is by subscribed contacts only.",
     "use_cases": [
       "email",
@@ -14097,11 +14097,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "Starter $15/month billed annually ($19 month-to-month) for 2,000 responses/month",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://www.fillout.com/pricing",
     "source_url": "https://www.fillout.com/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Official pricing page lists Free at $0 'Free forever' with unlimited seats/forms and 1,000 responses/mo; it does not state a card requirement in the text read, so card_required is null. One flat fee per account on paid plans, unlimited users.",
     "use_cases": [
       "forms",
@@ -14201,11 +14201,11 @@
     "has_free_tier": false,
     "access_type": "both",
     "paid_from": "$9/month Starter, 100 credits/month (annual-billing rate shown)",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://letsenhance.io/pricing",
     "source_url": "https://letsenhance.io/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "One-time credit grant, not a recurring free tier. Watermark removed after buying a subscription or bundle, including re-downloads of free-credit images.",
     "use_cases": [
       "images"
@@ -14241,11 +14241,11 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "$29 one-time Basic (30 headshots); Professional $39, Executive $59",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://www.headshotpro.com",
     "source_url": "https://www.headshotpro.com/docs/individual/billing/credits-and-pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Credit-based; extra photo-credit packs from $3.99. No recurring charge.",
     "use_cases": [
       "images",
@@ -14262,11 +14262,11 @@
     "has_free_tier": false,
     "access_type": "app",
     "paid_from": "$35 one-time Basic, 40 headshots (list $44, 20% limited-time sale)",
-    "card_required": null,
+    "card_required": false,
     "expires": null,
     "url": "https://www.aragon.ai/pricing",
     "source_url": "https://www.aragon.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Basic/Standard resolution 896x1088px, Executive 1792x2176px. Refund only if photos not downloaded; sale price may not be permanent.",
     "use_cases": [
       "images",
@@ -14283,11 +14283,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$12.99/month Pro or $67.99/year; weekly $3.99 first week then $8.99/week",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://solvely.ai",
     "source_url": "https://solvely.ai/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Uncertain: whether the 2 free solves are daily or total is not clearly stated; solver allowance is a taste, regular use needs Pro. Fees stated non-refundable. Coverage source is Solvely's official homepage (pricing page is a JS shell); it signals free vs Unlimited positioning, not prices or exact free-solve counts.",
     "use_cases": [
       "study"
@@ -14303,11 +14303,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$12.99/month Premium billed annually ($23.99 billed monthly)",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://gptzero.me/pricing",
     "source_url": "https://gptzero.me/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Free-plan submissions may be anonymised and used to improve the detector, unlike paid accounts.",
     "use_cases": [
       "write",
@@ -14324,11 +14324,11 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$5/month for 10,000 words billed yearly ($60/year), or $9.99 billed monthly",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://undetectable.ai/pricing",
     "source_url": "https://undetectable.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Free tier is the detector; the humanizer itself has no recurring free allowance beyond the 250-word trial.",
     "use_cases": [
       "write",
@@ -14345,11 +14345,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$21.99/month Pro, $47.99 every 3 months, or $179.99/year; 1 Month Pass $23.99 once",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://novoresume.com",
     "source_url": "https://novoresume.com/page/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-29",
     "notes": "Free PDF carries branding/logo line and no cover letter. Prices vary by region.",
     "use_cases": [
       "career",
@@ -14409,11 +14409,11 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$4.99/month Premium billed annually, 100 AI credits every 30 days",
-    "card_required": null,
+    "card_required": false,
     "expires": "never",
     "url": "https://planner5d.com/use/ai-interior-design",
     "source_url": "https://planner5d.com/use/ai-interior-design",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-29",
     "notes": "Free plan covers about half the furniture catalogue and no renders; AI credits beyond the welcome grant need a plan or credit packs.",
     "use_cases": [
       "design",

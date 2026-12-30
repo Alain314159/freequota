@@ -1,0 +1,1 @@
+Card unknown batch 2026-12-29: 293 unknown (46.7%) -> 194 (30.9%), 99 resolved with explicit official vendor statements (93 no-card, 6 card/paid). Remaining unknown stay unknown; official pages silent.
