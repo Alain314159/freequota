@@ -1,0 +1,11 @@
+name: huellas-shadow
+on: workflow_dispatch
+jobs:
+  huellas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/observatorio/huellas_actions.py
+      - uses: actions/upload-artifact@v4
+        with: {name: huellas, path: huellas-actions.json}
