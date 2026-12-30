@@ -1,0 +1,1963 @@
+{
+ "generated": "2026-12-29",
+ "services": 628,
+ "contradictions": [
+  {
+   "id": "google-gemini-api",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "free input/output tokens on limited models (e.g. gemini 4 hydrogen, gemini 3.8 flash, flash-lite models); per-project rpm/tpm/rpd limits are shown in ai studio,"
+  },
+  {
+   "id": "fly-io",
+   "rule": "card-true-but-text-no-card",
+   "severity": "high",
+   "evidence": "$5 of usage/month with a card on file, up to 3 machines and 3 sprites, volumes up to 5 gb each, 1 member, 1 managed postgres cluster on the $4 developer postgre"
+  },
+  {
+   "id": "amplitude",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "2m events/month, 10k session replays/month, unlimited seats, unlimited feature flags, 10 saved charts per org, 1-year data access official pricing faq: free pla"
+  },
+  {
+   "id": "mailerlite",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "250 subscribers, 2,500 monthly emails, 2 user seats no credit card required; official comparison page says free plan never expires. new signups also get 14 days"
+  },
+  {
+   "id": "honeybadger",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "developer: 1 user, unlimited projects, 5,000 errors/month, 50 mb/day performance & logging, 1 uptime monitor, 1 status page, 15-day error retention official pag"
+  },
+  {
+   "id": "honeybadger",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "developer: 1 user, unlimited projects, 5,000 errors/month, 50 mb/day performance & logging, 1 uptime monitor, 1 status page, 15-day error retention official pag"
+  },
+  {
+   "id": "mapbox",
+   "rule": "card-true-but-text-no-card",
+   "severity": "high",
+   "evidence": "per-product monthly free allowances, e.g. 50,000 gl js map loads, 25,000 mobile maps mau, 100,000 temporary geocoding requests, 100,000 directions requests, 50,"
+  },
+  {
+   "id": "axiom",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "personal: 500 gb/month data loading, 10 gb-hours/month query compute, 25 gb storage, 30-day retention, 1 user, 3 datasets, 3 monitors official pricing says perm"
+  },
+  {
+   "id": "grafana-cloud",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "10k metrics series, 50 gb logs, 50 gb traces, 50 gb profiles, 50k frontend sessions, 500 k6 virtual-user-hours/month, 3 users, 14-day retention official pages s"
+  },
+  {
+   "id": "inngest",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "50k executions/month, 500k events ingested/month, 5 concurrent steps, 5 seats, 100k queue depth, 50 realtime connections, 24-hour trace history no credit card r"
+  },
+  {
+   "id": "apify",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free plan: $5 of prepaid platform usage/month, $0.20/compute unit, 16 gb actor ram, 5 concurrent runs, community support unused $5 does not roll over; runs paus"
+  },
+  {
+   "id": "uptimerobot",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "50 monitors, 5-minute monitoring interval, basic status pages, 5 integrations official pricing says no credit card required; official comparison pages call it a"
+  },
+  {
+   "id": "make",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "1,000 credits/month, 2 active scenarios, 15-minute minimum interval between scheduled runs, 3,500+ apps; no access to the make api on free (api access starts on"
+  },
+  {
+   "id": "zapier",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "100 tasks/month, 1 user, unlimited zaps/tables/forms assets (tables up to 2,500 records, forms up to 10 form project pages) replacement for pipedream: its free "
+  },
+  {
+   "id": "venice-ai",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "no free tier for the api (free app plan: 10 text prompts/day, 15 image prompts/day, api access pay-with-credits) free plan is app-only; api calls consume purcha"
+  },
+  {
+   "id": "reka",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "vision api only: 3 hours (180 minutes) of indexed video including indexing, search and q&a no free tier for chat/llm api; vision-only. developer storage auto-de"
+  },
+  {
+   "id": "fal-ai",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "trial only: new fal agent signups get 3 free images/day and 3 free h3 max videos/day for the first 7 days, no subscription needed. no standing free tier for the"
+  },
+  {
+   "id": "luma-dream-machine",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier. cheapest entry: plus $30/month ($25/month billed yearly) with 10,000 credits/month. free trial credits are included on paid plans, amount not publ"
+  },
+  {
+   "id": "pika",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier. free plan ($0) includes 0 monthly credits (credit packs only); generation requires buying credits. free account can open all models with no waterm"
+  },
+  {
+   "id": "hailuo-minimax",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "trial only: free plan with 0 monthly credits; new users receive a one-time welcome package of free credits (amount not published in official terms), watermarked"
+  },
+  {
+   "id": "midjourney",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier. no free trial on midjourney.com or discord. only exception: limited trial in the separate niji journey mobile app, not the main service. secondary"
+  },
+  {
+   "id": "fireflies-ai",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free forever plan: unlimited transcription for shared bot meetings/chrome extension/mobile app, limited ai summaries, 400 minutes storage/team, 20 ai credits on"
+  },
+  {
+   "id": "github-copilot-free",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free $0: 2,000 inline completions/month, limited chat and agent usage (allowance unpublished), entry-level models, agent mode and cli included. official page: n"
+  },
+  {
+   "id": "bolt-new",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free forever: 300k tokens/day, 1m tokens/month, public/private projects, bolt branding on published sites. official page: free forever, no card required. tokens"
+  },
+  {
+   "id": "ollama-cloud",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier for cloud models — $0 subscription but every cloud request paid per token from purchased credits local models free on own hardware, not cloud. earl"
+  },
+  {
+   "id": "weaviate-cloud",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free forever $0: 1 database, 100,000 objects, 1gb memory, 10gb disk, embeddings up to 2,000 requests/day, query agent 1,000 requests/month no credit card requir"
+  },
+  {
+   "id": "zilliz-cloud",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free $0: 5gb storage, 2.5m vcus/month, up to 5 collections no credit card required on official page. free 5gb / 2.5m vcus per month is pitched at learning and p"
+  },
+  {
+   "id": "exa",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "starter free: $10 credits every month (resets 1st, no carryover), 10 search qps; plus one-time $10 onboarding bonus that never expires no payment method require"
+  },
+  {
+   "id": "firecrawl",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free $0: 1,000 credits/month (about 1,000 pages or 500 searches), 2 concurrent requests; optional pay-as-you-go top-ups on free (single-team): 2,500 credits per"
+  },
+  {
+   "id": "serper",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "one-time 2,500 free queries on signup; no recurring free plan no card required per official homepage reads nov-dec 2026. 2,500 one-time free queries, then cheap"
+  },
+  {
+   "id": "serper",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "one-time 2,500 free queries on signup; no recurring free plan no card required per official homepage reads nov-dec 2026. 2,500 one-time free queries, then cheap"
+  },
+  {
+   "id": "langsmith",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "developer $0/seat: 1 seat, up to 5,000 base traces/month included no credit card required; hard limit without payment method. "
+  },
+  {
+   "id": "gamma-app",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: 400 credits at signup (one-time, no refresh; more via referrals), up to 10 slides per prompt, pdf/pptx import and export no credit card required. credits "
+  },
+  {
+   "id": "quillbot-app",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "paraphrase up to 125 words in 2 modes, summarizer up to 1,200 words, humanize up to 125 words limited; unlimited paraphrases no credit card required. help page "
+  },
+  {
+   "id": "copy-ai",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier (free plan sunset after fullcast acquisition); cheapest entry is chat at $24/month billed yearly (5 seats, unlimited words in chat, no workflow cre"
+  },
+  {
+   "id": "rytr",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free forever: 1 connected source, 25 active relationships, 25 engage actions/month, 3 person research runs/month, daily briefing; writing allowance not publishe"
+  },
+  {
+   "id": "textcortex",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier (former 20-creations/day free plan removed); 14-day free trial, then premium from $23.99/user/month billed yearly prices exclude vat; included ai u"
+  },
+  {
+   "id": "wordtune",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free basic: 10 rewrites & ai suggestions/day, 3 ai summaries/month, unlimited spelling and grammar checks advanced is $13.99/month billed monthly; paid plans ha"
+  },
+  {
+   "id": "krisp",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier (permanent free plan removed in 2026); 7-day free trial with no card, then core from $8/user/month billed yearly developer api starter has no month"
+  },
+  {
+   "id": "riverside",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier (free plan replaced by trial in 2026); 14-day free trial with card required, then pro from $24/month billed yearly uncertain/conflicting: legacy ri"
+  },
+  {
+   "id": "beautiful-ai",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: 50 slides free, no credit card; 14-day pro/team trial also offered; students with .edu email get a free year one-off month of pro is $45. team $40/mo/user"
+  },
+  {
+   "id": "beautiful-ai",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "free: 50 slides free, no credit card; 14-day pro/team trial also offered; students with .edu email get a free year one-off month of pro is $45. team $40/mo/user"
+  },
+  {
+   "id": "designs-ai",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier: no free plan on official pricing; cheapest is go at $8.30/month billed annually ($99/year) with 1,000 credits/month in current promotional present"
+  },
+  {
+   "id": "surfer",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "trial only: no free plan; 7-day pro trial, card required, auto-renews into chosen plan unless cancelled. free standalone tools exist but are not a free plan unc"
+  },
+  {
+   "id": "predis-ai",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "trial only: free plan removed in 2026; 3-day trial, card required, charged when trial ends, payments non-refundable notable 2026 cut: former free plan (about 15"
+  },
+  {
+   "id": "hootsuite",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "trial only: no free plan (retired in 2023); 14-day trial on self-serve plans, limited to 10-20 posts/day per organization, no bulk scheduling uncertain: hootsui"
+  },
+  {
+   "id": "hootsuite",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "trial only: no free plan (retired in 2023); 14-day trial on self-serve plans, limited to 10-20 posts/day per organization, no bulk scheduling uncertain: hootsui"
+  },
+  {
+   "id": "squarespace-ai",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "trial only: no free plan; every site starts with a 14-day free trial, no card required, publishing requires a paid plan. paid basic includes only 10 one-time ai"
+  },
+  {
+   "id": "hypotenuse-ai",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier: no free plan or self-serve trial on current pricing page; basic and ecommerce enterprise are both custom quote-based and start with a sales demo n"
+  },
+  {
+   "id": "sunsama",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial with all features, no card required  "
+  },
+  {
+   "id": "relevance-ai",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier: free plan retired for new signups and existing accounts; existing free orgs must upgrade 2026 cut: free plan removed entirely. no free trial. self"
+  },
+  {
+   "id": "gumloop",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier or pro trial listed; enterprise custom pricing only (book a demo) 2026 cut: 5,000-credit/month free plan removed in late july 2026. "
+  },
+  {
+   "id": "relay-app",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier: service shut down in september 2026; free accounts deleted after 2026-08-15, paid after 2026-09-14 former free plan was 200 steps + 500 ai credits"
+  },
+  {
+   "id": "n8n-ai",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "self-hosted community edition free permanently on your own infrastructure (unlimited workflows/executions, sustainable use license); n8n cloud has only a 14-day"
+  },
+  {
+   "id": "intercom-fin",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial, no card required; fin priced per outcome on paid plans fin can run on external helpdesks at $0.99/outcome with a minimum monthl"
+  },
+  {
+   "id": "chatbase",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier; 7-day trial on self-serve plans, card required (hobby trial capped at 500 message credits) 2026 cut: former free plan (50 message credits/mo) remo"
+  },
+  {
+   "id": "polymer-search",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier for businesses; 7-day free trial, no card required (free classroom offering for students/educators) conflicting nov 2026 listing claims a new per-u"
+  },
+  {
+   "id": "quizlet",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free flashcards/games with ads; limited learn rounds per set and 1 practice test per set 7-day trial on annual plus plans; app-store prices differ. secondary ch"
+  },
+  {
+   "id": "jobscan",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: 5 resume scans/month plus builder with pdf/word downloads 7-day trial only on quarterly plan, card required for trial. coverage source is jobscan's offici"
+  },
+  {
+   "id": "jobscan",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "free: 5 resume scans/month plus builder with pdf/word downloads 7-day trial only on quarterly plan, card required for trial. coverage source is jobscan's offici"
+  },
+  {
+   "id": "jobscan",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free: 5 resume scans/month plus builder with pdf/word downloads 7-day trial only on quarterly plan, card required for trial. coverage source is jobscan's offici"
+  },
+  {
+   "id": "enhancv",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no permanent free tier; 7-day free plan with enhancv branding, then editing locks no card required for 7-day free plan per reports. "
+  },
+  {
+   "id": "enhancv",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no permanent free tier; 7-day free plan with enhancv branding, then editing locks no card required for 7-day free plan per reports. "
+  },
+  {
+   "id": "ramp",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free $0/user/month: cards, expense, bill pay and basic accounting automation for smaller teams plus has 30-day trial; business eligibility applies. "
+  },
+  {
+   "id": "quickbooks-online",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free $0 plan: 1 user, 2 invoices/month, 1 bank connection, no accountant access; ai mainly on paid plans 30-day trial of paid plans also offered; promos vary. "
+  },
+  {
+   "id": "getimg-ai",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier: getimg states it has no free plan or free monthly credits entry plan is $15/mo for 8,000 credits/month; monthly plan credits do not roll over. com"
+  },
+  {
+   "id": "snapedit",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free plan: 10 credits/month, standard-quality export (max 1600px), unlimited non-ai features, watermarked exports standard is $6/mo billed yearly (4,800 credits"
+  },
+  {
+   "id": "dreamina",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: 120 credits/day on us free web accounts (daily allowance varies by region); watermark-free downloads are a paid benefit basic usd 15/mo for 1,575 credits/"
+  },
+  {
+   "id": "hedra",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier listed on the official hedra play pricing page; after cancellation only limited watermarked generations remain available basic $20/mo billed monthl"
+  },
+  {
+   "id": "rime",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: $50 of usage every month across prism, mist v3, coda v2 and rime stt, no card required flex is pay-as-you-go with no monthly fee: mist v3 $0.030/min, coda"
+  },
+  {
+   "id": "soniox",
+   "rule": "free-but-trial-only-text",
+   "severity": "high",
+   "evidence": "soniox app free: smart scribe, translator and voice typing with free credits added every week (amount not published); the api itself has no free tier or signup "
+  },
+  {
+   "id": "turboscribe",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: 3 transcripts/day, files up to 30 minutes, 1 upload at a time, lower-priority queue, no credit card required unlimited plan removes the daily cap for one "
+  },
+  {
+   "id": "cleanvoice",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no ongoing free plan; free trial of 30 minutes of processed audio with all features, no credit card required pure trial, so has_free_tier is false. subscription"
+  },
+  {
+   "id": "landr",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan for downloads; unlimited free mastering previews before paying major no-free service included for comparison: previews are free and unlimited, but "
+  },
+  {
+   "id": "aiml-api",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan (official help centre: 'we don't offer a free plan'; sandbox mode is free but simulated) gateway/aggregator. unused service credits expire after 12"
+  },
+  {
+   "id": "claude-code",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free tier: the claude free plan does not include claude code; it requires a paid claude plan, a claude console (api) account, or a supported cloud provider u"
+  },
+  {
+   "id": "roomote",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "self-hosted roomote is free and open source (apache-2.0), model-agnostic/byok; you supply infrastructure and model access. roomote cloud offers a 7-day free tri"
+  },
+  {
+   "id": "coderabbit",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free plan: unlimited public/private repositories, pr summaries, and reviews in the vs code extension and cli, limited to 3 ide reviews and 3 cli reviews per dev"
+  },
+  {
+   "id": "qodo",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no permanent free tier; 14-day free trial with unlimited reviews/credits and no credit card required. qualified open-source projects can apply for free access p"
+  },
+  {
+   "id": "emergent",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free plan ($0/month): 10 free monthly credits, core platform features, web and mobile building; no credit card required. deploying/publishing an app requires a "
+  },
+  {
+   "id": "gitlab-duo",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free ai tier: the gitlab free plan includes no duo ai credits; duo requires purchased gitlab credits or a paid plan duo agent platform is billed in gitlab cr"
+  },
+  {
+   "id": "writer",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial of starter (up to 5 users, 5 playbooks, 3 active connectors), no credit card required official plans page publishes no dollar pr"
+  },
+  {
+   "id": "byword",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: 5 one-time article credits on signup, no credit card required, solo use, up to 3 domains free credits do not replenish monthly. api access starts on stand"
+  },
+  {
+   "id": "junia-ai",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free plan, no credit card required (limits not published on pricing page) uncertain yearly price: junia pages and dec 2026 reads show $27/month billed yearly no"
+  },
+  {
+   "id": "neuronwriter",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 7-day free trial on gold plan terms, no credit card required bronze: 2 projects, 25 content analyses, 15,000 ai credits/month. api access from gol"
+  },
+  {
+   "id": "se-ranking",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial (up to 10 projects, 750 tracked keywords/day, 20 ai prompts/day, 100k api credits), no credit card required; some free daily too"
+  },
+  {
+   "id": "sprout-social",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 30-day free trial, no credit card required essentials: up to 5 profiles, ai optimal send times. standard $199, professional $299, advanced $399/se"
+  },
+  {
+   "id": "socialbee",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial of pro, no credit card required bootstrap: up to 5 social profiles, ai content creation included on every plan. posting stops wh"
+  },
+  {
+   "id": "vista-social",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial, no credit card required professional: 2 users, 15 profiles, 1,000 ai credits. advanced $199/month, scale $449/month, enterprise"
+  },
+  {
+   "id": "instantly",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial, no credit card required (250 uploaded contacts, 1,000 emails, 100 credits) growth: unlimited email accounts/warmup, 1,000 conta"
+  },
+  {
+   "id": "read-ai",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: 5 meeting reports/transcripts per month, meetings up to 1 hour, summaries, transcription, personalized meeting coach, unlimited ask read search and basic "
+  },
+  {
+   "id": "sembly-ai",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free for 1 user: 5 meeting hours, transcription in 45+ languages, meeting notes/summaries, tasks, basic ai chat, 1 month meeting history, 2 clients, one-time 1,"
+  },
+  {
+   "id": "gong",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan and no self-serve free trial; pricing is by quote (per-user licenses plus a platform fee based on users supported). free collaborator access exists"
+  },
+  {
+   "id": "tana",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free forever: botless meeting agent for zoom, teams and google meet, unlimited meetings (fair use), 30 days of searchable meeting history (older meetings archiv"
+  },
+  {
+   "id": "akiflow",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan. 7-day full-access trial of pro, card required; subscription starts after the trial unless cancelled major no-free productivity tool. official akif"
+  },
+  {
+   "id": "storydoc",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no free tier; 14-day free trial with full editor, templates and 750 ai credits, no credit card required starter is $33/seat/month billed monthly (1,500 ai credi"
+  },
+  {
+   "id": "adobe-express",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: $0 with adobe account, no credit card required, essential tools, limited free daily generations (number unpublished; no monthly generative-credits allocat"
+  },
+  {
+   "id": "dorik",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan; 7-day free trial with full access, then a paid plan is required to keep the site online essential is $29/month billed monthly; lifetime personal $"
+  },
+  {
+   "id": "pipedream",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free $0 development-only plan, no card required, all features in development, unlimited team; production use requires a paid plan pricing changed in late 2026 t"
+  },
+  {
+   "id": "parallel-ai",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "launch: free hosted search mcp with variable personal-use limits and no billing; build accounts get up to $80 signup credit plus $5 free credit per month no car"
+  },
+  {
+   "id": "gauth",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free with limits: limited answers and ai queries on web/app; exact daily cap not published on the official site no price list on the website; prices from the us"
+  },
+  {
+   "id": "koyeb",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan for new users: new sign-ups must subscribe to pro ($29/month, $10 compute included) or above; each organization still gets one free web service (51"
+  },
+  {
+   "id": "redis-cloud",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free essentials database: 30 mb, 30 concurrent connections, 100 ops/sec, 5 gb monthly bandwidth, single database no replication/high availability or backups on "
+  },
+  {
+   "id": "kinde",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free forever: 10,500 monthly active users, 5 monthly active organizations, mfa, custom domain, 10 feature flags, 1 enterprise sso connection, unlimited dashboar"
+  },
+  {
+   "id": "logto-cloud",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: up to 50,000 mau, 50k access tokens/month, 3 applications, 1 machine-to-machine app, 3 social connectors, 1 custom domain, 1 webhook, 3-day audit log rete"
+  },
+  {
+   "id": "new-relic",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free tier per month: 100 gb data ingest, 1 full platform user, unlimited basic users, 500 synthetic checks, at least 8 days default retention no credit card req"
+  },
+  {
+   "id": "rollbar",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "permanent free: 5,000 occurrences/month, 1,000 session replays/month, 30-day retention, unlimited users and projects no credit card required. processing stops a"
+  },
+  {
+   "id": "svix",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: up to 50,000 messages/month, 50 messages/second, 7-day payload retention, embeddable webhooks ui, dispatch/stream/ingest no credit card required, no sla o"
+  },
+  {
+   "id": "scraperapi",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free plan: 1,000 api credits/month, 5 concurrent threads; new accounts also get a 7-day trial with 5,000 credits harder targets cost more credits (e.g. google/b"
+  },
+  {
+   "id": "mixedbread",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "starter free plan with $5 one-time credits, 3 workspace users, 3 stores free credits are one-time, not monthly. official pricing: starter free, $5 one-time cred"
+  },
+  {
+   "id": "newsapi-org",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "developer plan free for development/testing only (100 requests/day per official-plan comparisons); not for staging or production use official terms/pricing faq:"
+  },
+  {
+   "id": "gnews-api",
+   "rule": "never-but-trial-text",
+   "severity": "medium",
+   "evidence": "free plan: 100 requests/day, up to 10 articles/request, 12-hour delay, last 30 days of history, content cut to 250 characters; non-commercial use only official "
+  },
+  {
+   "id": "freshdesk",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "no permanent free plan: 14-day free trial, then an optional free program for 1-2 agents for 6 months (ticketing, knowledge base, pre-built reports) activated fr"
+  },
+  {
+   "id": "freshdesk",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no permanent free plan: 14-day free trial, then an optional free program for 1-2 agents for 6 months (ticketing, knowledge base, pre-built reports) activated fr"
+  },
+  {
+   "id": "topaz-photo",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan and no trial mode listed formerly topaz photo ai. personal plans allow commercial use only for organisations under $1m annual revenue; refunds only"
+  },
+  {
+   "id": "interior-ai",
+   "rule": "no-free-but-free-plan-text",
+   "severity": "medium",
+   "evidence": "no free plan or free trial listed all plans include a commercial use licence; faq rules out refunds. login details arrive after payment. "
+  },
+  {
+   "id": "nomi-ai",
+   "rule": "card-false-but-text-requires",
+   "severity": "high",
+   "evidence": "free: about 50 messages/day (up to 400 characters each), 2 selfie/art images/day, no credit card required voice, video and group chats need a subscription. a ch"
+  }
+ ],
+ "contradiction_counts": {
+  "free-but-trial-only-text": 10,
+  "card-true-but-text-no-card": 2,
+  "card-false-but-text-requires": 63,
+  "never-but-trial-text": 11,
+  "no-free-but-free-plan-text": 31
+ },
+ "official_badge": {
+  "eligible": 566,
+  "criteria": "verified <=90d against source on same domain as service URL; provider-confirmed seal is separate and claim-based; neither is sold"
+ },
+ "generosity_audit": {
+  "n": 462,
+  "min": 56,
+  "median": 95,
+  "max": 100,
+  "coverage_lt_0.8": 74,
+  "card_unknown_gets_5_of_20": 122,
+  "note": "unknown card = 5/20 (between no-card 20 and card 0); coverage printed beside every score, never sold, not a ranking input for payment"
+ },
+ "post_change_watch": [
+  {
+   "service_id": "poe-app",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "vizard",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "framer",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "fly-io",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "aiml-api",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "kiro",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "kittl",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "fliki",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "hostinger-ai-builder",
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "redfin",
+   "changed": "2026-12-18",
+   "recheck_due": "2027-01-01",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "tencent-tokenhub-hunyuan",
+   "changed": "2026-12-18",
+   "recheck_due": "2027-01-01",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "framer",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "cerebras",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "northflank",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "hyperbolic",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "ai21",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "inception-labs-mercury",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "playground-ai",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "cline",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "openrouter-free",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "bing-image-creator",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "fly-io",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "cerebras",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "apify",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "lovable",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "browserbase",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "e2b",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "portkey",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "klaviyo",
+   "changed": "2026-12-17",
+   "recheck_due": "2026-12-31",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-18",
+   "recheck_due": "2027-01-01",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-28",
+   "recheck_due": "2027-01-11",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-22",
+   "recheck_due": "2027-01-05",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": null,
+   "changed": "2026-12-19",
+   "recheck_due": "2027-01-02",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "sentry",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "chatbase",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "hootsuite",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "mistral-la-plateforme",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "cloudflare-workers",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "google-antigravity",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "rezi",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "gumloop",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "beautiful-ai",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "storyblok",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "lindy",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "greptile",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "alibaba-qwen-model-studio",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "brilliant",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "firecrawl",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "ideogram",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "sitegpt",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "reface",
+   "changed": "2026-12-23",
+   "recheck_due": "2027-01-06",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "bardeen",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "clerk",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "maptiler",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "umami-cloud",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "emergent",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "windsurf",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "picsart",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "presentations-ai",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "stepfun",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "apify",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "recall",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "ovhcloud-ai-endpoints",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "kling-ai",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "turboscribe",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "turboscribe",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "mistral-la-plateforme",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "alpha-vantage",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "turboscribe",
+   "changed": "2026-12-24",
+   "recheck_due": "2027-01-07",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "chromatic",
+   "changed": "2026-12-27",
+   "recheck_due": "2027-01-10",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "openalex",
+   "changed": "2026-12-27",
+   "recheck_due": "2027-01-10",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "brilliant",
+   "changed": "2026-12-27",
+   "recheck_due": "2027-01-10",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "speechify",
+   "changed": "2026-12-27",
+   "recheck_due": "2027-01-10",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "zenrows",
+   "changed": "2026-12-27",
+   "recheck_due": "2027-01-10",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "fathom",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "ltx-studio",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "rask-ai",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "topaz-photo",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "coingecko-api",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "pictory",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "read-ai",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "akash-network",
+   "changed": "2026-12-29",
+   "recheck_due": "2027-01-12",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  }
+ ],
+ "ct_log": {
+  "schema": "freequota.ct-log/v1",
+  "entries": [
+   {
+    "date": "2026-02-01",
+    "service_id": null,
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "0e029dbdd59f8638f096620db3b9b063c734b18ad159afff488b8ea88ed0bc34"
+   },
+   {
+    "date": "2026-02-01",
+    "service_id": null,
+    "prev": "0e029dbdd59f8638f096620db3b9b063c734b18ad159afff488b8ea88ed0bc34",
+    "hash": "eb468070bf9ce95eba13e3fd94342b170f785087efb8d4102fffdd6689aee599"
+   },
+   {
+    "date": "2026-02-03",
+    "service_id": null,
+    "prev": "eb468070bf9ce95eba13e3fd94342b170f785087efb8d4102fffdd6689aee599",
+    "hash": "2a4dedc14d3f69f968d93086eef264cfe5baf38cd9e58bb2994b6bf54b796f9c"
+   },
+   {
+    "date": "2026-02-05",
+    "service_id": null,
+    "prev": "2a4dedc14d3f69f968d93086eef264cfe5baf38cd9e58bb2994b6bf54b796f9c",
+    "hash": "acb02d3b1fa037eecd072456eb660a7959121b489976bb0e5bbed20948dadac6"
+   },
+   {
+    "date": "2026-04-14",
+    "service_id": null,
+    "prev": "acb02d3b1fa037eecd072456eb660a7959121b489976bb0e5bbed20948dadac6",
+    "hash": "34efc9dfa8e709a601868fc46b521aafc15602e295664a94647b7377537c7bbe"
+   },
+   {
+    "date": "2026-07-01",
+    "service_id": null,
+    "prev": "34efc9dfa8e709a601868fc46b521aafc15602e295664a94647b7377537c7bbe",
+    "hash": "044241bf6912ffc05cc1ef707c39ecf26e4cfbdfb6311e6106904014e16c4df0"
+   },
+   {
+    "date": "2026-07-01",
+    "service_id": null,
+    "prev": "044241bf6912ffc05cc1ef707c39ecf26e4cfbdfb6311e6106904014e16c4df0",
+    "hash": "705cb51003b7143d3c61d164f68c0b01c368d3d666c5f6f1d022f7f6a3aa37b1"
+   },
+   {
+    "date": "2026-07-30",
+    "service_id": null,
+    "prev": "705cb51003b7143d3c61d164f68c0b01c368d3d666c5f6f1d022f7f6a3aa37b1",
+    "hash": "c6d126d78cedef892d6876b54d335d788f9ee7068aa1f840b3d126e3403b5443"
+   },
+   {
+    "date": "2026-08-01",
+    "service_id": null,
+    "prev": "c6d126d78cedef892d6876b54d335d788f9ee7068aa1f840b3d126e3403b5443",
+    "hash": "c81b59eb74b400cb6a0dd50b433f977292114491b9e37a1fecfc94c47746ea79"
+   },
+   {
+    "date": "2026-08-04",
+    "service_id": null,
+    "prev": "c81b59eb74b400cb6a0dd50b433f977292114491b9e37a1fecfc94c47746ea79",
+    "hash": "427075bae21587fc6e8d46b26850dfd3d525268b400d6c67ab34aaa2961f8984"
+   },
+   {
+    "date": "2026-09-01",
+    "service_id": null,
+    "prev": "427075bae21587fc6e8d46b26850dfd3d525268b400d6c67ab34aaa2961f8984",
+    "hash": "9f6c26d3e99978733950ab53bb71b8f84501a019764e03aff089b1a6a2d3770e"
+   },
+   {
+    "date": "2026-09-01",
+    "service_id": null,
+    "prev": "9f6c26d3e99978733950ab53bb71b8f84501a019764e03aff089b1a6a2d3770e",
+    "hash": "48eef31f8c3f64b7e02174f6f569164747f6a985d1648deb7a8e8a66eb7b16bb"
+   },
+   {
+    "date": "2026-09-30",
+    "service_id": null,
+    "prev": "48eef31f8c3f64b7e02174f6f569164747f6a985d1648deb7a8e8a66eb7b16bb",
+    "hash": "1bdabb6c044382de6a2d46f84b66f3f0385b384b489d547a0a5e9e60efcf0dd1"
+   },
+   {
+    "date": "2026-10-31",
+    "service_id": null,
+    "prev": "1bdabb6c044382de6a2d46f84b66f3f0385b384b489d547a0a5e9e60efcf0dd1",
+    "hash": "d242f564f964529e4256111440a23edad0ff2a75d3209b189d2208d68e7abfab"
+   },
+   {
+    "date": "2026-11-01",
+    "service_id": null,
+    "prev": "d242f564f964529e4256111440a23edad0ff2a75d3209b189d2208d68e7abfab",
+    "hash": "7fb4cb1ecb38b619a98503af28799f32d337c3fbf96fb7d6a01dab83800c4605"
+   },
+   {
+    "date": "2026-11-01",
+    "service_id": null,
+    "prev": "7fb4cb1ecb38b619a98503af28799f32d337c3fbf96fb7d6a01dab83800c4605",
+    "hash": "e020ae6271ff44366c8b3010d297b9e5a8ed78a3d5daab00505dbe3cd321e26f"
+   },
+   {
+    "date": "2026-11-16",
+    "service_id": null,
+    "prev": "e020ae6271ff44366c8b3010d297b9e5a8ed78a3d5daab00505dbe3cd321e26f",
+    "hash": "8f71105bf462e7915934b2e8dadbcbf8c9427a66aee43c54e527eb61be6c9a27"
+   },
+   {
+    "date": "2026-11-23",
+    "service_id": null,
+    "prev": "8f71105bf462e7915934b2e8dadbcbf8c9427a66aee43c54e527eb61be6c9a27",
+    "hash": "31dc34aa92adbfe0d28fa6613483947f964c473190f781cd72587fdc59fc7748"
+   },
+   {
+    "date": "2026-11-26",
+    "service_id": null,
+    "prev": "31dc34aa92adbfe0d28fa6613483947f964c473190f781cd72587fdc59fc7748",
+    "hash": "2c22f151af17182e94c7958b46a323aa518aea393014e0bd5f85b8af5334f19d"
+   },
+   {
+    "date": "2026-12-01",
+    "service_id": null,
+    "prev": "2c22f151af17182e94c7958b46a323aa518aea393014e0bd5f85b8af5334f19d",
+    "hash": "885c631e50efca86b64e236af1077e73fa38a13d05e0339f25ff285ca2bb8ad6"
+   },
+   {
+    "date": "2026-12-10",
+    "service_id": null,
+    "prev": "885c631e50efca86b64e236af1077e73fa38a13d05e0339f25ff285ca2bb8ad6",
+    "hash": "325ea890f150bd3f7faaeb9ea0cb77f9cd69cc8082b5adc1d5add94901e0b578"
+   },
+   {
+    "date": "2026-12-14",
+    "service_id": null,
+    "prev": "325ea890f150bd3f7faaeb9ea0cb77f9cd69cc8082b5adc1d5add94901e0b578",
+    "hash": "5261075e2d5d166aa9d40276527bc84977465dc118d185906707314c10ec39ae"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "ai21",
+    "prev": "5261075e2d5d166aa9d40276527bc84977465dc118d185906707314c10ec39ae",
+    "hash": "296a22f97fa64e103a3590e9364cb6bc0d0dd88cb00bb09d5632b91e1d226611"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "apify",
+    "prev": "296a22f97fa64e103a3590e9364cb6bc0d0dd88cb00bb09d5632b91e1d226611",
+    "hash": "77e86e539588d1dfef5fcb93b65d26ebdabf67a4467a191617e4e05b1de3a972"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "bing-image-creator",
+    "prev": "77e86e539588d1dfef5fcb93b65d26ebdabf67a4467a191617e4e05b1de3a972",
+    "hash": "9c80c2bbc2c4ef3e5fec645f0a6f1207274bb3315526c0f79c81235a8bed274d"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "browserbase",
+    "prev": "9c80c2bbc2c4ef3e5fec645f0a6f1207274bb3315526c0f79c81235a8bed274d",
+    "hash": "fe57b55e1549477ebe115439816f04aff6fb84b772e4e16c95e02ab35eaaf0f1"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "cerebras",
+    "prev": "fe57b55e1549477ebe115439816f04aff6fb84b772e4e16c95e02ab35eaaf0f1",
+    "hash": "862b408cf5fd52e7ed51323a55c8c2cfe7124a13d145db9970e7371e8c7fffd6"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "cerebras",
+    "prev": "862b408cf5fd52e7ed51323a55c8c2cfe7124a13d145db9970e7371e8c7fffd6",
+    "hash": "6b5a5cfdcc26f02e5f3078515a8859d2235b246d62c71a1036882b09dc7a33bc"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "cline",
+    "prev": "6b5a5cfdcc26f02e5f3078515a8859d2235b246d62c71a1036882b09dc7a33bc",
+    "hash": "c53e8b5b4385a885e8e1b2e66a2d643d06ea6eedb9f97c68935c020d3602a9ea"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "e2b",
+    "prev": "c53e8b5b4385a885e8e1b2e66a2d643d06ea6eedb9f97c68935c020d3602a9ea",
+    "hash": "2c5b20a7e7e800ccc28bd61a01203892b82b4db37cabcfb693afb67b6513daed"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "fly-io",
+    "prev": "2c5b20a7e7e800ccc28bd61a01203892b82b4db37cabcfb693afb67b6513daed",
+    "hash": "c5b9e9fcbb5faa4d971920d6d1a0c55b9cad40299f10a1f12b0ae3b645c7f686"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "framer",
+    "prev": "c5b9e9fcbb5faa4d971920d6d1a0c55b9cad40299f10a1f12b0ae3b645c7f686",
+    "hash": "83a1a64a4dbcdaac1c8b22ac6a9bde9f50d1e05b436458a5431960d8ae526d60"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "hyperbolic",
+    "prev": "83a1a64a4dbcdaac1c8b22ac6a9bde9f50d1e05b436458a5431960d8ae526d60",
+    "hash": "40028d9c3e30786f2c30d9b9abaac12590cce98dcd78b6587e08b0ffabc01772"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "inception-labs-mercury",
+    "prev": "40028d9c3e30786f2c30d9b9abaac12590cce98dcd78b6587e08b0ffabc01772",
+    "hash": "dc9d44348b807ed79b2761a8225b8b0411f95537d860f7a05e1a6714f1944363"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "klaviyo",
+    "prev": "dc9d44348b807ed79b2761a8225b8b0411f95537d860f7a05e1a6714f1944363",
+    "hash": "8f7baceb9adff3324048a93b1f47f9a882b58c3877f7ad9a566192862217a23f"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "lovable",
+    "prev": "8f7baceb9adff3324048a93b1f47f9a882b58c3877f7ad9a566192862217a23f",
+    "hash": "4fa8e7aba4e8eab52cd3e2ccfaf5e8404b4e348fd32cb6db2b528371da4e0d0b"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "northflank",
+    "prev": "4fa8e7aba4e8eab52cd3e2ccfaf5e8404b4e348fd32cb6db2b528371da4e0d0b",
+    "hash": "52d25c11c3119f24efb2cdf439a96feab7d44fa41beaf5d8ac8bf71794675d34"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "openrouter-free",
+    "prev": "52d25c11c3119f24efb2cdf439a96feab7d44fa41beaf5d8ac8bf71794675d34",
+    "hash": "2d948b67f23f7c3b375162ec9996db972a668f71dc4c2c903bd1dd4ac1ded303"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "playground-ai",
+    "prev": "2d948b67f23f7c3b375162ec9996db972a668f71dc4c2c903bd1dd4ac1ded303",
+    "hash": "44ed927bdf61ee9139f78e1eb6c6e87696083de6a74c3e9922aec6ff3baf08e9"
+   },
+   {
+    "date": "2026-12-17",
+    "service_id": "portkey",
+    "prev": "44ed927bdf61ee9139f78e1eb6c6e87696083de6a74c3e9922aec6ff3baf08e9",
+    "hash": "2eba771f8d0ef79251f3a07d4bec5dd059dccc1d83085d09b4b5ae63e9539dfc"
+   },
+   {
+    "date": "2026-12-18",
+    "service_id": null,
+    "prev": "2eba771f8d0ef79251f3a07d4bec5dd059dccc1d83085d09b4b5ae63e9539dfc",
+    "hash": "eb05146675b38f6268ee6d0ea262bdafda289c00b9b74882300eec19f6aa2962"
+   },
+   {
+    "date": "2026-12-18",
+    "service_id": "redfin",
+    "prev": "eb05146675b38f6268ee6d0ea262bdafda289c00b9b74882300eec19f6aa2962",
+    "hash": "2e5fe82d7d2d578ea4b8986195126d7e032157474c5c928ed6ae46e204ebe46b"
+   },
+   {
+    "date": "2026-12-18",
+    "service_id": "tencent-tokenhub-hunyuan",
+    "prev": "2e5fe82d7d2d578ea4b8986195126d7e032157474c5c928ed6ae46e204ebe46b",
+    "hash": "e39308d1b2d5845a1407371502dc653296cf0bab0a3a7ed11a01602b1a787bda"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "e39308d1b2d5845a1407371502dc653296cf0bab0a3a7ed11a01602b1a787bda",
+    "hash": "4e7e2a1dd9c739490b3c6545786087bf82b8bba930c47dc85481e736136c25ba"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "4e7e2a1dd9c739490b3c6545786087bf82b8bba930c47dc85481e736136c25ba",
+    "hash": "940edc8bb67897db15cb6138705b45f57b058aa954963213658c37b089e4c9d4"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "940edc8bb67897db15cb6138705b45f57b058aa954963213658c37b089e4c9d4",
+    "hash": "c99168f73135aa9e3f66ec8d1a056f365ee77bf6cf5e578bd73f9debba61f092"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "c99168f73135aa9e3f66ec8d1a056f365ee77bf6cf5e578bd73f9debba61f092",
+    "hash": "c0d66c8ea2c7e4a6248a3dee65f34d3a599661df59b4bfcdf0eb4b88c06aa47f"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "c0d66c8ea2c7e4a6248a3dee65f34d3a599661df59b4bfcdf0eb4b88c06aa47f",
+    "hash": "4e7a00f266bcf4b60e1fe6fb0646cc3ad892419a2ec67fcc4bc5b69ba2c9dee8"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "4e7a00f266bcf4b60e1fe6fb0646cc3ad892419a2ec67fcc4bc5b69ba2c9dee8",
+    "hash": "b7e81621d4ab30d4d149c04a686f7d0599e4e6b03a32553a3b64f4bf14e3921e"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "b7e81621d4ab30d4d149c04a686f7d0599e4e6b03a32553a3b64f4bf14e3921e",
+    "hash": "5aa250568ab7fef9f7ef6c21e05e5055996f182194531cdc55f64ec762064f70"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": null,
+    "prev": "5aa250568ab7fef9f7ef6c21e05e5055996f182194531cdc55f64ec762064f70",
+    "hash": "87bb99f0ad036bf8d3508d8bff1f1df2a668f9a55cdde81fdcd9faedcf7bf51d"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "aiml-api",
+    "prev": "87bb99f0ad036bf8d3508d8bff1f1df2a668f9a55cdde81fdcd9faedcf7bf51d",
+    "hash": "ad6bd680451e215297b3130d12590867071eba4108c202c46fa834c9fcf5e710"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "fliki",
+    "prev": "ad6bd680451e215297b3130d12590867071eba4108c202c46fa834c9fcf5e710",
+    "hash": "1d33c65dfe57f346b3cc2fef72716faf90921b15f95cb626c2d2b3a47884e076"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "fly-io",
+    "prev": "1d33c65dfe57f346b3cc2fef72716faf90921b15f95cb626c2d2b3a47884e076",
+    "hash": "730df2eb732e59e1d9c3b7651d2720549f3e5672677bd45dee25383c19356930"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "framer",
+    "prev": "730df2eb732e59e1d9c3b7651d2720549f3e5672677bd45dee25383c19356930",
+    "hash": "0973959295f7d658115fc6d04411293916a4c34d539890bf3de8d47ef370c723"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "hostinger-ai-builder",
+    "prev": "0973959295f7d658115fc6d04411293916a4c34d539890bf3de8d47ef370c723",
+    "hash": "80c96395ce1a0b29c582a0990ee14e7f49dbac714ab06fd5d326db0269cf93c4"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "kiro",
+    "prev": "80c96395ce1a0b29c582a0990ee14e7f49dbac714ab06fd5d326db0269cf93c4",
+    "hash": "f3cbf10b4b2313b6b87a0b3920a8d8fb625f6a13d1867f2626ee117c1045c4e8"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "kittl",
+    "prev": "f3cbf10b4b2313b6b87a0b3920a8d8fb625f6a13d1867f2626ee117c1045c4e8",
+    "hash": "75e2baaeea68d45d487b12e70523a2bebf75b30fa5e96d9d6ca5714d98a459ca"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "poe-app",
+    "prev": "75e2baaeea68d45d487b12e70523a2bebf75b30fa5e96d9d6ca5714d98a459ca",
+    "hash": "e885080aa34d4db36b8f4bb7d19f72c4dccd8efa2b742ed28361271ced5cda91"
+   },
+   {
+    "date": "2026-12-19",
+    "service_id": "vizard",
+    "prev": "e885080aa34d4db36b8f4bb7d19f72c4dccd8efa2b742ed28361271ced5cda91",
+    "hash": "d971388eabe981b29c11c79131d784b58e06996078280f71eab4f681aa898ca8"
+   },
+   {
+    "date": "2026-12-22",
+    "service_id": null,
+    "prev": "d971388eabe981b29c11c79131d784b58e06996078280f71eab4f681aa898ca8",
+    "hash": "ea36497c19933eca9e3212d7ad6993889af61882601271bcfa334a90474cab8a"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "alibaba-qwen-model-studio",
+    "prev": "ea36497c19933eca9e3212d7ad6993889af61882601271bcfa334a90474cab8a",
+    "hash": "8a1788a5664e382c602476bdf646de4667c5422cd7da36da1f6956da9d526055"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "beautiful-ai",
+    "prev": "8a1788a5664e382c602476bdf646de4667c5422cd7da36da1f6956da9d526055",
+    "hash": "605078391f0ac4a2ad1cfd7a4c8134259096028d8dba4e070bc7fe489f5cb6e3"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "brilliant",
+    "prev": "605078391f0ac4a2ad1cfd7a4c8134259096028d8dba4e070bc7fe489f5cb6e3",
+    "hash": "624201f1273a27ba79c78501f2852b4b76d7ce2f22948cbb606f317077694422"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "chatbase",
+    "prev": "624201f1273a27ba79c78501f2852b4b76d7ce2f22948cbb606f317077694422",
+    "hash": "2909cc0f6e40e079870cc90788dd1bad6bf66e946b2c2f2cf17be285887c4fc3"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "cloudflare-workers",
+    "prev": "2909cc0f6e40e079870cc90788dd1bad6bf66e946b2c2f2cf17be285887c4fc3",
+    "hash": "5cf92eb77bb3000f936bc3589dda3970a5da88fefa97592a3f8c337599454165"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "firecrawl",
+    "prev": "5cf92eb77bb3000f936bc3589dda3970a5da88fefa97592a3f8c337599454165",
+    "hash": "5ceba47c9c6bf8b6c1d4667cd8ed7d75fff4ad5f7ca24ba5264617c9fcecd65d"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "google-antigravity",
+    "prev": "5ceba47c9c6bf8b6c1d4667cd8ed7d75fff4ad5f7ca24ba5264617c9fcecd65d",
+    "hash": "e97a7476bebcc152355286461899f6779859281c3ccc935ba271518165021937"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "greptile",
+    "prev": "e97a7476bebcc152355286461899f6779859281c3ccc935ba271518165021937",
+    "hash": "ede569ec0435c9831a100d9f19ca1c727efbb4f47ee269be86aef22ed57ffa54"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "gumloop",
+    "prev": "ede569ec0435c9831a100d9f19ca1c727efbb4f47ee269be86aef22ed57ffa54",
+    "hash": "45222cdb8bf28eaa7583122b26f8ba3a2e607d13e1ae59ee78623eb5336ebf0a"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "hootsuite",
+    "prev": "45222cdb8bf28eaa7583122b26f8ba3a2e607d13e1ae59ee78623eb5336ebf0a",
+    "hash": "a51ede13d16df2f42c615c411c0f249530b5c436fd9c89dd55ff4973d6f81cb2"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "ideogram",
+    "prev": "a51ede13d16df2f42c615c411c0f249530b5c436fd9c89dd55ff4973d6f81cb2",
+    "hash": "6d57edcb534e933880d19156362a20a534db24312dc4c1a8c3a0e7b9ef62bacb"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "lindy",
+    "prev": "6d57edcb534e933880d19156362a20a534db24312dc4c1a8c3a0e7b9ef62bacb",
+    "hash": "901e3ea866578228b7c4ce8be201617336e0ec1ed0f464886baca0329d1fe4f4"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "mistral-la-plateforme",
+    "prev": "901e3ea866578228b7c4ce8be201617336e0ec1ed0f464886baca0329d1fe4f4",
+    "hash": "30722e1ee772b3547127b3f20356b6f90d05faf0acc904c6f173fc2fccb4a2e1"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "reface",
+    "prev": "30722e1ee772b3547127b3f20356b6f90d05faf0acc904c6f173fc2fccb4a2e1",
+    "hash": "5e7dfe218d1c3cc9c27b35173993fca90de1edd8d7d0b0fe71c54832fb683caa"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "rezi",
+    "prev": "5e7dfe218d1c3cc9c27b35173993fca90de1edd8d7d0b0fe71c54832fb683caa",
+    "hash": "f097ec83146ab9cfd010252ca6b123ed5a378a2d7a49112eed83bafdf8652132"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "sentry",
+    "prev": "f097ec83146ab9cfd010252ca6b123ed5a378a2d7a49112eed83bafdf8652132",
+    "hash": "5f3169a0677f30d5c83711577be219e34f0826bc04dfe0c64a09f3b9bc3b2dda"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "sitegpt",
+    "prev": "5f3169a0677f30d5c83711577be219e34f0826bc04dfe0c64a09f3b9bc3b2dda",
+    "hash": "7b9de9e6fe5a4b98d05f2fb897eccc57f488a4d828d3cf56f83203cea0ec9e94"
+   },
+   {
+    "date": "2026-12-23",
+    "service_id": "storyblok",
+    "prev": "7b9de9e6fe5a4b98d05f2fb897eccc57f488a4d828d3cf56f83203cea0ec9e94",
+    "hash": "6148c9932b3f25f43762b129a2ba2ee2f5880ccbb8bfe5a3a6975bebce1c0787"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "alpha-vantage",
+    "prev": "6148c9932b3f25f43762b129a2ba2ee2f5880ccbb8bfe5a3a6975bebce1c0787",
+    "hash": "eab87ce50112d3eaef3c2442c30258c4932b30ee3b5b264f4c520ff8085cb838"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "apify",
+    "prev": "eab87ce50112d3eaef3c2442c30258c4932b30ee3b5b264f4c520ff8085cb838",
+    "hash": "b6753144e841c579b5b883ced61deb031dde4e0240ff212640abe90e800c324b"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "bardeen",
+    "prev": "b6753144e841c579b5b883ced61deb031dde4e0240ff212640abe90e800c324b",
+    "hash": "69625d3be4a3e9bf8bf08f33eea5247dc6acfaf689510e82da06ade7025273d6"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "clerk",
+    "prev": "69625d3be4a3e9bf8bf08f33eea5247dc6acfaf689510e82da06ade7025273d6",
+    "hash": "05437d8056bf114f54fa624900f9fbcd381326087c5e51e09003f911c908c5fe"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "emergent",
+    "prev": "05437d8056bf114f54fa624900f9fbcd381326087c5e51e09003f911c908c5fe",
+    "hash": "92e9474e90273d1898d1f5b6338e40278f013326e4796174b00498e2508205b9"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "kling-ai",
+    "prev": "92e9474e90273d1898d1f5b6338e40278f013326e4796174b00498e2508205b9",
+    "hash": "b42765e489b57c6f6ef937fb4c3cca99e63bcb8892e0acb33b5637fc58c62328"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "maptiler",
+    "prev": "b42765e489b57c6f6ef937fb4c3cca99e63bcb8892e0acb33b5637fc58c62328",
+    "hash": "cb70034eb20f7eed956843d1081c3d534668e4dee0411d747eef64b70163d33f"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "mistral-la-plateforme",
+    "prev": "cb70034eb20f7eed956843d1081c3d534668e4dee0411d747eef64b70163d33f",
+    "hash": "e0897a34e6c1d7beb244ac46a729adc716293bfd520b9db08c0af1d15b35f880"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "ovhcloud-ai-endpoints",
+    "prev": "e0897a34e6c1d7beb244ac46a729adc716293bfd520b9db08c0af1d15b35f880",
+    "hash": "1c6eb7736391950ca7eb06d91d7559be11a3a03b08df120daf35b82e7dde55e3"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "picsart",
+    "prev": "1c6eb7736391950ca7eb06d91d7559be11a3a03b08df120daf35b82e7dde55e3",
+    "hash": "83c2fdcfc5a4bff68124b60d05d3d7a75ecb826c410a27b3e9593924d95f0a9d"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "presentations-ai",
+    "prev": "83c2fdcfc5a4bff68124b60d05d3d7a75ecb826c410a27b3e9593924d95f0a9d",
+    "hash": "2dad30842ad5c33f3d5f9a436e029df800d06165e700f8562b3da38e03e496b6"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "recall",
+    "prev": "2dad30842ad5c33f3d5f9a436e029df800d06165e700f8562b3da38e03e496b6",
+    "hash": "1d94a7f74e6d684f90801ad9a5edc1bdbacc575c75377ea72506c0f603611406"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "stepfun",
+    "prev": "1d94a7f74e6d684f90801ad9a5edc1bdbacc575c75377ea72506c0f603611406",
+    "hash": "21afe75687aa43cd5a689153eb991292e28b3b9ccb28f01715d2ada7c7fb1e54"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "turboscribe",
+    "prev": "21afe75687aa43cd5a689153eb991292e28b3b9ccb28f01715d2ada7c7fb1e54",
+    "hash": "4ba4475bfa082a25f0d58a4bb764045d5e3c5aabdb533d136e08ece993a95e5f"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "turboscribe",
+    "prev": "4ba4475bfa082a25f0d58a4bb764045d5e3c5aabdb533d136e08ece993a95e5f",
+    "hash": "1232039415ef250213da8b9d93f8d4086e2b8d0b1df3862532f0ef4771cb99d7"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "turboscribe",
+    "prev": "1232039415ef250213da8b9d93f8d4086e2b8d0b1df3862532f0ef4771cb99d7",
+    "hash": "9d04e13a2f6251553b88c262628771f53cf46414afa46d7cec4d02b183398df0"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "umami-cloud",
+    "prev": "9d04e13a2f6251553b88c262628771f53cf46414afa46d7cec4d02b183398df0",
+    "hash": "28b26265c3367f105f977a49353bcc4593306cedc22c37120f2cc71e2b6a9605"
+   },
+   {
+    "date": "2026-12-24",
+    "service_id": "windsurf",
+    "prev": "28b26265c3367f105f977a49353bcc4593306cedc22c37120f2cc71e2b6a9605",
+    "hash": "451f06bf657eb48eda3fd9249adebc3226212dfedff418489d48e30014ba7e94"
+   },
+   {
+    "date": "2026-12-27",
+    "service_id": "brilliant",
+    "prev": "451f06bf657eb48eda3fd9249adebc3226212dfedff418489d48e30014ba7e94",
+    "hash": "00f34e8b8d05d4afe1a7addac740454eb838f03ac0f786b7a19d1e9bcb638e29"
+   },
+   {
+    "date": "2026-12-27",
+    "service_id": "chromatic",
+    "prev": "00f34e8b8d05d4afe1a7addac740454eb838f03ac0f786b7a19d1e9bcb638e29",
+    "hash": "708b0f9d690cbd14a018ae8a5189f15261a0221ae1894cf770395e99a6cc7fdb"
+   },
+   {
+    "date": "2026-12-27",
+    "service_id": "openalex",
+    "prev": "708b0f9d690cbd14a018ae8a5189f15261a0221ae1894cf770395e99a6cc7fdb",
+    "hash": "68f00e9321995d9d43fc26fe120ba19bb85efe60b7040d1972fc668dadcc396a"
+   },
+   {
+    "date": "2026-12-27",
+    "service_id": "speechify",
+    "prev": "68f00e9321995d9d43fc26fe120ba19bb85efe60b7040d1972fc668dadcc396a",
+    "hash": "45ba69709198c26f46cdf882d052fd9de8f9998f97862a3596aa3788bc5b40e4"
+   },
+   {
+    "date": "2026-12-27",
+    "service_id": "zenrows",
+    "prev": "45ba69709198c26f46cdf882d052fd9de8f9998f97862a3596aa3788bc5b40e4",
+    "hash": "dc771c17d8d647eab83c5d41eab8de42415256ef9b25bb236e30fe535ef2d633"
+   },
+   {
+    "date": "2026-12-28",
+    "service_id": null,
+    "prev": "dc771c17d8d647eab83c5d41eab8de42415256ef9b25bb236e30fe535ef2d633",
+    "hash": "91fa897f5d7d144aa068364f3adaaf8437186d9eed087992b45ce6ed3c72ecc9"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "akash-network",
+    "prev": "91fa897f5d7d144aa068364f3adaaf8437186d9eed087992b45ce6ed3c72ecc9",
+    "hash": "7c23ddfa180f9548f9b737f93da7fc5c50548f5df95d7b92c899c656d0c07f58"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "coingecko-api",
+    "prev": "7c23ddfa180f9548f9b737f93da7fc5c50548f5df95d7b92c899c656d0c07f58",
+    "hash": "b12871162817a9a58df4e0b4b25e70efcaa0da060328e169fdf7941b7251452e"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "fathom",
+    "prev": "b12871162817a9a58df4e0b4b25e70efcaa0da060328e169fdf7941b7251452e",
+    "hash": "4641fb1f0817a9a773e6bd7db9ed748e718182b0e8b2d39bbbaea2cf10a93c6d"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "ltx-studio",
+    "prev": "4641fb1f0817a9a773e6bd7db9ed748e718182b0e8b2d39bbbaea2cf10a93c6d",
+    "hash": "b922412b2acb35004de7893ee112a558035343339fe96d73893e1f9a56e49bab"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "pictory",
+    "prev": "b922412b2acb35004de7893ee112a558035343339fe96d73893e1f9a56e49bab",
+    "hash": "317e0c53d0ed088a100376bd9e94b3e09cd20abafcec13c5834e9d18ac88cf66"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "rask-ai",
+    "prev": "317e0c53d0ed088a100376bd9e94b3e09cd20abafcec13c5834e9d18ac88cf66",
+    "hash": "2ac92f5b22ac958c009c4aa43c941592a8a3b7ea89b3978a481505b75fbc4613"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "read-ai",
+    "prev": "2ac92f5b22ac958c009c4aa43c941592a8a3b7ea89b3978a481505b75fbc4613",
+    "hash": "a24ae9ff9eef2708ebe3894608394413b5bebc2d45813d031a92a1a6d941d8bc"
+   },
+   {
+    "date": "2026-12-29",
+    "service_id": "topaz-photo",
+    "prev": "a24ae9ff9eef2708ebe3894608394413b5bebc2d45813d031a92a1a6d941d8bc",
+    "hash": "d5441a5d9f653de1b5352784d79b55d3e91bb4e01b501484632a8e135e507a1f"
+   }
+  ],
+  "head": "d5441a5d9f653de1b5352784d79b55d3e91bb4e01b501484632a8e135e507a1f",
+  "verify": "recompute sha256(prev + canonical_json(change)) in date order; head must match"
+ },
+ "ambiguity": {
+  "missing_or_unknown": {
+   "card_required": 194,
+   "expires": 163,
+   "benchmark": 516,
+   "regions": 514,
+   "commercial_use_free": 574,
+   "ads_free_tier": 575,
+   "trains_on_data_free": 568,
+   "context_window": 587,
+   "free_models": 521
+  },
+  "ambiguous_terms_in_quota_text": {
+   "unlimited": 113,
+   "unpublished": 31,
+   "varies": 6,
+   "fair use": 2,
+   "subject to": 3,
+   "limited": 181
+  },
+  "rule": "missing = not stated on official page, never inferred; ambiguous term keeps exact quote + source"
+ },
+ "vantages": {
+  "status": "prepared, not live",
+  "plan": "fetch official page from >=2 regions (CF colo + second vantage) before accepting region/card claims; record vantage+date per evidence; disagreement = publish conflict, never pick silently"
+ }
+}
