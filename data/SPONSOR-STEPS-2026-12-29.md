@@ -10,17 +10,17 @@ tests: `worker/test/sponsor-steps.test.js`. Public terms EN/ES on
 sponsor bodies when that file's current owner merges — sponsor pages
 are generated).
 
-- Fast-track review: 19 USDT, new listing submission only, same
+- Fast-track review: 9 USDT one-time, new listing submission only, same
   criteria as free queue, 48 h decision SLA, full refund to sending
   address if rejected OR SLA missed.
 - Category sponsor: 19 USDT / 30 days, 1 labelled slot per /best/
   category (6), outside the list, rel="sponsored nofollow noopener".
   Rendering on category/service pages pending analytics.js/gen_pages
   owner integration; do not sell a category until its card renders.
-- Relaunch: 9 USDT one-time, only within 30 days after a verified
+- Relaunch: 15 USDT one-time, only within 30 days after a verified
   published free-tier change; labelled changes-feed + newsletter
   mention. Pending flags never qualify.
-- Verified coupon/offer: 9 USDT / 30 days, labelled Offer block with
+- Verified coupon/offer: 19 USDT / 90 days, labelled Offer block with
   code, expiry, checked date from official page; expired/false removed.
 - CPA/affiliation: only with adjacent disclosure (EN/ES text in
   sponsor-steps.js) + rel="sponsored nofollow noopener"; commission

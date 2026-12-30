@@ -6,11 +6,11 @@
 // updates and corrections are always free and never delayed by payment.
 
 export const STEPS = {
-  fast_track: { price_usdt: 19, sla_hours: 48, refund_if_rejected: true,
+  fast_track: { price_usdt: 9, sla_hours: 48, refund_if_rejected: true,
     refund_if_sla_missed: true },
   category_sponsor: { price_usdt: 19, period_days: 30, slots_per_category: 1 },
-  relaunch: { price_usdt: 9, window_days: 30 },
-  verified_coupon: { price_usdt: 9, period_days: 30 },
+  relaunch: { price_usdt: 15, window_days: 30 },
+  verified_coupon: { price_usdt: 19, period_days: 90 },
 };
 export const CATEGORIES = ["free-llm-apis", "free-ai-chatbots",
   "free-ai-image-generators", "free-ai-video-generators",
@@ -78,6 +78,7 @@ export function validateCoupon(c, now = Date.now()) {
     return { ok: false, error: "coupon needs a future expiry date" };
   if (!c.checked_at) return { ok: false, error: "checked_at required (verified, not claimed)" };
   return { ok: true, price_usdt: STEPS.verified_coupon.price_usdt,
+    period_days: STEPS.verified_coupon.period_days,
     label: "Offer", rel: PAID_REL };
 }
 
