@@ -9,6 +9,7 @@ import { validateFollow, isAlertableChange, changeKey, alertPayload, alertEmail 
 import { SERVICES, CHANGES } from "./dataset.js";
 import { handleNewsletter, queueWeeklyIssue } from "./newsletter.js";
 import { handleClaim } from "./claim.js";
+import { handleAccount } from "./account.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
 // create a false positive nor block a real payment on its own.
@@ -94,7 +95,8 @@ async function ensureSponsors(env) {
   for (const [name, ddl] of [["logo_url", "TEXT"], ["founding", "INTEGER NOT NULL DEFAULT 0"],
       ["guarantee_target", "INTEGER NOT NULL DEFAULT 50"], ["price_locked_until", "INTEGER"],
       ["extension_starts_at", "INTEGER"], ["extension_ends_at", "INTEGER"],
-      ["extension_granted_at", "INTEGER"], ["extension_reason", "TEXT"]])
+      ["extension_granted_at", "INTEGER"], ["extension_reason", "TEXT"],
+      ["step", "TEXT"], ["category", "TEXT"]])
     if (!cols.has(name)) await env.DB.prepare(`ALTER TABLE sponsors ADD COLUMN ${name} ${ddl}`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS sponsor_metrics_daily(
     sponsor_id INTEGER NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL,
@@ -460,7 +462,10 @@ async function sponsorStatus(env) {
   const now = Date.now();
   const rows = (await env.DB.prepare("SELECT * FROM sponsors ORDER BY id").all()).results;
   const eff = rows.map(r => ({ ...r, effective: sponsorEffectiveStatus(r, now) }));
-  const live = eff.filter(r => r.effective === "live");
+  const live = eff.filter(r => r.effective === "live" && r.step !== "category_sponsor");
+  const category_sponsors = {};
+  for (const r of eff.filter(r => r.effective === "live" && r.step === "category_sponsor" && r.category))
+    category_sponsors[r.category] = await sponsorPublic(env, r, now);
   const used = eff.filter(r => sponsorBlocksSlot(r, now)).length;
   const currents = [];
   for (const r of live) currents.push(await sponsorPublic(env, r, now));
@@ -475,7 +480,7 @@ async function sponsorStatus(env) {
     price_usdt: "29.000000", period_days: SPONSOR_PERIOD_DAYS,
     click_guarantee: SPONSOR_CLICK_GUARANTEE,
     // Copy is only public once the card is live (or in the archive).
-    current: currents[0] || null, currents, archive,
+    current: currents[0] || null, currents, archive, category_sponsors,
   });
 }
 async function sponsorExtend(req, env) {
@@ -989,6 +994,8 @@ export default {
       if (nl) return nl;
       const cl = await handleClaim(req, env);
       if (cl) return cl;
+      const acc = await handleAccount(req, env);
+      if (acc) return acc;
       if (url.pathname === "/api/event" && req.method === "POST") return event(req, env);
       if (url.pathname === "/api/stats" && req.method === "GET") return stats(env);
       const bm = url.pathname.match(/^\/badge\/([a-z0-9][a-z0-9-]*)\.svg$/);
@@ -997,7 +1004,7 @@ export default {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
       }
-      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg"] });
+      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg", "/api/account/request", "/api/account/session", "/api/account/me", "/api/account/favorites", "/api/account/public-stack", "/api/account/stack/<slug>", "/api/account/stack/<slug>/card.svg"] });
     } catch (e) { return json({ error: e.message }, 500); }
   }
 };

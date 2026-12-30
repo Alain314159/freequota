@@ -127,9 +127,12 @@
   }
   function renderSponsors(data) {
     var currents = (data && data.currents) || [];
-    document.querySelectorAll("[data-sponsor-slot]").forEach(function (slot) {
-      if (!currents.length) { slot.hidden = true; return; }
-      var s = currents[Math.floor(Math.random() * currents.length)];
+    var byCategory = (data && data.category_sponsors) || {};
+    document.querySelectorAll("[data-sponsor-slot],[data-sponsor-category]").forEach(function (slot) {
+      var cat = slot.getAttribute("data-sponsor-category");
+      var s = cat ? byCategory[cat]
+        : currents.length ? currents[Math.floor(Math.random() * currents.length)] : null;
+      if (!s) { slot.hidden = true; return; }
       var logo = s.logo_url && s.logo_url.indexOf("/sponsors/") === 0
         ? '<img class="sponsor-logo" src="' + esc(s.logo_url) + '" alt="" loading="lazy">' : "";
       slot.innerHTML = '<p class="sponsor-label">' + (ES ? "Patrocinado" : "Sponsored") + "</p>" +
@@ -181,7 +184,7 @@
     sponsorView();
   }
   function loadSponsors() {
-    if (!document.querySelector("[data-sponsor-slot],[data-sponsor-archive],[data-sponsor-status],[data-sponsor-inventory]")) return;
+    if (!document.querySelector("[data-sponsor-slot],[data-sponsor-category],[data-sponsor-archive],[data-sponsor-status],[data-sponsor-inventory]")) return;
     fetch(WORKER + "/api/sponsor/status").then(function (r) { return r.json(); })
       .then(renderSponsors).catch(function () { send("error", { key: "sponsor_load" }); });
   }

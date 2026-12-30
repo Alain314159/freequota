@@ -30,7 +30,7 @@ WORKER = os.environ.get(
 HIMALAYA = os.path.expanduser("~/workspace/tools/himalaya/bin/himalaya")
 FROM = os.environ.get("FREEQUOTA_FROM", "zorvanx1@gmail.com")
 OUTBOXES = ("/api/follow/outbox", "/api/newsletter/outbox",
-            "/api/service-claim/outbox")
+            "/api/service-claim/outbox", "/api/account/outbox")
 
 
 # The cron rotates SPONSOR_ADMIN_SECRET right before dispatching.

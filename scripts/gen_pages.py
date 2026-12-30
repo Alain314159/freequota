@@ -43,6 +43,9 @@ services = json.loads((ROOT / "data/services.json").read_text())
 changes = [c for c in json.loads((ROOT / "data/changes.json").read_text())
            if c.get("type") != "flagged"]
 by_id = {s["id"]: s for s in services}
+_trap_path = ROOT / "data/trap-fields.json"
+trap_by_id = ({r["id"]: r for r in json.loads(_trap_path.read_text())["services"]}
+              if _trap_path.exists() else {})
 
 index_html = (SITE / "index.html").read_text()
 if DONATION_ADDRESS not in index_html:
@@ -97,6 +100,12 @@ SPONSOR_SLOT_ES = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                    'aria-label="Patrocinado"></section>')
 
 # One support ask in the value path (conversion D2); donations never rank.
+def category_sponsor_slot(slug, lang="en"):
+    label = "Patrocinado" if lang == "es" else "Sponsored"
+    return (f'<section class="sponsor-slot" data-sponsor-category="{esc(slug)}" '
+            f'hidden aria-label="{label}"></section>')
+
+
 SUPPORT_LINE = (
     '<p>Saved you a dead free tier? <a href="/#support">♥ Support '
     "FreeQuota</a> — donations never affect ranking.</p>"
@@ -430,6 +439,8 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> '
             '· <a href="/es/newsletter/">Boletín semanal</a> '
             '· <a href="/es/claim/">Reclamar ficha</a> '
+            '· <a href="/es/account/">Cuenta</a> · <a href="/es/stack0/">Stack-0</a> '
+            '· <a href="/es/quiz/">Quiz</a> '
             '· <a href="/es/privacy/">Privacidad</a> '
             '· <a href="/#support">♥ Apoyar</a> '
             '· <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
@@ -448,6 +459,8 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> '
             '· <a href="/newsletter/">Weekly newsletter</a> '
             '· <a href="/claim/">Claim listing</a> '
+            '· <a href="/account/">Account</a> · <a href="/stack0/">Stack-0</a> '
+            '· <a href="/quiz/">Quiz</a> '
             '· <a href="/privacy/">Privacy</a> '
             '· <a href="/#support">♥ Support</a> '
             '· <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> '
@@ -820,6 +833,50 @@ for s in services:
     over_limit = s.get("over_limit_behavior") or (
         "Not stated on the official page — FreeQuota does not guess "
         "whether requests stop, queue, degrade or bill over the limit.")
+    # Trap fields (data/trap-fields.json): null = not stated officially,
+    # shown as unknown, never guessed. Scores carry their coverage.
+    _trap = trap_by_id.get(s["id"], {})
+
+    def _yn(v, yes, no):
+        return yes if v is True else no if v is False else "Unknown — not stated on the official page"
+
+    trap_items = (
+        f"<li><strong>Commercial use on free tier:</strong> "
+        f"{esc(_yn(_trap.get('commercial_use_free'), 'Allowed', 'Not allowed'))}</li>"
+        f"<li><strong>Watermark on free output:</strong> "
+        f"{esc(_yn(_trap.get('watermark_free'), 'Yes', 'No'))}</li>"
+        f"<li><strong>Phone required:</strong> "
+        f"{esc(_yn(_trap.get('phone_required'), 'Yes', 'No'))}</li>"
+        f"<li><strong>Auto-sleep on free tier:</strong> "
+        f"{esc(_yn(_trap.get('auto_sleep_free'), 'Yes', 'No'))}</li>"
+    )
+    if _trap.get("generosity_score") is not None:
+        trap_items += (
+            f"<li><strong>Generosity score:</strong> "
+            f"{esc(_trap['generosity_score'])}/100 "
+            f"(data coverage {esc(round((_trap.get('generosity_coverage') or 0) * 100))}%; "
+            f"public formula, never sold)</li>"
+        )
+    if _trap.get("freshness_score") is not None:
+        trap_items += (
+            f"<li><strong>Freshness:</strong> {esc(_trap['freshness_score'])}/100; "
+            f"next review due {esc(_trap.get('review_due'))}</li>"
+        )
+    if _trap.get("pros"):
+        trap_items += (
+            f"<li><strong>Pros</strong> (as of {esc(_trap.get('pros_cons_at'))}): "
+            + esc("; ".join(_trap["pros"])) + "</li>"
+        )
+    if _trap.get("cons"):
+        trap_items += (
+            f"<li><strong>Cons</strong> (as of {esc(_trap.get('pros_cons_at'))}): "
+            + esc("; ".join(_trap["cons"])) + "</li>"
+        )
+    if _trap.get("dropped_reason"):
+        trap_items += (
+            f"<li><strong>Free tier dropped:</strong> "
+            f"{esc(_trap['dropped_reason'])}</li>"
+        )
     trust = (
         '<section aria-label="Verified free-tier facts" style="border:1px solid '
         'currentColor;border-radius:8px;padding:12px 16px;margin:16px 0">'
@@ -827,7 +884,8 @@ for s in services:
         f"<li><strong>Exact free quota:</strong> {esc(s.get('free_tier'))}</li>"
         f"<li><strong>Card required:</strong> {esc(card_label)}</li>"
         f"<li><strong>Over the limit:</strong> {esc(over_limit)}</li>"
-        f"<li><strong>Verified:</strong> {esc(s.get('verified_at'))} against the "
+        + trap_items
+        + f"<li><strong>Verified:</strong> {esc(s.get('verified_at'))} against the "
         + (f'<a href="{esc(safe_https_url(s["source_url"]))}" rel="noopener">official source</a>'
            if safe_https_url(s.get("source_url")) else "official source")
         + "</li></ul>"
@@ -919,7 +977,7 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     )
     if paid_items:
         body += "<h2>No free tier</h2>" + "".join(hub_row(s) for s in paid_items)
-    body += SPONSOR_SLOT + SUPPORT_LINE
+    body += SPONSOR_SLOT + category_sponsor_slot(slug) + SUPPORT_LINE
     desc = (
         f"{len(free_items)} verified free options: "
         + ", ".join(s["name"] for s in free_items[:5])
@@ -1253,6 +1311,9 @@ es_landing_body = (
       "<li><a href=\"/es/data/\">Datos descargables (JSON/CSV)</a></li>"
       "<li><a href=\"/es/badge/\">Insignia verificada</a></li>"
       "<li><a href=\"/es/methodology/\">Metodología de verificación</a></li>"
+      "<li><a href=\"/es/account/\">Cuenta sin contraseña y favoritos</a></li>"
+      "<li><a href=\"/es/stack0/\">Calculadora Stack-0 (0 USD)</a></li>"
+      "<li><a href=\"/es/quiz/\">Quiz de niveles gratuitos</a></li>"
       "<li><a href=\"/\">Directorio completo y buscador (en inglés)</a></li>"
       "</ul>"
       "<p>Un nivel gratuito de verdad no es una prueba temporal ni un "
@@ -1304,7 +1365,7 @@ for slug in HUBS:
     if paid_items:
         body += "<h2>Sin nivel gratuito</h2>" + "".join(
             hub_row_es(s) for s in paid_items)
-    body += SPONSOR_SLOT_ES + SUPPORT_LINE_ES
+    body += SPONSOR_SLOT_ES + category_sponsor_slot(slug, "es") + SUPPORT_LINE_ES
     desc = (
         f"{len(free_items)} opciones gratuitas verificadas: "
         + ", ".join(s["name"] for s in free_items[:5])
@@ -2264,8 +2325,9 @@ founding slots have been taken <em>or</em> the site passes 5,000
 pageviews in a calendar month, whichever comes first. Founding sponsors
 keep their locked price; the trigger and date are announced on this
 page before anyone is charged the new price.</li>
-<li>No other paid placement exists. If a new tier is ever added, it is
-written here first, with its trigger, before it is sold.</li>
+<li>The smaller steps below (fast-track, category sponsor, relaunch,
+verified coupon) have their own written prices and refund rules. If a
+new tier is ever added, it is written here first, before it is sold.</li>
 </ul>
 <h2>What we never sell</h2>
 <ul>
@@ -2282,6 +2344,42 @@ pressure, no queue-jumping by badge.</li>
 publication, reader data, or undisclosed advertising. Trials are never
 labelled as free tiers, paid or not.</li>
 </ul>
+<h2>More steps (none of them buys ranking)</h2>
+<ul>
+<li><strong>Fast-track review — 9 USDT one-time, 48-hour SLA, refund if
+rejected.</strong> Expedited review of a <em>new listing submission</em>
+under exactly the same inclusion criteria as the free queue. If the
+submission is rejected, or the 48-hour decision deadline is missed, the
+full 9 USDT is refunded to the sending address. It never buys inclusion
+or position, and it does not apply to data updates or corrections of
+listed services — those are always free and are never delayed because
+someone else paid.</li>
+<li><strong>Category sponsor — 19 USDT / 30 days.</strong> One labelled
+“Sponsored” card per <a href="/best/">/best/ category</a> (six
+categories), outside the service list, link
+<code>rel="sponsored nofollow noopener"</code>. One slot per category;
+availability is stated before payment and the list order never changes.</li>
+<li><strong>Relaunch — 15 USDT one-time.</strong> After a verified,
+published change to your free tier (within 30 days of verification), a
+labelled mention in the <a href="/changes/">changes feed</a> and the
+weekly newsletter. Pending or unverified changes do not qualify; the
+change itself is published at the same speed whether you buy this or
+not.</li>
+<li><strong>Verified coupon/offer — 19 USDT / 90 days.</strong> A
+labelled “Offer” block on your listing with the code, its expiry date
+and the date we checked it on your official page. Expired or false
+offers are removed; trials are labelled as trials, never as free
+tiers.</li>
+<li><strong>Affiliation (CPA) disclosure.</strong> If FreeQuota ever
+earns a commission from a link, the link is labelled next to it —
+“Affiliate link: FreeQuota may earn a commission if you sign up. Payment
+never affects ranking, order or recorded limits.” — and carries
+<code>rel="sponsored nofollow noopener"</code>. No undisclosed paid
+links, and commission never changes order, limits or verdicts.</li>
+</ul>
+<p>Same route as sponsorship: open a GitHub issue first, wait for
+acceptance, then pay in USDT on BNB Smart Chain (BEP-20). Do not pay
+before acceptance.</p>
 <h2>How to sponsor</h2>
 <ol>
 <li>Open an issue on <a href="{GITHUB}/issues/new?title=Sponsorship">GitHub</a> with the name, tagline,
@@ -2419,8 +2517,10 @@ espacios fundadores se hayan ocupado <em>o</em> la web supere 5.000
 visitas en un mes natural, lo primero que ocurra. Los fundadores
 mantienen su precio bloqueado; el disparador y la fecha se anuncian en
 esta página antes de cobrar el precio nuevo a nadie.</li>
-<li>No existe otra colocación de pago. Si algún día se añade un nivel,
-se escribe aquí primero, con su disparador, antes de venderse.</li>
+<li>Los escalones menores de abajo (fast-track, patrocinador de
+categoría, relaunch, cupón verificado) tienen sus precios y reglas de
+reembolso escritos. Si algún día se añade un nivel, se escribe aquí
+primero, antes de venderse.</li>
 </ul>
 <h2>Qué nunca vendemos</h2>
 <ul>
@@ -2437,6 +2537,43 @@ presión de insignia, sin saltar colas con insignia.</li>
 publicación, datos de lectores ni publicidad sin etiquetar. Las pruebas
 nunca se etiquetan como nivel gratuito, se pague o no.</li>
 </ul>
+<h2>Más escalones (ninguno compra clasificación)</h2>
+<ul>
+<li><strong>Fast-track — 9 USDT único, SLA 48 horas, reembolso si se
+rechaza.</strong> Revisión acelerada de una <em>solicitud nueva de
+inclusión</em> con exactamente los mismos criterios que la cola
+gratuita. Si se rechaza, o se incumple el plazo de decisión de 48
+horas, se reembolsan los 9 USDT completos a la dirección que envió.
+Nunca compra inclusión ni posición, y no aplica a actualizaciones o
+correcciones de servicios ya listados: esas son siempre gratis y nunca
+se retrasan porque otro pagó.</li>
+<li><strong>Patrocinador de categoría — 19 USDT / 30 días.</strong> Una
+tarjeta etiquetada «Patrocinado» por <a href="/es/best/">categoría
+/best/</a> (seis categorías), fuera de la lista de servicios, enlace
+<code>rel="sponsored nofollow noopener"</code>. Un espacio por
+categoría; la disponibilidad se dice antes de pagar y el orden de la
+lista nunca cambia.</li>
+<li><strong>Relaunch — 15 USDT único.</strong> Tras un cambio verificado
+y publicado de tu nivel gratuito (dentro de 30 días desde la
+verificación), mención etiquetada en el <a href="/es/changes/">feed de
+cambios</a> y el boletín semanal. Cambios pendientes o sin verificar no
+cuentan; el cambio se publica a la misma velocidad compres o no.</li>
+<li><strong>Cupón/oferta verificada — 19 USDT / 90 días.</strong> Bloque
+«Oferta» etiquetado en tu ficha con el código, su caducidad y la fecha
+en que lo comprobamos en tu página oficial. Ofertas caducadas o falsas
+se retiran; las pruebas se etiquetan como pruebas, nunca como nivel
+gratuito.</li>
+<li><strong>Divulgación de afiliación (CPA).</strong> Si FreeQuota gana
+alguna vez una comisión por un enlace, el enlace va etiquetado junto a
+él — «Enlace de afiliación: FreeQuota puede ganar una comisión si te
+registras. El pago nunca afecta la clasificación, el orden ni los
+límites registrados.» — y lleva
+<code>rel="sponsored nofollow noopener"</code>. Sin enlaces pagados
+ocultos, y la comisión nunca cambia orden, límites ni veredicto.</li>
+</ul>
+<p>Misma ruta que el patrocinio: abre primero un issue en GitHub, espera
+la aceptación y luego paga en USDT en BNB Smart Chain (BEP-20). No
+pagues antes de la aceptación.</p>
 <h2>Cómo patrocinar</h2>
 <ol>
 <li>Abre un issue en <a href="{GITHUB}/issues/new?title=Sponsorship">GitHub</a> con nombre, frase,
@@ -3279,7 +3416,8 @@ segments = {
              (BASE + "/confidence.html", latest_verified)]
             + [(f"{BASE}/{slug}/", latest_verified)
                for slug in ("methodology", "about", "sponsor", "privacy",
-                            "developers", "newsletter", "claim")],
+                            "developers", "newsletter", "claim", "account",
+                            "stack0", "quiz")],
     "services": [(f"{BASE}/services/{s['id']}/",
                   s.get("verified_at") or latest_verified)
                  for s in services],
@@ -3310,7 +3448,8 @@ segments = {
           + [(f"{BASE}/es/{slug}/", latest_verified)
              for slug in ("developers", "sponsor", "privacy",
                           "methodology", "about", "data", "badge",
-                          "newsletter", "claim")],
+                          "newsletter", "claim", "account", "stack0",
+                          "quiz")],
 }
 urls = []
 for _segment, _segment_urls in segments.items():

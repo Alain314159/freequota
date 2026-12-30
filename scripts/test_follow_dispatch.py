@@ -38,10 +38,11 @@ class MessageHeaders(unittest.TestCase):
         self.assertIn("List-Unsubscribe: <https://w/u>", msg)
         self.assertIn("List-Unsubscribe-Post: List-Unsubscribe=One-Click", msg)
 
-    def test_all_three_outboxes_drained(self):
+    def test_all_four_outboxes_drained(self):
         self.assertEqual(fd.OUTBOXES, ("/api/follow/outbox",
                                        "/api/newsletter/outbox",
-                                       "/api/service-claim/outbox"))
+                                       "/api/service-claim/outbox",
+                                       "/api/account/outbox"))
 
 
 class CallRetry401(unittest.TestCase):
