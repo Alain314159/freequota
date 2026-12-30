@@ -15,7 +15,7 @@ function check(name, fn) { fn(); passed++; console.log("ok -", name); }
 function search(q, opts = {}) {
   Object.assign(app.state, {
     q, nocard: false, noexpire: false, free: "all", access: "all",
-    cat: "all", use: "all", stackOnly: false, sharedStack: null, stack: [], compare: [],
+    cat: "all", use: "all", sort: "relevance", commercial:false, notrain:false, noads:false, nowatermark:false, stackOnly: false, sharedStack: null, stack: [], compare: [],
   }, opts);
   return app.searchServices();
 }
@@ -189,6 +189,31 @@ check("styles.css: AA contrast vars, table scroll, sticky compare labels, target
   assert.ok(css.includes(".search-sticky{position:sticky"));
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
   assert.ok(/\.site-nav a\{[^}]*min-height:44px/.test(css));
+});
+
+check("org: category map counts, decision filters, sort, active chips", () => {
+  const cats = app.categoryCounts();
+  assert.strictEqual(cats.reduce((a,c)=>a+c[1],0), data.length);
+  assert.ok(cats.length >= 50);
+  assert.ok(search("", {commercial:true}).list.every(s=>s.commercial_use_free===true));
+  assert.ok(search("", {notrain:true}).list.every(s=>s.trains_on_data_free===false));
+  assert.ok(search("", {cat:"hosting"}).list.every(s=>s.category==="hosting"));
+  const byName = search("", {sort:"name"}).list.map(s=>s.name);
+  assert.deepStrictEqual(byName, [...byName].sort((a,b)=>a.localeCompare(b)));
+  Object.assign(app.state,{q:"",cat:"hosting",commercial:true,sort:"name",nocard:false,noexpire:false,notrain:false,noads:false,nowatermark:false,free:"all",access:"all"});
+  assert.deepStrictEqual(app.activeFilters().map(f=>f[0]), ["cat","commercial","sort"]);
+});
+check("org: compact card details collapsed, lite dataset smaller", () => {
+  const s = data.find(x=>x.notes && x.benchmark) || data[0];
+  const html = app.cardHtml(s);
+  assert.ok(html.includes('class="card-more"') && html.includes("More details"));
+  const lite = JSON.parse(fs.readFileSync(path.join(root,"site","data","services-lite.json"),"utf8"));
+  assert.strictEqual(lite.length, data.length);
+  assert.ok(fs.statSync(path.join(root,"site","data","services-lite.json")).size <
+            fs.statSync(path.join(root,"site","data","services.json")).size * 0.65);
+  const idx = fs.readFileSync(path.join(root,"site","index.html"),"utf8");
+  for (const id of ["catmap","active-filters","sortfilter","commercial","notrain","noads","nowatermark"])
+    assert.ok(idx.includes(`id="${id}"`), id);
 });
 
 console.log(`\n${passed} checks passed (${data.length} services)`);

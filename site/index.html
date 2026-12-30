@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"FreeQuota","url":"https://freequota.pages.dev/","description":"Verified free tiers for AI APIs and developer services."}
 </script>
 <link rel="stylesheet" href="styles.css">
-<link rel="preload" href="data/services.json" as="fetch" crossorigin>
+<link rel="preload" href="data/services-lite.json" as="fetch" crossorigin>
 <script defer src="analytics.js"></script>
 <script defer src="app.js"></script>
 </head>
@@ -55,9 +55,21 @@
         <option value="app">App / web only</option>
         <option value="both">API + app</option>
       </select>
+      <label class="toggle"><input type="checkbox" id="commercial"> Commercial use OK</label>
+      <label class="toggle"><input type="checkbox" id="notrain"> Doesn't train on data</label>
+      <label class="toggle"><input type="checkbox" id="noads"> No ads</label>
+      <label class="toggle"><input type="checkbox" id="nowatermark"> No watermark</label>
+      <select id="sortfilter" aria-label="Sort services">
+        <option value="relevance">Sort: relevance</option>
+        <option value="free">Sort: free first, A–Z</option>
+        <option value="name">Sort: name A–Z</option>
+        <option value="verified">Sort: recently verified</option>
+      </select>
       <button class="chip" id="viewtoggle" aria-pressed="false">View as table</button>
       <button class="chip" id="stacktoggle" aria-pressed="false" title="Services you starred, saved in this browser">★ Mi Stack (0)</button>
     </div>
+<div id="catmap" class="catmap" aria-label="Category map"></div>
+    <div id="active-filters" class="active-filters" hidden aria-label="Active filters"></div>
 <nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/sponsor/">Sponsor</a> · <a class="support-link" href="#support">♥ Support</a></nav>
 </div>
 <main class="wrap" id="main" tabindex="-1">

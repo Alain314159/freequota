@@ -200,3 +200,30 @@ header{padding-bottom:8px}
 .fq-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--g300);border-radius:14px;box-shadow:0 12px 32px hsla(258,60%,30%,.22);padding:12px 14px;font-size:14px}
 .fq-consent span{flex:1 1 260px}
 @media(max-width:640px){.fq-consent .btn{flex:1 1 auto}}
+
+/* Org tanda1: category map, active chips, compact cards, mobile first service */
+.catmap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0 8px}
+.catmap-label{font-size:13px;color:var(--g500);align-self:center}
+.cat-chip,.active-chip{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--g300);background:var(--card);color:var(--g700);cursor:pointer;min-height:36px}
+.cat-chip span{color:var(--g500);font-size:12px}
+.cat-chip.active{background:var(--p500);color:#fff;border-color:var(--p500)}
+.cat-chip.active span{color:#fff}
+.active-filters{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 8px}
+.active-chip{background:var(--p100);color:var(--p700);border-color:var(--p500);font-weight:600}
+.active-chip.clear-all{background:var(--card)}
+.card{padding:16px;gap:6px}
+.card-head .card-actions{margin-left:auto}
+.card-more summary{cursor:pointer;font-size:14px;color:var(--p700);padding:6px 0}
+.card-more>*{margin-top:6px}
+@media(max-width:640px){
+  header{padding:20px 0 4px}
+  header h1{font-size:30px;margin:0}
+  header .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;margin:6px 0}
+  header .meta{margin:4px 0;font-size:13px}
+  .controls{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;margin:8px 0;-webkit-overflow-scrolling:touch}
+  .controls select,.controls .chip,.controls .toggle{flex:0 0 auto;font-size:14px;padding:8px 12px}
+  .catmap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px}
+  .cat-chip{flex:0 0 auto}
+  .site-nav{overflow-x:auto;white-space:nowrap}
+  #q{padding:12px 16px;font-size:16px}
+}

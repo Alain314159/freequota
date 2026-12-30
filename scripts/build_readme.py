@@ -217,6 +217,16 @@ def main() -> None:
         src = ROOT / "data" / name
         if src.exists():
             shutil.copy(src, site_data / name)
+    # Lite dataset for first paint: search/card fields only; heavy fields
+    # (notes, benchmark, regions...) load lazily from services.json.
+    import json as _json
+    keep = ("id","name","category","tagline","free_tier","card_required","expires",
+            "url","source_url","verified_at","has_free_tier","access_type","paid_from",
+            "use_cases","specialty","free_models","context_window","trains_on_data_free",
+            "ads_free_tier","commercial_use_free","watermark_free","quality_tier")
+    lite = [{k: s[k] for k in keep if k in s and s[k] not in (None, "", [])} for s in services]
+    (site_data / "services-lite.json").write_text(
+        _json.dumps(lite, separators=(",", ":"), ensure_ascii=False))
     print(f"README built: {len(services)} services, bot coverage "
           f"{cov_primary} primary + {cov_secondary} secondary = {covered}/{len(services)}")
 

@@ -4,7 +4,7 @@
    phrases ("quitar fondo", "transcribir audio", "learn english", ...),
    weighted ranking, AND->OR rescue, 60-card cap with show-more. */
 
-const PAGE_SIZE = 60;
+const PAGE_SIZE = 24;
 const MAX_COMPARE = 4;
 const WORKER_URL = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev";
 const ANALYTICS_URL = WORKER_URL + "/api/event";
@@ -14,7 +14,8 @@ const LS_SEEN_CHANGES = "freequota.seenChanges.v1";
 const state = {
   services: [], loaded: false, loadError: false,
   cat: "all", q: "", nocard: false, noexpire: false,
-  free: "all", access: "all", table: false, use: "all",
+  free: "all", access: "all", table: false, use: "all", sort: "relevance",
+  commercial: false, notrain: false, noads: false, nowatermark: false, catAll: false,
   shown: PAGE_SIZE,
   compare: [],            // service ids, max MAX_COMPARE, order = column order
   compareOpen: false,
@@ -581,6 +582,11 @@ function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false,
   if (state.access === "app" && access !== "app") return false;
   if (state.access === "both" && access !== "both") return false;
   if (state.use !== "all" && !(s.use_cases || []).includes(state.use)) return false;
+  // Decision filters: only confirmed values pass, unknown excluded.
+  if (state.commercial && s.commercial_use_free !== true) return false;
+  if (state.notrain && s.trains_on_data_free !== false) return false;
+  if (state.noads && s.ads_free_tier !== false) return false;
+  if (state.nowatermark && s.watermark_free !== false) return false;
   return true;
 }
 
@@ -644,6 +650,9 @@ function searchServices() {
     (bucket(b) - bucket(a)) * 10000 +
     b.score - a.score;
   pool.sort(rank);
+  if (state.sort === "name") pool.sort((a,b)=>String(a.s.name).localeCompare(String(b.s.name)));
+  else if (state.sort === "verified") pool.sort((a,b)=>String(b.s.verified_at||"").localeCompare(String(a.s.verified_at||"")) || rank(a,b));
+  else if (state.sort === "free") pool.sort((a,b)=>(bucket(b)-bucket(a)) || String(a.s.name).localeCompare(String(b.s.name)));
   return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown };
 }
 
@@ -729,23 +738,26 @@ function cardHtml(s) {
   const source = safeUrl(s.source_url) || safeUrl(s.url);
   const benchSource = safeUrl(s.benchmark_source_url);
   const regionsSource = safeUrl(s.regions_source_url);
+  const more = [
+    s.free_models ? `<p class="notes">🆓 Models: ${esc(s.free_models)}</p>` : "",
+    s.paid_models ? `<p class="notes">💳 Paid unlocks: ${esc(s.paid_models)}</p>` : "",
+    decisionLines(s),
+    s.decision_notes ? `<p class="notes decision-notes">${esc(s.decision_notes)}</p>` : "",
+    s.benchmark ? `<p class="benchmark notes">📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : "",
+    s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">regions source</a>)</span>` : ""}</p>` : "",
+    s.notes ? `<p class="notes">${esc(s.notes)}</p>` : "",
+  ].join("");
   return `
     <article class="card">
       <div class="card-head">
         ${fav ? `<img class="card-favicon favicon" src="${esc(fav)}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">` : ""}
         <h3><a href="${esc(servicePath(s))}">${esc(s.name)}</a></h3>
+        ${cardActionsHtml(s)}
       </div>
-      ${cardActionsHtml(s)}
       <p class="tagline">${esc(s.tagline)}</p>
       <p class="limit">${esc(s.free_tier)}</p>
-      ${s.free_models ? `<p class="notes">🆓 Models: ${esc(s.free_models)}</p>` : ""}
-      ${s.paid_models ? `<p class="notes">💳 Paid unlocks: ${esc(s.paid_models)}</p>` : ""}
-      ${decisionLines(s)}
-      ${s.decision_notes ? `<p class="notes decision-notes">${esc(s.decision_notes)}</p>` : ""}
-      ${s.benchmark ? `<p class="benchmark notes">📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : ""}
-      ${s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">regions source</a>)</span>` : ""}</p>` : ""}
       <div class="badges">${badges(s)}</div>
-      ${s.notes ? `<p class="notes">${esc(s.notes)}</p>` : ""}
+      ${more ? `<details class="card-more"><summary>More details</summary>${more}</details>` : ""}
       <p class="verified">Verified ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
     </article>`;
 }
@@ -801,6 +813,9 @@ function syncUrl(push = false) {
     set("noexpire", state.noexpire ? "1" : "");
     set("free", state.free !== "all" ? state.free : "");
     set("access", state.access !== "all" ? state.access : "");
+    set("cat", state.cat !== "all" ? state.cat : "");
+    set("sort", state.sort !== "relevance" ? state.sort : "");
+    for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
     set("view", state.table ? "table" : "");
     set("compare", state.compare.length ? state.compare.join(",") : "");
     set("stack", state.sharedStack ? state.sharedStack.join(",") : "");
@@ -817,6 +832,9 @@ function readUrlState() {
   state.free = ["yes", "no"].includes(params.get("free")) ? params.get("free") : "all";
   state.access = ["api", "app", "both"].includes(params.get("access")) ? params.get("access") : "all";
   state.table = params.get("view") === "table";
+  state.cat = params.get("cat") || "all";
+  state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
+  for (const k of ["commercial","notrain","noads","nowatermark"]) state[k] = params.get(k) === "1";
   const compare = parseIdList(params.get("compare"), MAX_COMPARE);
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
   state.compareFromUrl = compare.length > 0;
@@ -834,6 +852,8 @@ function reflectControls() {
   const noexpire = $("#noexpire"); if (noexpire) noexpire.checked = state.noexpire;
   const free = $("#freefilter"); if (free) free.value = state.free;
   const access = $("#accessfilter"); if (access) access.value = state.access;
+  const sort = $("#sortfilter"); if (sort) sort.value = state.sort;
+  for (const k of ["commercial","notrain","noads","nowatermark"]) { const el = $("#"+k); if (el) el.checked = state[k]; }
   const view = $("#viewtoggle");
   if (view) {
     view.textContent = state.table ? "View as cards" : "View as table";
@@ -984,6 +1004,41 @@ function setStackOnly(on) {
   }
 }
 
+/* ---------- category map + active filter chips ---------- */
+function categoryCounts() {
+  const m = new Map();
+  for (const s of state.services) m.set(s.category, (m.get(s.category)||0)+1);
+  return [...m.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
+}
+function renderCatMap() {
+  const el = $("#catmap"); if (!el || !state.loaded) return;
+  const cats = categoryCounts();
+  const shown = state.catAll ? cats : cats.slice(0, 14);
+  el.innerHTML = `<span class="catmap-label">Categories:</span>` +
+    shown.map(([c,n])=>`<button type="button" class="cat-chip${state.cat===c?" active":""}" data-cat="${esc(c)}" aria-pressed="${state.cat===c}">${esc(categoryLabel(c))} <span>${n}</span></button>`).join("") +
+    (cats.length>14 ? `<button type="button" class="cat-chip" data-cat-all="1">${state.catAll?"Show fewer":"All "+cats.length+" categories"}</button>` : "");
+}
+const FILTER_LABELS = { nocard:"No card", noexpire:"Never expires", commercial:"Commercial use OK",
+  notrain:"Doesn't train on data", noads:"No ads", nowatermark:"No watermark" };
+function activeFilters() {
+  const out = [];
+  if (state.q.trim()) out.push(["q", `“${state.q.trim()}”`]);
+  if (state.cat !== "all") out.push(["cat", categoryLabel(state.cat)]);
+  for (const k of Object.keys(FILTER_LABELS)) if (state[k]) out.push([k, FILTER_LABELS[k]]);
+  if (state.free !== "all") out.push(["free", state.free==="yes"?"Has free tier":"No free tier"]);
+  if (state.access !== "all") out.push(["access", "Access: "+state.access]);
+  if (state.sort !== "relevance") out.push(["sort", "Sort: "+state.sort]);
+  return out;
+}
+function renderActiveFilters() {
+  const el = $("#active-filters"); if (!el) return;
+  const act = activeFilters();
+  el.hidden = !act.length;
+  el.innerHTML = act.length ? act.map(([k,label])=>
+    `<button type="button" class="active-chip" data-remove-filter="${k}" aria-label="Remove filter ${esc(label)}">${esc(label)} ×</button>`).join("") +
+    `<button type="button" class="active-chip clear-all" data-clear="1">Clear all</button>` : "";
+}
+
 /* ---------- rendering ---------- */
 function ensureAux() {
   // Unknown-card count line (present in index.html; create if missing).
@@ -1040,6 +1095,7 @@ function render() {
     if (more) more.hidden = true;
     return;
   }
+  renderCatMap(); renderActiveFilters();
   const { list, rescued, base, parsed, hiddenUnknown } = searchServices();
   const visible = list.slice(0, state.shown);
   if ($("#results-title")) {
@@ -1115,7 +1171,8 @@ function render() {
 function clearAll() {
   state.stackOnly = false; state.sharedStack = null;
   state.q = ""; state.nocard = false; state.noexpire = false;
-  state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all";
+  state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all"; state.sort = "relevance";
+  state.commercial = state.notrain = state.noads = state.nowatermark = false;
   state.shown = PAGE_SIZE;
   reflectControls();
   syncUrl(true);
@@ -1161,6 +1218,23 @@ function bindControls() {
   on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; sendEvent("filter_use", { key: "noexpire:" + (state.noexpire ? "on" : "off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#freefilter", "change", (e) => { state.free = e.target.value; sendEvent("filter_use", { key: "free:" + state.free }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#accessfilter", "change", (e) => { state.access = e.target.value; sendEvent("filter_use", { key: "access:" + state.access }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#sortfilter", "change", (e) => { state.sort = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  for (const k of ["commercial","notrain","noads","nowatermark"])
+    on("#"+k, "change", (e) => { state[k] = e.target.checked; sendEvent("filter_use", { key: k+":"+(state[k]?"on":"off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest ? e.target.closest("[data-cat],[data-cat-all],[data-remove-filter]") : null;
+    if (!c) return;
+    if (c.dataset.catAll) { state.catAll = !state.catAll; renderCatMap(); return; }
+    if (c.dataset.cat) { state.cat = state.cat === c.dataset.cat ? "all" : c.dataset.cat; state.shown = PAGE_SIZE; syncUrl(true); render(); return; }
+    const k = c.dataset.removeFilter;
+    if (k === "q") { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
+    else if (k === "cat") state.cat = "all";
+    else if (k === "free") state.free = "all";
+    else if (k === "access") state.access = "all";
+    else if (k === "sort") state.sort = "relevance";
+    else if (k in FILTER_LABELS) state[k] = false;
+    state.shown = PAGE_SIZE; reflectControls(); syncUrl(true); render();
+  });
   on("#viewtoggle", "click", (e) => {
     state.table = !state.table;
     sendEvent("feature_use", { key: state.table ? "view_table" : "view_cards" });
@@ -1423,9 +1497,10 @@ async function load() {
     .then((res) => (res.ok ? res.json() : null))
     .catch(() => { sendEvent("error", { key: "changes_load" }); return null; });
   try {
-    const res = await fetch("data/services.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const res = await fetch("data/services-lite.json").catch(()=>null);
+    const fullRes = res && res.ok ? res : await fetch("data/services.json");
+    if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
+    const data = await fullRes.json();
     if (!Array.isArray(data)) throw new Error("dataset is not a list");
     state.services = data;
     state.services.forEach(indexService);
@@ -1449,6 +1524,15 @@ async function load() {
     syncUrl();
     render();
     syncCompareStackUi();
+    // Heavy fields (notes/benchmark/regions) arrive lazily, off first paint.
+    const enrich = () => fetch("data/services.json").then(r=>r.ok?r.json():null).then(full=>{
+      if (!Array.isArray(full)) return;
+      const by = new Map(full.map(s=>[s.id,s]));
+      for (const s of state.services) { const f = by.get(s.id); if (f) Object.assign(s, f, {_idx: s._idx}); }
+      render();
+    }).catch(()=>{});
+    if (typeof requestIdleCallback !== "undefined") requestIdleCallback(enrich, {timeout: 4000});
+    else setTimeout(enrich, 1500);
   } catch (err) {
     sendEvent("error", { key: "dataset_load" });
     state.loaded = false;
@@ -1492,5 +1576,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, cardActionsHtml, COMPARE_ROWS, tableRowHtml, emptyHtml };
+    compareRows, compareTableHtml, cardActionsHtml, COMPARE_ROWS, tableRowHtml, emptyHtml, categoryCounts, activeFilters };
 }
