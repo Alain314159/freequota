@@ -193,3 +193,24 @@ class SeoPagesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class OrgTanda2Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        subprocess.run([sys.executable, "scripts/gen_pages.py"], cwd=ROOT,
+                       check=True, capture_output=True, text=True)
+    def test_best_criterion_and_separation(self):
+        for path, crit, sep in [("best/free-llm-apis/index.html","Criterion:","No free tier / expired"),
+                                ("es/best/free-llm-apis/index.html","Criterio:","Sin nivel gratuito / vencidos")]:
+            t=(SITE/path).read_text(); self.assertIn(crit,t); self.assertIn(sep,t)
+            self.assertIn("verified",t.lower()); self.assertIn("compare=",t)
+            if "inception-labs-mercury" in t:
+                self.assertGreater(t.index("inception-labs-mercury"), t.index(sep))
+    def test_service_no_duplicate_history_actions_owner_last(self):
+        t=(SITE/"services/groq/index.html").read_text()
+        self.assertEqual(t.count("Exact free quota"),1)
+        self.assertEqual(t.count("<strong>Card required:</strong>"),1)
+        for x in ("Verified change history","?compare=groq","?stack=groq","Share this page","data-lang-switch"):
+            self.assertIn(x,t)
+        self.assertLess(t.index("Visit Groq"), t.index("For owners"))
+        self.assertLess(t.index("Verified facts"), t.index("Visit Groq"))

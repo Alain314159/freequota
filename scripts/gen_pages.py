@@ -422,7 +422,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
     switcher = ""
     if alternates:
         links = " · ".join(
-            f'<a href="{esc(alt_path)}" hreflang="{esc(code)}" lang="{esc(code)}">'
+            f'<a data-lang-switch href="{esc(alt_path)}" hreflang="{esc(code)}" lang="{esc(code)}">'
             f"{'English' if code == 'en' else 'Español'}</a>"
             for code, alt_path in alternates if code != lang
         )
@@ -493,7 +493,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
 <body><div class="wrap"><header style="padding:24px 0"><a href="{home}">← FreeQuota</a>{switcher}</header>
 {body}
 <footer>{footer}</footer>
-</div>{PAGEVIEW_BEACON}</body></html>
+</div><script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){{if(location.search)a.href+=location.search}})</script>{PAGEVIEW_BEACON}</body></html>
 """
 
 
@@ -729,6 +729,44 @@ def has_real_free_models(s):
     return bool(models) and not models.lower().startswith(("none", "no "))
 
 
+def offer_kind(s):
+    """Hard label: expired / no-free / trial / credits / free. Never mix."""
+    text = " ".join(str(s.get(k) or "") for k in ("free_tier","expires","notes")).lower()
+    today = datetime.now(timezone.utc).date().isoformat()
+    for d in re.findall(r"20\d\d-\d\d-\d\d", text):
+        if d < today and any(w in text for w in ("through","until","retired","winding down","ends","expired")):
+            return "expired"
+    if not s.get("has_free_tier"):
+        return "trial" if "trial" in text else "no-free"
+    if "trial" in str(s.get("expires") or "").lower():
+        return "trial"
+    if "credit" in text and "reset" not in text and "monthly" not in text:
+        return "credits"
+    return "free"
+
+OFFER_LABEL = {"free":"Free tier","trial":"Trial (not a free tier)","credits":"Credits","no-free":"No free tier","expired":"Expired / ended"}
+OFFER_LABEL_ES = {"free":"Nivel gratuito","trial":"Prueba (no es nivel gratuito)","credits":"Créditos","no-free":"Sin nivel gratuito","expired":"Vencido / terminado"}
+
+def hub_criterion(items, lang="en"):
+    asof = max((s.get("verified_at") or "" for s in items), default="")
+    if lang=="es":
+        return (f"<p class='sub'>Criterio: solo ofertas vigentes etiquetadas por tipo "
+          f"(nivel gratuito, créditos o prueba nunca mezclados como «gratis»); vencidos y sin nivel gratuito van aparte. "
+          f"Orden: nivel gratuito primero, luego calidad registrada (frontier, strong, good) y nombre; nadie paga por posición. "
+          f"Datos verificados hasta {esc(asof)}; cada fila muestra tarjeta, caducidad y fecha.</p>")
+    return (f"<p class='sub'>Criterion: current offers only, hard-labelled by kind "
+      f"(free tier, credits and trials are never mixed as “free”); expired and no-free services are listed separately. "
+      f"Order: free tier first, then recorded quality (frontier, strong, good), then name; nobody pays for position. "
+      f"Data verified through {esc(asof)}; every row shows card, expiry and verification date.</p>")
+
+def hub_meta(s, lang="en"):
+    card = s.get("card_required")
+    if lang=="es":
+        card_t = "tarjeta: sí" if card is True else "tarjeta: no" if card is False else "tarjeta: no consta"
+        return f"{esc(OFFER_LABEL_ES[offer_kind(s)])} · {card_t} · caducidad: {esc(s.get('expires') or 'no consta')} · verificado {esc(s.get('verified_at') or '—')}"
+    card_t = "card: yes" if card is True else "card: no" if card is False else "card: unknown"
+    return f"{esc(OFFER_LABEL[offer_kind(s)])} · {card_t} · expires: {esc(s.get('expires') or 'unknown')} · verified {esc(s.get('verified_at') or '—')}"
+
 # ---------------------------------------------------------------- service pages
 for s in services:
     free = bool(s.get("has_free_tier"))
@@ -759,8 +797,6 @@ for s in services:
         )
 
     rows = [
-        ("Free tier" if free else "Free tier status", s.get("free_tier")),
-        ("Card required", yes_no(s.get("card_required")) or "Not stated on the official page"),
         ("Expires", s.get("expires") or "Unknown (not stated on the official page)"),
         ("Free models", s.get("free_models")),
         ("Paid unlocks", s.get("paid_models")),
@@ -774,10 +810,8 @@ for s in services:
         ("Category", category_label(s.get("category"))),
         ("Use cases", ", ".join(s.get("use_cases") or [])),
         ("Specialty", s.get("specialty")),
-        ("Commercial use on free tier", decision_value(s, "commercial_use_free")),
         ("Trains on free-tier data", decision_value(s, "trains_on_data_free")),
         ("Ads on free tier", decision_value(s, "ads_free_tier")),
-        ("Watermark on free tier", decision_value(s, "watermark_free")),
         # Both notes fields are shown: decision_notes used to be hidden
         # whenever notes existed (151 entries).
         ("Notes", s.get("notes")),
@@ -840,16 +874,16 @@ for s in services:
     def _yn(v, yes, no):
         return yes if v is True else no if v is False else "Unknown — not stated on the official page"
 
-    trap_items = (
-        f"<li><strong>Commercial use on free tier:</strong> "
-        f"{esc(_yn(_trap.get('commercial_use_free'), 'Allowed', 'Not allowed'))}</li>"
-        f"<li><strong>Watermark on free output:</strong> "
-        f"{esc(_yn(_trap.get('watermark_free'), 'Yes', 'No'))}</li>"
-        f"<li><strong>Phone required:</strong> "
-        f"{esc(_yn(_trap.get('phone_required'), 'Yes', 'No'))}</li>"
-        f"<li><strong>Auto-sleep on free tier:</strong> "
-        f"{esc(_yn(_trap.get('auto_sleep_free'), 'Yes', 'No'))}</li>"
-    )
+    _trap_labels = [("Commercial use on free tier", _trap.get('commercial_use_free'), 'Allowed', 'Not allowed'),
+        ("Watermark on free output", _trap.get('watermark_free'), 'Yes', 'No'),
+        ("Phone required", _trap.get('phone_required'), 'Yes', 'No'),
+        ("Auto-sleep on free tier", _trap.get('auto_sleep_free'), 'Yes', 'No')]
+    trap_items = "".join(f"<li><strong>{esc(k)}:</strong> {esc(_yn(v, y, n))}</li>"
+                         for k, v, y, n in _trap_labels if v is not None)
+    _unknown = [k.lower() for k, v, _y, _n in _trap_labels if v is None]
+    if _unknown:
+        trap_items += ("<li><strong>Not stated on the official page:</strong> "
+                       + esc(", ".join(_unknown)) + ".</li>")
     if _trap.get("generosity_score") is not None:
         trap_items += (
             f"<li><strong>Generosity score:</strong> "
@@ -888,11 +922,10 @@ for s in services:
         + f"<li><strong>Verified:</strong> {esc(s.get('verified_at'))} against the "
         + (f'<a href="{esc(safe_https_url(s["source_url"]))}" rel="noopener">official source</a>'
            if safe_https_url(s.get("source_url")) else "official source")
-        + "</li></ul>"
-        f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} free tier '
-        f'verified {esc(s.get("verified_at"))}]'
-        f'(https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg)]'
-        f'({BASE}/services/{esc(s["id"])}/)</code></p>'
+        + "</li></ul></section>"
+    )
+    follow_section = (
+        '<section aria-label="Follow verified changes">'
         f'<form data-follow-form data-service="{esc(s["id"])}">'
         f'<p><strong>Follow {esc(s["name"])}</strong> — get an alert only '
         "when a <em>verified</em> free-tier change is published (before/"
@@ -908,13 +941,19 @@ for s in services:
         '<button type="submit">Follow</button> '
         '<span data-follow-status role="status"></span></form></section>'
     )
+    owner_badge = (
+        f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} free tier '
+        f'verified {esc(s.get("verified_at"))}]'
+        f'(https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg)]'
+        f'({BASE}/services/{esc(s["id"])}/)</code></p>'
+    )
     # Completeness/claim is deliberately a separate section from the
     # verified-facts box above: owner-claimed (domain proof) must never
     # blur with verified (FreeQuota's own free-tier check).
     claim_section = (
         '<section aria-label="Listing claim" style="border:1px dashed '
         'currentColor;border-radius:8px;padding:12px 16px;margin:16px 0">'
-        "<h2>Listing completeness</h2>"
+        "<h2>For owners</h2>" + owner_badge + "<h3>Listing completeness</h3>"
         f'<p><img src="{WORKER}/api/service-claim/badge/{esc(s["id"])}.svg" '
         f'alt="FreeQuota listing completeness for {esc(s["name"])}" '
         'height="20"></p>'
@@ -925,13 +964,33 @@ for s in services:
         f'<p><a href="/claim/?service={esc(s["id"])}">Claim this '
         "listing (free)</a></p></section>"
     )
+    _hist = [c for c in changes if c.get("service_id") == s["id"]
+             or (c.get("service") or "").lower() == s["name"].lower()]
+    _hist.sort(key=lambda c: c.get("date") or "", reverse=True)
+    history_html = ("<section id='history'><h2>Verified change history</h2>"
+        + ("<ul>" + "".join(
+            f"<li><time>{esc(c.get('date'))}</time> — {esc(c.get('summary'))}"
+            + (f" <a href=\"{esc(safe_https_url(c['source_url']))}\" rel=\"noopener\">official source</a>"
+               if safe_https_url(c.get("source_url")) else "") + "</li>"
+            for c in _hist) + "</ul>" if _hist else
+           "<p>No verified changes recorded yet for this service.</p>")
+        + "</section>")
+    _visit = (f'<a class="btn" href="{esc(safe_https_url(s["url"]))}" rel="noopener">Visit {esc(s["name"])}</a> '
+              if safe_https_url(s.get("url")) else "")
+    _es_hub = service_hub.get(s["id"])
+    _es_link = (f"/es/best/{_es_hub}/" if _es_hub else f"/es/?q={esc(s['name'])}")
+    actions = ("<p class='actions'>" + _visit
+        + f'<a href="/?compare={esc(s["id"])}">Compare</a> · '
+        + f'<a href="/?stack={esc(s["id"])}">Add to Mi Stack / share stack</a> · '
+        + f'<a href="/services/{esc(s["id"])}/">Share this page</a> · '
+        + f'<a data-lang-switch href="{_es_link}" hreflang="es" lang="es">Español (categoría)</a></p>')
     body = (
         breadcrumb(s)
         + f"<h1>{esc(h1)}</h1><p class='sub'>{esc(s.get('tagline'))}</p>"
-        + banner + trust + claim_section + table
+        + banner + trust + actions + "<h2>Details</h2>" + table
         + f"<p>{' · '.join(source_bits)}</p>"
+        + history_html + alt_html + follow_section + claim_section
         + SUPPORT_LINE
-        + alt_html
     )
     hub_slug = service_hub.get(s["id"])
     crumb_items = [("Home", "/")]
@@ -952,31 +1011,30 @@ for s in services:
 # ---------------------------------------------------------------- hub pages
 for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     items = hub_items[slug]
-    free_items = [s for s in items if s.get("has_free_tier")]
-    paid_items = [s for s in items if not s.get("has_free_tier")]
+    free_items = [s for s in items if offer_kind(s) in ("free", "credits")]
+    trial_items = [s for s in items if offer_kind(s) == "trial"]
+    paid_items = [s for s in items if offer_kind(s) in ("no-free", "expired")]
 
     def hub_row(s):
         quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
-        badge = "" if s.get("has_free_tier") else " · <strong>no free tier</strong>"
         return (
             f"<div class='change'><a href='/services/{esc(s['id'])}/'>"
-            f"<b>{esc(s['name'])}</b></a>{quality}{badge} — "
-            f"{esc(trunc(s.get('free_tier'), 140))}</div>"
+            f"<b>{esc(s['name'])}</b></a>{quality} — "
+            f"{esc(trunc(s.get('free_tier'), 140))}<br><small>{hub_meta(s)} · "
+            f"<a href='/?compare={esc(s['id'])}'>Compare</a></small></div>"
         )
 
     body = (
         f"<h1>{esc(title)}</h1>"
-        f"<p class='sub'>{len(free_items)} services with a real free tier, "
-        "verified against official pages, ranked free-first by quality "
-        "(frontier, then strong, then good)."
-        + (f" {len(paid_items)} further services in this category have no "
-           "free tier and are listed separately below for comparison."
-           if paid_items else "")
-        + "</p>"
+        f"<p class='sub'>{len(free_items)} current free-tier/credit offers, "
+        "verified against official pages.</p>"
+        + hub_criterion(items)
         + "".join(hub_row(s) for s in free_items)
     )
+    if trial_items:
+        body += "<h2>Trials (not free tiers)</h2>" + "".join(hub_row(s) for s in trial_items)
     if paid_items:
-        body += "<h2>No free tier</h2>" + "".join(hub_row(s) for s in paid_items)
+        body += "<h2>No free tier / expired</h2>" + "".join(hub_row(s) for s in paid_items)
     body += SPONSOR_SLOT + category_sponsor_slot(slug) + SUPPORT_LINE
     desc = (
         f"{len(free_items)} verified free options: "
@@ -1336,34 +1394,33 @@ written += write_if_changed(
 
 for slug in HUBS:
     items = hub_items[slug]
-    free_items = [s for s in items if s.get("has_free_tier")]
-    paid_items = [s for s in items if not s.get("has_free_tier")]
+    free_items = [s for s in items if offer_kind(s) in ("free", "credits")]
+    trial_items = [s for s in items if offer_kind(s) == "trial"]
+    paid_items = [s for s in items if offer_kind(s) in ("no-free", "expired")]
 
     def hub_row_es(s):
         quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
-        badge = "" if s.get("has_free_tier") else " · <strong>sin nivel gratuito</strong>"
         return (
             f"<div class='change'><a href='/services/{esc(s['id'])}/' "
             f"hreflang='en' lang='en'>"
-            f"<b>{esc(s['name'])}</b></a>{quality}{badge} — "
+            f"<b>{esc(s['name'])}</b></a>{quality} — "
             f"{esc(trunc(s.get('free_tier'), 140))} "
-            "<span>(ficha en inglés)</span></div>"
+            f"<span>(ficha en inglés)</span><br><small>{hub_meta(s, 'es')} · "
+            f"<a href='/?compare={esc(s['id'])}'>Comparar</a></small></div>"
         )
 
     body = (
         f"<h1>{esc(HUB_TITLES_ES[slug])}</h1>"
-        f"<p class='sub'>{len(free_items)} servicios con un nivel gratuito "
-        "real, verificados en las páginas oficiales, ordenados primero los "
-        "gratuitos y luego por nivel de calidad (frontier, strong, good)."
-        + (f" Otros {len(paid_items)} servicios de esta categoría no tienen "
-           "nivel gratuito y se listan aparte, abajo, para comparar."
-           if paid_items else "")
-        + "</p>"
+        f"<p class='sub'>{len(free_items)} ofertas vigentes de nivel gratuito/créditos, "
+        "verificadas en las páginas oficiales.</p>"
+        + hub_criterion(items, "es")
         + ES_DATA_NOTE
         + "".join(hub_row_es(s) for s in free_items)
     )
+    if trial_items:
+        body += "<h2>Pruebas (no son nivel gratuito)</h2>" + "".join(hub_row_es(s) for s in trial_items)
     if paid_items:
-        body += "<h2>Sin nivel gratuito</h2>" + "".join(
+        body += "<h2>Sin nivel gratuito / vencidos</h2>" + "".join(
             hub_row_es(s) for s in paid_items)
     body += SPONSOR_SLOT_ES + category_sponsor_slot(slug, "es") + SUPPORT_LINE_ES
     desc = (
@@ -3187,7 +3244,7 @@ not_found = f"""<!DOCTYPE html>
 <body><div class="wrap" style="text-align:center;padding:64px 16px">
 <h1>404</h1><p class="sub">That page does not exist.</p>
 <p><a href="/">← Back to FreeQuota</a> · <a href="/services/">All services</a> · <a href="/changes/">Recent free-tier changes</a></p>
-</div>{PAGEVIEW_BEACON}</body></html>
+</div><script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){{if(location.search)a.href+=location.search}})</script>{PAGEVIEW_BEACON}</body></html>
 """
 written += write_if_changed(SITE / "404.html", not_found)
 
