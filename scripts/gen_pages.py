@@ -1187,7 +1187,7 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
              alternates=(("en", f"/best/{slug}/"), ("es", f"/es/best/{slug}/")),
              json_ld=[breadcrumb_ld([("Home", "/"), ("Categories", "/best/"),
                                      (title, None)]),
-                      item_list_ld(title, items)]),
+                      item_list_ld(title, free_items)]),
     )
 
 # ------------------------------------------------------- index pages
