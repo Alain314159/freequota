@@ -16,7 +16,7 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `offer_type` | str | 628/628 | Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed |
 | `service_status` | str | 628/628 | Derived closure state: closed | winding_down only when has_free_tier=false and the verified text says so; open = no closure recorded in the verified text (not a guarantee the service is up) |
 | `free_tier` | str | 628/628 | Free-tier limits as published by the provider |
-| `card_required` | bool | 433/628 | true/false if a payment card is required; empty = unknown |
+| `card_required` | bool | 422/628 | true/false if a payment card is required; empty = unknown |
 | `expires` | str | 466/628 | When the free tier expires ('never', a duration, ...); empty = unknown |
 | `access_type` | str | 628/628 | How it is accessed (api, web, app, ...) |
 | `paid_from` | str | 532/628 | Cheapest paid entry point, as published |
@@ -52,4 +52,4 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `generosity_score_max` | int | 431/628 | Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored |
 | `generosity_basis` | str | 431/628 | terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored |
 | `listing_completeness_percent` | int | 628/628 | Listing completeness % over 10 checks; unknown never counts as present |
-| `listing_completeness_missing` | list | 288/628 | Semicolon-separated completeness checks not met |
+| `listing_completeness_missing` | list | 298/628 | Semicolon-separated completeness checks not met |

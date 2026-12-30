@@ -50,6 +50,15 @@ def expires_points(exp):
     t = str(exp).strip().lower()
     if t in EXPIRES_POINTS:
         return EXPIRES_POINTS[t]
+    # Finite/shutdown/trial wording is known-bad expiry, never points
+    # via substring ("never renews" is not "never expires", "not
+    # monthly" is not a monthly reset).
+    if any(k in t for k in ("finite", "does not replenish", "no renew",
+            "never renew", "does not renew", "one-time", "one time",
+            "shutdown", "shut down", "winding down", "trial",
+            "not monthly", "not per month", "first 12 months",
+            "first 6 months", "lifetime total")):
+        return 0
     if t.startswith("never") or "does not expire" in t or "never expires" in t:
         return 20
     if "monthly" in t or "each month" in t or "per month" in t or "30-day cycle" in t:

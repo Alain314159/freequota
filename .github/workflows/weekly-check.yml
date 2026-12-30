@@ -317,8 +317,16 @@ jobs:
             exit 0
           fi
           git commit -m "chore: daily free-tier re-check"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # Generated files outside the explicit add list can be dirty;
+          # a plain rebase then fails ("cannot pull with rebase: You
+          # have unstaged changes", 2026-12-30) and the day is lost.
+          # Log them, autostash around the rebase, retry the push once.
+          git status --porcelain || true
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || {
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          }
 
       - name: Flag budget (>20 flags created in one run)
         # 191-flag incident (2026-12-19) must never silently repeat:

@@ -88,13 +88,15 @@ check("barato/cheap means free tiers, not the whole directory", () => {
   assert.ok(search("cheap api").list.length < data.length);
 });
 check("content-free queries match nothing instead of everything", () => {
-  for (const q of ["crear", "make", "x", "!!!"]) {
+  for (const q of ["crear", "x", "!!!"]) {
     assert.strictEqual(search(q).list.length, 0, q);
     assert.strictEqual(app.parseQuery(q).noMatch, true, q);
   }
   assert.strictEqual(search("").list.length, data.length, "empty query lists all");
   assert.ok(search("gratis").list.length > 100, "gratis alone still lists free tiers");
   assert.strictEqual(search("xyzzy nonexistent").list.length, 0);
+  // Cycle19: "Make" is a service name, not a content-free query.
+  assert.deepStrictEqual(search("Make").list.map(s => s.id), ["make"]);
 });
 check("filters combine with search", () => {
   const r = search("llm", { nocard: true, access: "api" });

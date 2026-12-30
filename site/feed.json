@@ -5,292 +5,12 @@
  "feed_url": "https://freequota.pages.dev/feed.json",
  "items": [
   {
-   "id": "2026-12-30-voyage-ai-39e5bc95",
-   "url": "https://freequota.pages.dev/services/voyage-ai/",
-   "title": "Voyage AI: Reclassified as no recurring free tier: the free tokens are a one-time allowance per account that does not replenish.",
-   "content_text": "Reclassified as no recurring free tier: the free tokens are a one-time allowance per account that does not replenish. Source: https://docs.voyageai.com/docs/pricing",
+   "id": "2026-12-30-agentgpt-72ec1ab9",
+   "url": "https://freequota.pages.dev/services/agentgpt/",
+   "title": "AgentGPT: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search Source: https://agentgpt.reworkd.ai/plan",
    "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://docs.voyageai.com/docs/pricing"
-  },
-  {
-   "id": "2026-12-30-voiceflow-50c48333",
-   "url": "https://freequota.pages.dev/services/voiceflow/",
-   "title": "Voiceflow: Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 shows a free trial for agencies and no recurring free plan; the recorded free credit grant is one-time and does not renew. Conflict note: grant amount was never stated on the public page.",
-   "content_text": "Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 shows a free trial for agencies and no recurring free plan; the recorded free credit grant is one-time and does not renew. Conflict note: grant amount was never stated on the public page. Source: https://www.voiceflow.com/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.voiceflow.com/pricing"
-  },
-  {
-   "id": "2026-12-30-venice-ai-988ab617",
-   "url": "https://freequota.pages.dev/services/venice-ai/",
-   "title": "Venice AI: Recategorised from LLM API to AI app: free plan is app-only, API has no free tier (pay-with-credits).",
-   "content_text": "Recategorised from LLM API to AI app: free plan is app-only, API has no free tier (pay-with-credits). Source: https://venice.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://venice.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-typesense-cloud-4f6ac116",
-   "url": "https://freequota.pages.dev/services/typesense-cloud/",
-   "title": "Typesense Cloud: Reclassified as no recurring free tier: the cloud offer is a one-time allowance (first 720 cluster hours + 10 GB bandwidth for eligible configurations) that does not replenish monthly; self-hosted Typesense remains separately free/open-source.",
-   "content_text": "Reclassified as no recurring free tier: the cloud offer is a one-time allowance (first 720 cluster hours + 10 GB bandwidth for eligible configurations) that does not replenish monthly; self-hosted Typesense remains separately free/open-source. Source: https://cloud.typesense.org/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://cloud.typesense.org/pricing"
-  },
-  {
-   "id": "2026-12-30-trae-a261374a",
-   "url": "https://freequota.pages.dev/services/trae/",
-   "title": "Trae: Reclassified as no recurring free tier (provisional): the free AI allowance is recorded as one-time/non-resetting per the official FAQ and the pricing page checked 2026-12-30 states no recurring free allowance. Conflict note: exact allowance remains unpublished.",
-   "content_text": "Reclassified as no recurring free tier (provisional): the free AI allowance is recorded as one-time/non-resetting per the official FAQ and the pricing page checked 2026-12-30 states no recurring free allowance. Conflict note: exact allowance remains unpublished. Source: https://www.trae.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.trae.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-tana-4cde4b5d",
-   "url": "https://freequota.pages.dev/services/tana/",
-   "title": "Tana: Pricing clarified: Pro is $15/member/mo billed yearly, and paid plans have a 14-day free trial with no credit card required; the free plan itself is unchanged.",
-   "content_text": "Pricing clarified: Pro is $15/member/mo billed yearly, and paid plans have a 14-day free trial with no credit card required; the free plan itself is unchanged. Source: https://tana.inc/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://tana.inc/pricing"
-  },
-  {
-   "id": "2026-12-30-submagic-ba21bf89",
-   "url": "https://freequota.pages.dev/services/submagic/",
-   "title": "Submagic: Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 lists no free plan and official help pages disagree on whether the 15 free credits are one-time or monthly, so recurrence is unconfirmed (unknown) and it is treated as a trial until confirmed in-product.",
-   "content_text": "Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 lists no free plan and official help pages disagree on whether the 15 free credits are one-time or monthly, so recurrence is unconfirmed (unknown) and it is treated as a trial until confirmed in-product. Source: https://www.submagic.co/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.submagic.co/pricing"
-  },
-  {
-   "id": "2026-12-30-steel-dev-c1751ed6",
-   "url": "https://freequota.pages.dev/services/steel-dev/",
-   "title": "Steel.dev: Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes Source: https://steel.dev/docs/platform/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://steel.dev/docs/platform/pricing"
-  },
-  {
-   "id": "2026-12-30-speechmatics-c8eb9786",
-   "url": "https://freequota.pages.dev/services/speechmatics/",
-   "title": "Speechmatics: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free. Source: https://www.speechmatics.com/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.speechmatics.com/pricing"
-  },
-  {
-   "id": "2026-12-30-serper-d9d16ffb",
-   "url": "https://freequota.pages.dev/services/serper/",
-   "title": "Serper: Reclassified as no recurring free tier: signup grants a one-time 2,500 free queries, with no recurring free plan.",
-   "content_text": "Reclassified as no recurring free tier: signup grants a one-time 2,500 free queries, with no recurring free plan. Source: https://serper.dev",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://serper.dev"
-  },
-  {
-   "id": "2026-12-30-runway-77957c35",
-   "url": "https://freequota.pages.dev/services/runway/",
-   "title": "Runway: Reclassified as no recurring free tier: the free plan's 125 credits are one-time and do not refill monthly; also moved to the AI video category.",
-   "content_text": "Reclassified as no recurring free tier: the free plan's 125 credits are one-time and do not refill monthly; also moved to the AI video category. Source: https://runway.com/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://runway.com/pricing"
-  },
-  {
-   "id": "2026-12-30-runware-5cc51102",
-   "url": "https://freequota.pages.dev/services/runware/",
-   "title": "Runware: Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation. Source: https://runware.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://runware.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-rev-ai-617fc910",
-   "url": "https://freequota.pages.dev/services/rev-ai/",
-   "title": "Rev AI: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour). Source: https://www.rev.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.rev.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-reka-b32edf98",
-   "url": "https://freequota.pages.dev/services/reka/",
-   "title": "Reka: Reclassified as no recurring free tier: the free offer is a one-time allowance of 3 hours of indexed video on the Vision API, with no free chat/LLM tier.",
-   "content_text": "Reclassified as no recurring free tier: the free offer is a one-time allowance of 3 hours of indexed video on the Vision API, with no free chat/LLM tier. Source: https://docs.reka.ai/vision/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://docs.reka.ai/vision/pricing"
-  },
-  {
-   "id": "2026-12-30-perplexity-api-sonar-af74e44d",
-   "url": "https://freequota.pages.dev/services/perplexity-api/",
-   "title": "Perplexity API / Sonar: Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished) Source: https://docs.perplexity.ai/docs/getting-started/projects",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://docs.perplexity.ai/docs/getting-started/projects"
-  },
-  {
-   "id": "2026-12-30-ltx-studio-91d5dec6",
-   "url": "https://freequota.pages.dev/services/ltx-studio/",
-   "title": "LTX Studio: Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work) Source: https://ltx.io/studio/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://ltx.io/studio/pricing"
-  },
-  {
-   "id": "2026-12-30-koala-ai-c4aa7f48",
-   "url": "https://freequota.pages.dev/services/koala-ai/",
-   "title": "Koala AI: Reclassified as no recurring free tier (provisional): the official page checked 2026-12-30 states a free account with 5,000 words and no monthly refill, so it is recorded as a one-time allowance. Conflict note: no official page states whether the words ever replenish.",
-   "content_text": "Reclassified as no recurring free tier (provisional): the official page checked 2026-12-30 states a free account with 5,000 words and no monthly refill, so it is recorded as a one-time allowance. Conflict note: no official page states whether the words ever replenish. Source: https://koala.sh/blog/best-ai-writers-for-seo",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://koala.sh/blog/best-ai-writers-for-seo"
-  },
-  {
-   "id": "2026-12-30-kindroid-1d417b56",
-   "url": "https://freequota.pages.dev/services/kindroid/",
-   "title": "Kindroid: Trial terms clarified: the trial is 3 days, requires a payment method and auto-converts; 14 days applies only with a gift code on web.",
-   "content_text": "Trial terms clarified: the trial is 3 days, requires a payment method and auto-converts; 14 days applies only with a gift code on web. Source: https://kindroid.ai/v2/docs/subscriptions/",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://kindroid.ai/v2/docs/subscriptions/"
-  },
-  {
-   "id": "2026-12-30-kilo-code-e006bf35",
-   "url": "https://freequota.pages.dev/services/kilo-code/",
-   "title": "Kilo Code: Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card.",
-   "content_text": "Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card. Source: https://kilo.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://kilo.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-intercom-fin-f5b1686c",
-   "url": "https://freequota.pages.dev/services/intercom-fin/",
-   "title": "Intercom Fin: Paid pricing clarified: Fin Voice is $1.99 per voice outcome, alongside the $0.99 text outcome price already recorded.",
-   "content_text": "Paid pricing clarified: Fin Voice is $1.99 per voice outcome, alongside the $0.99 text outcome price already recorded. Source: https://www.intercom.com/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.intercom.com/pricing"
-  },
-  {
-   "id": "2026-12-30-inception-labs-mercury-02a8dbdc",
-   "url": "https://freequota.pages.dev/services/inception-labs-mercury/",
-   "title": "Inception Labs Mercury: Free tier ended: Mercury API wound down after 2026-12-28, now listed as no free tier.",
-   "content_text": "Free tier ended: Mercury API wound down after 2026-12-28, now listed as no free tier. Source: https://docs.inceptionlabs.ai/get-started",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://docs.inceptionlabs.ai/get-started"
-  },
-  {
-   "id": "2026-12-30-hailuo-ai-minimax-1af32a88",
-   "url": "https://freequota.pages.dev/services/hailuo-minimax/",
-   "title": "Hailuo AI (MiniMax): Reclassified as no recurring free tier: the Free plan carries 0 monthly credits and new users get only a one-time welcome package of credits that expires 3 days after being granted.",
-   "content_text": "Reclassified as no recurring free tier: the Free plan carries 0 monthly credits and new users get only a one-time welcome package of credits that expires 3 days after being granted. Source: https://hailuoai.video/doc/payment-policy.html",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://hailuoai.video/doc/payment-policy.html"
-  },
-  {
-   "id": "2026-12-30-greptile-3ed011a0",
-   "url": "https://freequota.pages.dev/services/greptile/",
-   "title": "Greptile: Free-credit terms clarified: the 100 one-time free credits are valid for 2 weeks.",
-   "content_text": "Free-credit terms clarified: the 100 one-time free credits are valid for 2 weeks. Source: https://www.greptile.com/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.greptile.com/pricing"
-  },
-  {
-   "id": "2026-12-30-gladia-f4de57d6",
-   "url": "https://freequota.pages.dev/services/gladia/",
-   "title": "Gladia: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests. Source: https://www.gladia.io/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.gladia.io/pricing"
-  },
-  {
-   "id": "2026-12-30-genspark-de80fc72",
-   "url": "https://freequota.pages.dev/services/genspark/",
-   "title": "Genspark: Reclassified as no recurring free tier: the 100 credits/day refill only up to an unpublished lifetime free-credit allowance and then stops permanently, so it is not a standing recurring free tier; expiry is no longer recorded as never.",
-   "content_text": "Reclassified as no recurring free tier: the 100 credits/day refill only up to an unpublished lifetime free-credit allowance and then stops permanently, so it is not a standing recurring free tier; expiry is no longer recorded as never. Source: https://jpw.genspark.ai/helpcenter/membership-plans",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://jpw.genspark.ai/helpcenter/membership-plans"
-  },
-  {
-   "id": "2026-12-30-gamma-ba5ca563",
-   "url": "https://freequota.pages.dev/services/gamma-app/",
-   "title": "Gamma: Reclassified as no recurring free tier: the 400 signup credits are a one-time grant that does not refresh; also moved to the AI presentations category.",
-   "content_text": "Reclassified as no recurring free tier: the 400 signup credits are a one-time grant that does not refresh; also moved to the AI presentations category. Source: https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma"
-  },
-  {
-   "id": "2026-12-30-fal-ai-a8e8199f",
-   "url": "https://freequota.pages.dev/services/fal-ai/",
-   "title": "fal.ai: Reclassified as no recurring free tier: free generations are a 7-day trial for new fal Agent signups only, and the API itself is pay-as-you-go with no standing free tier.",
-   "content_text": "Reclassified as no recurring free tier: free generations are a 7-day trial for new fal Agent signups only, and the API itself is pay-as-you-go with no standing free tier. Source: https://fal.ai/learn/tools/how-to-use-seedance-for-free",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free"
-  },
-  {
-   "id": "2026-12-30-deepl-api-developer-aacc68a4",
-   "url": "https://freequota.pages.dev/services/deepl-api-developer/",
-   "title": "DeepL API Developer: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset Source: https://developers.deepl.com/docs/resources/usage-limits",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://developers.deepl.com/docs/resources/usage-limits"
-  },
-  {
-   "id": "2026-12-30-deepgram-1cca0da9",
-   "url": "https://freequota.pages.dev/services/deepgram/",
-   "title": "Deepgram: Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go Source: https://deepgram.com/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://deepgram.com/pricing"
-  },
-  {
-   "id": "2026-12-30-copymonkey-1eebdd90",
-   "url": "https://freequota.pages.dev/services/copymonkey/",
-   "title": "CopyMonkey: Reclassified as no recurring free tier: only starter points to try the platform are offered, with no standing free plan with published limits, as the service transitions into the Jinnify workspace.",
-   "content_text": "Reclassified as no recurring free tier: only starter points to try the platform are offered, with no standing free plan with published limits, as the service transitions into the Jinnify workspace. Source: https://copymonkey.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://copymonkey.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-captions-5b1bc9b1",
-   "url": "https://freequota.pages.dev/services/captions/",
-   "title": "Captions: Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features Source: https://captions.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://captions.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-byword-98aac2a4",
-   "url": "https://freequota.pages.dev/services/byword/",
-   "title": "Byword: Reclassified as no recurring free tier: the free plan is 5 one-time article credits on signup that do not replenish monthly.",
-   "content_text": "Reclassified as no recurring free tier: the free plan is 5 one-time article credits on signup that do not replenish monthly. Source: https://byword.ai/pricing/",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://byword.ai/pricing/"
-  },
-  {
-   "id": "2026-12-30-beatoven-ai-b23cd19d",
-   "url": "https://freequota.pages.dev/services/beatoven/",
-   "title": "Beatoven.ai: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence Source: https://www.beatoven.ai/",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.beatoven.ai/"
-  },
-  {
-   "id": "2026-12-30-baseten-fbc2fefd",
-   "url": "https://freequota.pages.dev/services/baseten/",
-   "title": "Baseten: Reclassified as no recurring free tier: new workspaces get one-time starting credits only, with no perpetual free plan.",
-   "content_text": "Reclassified as no recurring free tier: new workspaces get one-time starting credits only, with no perpetual free plan. Source: https://docs.baseten.co/organization/billing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://docs.baseten.co/organization/billing"
-  },
-  {
-   "id": "2026-12-30-aragon-ai-974e1e6e",
-   "url": "https://freequota.pages.dev/services/aragon-ai/",
-   "title": "Aragon AI: Pricing clarified: a $15/month studio subscription covers image generation/editing and headshot Basic stays $35 one-time for 40 headshots; free generator credits exist but their amount is not stated, so still no recurring free tier recorded.",
-   "content_text": "Pricing clarified: a $15/month studio subscription covers image generation/editing and headshot Basic stays $35 one-time for 40 headshots; free generator credits exist but their amount is not stated, so still no recurring free tier recorded. Source: https://www.aragon.ai/pricing",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://www.aragon.ai/pricing"
-  },
-  {
-   "id": "2026-12-30-akash-network-8ec3f3f1",
-   "url": "https://freequota.pages.dev/services/akash-network/",
-   "title": "Akash Network: Reclassified as no recurring free tier: the offer is a one-time $1 trial credit valid for 30 days, not a standing free plan.",
-   "content_text": "Reclassified as no recurring free tier: the offer is a one-time $1 trial credit valid for 30 days, not a standing free plan. Source: https://akash.network/docs/getting-started/",
-   "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://akash.network/docs/getting-started/"
+   "external_url": "https://agentgpt.reworkd.ai/plan"
   },
   {
    "id": "2026-12-30-ai21-77ec4e5a",
@@ -301,60 +21,300 @@
    "external_url": "https://docs.ai21.com/docs/usage-cost"
   },
   {
-   "id": "2026-12-30-agentgpt-72ec1ab9",
-   "url": "https://freequota.pages.dev/services/agentgpt/",
-   "title": "AgentGPT: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search",
-   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search Source: https://agentgpt.reworkd.ai/plan",
+   "id": "2026-12-30-akash-network-8ec3f3f1",
+   "url": "https://freequota.pages.dev/services/akash-network/",
+   "title": "Akash Network: Reclassified as no recurring free tier: the offer is a one-time $1 trial credit valid for 30 days, not a standing free plan.",
+   "content_text": "Reclassified as no recurring free tier: the offer is a one-time $1 trial credit valid for 30 days, not a standing free plan. Source: https://akash.network/docs/getting-started/",
    "date_published": "2026-12-30T00:00:00Z",
-   "external_url": "https://agentgpt.reworkd.ai/plan"
+   "external_url": "https://akash.network/docs/getting-started/"
   },
   {
-   "id": "2026-12-29-topaz-photo-7d782162",
-   "url": "https://freequota.pages.dev/services/topaz-photo/",
-   "title": "Topaz Photo: Paid-from corrected: Topaz Image Web listed at $12 with annual commitment and Topaz Photo at $39/month; former $19/$199 figures no longer listed.",
-   "content_text": "Paid-from corrected: Topaz Image Web listed at $12 with annual commitment and Topaz Photo at $39/month; former $19/$199 figures no longer listed. Source: https://topazlabs.com/pricing",
-   "date_published": "2026-12-29T00:00:00Z",
-   "external_url": "https://topazlabs.com/pricing"
+   "id": "2026-12-30-aragon-ai-974e1e6e",
+   "url": "https://freequota.pages.dev/services/aragon-ai/",
+   "title": "Aragon AI: Pricing clarified: a $15/month studio subscription covers image generation/editing and headshot Basic stays $35 one-time for 40 headshots; free generator credits exist but their amount is not stated, so still no recurring free tier recorded.",
+   "content_text": "Pricing clarified: a $15/month studio subscription covers image generation/editing and headshot Basic stays $35 one-time for 40 headshots; free generator credits exist but their amount is not stated, so still no recurring free tier recorded. Source: https://www.aragon.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.aragon.ai/pricing"
   },
   {
-   "id": "2026-12-29-read-ai-6abacbd0",
-   "url": "https://freequota.pages.dev/services/read-ai/",
-   "title": "Read AI: Card requirement corrected to not required: official pricing page says Free is always free, no credit card required.",
-   "content_text": "Card requirement corrected to not required: official pricing page says Free is always free, no credit card required. Source: https://www.read.ai/plans-pricing",
-   "date_published": "2026-12-29T00:00:00Z",
-   "external_url": "https://www.read.ai/plans-pricing"
+   "id": "2026-12-30-baseten-fbc2fefd",
+   "url": "https://freequota.pages.dev/services/baseten/",
+   "title": "Baseten: Reclassified as no recurring free tier: new workspaces get one-time starting credits only, with no perpetual free plan.",
+   "content_text": "Reclassified as no recurring free tier: new workspaces get one-time starting credits only, with no perpetual free plan. Source: https://docs.baseten.co/organization/billing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://docs.baseten.co/organization/billing"
   },
   {
-   "id": "2026-12-29-rask-ai-7c50a57a",
-   "url": "https://freequota.pages.dev/services/rask-ai/",
-   "title": "Rask AI: Paid-from corrected: entry plan is $28/mo billed yearly ($329/year); $39/mo is monthly billing.",
-   "content_text": "Paid-from corrected: entry plan is $28/mo billed yearly ($329/year); $39/mo is monthly billing. Source: https://www.rask.ai/pricing",
-   "date_published": "2026-12-29T00:00:00Z",
-   "external_url": "https://www.rask.ai/pricing"
+   "id": "2026-12-30-beatoven-ai-b23cd19d",
+   "url": "https://freequota.pages.dev/services/beatoven/",
+   "title": "Beatoven.ai: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence Source: https://www.beatoven.ai/",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.beatoven.ai/"
   },
   {
-   "id": "2026-12-29-pictory-6313a6c8",
-   "url": "https://freequota.pages.dev/services/pictory/",
-   "title": "Pictory: Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects.",
-   "content_text": "Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects. Source: https://pictory.ai/pricing/",
-   "date_published": "2026-12-29T00:00:00Z",
-   "external_url": "https://pictory.ai/pricing/"
+   "id": "2026-12-30-byword-98aac2a4",
+   "url": "https://freequota.pages.dev/services/byword/",
+   "title": "Byword: Reclassified as no recurring free tier: the free plan is 5 one-time article credits on signup that do not replenish monthly.",
+   "content_text": "Reclassified as no recurring free tier: the free plan is 5 one-time article credits on signup that do not replenish monthly. Source: https://byword.ai/pricing/",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://byword.ai/pricing/"
   },
   {
-   "id": "2026-12-29-ltx-studio-392ec28a",
+   "id": "2026-12-30-captions-5b1bc9b1",
+   "url": "https://freequota.pages.dev/services/captions/",
+   "title": "Captions: Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features Source: https://captions.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://captions.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-copymonkey-1eebdd90",
+   "url": "https://freequota.pages.dev/services/copymonkey/",
+   "title": "CopyMonkey: Reclassified as no recurring free tier: only starter points to try the platform are offered, with no standing free plan with published limits, as the service transitions into the Jinnify workspace.",
+   "content_text": "Reclassified as no recurring free tier: only starter points to try the platform are offered, with no standing free plan with published limits, as the service transitions into the Jinnify workspace. Source: https://copymonkey.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://copymonkey.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-deepgram-1cca0da9",
+   "url": "https://freequota.pages.dev/services/deepgram/",
+   "title": "Deepgram: Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $200 free credit for new accounts (roughly 43,000 minutes / 700+ hours of Nova-3 transcription), then pay-as-you-go Source: https://deepgram.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://deepgram.com/pricing"
+  },
+  {
+   "id": "2026-12-30-deepl-api-developer-aacc68a4",
+   "url": "https://freequota.pages.dev/services/deepl-api-developer/",
+   "title": "DeepL API Developer: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Developer plan: 1,000,000 characters total translation limit; does not reset Source: https://developers.deepl.com/docs/resources/usage-limits",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://developers.deepl.com/docs/resources/usage-limits"
+  },
+  {
+   "id": "2026-12-30-fal-ai-a8e8199f",
+   "url": "https://freequota.pages.dev/services/fal-ai/",
+   "title": "fal.ai: Reclassified as no recurring free tier: free generations are a 7-day trial for new fal Agent signups only, and the API itself is pay-as-you-go with no standing free tier.",
+   "content_text": "Reclassified as no recurring free tier: free generations are a 7-day trial for new fal Agent signups only, and the API itself is pay-as-you-go with no standing free tier. Source: https://fal.ai/learn/tools/how-to-use-seedance-for-free",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free"
+  },
+  {
+   "id": "2026-12-30-gamma-ba5ca563",
+   "url": "https://freequota.pages.dev/services/gamma-app/",
+   "title": "Gamma: Reclassified as no recurring free tier: the 400 signup credits are a one-time grant that does not refresh; also moved to the AI presentations category.",
+   "content_text": "Reclassified as no recurring free tier: the 400 signup credits are a one-time grant that does not refresh; also moved to the AI presentations category. Source: https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma"
+  },
+  {
+   "id": "2026-12-30-genspark-de80fc72",
+   "url": "https://freequota.pages.dev/services/genspark/",
+   "title": "Genspark: Reclassified as no recurring free tier: the 100 credits/day refill only up to an unpublished lifetime free-credit allowance and then stops permanently, so it is not a standing recurring free tier; expiry is no longer recorded as never.",
+   "content_text": "Reclassified as no recurring free tier: the 100 credits/day refill only up to an unpublished lifetime free-credit allowance and then stops permanently, so it is not a standing recurring free tier; expiry is no longer recorded as never. Source: https://jpw.genspark.ai/helpcenter/membership-plans",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://jpw.genspark.ai/helpcenter/membership-plans"
+  },
+  {
+   "id": "2026-12-30-gladia-f4de57d6",
+   "url": "https://freequota.pages.dev/services/gladia/",
+   "title": "Gladia: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests.",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get 50 EUR in free credits (roughly 294 hours async or 142 hours real-time at list rates); Free plan allows 5 concurrent async and 5 concurrent real-time requests. Source: https://www.gladia.io/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.gladia.io/pricing"
+  },
+  {
+   "id": "2026-12-30-greptile-3ed011a0",
+   "url": "https://freequota.pages.dev/services/greptile/",
+   "title": "Greptile: Free-credit terms clarified: the 100 one-time free credits are valid for 2 weeks.",
+   "content_text": "Free-credit terms clarified: the 100 one-time free credits are valid for 2 weeks. Source: https://www.greptile.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.greptile.com/pricing"
+  },
+  {
+   "id": "2026-12-30-hailuo-ai-minimax-1af32a88",
+   "url": "https://freequota.pages.dev/services/hailuo-minimax/",
+   "title": "Hailuo AI (MiniMax): Reclassified as no recurring free tier: the Free plan carries 0 monthly credits and new users get only a one-time welcome package of credits that expires 3 days after being granted.",
+   "content_text": "Reclassified as no recurring free tier: the Free plan carries 0 monthly credits and new users get only a one-time welcome package of credits that expires 3 days after being granted. Source: https://hailuoai.video/doc/payment-policy.html",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://hailuoai.video/doc/payment-policy.html"
+  },
+  {
+   "id": "2026-12-30-inception-labs-mercury-02a8dbdc",
+   "url": "https://freequota.pages.dev/services/inception-labs-mercury/",
+   "title": "Inception Labs Mercury: Free tier ended: Mercury API wound down after 2026-12-28, now listed as no free tier.",
+   "content_text": "Free tier ended: Mercury API wound down after 2026-12-28, now listed as no free tier. Source: https://docs.inceptionlabs.ai/get-started",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://docs.inceptionlabs.ai/get-started"
+  },
+  {
+   "id": "2026-12-30-intercom-fin-f5b1686c",
+   "url": "https://freequota.pages.dev/services/intercom-fin/",
+   "title": "Intercom Fin: Paid pricing clarified: Fin Voice is $1.99 per voice outcome, alongside the $0.99 text outcome price already recorded.",
+   "content_text": "Paid pricing clarified: Fin Voice is $1.99 per voice outcome, alongside the $0.99 text outcome price already recorded. Source: https://www.intercom.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.intercom.com/pricing"
+  },
+  {
+   "id": "2026-12-30-kilo-code-e006bf35",
+   "url": "https://freequota.pages.dev/services/kilo-code/",
+   "title": "Kilo Code: Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card.",
+   "content_text": "Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card. Source: https://kilo.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://kilo.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-kindroid-1d417b56",
+   "url": "https://freequota.pages.dev/services/kindroid/",
+   "title": "Kindroid: Trial terms clarified: the trial is 3 days, requires a payment method and auto-converts; 14 days applies only with a gift code on web.",
+   "content_text": "Trial terms clarified: the trial is 3 days, requires a payment method and auto-converts; 14 days applies only with a gift code on web. Source: https://kindroid.ai/v2/docs/subscriptions/",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://kindroid.ai/v2/docs/subscriptions/"
+  },
+  {
+   "id": "2026-12-30-koala-ai-c4aa7f48",
+   "url": "https://freequota.pages.dev/services/koala-ai/",
+   "title": "Koala AI: Reclassified as no recurring free tier (provisional): the official page checked 2026-12-30 states a free account with 5,000 words and no monthly refill, so it is recorded as a one-time allowance. Conflict note: no official page states whether the words ever replenish.",
+   "content_text": "Reclassified as no recurring free tier (provisional): the official page checked 2026-12-30 states a free account with 5,000 words and no monthly refill, so it is recorded as a one-time allowance. Conflict note: no official page states whether the words ever replenish. Source: https://koala.sh/blog/best-ai-writers-for-seo",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://koala.sh/blog/best-ai-writers-for-seo"
+  },
+  {
+   "id": "2026-12-30-ltx-studio-91d5dec6",
    "url": "https://freequota.pages.dev/services/ltx-studio/",
-   "title": "LTX Studio: Paid-from corrected: Lite is $12/mo billed yearly ($144/year); $15/mo is monthly billing.",
-   "content_text": "Paid-from corrected: Lite is $12/mo billed yearly ($144/year); $15/mo is monthly billing. Source: https://ltx.io/studio/pricing",
-   "date_published": "2026-12-29T00:00:00Z",
+   "title": "LTX Studio: Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work) Source: https://ltx.io/studio/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
    "external_url": "https://ltx.io/studio/pricing"
   },
   {
-   "id": "2026-12-29-fathom-cdc2af53",
-   "url": "https://freequota.pages.dev/services/fathom/",
-   "title": "Fathom: Paid-from corrected: Team is $15/user/mo billed annually (2-user minimum), below Premium at $16.",
-   "content_text": "Paid-from corrected: Team is $15/user/mo billed annually (2-user minimum), below Premium at $16. Source: https://www.fathom.ai/pricing",
+   "id": "2026-12-30-perplexity-api-sonar-af74e44d",
+   "url": "https://freequota.pages.dev/services/perplexity-api/",
+   "title": "Perplexity API / Sonar: Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished) Source: https://docs.perplexity.ai/docs/getting-started/projects",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://docs.perplexity.ai/docs/getting-started/projects"
+  },
+  {
+   "id": "2026-12-30-reka-b32edf98",
+   "url": "https://freequota.pages.dev/services/reka/",
+   "title": "Reka: Reclassified as no recurring free tier: the free offer is a one-time allowance of 3 hours of indexed video on the Vision API, with no free chat/LLM tier.",
+   "content_text": "Reclassified as no recurring free tier: the free offer is a one-time allowance of 3 hours of indexed video on the Vision API, with no free chat/LLM tier. Source: https://docs.reka.ai/vision/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://docs.reka.ai/vision/pricing"
+  },
+  {
+   "id": "2026-12-30-rev-ai-617fc910",
+   "url": "https://freequota.pages.dev/services/rev-ai/",
+   "title": "Rev AI: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour).",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get free credits equivalent to 5 hours of Reverb ASR, usable on all Rev AI products; then pay-as-you-go ($0.20/hour). Source: https://www.rev.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.rev.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-runware-5cc51102",
+   "url": "https://freequota.pages.dev/services/runware/",
+   "title": "Runware: Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): $2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation. Source: https://runware.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://runware.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-runway-77957c35",
+   "url": "https://freequota.pages.dev/services/runway/",
+   "title": "Runway: Reclassified as no recurring free tier: the free plan's 125 credits are one-time and do not refill monthly; also moved to the AI video category.",
+   "content_text": "Reclassified as no recurring free tier: the free plan's 125 credits are one-time and do not refill monthly; also moved to the AI video category. Source: https://runway.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://runway.com/pricing"
+  },
+  {
+   "id": "2026-12-30-serper-d9d16ffb",
+   "url": "https://freequota.pages.dev/services/serper/",
+   "title": "Serper: Reclassified as no recurring free tier: signup grants a one-time 2,500 free queries, with no recurring free plan.",
+   "content_text": "Reclassified as no recurring free tier: signup grants a one-time 2,500 free queries, with no recurring free plan. Source: https://serper.dev",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://serper.dev"
+  },
+  {
+   "id": "2026-12-30-speechmatics-c8eb9786",
+   "url": "https://freequota.pages.dev/services/speechmatics/",
+   "title": "Speechmatics: Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free.",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): New accounts get $100 in credit; Free tier allows 2 concurrent real-time sessions. Text-to-speech: first 1 million characters free. Source: https://www.speechmatics.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.speechmatics.com/pricing"
+  },
+  {
+   "id": "2026-12-30-steel-dev-c1751ed6",
+   "url": "https://freequota.pages.dev/services/steel-dev/",
+   "title": "Steel.dev: Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes Source: https://steel.dev/docs/platform/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://steel.dev/docs/platform/pricing"
+  },
+  {
+   "id": "2026-12-30-submagic-ba21bf89",
+   "url": "https://freequota.pages.dev/services/submagic/",
+   "title": "Submagic: Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 lists no free plan and official help pages disagree on whether the 15 free credits are one-time or monthly, so recurrence is unconfirmed (unknown) and it is treated as a trial until confirmed in-product.",
+   "content_text": "Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 lists no free plan and official help pages disagree on whether the 15 free credits are one-time or monthly, so recurrence is unconfirmed (unknown) and it is treated as a trial until confirmed in-product. Source: https://www.submagic.co/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.submagic.co/pricing"
+  },
+  {
+   "id": "2026-12-30-tana-4cde4b5d",
+   "url": "https://freequota.pages.dev/services/tana/",
+   "title": "Tana: Pricing clarified: Pro is $15/member/mo billed yearly, and paid plans have a 14-day free trial with no credit card required; the free plan itself is unchanged.",
+   "content_text": "Pricing clarified: Pro is $15/member/mo billed yearly, and paid plans have a 14-day free trial with no credit card required; the free plan itself is unchanged. Source: https://tana.inc/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://tana.inc/pricing"
+  },
+  {
+   "id": "2026-12-30-trae-a261374a",
+   "url": "https://freequota.pages.dev/services/trae/",
+   "title": "Trae: Reclassified as no recurring free tier (provisional): the free AI allowance is recorded as one-time/non-resetting per the official FAQ and the pricing page checked 2026-12-30 states no recurring free allowance. Conflict note: exact allowance remains unpublished.",
+   "content_text": "Reclassified as no recurring free tier (provisional): the free AI allowance is recorded as one-time/non-resetting per the official FAQ and the pricing page checked 2026-12-30 states no recurring free allowance. Conflict note: exact allowance remains unpublished. Source: https://www.trae.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.trae.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-typesense-cloud-4f6ac116",
+   "url": "https://freequota.pages.dev/services/typesense-cloud/",
+   "title": "Typesense Cloud: Reclassified as no recurring free tier: the cloud offer is a one-time allowance (first 720 cluster hours + 10 GB bandwidth for eligible configurations) that does not replenish monthly; self-hosted Typesense remains separately free/open-source.",
+   "content_text": "Reclassified as no recurring free tier: the cloud offer is a one-time allowance (first 720 cluster hours + 10 GB bandwidth for eligible configurations) that does not replenish monthly; self-hosted Typesense remains separately free/open-source. Source: https://cloud.typesense.org/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://cloud.typesense.org/pricing"
+  },
+  {
+   "id": "2026-12-30-venice-ai-988ab617",
+   "url": "https://freequota.pages.dev/services/venice-ai/",
+   "title": "Venice AI: Recategorised from LLM API to AI app: free plan is app-only, API has no free tier (pay-with-credits).",
+   "content_text": "Recategorised from LLM API to AI app: free plan is app-only, API has no free tier (pay-with-credits). Source: https://venice.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://venice.ai/pricing"
+  },
+  {
+   "id": "2026-12-30-voiceflow-50c48333",
+   "url": "https://freequota.pages.dev/services/voiceflow/",
+   "title": "Voiceflow: Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 shows a free trial for agencies and no recurring free plan; the recorded free credit grant is one-time and does not renew. Conflict note: grant amount was never stated on the public page.",
+   "content_text": "Reclassified as no recurring free tier (provisional): the official pricing page checked 2026-12-30 shows a free trial for agencies and no recurring free plan; the recorded free credit grant is one-time and does not renew. Conflict note: grant amount was never stated on the public page. Source: https://www.voiceflow.com/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.voiceflow.com/pricing"
+  },
+  {
+   "id": "2026-12-30-voyage-ai-39e5bc95",
+   "url": "https://freequota.pages.dev/services/voyage-ai/",
+   "title": "Voyage AI: Reclassified as no recurring free tier: the free tokens are a one-time allowance per account that does not replenish.",
+   "content_text": "Reclassified as no recurring free tier: the free tokens are a one-time allowance per account that does not replenish. Source: https://docs.voyageai.com/docs/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://docs.voyageai.com/docs/pricing"
+  },
+  {
+   "id": "2026-12-29-akash-network-2e495005",
+   "url": "https://freequota.pages.dev/services/akash-network/",
+   "title": "Akash Network: Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial.",
+   "content_text": "Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial. Source: https://akash.network/docs/getting-started/",
    "date_published": "2026-12-29T00:00:00Z",
-   "external_url": "https://www.fathom.ai/pricing"
+   "external_url": "https://akash.network/docs/getting-started/"
   },
   {
    "id": "2026-12-29-coingecko-api-7beaf39c",
@@ -365,12 +325,52 @@
    "external_url": "https://data.coingecko.com/en/api"
   },
   {
-   "id": "2026-12-29-akash-network-2e495005",
-   "url": "https://freequota.pages.dev/services/akash-network/",
-   "title": "Akash Network: Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial.",
-   "content_text": "Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial. Source: https://akash.network/docs/getting-started/",
+   "id": "2026-12-29-fathom-cdc2af53",
+   "url": "https://freequota.pages.dev/services/fathom/",
+   "title": "Fathom: Paid-from corrected: Team is $15/user/mo billed annually (2-user minimum), below Premium at $16.",
+   "content_text": "Paid-from corrected: Team is $15/user/mo billed annually (2-user minimum), below Premium at $16. Source: https://www.fathom.ai/pricing",
    "date_published": "2026-12-29T00:00:00Z",
-   "external_url": "https://akash.network/docs/getting-started/"
+   "external_url": "https://www.fathom.ai/pricing"
+  },
+  {
+   "id": "2026-12-29-ltx-studio-392ec28a",
+   "url": "https://freequota.pages.dev/services/ltx-studio/",
+   "title": "LTX Studio: Paid-from corrected: Lite is $12/mo billed yearly ($144/year); $15/mo is monthly billing.",
+   "content_text": "Paid-from corrected: Lite is $12/mo billed yearly ($144/year); $15/mo is monthly billing. Source: https://ltx.io/studio/pricing",
+   "date_published": "2026-12-29T00:00:00Z",
+   "external_url": "https://ltx.io/studio/pricing"
+  },
+  {
+   "id": "2026-12-29-pictory-6313a6c8",
+   "url": "https://freequota.pages.dev/services/pictory/",
+   "title": "Pictory: Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects.",
+   "content_text": "Free-trial wording corrected: official comparison table lists 3 videos, not 3 projects. Source: https://pictory.ai/pricing/",
+   "date_published": "2026-12-29T00:00:00Z",
+   "external_url": "https://pictory.ai/pricing/"
+  },
+  {
+   "id": "2026-12-29-rask-ai-7c50a57a",
+   "url": "https://freequota.pages.dev/services/rask-ai/",
+   "title": "Rask AI: Paid-from corrected: entry plan is $28/mo billed yearly ($329/year); $39/mo is monthly billing.",
+   "content_text": "Paid-from corrected: entry plan is $28/mo billed yearly ($329/year); $39/mo is monthly billing. Source: https://www.rask.ai/pricing",
+   "date_published": "2026-12-29T00:00:00Z",
+   "external_url": "https://www.rask.ai/pricing"
+  },
+  {
+   "id": "2026-12-29-read-ai-6abacbd0",
+   "url": "https://freequota.pages.dev/services/read-ai/",
+   "title": "Read AI: Card requirement corrected to not required: official pricing page says Free is always free, no credit card required.",
+   "content_text": "Card requirement corrected to not required: official pricing page says Free is always free, no credit card required. Source: https://www.read.ai/plans-pricing",
+   "date_published": "2026-12-29T00:00:00Z",
+   "external_url": "https://www.read.ai/plans-pricing"
+  },
+  {
+   "id": "2026-12-29-topaz-photo-7d782162",
+   "url": "https://freequota.pages.dev/services/topaz-photo/",
+   "title": "Topaz Photo: Paid-from corrected: Topaz Image Web listed at $12 with annual commitment and Topaz Photo at $39/month; former $19/$199 figures no longer listed.",
+   "content_text": "Paid-from corrected: Topaz Image Web listed at $12 with annual commitment and Topaz Photo at $39/month; former $19/$199 figures no longer listed. Source: https://topazlabs.com/pricing",
+   "date_published": "2026-12-29T00:00:00Z",
+   "external_url": "https://topazlabs.com/pricing"
   },
   {
    "id": "2026-12-28-inception-mercury-api-336fffe0",
@@ -388,28 +388,12 @@
    "date_published": "2026-12-27T00:00:00Z"
   },
   {
-   "id": "2026-12-27-zenrows-ce900949",
-   "url": "https://freequota.pages.dev/services/zenrows/",
-   "title": "ZenRows: Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture.",
-   "content_text": "Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture. Source: https://www.zenrows.com/pricing",
+   "id": "2026-12-27-brilliant-4eab8fb8",
+   "url": "https://freequota.pages.dev/services/brilliant/",
+   "title": "Brilliant: $40 is Family plan (6 seats), not monthly; holiday discount ended.",
+   "content_text": "$40 is Family plan (6 seats), not monthly; holiday discount ended. Source: https://brilliant.org/subscribe/",
    "date_published": "2026-12-27T00:00:00Z",
-   "external_url": "https://www.zenrows.com/pricing"
-  },
-  {
-   "id": "2026-12-27-speechify-84bd230a",
-   "url": "https://freequota.pages.dev/services/speechify/",
-   "title": "Speechify: Monthly $29 no longer published; shown only at checkout, yearly $139.",
-   "content_text": "Monthly $29 no longer published; shown only at checkout, yearly $139. Source: https://speechify.com/pricing",
-   "date_published": "2026-12-27T00:00:00Z",
-   "external_url": "https://speechify.com/pricing"
-  },
-  {
-   "id": "2026-12-27-openalex-12cafc9f",
-   "url": "https://freequota.pages.dev/services/openalex/",
-   "title": "OpenAlex: New Reference check operation $1 per 1,000 references added.",
-   "content_text": "New Reference check operation $1 per 1,000 references added. Source: https://help.openalex.org/access/example-costs/",
-   "date_published": "2026-12-27T00:00:00Z",
-   "external_url": "https://help.openalex.org/access/example-costs/"
+   "external_url": "https://brilliant.org/subscribe/"
   },
   {
    "id": "2026-12-27-chromatic-2d4cbad1",
@@ -420,28 +404,132 @@
    "external_url": "https://hpe.chromatic.com/pricing"
   },
   {
-   "id": "2026-12-27-brilliant-4eab8fb8",
-   "url": "https://freequota.pages.dev/services/brilliant/",
-   "title": "Brilliant: $40 is Family plan (6 seats), not monthly; holiday discount ended.",
-   "content_text": "$40 is Family plan (6 seats), not monthly; holiday discount ended. Source: https://brilliant.org/subscribe/",
+   "id": "2026-12-27-openalex-12cafc9f",
+   "url": "https://freequota.pages.dev/services/openalex/",
+   "title": "OpenAlex: New Reference check operation $1 per 1,000 references added.",
+   "content_text": "New Reference check operation $1 per 1,000 references added. Source: https://help.openalex.org/access/example-costs/",
    "date_published": "2026-12-27T00:00:00Z",
-   "external_url": "https://brilliant.org/subscribe/"
+   "external_url": "https://help.openalex.org/access/example-costs/"
   },
   {
-   "id": "2026-12-24-windsurf-devin-desktop-15caeba8",
-   "url": "https://freequota.pages.dev/services/windsurf/",
-   "title": "Windsurf (Devin Desktop): Card requirement is now stated as not required. The Free $0 tier is unchanged (light quota to code with agents, size unpublished; limited models; unlimited inline edits and Tab completions), plus a separate free offer with ChatGPT Free: $0, no card needed, $200 Devin Cloud credit for 30 days and access to Devin Bots, requiring a connected GitHub; previously no Devin Cloud sessions were included.",
-   "content_text": "Card requirement is now stated as not required. The Free $0 tier is unchanged (light quota to code with agents, size unpublished; limited models; unlimited inline edits and Tab completions), plus a separate free offer with ChatGPT Free: $0, no card needed, $200 Devin Cloud credit for 30 days and access to Devin Bots, requiring a connected GitHub; previously no Devin Cloud sessions were included. Source: https://devin.ai/pricing",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://devin.ai/pricing"
+   "id": "2026-12-27-speechify-84bd230a",
+   "url": "https://freequota.pages.dev/services/speechify/",
+   "title": "Speechify: Monthly $29 no longer published; shown only at checkout, yearly $139.",
+   "content_text": "Monthly $29 no longer published; shown only at checkout, yearly $139. Source: https://speechify.com/pricing",
+   "date_published": "2026-12-27T00:00:00Z",
+   "external_url": "https://speechify.com/pricing"
   },
   {
-   "id": "2026-12-24-umami-cloud-4022a57e",
-   "url": "https://freequota.pages.dev/services/umami-cloud/",
-   "title": "Umami Cloud: Paid entry is now stated: $20/month (Pro).",
-   "content_text": "Paid entry is now stated: $20/month (Pro). Source: https://umami.is/pricing",
+   "id": "2026-12-27-zenrows-ce900949",
+   "url": "https://freequota.pages.dev/services/zenrows/",
+   "title": "ZenRows: Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture.",
+   "content_text": "Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture. Source: https://www.zenrows.com/pricing",
+   "date_published": "2026-12-27T00:00:00Z",
+   "external_url": "https://www.zenrows.com/pricing"
+  },
+  {
+   "id": "2026-12-24-alpha-vantage-88b9b426",
+   "url": "https://freequota.pages.dev/services/alpha-vantage/",
+   "title": "Alpha Vantage: Source URL changed from alphavantage.co/support/#support to alphavantage.co/support/.",
+   "content_text": "Source URL changed from alphavantage.co/support/#support to alphavantage.co/support/. Source: https://www.alphavantage.co/support/",
    "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://umami.is/pricing"
+   "external_url": "https://www.alphavantage.co/support/"
+  },
+  {
+   "id": "2026-12-24-apify-ae18140e",
+   "url": "https://freequota.pages.dev/services/apify/",
+   "title": "Apify: Paid entry is now stated: $19/month Starter ($17/month billed annually).",
+   "content_text": "Paid entry is now stated: $19/month Starter ($17/month billed annually). Source: https://apify.com/pricing",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://apify.com/pricing"
+  },
+  {
+   "id": "2026-12-24-bardeen-b1d68f0c",
+   "url": "https://freequota.pages.dev/services/bardeen/",
+   "title": "Bardeen: Paid entry is now stated as Basic at $10/month billed monthly, resolving the conflicting Dec 2026 sources ($10/mo vs $99/mo Starter) that needed verification. The official pricing page also states you always get 100 credits for free, and unused credits expire at the end of each billing period.",
+   "content_text": "Paid entry is now stated as Basic at $10/month billed monthly, resolving the conflicting Dec 2026 sources ($10/mo vs $99/mo Starter) that needed verification. The official pricing page also states you always get 100 credits for free, and unused credits expire at the end of each billing period. Source: https://www.bardeen.ai/pricing",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://www.bardeen.ai/pricing"
+  },
+  {
+   "id": "2026-12-24-clerk-4d4cc4ac",
+   "url": "https://freequota.pages.dev/services/clerk/",
+   "title": "Clerk: Hobby (Free) limits are unchanged except for monthly retained organizations: 100, now specified as up to 20 members per organization. The rest stays the same: 50,000 monthly retained users per app, unlimited applications, up to 3 dashboard seats, up to 3 social connections, custom domain, fixed 7-day session lifetime and 1-day log retention.",
+   "content_text": "Hobby (Free) limits are unchanged except for monthly retained organizations: 100, now specified as up to 20 members per organization. The rest stays the same: 50,000 monthly retained users per app, unlimited applications, up to 3 dashboard seats, up to 3 social connections, custom domain, fixed 7-day session lifetime and 1-day log retention. Source: https://clerk.com/pricing",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://clerk.com/pricing"
+  },
+  {
+   "id": "2026-12-24-emergent-908cd776",
+   "url": "https://freequota.pages.dev/services/emergent/",
+   "title": "Emergent: Standard is now offered as a $1 7-day trial, then renews at $20/month, still including 100 credits/month; Pro remains $200/month with 750 credits. The note that some help-center summaries describe the 10 free credits as first-day only while the official pricing section says monthly is unchanged.",
+   "content_text": "Standard is now offered as a $1 7-day trial, then renews at $20/month, still including 100 credits/month; Pro remains $200/month with 750 credits. The note that some help-center summaries describe the 10 free credits as first-day only while the official pricing section says monthly is unchanged. Source: https://emergent.sh/ai-app-builder",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://emergent.sh/ai-app-builder"
+  },
+  {
+   "id": "2026-12-24-kling-ai-95d17968",
+   "url": "https://freequota.pages.dev/services/kling-ai/",
+   "title": "Kling AI: Official source changed from the Kling Video 3.0 credit cost guide (kling.ai/blog/kling-video-3-0-credit-cost-guide) to kling.ai/llms.txt.",
+   "content_text": "Official source changed from the Kling Video 3.0 credit cost guide (kling.ai/blog/kling-video-3-0-credit-cost-guide) to kling.ai/llms.txt. Source: https://kling.ai/llms.txt",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://kling.ai/llms.txt"
+  },
+  {
+   "id": "2026-12-24-maptiler-c257bd56",
+   "url": "https://freequota.pages.dev/services/maptiler/",
+   "title": "MapTiler: Paid entry is now stated: $30/month (Flex).",
+   "content_text": "Paid entry is now stated: $30/month (Flex). Source: https://www.maptiler.com/cloud/pricing/",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://www.maptiler.com/cloud/pricing/"
+  },
+  {
+   "id": "2026-12-24-mistral-la-plateforme-studio-9f060385",
+   "url": "https://freequota.pages.dev/services/mistral-la-plateforme/",
+   "title": "Mistral La Plateforme / Studio: Source URL changed from docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits to the same page without the fragment (docs.mistral.ai/admin/billing-usage/usage-limits).",
+   "content_text": "Source URL changed from docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits to the same page without the fragment (docs.mistral.ai/admin/billing-usage/usage-limits). Source: https://docs.mistral.ai/admin/billing-usage/usage-limits",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+  },
+  {
+   "id": "2026-12-24-ovhcloud-ai-endpoints-aa21de92",
+   "url": "https://freequota.pages.dev/services/ovhcloud-ai-endpoints/",
+   "title": "OVHcloud AI Endpoints: stable-diffusion-xl-base-v10 is now marked as being retired, with end of life 2027-02-10. The rest is unchanged: European provider (France), authenticated production use needs an OVHcloud Public Cloud project with a payment method, and anonymous/playground access needs no sign-up.",
+   "content_text": "stable-diffusion-xl-base-v10 is now marked as being retired, with end of life 2027-02-10. The rest is unchanged: European provider (France), authenticated production use needs an OVHcloud Public Cloud project with a payment method, and anonymous/playground access needs no sign-up. Source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
+  },
+  {
+   "id": "2026-12-24-picsart-2402cc42",
+   "url": "https://freequota.pages.dev/services/picsart/",
+   "title": "Picsart: Pro paid price fell from $10.50/month billed yearly ($15 monthly) to $7.35/month billed yearly ($15 monthly), still with 500 AI credits/month.",
+   "content_text": "Pro paid price fell from $10.50/month billed yearly ($15 monthly) to $7.35/month billed yearly ($15 monthly), still with 500 AI credits/month. Source: https://picsart.com/pricing",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://picsart.com/pricing"
+  },
+  {
+   "id": "2026-12-24-presentations-ai-1394e217",
+   "url": "https://freequota.pages.dev/services/presentations-ai/",
+   "title": "Presentations.AI: Free Starter fell from up to 400 credits (200 on sign-up, 400 with a work email; about 40 slides at 10 credits/slide, no card needed) to 200 credits (about 20 slides, no card needed), with PowerPoint export where each slide is an image. Paid plans changed from Basic $84/year (4,000 credits/year) and Pro $20/month billed yearly to Standard $84/year (4,000 credits/year), Pro $240/year (16,000 credits/year) and Gold $1,200/year (60,000 shared credits, unlimited seats); paid plans export native editable PowerPoint. Whether free credits renew remains uncertain.",
+   "content_text": "Free Starter fell from up to 400 credits (200 on sign-up, 400 with a work email; about 40 slides at 10 credits/slide, no card needed) to 200 credits (about 20 slides, no card needed), with PowerPoint export where each slide is an image. Paid plans changed from Basic $84/year (4,000 credits/year) and Pro $20/month billed yearly to Standard $84/year (4,000 credits/year), Pro $240/year (16,000 credits/year) and Gold $1,200/year (60,000 shared credits, unlimited seats); paid plans export native editable PowerPoint. Whether free credits renew remains uncertain. Source: https://presentations.ai",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://presentations.ai"
+  },
+  {
+   "id": "2026-12-24-recall-993392c7",
+   "url": "https://freequota.pages.dev/services/recall/",
+   "title": "Recall: A new Max plan at $38/month billed yearly adds frontier-model choice and bulk AI actions (up to 100 items at once); Free and Plus are unchanged. Not Recall.ai (meeting-bot API) and not Microsoft Recall: in-app AI chat, smart tags and quizzes still require Plus, and Free still exposes API/MCP to your own AI tools.",
+   "content_text": "A new Max plan at $38/month billed yearly adds frontier-model choice and bulk AI actions (up to 100 items at once); Free and Plus are unchanged. Not Recall.ai (meeting-bot API) and not Microsoft Recall: in-app AI chat, smart tags and quizzes still require Plus, and Free still exposes API/MCP to your own AI tools. Source: https://www.recall.it/pricing",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://www.recall.it/pricing"
+  },
+  {
+   "id": "2026-12-24-stepfun-e23a9749",
+   "url": "https://freequota.pages.dev/services/stepfun/",
+   "title": "StepFun: Paid models gained DeepSeek V4.1 Flash, alongside Step 5, Step 5 Preview, Step 3.7 Flash, Step 3.5 Flash and StepAudio 3.",
+   "content_text": "Paid models gained DeepSeek V4.1 Flash, alongside Step 5, Step 5 Preview, Step 3.7 Flash, Step 3.5 Flash and StepAudio 3. Source: https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "date_published": "2026-12-24T00:00:00Z",
+   "external_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
   },
   {
    "id": "2026-12-24-turboscribe-54e6ec75",
@@ -468,236 +556,28 @@
    "external_url": "https://turboscribe.ai/pricing"
   },
   {
-   "id": "2026-12-24-stepfun-e23a9749",
-   "url": "https://freequota.pages.dev/services/stepfun/",
-   "title": "StepFun: Paid models gained DeepSeek V4.1 Flash, alongside Step 5, Step 5 Preview, Step 3.7 Flash, Step 3.5 Flash and StepAudio 3.",
-   "content_text": "Paid models gained DeepSeek V4.1 Flash, alongside Step 5, Step 5 Preview, Step 3.7 Flash, Step 3.5 Flash and StepAudio 3. Source: https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "id": "2026-12-24-umami-cloud-4022a57e",
+   "url": "https://freequota.pages.dev/services/umami-cloud/",
+   "title": "Umami Cloud: Paid entry is now stated: $20/month (Pro).",
+   "content_text": "Paid entry is now stated: $20/month (Pro). Source: https://umami.is/pricing",
    "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+   "external_url": "https://umami.is/pricing"
   },
   {
-   "id": "2026-12-24-recall-993392c7",
-   "url": "https://freequota.pages.dev/services/recall/",
-   "title": "Recall: A new Max plan at $38/month billed yearly adds frontier-model choice and bulk AI actions (up to 100 items at once); Free and Plus are unchanged. Not Recall.ai (meeting-bot API) and not Microsoft Recall: in-app AI chat, smart tags and quizzes still require Plus, and Free still exposes API/MCP to your own AI tools.",
-   "content_text": "A new Max plan at $38/month billed yearly adds frontier-model choice and bulk AI actions (up to 100 items at once); Free and Plus are unchanged. Not Recall.ai (meeting-bot API) and not Microsoft Recall: in-app AI chat, smart tags and quizzes still require Plus, and Free still exposes API/MCP to your own AI tools. Source: https://www.recall.it/pricing",
+   "id": "2026-12-24-windsurf-devin-desktop-15caeba8",
+   "url": "https://freequota.pages.dev/services/windsurf/",
+   "title": "Windsurf (Devin Desktop): Card requirement is now stated as not required. The Free $0 tier is unchanged (light quota to code with agents, size unpublished; limited models; unlimited inline edits and Tab completions), plus a separate free offer with ChatGPT Free: $0, no card needed, $200 Devin Cloud credit for 30 days and access to Devin Bots, requiring a connected GitHub; previously no Devin Cloud sessions were included.",
+   "content_text": "Card requirement is now stated as not required. The Free $0 tier is unchanged (light quota to code with agents, size unpublished; limited models; unlimited inline edits and Tab completions), plus a separate free offer with ChatGPT Free: $0, no card needed, $200 Devin Cloud credit for 30 days and access to Devin Bots, requiring a connected GitHub; previously no Devin Cloud sessions were included. Source: https://devin.ai/pricing",
    "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://www.recall.it/pricing"
+   "external_url": "https://devin.ai/pricing"
   },
   {
-   "id": "2026-12-24-presentations-ai-1394e217",
-   "url": "https://freequota.pages.dev/services/presentations-ai/",
-   "title": "Presentations.AI: Free Starter fell from up to 400 credits (200 on sign-up, 400 with a work email; about 40 slides at 10 credits/slide, no card needed) to 200 credits (about 20 slides, no card needed), with PowerPoint export where each slide is an image. Paid plans changed from Basic $84/year (4,000 credits/year) and Pro $20/month billed yearly to Standard $84/year (4,000 credits/year), Pro $240/year (16,000 credits/year) and Gold $1,200/year (60,000 shared credits, unlimited seats); paid plans export native editable PowerPoint. Whether free credits renew remains uncertain.",
-   "content_text": "Free Starter fell from up to 400 credits (200 on sign-up, 400 with a work email; about 40 slides at 10 credits/slide, no card needed) to 200 credits (about 20 slides, no card needed), with PowerPoint export where each slide is an image. Paid plans changed from Basic $84/year (4,000 credits/year) and Pro $20/month billed yearly to Standard $84/year (4,000 credits/year), Pro $240/year (16,000 credits/year) and Gold $1,200/year (60,000 shared credits, unlimited seats); paid plans export native editable PowerPoint. Whether free credits renew remains uncertain. Source: https://presentations.ai",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://presentations.ai"
-  },
-  {
-   "id": "2026-12-24-picsart-2402cc42",
-   "url": "https://freequota.pages.dev/services/picsart/",
-   "title": "Picsart: Pro paid price fell from $10.50/month billed yearly ($15 monthly) to $7.35/month billed yearly ($15 monthly), still with 500 AI credits/month.",
-   "content_text": "Pro paid price fell from $10.50/month billed yearly ($15 monthly) to $7.35/month billed yearly ($15 monthly), still with 500 AI credits/month. Source: https://picsart.com/pricing",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://picsart.com/pricing"
-  },
-  {
-   "id": "2026-12-24-ovhcloud-ai-endpoints-aa21de92",
-   "url": "https://freequota.pages.dev/services/ovhcloud-ai-endpoints/",
-   "title": "OVHcloud AI Endpoints: stable-diffusion-xl-base-v10 is now marked as being retired, with end of life 2027-02-10. The rest is unchanged: European provider (France), authenticated production use needs an OVHcloud Public Cloud project with a payment method, and anonymous/playground access needs no sign-up.",
-   "content_text": "stable-diffusion-xl-base-v10 is now marked as being retired, with end of life 2027-02-10. The rest is unchanged: European provider (France), authenticated production use needs an OVHcloud Public Cloud project with a payment method, and anonymous/playground access needs no sign-up. Source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/"
-  },
-  {
-   "id": "2026-12-24-mistral-la-plateforme-studio-9f060385",
-   "url": "https://freequota.pages.dev/services/mistral-la-plateforme/",
-   "title": "Mistral La Plateforme / Studio: Source URL changed from docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits to the same page without the fragment (docs.mistral.ai/admin/billing-usage/usage-limits).",
-   "content_text": "Source URL changed from docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits to the same page without the fragment (docs.mistral.ai/admin/billing-usage/usage-limits). Source: https://docs.mistral.ai/admin/billing-usage/usage-limits",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
-  },
-  {
-   "id": "2026-12-24-maptiler-c257bd56",
-   "url": "https://freequota.pages.dev/services/maptiler/",
-   "title": "MapTiler: Paid entry is now stated: $30/month (Flex).",
-   "content_text": "Paid entry is now stated: $30/month (Flex). Source: https://www.maptiler.com/cloud/pricing/",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://www.maptiler.com/cloud/pricing/"
-  },
-  {
-   "id": "2026-12-24-kling-ai-95d17968",
-   "url": "https://freequota.pages.dev/services/kling-ai/",
-   "title": "Kling AI: Official source changed from the Kling Video 3.0 credit cost guide (kling.ai/blog/kling-video-3-0-credit-cost-guide) to kling.ai/llms.txt.",
-   "content_text": "Official source changed from the Kling Video 3.0 credit cost guide (kling.ai/blog/kling-video-3-0-credit-cost-guide) to kling.ai/llms.txt. Source: https://kling.ai/llms.txt",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://kling.ai/llms.txt"
-  },
-  {
-   "id": "2026-12-24-emergent-908cd776",
-   "url": "https://freequota.pages.dev/services/emergent/",
-   "title": "Emergent: Standard is now offered as a $1 7-day trial, then renews at $20/month, still including 100 credits/month; Pro remains $200/month with 750 credits. The note that some help-center summaries describe the 10 free credits as first-day only while the official pricing section says monthly is unchanged.",
-   "content_text": "Standard is now offered as a $1 7-day trial, then renews at $20/month, still including 100 credits/month; Pro remains $200/month with 750 credits. The note that some help-center summaries describe the 10 free credits as first-day only while the official pricing section says monthly is unchanged. Source: https://emergent.sh/ai-app-builder",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://emergent.sh/ai-app-builder"
-  },
-  {
-   "id": "2026-12-24-clerk-4d4cc4ac",
-   "url": "https://freequota.pages.dev/services/clerk/",
-   "title": "Clerk: Hobby (Free) limits are unchanged except for monthly retained organizations: 100, now specified as up to 20 members per organization. The rest stays the same: 50,000 monthly retained users per app, unlimited applications, up to 3 dashboard seats, up to 3 social connections, custom domain, fixed 7-day session lifetime and 1-day log retention.",
-   "content_text": "Hobby (Free) limits are unchanged except for monthly retained organizations: 100, now specified as up to 20 members per organization. The rest stays the same: 50,000 monthly retained users per app, unlimited applications, up to 3 dashboard seats, up to 3 social connections, custom domain, fixed 7-day session lifetime and 1-day log retention. Source: https://clerk.com/pricing",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://clerk.com/pricing"
-  },
-  {
-   "id": "2026-12-24-bardeen-b1d68f0c",
-   "url": "https://freequota.pages.dev/services/bardeen/",
-   "title": "Bardeen: Paid entry is now stated as Basic at $10/month billed monthly, resolving the conflicting Dec 2026 sources ($10/mo vs $99/mo Starter) that needed verification. The official pricing page also states you always get 100 credits for free, and unused credits expire at the end of each billing period.",
-   "content_text": "Paid entry is now stated as Basic at $10/month billed monthly, resolving the conflicting Dec 2026 sources ($10/mo vs $99/mo Starter) that needed verification. The official pricing page also states you always get 100 credits for free, and unused credits expire at the end of each billing period. Source: https://www.bardeen.ai/pricing",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://www.bardeen.ai/pricing"
-  },
-  {
-   "id": "2026-12-24-apify-ae18140e",
-   "url": "https://freequota.pages.dev/services/apify/",
-   "title": "Apify: Paid entry is now stated: $19/month Starter ($17/month billed annually).",
-   "content_text": "Paid entry is now stated: $19/month Starter ($17/month billed annually). Source: https://apify.com/pricing",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://apify.com/pricing"
-  },
-  {
-   "id": "2026-12-24-alpha-vantage-88b9b426",
-   "url": "https://freequota.pages.dev/services/alpha-vantage/",
-   "title": "Alpha Vantage: Source URL changed from alphavantage.co/support/#support to alphavantage.co/support/.",
-   "content_text": "Source URL changed from alphavantage.co/support/#support to alphavantage.co/support/. Source: https://www.alphavantage.co/support/",
-   "date_published": "2026-12-24T00:00:00Z",
-   "external_url": "https://www.alphavantage.co/support/"
-  },
-  {
-   "id": "2026-12-23-storyblok-63f62650",
-   "url": "https://freequota.pages.dev/services/storyblok/",
-   "title": "Storyblok: Starter free limits are unchanged (1 space, 1 seat included, max 2; 100,000 API requests/mo; 100 GB traffic/mo; 2 locales; 20,000 stories; 2,000 assets), now plus 25,000 AI credits/month.",
-   "content_text": "Starter free limits are unchanged (1 space, 1 seat included, max 2; 100,000 API requests/mo; 100 GB traffic/mo; 2 locales; 20,000 stories; 2,000 assets), now plus 25,000 AI credits/month. Source: https://www.storyblok.com/pricing",
+   "id": "2026-12-23-alibaba-qwen-dashscope-model-studio-eb228bb3",
+   "url": "https://freequota.pages.dev/services/alibaba-qwen-model-studio/",
+   "title": "Alibaba Qwen / DashScope (Model Studio): Peak/off-peak hours are now stated: peak Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8, with all other times including weekends and holidays off-peak (previously 08:00-22:00 daily; the entry had left peak/off-peak undefined).",
+   "content_text": "Peak/off-peak hours are now stated: peak Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8, with all other times including weekends and holidays off-peak (previously 08:00-22:00 daily; the entry had left peak/off-peak undefined). Source: https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.storyblok.com/pricing"
-  },
-  {
-   "id": "2026-12-23-sitegpt-2ac0c92d",
-   "url": "https://freequota.pages.dev/services/sitegpt/",
-   "title": "SiteGPT: Still no free tier, with a 7-day free trial and credit card required; the trial now includes 4,000 messages on every plan (an advanced message counts as 10).",
-   "content_text": "Still no free tier, with a 7-day free trial and credit card required; the trial now includes 4,000 messages on every plan (an advanced message counts as 10). Source: https://sitegpt.ai/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://sitegpt.ai/pricing"
-  },
-  {
-   "id": "2026-12-23-sentry-9b8d642b",
-   "url": "https://freequota.pages.dev/services/sentry/",
-   "title": "Sentry: Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier).",
-   "content_text": "Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier). Source: https://sentry.io/pricing/",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://sentry.io/pricing/"
-  },
-  {
-   "id": "2026-12-23-rezi-3198df8e",
-   "url": "https://freequota.pages.dev/services/rezi/",
-   "title": "Rezi: Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status.",
-   "content_text": "Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status. Source: https://www.rezi.ai/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.rezi.ai/pricing"
-  },
-  {
-   "id": "2026-12-23-reface-ceeeb5b8",
-   "url": "https://freequota.pages.dev/services/reface/",
-   "title": "Reface: Pack tokens now expire 12 months after purchase and are spent after plan tokens; they were previously recorded as never expiring (implied).",
-   "content_text": "Pack tokens now expire 12 months after purchase and are spent after plan tokens; they were previously recorded as never expiring (implied). Source: https://reface.ai/unboring/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://reface.ai/unboring/pricing"
-  },
-  {
-   "id": "2026-12-23-mistral-la-plateforme-studio-b4d987d5",
-   "url": "https://freequota.pages.dev/services/mistral-la-plateforme/",
-   "title": "Mistral La Plateforme / Studio: Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan.",
-   "content_text": "Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan. Source: https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits"
-  },
-  {
-   "id": "2026-12-23-lindy-4fc7d196",
-   "url": "https://freequota.pages.dev/services/lindy/",
-   "title": "Lindy: Still no free tier: the $50 in credits valid 7 days was replaced by a 7-day trial for eligible new workspace owners, with credits, price and billing terms shown at checkout; billing starts after the trial unless cancelled if paid checkout was completed.",
-   "content_text": "Still no free tier: the $50 in credits valid 7 days was replaced by a 7-day trial for eligible new workspace owners, with credits, price and billing terms shown at checkout; billing starts after the trial unless cancelled if paid checkout was completed. Source: https://www.lindy.ai/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.lindy.ai/pricing"
-  },
-  {
-   "id": "2026-12-23-ideogram-bb839a9a",
-   "url": "https://freequota.pages.dev/services/ideogram/",
-   "title": "Ideogram: Paid pricing changed: pay-as-you-go still starts at $10 and Plus is still $20/month, but Plus billed yearly rose from $15 to $16/month ($192/year); Pro is $48/month billed yearly ($576/year), a new Max plan is $99/month billed yearly ($125 monthly), and Team is $24/user/month billed yearly.",
-   "content_text": "Paid pricing changed: pay-as-you-go still starts at $10 and Plus is still $20/month, but Plus billed yearly rose from $15 to $16/month ($192/year); Pro is $48/month billed yearly ($576/year), a new Max plan is $99/month billed yearly ($125 monthly), and Team is $24/user/month billed yearly. Source: https://docs.ideogram.ai/plans-and-billing/available-plans",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://docs.ideogram.ai/plans-and-billing/available-plans"
-  },
-  {
-   "id": "2026-12-23-hootsuite-aec47393",
-   "url": "https://freequota.pages.dev/services/hootsuite/",
-   "title": "Hootsuite: Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits.",
-   "content_text": "Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits. Source: https://www.hootsuite.com/plans",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.hootsuite.com/plans"
-  },
-  {
-   "id": "2026-12-23-gumloop-b2c8c3ad",
-   "url": "https://freequota.pages.dev/services/gumloop/",
-   "title": "Gumloop: The 14-day Pro trial (card required) is no longer listed; no free tier or Pro trial is now shown, only Enterprise custom pricing (book a demo). Paid entry changed from $37/mo Pro (20,000 credits/mo) to Enterprise custom pricing.",
-   "content_text": "The 14-day Pro trial (card required) is no longer listed; no free tier or Pro trial is now shown, only Enterprise custom pricing (book a demo). Paid entry changed from $37/mo Pro (20,000 credits/mo) to Enterprise custom pricing. Source: https://www.gumloop.com/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.gumloop.com/pricing"
-  },
-  {
-   "id": "2026-12-23-greptile-0132aae7",
-   "url": "https://freequota.pages.dev/services/greptile/",
-   "title": "Greptile: Free offer changed from Starter free (1 active developer, 50 free credits/month, unlimited repositories) to 100 free credits to start, then pay-as-you-go at $1/credit (Pro); Core is $100/month with unlimited lite reviews.",
-   "content_text": "Free offer changed from Starter free (1 active developer, 50 free credits/month, unlimited repositories) to 100 free credits to start, then pay-as-you-go at $1/credit (Pro); Core is $100/month with unlimited lite reviews. Source: https://www.greptile.com/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.greptile.com/pricing"
-  },
-  {
-   "id": "2026-12-23-google-antigravity-dd52c7de",
-   "url": "https://freequota.pages.dev/services/google-antigravity/",
-   "title": "Google Antigravity: Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier",
-   "content_text": "Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier Source: https://antigravity.google/pricing/",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://antigravity.google/pricing/"
-  },
-  {
-   "id": "2026-12-23-firecrawl-b47a9ab1",
-   "url": "https://freequota.pages.dev/services/firecrawl/",
-   "title": "Firecrawl: Free $0 tier unchanged (1,000 credits/month, 2 concurrent), now with optional pay-as-you-go top-ups on free for single-team accounts: 2,500 credits per $5 increment. Paid entry is now stated: Hobby $19/month billed monthly or $16/month billed annually, with 15,000 credits/month (was 5,000).",
-   "content_text": "Free $0 tier unchanged (1,000 credits/month, 2 concurrent), now with optional pay-as-you-go top-ups on free for single-team accounts: 2,500 credits per $5 increment. Paid entry is now stated: Hobby $19/month billed monthly or $16/month billed annually, with 15,000 credits/month (was 5,000). Source: https://www.firecrawl.dev/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.firecrawl.dev/pricing"
-  },
-  {
-   "id": "2026-12-23-cloudflare-workers-7306e291",
-   "url": "https://freequota.pages.dev/services/cloudflare-workers/",
-   "title": "Cloudflare Workers: Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory).",
-   "content_text": "Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory). Source: https://developers.cloudflare.com/workers/platform/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://developers.cloudflare.com/workers/platform/pricing"
-  },
-  {
-   "id": "2026-12-23-chatbase-2611c7b1",
-   "url": "https://freequota.pages.dev/services/chatbase/",
-   "title": "Chatbase: Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn).",
-   "content_text": "Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn). Source: https://www.chatbase.com/pricing",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.chatbase.com/pricing"
-  },
-  {
-   "id": "2026-12-23-brilliant-9536a1a0",
-   "url": "https://freequota.pages.dev/services/brilliant/",
-   "title": "Brilliant: Premium paid price rose from $15/month billed annually ($180/year; $12/month holiday discount) to $20/month billed annually ($16/month discounted); monthly is $40 ($32 discounted).",
-   "content_text": "Premium paid price rose from $15/month billed annually ($180/year; $12/month holiday discount) to $20/month billed annually ($16/month discounted); monthly is $40 ($32 discounted). Source: https://brilliant.org/subscribe/",
-   "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://brilliant.org/subscribe/"
+   "external_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
   },
   {
    "id": "2026-12-23-beautiful-ai-bc34ff2e",
@@ -708,12 +588,132 @@
    "external_url": "https://www.beautiful.ai/pricing"
   },
   {
-   "id": "2026-12-23-alibaba-qwen-dashscope-model-studio-eb228bb3",
-   "url": "https://freequota.pages.dev/services/alibaba-qwen-model-studio/",
-   "title": "Alibaba Qwen / DashScope (Model Studio): Peak/off-peak hours are now stated: peak Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8, with all other times including weekends and holidays off-peak (previously 08:00-22:00 daily; the entry had left peak/off-peak undefined).",
-   "content_text": "Peak/off-peak hours are now stated: peak Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8, with all other times including weekends and holidays off-peak (previously 08:00-22:00 daily; the entry had left peak/off-peak undefined). Source: https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "id": "2026-12-23-brilliant-9536a1a0",
+   "url": "https://freequota.pages.dev/services/brilliant/",
+   "title": "Brilliant: Premium paid price rose from $15/month billed annually ($180/year; $12/month holiday discount) to $20/month billed annually ($16/month discounted); monthly is $40 ($32 discounted).",
+   "content_text": "Premium paid price rose from $15/month billed annually ($180/year; $12/month holiday discount) to $20/month billed annually ($16/month discounted); monthly is $40 ($32 discounted). Source: https://brilliant.org/subscribe/",
    "date_published": "2026-12-23T00:00:00Z",
-   "external_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+   "external_url": "https://brilliant.org/subscribe/"
+  },
+  {
+   "id": "2026-12-23-chatbase-2611c7b1",
+   "url": "https://freequota.pages.dev/services/chatbase/",
+   "title": "Chatbase: Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn).",
+   "content_text": "Add note: Generate images Action uses 6 message credits per image created or edited (affects trial/paid credit burn). Source: https://www.chatbase.com/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.chatbase.com/pricing"
+  },
+  {
+   "id": "2026-12-23-cloudflare-workers-7306e291",
+   "url": "https://freequota.pages.dev/services/cloudflare-workers/",
+   "title": "Cloudflare Workers: Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory).",
+   "content_text": "Vectorize moved from Workers Paid-only to Free+Paid. Free Vectorize: 30M queried vector dimensions/month, 5M stored vector dimensions, 100 indexes. Add to free_tier (currently only Workers requests/CPU/memory). Source: https://developers.cloudflare.com/workers/platform/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://developers.cloudflare.com/workers/platform/pricing"
+  },
+  {
+   "id": "2026-12-23-firecrawl-b47a9ab1",
+   "url": "https://freequota.pages.dev/services/firecrawl/",
+   "title": "Firecrawl: Free $0 tier unchanged (1,000 credits/month, 2 concurrent), now with optional pay-as-you-go top-ups on free for single-team accounts: 2,500 credits per $5 increment. Paid entry is now stated: Hobby $19/month billed monthly or $16/month billed annually, with 15,000 credits/month (was 5,000).",
+   "content_text": "Free $0 tier unchanged (1,000 credits/month, 2 concurrent), now with optional pay-as-you-go top-ups on free for single-team accounts: 2,500 credits per $5 increment. Paid entry is now stated: Hobby $19/month billed monthly or $16/month billed annually, with 15,000 credits/month (was 5,000). Source: https://www.firecrawl.dev/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.firecrawl.dev/pricing"
+  },
+  {
+   "id": "2026-12-23-google-antigravity-dd52c7de",
+   "url": "https://freequota.pages.dev/services/google-antigravity/",
+   "title": "Google Antigravity: Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier",
+   "content_text": "Free individual access expanded in copy from macOS/Windows/Linux to desktop, mobile, CLI, IDE extensions and SDK, with remote control and cloud remote agents, baseline weekly agent quota retained. Team Standard trial CTA removed (\"Start team standard trial\" -> \"Buy team standard\"). Update free_tier Source: https://antigravity.google/pricing/",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://antigravity.google/pricing/"
+  },
+  {
+   "id": "2026-12-23-greptile-0132aae7",
+   "url": "https://freequota.pages.dev/services/greptile/",
+   "title": "Greptile: Free offer changed from Starter free (1 active developer, 50 free credits/month, unlimited repositories) to 100 free credits to start, then pay-as-you-go at $1/credit (Pro); Core is $100/month with unlimited lite reviews.",
+   "content_text": "Free offer changed from Starter free (1 active developer, 50 free credits/month, unlimited repositories) to 100 free credits to start, then pay-as-you-go at $1/credit (Pro); Core is $100/month with unlimited lite reviews. Source: https://www.greptile.com/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.greptile.com/pricing"
+  },
+  {
+   "id": "2026-12-23-gumloop-b2c8c3ad",
+   "url": "https://freequota.pages.dev/services/gumloop/",
+   "title": "Gumloop: The 14-day Pro trial (card required) is no longer listed; no free tier or Pro trial is now shown, only Enterprise custom pricing (book a demo). Paid entry changed from $37/mo Pro (20,000 credits/mo) to Enterprise custom pricing.",
+   "content_text": "The 14-day Pro trial (card required) is no longer listed; no free tier or Pro trial is now shown, only Enterprise custom pricing (book a demo). Paid entry changed from $37/mo Pro (20,000 credits/mo) to Enterprise custom pricing. Source: https://www.gumloop.com/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.gumloop.com/pricing"
+  },
+  {
+   "id": "2026-12-23-hootsuite-aec47393",
+   "url": "https://freequota.pages.dev/services/hootsuite/",
+   "title": "Hootsuite: Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits.",
+   "content_text": "Add note: nonprofit pricing, save up to 60% on select plans for eligible nonprofits. Source: https://www.hootsuite.com/plans",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.hootsuite.com/plans"
+  },
+  {
+   "id": "2026-12-23-ideogram-bb839a9a",
+   "url": "https://freequota.pages.dev/services/ideogram/",
+   "title": "Ideogram: Paid pricing changed: pay-as-you-go still starts at $10 and Plus is still $20/month, but Plus billed yearly rose from $15 to $16/month ($192/year); Pro is $48/month billed yearly ($576/year), a new Max plan is $99/month billed yearly ($125 monthly), and Team is $24/user/month billed yearly.",
+   "content_text": "Paid pricing changed: pay-as-you-go still starts at $10 and Plus is still $20/month, but Plus billed yearly rose from $15 to $16/month ($192/year); Pro is $48/month billed yearly ($576/year), a new Max plan is $99/month billed yearly ($125 monthly), and Team is $24/user/month billed yearly. Source: https://docs.ideogram.ai/plans-and-billing/available-plans",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://docs.ideogram.ai/plans-and-billing/available-plans"
+  },
+  {
+   "id": "2026-12-23-lindy-4fc7d196",
+   "url": "https://freequota.pages.dev/services/lindy/",
+   "title": "Lindy: Still no free tier: the $50 in credits valid 7 days was replaced by a 7-day trial for eligible new workspace owners, with credits, price and billing terms shown at checkout; billing starts after the trial unless cancelled if paid checkout was completed.",
+   "content_text": "Still no free tier: the $50 in credits valid 7 days was replaced by a 7-day trial for eligible new workspace owners, with credits, price and billing terms shown at checkout; billing starts after the trial unless cancelled if paid checkout was completed. Source: https://www.lindy.ai/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.lindy.ai/pricing"
+  },
+  {
+   "id": "2026-12-23-mistral-la-plateforme-studio-b4d987d5",
+   "url": "https://freequota.pages.dev/services/mistral-la-plateforme/",
+   "title": "Mistral La Plateforme / Studio: Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan.",
+   "content_text": "Update free_tier/notes: plans including API usage are now Pro, Max, or Team (was Pro/Team); Max has 5x Pro usage in Vibe and API; Pro and Max Vibe usage also has a weekly limit. Free mode still no API usage, HTTP 402 until prepaid credits or paid plan. Source: https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits#request-higher-limits"
+  },
+  {
+   "id": "2026-12-23-reface-ceeeb5b8",
+   "url": "https://freequota.pages.dev/services/reface/",
+   "title": "Reface: Pack tokens now expire 12 months after purchase and are spent after plan tokens; they were previously recorded as never expiring (implied).",
+   "content_text": "Pack tokens now expire 12 months after purchase and are spent after plan tokens; they were previously recorded as never expiring (implied). Source: https://reface.ai/unboring/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://reface.ai/unboring/pricing"
+  },
+  {
+   "id": "2026-12-23-rezi-3198df8e",
+   "url": "https://freequota.pages.dev/services/rezi/",
+   "title": "Rezi: Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status.",
+   "content_text": "Pricing copy now explicitly: \"Rezi is free forever\" and \"Your PDFs never have a watermark or Rezi logo, on any plan\" (incl. Free 3 PDF downloads). Add no-watermark to free_tier; services.json currently omits watermark status. Source: https://www.rezi.ai/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.rezi.ai/pricing"
+  },
+  {
+   "id": "2026-12-23-sentry-9b8d642b",
+   "url": "https://freequota.pages.dev/services/sentry/",
+   "title": "Sentry: Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier).",
+   "content_text": "Add to free_tier/notes: new accounts start with a free 14-day trial, never charged, then move to free Developer plan; Developer table also lists 5 GB Application Metrics (not in current free_tier). Source: https://sentry.io/pricing/",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://sentry.io/pricing/"
+  },
+  {
+   "id": "2026-12-23-sitegpt-2ac0c92d",
+   "url": "https://freequota.pages.dev/services/sitegpt/",
+   "title": "SiteGPT: Still no free tier, with a 7-day free trial and credit card required; the trial now includes 4,000 messages on every plan (an advanced message counts as 10).",
+   "content_text": "Still no free tier, with a 7-day free trial and credit card required; the trial now includes 4,000 messages on every plan (an advanced message counts as 10). Source: https://sitegpt.ai/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://sitegpt.ai/pricing"
+  },
+  {
+   "id": "2026-12-23-storyblok-63f62650",
+   "url": "https://freequota.pages.dev/services/storyblok/",
+   "title": "Storyblok: Starter free limits are unchanged (1 space, 1 seat included, max 2; 100,000 API requests/mo; 100 GB traffic/mo; 2 locales; 20,000 stories; 2,000 assets), now plus 25,000 AI credits/month.",
+   "content_text": "Starter free limits are unchanged (1 space, 1 seat included, max 2; 100,000 API requests/mo; 100 GB traffic/mo; 2 locales; 20,000 stories; 2,000 assets), now plus 25,000 AI credits/month. Source: https://www.storyblok.com/pricing",
+   "date_published": "2026-12-23T00:00:00Z",
+   "external_url": "https://www.storyblok.com/pricing"
   },
   {
    "id": "2026-12-22-chroma-cloud-62031793",
@@ -731,84 +731,44 @@
    "date_published": "2026-12-20T00:00:00Z"
   },
   {
-   "id": "2026-12-19-writesonic-d79c0251",
-   "url": "https://freequota.pages.dev/services/writesonic/",
-   "title": "Writesonic: Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged.",
-   "content_text": "Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged. Source: https://writesonic.com/pricing",
+   "id": "2026-12-19-ai-ml-api-aimlapi-a1398804",
+   "url": "https://freequota.pages.dev/services/aiml-api/",
+   "title": "AI/ML API (AIMLAPI): Set expires to 12-month inactivity expiry and correct notes.",
+   "content_text": "Set expires to 12-month inactivity expiry and correct notes. Source: https://help.aimlapi.com/article/36-does-aiml-token-expire",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://writesonic.com/pricing"
+   "external_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
   },
   {
-   "id": "2026-12-19-vizard-9bf38a62",
-   "url": "https://freequota.pages.dev/services/vizard/",
-   "title": "Vizard: Watermark applies to Agent, not Clipping, on Free.",
-   "content_text": "Watermark applies to Agent, not Clipping, on Free. Source: https://vizard.ai/pricing",
+   "id": "2026-12-19-brilliant-232bd2da",
+   "url": "https://freequota.pages.dev/services/brilliant/",
+   "title": "Brilliant: Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff.",
+   "content_text": "Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff. Source: https://brilliant.org/subscribe/",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://vizard.ai/pricing"
+   "external_url": "https://brilliant.org/subscribe/"
   },
   {
-   "id": "2026-12-19-twelve-data-2c85e7ec",
-   "url": "https://freequota.pages.dev/services/twelve-data/",
-   "title": "Twelve Data: Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated.",
-   "content_text": "Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated. Source: https://twelvedata.com/pricing",
+   "id": "2026-12-19-fliki-3d7ae006",
+   "url": "https://freequota.pages.dev/services/fliki/",
+   "title": "Fliki: Update free_tier minutes only; paid_from unchanged.",
+   "content_text": "Update free_tier minutes only; paid_from unchanged. Source: https://fliki.ai/pricing",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://twelvedata.com/pricing"
+   "external_url": "https://fliki.ai/pricing"
   },
   {
-   "id": "2026-12-19-runpod-0e40718a",
-   "url": "https://freequota.pages.dev/services/runpod/",
-   "title": "RunPod: No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
-   "content_text": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount. Source: https://docs.runpod.io/accounts-billing/billing",
+   "id": "2026-12-19-fly-io-f81d18e6",
+   "url": "https://freequota.pages.dev/services/fly-io/",
+   "title": "Fly.io: Removed the discontinued one-time $30 Sprites credit from free_tier and notes; rest of Free plan verified unchanged on official page.",
+   "content_text": "Removed the discontinued one-time $30 Sprites credit from free_tier and notes; rest of Free plan verified unchanged on official page. Source: https://docs.fly.io/about/free-plan",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://docs.runpod.io/accounts-billing/billing"
+   "external_url": "https://docs.fly.io/about/free-plan"
   },
   {
-   "id": "2026-12-19-poe-275ff12c",
-   "url": "https://freequota.pages.dev/services/poe-app/",
-   "title": "Poe: Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
-   "content_text": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year. Source: https://poe.com/subscription_plans",
+   "id": "2026-12-19-framer-e75b28bb",
+   "url": "https://freequota.pages.dev/services/framer/",
+   "title": "Framer: 500 AI credits are monthly (not one-time/unstated); free bandwidth is 5 GB. Wording already in old excerpt, entry had not caught up.",
+   "content_text": "500 AI credits are monthly (not one-time/unstated); free bandwidth is 5 GB. Wording already in old excerpt, entry had not caught up. Source: https://www.framer.com/pricing",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://poe.com/subscription_plans"
-  },
-  {
-   "id": "2026-12-19-livekit-cloud-3ca38ccd",
-   "url": "https://freequota.pages.dev/services/livekit/",
-   "title": "LiveKit Cloud: Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page.",
-   "content_text": "Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page. Source: https://livekit.com/pricing",
-   "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://livekit.com/pricing"
-  },
-  {
-   "id": "2026-12-19-lindy-af251fc0",
-   "url": "https://freequota.pages.dev/services/lindy/",
-   "title": "Lindy: Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo.",
-   "content_text": "Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo. Source: https://www.lindy.ai/pricing",
-   "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://www.lindy.ai/pricing"
-  },
-  {
-   "id": "2026-12-19-kittl-3fd32397",
-   "url": "https://freequota.pages.dev/services/kittl/",
-   "title": "Kittl: Update paid_from only; consider updating notes price history when applying.",
-   "content_text": "Update paid_from only; consider updating notes price history when applying. Source: https://www.kittl.com/pricing",
-   "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://www.kittl.com/pricing"
-  },
-  {
-   "id": "2026-12-19-kiro-aws-2a388c31",
-   "url": "https://freequota.pages.dev/services/kiro/",
-   "title": "Kiro (AWS): Add Claude Haiku 4.5 to free tier/models.",
-   "content_text": "Add Claude Haiku 4.5 to free tier/models. Source: https://kiro.dev/pricing/",
-   "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://kiro.dev/pricing/"
-  },
-  {
-   "id": "2026-12-19-inworld-ai-c7f62735",
-   "url": "https://freequota.pages.dev/services/inworld-ai/",
-   "title": "Inworld AI: Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page.",
-   "content_text": "Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page. Source: https://inworld.ai/pricing",
-   "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://inworld.ai/pricing"
+   "external_url": "https://www.framer.com/pricing"
   },
   {
    "id": "2026-12-19-hostinger-ai-builder-32923d4d",
@@ -827,60 +787,84 @@
    "external_url": "https://www.hostinger.com/horizons-ai"
   },
   {
-   "id": "2026-12-19-framer-e75b28bb",
-   "url": "https://freequota.pages.dev/services/framer/",
-   "title": "Framer: 500 AI credits are monthly (not one-time/unstated); free bandwidth is 5 GB. Wording already in old excerpt, entry had not caught up.",
-   "content_text": "500 AI credits are monthly (not one-time/unstated); free bandwidth is 5 GB. Wording already in old excerpt, entry had not caught up. Source: https://www.framer.com/pricing",
+   "id": "2026-12-19-inworld-ai-c7f62735",
+   "url": "https://freequota.pages.dev/services/inworld-ai/",
+   "title": "Inworld AI: Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page.",
+   "content_text": "Free STT allowance is 600 minutes, not 400 as in entry; rates now stated exactly on page. Source: https://inworld.ai/pricing",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://www.framer.com/pricing"
+   "external_url": "https://inworld.ai/pricing"
   },
   {
-   "id": "2026-12-19-fly-io-f81d18e6",
-   "url": "https://freequota.pages.dev/services/fly-io/",
-   "title": "Fly.io: Removed the discontinued one-time $30 Sprites credit from free_tier and notes; rest of Free plan verified unchanged on official page.",
-   "content_text": "Removed the discontinued one-time $30 Sprites credit from free_tier and notes; rest of Free plan verified unchanged on official page. Source: https://docs.fly.io/about/free-plan",
+   "id": "2026-12-19-kiro-aws-2a388c31",
+   "url": "https://freequota.pages.dev/services/kiro/",
+   "title": "Kiro (AWS): Add Claude Haiku 4.5 to free tier/models.",
+   "content_text": "Add Claude Haiku 4.5 to free tier/models. Source: https://kiro.dev/pricing/",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://docs.fly.io/about/free-plan"
+   "external_url": "https://kiro.dev/pricing/"
   },
   {
-   "id": "2026-12-19-fliki-3d7ae006",
-   "url": "https://freequota.pages.dev/services/fliki/",
-   "title": "Fliki: Update free_tier minutes only; paid_from unchanged.",
-   "content_text": "Update free_tier minutes only; paid_from unchanged. Source: https://fliki.ai/pricing",
+   "id": "2026-12-19-kittl-3fd32397",
+   "url": "https://freequota.pages.dev/services/kittl/",
+   "title": "Kittl: Update paid_from only; consider updating notes price history when applying.",
+   "content_text": "Update paid_from only; consider updating notes price history when applying. Source: https://www.kittl.com/pricing",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://fliki.ai/pricing"
+   "external_url": "https://www.kittl.com/pricing"
   },
   {
-   "id": "2026-12-19-brilliant-232bd2da",
-   "url": "https://freequota.pages.dev/services/brilliant/",
-   "title": "Brilliant: Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff.",
-   "content_text": "Annual Individual base price dropped $20->$15/month (holiday price $16->$12); free tier unchanged in diff. Source: https://brilliant.org/subscribe/",
+   "id": "2026-12-19-lindy-af251fc0",
+   "url": "https://freequota.pages.dev/services/lindy/",
+   "title": "Lindy: Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo.",
+   "content_text": "Free trial ($50/7 days) unchanged; paid_from was null and notes gave a $29.99-$49.99 range — official price is now definitively $49.99/user/mo. Source: https://www.lindy.ai/pricing",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://brilliant.org/subscribe/"
+   "external_url": "https://www.lindy.ai/pricing"
   },
   {
-   "id": "2026-12-19-ai-ml-api-aimlapi-a1398804",
-   "url": "https://freequota.pages.dev/services/aiml-api/",
-   "title": "AI/ML API (AIMLAPI): Set expires to 12-month inactivity expiry and correct notes.",
-   "content_text": "Set expires to 12-month inactivity expiry and correct notes. Source: https://help.aimlapi.com/article/36-does-aiml-token-expire",
+   "id": "2026-12-19-livekit-cloud-3ca38ccd",
+   "url": "https://freequota.pages.dev/services/livekit/",
+   "title": "LiveKit Cloud: Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page.",
+   "content_text": "Free Build limits in entry still corroborated (1,000 agent minutes, $2.50 inference credits); paid_from was null — cheapest paid plan is Ship at $50/mo. Pricing page text fetch was incomplete (JS), so remaining Build quotas (5,000 participant-minutes, 50 GB, 100 connections, 5 sessions) were corroborated via official search snippets/flag excerpt, not the rendered page. Source: https://livekit.com/pricing",
    "date_published": "2026-12-19T00:00:00Z",
-   "external_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
+   "external_url": "https://livekit.com/pricing"
   },
   {
-   "id": "2026-12-18-tencent-cloud-tokenhub-hunyuan-b56143f4",
-   "url": "https://freequota.pages.dev/services/tencent-tokenhub-hunyuan/",
-   "title": "Tencent Cloud TokenHub (Hunyuan): New-user free package verified on official doc (1M tokens per language model, claimable until 2026-12-31, valid 1 year); unverified USD balance-freeze claim removed.",
-   "content_text": "New-user free package verified on official doc (1M tokens per language model, claimable until 2026-12-31, valid 1 year); unverified USD balance-freeze claim removed. Source: https://cloud.tencent.com/document/product/1823/130053",
-   "date_published": "2026-12-18T00:00:00Z",
-   "external_url": "https://cloud.tencent.com/document/product/1823/130053"
+   "id": "2026-12-19-poe-275ff12c",
+   "url": "https://freequota.pages.dev/services/poe-app/",
+   "title": "Poe: Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
+   "content_text": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year. Source: https://poe.com/subscription_plans",
+   "date_published": "2026-12-19T00:00:00Z",
+   "external_url": "https://poe.com/subscription_plans"
   },
   {
-   "id": "2026-12-18-redfin-51e12638",
-   "url": "https://freequota.pages.dev/services/redfin/",
-   "title": "Redfin: Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
-   "content_text": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled. Source: https://www.redfin.com/guides/sell/benefits-of-selling",
-   "date_published": "2026-12-18T00:00:00Z",
-   "external_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
+   "id": "2026-12-19-runpod-0e40718a",
+   "url": "https://freequota.pages.dev/services/runpod/",
+   "title": "RunPod: No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount.",
+   "content_text": "No-free-tier claim still stands; entry said minimum deposit not stated — official docs now state a $10 starting amount. Source: https://docs.runpod.io/accounts-billing/billing",
+   "date_published": "2026-12-19T00:00:00Z",
+   "external_url": "https://docs.runpod.io/accounts-billing/billing"
+  },
+  {
+   "id": "2026-12-19-twelve-data-2c85e7ec",
+   "url": "https://freequota.pages.dev/services/twelve-data/",
+   "title": "Twelve Data: Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated.",
+   "content_text": "Free Basic 800/day, 8/min unchanged, but entry paid_from '$29/month Grow (annual billing saves 17%)' is outdated: Grow now listed $79/month billed monthly. Annual price not shown in fetched page, so not stated. Source: https://twelvedata.com/pricing",
+   "date_published": "2026-12-19T00:00:00Z",
+   "external_url": "https://twelvedata.com/pricing"
+  },
+  {
+   "id": "2026-12-19-vizard-9bf38a62",
+   "url": "https://freequota.pages.dev/services/vizard/",
+   "title": "Vizard: Watermark applies to Agent, not Clipping, on Free.",
+   "content_text": "Watermark applies to Agent, not Clipping, on Free. Source: https://vizard.ai/pricing",
+   "date_published": "2026-12-19T00:00:00Z",
+   "external_url": "https://vizard.ai/pricing"
+  },
+  {
+   "id": "2026-12-19-writesonic-d79c0251",
+   "url": "https://freequota.pages.dev/services/writesonic/",
+   "title": "Writesonic: Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged.",
+   "content_text": "Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged. Source: https://writesonic.com/pricing",
+   "date_published": "2026-12-19T00:00:00Z",
+   "external_url": "https://writesonic.com/pricing"
   },
   {
    "id": "2026-12-18-mem-c71a5a80",
@@ -891,100 +875,52 @@
    "external_url": "https://get.mem.ai/"
   },
   {
-   "id": "2026-12-17-portkey-cb03b5cb",
-   "url": "https://freequota.pages.dev/services/portkey/",
-   "title": "Portkey: Portkey paid pricing clarified: Pro is $49/month for 100K requests/month, while Dev remains free at 10K requests/month with 3-day retention.",
-   "content_text": "Portkey paid pricing clarified: Pro is $49/month for 100K requests/month, while Dev remains free at 10K requests/month with 3-day retention. Source: https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison"
+   "id": "2026-12-18-redfin-51e12638",
+   "url": "https://freequota.pages.dev/services/redfin/",
+   "title": "Redfin: Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
+   "content_text": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled. Source: https://www.redfin.com/guides/sell/benefits-of-selling",
+   "date_published": "2026-12-18T00:00:00Z",
+   "external_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
   },
   {
-   "id": "2026-12-17-playground-ai-69cb9908",
-   "url": "https://freequota.pages.dev/services/playground-ai/",
-   "title": "Playground AI: Free plan now explicitly includes a commercial license (not in current entry); entry paid clarified as $12/mo billed yearly vs $15 monthly. Free limits unchanged.",
-   "content_text": "Free plan now explicitly includes a commercial license (not in current entry); entry paid clarified as $12/mo billed yearly vs $15 monthly. Free limits unchanged. Source: https://Playground.com/blog/best-ai-design-tools-print-on-demand",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://Playground.com/blog/best-ai-design-tools-print-on-demand"
+   "id": "2026-12-18-tencent-cloud-tokenhub-hunyuan-b56143f4",
+   "url": "https://freequota.pages.dev/services/tencent-tokenhub-hunyuan/",
+   "title": "Tencent Cloud TokenHub (Hunyuan): New-user free package verified on official doc (1M tokens per language model, claimable until 2026-12-31, valid 1 year); unverified USD balance-freeze claim removed.",
+   "content_text": "New-user free package verified on official doc (1M tokens per language model, claimable until 2026-12-31, valid 1 year); unverified USD balance-freeze claim removed. Source: https://cloud.tencent.com/document/product/1823/130053",
+   "date_published": "2026-12-18T00:00:00Z",
+   "external_url": "https://cloud.tencent.com/document/product/1823/130053"
   },
   {
-   "id": "2026-12-17-openrouter-free-models-eda69e2d",
-   "url": "https://freequota.pages.dev/services/openrouter-free/",
-   "title": "OpenRouter (free models): Add $9 effective threshold and failed attempts counting toward daily cap.",
-   "content_text": "Add $9 effective threshold and failed attempts counting toward daily cap. Source: https://openrouter.ai/collections/free-models",
+   "id": "2026-12-17-ai21-386337aa",
+   "url": "https://freequota.pages.dev/services/ai21/",
+   "title": "AI21: Add 3-month expiry.",
+   "content_text": "Add 3-month expiry. Source: https://docs.ai21.com/docs/usage-cost",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://openrouter.ai/collections/free-models"
+   "external_url": "https://docs.ai21.com/docs/usage-cost"
   },
   {
-   "id": "2026-12-17-northflank-096a5ff4",
-   "url": "https://freequota.pages.dev/services/northflank/",
-   "title": "Northflank: Add payment-method requirement; fill paid_from.",
-   "content_text": "Add payment-method requirement; fill paid_from. Source: https://northflank.com/pricing",
+   "id": "2026-12-17-apify-3cf34e6b",
+   "url": "https://freequota.pages.dev/services/apify/",
+   "title": "Apify: Apify: Free plan confirmed to require no credit card ($5 of usage/month, renews monthly, unchanged).",
+   "content_text": "Apify: Free plan confirmed to require no credit card ($5 of usage/month, renews monthly, unchanged). Source: https://apify.com/pricing",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://northflank.com/pricing"
+   "external_url": "https://apify.com/pricing"
   },
   {
-   "id": "2026-12-17-lovable-abbc55e1",
-   "url": "https://freequota.pages.dev/services/lovable/",
-   "title": "Lovable: Lovable Free also includes 1 connector credit/month, 10 simulator credits/week and a daily chat allowance; Pro now verified from $25/month billed monthly or $21/month billed yearly.",
-   "content_text": "Lovable Free also includes 1 connector credit/month, 10 simulator credits/week and a daily chat allowance; Pro now verified from $25/month billed monthly or $21/month billed yearly. Source: https://docs.lovable.dev/introduction/subscription-plans",
+   "id": "2026-12-17-bing-image-creator-7f8b1fb0",
+   "url": "https://freequota.pages.dev/services/bing-image-creator/",
+   "title": "Bing Image Creator: Fast-mode free creations cut from 15/day to 10; standard mode now stated unlimited (200 prompts/24h cap no longer shown on official page).",
+   "content_text": "Fast-mode free creations cut from 15/day to 10; standard mode now stated unlimited (200 prompts/24h cap no longer shown on official page). Source: https://www.bing.com/create",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://docs.lovable.dev/introduction/subscription-plans"
+   "external_url": "https://www.bing.com/create"
   },
   {
-   "id": "2026-12-17-klaviyo-921a9b5c",
-   "url": "https://freequota.pages.dev/services/klaviyo/",
-   "title": "Klaviyo: Klaviyo's free plan now lists $10/month of Composer usage (previously $5-$10 depending on the page) alongside 250 active profiles and 500 emails/month, and adds starter allowances the directory did not record: Reviews for 50 orders/month, Customer Agent for 10 resolutions/month and Helpdesk for 10 tickets/month.",
-   "content_text": "Klaviyo's free plan now lists $10/month of Composer usage (previously $5-$10 depending on the page) alongside 250 active profiles and 500 emails/month, and adds starter allowances the directory did not record: Reviews for 50 orders/month, Customer Agent for 10 resolutions/month and Helpdesk for 10 tickets/month. Source: https://www.klaviyo.com/pricing",
+   "id": "2026-12-17-browserbase-83b41923",
+   "url": "https://freequota.pages.dev/services/browserbase/",
+   "title": "Browserbase: Browserbase Free limits expanded (15-minute sessions, 1,000 Search/Fetch calls monthly) and Developer plan added at $20 with 100 browser hours/month.",
+   "content_text": "Browserbase Free limits expanded (15-minute sessions, 1,000 Search/Fetch calls monthly) and Developer plan added at $20 with 100 browser hours/month. Source: https://docs.browserbase.com/account/billing/plans",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://www.klaviyo.com/pricing"
-  },
-  {
-   "id": "2026-12-17-inception-labs-mercury-707bf197",
-   "url": "https://freequota.pages.dev/services/inception-labs-mercury/",
-   "title": "Inception Labs Mercury: Add wind-down deadline 2026-12-28 to free-tier text.",
-   "content_text": "Add wind-down deadline 2026-12-28 to free-tier text. Source: https://docs.inceptionlabs.ai/get-started",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://docs.inceptionlabs.ai/get-started"
-  },
-  {
-   "id": "2026-12-17-hyperbolic-dfc8fa4f",
-   "url": "https://freequota.pages.dev/services/hyperbolic/",
-   "title": "Hyperbolic: Note $1 phone-verification credit and $5 minimum.",
-   "content_text": "Note $1 phone-verification credit and $5 minimum. Source: https://www.hyperbolic.ai/docs/faq/account-billing",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://www.hyperbolic.ai/docs/faq/account-billing"
-  },
-  {
-   "id": "2026-12-17-framer-68357987",
-   "url": "https://freequota.pages.dev/services/framer/",
-   "title": "Framer: Resolve 500-credit period ambiguity and add verified Free limits; paid_from unchanged (not in fetched FAQ).",
-   "content_text": "Resolve 500-credit period ambiguity and add verified Free limits; paid_from unchanged (not in fetched FAQ). Source: https://www.framer.com/pricing",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://www.framer.com/pricing"
-  },
-  {
-   "id": "2026-12-17-fly-io-1322bf00",
-   "url": "https://freequota.pages.dev/services/fly-io/",
-   "title": "Fly.io: Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance.",
-   "content_text": "Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance. Source: https://docs.fly.io/about/free-plan",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://docs.fly.io/about/free-plan"
-  },
-  {
-   "id": "2026-12-17-e2b-70de35a3",
-   "url": "https://freequota.pages.dev/services/e2b/",
-   "title": "E2B: E2B Pro pricing added: $150/month base price plus usage-based compute, with Hobby still $0 and a one-time $100 credit.",
-   "content_text": "E2B Pro pricing added: $150/month base price plus usage-based compute, with Hobby still $0 and a one-time $100 credit. Source: https://docs.e2b.dev/billing",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://docs.e2b.dev/billing"
-  },
-  {
-   "id": "2026-12-17-cline-935b31f4",
-   "url": "https://freequota.pages.dev/services/cline/",
-   "title": "Cline: Cline joining Replit: new account sign-ups closed, free-model access now existing-accounts-only and time-limited to Jan 15, 2027; ClinePass no longer purchasable by new users.",
-   "content_text": "Cline joining Replit: new account sign-ups closed, free-model access now existing-accounts-only and time-limited to Jan 15, 2027; ClinePass no longer purchasable by new users. Source: https://docs.cline.bot/getting-started/free-models",
-   "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://docs.cline.bot/getting-started/free-models"
+   "external_url": "https://docs.browserbase.com/account/billing/plans"
   },
   {
    "id": "2026-12-17-cerebras-inference-c53b7cd0",
@@ -1003,36 +939,100 @@
    "external_url": "https://inference-docs.cerebras.ai/support/rate-limits"
   },
   {
-   "id": "2026-12-17-browserbase-83b41923",
-   "url": "https://freequota.pages.dev/services/browserbase/",
-   "title": "Browserbase: Browserbase Free limits expanded (15-minute sessions, 1,000 Search/Fetch calls monthly) and Developer plan added at $20 with 100 browser hours/month.",
-   "content_text": "Browserbase Free limits expanded (15-minute sessions, 1,000 Search/Fetch calls monthly) and Developer plan added at $20 with 100 browser hours/month. Source: https://docs.browserbase.com/account/billing/plans",
+   "id": "2026-12-17-cline-935b31f4",
+   "url": "https://freequota.pages.dev/services/cline/",
+   "title": "Cline: Cline joining Replit: new account sign-ups closed, free-model access now existing-accounts-only and time-limited to Jan 15, 2027; ClinePass no longer purchasable by new users.",
+   "content_text": "Cline joining Replit: new account sign-ups closed, free-model access now existing-accounts-only and time-limited to Jan 15, 2027; ClinePass no longer purchasable by new users. Source: https://docs.cline.bot/getting-started/free-models",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://docs.browserbase.com/account/billing/plans"
+   "external_url": "https://docs.cline.bot/getting-started/free-models"
   },
   {
-   "id": "2026-12-17-bing-image-creator-7f8b1fb0",
-   "url": "https://freequota.pages.dev/services/bing-image-creator/",
-   "title": "Bing Image Creator: Fast-mode free creations cut from 15/day to 10; standard mode now stated unlimited (200 prompts/24h cap no longer shown on official page).",
-   "content_text": "Fast-mode free creations cut from 15/day to 10; standard mode now stated unlimited (200 prompts/24h cap no longer shown on official page). Source: https://www.bing.com/create",
+   "id": "2026-12-17-e2b-70de35a3",
+   "url": "https://freequota.pages.dev/services/e2b/",
+   "title": "E2B: E2B Pro pricing added: $150/month base price plus usage-based compute, with Hobby still $0 and a one-time $100 credit.",
+   "content_text": "E2B Pro pricing added: $150/month base price plus usage-based compute, with Hobby still $0 and a one-time $100 credit. Source: https://docs.e2b.dev/billing",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://www.bing.com/create"
+   "external_url": "https://docs.e2b.dev/billing"
   },
   {
-   "id": "2026-12-17-apify-3cf34e6b",
-   "url": "https://freequota.pages.dev/services/apify/",
-   "title": "Apify: Apify: Free plan confirmed to require no credit card ($5 of usage/month, renews monthly, unchanged).",
-   "content_text": "Apify: Free plan confirmed to require no credit card ($5 of usage/month, renews monthly, unchanged). Source: https://apify.com/pricing",
+   "id": "2026-12-17-fly-io-1322bf00",
+   "url": "https://freequota.pages.dev/services/fly-io/",
+   "title": "Fly.io: Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance.",
+   "content_text": "Fly.io Free plan page now also lists a one-time $30 Sprites credit for new Free organizations with a card, and one Managed Postgres Developer cluster within the $5/month allowance. Source: https://docs.fly.io/about/free-plan",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://apify.com/pricing"
+   "external_url": "https://docs.fly.io/about/free-plan"
   },
   {
-   "id": "2026-12-17-ai21-386337aa",
-   "url": "https://freequota.pages.dev/services/ai21/",
-   "title": "AI21: Add 3-month expiry.",
-   "content_text": "Add 3-month expiry. Source: https://docs.ai21.com/docs/usage-cost",
+   "id": "2026-12-17-framer-68357987",
+   "url": "https://freequota.pages.dev/services/framer/",
+   "title": "Framer: Resolve 500-credit period ambiguity and add verified Free limits; paid_from unchanged (not in fetched FAQ).",
+   "content_text": "Resolve 500-credit period ambiguity and add verified Free limits; paid_from unchanged (not in fetched FAQ). Source: https://www.framer.com/pricing",
    "date_published": "2026-12-17T00:00:00Z",
-   "external_url": "https://docs.ai21.com/docs/usage-cost"
+   "external_url": "https://www.framer.com/pricing"
+  },
+  {
+   "id": "2026-12-17-hyperbolic-dfc8fa4f",
+   "url": "https://freequota.pages.dev/services/hyperbolic/",
+   "title": "Hyperbolic: Note $1 phone-verification credit and $5 minimum.",
+   "content_text": "Note $1 phone-verification credit and $5 minimum. Source: https://www.hyperbolic.ai/docs/faq/account-billing",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://www.hyperbolic.ai/docs/faq/account-billing"
+  },
+  {
+   "id": "2026-12-17-inception-labs-mercury-707bf197",
+   "url": "https://freequota.pages.dev/services/inception-labs-mercury/",
+   "title": "Inception Labs Mercury: Add wind-down deadline 2026-12-28 to free-tier text.",
+   "content_text": "Add wind-down deadline 2026-12-28 to free-tier text. Source: https://docs.inceptionlabs.ai/get-started",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://docs.inceptionlabs.ai/get-started"
+  },
+  {
+   "id": "2026-12-17-klaviyo-921a9b5c",
+   "url": "https://freequota.pages.dev/services/klaviyo/",
+   "title": "Klaviyo: Klaviyo's free plan now lists $10/month of Composer usage (previously $5-$10 depending on the page) alongside 250 active profiles and 500 emails/month, and adds starter allowances the directory did not record: Reviews for 50 orders/month, Customer Agent for 10 resolutions/month and Helpdesk for 10 tickets/month.",
+   "content_text": "Klaviyo's free plan now lists $10/month of Composer usage (previously $5-$10 depending on the page) alongside 250 active profiles and 500 emails/month, and adds starter allowances the directory did not record: Reviews for 50 orders/month, Customer Agent for 10 resolutions/month and Helpdesk for 10 tickets/month. Source: https://www.klaviyo.com/pricing",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://www.klaviyo.com/pricing"
+  },
+  {
+   "id": "2026-12-17-lovable-abbc55e1",
+   "url": "https://freequota.pages.dev/services/lovable/",
+   "title": "Lovable: Lovable Free also includes 1 connector credit/month, 10 simulator credits/week and a daily chat allowance; Pro now verified from $25/month billed monthly or $21/month billed yearly.",
+   "content_text": "Lovable Free also includes 1 connector credit/month, 10 simulator credits/week and a daily chat allowance; Pro now verified from $25/month billed monthly or $21/month billed yearly. Source: https://docs.lovable.dev/introduction/subscription-plans",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://docs.lovable.dev/introduction/subscription-plans"
+  },
+  {
+   "id": "2026-12-17-northflank-096a5ff4",
+   "url": "https://freequota.pages.dev/services/northflank/",
+   "title": "Northflank: Add payment-method requirement; fill paid_from.",
+   "content_text": "Add payment-method requirement; fill paid_from. Source: https://northflank.com/pricing",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://northflank.com/pricing"
+  },
+  {
+   "id": "2026-12-17-openrouter-free-models-eda69e2d",
+   "url": "https://freequota.pages.dev/services/openrouter-free/",
+   "title": "OpenRouter (free models): Add $9 effective threshold and failed attempts counting toward daily cap.",
+   "content_text": "Add $9 effective threshold and failed attempts counting toward daily cap. Source: https://openrouter.ai/collections/free-models",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://openrouter.ai/collections/free-models"
+  },
+  {
+   "id": "2026-12-17-playground-ai-69cb9908",
+   "url": "https://freequota.pages.dev/services/playground-ai/",
+   "title": "Playground AI: Free plan now explicitly includes a commercial license (not in current entry); entry paid clarified as $12/mo billed yearly vs $15 monthly. Free limits unchanged.",
+   "content_text": "Free plan now explicitly includes a commercial license (not in current entry); entry paid clarified as $12/mo billed yearly vs $15 monthly. Free limits unchanged. Source: https://Playground.com/blog/best-ai-design-tools-print-on-demand",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://Playground.com/blog/best-ai-design-tools-print-on-demand"
+  },
+  {
+   "id": "2026-12-17-portkey-cb03b5cb",
+   "url": "https://freequota.pages.dev/services/portkey/",
+   "title": "Portkey: Portkey paid pricing clarified: Pro is $49/month for 100K requests/month, while Dev remains free at 10K requests/month with 3-day retention.",
+   "content_text": "Portkey paid pricing clarified: Pro is $49/month for 100K requests/month, while Dev remains free at 10K requests/month with 3-day retention. Source: https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
+   "date_published": "2026-12-17T00:00:00Z",
+   "external_url": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison"
   },
   {
    "id": "2026-12-14-groq-17bb0358",
@@ -1118,20 +1118,20 @@
    "date_published": "2026-11-01T00:00:00Z"
   },
   {
-   "id": "2026-11-01-mistral-a0e7f4e4",
-   "url": "https://freequota.pages.dev/services/mistral-la-plateforme/",
-   "title": "Mistral: Free Experiment API tier removed; Free mode no longer includes API usage.",
-   "content_text": "Free Experiment API tier removed; Free mode no longer includes API usage. Source: https://docs.mistral.ai/admin/billing-usage/usage-limits",
-   "date_published": "2026-11-01T00:00:00Z",
-   "external_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
-  },
-  {
    "id": "2026-11-01-hugging-face-5a4fab41",
    "url": "https://huggingface.co/docs/inference-providers/pricing",
    "title": "Hugging Face: Free monthly inference credit removed; free accounts now get none.",
    "content_text": "Free monthly inference credit removed; free accounts now get none. Source: https://huggingface.co/docs/inference-providers/pricing",
    "date_published": "2026-11-01T00:00:00Z",
    "external_url": "https://huggingface.co/docs/inference-providers/pricing"
+  },
+  {
+   "id": "2026-11-01-mistral-a0e7f4e4",
+   "url": "https://freequota.pages.dev/services/mistral-la-plateforme/",
+   "title": "Mistral: Free Experiment API tier removed; Free mode no longer includes API usage.",
+   "content_text": "Free Experiment API tier removed; Free mode no longer includes API usage. Source: https://docs.mistral.ai/admin/billing-usage/usage-limits",
+   "date_published": "2026-11-01T00:00:00Z",
+   "external_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
   },
   {
    "id": "2026-10-31-visily-5982c8fd",
@@ -1164,20 +1164,20 @@
    "date_published": "2026-09-06T00:00:00Z"
   },
   {
-   "id": "2026-09-01-relay-app-2f0c12c5",
-   "url": "https://freequota.pages.dev/services/relay-app/",
-   "title": "Relay.app: Shut down.",
-   "content_text": "Shut down. Source: https://www.relay.app/",
-   "date_published": "2026-09-01T00:00:00Z",
-   "external_url": "https://www.relay.app/"
-  },
-  {
    "id": "2026-09-01-cockroachdb-94a750fb",
    "url": "https://freequota.pages.dev/services/cockroachdb-cloud/",
    "title": "CockroachDB: Free Cloud tier ended for new organizations.",
    "content_text": "Free Cloud tier ended for new organizations. Source: https://www.cockroachlabs.com/pricing/",
    "date_published": "2026-09-01T00:00:00Z",
    "external_url": "https://www.cockroachlabs.com/pricing/"
+  },
+  {
+   "id": "2026-09-01-relay-app-2f0c12c5",
+   "url": "https://freequota.pages.dev/services/relay-app/",
+   "title": "Relay.app: Shut down.",
+   "content_text": "Shut down. Source: https://www.relay.app/",
+   "date_published": "2026-09-01T00:00:00Z",
+   "external_url": "https://www.relay.app/"
   },
   {
    "id": "weekly-2026-W32",
@@ -1225,20 +1225,20 @@
    "date_published": "2026-07-05T00:00:00Z"
   },
   {
-   "id": "2026-07-01-strapi-cloud-131d54e4",
-   "url": "https://strapi.io/pricing-cloud",
-   "title": "Strapi Cloud: Free plan sunset; signups stopped, projects deleted 2026-09-01.",
-   "content_text": "Free plan sunset; signups stopped, projects deleted 2026-09-01. Source: https://strapi.io/pricing-cloud",
-   "date_published": "2026-07-01T00:00:00Z",
-   "external_url": "https://strapi.io/pricing-cloud"
-  },
-  {
    "id": "2026-07-01-gumloop-57448923",
    "url": "https://freequota.pages.dev/services/gumloop/",
    "title": "Gumloop: Free 5,000 credits/month removed.",
    "content_text": "Free 5,000 credits/month removed. Source: https://www.gumloop.com/pricing",
    "date_published": "2026-07-01T00:00:00Z",
    "external_url": "https://www.gumloop.com/pricing"
+  },
+  {
+   "id": "2026-07-01-strapi-cloud-131d54e4",
+   "url": "https://strapi.io/pricing-cloud",
+   "title": "Strapi Cloud: Free plan sunset; signups stopped, projects deleted 2026-09-01.",
+   "content_text": "Free plan sunset; signups stopped, projects deleted 2026-09-01. Source: https://strapi.io/pricing-cloud",
+   "date_published": "2026-07-01T00:00:00Z",
+   "external_url": "https://strapi.io/pricing-cloud"
   },
   {
    "id": "weekly-2026-W16",
@@ -1286,20 +1286,20 @@
    "date_published": "2026-02-01T00:00:00Z"
   },
   {
-   "id": "2026-02-01-koyeb-7658c251",
-   "url": "https://freequota.pages.dev/services/koyeb/",
-   "title": "Koyeb: Free Starter plan closed to new users.",
-   "content_text": "Free Starter plan closed to new users. Source: https://www.koyeb.com/pricing",
-   "date_published": "2026-02-01T00:00:00Z",
-   "external_url": "https://www.koyeb.com/pricing"
-  },
-  {
    "id": "2026-02-01-brave-search-api-86657aec",
    "url": "https://freequota.pages.dev/services/brave-search-api/",
    "title": "Brave Search API: Free 2,000 queries/month plan removed; replaced by $5/month credit, card required.",
    "content_text": "Free 2,000 queries/month plan removed; replaced by $5/month credit, card required. Source: https://api-dashboard.search.brave.com/documentation/pricing",
    "date_published": "2026-02-01T00:00:00Z",
    "external_url": "https://api-dashboard.search.brave.com/documentation/pricing"
+  },
+  {
+   "id": "2026-02-01-koyeb-7658c251",
+   "url": "https://freequota.pages.dev/services/koyeb/",
+   "title": "Koyeb: Free Starter plan closed to new users.",
+   "content_text": "Free Starter plan closed to new users. Source: https://www.koyeb.com/pricing",
+   "date_published": "2026-02-01T00:00:00Z",
+   "external_url": "https://www.koyeb.com/pricing"
   }
  ]
 }

@@ -1543,10 +1543,10 @@ async function load() {
     if (ch.length && $("#changes") && $("#changes-list")) {
       $("#changes").dataset.loaded = "1";
       $("#changes").hidden = activeFilters().length > 0 || state.stackOnly;
-      // Newest first BEFORE slicing (the feed file is oldest-first);
-      // same-date entries keep reverse file order (later = newer).
+      // Newest first BEFORE slicing; the feed file is newest-first,
+      // so same-date entries keep file order.
       const sorted = ch.map((c, i) => [c, i])
-        .sort((a, b) => String(b[0].date || "").localeCompare(String(a[0].date || "")) || b[1] - a[1])
+        .sort((a, b) => String(b[0].date || "").localeCompare(String(a[0].date || "")) || a[1] - b[1])
         .map(([c]) => c);
       state.changes = sorted;
       const heading = $("#changes h2");

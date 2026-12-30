@@ -218,7 +218,7 @@
     "expires": null,
     "url": "https://mistral.ai/pricing/",
     "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
-    "verified_at": "2026-12-23",
+    "verified_at": "2026-12-24",
     "notes": "Former free Experiment API tier was removed in early Nov 2026. Free mode itself needs no card; API use requires prepaid credits.",
     "has_free_tier": false,
     "access_type": "api",
@@ -893,7 +893,7 @@
     "expires": "Free credit does not expire",
     "url": "https://deepgram.com/pricing",
     "source_url": "https://deepgram.com/pricing",
-    "verified_at": "2026-12-18",
+    "verified_at": "2026-12-30",
     "notes": "One-time credit, not a recurring monthly tier. No minimums. Reclassified 2026-12-30: one-time/trial credit only, no recurring free tier.",
     "has_free_tier": false,
     "access_type": "api",
@@ -1283,7 +1283,7 @@
     "expires": "One-time allowance; does not replenish monthly",
     "url": "https://cloud.typesense.org/pricing",
     "source_url": "https://cloud.typesense.org/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "notes": "Allowance corroborated by multiple Dec 2026 sources citing Typesense pricing/help; it did not render in the fetched official pricing text. Self-hosted Typesense is separately free/open-source.",
     "has_free_tier": false,
     "access_type": "api",
@@ -1678,10 +1678,10 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 65,
+    "generosity_score": 60,
     "generosity_coverage": 0.8,
-    "generosity_score_min": 65,
-    "generosity_score_max": 85,
+    "generosity_score_min": 60,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
     "listing_completeness_percent": 90,
@@ -4122,7 +4122,7 @@
     ]
   },
   {
-    "card_required": false,
+    "card_required": null,
     "category": "queues",
     "expires": "never",
     "free_tier": "$5 usage credits/month, 20 concurrent runs, 5 team members, 10 schedules, 1-day log retention",
@@ -4153,14 +4153,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
+    "generosity_score": 60,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 60,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "cal-com",
@@ -4721,7 +4723,7 @@
     "expires": "until 1,000,000 characters used",
     "url": "https://www.deepl.com/pricing",
     "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
-    "verified_at": "2026-12-29",
+    "verified_at": "2026-12-30",
     "notes": "Replaces DeepL API Free: official help centre says API Free (500,000 chars/month) can no longer be purchased; existing subscribers keep it. No speech-to-text on Developer. Card requirement not stated on page checked. Docs usage-limits page (free vs paid document limits); the 1,000,000-char Developer total itself is not on this page. Reclassified 2026-12-30: one-time/trial credit only, no recurring free tier.",
     "has_free_tier": false,
     "access_type": "api",
@@ -5179,7 +5181,7 @@
     "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
     "tagline": "Search-grounded Sonar and Agent APIs",
     "url": "https://docs.perplexity.ai/docs/getting-started/projects",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "chat",
       "write",
@@ -5898,7 +5900,7 @@
     "source_url": "https://docs.ai21.com/docs/usage-cost",
     "tagline": "Jamba and other AI21 models via API",
     "url": "https://docs.ai21.com/docs/usage-cost",
-    "verified_at": "2026-12-29",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "chat",
       "write",
@@ -6049,7 +6051,7 @@
     "source_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free",
     "tagline": "Pay-per-use API for 1,000+ image, video and audio models",
     "url": "https://fal.ai",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "images"
     ],
@@ -6284,7 +6286,7 @@
     "source_url": "https://hailuoai.video/doc/payment-policy.html",
     "tagline": "MiniMax consumer AI video generator",
     "url": "https://hailuoai.video",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "video"
     ],
@@ -6564,7 +6566,7 @@
     "source_url": "https://runware.ai/pricing",
     "tagline": "Pay-per-generation API for image, video, audio and text models",
     "url": "https://runware.ai",
-    "verified_at": "2026-12-29",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "images"
     ],
@@ -6648,7 +6650,7 @@
     "source_url": "https://www.gladia.io/pricing",
     "tagline": "Speech-to-text API for async and real-time transcription",
     "url": "https://www.gladia.io",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "voice"
     ],
@@ -6690,7 +6692,7 @@
     "source_url": "https://www.speechmatics.com/pricing",
     "tagline": "Speech-to-text and text-to-speech APIs in 55+ languages",
     "url": "https://www.speechmatics.com",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "voice"
     ],
@@ -6732,7 +6734,7 @@
     "source_url": "https://www.rev.ai/pricing",
     "tagline": "Speech-to-text API (Reverb ASR) by Rev",
     "url": "https://www.rev.ai",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "voice"
     ],
@@ -6841,10 +6843,10 @@
     "ads_free_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 70,
+    "generosity_score": 65,
     "generosity_coverage": 0.85,
-    "generosity_score_min": 70,
-    "generosity_score_max": 85,
+    "generosity_score_min": 65,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
     "listing_completeness_percent": 90,
@@ -7273,10 +7275,10 @@
     "ads_free_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 45,
+    "generosity_score": 40,
     "generosity_coverage": 0.65,
-    "generosity_score_min": 45,
-    "generosity_score_max": 80,
+    "generosity_score_min": 40,
+    "generosity_score_max": 75,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
     "listing_completeness_percent": 90,
@@ -7711,7 +7713,7 @@
     "source_url": "https://docs.baseten.co/organization/billing",
     "tagline": "Serverless GPU inference and model deployment",
     "url": "https://www.baseten.co/pricing/",
-    "verified_at": "2026-12-29",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "hosting",
       "data",
@@ -8004,7 +8006,7 @@
     "source_url": "https://akash.network/docs/getting-started/",
     "tagline": "Decentralized cloud compute marketplace",
     "url": "https://akash.network/docs/getting-started/",
-    "verified_at": "2026-12-29",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "hosting",
       "data",
@@ -8184,7 +8186,7 @@
     "source_url": "https://www.trychroma.com/cloud-wind-down",
     "tagline": "Managed Chroma vector database — winding down",
     "url": "https://www.trychroma.com/cloud-wind-down",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "use_cases": [
       "database",
       "data"
@@ -8319,7 +8321,7 @@
     "source_url": "https://serper.dev",
     "tagline": "Fast, cheap Google SERP API",
     "url": "https://serper.dev",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "research",
       "data"
@@ -8452,7 +8454,7 @@
     "source_url": "https://steel.dev/docs/platform/pricing",
     "tagline": "Open-source browser API for AI agents",
     "url": "https://steel.dev/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "data"
     ],
@@ -10842,7 +10844,7 @@
     "expires": "one-time credits, no refresh; expiry not stated",
     "url": "https://captions.ai/pricing",
     "source_url": "https://captions.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "notes": "Basic ($9.99/month, 200 credits/month) is sold in-app only; pricing page shows Max from $29.99/month (iOS prices).",
     "use_cases": [
       "video"
@@ -11009,7 +11011,7 @@
     "expires": "trial; limited monthly generations, end date not stated",
     "url": "https://beatoven.ai/pricing",
     "source_url": "https://www.beatoven.ai/",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "notes": "Creator $10/month or $100/year includes 30 download minutes/month; pay-as-you-go minutes from $3/min. Pricing page returned 404 on 2026-12-17; homepage is the official source until pricing returns.",
     "use_cases": [
       "music",
@@ -11488,7 +11490,7 @@
     ],
     "specialty": "specialist",
     "commercial_use_free": null,
-    "decision_notes": "No free plan; 14-day Pro/Team trial requires a card, students with .edu email may get a free year. Maker states data will not train public LLM models.",
+    "decision_notes": "Maker states data will not train public LLM models.",
     "trains_on_data_free": null,
     "watermark_free": null,
     "is_free_model_benchmarked": null,
@@ -12921,7 +12923,7 @@
   },
   {
     "access_type": "app",
-    "card_required": false,
+    "card_required": null,
     "category": "ai-marketing",
     "expires": "trial 14 days",
     "free_tier": "Trial only: no free plan (retired in 2023); 14-day trial on self-serve plans, limited to 10-20 posts/day per organization, no bulk scheduling",
@@ -12956,8 +12958,10 @@
     "generosity_score_max": null,
     "generosity_basis": null,
     "generosity_provisional": false,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "access_type": "app",
@@ -13113,10 +13117,10 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
+    "generosity_score": 60,
     "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
-    "generosity_score_max": 100,
+    "generosity_score_min": 60,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
     "listing_completeness_percent": 100,
@@ -13218,7 +13222,7 @@
     "source_url": "https://copymonkey.ai/pricing",
     "tagline": "AI Amazon listing and product description generator",
     "url": "https://copymonkey.ai/pricing",
-    "verified_at": "2026-12-19",
+    "verified_at": "2026-12-30",
     "use_cases": [
       "ecommerce",
       "marketing"
@@ -13463,7 +13467,7 @@
     "expires": "shuts down 2027-01-15",
     "url": "https://get.mem.ai/pricing",
     "source_url": "https://get.mem.ai/pricing",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-18",
     "notes": "Existing users can read/export notes until shutdown.",
     "use_cases": [
       "productivity",
@@ -14185,7 +14189,7 @@
     "expires": "trial plan; end date not stated",
     "url": "https://agentgpt.reworkd.ai/plan",
     "source_url": "https://agentgpt.reworkd.ai/plan",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-30",
     "notes": "Frozen/legacy: GitHub repo archived 2026-01-28, development stopped in 2025; hosted plans still listed in late 2026.",
     "use_cases": [
       "agents",
@@ -14957,10 +14961,10 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 60,
+    "generosity_score": 40,
     "generosity_coverage": 0.6,
-    "generosity_score_min": 60,
-    "generosity_score_max": 100,
+    "generosity_score_min": 40,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
     "listing_completeness_percent": 90,
@@ -17843,7 +17847,7 @@
     "use_cases": [
       "video"
     ],
-    "verified_at": "2026-12-29",
+    "verified_at": "2026-12-30",
     "is_free_model_benchmarked": null,
     "region_scope": "unknown",
     "excluded_countries": [],
@@ -18812,10 +18816,10 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 45,
+    "generosity_score": 40,
     "generosity_coverage": 0.6,
-    "generosity_score_min": 45,
-    "generosity_score_max": 85,
+    "generosity_score_min": 40,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
     "listing_completeness_percent": 90,
@@ -20273,7 +20277,7 @@
     "expires": null,
     "url": "https://kilo.ai/pricing",
     "source_url": "https://kilo.ai/pricing",
-    "verified_at": "2026-12-29",
+    "verified_at": "2026-12-30",
     "notes": "Kilo Gateway is $0/month plus model usage at provider rates passed through without markup. The official pricing page checked 2026-12-17 no longer states a 5% processing fee on credit purchases (removed as outdated; fee not confirmed on the current official page). Card requirement for free use not confirmed on an official page opened directly, so card_required is null (unknown), never inferred as no-card.",
     "use_cases": [
       "code"
@@ -21815,7 +21819,7 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$10/mo billed annually (Basic, 1 user; $14 monthly)",
-    "card_required": false,
+    "card_required": null,
     "expires": "never",
     "url": "https://www.sembly.ai/pricing/",
     "source_url": "https://www.sembly.ai/pricing/",
@@ -21837,14 +21841,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
+    "generosity_score": 60,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 60,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "notta",
@@ -21935,7 +21941,7 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$7/user/mo billed annually (Team; $11 monthly)",
-    "card_required": false,
+    "card_required": null,
     "expires": "never",
     "url": "https://fellow.ai/pricing",
     "source_url": "https://fellow.ai/pricing",
@@ -21957,14 +21963,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
+    "generosity_score": 60,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 60,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "supernormal",
@@ -22015,7 +22023,7 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$32/license/mo billed annually (Pro; $40 monthly)",
-    "card_required": false,
+    "card_required": null,
     "expires": "Finite totals, not per month: 10 videos/user, 300 recording minutes total, 3 uploads total",
     "url": "https://www.claap.io/pricing",
     "source_url": "https://www.claap.io/pricing",
@@ -22037,14 +22045,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 75,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 75,
-    "generosity_score_max": 95,
+    "generosity_score": 40,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 40,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "gong",
@@ -22217,7 +22227,7 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "$8/mo billed yearly (Starter; $12 monthly)",
-    "card_required": false,
+    "card_required": null,
     "expires": "never",
     "url": "https://saner.ai/pricing",
     "source_url": "https://saner.ai/pricing",
@@ -22239,14 +22249,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
+    "generosity_score": 60,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 60,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "plus-ai",
@@ -22443,10 +22455,10 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 65,
+    "generosity_score": 60,
     "generosity_coverage": 0.8,
-    "generosity_score_min": 65,
-    "generosity_score_max": 85,
+    "generosity_score_min": 60,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
     "listing_completeness_percent": 100,
@@ -24703,7 +24715,7 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "€149/month Professional billed annually (€199 billed monthly)",
-    "card_required": false,
+    "card_required": null,
     "expires": null,
     "url": "https://www.datocms.com/pricing",
     "source_url": "https://www.datocms.com/pricing",
@@ -24726,14 +24738,15 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 60,
-    "generosity_coverage": 0.6,
-    "generosity_score_min": 60,
+    "generosity_score": 40,
+    "generosity_coverage": 0.4,
+    "generosity_score_min": 40,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 90,
+    "listing_completeness_percent": 80,
     "listing_completeness_missing": [
+      "card_required",
       "expires"
     ]
   },
@@ -24874,7 +24887,7 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "$10/month Hobbyist",
-    "card_required": false,
+    "card_required": null,
     "expires": "$5 one-time credit lasts one year",
     "url": "https://ngrok.com/pricing",
     "source_url": "https://ngrok.com/docs/pricing-limits",
@@ -24896,14 +24909,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 65,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 65,
-    "generosity_score_max": 85,
+    "generosity_score": 40,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 40,
+    "generosity_score_max": 80,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "access_type": "api",
@@ -25439,7 +25454,7 @@
     "use_cases": [
       "data"
     ],
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-24",
     "is_free_model_benchmarked": null,
     "region_scope": "unknown",
     "excluded_countries": [],
@@ -25708,7 +25723,7 @@
     "has_free_tier": true,
     "access_type": "app",
     "paid_from": "Starter normally $20/seat/month (new-customer offer $7/seat/month with upfront annual payment or $10 month-to-month on the pricing page)",
-    "card_required": false,
+    "card_required": null,
     "expires": "never",
     "url": "https://www.hubspot.com/pricing/crm",
     "source_url": "https://www.hubspot.com/products/crm",
@@ -25734,14 +25749,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
+    "generosity_score": 60,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 60,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "zoho-crm",
@@ -25833,7 +25850,7 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "Growth from $49/month for 5,000 subscribed contacts with unlimited sends and no Loops branding",
-    "card_required": false,
+    "card_required": null,
     "expires": "never",
     "url": "https://loops.so/pricing",
     "source_url": "https://loops.so/pricing",
@@ -25856,14 +25873,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
+    "generosity_score": 60,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 60,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "fillout",
@@ -25874,7 +25893,7 @@
     "has_free_tier": true,
     "access_type": "both",
     "paid_from": "Starter $15/month billed annually ($19 month-to-month) for 2,000 responses/month",
-    "card_required": false,
+    "card_required": null,
     "expires": "never",
     "url": "https://www.fillout.com/pricing",
     "source_url": "https://www.fillout.com/pricing",
@@ -25898,14 +25917,16 @@
     "quality_tier": null,
     "offer_type": "recurring_free",
     "service_status": "open",
-    "generosity_score": 80,
-    "generosity_coverage": 0.8,
-    "generosity_score_min": 80,
+    "generosity_score": 60,
+    "generosity_coverage": 0.6,
+    "generosity_score_min": 60,
     "generosity_score_max": 100,
     "generosity_basis": "terms_not_quota",
     "generosity_provisional": true,
-    "listing_completeness_percent": 100,
-    "listing_completeness_missing": []
+    "listing_completeness_percent": 90,
+    "listing_completeness_missing": [
+      "card_required"
+    ]
   },
   {
     "id": "freshdesk",

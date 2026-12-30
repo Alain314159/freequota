@@ -897,7 +897,7 @@
  },
  {
   "date": "2026-12-10",
-  "service_id": null,
+  "service_id": "stability-ai",
   "historical": true,
   "service": "Stability AI",
   "summary": "Image APIs retired.",
@@ -905,7 +905,7 @@
  },
  {
   "date": "2026-12-01",
-  "service_id": null,
+  "service_id": "remove-bg",
   "historical": true,
   "service": "Remove.bg",
   "summary": "Standalone service closed.",
@@ -927,7 +927,7 @@
  },
  {
   "date": "2026-11-16",
-  "service_id": null,
+  "service_id": "lemon-squeezy",
   "historical": true,
   "service": "Lemon Squeezy",
   "summary": "Closed to new stores; processing ends 2027-03-31.",
@@ -942,7 +942,7 @@
  },
  {
   "date": "2026-11-01",
-  "service_id": null,
+  "service_id": "hugging-face",
   "historical": true,
   "service": "Hugging Face",
   "summary": "Free monthly inference credit removed; free accounts now get none.",
@@ -957,7 +957,7 @@
  },
  {
   "date": "2026-09-30",
-  "service_id": null,
+  "service_id": "youper",
   "historical": true,
   "service": "Youper",
   "summary": "Shut down.",
@@ -1007,7 +1007,7 @@
  },
  {
   "date": "2026-07-01",
-  "service_id": null,
+  "service_id": "strapi-cloud",
   "historical": true,
   "service": "Strapi Cloud",
   "summary": "Free plan sunset; signups stopped, projects deleted 2026-09-01.",

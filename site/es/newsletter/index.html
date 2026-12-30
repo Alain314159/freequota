@@ -42,6 +42,8 @@ required autocomplete="email" inputmode="email" placeholder="you@example.com"></
 document.querySelector("[data-newsletter-form]").addEventListener("submit", async function (e) {
   e.preventDefault();
   var f = e.target, st = f.querySelector("[data-newsletter-status]");
+  if (f.dataset.sending) return; f.dataset.sending = "1";
+  var btn = f.querySelector('button[type="submit"]'); if (btn) btn.disabled = true;
   st.textContent = "Enviando…";
   try {
     var r = await fetch("https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/newsletter/subscribe", {method: "POST",
@@ -53,7 +55,8 @@ document.querySelector("[data-newsletter-form]").addEventListener("submit", asyn
     st.textContent = r.ok
       ? "Revisa tu correo y confirma: sin ese clic no empieza nada."
       : ("Algo falló; inténtalo de nuevo." + " (HTTP " + r.status + ")");
-  } catch (err) { st.textContent = "Error de red; inténtalo de nuevo."; }
+  } catch (err) { st.textContent = "Error de red; inténtalo de nuevo.";
+    delete f.dataset.sending; if (btn) btn.disabled = false; }
 });
 </script><p>¿Te ahorró un nivel gratuito muerto? <a href="/?lang=es#support">Apoyar</a> — las donaciones nunca afectan la clasificación.</p>
 <footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/es/best/">Categorías</a> · <a href="/es/alternatives/">Alternativas</a> · <a href="/es/compare/">Comparar</a> · <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> · <a href="/es/methodology/">Metodología</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/newsletter/">Boletín semanal</a> · <a href="/es/claim/">Reclamar ficha</a> · <a href="/es/account/">Cuenta</a> · <a href="/es/guides/">Guías</a> · <a href="/es/stack0/">Stack-0</a> · <a href="/es/quiz/">Quiz</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/?lang=es#support">Apoyar</a> · <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>

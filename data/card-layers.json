@@ -2,8 +2,8 @@
  "generated": "2026-12-30",
  "total": 628,
  "counts": {
-  "verified": 433,
-  "inferred": 97,
+  "verified": 422,
+  "inferred": 108,
   "unknown": 98
  },
  "unknown_pct": 15.6,
@@ -58,7 +58,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
-   "verified_at": "2026-12-23"
+   "verified_at": "2026-12-24"
   },
   {
    "id": "cohere",
@@ -190,7 +190,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://deepgram.com/pricing",
-   "verified_at": "2026-12-18"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "assemblyai",
@@ -280,7 +280,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://cloud.typesense.org/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "cloudflare-workers",
@@ -968,11 +968,13 @@
   },
   {
    "id": "trigger-dev",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "low",
+   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
+   "evidence": "$5 usage credits/month, 20 concurrent runs, 5 team members, 10 schedules, 1-day log retention",
    "source_url": "https://trigger.dev/pricing",
    "verified_at": "2026-12-18"
   },
@@ -1116,7 +1118,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
-   "verified_at": "2026-12-29"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "better-stack",
@@ -1216,7 +1218,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "deepseek-api",
@@ -1362,7 +1364,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://docs.ai21.com/docs/usage-cost",
-   "verified_at": "2026-12-29"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "reka",
@@ -1392,7 +1394,7 @@
    "confidence": "unknown",
    "basis": "official page silent; no inference made",
    "source_url": "https://fal.ai/learn/tools/how-to-use-seedance-for-free",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "runway",
@@ -1444,7 +1446,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://hailuoai.video/doc/payment-policy.html",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "suno",
@@ -1506,7 +1508,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://runware.ai/pricing",
-   "verified_at": "2026-12-29"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "segmind",
@@ -1526,7 +1528,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://www.gladia.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "speechmatics",
@@ -1536,7 +1538,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://www.speechmatics.com/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "rev-ai",
@@ -1546,7 +1548,7 @@
    "confidence": "unknown",
    "basis": "official page silent; no inference made",
    "source_url": "https://www.rev.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "otter-ai",
@@ -1772,7 +1774,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://docs.baseten.co/organization/billing",
-   "verified_at": "2026-12-29"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "runpod",
@@ -1844,7 +1846,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://akash.network/docs/getting-started/",
-   "verified_at": "2026-12-29"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "ollama-cloud",
@@ -1884,7 +1886,7 @@
    "confidence": "unknown",
    "basis": "official page silent; no inference made",
    "source_url": "https://www.trychroma.com/cloud-wind-down",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-22"
   },
   {
    "id": "exa",
@@ -1914,7 +1916,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://serper.dev",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "serpapi",
@@ -1946,7 +1948,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://steel.dev/docs/platform/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "e2b",
@@ -2498,7 +2500,7 @@
    "confidence": "unknown",
    "basis": "official page silent; no inference made",
    "source_url": "https://captions.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "mubert",
@@ -2542,7 +2544,7 @@
    "basis": "time-boxed trial; trials commonly require a card — inference only",
    "evidence": "trial; limited monthly generations, end date not stated",
    "source_url": "https://www.beatoven.ai/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "lalal-ai",
@@ -3012,11 +3014,13 @@
   },
   {
    "id": "hootsuite",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": true,
+   "inferred": true,
+   "confidence": "low",
+   "basis": "time-boxed trial; trials commonly require a card — inference only",
+   "evidence": "trial 14 days",
    "source_url": "https://www.hootsuite.com/plans",
    "verified_at": "2026-12-29"
   },
@@ -3088,7 +3092,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://copymonkey.ai/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "describely",
@@ -3148,7 +3152,7 @@
    "confidence": "unknown",
    "basis": "official page silent; no inference made",
    "source_url": "https://get.mem.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-18"
   },
   {
    "id": "motion",
@@ -3326,7 +3330,7 @@
    "basis": "time-boxed trial; trials commonly require a card — inference only",
    "evidence": "trial plan; end date not stated",
    "source_url": "https://agentgpt.reworkd.ai/plan",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "bardeen",
@@ -4252,7 +4256,7 @@
    "confidence": "verified",
    "basis": "official source checked",
    "source_url": "https://ltx.io/studio/pricing",
-   "verified_at": "2026-12-29"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "dreamina",
@@ -4858,7 +4862,7 @@
    "confidence": "unknown",
    "basis": "official page checked and silent; inference explicitly not made",
    "source_url": "https://kilo.ai/pricing",
-   "verified_at": "2026-12-29"
+   "verified_at": "2026-12-30"
   },
   {
    "id": "roomote",
@@ -5236,11 +5240,13 @@
   },
   {
    "id": "sembly-ai",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "medium",
+   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
+   "evidence": "Free for 1 user: 5 meeting hours, transcription in 45+ languages, meeting notes/summaries, tasks, basic AI chat, 1 month meeting history, 2 clients, one-time 1,500 Studio credit bonus (0 monthly credits)",
    "source_url": "https://www.sembly.ai/pricing/",
    "verified_at": "2026-12-29"
   },
@@ -5266,11 +5272,13 @@
   },
   {
    "id": "fellow",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "medium",
+   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
+   "evidence": "Free for up to 5 seats: 5 AI notes and 5 AI recordings per user for the lifetime of the account (not per month), 5 audio/video uploads per user lifetime, AI summary/transcription/action items, Ask Fellow, Meet/Zoom/Teams/Slack integrations, limited note history",
    "source_url": "https://fellow.ai/pricing",
    "verified_at": "2026-12-29"
   },
@@ -5286,11 +5294,13 @@
   },
   {
    "id": "claap",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "low",
+   "basis": "free tier present (expires Finite totals, not per month: 10 videos/user, 300 recording minutes total, 3 uploads total, access both); official page silent on card — inference, not verification",
+   "evidence": "Basic $0/license: 10 videos per user and 300 recording minutes in total (not per month), 3 uploads total, 3 months storage, basic AI summary, calendar/conference sync, Chrome recorder, Claap MCP; free workspace up to 20 members, max 5 Basic licenses",
    "source_url": "https://www.claap.io/pricing",
    "verified_at": "2026-12-29"
   },
@@ -5336,11 +5346,13 @@
   },
   {
    "id": "saner-ai",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "medium",
+   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
+   "evidence": "Free: limited basic AI usage, storage for about 100 tasks and notes, with the full feature set (task system, note system, Smart Search, OCR, connectors, calendar, inbox, mobile apps, Chrome extension, external AI access)",
    "source_url": "https://saner.ai/pricing",
    "verified_at": "2026-12-29"
   },
@@ -5978,11 +5990,13 @@
   },
   {
    "id": "datocms",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "low",
+   "basis": "free tier present (expires unstated, access both); official page silent on card — inference, not verification",
+   "evidence": "Free plan: up to 3 projects, 300 records, 200 MB file storage, 10 GB traffic/month, 100k Content Delivery API calls/month, 25k Content Management API calls/month, no overages",
    "source_url": "https://www.datocms.com/pricing",
    "verified_at": "2026-12-29"
   },
@@ -6018,11 +6032,13 @@
   },
   {
    "id": "ngrok",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "low",
+   "basis": "free tier present (expires $5 one-time credit lasts one year, access both); official page silent on card — inference, not verification",
+   "evidence": "Free: $5 one-time included usage credit, up to 3 online endpoints, 1 GB data transfer/month, 20,000 HTTP/S requests/month, 5,000 TCP connections/month, 1 team member, assigned dev domain with interstitial page",
    "source_url": "https://ngrok.com/docs/pricing-limits",
    "verified_at": "2026-12-29"
   },
@@ -6164,7 +6180,7 @@
    "confidence": "unknown",
    "basis": "official page checked and silent; inference explicitly not made",
    "source_url": "https://www.alphavantage.co/support/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-24"
   },
   {
    "id": "twelve-data",
@@ -6228,11 +6244,13 @@
   },
   {
    "id": "hubspot-crm",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "medium",
+   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
+   "evidence": "Free tools for up to 2 users and 1,000 contacts (1,000 records across other standard object types), no time limit; includes live chat, meeting scheduling (1 personal link), 2,000 marketing email sends/month and 10 reporting dashboards, with HubSpot branding",
    "source_url": "https://www.hubspot.com/products/crm",
    "verified_at": "2026-12-29"
   },
@@ -6258,21 +6276,25 @@
   },
   {
    "id": "loops",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "low",
+   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
+   "evidence": "Free plan: unlimited stored contacts, up to 4,000 total marketing + transactional emails to the first 1,000 subscribed contacts in any rolling 30-day window, every feature included, Loops branding on emails, up to 10 emails/second",
    "source_url": "https://loops.so/pricing",
    "verified_at": "2026-12-29"
   },
   {
    "id": "fillout",
-   "layer": "verified",
-   "card_required": false,
-   "inferred": false,
-   "confidence": "verified",
-   "basis": "official source checked",
+   "layer": "inferred",
+   "card_required": null,
+   "inferred_card_required": false,
+   "inferred": true,
+   "confidence": "low",
+   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
+   "evidence": "Free forever: unlimited forms, unlimited seats and 1,000 responses/month, with conditional logic, calculations, Stripe payments, scheduling forms, PDF generation, workflows and REST API; Fillout badge on forms, no CAPTCHA",
    "source_url": "https://www.fillout.com/pricing",
    "verified_at": "2026-12-29"
   },

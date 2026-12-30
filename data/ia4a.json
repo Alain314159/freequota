@@ -1,163 +1,13 @@
 {
  "generated": "2026-12-30",
- "inputs_sha256": "5292f4da9861646330e25dc1ab482437918ebfe6c7efbf213c9c4e0716874903",
+ "inputs_sha256": "959ac5419ee54cac2c7241bcbeb89e5fab2b327bf6a5f5f223809a57843fabdf",
  "services": 628,
  "contradictions": [
   {
-   "id": "google-gemini-api",
-   "rule": "free-but-trial-only-text",
-   "severity": "high",
-   "evidence": "…lic table frontier models such as gemini 4 carbon/neon have no free tier. free-tier content may be used to improve google products. …"
-  },
-  {
-   "id": "fly-io",
-   "rule": "card-true-but-text-no-card",
-   "severity": "high",
-   "evidence": "…r on the $4 developer postgres plan (counts toward the $5); without a card, one-time $1 credit if usage exceeds $5 in a month the org …"
-  },
-  {
-   "id": "honeybadger",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "…forever, no credit card required. new accounts start with a 30-day trial, then can switch to free developer. "
-  },
-  {
-   "id": "mapbox",
-   "rule": "card-true-but-text-no-card",
-   "severity": "high",
-   "evidence": "…ers need a payment method; pay-as-you-go beyond allowances. card-free signup is a trial with much lower limits (e.g. 5,000 map loads, 10…"
-  },
-  {
-   "id": "venice-ai",
-   "rule": "free-but-trial-only-text",
-   "severity": "high",
-   "evidence": "no free tier for the api (free app plan: 10 text prompts/day, 15 image p…"
-  },
-  {
-   "id": "runway",
+   "id": "gladia",
    "rule": "no-free-but-free-plan-text",
    "severity": "medium",
-   "evidence": "free plan: 125 one-time credits, selection of generative models, 5gb a…"
-  },
-  {
-   "id": "pika",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "no free tier. free plan ($0) includes 0 monthly credits (credit packs only); generat…"
-  },
-  {
-   "id": "hailuo-minimax",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "trial only: free plan with 0 monthly credits; new users receive a one-time welcome…"
-  },
-  {
-   "id": "fireflies-ai",
-   "rule": "card-false-but-text-requires",
-   "severity": "high",
-   "evidence": "… (shared/auto-join meetings). separate 7-day business trial requires a card. user content is not used to train generative ai and vendor…"
-  },
-  {
-   "id": "ollama-cloud",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "…els free on own hardware, not cloud. earlier starter-credit free plan no longer listed. "
-  },
-  {
-   "id": "copy-ai",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "… growth at $1,000/month billed yearly. no advertised trial. free plan was sunset; cheapest chat plan has unlimited chat words but …"
-  },
-  {
-   "id": "wordtune",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "… advanced is $13.99/month billed monthly; paid plans have a 3-day trial requiring payment details. "
-  },
-  {
-   "id": "beautiful-ai",
-   "rule": "card-false-but-text-requires",
-   "severity": "high",
-   "evidence": "….50/mo billed annually. no free plan; 14-day pro/team trial requires a card, students with .edu email may get a free year. maker states…"
-  },
-  {
-   "id": "beautiful-ai",
-   "rule": "free-but-trial-only-text",
-   "severity": "high",
-   "evidence": "…ro is $45. team $40/mo/user; pro $14.50/mo billed annually. no free plan; 14-day pro/team trial requires a card, students with .edu …"
-  },
-  {
-   "id": "predis-ai",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "trial only: free plan removed in 2026; 3-day trial, card required, charged when tr…"
-  },
-  {
-   "id": "hootsuite",
-   "rule": "card-false-but-text-requires",
-   "severity": "high",
-   "evidence": "…scheduling uncertain: hootsuite pages conflict on whether a card is required / automatic billing occurs after trial. nonprofit pricing: …"
-  },
-  {
-   "id": "relevance-ai",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "…xisting accounts; existing free orgs must upgrade 2026 cut: free plan removed entirely. no free trial. self-serve pro/team prices …"
-  },
-  {
-   "id": "gumloop",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "…tom pricing only (book a demo) 2026 cut: 5,000-credit/month free plan removed in late july 2026. "
-  },
-  {
-   "id": "relay-app",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "…unts deleted after 2026-08-15, paid after 2026-09-14 former free plan was 200 steps + 500 ai credits/month; many dec 2026 listings…"
-  },
-  {
-   "id": "n8n-ai",
-   "rule": "free-but-trial-only-text",
-   "severity": "high",
-   "evidence": "…elling, or letting outsiders build workflows. n8n cloud has no free plan."
-  },
-  {
-   "id": "chatbase",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "…hobby trial capped at 500 message credits) 2026 cut: former free plan (50 message credits/mo) removed. generate images action uses…"
-  },
-  {
-   "id": "voiceflow",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "free plan with a one-time credit grant that does not renew (amount not…"
-  },
-  {
-   "id": "quizlet",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "…s; limited learn rounds per set and 1 practice test per set 7-day trial on annual plus plans; app-store prices differ. secondary ch…"
-  },
-  {
-   "id": "jobscan",
-   "rule": "card-false-but-text-requires",
-   "severity": "high",
-   "evidence": "…with pdf/word downloads 7-day trial only on quarterly plan, card required for trial. coverage source is jobscan's official support kb…"
-  },
-  {
-   "id": "jobscan",
-   "rule": "free-but-trial-only-text",
-   "severity": "high",
-   "evidence": "…sume scans/month plus builder with pdf/word downloads 7-day trial only on quarterly plan, card required for trial. coverage source…"
-  },
-  {
-   "id": "jobscan",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "…: 5 resume scans/month plus builder with pdf/word downloads 7-day trial only on quarterly plan, card required for trial. coverage s…"
+   "evidence": "…ghly 294 hours async or 142 hours real-time at list rates); free plan allows 5 concurrent async and 5 concurrent real-time request…"
   },
   {
    "id": "enhancv",
@@ -166,87 +16,115 @@
    "evidence": "no permanent free tier; 7-day free plan with enhancv branding, then editing locks no card required f…"
   },
   {
-   "id": "ramp",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "… and basic accounting automation for smaller teams plus has 30-day trial; business eligibility applies. "
-  },
-  {
-   "id": "quickbooks-online",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "…k connection, no accountant access; ai mainly on paid plans 30-day trial of paid plans also offered; promos vary. "
-  },
-  {
-   "id": "soniox",
-   "rule": "free-but-trial-only-text",
-   "severity": "high",
-   "evidence": "…added every week (amount not published); the api itself has no free tier or signup credits free tier is the consumer app only. api f…"
-  },
-  {
-   "id": "sembly-ai",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "…for free, so card_required is null. paid plans start with a 7-day trial; mcp requires pro. "
-  },
-  {
    "id": "tana",
    "rule": "never-but-trial-text",
    "severity": "medium",
    "evidence": "…rate tana outliner notes product. official snippet states a 14-day trial with no credit card; card requirement for the free plan its…"
   },
   {
-   "id": "dorik",
-   "rule": "no-free-but-free-plan-text",
-   "severity": "medium",
-   "evidence": "…onal $249 one-time. uncertain: older pages still describe a free plan / start for free, but current pricing page shows only the tr…"
-  },
-  {
    "id": "parallel-ai",
    "rule": "card-false-but-text-requires",
    "severity": "high",
    "evidence": "… build billing is by card and the recurring $5/month credit requires a card on file per parallel's own comparison article. "
-  },
-  {
-   "id": "gauth",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "…ces from the us app store listing and vary by region/offer. 3-day trial on some plans auto-renews. coverage source is the official …"
-  },
-  {
-   "id": "scraperapi",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "…redits/month, 5 concurrent threads; new accounts also get a 7-day trial with 5,000 credits harder targets cost more credits (e.g. g…"
-  },
-  {
-   "id": "gnews-api",
-   "rule": "never-but-trial-text",
-   "severity": "medium",
-   "evidence": "… commercial projects require a paid plan. paid plans have a 10-day trial requiring a payment method. "
   }
  ],
  "contradiction_counts": {
-  "free-but-trial-only-text": 6,
-  "card-true-but-text-no-card": 2,
-  "never-but-trial-text": 11,
-  "no-free-but-free-plan-text": 13,
-  "card-false-but-text-requires": 5
+  "no-free-but-free-plan-text": 2,
+  "never-but-trial-text": 1,
+  "card-false-but-text-requires": 1
  },
  "official_badge": {
   "eligible": 566,
   "criteria": "verified <=90d against source on same domain as service URL; provider-confirmed seal is separate and claim-based; neither is sold"
  },
  "generosity_audit": {
-  "n": 443,
+  "n": 431,
   "min": 40,
-  "median": 75,
+  "median": 80,
   "max": 95,
-  "coverage_lt_0.8": 160,
-  "card_unknown_gets_5_of_20": 118,
+  "coverage_lt_0.8": 164,
+  "card_unknown_gets_5_of_20": 125,
   "note": "unknown card = 5/20 (between no-card 20 and card 0); coverage printed beside every score, never sold, not a ranking input for payment"
  },
  "post_change_watch": [
+  {
+   "service_id": "deepgram",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "runware",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "gladia",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "rev-ai",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "speechmatics",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "deepl-api-developer",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "perplexity-api",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "captions",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "ltx-studio",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "steel-dev",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "agentgpt",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "beatoven",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
+  {
+   "service_id": "kilo-code",
+   "changed": "2026-12-30",
+   "recheck_due": "2027-01-13",
+   "reason": "post-change window: limits often move again within 2 weeks; re-verify before trusting"
+  },
   {
    "service_id": "voyage-ai",
    "changed": "2026-12-30",
@@ -967,797 +845,875 @@
    },
    {
     "date": "2026-07-01",
-    "service_id": null,
+    "service_id": "gumloop",
     "prev": "f19e1720ec28111676ef8f63444a64bef2394ff582ee53f310a5b5d1e07c8d4e",
-    "hash": "2a37f3149475b60217ace3871bd910d5d95707b144405446606c1ee5110c8aa9"
+    "hash": "662227fa1ba9289e32ac35b50e68034faf970eea730f54769837175d7314d644"
    },
    {
     "date": "2026-07-01",
-    "service_id": "gumloop",
-    "prev": "2a37f3149475b60217ace3871bd910d5d95707b144405446606c1ee5110c8aa9",
-    "hash": "11fcafee670413ddb755f8400efea176d709210ca68539b819c6125d25394648"
+    "service_id": "strapi-cloud",
+    "prev": "662227fa1ba9289e32ac35b50e68034faf970eea730f54769837175d7314d644",
+    "hash": "5eae98ae4207d136e35198fa2d687a35064b718cb990345dae0bccbe2e7852a3"
    },
    {
     "date": "2026-07-30",
     "service_id": "github-models",
-    "prev": "11fcafee670413ddb755f8400efea176d709210ca68539b819c6125d25394648",
-    "hash": "21f4ffde073ab4b1b6d1060fda2ff1c29cb59623b815b9c419eea29492f28ada"
+    "prev": "5eae98ae4207d136e35198fa2d687a35064b718cb990345dae0bccbe2e7852a3",
+    "hash": "b6c89cf04f80b853df5eff334b7c44e3aa6a55b80f03f17dfc28f7d42fc0ea3f"
    },
    {
     "date": "2026-08-01",
     "service_id": "algolia",
-    "prev": "21f4ffde073ab4b1b6d1060fda2ff1c29cb59623b815b9c419eea29492f28ada",
-    "hash": "7b84db1b593257a4caa541093633651b086130ecb3a2d4387e3e9244495ff0c8"
+    "prev": "b6c89cf04f80b853df5eff334b7c44e3aa6a55b80f03f17dfc28f7d42fc0ea3f",
+    "hash": "bac0a52945c8f88c67a5be88b1293d9f110cbe15db2ad2c0cac672ca1542a9e0"
    },
    {
     "date": "2026-08-04",
     "service_id": "you-com-app",
-    "prev": "7b84db1b593257a4caa541093633651b086130ecb3a2d4387e3e9244495ff0c8",
-    "hash": "a8c4b6320dc1ea300035d14ebb1231526707e9b0ce4aec61fa54569a13a352ba"
+    "prev": "bac0a52945c8f88c67a5be88b1293d9f110cbe15db2ad2c0cac672ca1542a9e0",
+    "hash": "2b5021a2607ddee0243b2e029fead0e1b8b1030d807e10722ad15d7abbd36382"
    },
    {
     "date": "2026-09-01",
     "service_id": "cockroachdb-cloud",
-    "prev": "a8c4b6320dc1ea300035d14ebb1231526707e9b0ce4aec61fa54569a13a352ba",
-    "hash": "33bf09b4d04547b6a5d29ab9be394e6dd42039b8d9eb0d26c1e9a6d70e7e0ec2"
+    "prev": "2b5021a2607ddee0243b2e029fead0e1b8b1030d807e10722ad15d7abbd36382",
+    "hash": "630f87f4e8890e1eaa4a04edb4b95f691a039d3ca6699c2ecd9e84899d1977a9"
    },
    {
     "date": "2026-09-01",
     "service_id": "relay-app",
-    "prev": "33bf09b4d04547b6a5d29ab9be394e6dd42039b8d9eb0d26c1e9a6d70e7e0ec2",
-    "hash": "f85946340d84ab1222f6c468fe413218c89c1afeb2052318f581cd938c1e824a"
+    "prev": "630f87f4e8890e1eaa4a04edb4b95f691a039d3ca6699c2ecd9e84899d1977a9",
+    "hash": "c420b415a1072b7b3942e009a498a0290c6320f590966f887512bd0aa964020c"
    },
    {
     "date": "2026-09-30",
-    "service_id": null,
-    "prev": "f85946340d84ab1222f6c468fe413218c89c1afeb2052318f581cd938c1e824a",
-    "hash": "1b114f058426e2abae2d0fcaf4554e892b7836ec1277603599c04153868ab63f"
+    "service_id": "youper",
+    "prev": "c420b415a1072b7b3942e009a498a0290c6320f590966f887512bd0aa964020c",
+    "hash": "7eb7ea1cafccb62e835f583fdbed4246249917043abf7935e3e7b5a8bf44ab17"
    },
    {
     "date": "2026-10-31",
     "service_id": "visily",
-    "prev": "1b114f058426e2abae2d0fcaf4554e892b7836ec1277603599c04153868ab63f",
-    "hash": "d41ce97612d814fb5116958125def8206fb883b4a126275198aa62ec5fae8e78"
+    "prev": "7eb7ea1cafccb62e835f583fdbed4246249917043abf7935e3e7b5a8bf44ab17",
+    "hash": "7f0a9274427994ebe2d50ae555946af4061fa008f839130c9418e27fdc7a68fd"
    },
    {
     "date": "2026-11-01",
-    "service_id": null,
-    "prev": "d41ce97612d814fb5116958125def8206fb883b4a126275198aa62ec5fae8e78",
-    "hash": "dd3424585a2f8e22d112acb13315ad58b9e50ec558987268049ce82da72e6ed1"
+    "service_id": "hugging-face",
+    "prev": "7f0a9274427994ebe2d50ae555946af4061fa008f839130c9418e27fdc7a68fd",
+    "hash": "61e6031d1d8b603c7247d6e313a81bdbd6a43e62b8723069a635bd56089c1222"
    },
    {
     "date": "2026-11-01",
     "service_id": "mistral-la-plateforme",
-    "prev": "dd3424585a2f8e22d112acb13315ad58b9e50ec558987268049ce82da72e6ed1",
-    "hash": "b7f549975486a681bd941524cf45b55927c10da1427becf137a2725b6ca73dd3"
+    "prev": "61e6031d1d8b603c7247d6e313a81bdbd6a43e62b8723069a635bd56089c1222",
+    "hash": "8d57eecd084d93c8b3fc55dfb130afcf866d52d539678e90ac780a1c69a8d4fb"
    },
    {
     "date": "2026-11-16",
-    "service_id": null,
-    "prev": "b7f549975486a681bd941524cf45b55927c10da1427becf137a2725b6ca73dd3",
-    "hash": "879da0f18b65522177eac37dd124fb072fbfdef76ad0e3beaead011a309bd1a5"
+    "service_id": "lemon-squeezy",
+    "prev": "8d57eecd084d93c8b3fc55dfb130afcf866d52d539678e90ac780a1c69a8d4fb",
+    "hash": "fd15451ece36ab520d9be06f0104bd98f96d69b2afa9e873a11501ccda92fbd1"
    },
    {
     "date": "2026-11-23",
     "service_id": "stepfun",
-    "prev": "879da0f18b65522177eac37dd124fb072fbfdef76ad0e3beaead011a309bd1a5",
-    "hash": "a28c0425956c96bbaaa80a0a2cc08de221795e6e4073e8e971129867d4015555"
+    "prev": "fd15451ece36ab520d9be06f0104bd98f96d69b2afa9e873a11501ccda92fbd1",
+    "hash": "084a0b3ea12ce9262f5e8e74c69dc0519dc93b64afcf6102b3015a2749e67609"
    },
    {
     "date": "2026-11-26",
     "service_id": "ideogram",
-    "prev": "a28c0425956c96bbaaa80a0a2cc08de221795e6e4073e8e971129867d4015555",
-    "hash": "f7e618afd4d520c7839af7010c091a9454cfe74b43262ed52a12b366f2f5110e"
+    "prev": "084a0b3ea12ce9262f5e8e74c69dc0519dc93b64afcf6102b3015a2749e67609",
+    "hash": "3bc4b1fed113129c2634eff664b7412e993dbf3dc246fd975db0c6da1e5d6a3f"
    },
    {
     "date": "2026-12-01",
-    "service_id": null,
-    "prev": "f7e618afd4d520c7839af7010c091a9454cfe74b43262ed52a12b366f2f5110e",
-    "hash": "ebdeebb47129731e235b705d228ae5195f6eb164a10ecccb3d47b05f7efd52b6"
+    "service_id": "remove-bg",
+    "prev": "3bc4b1fed113129c2634eff664b7412e993dbf3dc246fd975db0c6da1e5d6a3f",
+    "hash": "655fbb947430cd260fc387ce78b7eb344b41b9bfbf69753f7abbd81f240d51bd"
    },
    {
     "date": "2026-12-10",
-    "service_id": null,
-    "prev": "ebdeebb47129731e235b705d228ae5195f6eb164a10ecccb3d47b05f7efd52b6",
-    "hash": "c77c19d57dbe593e264e5614a227145cbb98e846debd458c9bf199398414804a"
+    "service_id": "stability-ai",
+    "prev": "655fbb947430cd260fc387ce78b7eb344b41b9bfbf69753f7abbd81f240d51bd",
+    "hash": "4a41680ccfab872e5f830ce0c337d4fa7d19360490be69da2b395b707e859fe7"
    },
    {
     "date": "2026-12-14",
     "service_id": "groq",
-    "prev": "c77c19d57dbe593e264e5614a227145cbb98e846debd458c9bf199398414804a",
-    "hash": "9e811dfcb52bba181d7eb79aeff32ef6deb5aeeb559bbb4e3de0bc7d650ccf2d"
+    "prev": "4a41680ccfab872e5f830ce0c337d4fa7d19360490be69da2b395b707e859fe7",
+    "hash": "87d02009d7add7498295074de2148d9e0f6b2f3d355ba9d72ac43f663a8ac148"
    },
    {
     "date": "2026-12-17",
     "service_id": "ai21",
-    "prev": "9e811dfcb52bba181d7eb79aeff32ef6deb5aeeb559bbb4e3de0bc7d650ccf2d",
-    "hash": "5c76fe98a4d6e0c7a7c343b2cd2136923362046653a0255f063652e052ab84e6"
+    "prev": "87d02009d7add7498295074de2148d9e0f6b2f3d355ba9d72ac43f663a8ac148",
+    "hash": "ad4b0536edab0a290f2144d0ba99ce34e0f72373651b75f5debd0a2284a446da"
    },
    {
     "date": "2026-12-17",
     "service_id": "apify",
-    "prev": "5c76fe98a4d6e0c7a7c343b2cd2136923362046653a0255f063652e052ab84e6",
-    "hash": "08ba9ac7c9933ef5a436c3d8d6639be383f5b294d30e15614bc39c23a036f012"
+    "prev": "ad4b0536edab0a290f2144d0ba99ce34e0f72373651b75f5debd0a2284a446da",
+    "hash": "237526dc4426388801c3a8abe96a1deb99f9a4942b0a48c4477ed4adeae3711f"
    },
    {
     "date": "2026-12-17",
     "service_id": "bing-image-creator",
-    "prev": "08ba9ac7c9933ef5a436c3d8d6639be383f5b294d30e15614bc39c23a036f012",
-    "hash": "6305f427a7a12462b26999b44a7e38f3be579637b118e0038648e2ca25dabfc8"
+    "prev": "237526dc4426388801c3a8abe96a1deb99f9a4942b0a48c4477ed4adeae3711f",
+    "hash": "42c438e52dcf95d8dac59d9c4631c99bfa680632d604e2441ec0f611b9e30fec"
    },
    {
     "date": "2026-12-17",
     "service_id": "browserbase",
-    "prev": "6305f427a7a12462b26999b44a7e38f3be579637b118e0038648e2ca25dabfc8",
-    "hash": "f11ab1b9012e35b8e1689141c93881c61c8f430ce47482df62c5dc5c95984bdc"
+    "prev": "42c438e52dcf95d8dac59d9c4631c99bfa680632d604e2441ec0f611b9e30fec",
+    "hash": "ba58557a7703c3851e625a3042661e5a87494812925f7f031a2bb461e548517c"
    },
    {
     "date": "2026-12-17",
     "service_id": "cerebras",
-    "prev": "f11ab1b9012e35b8e1689141c93881c61c8f430ce47482df62c5dc5c95984bdc",
-    "hash": "804af6f3ec86b2cdc26edbad2256c624b657971ea97c8ff75005f4e583c1f157"
+    "prev": "ba58557a7703c3851e625a3042661e5a87494812925f7f031a2bb461e548517c",
+    "hash": "d3e635f086a24c16f4501b10b5e8b05a9aab79ebadaab39f3800e3c5d57b9901"
    },
    {
     "date": "2026-12-17",
     "service_id": "cerebras",
-    "prev": "804af6f3ec86b2cdc26edbad2256c624b657971ea97c8ff75005f4e583c1f157",
-    "hash": "d355a928550c1f2fcd192cfe8c36f12d33d1b7be784da9df13099a9dd3f25e8d"
+    "prev": "d3e635f086a24c16f4501b10b5e8b05a9aab79ebadaab39f3800e3c5d57b9901",
+    "hash": "120ce75f7fd10c9809343e2a40358c441a6d14fee49805f286f47447d159d5aa"
    },
    {
     "date": "2026-12-17",
     "service_id": "cline",
-    "prev": "d355a928550c1f2fcd192cfe8c36f12d33d1b7be784da9df13099a9dd3f25e8d",
-    "hash": "fa6ee786913c7e50ae78e1ae3a25578dc6b3be8018bc76d12ea7ba48cd84c979"
+    "prev": "120ce75f7fd10c9809343e2a40358c441a6d14fee49805f286f47447d159d5aa",
+    "hash": "3d531d6fb538bb58ec8eea2aea2466728d1c8c37c16b7a3796423c9ea7394fc0"
    },
    {
     "date": "2026-12-17",
     "service_id": "e2b",
-    "prev": "fa6ee786913c7e50ae78e1ae3a25578dc6b3be8018bc76d12ea7ba48cd84c979",
-    "hash": "b814acd8443cc01183f91e0c41ac891bd08efd68b148fd7f568414485438a752"
+    "prev": "3d531d6fb538bb58ec8eea2aea2466728d1c8c37c16b7a3796423c9ea7394fc0",
+    "hash": "0c90dd4af87ceb17460a56a1058acb364e293faecd13cd6fecfeba2c38878392"
    },
    {
     "date": "2026-12-17",
     "service_id": "fly-io",
-    "prev": "b814acd8443cc01183f91e0c41ac891bd08efd68b148fd7f568414485438a752",
-    "hash": "ff619d8403a2ada7ce053fab38728db61520790267f401a8cf1d962431a68a30"
+    "prev": "0c90dd4af87ceb17460a56a1058acb364e293faecd13cd6fecfeba2c38878392",
+    "hash": "b498acb6e1039bd56275bb65497cca00808b120ce014f7e0df8d88f032c06966"
    },
    {
     "date": "2026-12-17",
     "service_id": "framer",
-    "prev": "ff619d8403a2ada7ce053fab38728db61520790267f401a8cf1d962431a68a30",
-    "hash": "aa2b190cff4d699afe886a0b37f2b45f162d898d66889aff950fe4f417a03e80"
+    "prev": "b498acb6e1039bd56275bb65497cca00808b120ce014f7e0df8d88f032c06966",
+    "hash": "02cd4cb2056a0e62a28189732054b92e6d952dc29662a42699a0bc0d423962f3"
    },
    {
     "date": "2026-12-17",
     "service_id": "hyperbolic",
-    "prev": "aa2b190cff4d699afe886a0b37f2b45f162d898d66889aff950fe4f417a03e80",
-    "hash": "a6f74d893bf88b35b638c249fed4d98167383786d2354b5ee22cf72ce87a8bb6"
+    "prev": "02cd4cb2056a0e62a28189732054b92e6d952dc29662a42699a0bc0d423962f3",
+    "hash": "8f99f31c3a07336117eec236109bc5105d84c752485e8c261ac9aa1c48877ec1"
    },
    {
     "date": "2026-12-17",
     "service_id": "inception-labs-mercury",
-    "prev": "a6f74d893bf88b35b638c249fed4d98167383786d2354b5ee22cf72ce87a8bb6",
-    "hash": "423e2375b1552484f40a960a1953d8e5b9f7dda05271624add2b0b549297ef20"
+    "prev": "8f99f31c3a07336117eec236109bc5105d84c752485e8c261ac9aa1c48877ec1",
+    "hash": "a02fc371cf8b30997b95933ad320dc2969d05ebbb88597f2609864823d203f98"
    },
    {
     "date": "2026-12-17",
     "service_id": "klaviyo",
-    "prev": "423e2375b1552484f40a960a1953d8e5b9f7dda05271624add2b0b549297ef20",
-    "hash": "19c58c729e3140089ed4e641faadb110af46eddfce806e35a42ed149b07c142a"
+    "prev": "a02fc371cf8b30997b95933ad320dc2969d05ebbb88597f2609864823d203f98",
+    "hash": "9466a5c55c894cd69c060ea614bbe8fa90f1c00881f17e3a15dd9d59735bd109"
    },
    {
     "date": "2026-12-17",
     "service_id": "lovable",
-    "prev": "19c58c729e3140089ed4e641faadb110af46eddfce806e35a42ed149b07c142a",
-    "hash": "0900d1d57793660df4c7dd522e8bb9126a60a073df44578432d1c43b6afde4c1"
+    "prev": "9466a5c55c894cd69c060ea614bbe8fa90f1c00881f17e3a15dd9d59735bd109",
+    "hash": "a3c491269b29224019a62eb2907b2be2dfae790f7073e39615b5254c35a72a28"
    },
    {
     "date": "2026-12-17",
     "service_id": "northflank",
-    "prev": "0900d1d57793660df4c7dd522e8bb9126a60a073df44578432d1c43b6afde4c1",
-    "hash": "53bf19bbedfc5ea4f6969c51e39d5b78fb0ea75bde2095fadd7ea742bdf6ad8d"
+    "prev": "a3c491269b29224019a62eb2907b2be2dfae790f7073e39615b5254c35a72a28",
+    "hash": "9f35b18d5013fffac30677f39b59d88f70b3a47cccb45ae85120b1413aa5cc77"
    },
    {
     "date": "2026-12-17",
     "service_id": "openrouter-free",
-    "prev": "53bf19bbedfc5ea4f6969c51e39d5b78fb0ea75bde2095fadd7ea742bdf6ad8d",
-    "hash": "bee2d59b73ae3764fc18d9120dce6f8ada9f440e76eeb81697f50bcef7bec75a"
+    "prev": "9f35b18d5013fffac30677f39b59d88f70b3a47cccb45ae85120b1413aa5cc77",
+    "hash": "982a33b3a985bb121d6be21cfc162bdae7c95b61e601525a9b01c8f776644907"
    },
    {
     "date": "2026-12-17",
     "service_id": "playground-ai",
-    "prev": "bee2d59b73ae3764fc18d9120dce6f8ada9f440e76eeb81697f50bcef7bec75a",
-    "hash": "4ad9ea1f0ed140c41b790163df811344f89c8775bd3f94816dc9e2f58c50d624"
+    "prev": "982a33b3a985bb121d6be21cfc162bdae7c95b61e601525a9b01c8f776644907",
+    "hash": "1c83b950f6af08ff85afde56340336a80746408c726355476c341416092cf429"
    },
    {
     "date": "2026-12-17",
     "service_id": "portkey",
-    "prev": "4ad9ea1f0ed140c41b790163df811344f89c8775bd3f94816dc9e2f58c50d624",
-    "hash": "662a5b4b866f7878b01025e9532e721535194d8450450f756916767c4e7f8401"
+    "prev": "1c83b950f6af08ff85afde56340336a80746408c726355476c341416092cf429",
+    "hash": "14791b37526b045e63b77410e5eb271d92f577a4dc69458e6e79c8a9be69c176"
    },
    {
     "date": "2026-12-18",
     "service_id": "mem",
-    "prev": "662a5b4b866f7878b01025e9532e721535194d8450450f756916767c4e7f8401",
-    "hash": "a64d6f196288f4b179268fbd6da700b5a0590625e4efbd43203d045d84f0883d"
+    "prev": "14791b37526b045e63b77410e5eb271d92f577a4dc69458e6e79c8a9be69c176",
+    "hash": "f2cdbe635d04c789601f7facaaa26dcdad9b21a85eac7b96b71dc611320a983a"
    },
    {
     "date": "2026-12-18",
     "service_id": "redfin",
-    "prev": "a64d6f196288f4b179268fbd6da700b5a0590625e4efbd43203d045d84f0883d",
-    "hash": "4bfc6da47dc365a020cb445bbdabbb6b8d793ce804d7cbeb9f873bcf3cb70f58"
+    "prev": "f2cdbe635d04c789601f7facaaa26dcdad9b21a85eac7b96b71dc611320a983a",
+    "hash": "9b573bf3dc4eb80fe0ae6c560c99e9214b541e92bad0c7165988823889a64cc5"
    },
    {
     "date": "2026-12-18",
     "service_id": "tencent-tokenhub-hunyuan",
-    "prev": "4bfc6da47dc365a020cb445bbdabbb6b8d793ce804d7cbeb9f873bcf3cb70f58",
-    "hash": "72bbd6fe3580aaebdb96e866c75784caa53c0a5243cc1635b8f1d8a8e6ccf16c"
+    "prev": "9b573bf3dc4eb80fe0ae6c560c99e9214b541e92bad0c7165988823889a64cc5",
+    "hash": "baf95bbb0640f5941b37527a2e942b8ae917d960aa68a20bfe308f8276ed6ba3"
    },
    {
     "date": "2026-12-19",
     "service_id": "aiml-api",
-    "prev": "72bbd6fe3580aaebdb96e866c75784caa53c0a5243cc1635b8f1d8a8e6ccf16c",
-    "hash": "72449df2507ba9731907a5f15b1f34596fb8ed78d9f9834093d2520bf5df13c7"
+    "prev": "baf95bbb0640f5941b37527a2e942b8ae917d960aa68a20bfe308f8276ed6ba3",
+    "hash": "6ff92fd4e26ecfadf0b868dc2288d78bbf56dd7d665c1ed3ae5b93760cc14e86"
    },
    {
     "date": "2026-12-19",
     "service_id": "brilliant",
-    "prev": "72449df2507ba9731907a5f15b1f34596fb8ed78d9f9834093d2520bf5df13c7",
-    "hash": "d284eebd838450d16ecd7e0f5a0f69229dfddc40f508b9a95e46dce488c0a224"
+    "prev": "6ff92fd4e26ecfadf0b868dc2288d78bbf56dd7d665c1ed3ae5b93760cc14e86",
+    "hash": "8629118c5e38928dcae7c21772ddf6e19275d05a20811aa0a4b5b786b32d5ba3"
    },
    {
     "date": "2026-12-19",
     "service_id": "fliki",
-    "prev": "d284eebd838450d16ecd7e0f5a0f69229dfddc40f508b9a95e46dce488c0a224",
-    "hash": "9fcff8c2377d224dc01fa0ea86b20628664966ef20480a19ebe96b1256502416"
+    "prev": "8629118c5e38928dcae7c21772ddf6e19275d05a20811aa0a4b5b786b32d5ba3",
+    "hash": "6ff0b1767e31e6d4b225620efb0bbcee5a04cb1b2528081703f472572b18f33d"
    },
    {
     "date": "2026-12-19",
     "service_id": "fly-io",
-    "prev": "9fcff8c2377d224dc01fa0ea86b20628664966ef20480a19ebe96b1256502416",
-    "hash": "459ed487a86439333fedbf2b3463027b98bec6f3657c019cde43ab38ac047695"
+    "prev": "6ff0b1767e31e6d4b225620efb0bbcee5a04cb1b2528081703f472572b18f33d",
+    "hash": "f88b6b1382ab6656e76929ae237b4c973fccbbc63403ec9e0bf3c4953eb0cef1"
    },
    {
     "date": "2026-12-19",
     "service_id": "framer",
-    "prev": "459ed487a86439333fedbf2b3463027b98bec6f3657c019cde43ab38ac047695",
-    "hash": "ebdb1e1756e2aace9037452264143db3526e36ac5ee88ff6ce290ecb585e2ba5"
+    "prev": "f88b6b1382ab6656e76929ae237b4c973fccbbc63403ec9e0bf3c4953eb0cef1",
+    "hash": "69b9d50011a08a32d61dda368db2dfb7a3c99fb07a2e3dd24d1c0dc3e257648e"
    },
    {
     "date": "2026-12-19",
     "service_id": "hostinger-ai-builder",
-    "prev": "ebdb1e1756e2aace9037452264143db3526e36ac5ee88ff6ce290ecb585e2ba5",
-    "hash": "e4942ec1bd4c3e5b65282d72c9a726fc4a004c197543b70e2c3da403beb8ae41"
+    "prev": "69b9d50011a08a32d61dda368db2dfb7a3c99fb07a2e3dd24d1c0dc3e257648e",
+    "hash": "a47e6aea9d4260488d0bd09d7f45e2adcccb560af352a29acc5c91792fbf46f2"
    },
    {
     "date": "2026-12-19",
     "service_id": "hostinger-ai-builder",
-    "prev": "e4942ec1bd4c3e5b65282d72c9a726fc4a004c197543b70e2c3da403beb8ae41",
-    "hash": "be435d3326d0108952e67e6800510299c59e36f8bd69a022cd6b051efd2f1da7"
+    "prev": "a47e6aea9d4260488d0bd09d7f45e2adcccb560af352a29acc5c91792fbf46f2",
+    "hash": "c39b7c03da888565c3ff3a2e844532abec2d1e6d04732b4e2e51b52727f70495"
    },
    {
     "date": "2026-12-19",
     "service_id": "inworld-ai",
-    "prev": "be435d3326d0108952e67e6800510299c59e36f8bd69a022cd6b051efd2f1da7",
-    "hash": "31934817bf90b38898a657f4e5ef0ecb4f7cd350b0f3e1ee48c7f8e0cc0fc7e5"
+    "prev": "c39b7c03da888565c3ff3a2e844532abec2d1e6d04732b4e2e51b52727f70495",
+    "hash": "c04587f4b47f1e46753b79aaeb07dbcdaa18a894805cd2c87ee9503aaa5480f7"
    },
    {
     "date": "2026-12-19",
     "service_id": "kiro",
-    "prev": "31934817bf90b38898a657f4e5ef0ecb4f7cd350b0f3e1ee48c7f8e0cc0fc7e5",
-    "hash": "adf81d43dc52ffd61b0916e042bbd98646ece0b8b34e3b0dc699ba0c094d4171"
+    "prev": "c04587f4b47f1e46753b79aaeb07dbcdaa18a894805cd2c87ee9503aaa5480f7",
+    "hash": "1e7525b58dcdf1982b419e805fad50d00791e22bdbbeb8d20e925d40cacbe038"
    },
    {
     "date": "2026-12-19",
     "service_id": "kittl",
-    "prev": "adf81d43dc52ffd61b0916e042bbd98646ece0b8b34e3b0dc699ba0c094d4171",
-    "hash": "1a13eb8ad03179d52ca2b83720a3a9cb06845e2ffd024a41400b45a66bb902bd"
+    "prev": "1e7525b58dcdf1982b419e805fad50d00791e22bdbbeb8d20e925d40cacbe038",
+    "hash": "d6f247eef25f0dc82b673789d646e37ef91a702ef3af92ce669307fd1e0a3b0e"
    },
    {
     "date": "2026-12-19",
     "service_id": "lindy",
-    "prev": "1a13eb8ad03179d52ca2b83720a3a9cb06845e2ffd024a41400b45a66bb902bd",
-    "hash": "398570360522c0ad6e7cdafecd3978fde2934bab964f520bbc711ccd6219ae48"
+    "prev": "d6f247eef25f0dc82b673789d646e37ef91a702ef3af92ce669307fd1e0a3b0e",
+    "hash": "8ca35f69f72e57ef98fc54927731d9cfa0856025102c1db55269696a10ff9a19"
    },
    {
     "date": "2026-12-19",
     "service_id": "livekit",
-    "prev": "398570360522c0ad6e7cdafecd3978fde2934bab964f520bbc711ccd6219ae48",
-    "hash": "18d5e4267a095ce8bda855ad40995a09b0698d78a57fd080ed37a0d506418f4a"
+    "prev": "8ca35f69f72e57ef98fc54927731d9cfa0856025102c1db55269696a10ff9a19",
+    "hash": "0611e6b2402329e9987246546857d3f55aac063fe92bcaae7ede4ccfe3a6e15e"
    },
    {
     "date": "2026-12-19",
     "service_id": "poe-app",
-    "prev": "18d5e4267a095ce8bda855ad40995a09b0698d78a57fd080ed37a0d506418f4a",
-    "hash": "72a8118bd1e9b00a423644846f9c063f13abe95aaf2f45aca90b0c7c5a38caff"
+    "prev": "0611e6b2402329e9987246546857d3f55aac063fe92bcaae7ede4ccfe3a6e15e",
+    "hash": "d7a1bcd6800aa03341f23456400000ecad4647de1edeb8c16311b259c2e9d067"
    },
    {
     "date": "2026-12-19",
     "service_id": "runpod",
-    "prev": "72a8118bd1e9b00a423644846f9c063f13abe95aaf2f45aca90b0c7c5a38caff",
-    "hash": "b7971ae6e771f3de9490e721a6ef545d5a88dfb44135c0125ca8c98e6ab6df47"
+    "prev": "d7a1bcd6800aa03341f23456400000ecad4647de1edeb8c16311b259c2e9d067",
+    "hash": "89b2486d979d579bb68bec5c4067c36d5868f7e2312b7ab4bd875082773f72e5"
    },
    {
     "date": "2026-12-19",
     "service_id": "twelve-data",
-    "prev": "b7971ae6e771f3de9490e721a6ef545d5a88dfb44135c0125ca8c98e6ab6df47",
-    "hash": "5cf2729e2a88e8ae9ee49a98dfd3541bc94985d1050067f26575caa5380dc0ab"
+    "prev": "89b2486d979d579bb68bec5c4067c36d5868f7e2312b7ab4bd875082773f72e5",
+    "hash": "dc633935a5fa463dcce292ff8f69a876edfa397bd1aa68c830b3d4313cf24be8"
    },
    {
     "date": "2026-12-19",
     "service_id": "vizard",
-    "prev": "5cf2729e2a88e8ae9ee49a98dfd3541bc94985d1050067f26575caa5380dc0ab",
-    "hash": "258c504450e30a7080cb1c429d45b537dcc33d1795432a63ffff4087551623e6"
+    "prev": "dc633935a5fa463dcce292ff8f69a876edfa397bd1aa68c830b3d4313cf24be8",
+    "hash": "eadc4aaf973ab3f05bd7cd6e142acebf77f0990d491bf927bfb223e4b22a277a"
    },
    {
     "date": "2026-12-19",
     "service_id": "writesonic",
-    "prev": "258c504450e30a7080cb1c429d45b537dcc33d1795432a63ffff4087551623e6",
-    "hash": "94c4e42db0b8aece2f34ab380b0b27fc45fece04a531b55427f9d4d7d308c7a1"
+    "prev": "eadc4aaf973ab3f05bd7cd6e142acebf77f0990d491bf927bfb223e4b22a277a",
+    "hash": "ffb52b63688085f408cbd047a45ccd4d0c8a06832831e6254c033c47fda84068"
    },
    {
     "date": "2026-12-22",
     "service_id": "chroma-cloud",
-    "prev": "94c4e42db0b8aece2f34ab380b0b27fc45fece04a531b55427f9d4d7d308c7a1",
-    "hash": "2a6187e50fd6b52546997122a5182bacd2ffbeabe3315658f8e6e3df9e879431"
+    "prev": "ffb52b63688085f408cbd047a45ccd4d0c8a06832831e6254c033c47fda84068",
+    "hash": "6c4c4d81dc9242dd5ca1609d5e905be438c2135240adc144c4f76ae32f6bba5b"
    },
    {
     "date": "2026-12-23",
     "service_id": "alibaba-qwen-model-studio",
-    "prev": "2a6187e50fd6b52546997122a5182bacd2ffbeabe3315658f8e6e3df9e879431",
-    "hash": "5b05860cc9cbba8e82769d8a3d6ce947e96d65be3eba990ee0a7854ba3b2844b"
+    "prev": "6c4c4d81dc9242dd5ca1609d5e905be438c2135240adc144c4f76ae32f6bba5b",
+    "hash": "45c79708385226f345be28af68b575fb619b5701c80b3b2549d47d729467d11c"
    },
    {
     "date": "2026-12-23",
     "service_id": "beautiful-ai",
-    "prev": "5b05860cc9cbba8e82769d8a3d6ce947e96d65be3eba990ee0a7854ba3b2844b",
-    "hash": "708042983ef945076c080ee795376515224d356a26f687535801c2ab765c6eff"
+    "prev": "45c79708385226f345be28af68b575fb619b5701c80b3b2549d47d729467d11c",
+    "hash": "fb266f4be2054c94302ac6c6ca9699780b1c99d2dfc2399bea9e30b5d45d2c1b"
    },
    {
     "date": "2026-12-23",
     "service_id": "brilliant",
-    "prev": "708042983ef945076c080ee795376515224d356a26f687535801c2ab765c6eff",
-    "hash": "d57f8c9b1178ee249cfad96a1ccff0c5a10e18a97842a6596edc22974535afc5"
+    "prev": "fb266f4be2054c94302ac6c6ca9699780b1c99d2dfc2399bea9e30b5d45d2c1b",
+    "hash": "23b7d5f7d09abf5756a052d493ac6c8c66aaac62028f33e7bc03ccbad9fcca1b"
    },
    {
     "date": "2026-12-23",
     "service_id": "chatbase",
-    "prev": "d57f8c9b1178ee249cfad96a1ccff0c5a10e18a97842a6596edc22974535afc5",
-    "hash": "eaa1f5f939f2af932402e8d64bed956feb7a631c8e13772dba3dda14731ed935"
+    "prev": "23b7d5f7d09abf5756a052d493ac6c8c66aaac62028f33e7bc03ccbad9fcca1b",
+    "hash": "97e4eb8bd232cc989e58351468c70c9993471d65d9550d80be4f2add05c54932"
    },
    {
     "date": "2026-12-23",
     "service_id": "cloudflare-workers",
-    "prev": "eaa1f5f939f2af932402e8d64bed956feb7a631c8e13772dba3dda14731ed935",
-    "hash": "f1d0399ae996cdb890b29688aacbf58dd177b94d96b6d3d52ae47c05b4e0b7a1"
+    "prev": "97e4eb8bd232cc989e58351468c70c9993471d65d9550d80be4f2add05c54932",
+    "hash": "0f246009bdc4269d884b6e6be3f6c9b1b21b650c0e8dd25553c4bda3fa3d1006"
    },
    {
     "date": "2026-12-23",
     "service_id": "firecrawl",
-    "prev": "f1d0399ae996cdb890b29688aacbf58dd177b94d96b6d3d52ae47c05b4e0b7a1",
-    "hash": "35a3b3b589bc7a6743e2e1e7163fa3be4f672a3971d631d1e2a2ce4b7dc2bcee"
+    "prev": "0f246009bdc4269d884b6e6be3f6c9b1b21b650c0e8dd25553c4bda3fa3d1006",
+    "hash": "df8b0a7917f9f6f475a39710f162b068e20037ede033ec77e1f2f4bf107a648d"
    },
    {
     "date": "2026-12-23",
     "service_id": "google-antigravity",
-    "prev": "35a3b3b589bc7a6743e2e1e7163fa3be4f672a3971d631d1e2a2ce4b7dc2bcee",
-    "hash": "fbaf693a453a2917417eb47d39e33947a920ab9f3a63ac9c70f437facaefecb0"
+    "prev": "df8b0a7917f9f6f475a39710f162b068e20037ede033ec77e1f2f4bf107a648d",
+    "hash": "46dfe3a229ec2d59a0c4194e547b0d316215a92f1886a2446598cf309bcc9460"
    },
    {
     "date": "2026-12-23",
     "service_id": "greptile",
-    "prev": "fbaf693a453a2917417eb47d39e33947a920ab9f3a63ac9c70f437facaefecb0",
-    "hash": "d853e6e2066f66712c5d511e53505475fcf837f88839184de2d2b09dd65315c7"
+    "prev": "46dfe3a229ec2d59a0c4194e547b0d316215a92f1886a2446598cf309bcc9460",
+    "hash": "a63472fea58b047b06aeddf9dfbe41a97c05ffd99b4cde17d1d98e57fa65fc21"
    },
    {
     "date": "2026-12-23",
     "service_id": "gumloop",
-    "prev": "d853e6e2066f66712c5d511e53505475fcf837f88839184de2d2b09dd65315c7",
-    "hash": "dd46552183d6908b7c657b8c1c642ba64c7547b9cb999e6da97bf31da483e334"
+    "prev": "a63472fea58b047b06aeddf9dfbe41a97c05ffd99b4cde17d1d98e57fa65fc21",
+    "hash": "f23dab4662fea77535ccd117a8b2ebeb9f13e653e4f6fd1f8aa1e3a170ea19d9"
    },
    {
     "date": "2026-12-23",
     "service_id": "hootsuite",
-    "prev": "dd46552183d6908b7c657b8c1c642ba64c7547b9cb999e6da97bf31da483e334",
-    "hash": "f464ce3d09de6b0397cc57c6c51d38aa0daf37fda001f100d19b022b09b9e9be"
+    "prev": "f23dab4662fea77535ccd117a8b2ebeb9f13e653e4f6fd1f8aa1e3a170ea19d9",
+    "hash": "60fa2c59ee13d84378d7ed3e6c4fc22a8d4fe8878b97022bace5d1d6d1c96a1e"
    },
    {
     "date": "2026-12-23",
     "service_id": "ideogram",
-    "prev": "f464ce3d09de6b0397cc57c6c51d38aa0daf37fda001f100d19b022b09b9e9be",
-    "hash": "1f9370a86c09c4b9ad3d24d1c74e9a5807bb0f8488c18f1bf929af8407cd4418"
+    "prev": "60fa2c59ee13d84378d7ed3e6c4fc22a8d4fe8878b97022bace5d1d6d1c96a1e",
+    "hash": "3ad88ec2907b735db2fa35b9d776528e67f60f201aa9c4dcf3694809ada86db1"
    },
    {
     "date": "2026-12-23",
     "service_id": "lindy",
-    "prev": "1f9370a86c09c4b9ad3d24d1c74e9a5807bb0f8488c18f1bf929af8407cd4418",
-    "hash": "98195e7b65545137e5e6859c9853eed77e52bde84030cd7157dd3cb0cf5c28b5"
+    "prev": "3ad88ec2907b735db2fa35b9d776528e67f60f201aa9c4dcf3694809ada86db1",
+    "hash": "94e17a14c045cfe5cd74035e5f215325203dc3cbcb5ecee731007770a2bf431d"
    },
    {
     "date": "2026-12-23",
     "service_id": "mistral-la-plateforme",
-    "prev": "98195e7b65545137e5e6859c9853eed77e52bde84030cd7157dd3cb0cf5c28b5",
-    "hash": "621248bd15115e4af2a170e0c87710be52b482a67ed2cf3075e03c06d65842b5"
+    "prev": "94e17a14c045cfe5cd74035e5f215325203dc3cbcb5ecee731007770a2bf431d",
+    "hash": "cea8a86fd0134faa64f1878bfcc9cf8a1666f00db4b580680f81b265ecb4ebeb"
    },
    {
     "date": "2026-12-23",
     "service_id": "reface",
-    "prev": "621248bd15115e4af2a170e0c87710be52b482a67ed2cf3075e03c06d65842b5",
-    "hash": "97172e1e3f83a7ec3201a317208979490037a9d11135a509b3cd305503e45916"
+    "prev": "cea8a86fd0134faa64f1878bfcc9cf8a1666f00db4b580680f81b265ecb4ebeb",
+    "hash": "d649a507a53f217b6cb654d569b152f39133373853d6803ab43b15a5e1d72247"
    },
    {
     "date": "2026-12-23",
     "service_id": "rezi",
-    "prev": "97172e1e3f83a7ec3201a317208979490037a9d11135a509b3cd305503e45916",
-    "hash": "f34ce905c1f309668fbbd8d604e053fa16c97dcc1b6db4aff5bc9ff1a5fb2fad"
+    "prev": "d649a507a53f217b6cb654d569b152f39133373853d6803ab43b15a5e1d72247",
+    "hash": "f4247a3d84090efff3da2d22d03c627165b7a449e9c3164c6b336dcf9c5a5b96"
    },
    {
     "date": "2026-12-23",
     "service_id": "sentry",
-    "prev": "f34ce905c1f309668fbbd8d604e053fa16c97dcc1b6db4aff5bc9ff1a5fb2fad",
-    "hash": "7983d5e34755ee2d4db5fa425d4af13d63323c27a1a73e09f5ca705306561076"
+    "prev": "f4247a3d84090efff3da2d22d03c627165b7a449e9c3164c6b336dcf9c5a5b96",
+    "hash": "70cee1d3ea7f6aecb0ff3459ca53fc102fa8179dc193dfed904777eb0d0dc2be"
    },
    {
     "date": "2026-12-23",
     "service_id": "sitegpt",
-    "prev": "7983d5e34755ee2d4db5fa425d4af13d63323c27a1a73e09f5ca705306561076",
-    "hash": "cb96381ea1c1127dcb0d3ba42c87c22748abf85db844598d374ac5667581017e"
+    "prev": "70cee1d3ea7f6aecb0ff3459ca53fc102fa8179dc193dfed904777eb0d0dc2be",
+    "hash": "a61398079b9a163e18b714588f2a132395506046a1170f5f7c90473acf4dda0c"
    },
    {
     "date": "2026-12-23",
     "service_id": "storyblok",
-    "prev": "cb96381ea1c1127dcb0d3ba42c87c22748abf85db844598d374ac5667581017e",
-    "hash": "a57dcd5e2f64d38226d4b4d6823c5ca9242e99868645930c62ed0d499d217cd5"
+    "prev": "a61398079b9a163e18b714588f2a132395506046a1170f5f7c90473acf4dda0c",
+    "hash": "252b8134151783ce1d9d120be5740c719fe80244dbfa518c4cf6a5f9b42b4fa6"
    },
    {
     "date": "2026-12-24",
     "service_id": "alpha-vantage",
-    "prev": "a57dcd5e2f64d38226d4b4d6823c5ca9242e99868645930c62ed0d499d217cd5",
-    "hash": "e95de2099b3624d6898fe5f9d7c38512db42677b154a6d570bc9668cc2babef8"
+    "prev": "252b8134151783ce1d9d120be5740c719fe80244dbfa518c4cf6a5f9b42b4fa6",
+    "hash": "948ed201ae26d8b4b4999bb349ed033687df45424f30111a279ea830dbb0cccb"
    },
    {
     "date": "2026-12-24",
     "service_id": "apify",
-    "prev": "e95de2099b3624d6898fe5f9d7c38512db42677b154a6d570bc9668cc2babef8",
-    "hash": "bc17bdcdc0e4168577c0805b2c029ee19c9916b0e349693533d62c64ebc99e91"
+    "prev": "948ed201ae26d8b4b4999bb349ed033687df45424f30111a279ea830dbb0cccb",
+    "hash": "94fe108142ebd3674a995dc83926023c761bd0d90840e8c725dc4db136d2897f"
    },
    {
     "date": "2026-12-24",
     "service_id": "bardeen",
-    "prev": "bc17bdcdc0e4168577c0805b2c029ee19c9916b0e349693533d62c64ebc99e91",
-    "hash": "3f7e271ce57bff7592d12e8c2e9c36d6d07c1721b06fc7406cb7026fa3a676c4"
+    "prev": "94fe108142ebd3674a995dc83926023c761bd0d90840e8c725dc4db136d2897f",
+    "hash": "688b2c37e8f3f94c67d511f51b321d4c446e7bd08b06248268d5f15bccf11821"
    },
    {
     "date": "2026-12-24",
     "service_id": "clerk",
-    "prev": "3f7e271ce57bff7592d12e8c2e9c36d6d07c1721b06fc7406cb7026fa3a676c4",
-    "hash": "e81b86c4bf3ff98983a49d6d646dab1cb2df35c8814ccf50d6480f54a5cf152d"
+    "prev": "688b2c37e8f3f94c67d511f51b321d4c446e7bd08b06248268d5f15bccf11821",
+    "hash": "e729265a54b450f578fabab7c87f872bb88f9dc469f121d99c8c403848b85fdd"
    },
    {
     "date": "2026-12-24",
     "service_id": "emergent",
-    "prev": "e81b86c4bf3ff98983a49d6d646dab1cb2df35c8814ccf50d6480f54a5cf152d",
-    "hash": "ca162fa04d901c55cc3aab7c5095015ef56da826981f08d418515765d08ced21"
+    "prev": "e729265a54b450f578fabab7c87f872bb88f9dc469f121d99c8c403848b85fdd",
+    "hash": "08d77030ee948a5a10981537b891724e4f0a7aad44f3be16596989084ad1661e"
    },
    {
     "date": "2026-12-24",
     "service_id": "kling-ai",
-    "prev": "ca162fa04d901c55cc3aab7c5095015ef56da826981f08d418515765d08ced21",
-    "hash": "e24fa23b6863075bfe833c548dc137ba9b79becf09ba4269f5cdb3103e0026f5"
+    "prev": "08d77030ee948a5a10981537b891724e4f0a7aad44f3be16596989084ad1661e",
+    "hash": "a38d75a7eb87aed59ff1c4928f9ecce6dde1fa3abf3bfeac293c65e3db6c5b78"
    },
    {
     "date": "2026-12-24",
     "service_id": "maptiler",
-    "prev": "e24fa23b6863075bfe833c548dc137ba9b79becf09ba4269f5cdb3103e0026f5",
-    "hash": "38efb0379289f148ac47deb94775e33bec5474f64f916f91fc0aadffd7ec72e3"
+    "prev": "a38d75a7eb87aed59ff1c4928f9ecce6dde1fa3abf3bfeac293c65e3db6c5b78",
+    "hash": "568ac0bc479d4808ed40a8c8f34dbf9ba11f5730a0f2e931e325a50f1723ea7c"
    },
    {
     "date": "2026-12-24",
     "service_id": "mistral-la-plateforme",
-    "prev": "38efb0379289f148ac47deb94775e33bec5474f64f916f91fc0aadffd7ec72e3",
-    "hash": "803e2c38512997383ef58f63f8d578bfc6bde7b753fbfeb78bc613c3852dee82"
+    "prev": "568ac0bc479d4808ed40a8c8f34dbf9ba11f5730a0f2e931e325a50f1723ea7c",
+    "hash": "9508cea730cf38cd382d59a0de7156f49855bb649ffcb0ef025e0a54fff021ab"
    },
    {
     "date": "2026-12-24",
     "service_id": "ovhcloud-ai-endpoints",
-    "prev": "803e2c38512997383ef58f63f8d578bfc6bde7b753fbfeb78bc613c3852dee82",
-    "hash": "ca257f09ca8394951767303dea95563be8f0888bea5dc90248e89daf08f0d729"
+    "prev": "9508cea730cf38cd382d59a0de7156f49855bb649ffcb0ef025e0a54fff021ab",
+    "hash": "2c9e213084f02e6bab9158d25f6b9c619c50864cc748cd96ecbc0e26f496ba50"
    },
    {
     "date": "2026-12-24",
     "service_id": "picsart",
-    "prev": "ca257f09ca8394951767303dea95563be8f0888bea5dc90248e89daf08f0d729",
-    "hash": "4c73ac8387aeb44e74c875983149e9f87988584f2b608553f946209c8c72a5b9"
+    "prev": "2c9e213084f02e6bab9158d25f6b9c619c50864cc748cd96ecbc0e26f496ba50",
+    "hash": "518a19bd10af65bc24c3fac7a97e50fd8c181b990793d1be8fa8bdf0903c4ce7"
    },
    {
     "date": "2026-12-24",
     "service_id": "presentations-ai",
-    "prev": "4c73ac8387aeb44e74c875983149e9f87988584f2b608553f946209c8c72a5b9",
-    "hash": "121a5fd8f97ac928a8c02d8ae462db006d61badb7cf677abb52ec42295ef05e5"
+    "prev": "518a19bd10af65bc24c3fac7a97e50fd8c181b990793d1be8fa8bdf0903c4ce7",
+    "hash": "58bf76c9db285a4445c682ddb6dcb3a1122f4cd5dc1eb1328ea6565c667cf4ba"
    },
    {
     "date": "2026-12-24",
     "service_id": "recall",
-    "prev": "121a5fd8f97ac928a8c02d8ae462db006d61badb7cf677abb52ec42295ef05e5",
-    "hash": "8057ab07e24b3e00538d548fb8cabd27934c9315faa0143580d65748b5040db1"
+    "prev": "58bf76c9db285a4445c682ddb6dcb3a1122f4cd5dc1eb1328ea6565c667cf4ba",
+    "hash": "92422e308a745d04ce9f3cc99dbc32c36b33f6fed43b5a84531852cb93d92114"
    },
    {
     "date": "2026-12-24",
     "service_id": "stepfun",
-    "prev": "8057ab07e24b3e00538d548fb8cabd27934c9315faa0143580d65748b5040db1",
-    "hash": "b7a76efdef31f4edb2051a86f851bd2149f5c902260f5300d5ae8553878be587"
+    "prev": "92422e308a745d04ce9f3cc99dbc32c36b33f6fed43b5a84531852cb93d92114",
+    "hash": "1ae053405a6b8936b08e9ee64a4e714ec9430b5ea9069f9dcc23fe223287557e"
    },
    {
     "date": "2026-12-24",
     "service_id": "turboscribe",
-    "prev": "b7a76efdef31f4edb2051a86f851bd2149f5c902260f5300d5ae8553878be587",
-    "hash": "e768645aed7aff322284cdd4ac95093cd88e4a94bc23b402a881aba7c7c730ea"
+    "prev": "1ae053405a6b8936b08e9ee64a4e714ec9430b5ea9069f9dcc23fe223287557e",
+    "hash": "7225bf9da7ee05bfcac9b812bbfe512728c42800d0d9ae10b01d187def080df2"
    },
    {
     "date": "2026-12-24",
     "service_id": "turboscribe",
-    "prev": "e768645aed7aff322284cdd4ac95093cd88e4a94bc23b402a881aba7c7c730ea",
-    "hash": "04702eaffccf415b5bc0a6b8a2c64c5e6534e861fb736f5f1c33d438324c7068"
+    "prev": "7225bf9da7ee05bfcac9b812bbfe512728c42800d0d9ae10b01d187def080df2",
+    "hash": "b101e3e27ebf8adc7dac6043ca234ea1db3fe1675672aec0f951832ce9e69f28"
    },
    {
     "date": "2026-12-24",
     "service_id": "turboscribe",
-    "prev": "04702eaffccf415b5bc0a6b8a2c64c5e6534e861fb736f5f1c33d438324c7068",
-    "hash": "f7003a73968eed4e463dcf1a0412ac587c4744a949cd2775129e97340ea4db3c"
+    "prev": "b101e3e27ebf8adc7dac6043ca234ea1db3fe1675672aec0f951832ce9e69f28",
+    "hash": "df7461db4a8b6495ff7dfad2db2d4e3290c4e960ea96e9547f62245587c72e1b"
    },
    {
     "date": "2026-12-24",
     "service_id": "umami-cloud",
-    "prev": "f7003a73968eed4e463dcf1a0412ac587c4744a949cd2775129e97340ea4db3c",
-    "hash": "2cddf1be4db253b966781826d99af8c286f1ed1d0399cab55c01fa5a0ab54e3f"
+    "prev": "df7461db4a8b6495ff7dfad2db2d4e3290c4e960ea96e9547f62245587c72e1b",
+    "hash": "9f703d100879678fb8cf1924bb80293afebb659ba05051640f48a7c803ed0bee"
    },
    {
     "date": "2026-12-24",
     "service_id": "windsurf",
-    "prev": "2cddf1be4db253b966781826d99af8c286f1ed1d0399cab55c01fa5a0ab54e3f",
-    "hash": "35afaa8320472df09707626d518bcb751deaec9393e11eb66909b4206ef03bae"
+    "prev": "9f703d100879678fb8cf1924bb80293afebb659ba05051640f48a7c803ed0bee",
+    "hash": "2fd75369ddf27213ed2355f64ba38b9b7d1d8da83820da4836b5b3ddbf6f014c"
    },
    {
     "date": "2026-12-27",
     "service_id": "brilliant",
-    "prev": "35afaa8320472df09707626d518bcb751deaec9393e11eb66909b4206ef03bae",
-    "hash": "cd739cd8aad553f3d7f566f170a0e1fb576a119da3379e3b2827133591349971"
+    "prev": "2fd75369ddf27213ed2355f64ba38b9b7d1d8da83820da4836b5b3ddbf6f014c",
+    "hash": "efca1e9edf1d5ead0b5c7ccae6944da53dc51160f38af25739c8cbb12147050c"
    },
    {
     "date": "2026-12-27",
     "service_id": "chromatic",
-    "prev": "cd739cd8aad553f3d7f566f170a0e1fb576a119da3379e3b2827133591349971",
-    "hash": "7f814f907bda4b75f0c995c75855347a7ad8079f0f25be605750d2055793c4de"
+    "prev": "efca1e9edf1d5ead0b5c7ccae6944da53dc51160f38af25739c8cbb12147050c",
+    "hash": "807367e78295b0e54c8ba19c4d95544da99efc5cee155a42ed3cbbe32c9178c1"
    },
    {
     "date": "2026-12-27",
     "service_id": "openalex",
-    "prev": "7f814f907bda4b75f0c995c75855347a7ad8079f0f25be605750d2055793c4de",
-    "hash": "2c2721ce53049b6e136ead30b8f18a18fd0c49d0aa0a0808d8510545899b2077"
+    "prev": "807367e78295b0e54c8ba19c4d95544da99efc5cee155a42ed3cbbe32c9178c1",
+    "hash": "8777c835281cfa798cd27a80853e515a225e078824f151966c4e5c67e66233d1"
    },
    {
     "date": "2026-12-27",
     "service_id": "speechify",
-    "prev": "2c2721ce53049b6e136ead30b8f18a18fd0c49d0aa0a0808d8510545899b2077",
-    "hash": "4958b2a09a4c217995e9fd008aa239f0752ab3942f5ab672e39ba0dde7fa0580"
+    "prev": "8777c835281cfa798cd27a80853e515a225e078824f151966c4e5c67e66233d1",
+    "hash": "db5b06c36917131049ab1a194cbbd5c303b72efd5df93d2bd0e1921c81cc7d3c"
    },
    {
     "date": "2026-12-27",
     "service_id": "zenrows",
-    "prev": "4958b2a09a4c217995e9fd008aa239f0752ab3942f5ab672e39ba0dde7fa0580",
-    "hash": "96660ba622b41ca899f0b80a01b5753f0f45269bb6ba42d1e8c07971868f5ab5"
+    "prev": "db5b06c36917131049ab1a194cbbd5c303b72efd5df93d2bd0e1921c81cc7d3c",
+    "hash": "121cc00455560b550fb17fa1b47ea6a98a5464b49cebb672cf89eed73c67c0a7"
    },
    {
     "date": "2026-12-28",
     "service_id": "inception-labs-mercury",
-    "prev": "96660ba622b41ca899f0b80a01b5753f0f45269bb6ba42d1e8c07971868f5ab5",
-    "hash": "4c2f9ed2eded0eebe7938663ae7148d67ce6341004f7543ba09908e1ac152deb"
+    "prev": "121cc00455560b550fb17fa1b47ea6a98a5464b49cebb672cf89eed73c67c0a7",
+    "hash": "060ef7006c5e7b19da95bd835d0d3fd76aae94726d26efd9c1d6d9f9493e46f5"
    },
    {
     "date": "2026-12-29",
     "service_id": "akash-network",
-    "prev": "4c2f9ed2eded0eebe7938663ae7148d67ce6341004f7543ba09908e1ac152deb",
-    "hash": "213ed5fcd9af92574f0253b9d798d7f77c42127e2b1f101e6266c5edd2280b4e"
+    "prev": "060ef7006c5e7b19da95bd835d0d3fd76aae94726d26efd9c1d6d9f9493e46f5",
+    "hash": "5c70ab007d7114c8714de7129cac5d437da32758f8dc7d2a5dad444494b1dbac"
    },
    {
     "date": "2026-12-29",
     "service_id": "coingecko-api",
-    "prev": "213ed5fcd9af92574f0253b9d798d7f77c42127e2b1f101e6266c5edd2280b4e",
-    "hash": "11763eb3e4a985f392d09ae8badb67b787c0a607d2a7a161f068657b7bbe225b"
+    "prev": "5c70ab007d7114c8714de7129cac5d437da32758f8dc7d2a5dad444494b1dbac",
+    "hash": "5c4c7112e0639a735db8e62451e216a4226cd233edb6a7a45d4c24e171b91878"
    },
    {
     "date": "2026-12-29",
     "service_id": "fathom",
-    "prev": "11763eb3e4a985f392d09ae8badb67b787c0a607d2a7a161f068657b7bbe225b",
-    "hash": "60eb35b16285eb1836b46b2c78649a7e9a728d1c73a95a4b98c38ab4df79f444"
+    "prev": "5c4c7112e0639a735db8e62451e216a4226cd233edb6a7a45d4c24e171b91878",
+    "hash": "87b96bd649dfd147774675cfee203a91b8eb0139dc3233ec2381b5f5ceb447fd"
    },
    {
     "date": "2026-12-29",
     "service_id": "ltx-studio",
-    "prev": "60eb35b16285eb1836b46b2c78649a7e9a728d1c73a95a4b98c38ab4df79f444",
-    "hash": "df888a77bf3ad7d9d9293d2fe52ff019a84dc9015e2a5f36ffdfa64cf552dd0c"
+    "prev": "87b96bd649dfd147774675cfee203a91b8eb0139dc3233ec2381b5f5ceb447fd",
+    "hash": "70274d0b2f9067591b9df6145091ff939f27dd2ec742bc5d8ad4990cf17c9a87"
    },
    {
     "date": "2026-12-29",
     "service_id": "pictory",
-    "prev": "df888a77bf3ad7d9d9293d2fe52ff019a84dc9015e2a5f36ffdfa64cf552dd0c",
-    "hash": "02064f18efc3104e473083d38b42fb6c819b27fbfdcbad392bdb013e43c6ec7d"
+    "prev": "70274d0b2f9067591b9df6145091ff939f27dd2ec742bc5d8ad4990cf17c9a87",
+    "hash": "249f52d81c8216c99652500c786515e987f01ece593cd461a691d5413f859aaa"
    },
    {
     "date": "2026-12-29",
     "service_id": "rask-ai",
-    "prev": "02064f18efc3104e473083d38b42fb6c819b27fbfdcbad392bdb013e43c6ec7d",
-    "hash": "b2462f53c3ca4e34401440c125cd1c1caec0e866019b3e661df1ba1213e6f290"
+    "prev": "249f52d81c8216c99652500c786515e987f01ece593cd461a691d5413f859aaa",
+    "hash": "758e048a5a6e314447b58c924d2d91b6ae437f775a8df8847124707c91b81b29"
    },
    {
     "date": "2026-12-29",
     "service_id": "read-ai",
-    "prev": "b2462f53c3ca4e34401440c125cd1c1caec0e866019b3e661df1ba1213e6f290",
-    "hash": "3506eb76677141f34a9eda34f34c464e6490330a76dd2aecfc444f566adcc90b"
+    "prev": "758e048a5a6e314447b58c924d2d91b6ae437f775a8df8847124707c91b81b29",
+    "hash": "72214b8619f3103ff3f294611726729f6f730dedf488f63d9b05423043fe8cbf"
    },
    {
     "date": "2026-12-29",
     "service_id": "topaz-photo",
-    "prev": "3506eb76677141f34a9eda34f34c464e6490330a76dd2aecfc444f566adcc90b",
-    "hash": "946a602db9a2914fe638feef2e0b5b36ae7d96331244fdda346950a55a7dd2f2"
+    "prev": "72214b8619f3103ff3f294611726729f6f730dedf488f63d9b05423043fe8cbf",
+    "hash": "970e41d5b5e180547163050c1968711a80867f1a0cfd4f4e1247b5ab9cca25bb"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "agentgpt",
+    "prev": "970e41d5b5e180547163050c1968711a80867f1a0cfd4f4e1247b5ab9cca25bb",
+    "hash": "8988d6c2636a7d344cd0fccfc8694cd946cd8c7d60bd56d00a85fd2bb71622bd"
    },
    {
     "date": "2026-12-30",
     "service_id": "ai21",
-    "prev": "946a602db9a2914fe638feef2e0b5b36ae7d96331244fdda346950a55a7dd2f2",
-    "hash": "c4f5f50636bdbc2e18cde54e18586b092ce073f6526db85b1f73f3a791900467"
+    "prev": "8988d6c2636a7d344cd0fccfc8694cd946cd8c7d60bd56d00a85fd2bb71622bd",
+    "hash": "581b1626c325da06f49d11eb3da1b90ad692ab7750bd03ef123f974124b676e2"
    },
    {
     "date": "2026-12-30",
     "service_id": "akash-network",
-    "prev": "c4f5f50636bdbc2e18cde54e18586b092ce073f6526db85b1f73f3a791900467",
-    "hash": "004a8bea4aecbe72e44b6b4948765cd579c6d670dae8384dfb56d3f46d976c8b"
+    "prev": "581b1626c325da06f49d11eb3da1b90ad692ab7750bd03ef123f974124b676e2",
+    "hash": "2d54b312cc3575df282111d61dcf784bc179b01cf0a959078cc1204a349eb0bb"
    },
    {
     "date": "2026-12-30",
     "service_id": "aragon-ai",
-    "prev": "004a8bea4aecbe72e44b6b4948765cd579c6d670dae8384dfb56d3f46d976c8b",
-    "hash": "c56c9031a76cf0809c2560ca55c08e61533aaa978260adedbcc9a70fd4c98d17"
+    "prev": "2d54b312cc3575df282111d61dcf784bc179b01cf0a959078cc1204a349eb0bb",
+    "hash": "2214ec8d76ed8c5f334e2d6a1b58ce8f4cbfbad4c5315610838735b891ae9d74"
    },
    {
     "date": "2026-12-30",
     "service_id": "baseten",
-    "prev": "c56c9031a76cf0809c2560ca55c08e61533aaa978260adedbcc9a70fd4c98d17",
-    "hash": "d092df773e80a9fd796f57c0bce2246a522d3c5a9fc90cfeb4bd08a910b588e2"
+    "prev": "2214ec8d76ed8c5f334e2d6a1b58ce8f4cbfbad4c5315610838735b891ae9d74",
+    "hash": "d53b7d91cda5bdceee0d4471d49ba412568e96dde0f691f2f46c45b2c087c3ae"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "beatoven",
+    "prev": "d53b7d91cda5bdceee0d4471d49ba412568e96dde0f691f2f46c45b2c087c3ae",
+    "hash": "f91776453e8694b3caa9f5f0d6402867bf002fe723ef101f00b9a18b8034ee66"
    },
    {
     "date": "2026-12-30",
     "service_id": "byword",
-    "prev": "d092df773e80a9fd796f57c0bce2246a522d3c5a9fc90cfeb4bd08a910b588e2",
-    "hash": "5f4bc554c50523b6b66bbc539e6b45f984417d7b2fd4311b7fa1bfb93337fdbb"
+    "prev": "f91776453e8694b3caa9f5f0d6402867bf002fe723ef101f00b9a18b8034ee66",
+    "hash": "0ce8944f62262234822ce8b6dc12293a5aca02bda9ffacc63aee8258d019a715"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "captions",
+    "prev": "0ce8944f62262234822ce8b6dc12293a5aca02bda9ffacc63aee8258d019a715",
+    "hash": "63aada17b7e7f7f4ac5b7f2244211d08a0b12ce184723233dc7c9a8d43f4faa7"
    },
    {
     "date": "2026-12-30",
     "service_id": "copymonkey",
-    "prev": "5f4bc554c50523b6b66bbc539e6b45f984417d7b2fd4311b7fa1bfb93337fdbb",
-    "hash": "1de58e11878f523668080de6332c8c41abc497183b2d7cd7df2033d228370671"
+    "prev": "63aada17b7e7f7f4ac5b7f2244211d08a0b12ce184723233dc7c9a8d43f4faa7",
+    "hash": "c635338f747c52480e39a1beaad9fb7480a2795acc43bd13a08b537cffbb25ea"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "deepgram",
+    "prev": "c635338f747c52480e39a1beaad9fb7480a2795acc43bd13a08b537cffbb25ea",
+    "hash": "c40a7c9ab3062fa0e4f4966b871d5cc451374f7a97216c6b7121f512b5dd61b3"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "deepl-api-developer",
+    "prev": "c40a7c9ab3062fa0e4f4966b871d5cc451374f7a97216c6b7121f512b5dd61b3",
+    "hash": "97d7c3f212213362a904e24d9e2c11fc04c7907d333393669d3a55be1ceb04fb"
    },
    {
     "date": "2026-12-30",
     "service_id": "fal-ai",
-    "prev": "1de58e11878f523668080de6332c8c41abc497183b2d7cd7df2033d228370671",
-    "hash": "8e358a3cb0b4e165517f6779ecce9fd04c15e71eeff41f8dea7110699ab1cae9"
+    "prev": "97d7c3f212213362a904e24d9e2c11fc04c7907d333393669d3a55be1ceb04fb",
+    "hash": "6a1e8b5490db5114bb62d42f4eb202916eab9fe19841e9eb824fc18f5a12a92e"
    },
    {
     "date": "2026-12-30",
     "service_id": "gamma-app",
-    "prev": "8e358a3cb0b4e165517f6779ecce9fd04c15e71eeff41f8dea7110699ab1cae9",
-    "hash": "4d3d7bb507c5921538869ea5ca678dee9a1782787c6140c3dfeddf8548eb06cd"
+    "prev": "6a1e8b5490db5114bb62d42f4eb202916eab9fe19841e9eb824fc18f5a12a92e",
+    "hash": "c275943b9805fe75648318c7afd21d2fad0c1b2d6d74f160e2e36f28b8aea875"
    },
    {
     "date": "2026-12-30",
     "service_id": "genspark",
-    "prev": "4d3d7bb507c5921538869ea5ca678dee9a1782787c6140c3dfeddf8548eb06cd",
-    "hash": "460507b6091a903fa195fd38cc7e9fb1701b51d903db8f779457c7d8c8e2f748"
+    "prev": "c275943b9805fe75648318c7afd21d2fad0c1b2d6d74f160e2e36f28b8aea875",
+    "hash": "c5b85c1e273b6c6bea6319ae4c79f82c2f8901a1f15fc6e5ad0a1c37b1dc0201"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "gladia",
+    "prev": "c5b85c1e273b6c6bea6319ae4c79f82c2f8901a1f15fc6e5ad0a1c37b1dc0201",
+    "hash": "5e5ee31c5cc3b79300933a10245f73bc487d8c578d68aa1d4c8c8934654edce2"
    },
    {
     "date": "2026-12-30",
     "service_id": "greptile",
-    "prev": "460507b6091a903fa195fd38cc7e9fb1701b51d903db8f779457c7d8c8e2f748",
-    "hash": "c2e1773f47d75ce7b1d566bd33ae570ce60e81c8a16d00c9b81f11a1190cbb14"
+    "prev": "5e5ee31c5cc3b79300933a10245f73bc487d8c578d68aa1d4c8c8934654edce2",
+    "hash": "62f52f1d3a3d49fc85c080a83a973675e850eed49bbe9d99d268e5bbf5f9f743"
    },
    {
     "date": "2026-12-30",
     "service_id": "hailuo-minimax",
-    "prev": "c2e1773f47d75ce7b1d566bd33ae570ce60e81c8a16d00c9b81f11a1190cbb14",
-    "hash": "cd468acd63bc5a0ecf07dbf0f3d42e4e75155ddcc338b897507c5c171178cc29"
+    "prev": "62f52f1d3a3d49fc85c080a83a973675e850eed49bbe9d99d268e5bbf5f9f743",
+    "hash": "29dad46fe4bd6fbf31b211a42881ad1ab10eae74bd0c001efad3b72dc082062c"
    },
    {
     "date": "2026-12-30",
     "service_id": "inception-labs-mercury",
-    "prev": "cd468acd63bc5a0ecf07dbf0f3d42e4e75155ddcc338b897507c5c171178cc29",
-    "hash": "2a6817194e7b51b54b9800e8b904267692ddd9e96e90dce7fa7d7fce1bb479f7"
+    "prev": "29dad46fe4bd6fbf31b211a42881ad1ab10eae74bd0c001efad3b72dc082062c",
+    "hash": "dad65ee7458a447c3a427f720f26c0e64fa42cf833d19419f9eb089ceabb8fdd"
    },
    {
     "date": "2026-12-30",
     "service_id": "intercom-fin",
-    "prev": "2a6817194e7b51b54b9800e8b904267692ddd9e96e90dce7fa7d7fce1bb479f7",
-    "hash": "4649c7c3754ad7e30dc8f8db5da66408a462568d1ce8d8717186ae43b067fd1e"
+    "prev": "dad65ee7458a447c3a427f720f26c0e64fa42cf833d19419f9eb089ceabb8fdd",
+    "hash": "1c2b919b11472e178b82844e1cad1eb27aef9346e8b858bce6a932259f87849f"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "kilo-code",
+    "prev": "1c2b919b11472e178b82844e1cad1eb27aef9346e8b858bce6a932259f87849f",
+    "hash": "454d2810b1c0aa999cc795de9659d794e941905745810761ef75f84de59aa993"
    },
    {
     "date": "2026-12-30",
     "service_id": "kindroid",
-    "prev": "4649c7c3754ad7e30dc8f8db5da66408a462568d1ce8d8717186ae43b067fd1e",
-    "hash": "c19d1536516cef306a5986a41f330643741f3fab7aefd980e970cebccaae93d8"
+    "prev": "454d2810b1c0aa999cc795de9659d794e941905745810761ef75f84de59aa993",
+    "hash": "6ca9f609cc216e6d338ba61c32191ec50f996d9c504c45daf5d895519a4daf96"
    },
    {
     "date": "2026-12-30",
     "service_id": "koala-ai",
-    "prev": "c19d1536516cef306a5986a41f330643741f3fab7aefd980e970cebccaae93d8",
-    "hash": "8fc3dff01c39d5301c4e170dd4ce03b36f66ba561d301d58f2c41e8026a24f86"
+    "prev": "6ca9f609cc216e6d338ba61c32191ec50f996d9c504c45daf5d895519a4daf96",
+    "hash": "48af638a2f63cb2bd6a7fdfe7d591e51a82f225bf722754419ec65b746b637a2"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "ltx-studio",
+    "prev": "48af638a2f63cb2bd6a7fdfe7d591e51a82f225bf722754419ec65b746b637a2",
+    "hash": "ee5c17a2652b0afd5ab405b912be2bfe44560c76beb43a70f9122df1b163d023"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "perplexity-api",
+    "prev": "ee5c17a2652b0afd5ab405b912be2bfe44560c76beb43a70f9122df1b163d023",
+    "hash": "ad67176fe72ed8011fc10f26402612680a00f218c7bf62c6833ad71e390cd011"
    },
    {
     "date": "2026-12-30",
     "service_id": "reka",
-    "prev": "8fc3dff01c39d5301c4e170dd4ce03b36f66ba561d301d58f2c41e8026a24f86",
-    "hash": "4885845673bf534e140b4a0d8dd1018adc81f2f9723f6ed30281d0306f820c61"
+    "prev": "ad67176fe72ed8011fc10f26402612680a00f218c7bf62c6833ad71e390cd011",
+    "hash": "fa2037efb2ff6113cb28b52e6bd5bf884c72fd4113a6472a9a5a4b514f163668"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "rev-ai",
+    "prev": "fa2037efb2ff6113cb28b52e6bd5bf884c72fd4113a6472a9a5a4b514f163668",
+    "hash": "c5215fed9822fcf902035074640ff3309ed41e216e18d333a2c97c4e4be41a2d"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "runware",
+    "prev": "c5215fed9822fcf902035074640ff3309ed41e216e18d333a2c97c4e4be41a2d",
+    "hash": "b3837ee268df1fd9ec1232f7b204d68adf8a4db453ce1cb1731959b1030179a6"
    },
    {
     "date": "2026-12-30",
     "service_id": "runway",
-    "prev": "4885845673bf534e140b4a0d8dd1018adc81f2f9723f6ed30281d0306f820c61",
-    "hash": "c95d2712789491676bce5eb5c94499a186faf1b52d71775548fdccbdda5ab631"
+    "prev": "b3837ee268df1fd9ec1232f7b204d68adf8a4db453ce1cb1731959b1030179a6",
+    "hash": "b8d34c15c4f6e1dfc02cf3fa1f07fff1a5453e42c4203122a0756eeddfa32f94"
    },
    {
     "date": "2026-12-30",
     "service_id": "serper",
-    "prev": "c95d2712789491676bce5eb5c94499a186faf1b52d71775548fdccbdda5ab631",
-    "hash": "e059ccfffec8de41240464eec53e78d66fecf12ea48bb8791453f4cfce5227dc"
+    "prev": "b8d34c15c4f6e1dfc02cf3fa1f07fff1a5453e42c4203122a0756eeddfa32f94",
+    "hash": "6b231aac8a5befcb444c524754dcd099d24ba3154479ef0fefd215788d8d1065"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "speechmatics",
+    "prev": "6b231aac8a5befcb444c524754dcd099d24ba3154479ef0fefd215788d8d1065",
+    "hash": "6fad3a35fd382e4f2e58cf967fc5c07231edeca6684f6caf6f44a4827b8252c3"
+   },
+   {
+    "date": "2026-12-30",
+    "service_id": "steel-dev",
+    "prev": "6fad3a35fd382e4f2e58cf967fc5c07231edeca6684f6caf6f44a4827b8252c3",
+    "hash": "eb98c4770c02de544962a2b99ab1a1669859435b328a68edfcc365be7762b47c"
    },
    {
     "date": "2026-12-30",
     "service_id": "submagic",
-    "prev": "e059ccfffec8de41240464eec53e78d66fecf12ea48bb8791453f4cfce5227dc",
-    "hash": "f45bb6a36a84580e3ef9887a230bf2ab9bbe80e8981b2d8be2937280810afbea"
+    "prev": "eb98c4770c02de544962a2b99ab1a1669859435b328a68edfcc365be7762b47c",
+    "hash": "070321f4cf7103d8c945ef16a6729b0ac02c4c49f14db8828a9806979761d834"
    },
    {
     "date": "2026-12-30",
     "service_id": "tana",
-    "prev": "f45bb6a36a84580e3ef9887a230bf2ab9bbe80e8981b2d8be2937280810afbea",
-    "hash": "3fce6d8ac54acfc309dcaf844db3160f14c92a5bfadf8c0d57ef4d9f1708cf8a"
+    "prev": "070321f4cf7103d8c945ef16a6729b0ac02c4c49f14db8828a9806979761d834",
+    "hash": "9f0e69b4a3180ef60bc5e989429056f1cddef2ee4e38d1152e645556c162b2c4"
    },
    {
     "date": "2026-12-30",
     "service_id": "trae",
-    "prev": "3fce6d8ac54acfc309dcaf844db3160f14c92a5bfadf8c0d57ef4d9f1708cf8a",
-    "hash": "e449accc6b382d3e910411a72729028a769d6782323d07c420ac613a351e47b2"
+    "prev": "9f0e69b4a3180ef60bc5e989429056f1cddef2ee4e38d1152e645556c162b2c4",
+    "hash": "aa32f19086549a3313ed4623707f58e230aa5d2a118faa583920ef0d5e43b192"
    },
    {
     "date": "2026-12-30",
     "service_id": "typesense-cloud",
-    "prev": "e449accc6b382d3e910411a72729028a769d6782323d07c420ac613a351e47b2",
-    "hash": "3402e1f29acf2d2c79faad95d19c7ab163db281a68ba2ce502f6d320222ba571"
+    "prev": "aa32f19086549a3313ed4623707f58e230aa5d2a118faa583920ef0d5e43b192",
+    "hash": "90ffd74d3ecda9c2e2e1f5c769a7fbe463f08beaad918ca37f6c337a142d60f9"
    },
    {
     "date": "2026-12-30",
     "service_id": "venice-ai",
-    "prev": "3402e1f29acf2d2c79faad95d19c7ab163db281a68ba2ce502f6d320222ba571",
-    "hash": "ab211772c3d456025762d82d15dde09178e4e405a5f09121e60a645179a6aa60"
+    "prev": "90ffd74d3ecda9c2e2e1f5c769a7fbe463f08beaad918ca37f6c337a142d60f9",
+    "hash": "ee9b0198b6d3802bc4703d919536ea32004720e9f0ba566650c463429a2aa610"
    },
    {
     "date": "2026-12-30",
     "service_id": "voiceflow",
-    "prev": "ab211772c3d456025762d82d15dde09178e4e405a5f09121e60a645179a6aa60",
-    "hash": "dfad5cd00de0da494d98deb7d3b583fb3e3fe9f868b9268001f4220ea7f8b75f"
+    "prev": "ee9b0198b6d3802bc4703d919536ea32004720e9f0ba566650c463429a2aa610",
+    "hash": "70cfa26b2b84366a6eb0ef810230fc95f2260ff89f96d4fe2a4ae3f71ef768e6"
    },
    {
     "date": "2026-12-30",
     "service_id": "voyage-ai",
-    "prev": "dfad5cd00de0da494d98deb7d3b583fb3e3fe9f868b9268001f4220ea7f8b75f",
-    "hash": "b96e8950ddf2bb94d58afed5aa17ae636b1808b4e41d7ee5b74696c403b654da"
+    "prev": "70cfa26b2b84366a6eb0ef810230fc95f2260ff89f96d4fe2a4ae3f71ef768e6",
+    "hash": "763c1b4044dcb395111580f67159666e0051bb029ed67c9b27f285bc8a287a13"
    }
   ],
-  "head": "b96e8950ddf2bb94d58afed5aa17ae636b1808b4e41d7ee5b74696c403b654da",
+  "head": "763c1b4044dcb395111580f67159666e0051bb029ed67c9b27f285bc8a287a13",
   "verify": "recompute sha256(prev + canonical_json(change)) in date order; head must match"
  },
  "ambiguity": {
   "missing_or_unknown": {
-   "card_required": 194,
+   "card_required": 206,
    "expires": 162,
    "benchmark": 516,
    "regions": 514,

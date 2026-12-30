@@ -21,12 +21,21 @@ def _txt(s):
 
 _NEG = re.compile(r"\b(no|not|never|without|n't|does not|do not|isn't|aren't)\b[^.;]{0,40}$")
 
-def _find(pattern, t):
+def _find(pattern, t, exclude=None):
     """First match not negated in the preceding clause fragment.
-    'no credit card required' must not read as 'card required'."""
+    'no credit card required' must not read as 'card required'.
+    exclude: regex over the surrounding clause for context that makes
+    the match about something else (a paid-plan trial, a former free
+    plan, the API when the free tier is the app, ...)."""
     for m in re.finditer(pattern, t):
         if _NEG.search(t[max(0, m.start() - 60):m.start()]):
             continue
+        if exclude:
+            a = max(t.rfind(";", 0, m.start()), t.rfind(".", 0, m.start())) + 1
+            ends = [j for j in (t.find(";", m.end()), t.find(".", m.end())) if j >= 0]
+            clause = t[a:min(ends) if ends else len(t)]
+            if re.search(exclude, clause):
+                continue
         return m
     return None
 
@@ -39,19 +48,24 @@ def _frag(t, m):
 def contradictions(s):
     out, t = [], _txt(s)
     def add(rule, sev, ev): out.append({"id": s["id"], "rule": rule, "severity": sev, "evidence": ev[:200]})
-    m = _find(r"(card|payment method) (is )?required|requires? a (card|payment)", t)
+    m = _find(r"(card|payment method) (is )?required|requires? a (card|payment)", t,
+              exclude=r"trial|uncertain|conflict")
     if s.get("card_required") is False and m:
         add("card-false-but-text-requires", "high", _frag(t, m))
-    m = _find(r"no card (required|needed)|without a card|card-free signup|no credit card", t)
+    m = _find(r"no card (required|needed)|without a card|card-free signup|no credit card", t,
+              exclude=r"trial|one-time|lower limits|if usage exceeds")
     if s.get("card_required") is True and m:
         add("card-true-but-text-no-card", "high", _frag(t, m))
-    m = _find(r"trial only|no (recurring )?free (plan|tier)|one-time (credit|grant) only", t)
+    m = _find(r"trial only|no (recurring )?free (plan|tier)|one-time (credit|grant) only", t,
+              exclude=r"for the api|api itself|consumer app|cloud has|models? (such as|have)|quarterly|on (the )?(paid|pro|business)")
     if s.get("has_free_tier") and m:
         add("free-but-trial-only-text", "high", _frag(t, m))
-    m = _find(r"free forever|free plan[: ]|\$0 ?/ ?(mo|month) free", t)
+    m = _find(r"free forever|free plan[: ]|\$0 ?/ ?(mo|month) free", t,
+              exclude=r"former|removed|sunset|retired|no longer|0 monthly credits|one-time|does not renew|uncertain|older pages|was |ended|closed")
     if not s.get("has_free_tier") and m:
         add("no-free-but-free-plan-text", "medium", _frag(t, m))
-    m = _find(r"\b\d+[- ]day trial\b|trial expires", t)
+    m = _find(r"\b\d+[- ]day trial\b|trial expires", t,
+              exclude=r"paid|pro|business|plus|quarterly|annual|separate|also offered|also get|new accounts|start with|some plans|of paid")
     if s.get("expires") == "never" and m:
         add("never-but-trial-text", "medium", _frag(t, m))
     if s.get("benchmark") and not s.get("benchmark_source_url"):

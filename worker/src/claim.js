@@ -709,6 +709,7 @@ async function suggest(req, env, now) {
 
 async function status(req, env, now) {
   const id = new URL(req.url).searchParams.get("service_id") || "";
+  if (!id) return json({ error: "service_id query parameter required, e.g. ?service_id=groq" }, 400);
   const service = SERVICE_BY_ID.get(id);
   if (!service) return json({ error: "unknown service_id" }, 404);
   const row = await currentClaim(env, id);

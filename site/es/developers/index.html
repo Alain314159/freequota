@@ -43,6 +43,10 @@ no lo dice, <code>card_required: null</code>, también como
 <code>card_status</code>); el MCP <code>buscar_servicios</code> acepta
 <code>card_status: required|not_required|unknown</code>. Ejemplo:</p>
 <pre>curl "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
+<p>Nota Python: Cloudflare puede responder 403 al agente por defecto
+<code>Python-urllib</code>. Envía tu propia cabecera
+<code>User-Agent</code> (p. ej. <code>mi-app/1.0</code>) con
+<code>urllib.request.Request(url, headers={"User-Agent": "mi-app/1.0"})</code>.</p>
 <h2>Servidor MCP (remoto, Streamable HTTP)</h2>
 <p>Endpoint <code>https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp</code> — JSON-RPC sin estado, sin auth.
 Herramientas de solo lectura: <code>buscar_servicios</code>,

@@ -184,6 +184,14 @@ const SYN = {
   cerrado: ["closed"], cerrada: ["closed"], cerrados: ["closed"],
   cierre: ["closed", "winding down"], closed: ["closed"],
   nube: ["cloud"], cloud: ["cloud"],
+  educacion: ["education", "study", "learning"], productividad: ["productivity"],
+  inmobiliaria: ["real-estate", "real estate"], ventas: ["ecommerce", "sales", "marketing"],
+  observabilidad: ["observability", "monitoring"], formularios: ["forms", "form"],
+  formulario: ["forms", "form"], colas: ["queues", "queue"], cola: ["queues", "queue"],
+  seguridad: ["security"], calendario: ["scheduling", "calendar"],
+  inversion: ["finance", "investing", "stocks"], inversiones: ["finance", "investing", "stocks"],
+  invertir: ["finance", "investing"], sms: ["sms"],
+  ventas_online: ["ecommerce"],
 };
 
 /* Stem-keyed synonym lookup: Spanish nouns/plurals (investigación,
@@ -273,6 +281,13 @@ const INTENT_FILTERS = [
   [/\b(sin marca de agua|sin watermark|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
   [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
   [/\b(no entren\w+|sin entrenar|sin entrenamiento|no (usa|usen|utiliza|utilicen) (mis|tus|sus) datos( para entrenar)?|does ?n['’]?t train|doesnt train|do not train|not train on|no training|without training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
+  // "no quiero/necesito/busco X", "nada de X", "evitar X" are the same
+  // hard negation as "sin X" for decision nouns: "no quiero tarjeta"
+  // must never become the bare-tarjeta card-required filter below.
+  [/\b(no quiero|no necesito|no busco|nada de|evitar|quiero evitar)\s+(una?\s+)?(tarjeta( de credito)?|credit card|card)\b/, null, null],
+  [/\b(no quiero|no necesito|no busco|nada de|evitar|sin|no|without)\s+(anuncios|publicidad|ads|advertising)\b/, "ads_free_tier", false],
+  [/\b(no quiero|no necesito|no busco|nada de|evitar|sin)\s+(marca( de agua)?|watermark)\b/, "watermark_free", false],
+  [/\b(no quiero|no necesito|no busco|nada de|evitar|sin|no)\s+(creditos|credits|credito)\b/, "noCredits", true],
   // Positive "con/with X" is the opposite intent, never a text match
   // for "no X": con marca de agua -> watermark_free=true, etc.
   [/\b(con marca de agua|con watermark|with( a)? watermark|watermarked exports?)\b/, "watermark_free", true],
@@ -308,7 +323,7 @@ const ALIAS_REWRITE = [
 function parseQuery(q) {
   let raw = norm(q || "").trim();
   for (const [re, to] of ALIAS_REWRITE) raw = raw.replace(re, to);
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false, contradiction: null };
   if (!raw) return parsed;
   // Negated free ("no free", "sin gratis", "paid only") is a hard
   // has_free_tier=false intent, never freeOnly: the word "free" inside
@@ -333,14 +348,30 @@ function parseQuery(q) {
   // it must not set freeOnly (which hid every trial) nor match nothing.
   if (/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(rawFree)) {
     parsed.trialOnly = true;
-  } else if (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(rawFree)) parsed.freeOnly = true;
+  } else if (!parsed.noTrial && /\b(trial|prueba)\b/.test(rawFree)) {
+    // Bare "trial"/"prueba" asks for trial offers, same as "free trial":
+    // a text group would admit negated mentions and hide one-time credits.
+    parsed.trialOnly = true;
+  }
+  if (parsed.trialOnly && /\b(gratis|gratuito|gratuita|free)\b/.test(rawFree.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " ")))
+    parsed.freeOnly = false;
+  if (!parsed.trialOnly && (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(rawFree))) parsed.freeOnly = true;
   let rest = ` ${rawFree} `;
   // Intent filters first: they consume phrases ("sin marca de agua",
   // "uso comercial") that PHRASES would otherwise turn into text groups.
   for (const [re, key, val] of INTENT_FILTERS) {
     if (re.test(rest)) {
       if (key === "noExpire") parsed.noExpire = true;
-      else if (key) parsed.require[key] = val;
+      else if (key === "noCredits") { parsed.noTrial = true; if (!parsed.noFreeOnly) parsed.freeOnly = true; }
+      else if (key) {
+        // Same field required both ways in one query ("sin anuncios con
+        // anuncios") is a contradiction, never a silent overwrite.
+        if (key in parsed.require && parsed.require[key] !== val)
+          parsed.contradiction = { ads_free_tier: "ads", watermark_free: "watermark",
+            trains_on_data_free: "train", commercial_use_free: "commercial",
+            card_required: "card" }[key] || "card";
+        else parsed.require[key] = val;
+      }
       else parsed.noCard = true;
       rest = rest.replace(new RegExp(re.source, "g"), " ");
     }
@@ -349,7 +380,7 @@ function parseQuery(q) {
     // The trialOnly filter itself defines the set (incl. one-time
     // credits with no "trial" word in the text); leaving a "trial"
     // text group would hide those and admit negated mentions.
-    rest = rest.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " ");
+    rest = rest.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito|trial|prueba)\b/g, " ");
   for (const p of PHRASES) {
     if (p.re.test(rest)) {
       if (p.alts) parsed.groups.push({ alts: p.alts, phrase: true });
@@ -363,6 +394,7 @@ function parseQuery(q) {
     rest = rest.replace(/\btarjetas\b/g, " ");
   }
   if (/\btarjeta\b/.test(rest)) {
+    if (parsed.noCard) parsed.contradiction = "card";
     parsed.require.card_required = true;
     rest = rest.replace(/\btarjeta\b/g, " ");
   }
@@ -495,6 +527,13 @@ function scoreService(s, parsed, exactNameStems = null) {
     if (gs > 0) matched++;
     score += gs;
   }
+  // Exact category/use-case slug match ("sms", "payments", "forms")
+  // outranks a tagline mention in another category.
+  for (const g of parsed.groups) {
+    if (g.phrase) continue; // phrase alts already carry their weight
+    if (g.alts.some((a) => a === s.category)) score += 90;
+    else if (g.alts.some((a) => (s.use_cases || []).includes(a))) score += 30;
+  }
   let nameBonus = 0;
   if (parsed.raw) {
     const nameNorm = norm(s.name || "");
@@ -505,6 +544,13 @@ function scoreService(s, parsed, exactNameStems = null) {
     if (qNorm && nameNorm === qNorm) nameBonus = 1000;
     else if (qNorm.length >= 3 && new RegExp("^" + escRe + "(\\s|$)").test(nameNorm)) nameBonus = 500;
     else if (qNorm.length >= 3 && new RegExp("(^|\\s)" + escRe + "(\\s|$)").test(nameNorm)) nameBonus = 300;
+    // Full-phrase name match incl. "free" ("Muse Free" the product)
+    // outranks a stripped exact name ("Muse" + free-tier filter).
+    const fullQ = parsed.raw.trim();
+    if (fullQ && fullQ !== qNorm && nameNorm !== fullQ &&
+        new RegExp("(^|\\s)" + fullQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(\\s|$)").test(nameNorm))
+      nameBonus = Math.max(nameBonus, 1100);
+    if (fullQ && nameNorm === fullQ) nameBonus = Math.max(nameBonus, 1200);
     score += nameBonus;
     if (parsed.creation && /\b(generat|maker|creator|builder|generador)/.test(idx.tagline.str + " " + idx.name.str)) score += 18;
   }
@@ -518,6 +564,12 @@ function scoreService(s, parsed, exactNameStems = null) {
       ttsAt >= 0 && (sttAt < 0 || ttsAt < sttAt)) score -= 90;
   if (/(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)/.test(parsed.raw) &&
       ["video", "ai-video"].includes(s.category)) score -= 70;
+  // Writing text is not text-to-speech; summarizing a PDF is not a
+  // meeting notetaker that merely summarizes calls.
+  if (/\b(escribir|redactar|escritura|writing|write)\b/.test(parsed.raw) &&
+      /text-to-speech|\btts\b/.test(tag)) score -= 160;
+  if (/\b(resumir|resumen|summarize|summary)\b/.test(parsed.raw) && /\bpdf\b/.test(parsed.raw) &&
+      !/pdf/.test(tag) && /meeting|transcri|notetaker|notes/.test(tag)) score -= 90;
   if (s.has_free_tier !== false) score += 6;          // small nudge within the free bucket
   if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
   return { score, matched, nameBonus, groupScores };
@@ -606,8 +658,8 @@ function coreSearch(services, f = {}) {
     scored.push({ s, score, matched, nameBonus, groupScores });
   }
   // Contradictory hard filters can never match; say so instead of a bare 0.
-  const contradiction =
-    ((f.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
+  const contradiction = parsed.contradiction ||
+    (((f.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
     : ((f.card === "unknown" && (f.nocard || parsed.noCard)) ||
        (f.card === "true" && parsed.noCard) ||
        (f.card === "false" && parsed.require.card_required === true)) ? "card"
@@ -620,8 +672,16 @@ function coreSearch(services, f = {}) {
     : (f.notrain && parsed.require.trains_on_data_free === true) ? "train"
     : (f.noads && parsed.require.ads_free_tier === true) ? "ads"
     : (f.nowatermark && parsed.require.watermark_free === true) ? "watermark"
-    : ((f.noexpire || parsed.noExpire) && parsed.trialOnly) ? "expiry" : null;
-  if (parsed.noMatch) return { list: [], rescued: false, base: [], parsed, hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction };
+    : ((f.noexpire || parsed.noExpire) && parsed.trialOnly) ? "expiry" : null);
+  if (parsed.noMatch) {
+    // A stop-word query that is exactly a service name/id ("Make")
+    // finds that service; other content-free queries still match 0.
+    const exact = scored.filter((r) => norm(r.s.name || "") === parsed.raw ||
+      String(r.s.id || "").replace(/-/g, " ") === parsed.raw);
+    const list = exact.filter((r) => passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }))
+      .map((r) => r.s);
+    return { list, rescued: false, base: list, parsed, hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction };
+  }
   const total = parsed.groups.length;
   const andMatch = (r) => total === 0 || r.matched === total;
   // Rescue (AND -> OR) requires a SPECIFIC matched group: a generic token
@@ -629,7 +689,7 @@ function coreSearch(services, f = {}) {
   const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
   let rescued = false;
   let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
-  if (!pool.length && total > 1) { // zero-result rescue: relax AND -> OR
+  if (!pool.length && total > 1 && !(f.cat && f.cat !== "all" && !f.ignoreCat)) { // zero-result rescue: relax AND -> OR (never under a category chip: its count is the AND count)
     pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }));
     rescued = pool.length > 0;
   }
@@ -641,46 +701,29 @@ function coreSearch(services, f = {}) {
   const decisionActive = f.commercial || f.notrain || f.noads || f.nowatermark;
   const hiddenUnknown = {};
   let hiddenUnknownTotal = 0;
-  if (!f.includeUnknown && (requireEntries.length || nocardActive || parsed.noExpire || decisionActive)) {
+  if (!f.includeUnknown && (requireEntries.length || nocardActive ||
+      parsed.noExpire || f.noexpire || decisionActive)) {
     // Distinct services hidden ONLY because a decision value is unknown:
     // they fail now but would pass with include_unknown=1 (a confirmed
     // opposite value still fails that simulation, so it is never counted).
-    hiddenUnknownTotal = scored.filter((r) => inPool(r) &&
-      !passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }) &&
-      passesFilters(r.s, parsed, f, { includeUnknown: true, ignoreCat: !!f.ignoreCat })).length;
-  }
-  if (!f.includeUnknown && (requireEntries.length || nocardActive || parsed.noExpire ||
-      f.noexpire || decisionActive)) {
-    const decisionFields = [["commercial_use_free", f.commercial, true],
-      ["trains_on_data_free", f.notrain, false],
-      ["ads_free_tier", f.noads, false],
-      ["watermark_free", f.nowatermark, false]].filter(([, on]) => on);
+    // Per-field counts PARTITION that total (first unknown field in a
+    // fixed order), so decision + no-expire counts always sum to the
+    // distinct total instead of contradicting it.
+    const fields = [];
+    if (nocardActive) fields.push("card_required");
+    for (const [k, v] of requireEntries) if (v !== null && !fields.includes(k)) fields.push(k);
+    for (const [k, on] of [["commercial_use_free", f.commercial],
+        ["trains_on_data_free", f.notrain], ["ads_free_tier", f.noads],
+        ["watermark_free", f.nowatermark]])
+      if (on && !fields.includes(k)) fields.push(k);
+    if (parsed.noExpire || f.noexpire) fields.push("expires");
     for (const r of scored) {
-      if (!inPool(r) || !passesFilters(r.s, parsed, f,
-          { ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true, ignoreCat: !!f.ignoreCat })) continue;
-      for (const [k, v] of requireEntries) {
-        if (v !== null && r.s[k] === null &&
-            requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
-            (!nocardActive || r.s.card_required === false)) {
-          hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
-        }
-      }
-      if (nocardActive && r.s.card_required === null &&
-          requireEntries.every(([k, v]) => r.s[k] === v)) {
-        hiddenUnknown.card_required = (hiddenUnknown.card_required || 0) + 1;
-      }
-      for (const [k, , v] of decisionFields) {
-        if (r.s[k] === null &&
-            requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
-            decisionFields.every(([k2, , v2]) => k2 === k || r.s[k2] === v2) &&
-            (!nocardActive || r.s.card_required === false))
-          hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
-      }
-      if ((parsed.noExpire || f.noexpire) && !r.s.expires &&
-          requireEntries.every(([k, v]) => r.s[k] === v) &&
-          (!nocardActive || r.s.card_required === false)) {
-        hiddenUnknown.expires = (hiddenUnknown.expires || 0) + 1;
-      }
+      if (!inPool(r) || passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }) ||
+          !passesFilters(r.s, parsed, f, { includeUnknown: true, ignoreCat: !!f.ignoreCat }))
+        continue;
+      hiddenUnknownTotal++;
+      const k = fields.find((x) => x === "expires" ? !r.s.expires : r.s[x] === null);
+      if (k) hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
     }
   }
   // Free tiers first: no-free services stay listed but below every free

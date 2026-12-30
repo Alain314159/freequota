@@ -428,6 +428,8 @@ required autocomplete="email" inputmode="email" placeholder="you@example.com"></
 document.querySelector("[data-newsletter-form]").addEventListener("submit", async function (e) {{
   e.preventDefault();
   var f = e.target, st = f.querySelector("[data-newsletter-status]");
+  if (f.dataset.sending) return; f.dataset.sending = "1";
+  var btn = f.querySelector('button[type="submit"]'); if (btn) btn.disabled = true;
   st.textContent = "{'Enviando…' if es else 'Sending…'}";
   try {{
     var r = await fetch("{WORKER}/api/newsletter/subscribe", {{method: "POST",
@@ -439,7 +441,8 @@ document.querySelector("[data-newsletter-form]").addEventListener("submit", asyn
     st.textContent = r.ok
       ? "{'Revisa tu correo y confirma: sin ese clic no empieza nada.' if es else 'Check your email and confirm: nothing starts without that click.'}"
       : ("{'Algo falló; inténtalo de nuevo.' if es else 'Something went wrong; please retry.'}" + " (HTTP " + r.status + ")");
-  }} catch (err) {{ st.textContent = "{'Error de red; inténtalo de nuevo.' if es else 'Network error; please retry.'}"; }}
+  }} catch (err) {{ st.textContent = "{'Error de red; inténtalo de nuevo.' if es else 'Network error; please retry.'}";
+    delete f.dataset.sending; if (btn) btn.disabled = false; }}
 }});
 </script>"""
 
@@ -1267,7 +1270,7 @@ for s in services:
         else "No — benchmark is paid/flagship, not the free tier" if _bench_flag is False
         else "Unknown — benchmark text does not say whether the model is free")
     _region_struct = (
-        f"Scope: {s.get('region_scope') or 'unknown'}"
+        f"Scope: {str(s.get('region_scope') or 'unknown').replace('_', ' ')}"
         + (f"; explicitly excluded: {', '.join(s['excluded_countries'])}" if s.get("excluded_countries") else "")
         + (f"; supported list states {s['supported_country_count']} countries" if s.get("supported_country_count") else "")
         + ("; unknown never means available everywhere" if s.get("region_scope") == "unknown" else ""))
@@ -1276,7 +1279,12 @@ for s in services:
         ("Service status", {"closed": "Closed — service shut down (see verified text below)",
                             "winding_down": "Winding down / closed to new users (see verified text below)",
                             "open": "Open — no closure recorded in the verified text"}[_status]),
-        ("Offer type", derived_offer_type(s)),
+        ("Offer type", {"recurring_free": "Recurring free tier",
+                        "trial_credit": "Trial / one-time credit (not a recurring free tier)",
+                        "one_time_package": "One-time package (not a recurring free tier)",
+                        "paid_only": "Paid only (no free offer)",
+                        "unknown": "Unknown — text does not settle it"}.get(
+                            derived_offer_type(s), derived_offer_type(s))),
         ("Expires", s.get("expires") or "Unknown (not stated on the official page)"),
         ("Free models", s.get("free_models")),
         ("Paid unlocks", s.get("paid_models")),
@@ -1285,12 +1293,12 @@ for s in services:
         ("Access", access_label(s)),
         ("Category", category_label(s.get("category"))),
         ("Use cases", use_cases_label(s)),
-        ("Specialty", s.get("specialty")),
+        ("Specialty", str(s.get("specialty") or "").replace("_", " ").capitalize() or None),
     ]
     quality_rows = [
         ("Benchmark (separate from quota)", s.get("benchmark") or "No benchmark recorded"),
         ("Is the free model benchmarked?", _bench_label if s.get("benchmark") else "Unknown — no benchmark recorded"),
-        ("Quality tier", s.get("quality_tier")),
+        ("Quality tier", str(s.get("quality_tier") or "").replace("_", " ").capitalize() or None),
         ("Best for", s.get("best_for")),
     ]
     tradeoff_rows = [
@@ -1388,7 +1396,7 @@ for s in services:
             f"{'provisional, ' if (_trap.get('generosity_coverage') or 0) < 1 else ''}"
             f"{_grange}"
             f"data coverage {esc(round((_trap.get('generosity_coverage') or 0) * 100))}%; "
-            f"basis: {esc(_trap.get('generosity_basis') or 'terms_not_quota')}; "
+            f"basis: terms of the offer, not quota size; "
             f"public formula, never sold; measures terms — free tier, no card, expiry, commercial use, ads/training — not quota size</li>"
         )
     if _trap.get("freshness_score") is not None:
@@ -1486,7 +1494,7 @@ for s in services:
         f'&lt;a href="{BASE}/services/{esc(s["id"])}/"&gt;&lt;img '
         f'src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg" '
         f'onerror="this.onerror=null;this.src=\'{BASE}/badge-static/free-tier-unknown.svg\'" '
-        f'alt="{esc(s["name"])} free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></p>'
+        f'alt="{esc(s["name"])} {"free tier" if free else "no recurring free tier"} verified by FreeQuota"&gt;&lt;/a&gt;</code></p>'
     )
     # Completeness/claim is deliberately a separate section from the
     # verified-facts box above: owner-claimed (domain proof) must never
@@ -2229,11 +2237,13 @@ def change_service_id(c):
     return name_to_id.get((c.get("service") or "").strip().lower())
 
 
+# Newest first; same-date alphabetical (reverse=True also reversed the
+# service name, putting Z first within a day).
 sorted_changes = sorted(
     dedupe_changes(changes),
-    key=lambda c: (c.get("date") or "", (c.get("service") or "").lower()),
-    reverse=True,
+    key=lambda c: (c.get("service") or "").lower(),
 )
+sorted_changes.sort(key=lambda c: c.get("date") or "", reverse=True)
 
 
 def change_rows_html(entries, lang="en"):
@@ -3939,6 +3949,10 @@ card states (<code>unknown</code> = official page silent, <code>card_required: n
 also exposed as <code>card_status</code>); MCP <code>buscar_servicios</code>
 takes <code>card_status: required|not_required|unknown</code>. Example:</p>
 <pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
+<p>Python note: Cloudflare may answer 403 to the default
+<code>Python-urllib</code> user agent. Send your own
+<code>User-Agent</code> header (e.g. <code>my-app/1.0</code>) with
+<code>urllib.request.Request(url, headers={{"User-Agent": "my-app/1.0"}})</code>.</p>
 <h2>MCP server (remote, Streamable HTTP)</h2>
 <p>Endpoint <code>{WORKER}/mcp</code> — stateless JSON-RPC, no auth.
 Tools: <code>buscar_servicios</code>, <code>obtener_servicio</code>,
@@ -3977,6 +3991,10 @@ no lo dice, <code>card_required: null</code>, también como
 <code>card_status</code>); el MCP <code>buscar_servicios</code> acepta
 <code>card_status: required|not_required|unknown</code>. Ejemplo:</p>
 <pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
+<p>Nota Python: Cloudflare puede responder 403 al agente por defecto
+<code>Python-urllib</code>. Envía tu propia cabecera
+<code>User-Agent</code> (p. ej. <code>mi-app/1.0</code>) con
+<code>urllib.request.Request(url, headers={{"User-Agent": "mi-app/1.0"}})</code>.</p>
 <h2>Servidor MCP (remoto, Streamable HTTP)</h2>
 <p>Endpoint <code>{WORKER}/mcp</code> — JSON-RPC sin estado, sin auth.
 Herramientas de solo lectura: <code>buscar_servicios</code>,

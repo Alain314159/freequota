@@ -2,7 +2,7 @@
  "generated": "2026-12-30",
  "services": 628,
  "free_tier": 431,
- "card_unknown": 195,
+ "card_unknown": 206,
  "field_audit": {
   "access_type": {
    "present": 628,
@@ -30,9 +30,9 @@
    "coverage_pct": 18.0
   },
   "card_required": {
-   "present": 433,
-   "missing_or_unknown": 195,
-   "coverage_pct": 68.9
+   "present": 422,
+   "missing_or_unknown": 206,
+   "coverage_pct": 67.2
   },
   "category": {
    "present": 628,
@@ -388,14 +388,6 @@
    "source_url": "https://chutes.ai/pricing/"
   },
   {
-   "id": "rev-ai",
-   "age_days": 13,
-   "key_unknowns": 3,
-   "debt_score": 103,
-   "verified_at": "2026-12-17",
-   "source_url": "https://www.rev.ai/pricing"
-  },
-  {
    "id": "poolside",
    "age_days": 13,
    "key_unknowns": 3,
@@ -426,14 +418,6 @@
    "debt_score": 103,
    "verified_at": "2026-12-17",
    "source_url": "https://salad.com/pricing/"
-  },
-  {
-   "id": "chroma-cloud",
-   "age_days": 13,
-   "key_unknowns": 3,
-   "debt_score": 103,
-   "verified_at": "2026-12-17",
-   "source_url": "https://www.trychroma.com/cloud-wind-down"
   },
   {
    "id": "quillbot-app",
@@ -474,14 +458,6 @@
    "debt_score": 103,
    "verified_at": "2026-12-17",
    "source_url": "https://hypotenuse.ai/pricing"
-  },
-  {
-   "id": "mem",
-   "age_days": 13,
-   "key_unknowns": 3,
-   "debt_score": 103,
-   "verified_at": "2026-12-17",
-   "source_url": "https://get.mem.ai/pricing"
   },
   {
    "id": "relay-app",
@@ -586,9 +562,33 @@
    "debt_score": 103,
    "verified_at": "2026-12-17",
    "source_url": "https://education.civitai.com/civitais-guide-to-membership-tiers/"
+  },
+  {
+   "id": "pebblely",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.pebblely.com/pricing/"
+  },
+  {
+   "id": "picwish",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://picwish.com/pricing"
+  },
+  {
+   "id": "erase-bg",
+   "age_days": 13,
+   "key_unknowns": 3,
+   "debt_score": 103,
+   "verified_at": "2026-12-17",
+   "source_url": "https://www.erase.bg/pricing"
   }
  ],
- "debt_total_score": 35049,
+ "debt_total_score": 35183,
  "products": {
   "sponsors": {
    "slots": 3,

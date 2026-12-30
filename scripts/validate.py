@@ -363,6 +363,15 @@ def validate(services: object, changes: object = None) -> tuple[list[str], list[
         if "card_required" in s and s["card_required"] is not None \
                 and not isinstance(s["card_required"], bool):
             err("card_required", f"must be true, false or null, got {s['card_required']!r}")
+        # Own note says the card value is null/unstated: the field must
+        # agree (cycle19: 9 entries said null in notes, false in data).
+        _note = " ".join(str(s.get(k) or "") for k in ("notes", "decision_notes"))
+        if s.get("card_required") is False and re.search(
+                r"card_required is null|silent on a card|"
+                r"(does not|did not|not) state[^.]{0,60}card requirement|"
+                r"pages conflict on whether a card is required", _note, re.I):
+            err("card_required", "false but own note says card requirement "
+                "is null/not stated/conflicting; use null")
         if "has_free_tier" in s and not isinstance(s["has_free_tier"], bool):
             err("has_free_tier", f"must be true or false, got {s['has_free_tier']!r}")
         for field in OPTIONAL_BOOL_FIELDS:
@@ -641,10 +650,11 @@ def validate_changes(changes: object,
             label = f"changes[{index}] {c['service_id']}"
         else:
             without_service_id += 1
-        # service_id discipline: a change whose service name resolves to
-        # a dataset entry MUST carry that id; only genuinely historical
-        # entries (service no longer / never in the dataset) may carry
-        # service_id: null, and then only with historical: true.
+        # service_id discipline: every change carries a slug id. A name
+        # resolving to a dataset entry MUST carry that id; genuinely
+        # historical entries (service no longer / never in the dataset)
+        # carry their slug with historical: true, never null, so API
+        # consumers always have a stable service_id.
         sid_value = c.get("service_id")
         resolvable = None
         if isinstance(c.get("service"), str):
@@ -660,16 +670,17 @@ def validate_changes(changes: object,
         if sid_value is not None and not isinstance(sid_value, str):
             errors.append(f"{label}: service_id: must be a string or null")
         elif isinstance(sid_value, str) and name_to_id is not None \
-                and sid_value not in verified_by_id:
+                and sid_value not in verified_by_id \
+                and c.get("historical") is not True:
             errors.append(
-                f"{label}: service_id: {sid_value!r} is not in the dataset")
-        if c.get("historical") is True and sid_value:
+                f"{label}: service_id: {sid_value!r} is not in the dataset "
+                "and entry is not marked historical")
+        if isinstance(sid_value, str) and not SLUG.match(sid_value):
+            errors.append(f"{label}: service_id: must be a slug")
+        if not sid_value:
             errors.append(
-                f"{label}: historical entries must have service_id: null")
-        if not sid_value and c.get("historical") is not True and not resolvable:
-            errors.append(
-                f"{label}: service_id: null without historical: true; "
-                "fill the id or mark the entry historical")
+                f"{label}: service_id: required (slug; historical entries "
+                "keep their slug with historical: true)")
         seen_exact[json.dumps(c, sort_keys=True, ensure_ascii=False)] += 1
         for field in ("date", "service", "summary", "source_url"):
             if not isinstance(c.get(field), str) or not c[field].strip():

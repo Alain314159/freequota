@@ -186,7 +186,8 @@ function intParam(params, name, { min = null } = {}) {
   if (v === null || v === "") return null;
   if (!/^-?\d+$/.test(v)) throw bad(`${name} must be an integer`);
   const n = parseInt(v, 10);
-  if (min !== null && n < min) throw bad(`${name} must be >= ${min}`);
+  // Docs promise clamping (limit 1-100, offset >=0): limit=0/-5 clamps
+  // to 1 with limit_clamped=true instead of a 400.
   return n;
 }
 function boolParamStrict(params, name) {

@@ -22,7 +22,19 @@ export function isSustainableFree(s) {
   if (s.offer_type && s.offer_type !== "recurring_free") return false;
   const exp = String(s.expires || "");
   if (/\d{4}-\d{2}-\d{2}/.test(exp) && !/never/i.test(exp)) return false;
+  // Dated/shutdown/trial expiries are not sustainable even when the
+  // quota itself resets monthly (Polly first 12 months, Deno shutdown).
+  if (/shutdown|shut down|winding down|first \d+ months|valid for|trial/i.test(exp))
+    return false;
   if (isFiniteFree(s)) return false;
+  // Trial-key / one-time-credit offers with no recurring cue in the
+  // quota text (Cohere trial key, Daytona/Mixedbread credits) are not
+  // a standing tier; recurring + bonus (cue present) stays in.
+  const ft = String(s.free_tier || "");
+  if (/trial key/i.test(ft)) return false;
+  if (/free trial|one-time (credits?|grant)|no card for trial/i.test(ft) &&
+      !/per month|\/month|monthly|per day|daily|unlimited|forever|reset/i.test(ft))
+    return false;
   // Trial wording in expires excludes; trial/bonus wording in the
   // free_tier text of a recurring tier is a bonus, not the tier itself.
   return !TRIAL_RE.test(exp);
@@ -141,9 +153,10 @@ export function stack0(services, categories, { noCardOnly = false } = {}) {
   // $0 only while each pick stays inside its stated free quota; the
   // quota text itself is shown, over-limit behaviour is not invented.
   // Honest title data: a stack missing categories is partial, never a
-  // complete "$0 stack" -- monthly_usd stays 0 for the picks shown, but
-  // complete=false and the UI heading must say how many are covered.
-  return { picks, missing, monthly_usd: 0,
+  // complete "$0 stack" -- monthly_usd is null when incomplete (like
+  // the ceiling calculator), complete=false, heading says covered.
+  return { picks, missing, monthly_usd: missing.length ? null : 0,
+    missing_no_card_only: noCardOnly && missing.length > 0,
     complete: missing.length === 0 && picks.length > 0,
     covered: picks.length, requested: categories.length };
 }
@@ -237,8 +250,13 @@ export function parseCeilings(text) {
   };
   const disqualified = (idx, len, unit) => {
     const c = clause(idx, len);
-    if (/\b(paid|pro|premium|business|enterprise|upgrade|paid plan)\b[^.;,]{0,40}\b(unlimited|includes?|plan)\b/.test(c) &&
+    // Any paid-plan clause figure is not a free ceiling ("Pro: 100
+    // projects", "paid plans get 100 GB"), unless the clause itself
+    // is about the free plan.
+    if (/\b(paid|pro|premium|business|enterprise|upgrade|growth|scale|team plan)\b/.test(c) &&
         !/\bfree\b/.test(c)) return true;
+    if (/per[- ](project|app|site|workspace|team|organization|organisation|org|account)\b/.test(c))
+      return true; // per-project quota is not a total ceiling
     if (/per[- ]file|per[- ]upload|max(imum)? file|file size|upload size/.test(c))
       return true;
     if (unit !== "users" && /per[- ](user|seat|member)\b/.test(c)) return true;
@@ -386,7 +404,7 @@ async function init(root) {
     s.card_required === null ? t("card unknown", "tarjeta desconocida") : t("card required", "tarjeta requerida");
   const lang = es ? "es" : "en";
   const noFreeSuffix = t(" (no verified free tier)", " (sin nivel gratuito verificado)");
-  const row = s => `<li><a href="/services/${esc(s.id)}/">${esc(s.name)}</a> — ${esc(s.free_tier)} <small>(${esc(categoryLabel(s.category, lang))} · ${card(s)} · ${t("verified", "verificado")} ${esc(s.verified_at)} · <a href="${esc(s.source_url)}" rel="noopener">${t("official source", "fuente oficial")}</a>)</small></li>`;
+  const row = s => `<li><a href="/services/${esc(s.id)}/">${esc(s.name)}</a>${s.has_free_tier === false ? ` <strong>(${t("no verified free tier", "sin nivel gratuito verificado")})</strong>` : ""} — ${esc(s.free_tier)} <small>(${esc(categoryLabel(s.category, lang))} · ${card(s)} · ${t("verified", "verificado")} ${esc(s.verified_at)} · <a href="${esc(s.source_url)}" rel="noopener">${t("official source", "fuente oficial")}</a>)</small></li>`;
   const kind = root.dataset.retention;
 
   if (kind === "ceiling") {
@@ -543,7 +561,9 @@ async function init(root) {
           : t(`Partial $0 stack: ${r.covered} of ${r.requested} categories covered`,
               `Stack parcial de 0 USD: ${r.covered} de ${r.requested} categorías cubiertas`)}</h2><ul>` +
           r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category, lang))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
-          (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}</p>` : "") +
+          (r.missing.length ? `<p>${fd.get("nocard") === "on"
+            ? t("No verified no-card free option for", "Sin opción gratuita sin tarjeta verificada para")
+            : t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}${fd.get("nocard") === "on" ? t(" (card-unknown services are not counted as no-card).", " (los servicios con tarjeta desconocida no cuentan como sin tarjeta).") : ""}</p>` : "") +
           `<p><button type="button" data-copy-stack0>${t("Copy share link", "Copiar enlace")}</button> <span data-copy-status role="status"></span></p>` +
           `<p><small>${t("Recurring free tiers only (a signup bonus on top is fine) — trials, one-time credits and finite non-renewing quotas are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes (un bono de registro encima vale): pruebas temporales, créditos únicos y cuotas finitas que no se renuevan quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
@@ -611,7 +631,13 @@ async function init(root) {
         "Tu sesión caducó o ya no es válida. Pide un enlace de acceso nuevo.")
     : es ? "Algo falló; inténtalo de nuevo."
          : (err?.message || "Something went wrong; please retry.");
+  const clearChecking = () => {
+    document.querySelector("[data-checking-session]")?.remove();
+    document.querySelectorAll("style").forEach(s => {
+      if (s.textContent.includes("[data-request]{display:none}")) s.remove(); });
+  };
   function showSignedOut(message, clearToken = true) {
+    clearChecking();
     if (clearToken) localStorage.removeItem(LS_SESSION);
     signedOutNote.hidden = false;
     signedInBar.hidden = true;
@@ -620,6 +646,7 @@ async function init(root) {
     if (message && status) status.textContent = message;
   }
   function showSignedIn(email, message) {
+    clearChecking();
     signedOutNote.hidden = true;
     signedInBar.hidden = false;
     signedInBar.querySelector("[data-account-email]").textContent = email || "";
@@ -633,6 +660,7 @@ async function init(root) {
   });
   const params = new URLSearchParams(location.search);
   if (params.get("stack")) { // public stack view (opt-in only server-side)
+    clearChecking();
     signedOutNote.hidden = true; signedInBar.hidden = true;
     if (requestForm) requestForm.hidden = true;
     signedInEls.forEach(el => { el.hidden = true; });

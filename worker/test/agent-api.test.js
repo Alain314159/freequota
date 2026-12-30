@@ -136,8 +136,8 @@ test("cycle13 card=unknown, MCP card_status, since 400/isError", () => {
 });
 
 test("cycle14 validation 400, ES intents/synonyms, hidden_unknown, MCP -32602, openapi", () => {
-  for (const q of ["card=banana", "free=banana", "limit=abc", "limit=0", "limit=-1",
-                   "offset=-1", "country=ESP", "category=nope-xyz", "bogus=1", "include_unknown=banana"])
+  for (const q of ["card=banana", "free=banana", "limit=abc",
+                   "country=ESP", "category=nope-xyz", "bogus=1", "include_unknown=banana"])
     assert.equal(handleApi("/api/v1/services", params(q)).status, 400, q);
   assert.equal(handleApi("/api/v1/changes", params("since=2026-12-30&until=2026-12-01")).status, 400);
   assert.equal(handleApi("/api/v1/services/Bad_Slug", params("")).status, 400);

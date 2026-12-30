@@ -59,9 +59,11 @@ export function validateSubscribe(body) {
     // (empty filter), not an error at an arbitrary 20 cap.
     if (categories.length > NEWSLETTER_CATEGORIES.length)
       return { error: `categories must be at most ${NEWSLETTER_CATEGORIES.length} category ids` };
-    if (categories.length === NEWSLETTER_CATEGORIES.length) categories = [];
+    // Validate before the all-categories collapse: 58 valid + 1 bogus
+    // must not silently become "all".
     const bad = categories.filter(c => !NEWSLETTER_CATEGORIES.includes(c));
     if (bad.length) return { error: "unknown categories: " + bad.join(", ") };
+    if (categories.length === NEWSLETTER_CATEGORIES.length) categories = [];
   }
   const locale = body.locale == null ? "en" : String(body.locale);
   if (!["en", "es"].includes(locale)) return { error: "locale must be en or es" };

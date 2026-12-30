@@ -84,7 +84,7 @@
    "category": "ai-agents",
    "has_free_tier": false,
    "source_url": "https://agentgpt.reworkd.ai/plan",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -188,7 +188,7 @@
    "category": "ai-finance",
    "has_free_tier": true,
    "source_url": "https://www.alphavantage.co/support/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-24",
    "check": [
     "free_tier",
     "card_required",
@@ -409,7 +409,7 @@
    "category": "ai-infra",
    "has_free_tier": false,
    "source_url": "https://docs.baseten.co/organization/billing",
-   "verified_at": "2026-12-29",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -422,7 +422,7 @@
    "category": "ai-audio",
    "has_free_tier": false,
    "source_url": "https://www.beatoven.ai/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -578,7 +578,7 @@
    "category": "embeddings",
    "has_free_tier": false,
    "source_url": "https://www.trychroma.com/cloud-wind-down",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-22",
    "check": [
     "free_tier",
     "card_required",
@@ -864,7 +864,7 @@
    "category": "speech",
    "has_free_tier": false,
    "source_url": "https://deepgram.com/pricing",
-   "verified_at": "2026-12-18",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -877,7 +877,7 @@
    "category": "translation",
    "has_free_tier": false,
    "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
-   "verified_at": "2026-12-29",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -1462,7 +1462,7 @@
    "category": "video",
    "has_free_tier": false,
    "source_url": "https://hailuoai.video/doc/payment-policy.html",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -2086,7 +2086,7 @@
    "category": "ai-productivity",
    "has_free_tier": false,
    "source_url": "https://get.mem.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-18",
    "check": [
     "free_tier",
     "card_required",
@@ -2151,7 +2151,7 @@
    "category": "llm-api",
    "has_free_tier": false,
    "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
-   "verified_at": "2026-12-23",
+   "verified_at": "2026-12-24",
    "check": [
     "free_tier",
     "card_required",
@@ -2580,7 +2580,7 @@
    "category": "llm-api",
    "has_free_tier": false,
    "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
-   "verified_at": "2026-12-19",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -3074,7 +3074,7 @@
    "category": "speech",
    "has_free_tier": false,
    "source_url": "https://www.rev.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -3139,7 +3139,7 @@
    "category": "image",
    "has_free_tier": false,
    "source_url": "https://runware.ai/pricing",
-   "verified_at": "2026-12-29",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",
@@ -3282,7 +3282,7 @@
    "category": "search-api",
    "has_free_tier": false,
    "source_url": "https://serper.dev",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",

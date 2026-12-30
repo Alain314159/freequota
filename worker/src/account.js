@@ -42,10 +42,11 @@ export function validatePublicStack(b){
 }
 export function stackCardSvg(stack){
   const names=stack.services.slice(0,6).map(s=>s.name).join(" · ")||"No services yet";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" role="img" aria-label="${esc(stack.title)} on FreeQuota"><rect width="640" height="120" rx="12" fill="#171221"/><text x="24" y="38" font-family="system-ui" font-size="20" fill="#fff">${esc(stack.title)}</text><text x="24" y="66" font-family="system-ui" font-size="14" fill="#cbb8ff">${esc(names)}</text><text x="24" y="94" font-family="system-ui" font-size="13" fill="#9a8fb5">${stack.services.length} verified free tiers · FreeQuota · updated ${esc(stack.updated_at.slice(0,10))}</text></svg>`;
+  const freeCount=stack.services.filter(s=>s.has_free_tier).length;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" role="img" aria-label="${esc(stack.title)} on FreeQuota"><rect width="640" height="120" rx="12" fill="#171221"/><text x="24" y="38" font-family="system-ui" font-size="20" fill="#fff">${esc(stack.title)}</text><text x="24" y="66" font-family="system-ui" font-size="14" fill="#cbb8ff">${esc(names)}</text><text x="24" y="94" font-family="system-ui" font-size="13" fill="#9a8fb5">${freeCount} of ${stack.services.length} with a verified free tier · FreeQuota · updated ${esc(stack.updated_at.slice(0,10))}</text></svg>`;
 }
 export function readmeSnippet(stack,origin){
-  return `[![${stack.title} — my $0 stack on FreeQuota](${origin}/api/account/stack/${stack.slug}/card.svg)](${SITE}/account/?stack=${stack.slug})`;
+  return `[![${stack.title} — my stack on FreeQuota](${origin}/api/account/stack/${stack.slug}/card.svg)](${SITE}/account/?stack=${stack.slug})`;
 }
 const ready=new WeakSet();
 export async function ensureAccount(env){
@@ -78,7 +79,7 @@ async function sessionAccount(req,env,now){
 }
 const favs=a=>JSON.parse(a.favorites||"[]");
 function publicStack(a,origin){
-  const services=favs(a).map(id=>BY_ID.get(id)).filter(Boolean).map(s=>({id:s.id,name:s.name,category:s.category,free_tier:s.free_tier,card_required:s.card_required,verified_at:s.verified_at,source_url:s.source_url,page_url:`${SITE}/services/${s.id}/`}));
+  const services=favs(a).map(id=>BY_ID.get(id)).filter(Boolean).map(s=>({id:s.id,name:s.name,category:s.category,has_free_tier:!!s.has_free_tier,free_tier:s.free_tier,card_required:s.card_required,verified_at:s.verified_at,source_url:s.source_url,page_url:`${SITE}/services/${s.id}/`}));
   const stack={slug:a.stack_slug,title:a.stack_title,public:!!a.stack_public,updated_at:new Date(a.updated_at).toISOString(),services};
   stack.readme_markdown=readmeSnippet(stack,origin);return stack;
 }
@@ -125,6 +126,9 @@ export async function handleAccount(req,env,{now=Date.now()}={}){
   const url=new URL(req.url),p=url.pathname;
   if(!p.startsWith("/api/account/")&&p!=="/api/account")return null;
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:CORS});
+  const METHODS={"/api/account/request":["POST"],"/api/account/session":["POST"],"/api/account/outbox":["GET","POST"],"/api/account/me":["GET"],"/api/account/favorites":["GET","PUT"],"/api/account/public-stack":["PUT"],"/api/account/logout":["POST"],"/api/account":["DELETE"]};
+  if(METHODS[p]&&!METHODS[p].includes(req.method))
+    return new Response(JSON.stringify({error:`method ${req.method} not allowed; use ${METHODS[p].join(" or ")}`}),{status:405,headers:{"Content-Type":"application/json",Allow:METHODS[p].join(", "),...CORS}});
   if(p==="/api/account/request"&&req.method==="POST")return requestLink(req,env,now);
   if(p==="/api/account/session"&&req.method==="POST")return exchange(req,env,now);
   if(p==="/api/account/outbox"&&["GET","POST"].includes(req.method)){

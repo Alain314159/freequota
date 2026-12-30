@@ -42,6 +42,8 @@ required autocomplete="email" inputmode="email" placeholder="you@example.com"></
 document.querySelector("[data-newsletter-form]").addEventListener("submit", async function (e) {
   e.preventDefault();
   var f = e.target, st = f.querySelector("[data-newsletter-status]");
+  if (f.dataset.sending) return; f.dataset.sending = "1";
+  var btn = f.querySelector('button[type="submit"]'); if (btn) btn.disabled = true;
   st.textContent = "Sending…";
   try {
     var r = await fetch("https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/newsletter/subscribe", {method: "POST",
@@ -53,7 +55,8 @@ document.querySelector("[data-newsletter-form]").addEventListener("submit", asyn
     st.textContent = r.ok
       ? "Check your email and confirm: nothing starts without that click."
       : ("Something went wrong; please retry." + " (HTTP " + r.status + ")");
-  } catch (err) { st.textContent = "Network error; please retry."; }
+  } catch (err) { st.textContent = "Network error; please retry.";
+    delete f.dataset.sending; if (btn) btn.disabled = false; }
 });
 </script><p>Saved you a dead free tier? <a href="/#support">♥ Support FreeQuota</a> — donations never affect ranking.</p>
 <footer>Verified against official pages · <a href="/services/">All services</a> · <a href="/best/">Categories</a> · <a href="/alternatives/">Alternatives</a> · <a href="/compare/">Compare</a> · <a href="/data/">Dataset</a> · <a href="/developers/">API/MCP</a> · <a href="/badge/">Badge</a> · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> · <a href="/newsletter/">Weekly newsletter</a> · <a href="/claim/">Claim listing</a> · <a href="/account/">Account</a> · <a href="/guides/">Guides</a> · <a href="/stack0/">Stack-0</a> · <a href="/quiz/">Quiz</a> · <a href="/privacy/">Privacy</a> · <a href="/#support">♥ Support</a> · <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="https://github.com/Alain314159/freequota">Dataset on GitHub (MIT)</a></footer>

@@ -29,24 +29,24 @@
       "bytes": 509
     },
     "data/hf-kaggle/services.csv": {
-      "sha256": "0d39552b00c423e1f9274a89bfdc26adc2c02f8d863743bb3416952f956ac51d",
-      "bytes": 499514
+      "sha256": "090d78d36a72c53b593f26e7c3390ccd2515d077860fd747d568f31c72854455",
+      "bytes": 499491
     },
     "data/hf-kaggle/services.json": {
-      "sha256": "fc96aaa80889020c8cbd2ea80d0b1442f1b2e461b6ab6ded06714a112948ba8e",
-      "bytes": 1079677
+      "sha256": "1461141f435886802890b94e5400e2d3bf23bcc0c7004e92ad3ea910b2264d44",
+      "bytes": 1079848
     },
     "data/regions-structured.json": {
       "sha256": "6fc9af332aa784eb8ee02d40a8f1cd7210ea30ab2ed8f433c7767aeac0d16efa",
       "bytes": 133559
     },
     "site/data/schema.md": {
-      "sha256": "1157ba7bf86b6a336292e8bf50440466df2b899b985245e3300fc487a581bbbc",
+      "sha256": "153bd4971109d7b4270b1956396869f5f88e6fb6ffd9438f81c79d95f3acbaac",
       "bytes": 5086
     },
     "site/data/services.csv": {
-      "sha256": "0d39552b00c423e1f9274a89bfdc26adc2c02f8d863743bb3416952f956ac51d",
-      "bytes": 499514
+      "sha256": "090d78d36a72c53b593f26e7c3390ccd2515d077860fd747d568f31c72854455",
+      "bytes": 499491
     }
   }
 }

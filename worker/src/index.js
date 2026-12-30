@@ -442,7 +442,9 @@ async function sponsorConfirm(req, env) {
   // token, or nobody new when the admin pre-registered the exact hash.
   const tokenOk = !!body.confirm_token && !!sponsor.confirm_token_hash &&
     timingSafeEqualStr(await sha(String(body.confirm_token)), sponsor.confirm_token_hash);
-  if (!isAdmin(req, env) && !tokenOk && sponsor.tx_hash !== txHash)
+  // A pre-registered hash is not authorization: knowing the hash
+  // (public on-chain) must not confirm without token/admin.
+  if (!isAdmin(req, env) && !tokenOk)
     return json({ error: "confirm token or admin secret required" }, 401);
   const clash = await env.DB.prepare("SELECT id FROM sponsors WHERE tx_hash=? AND id<>?")
     .bind(txHash, sponsor.id).first();
@@ -1180,8 +1182,9 @@ export default {
           ? new Response(null, { status: r.status, headers: r.headers }) : r;
       }
       if (url.pathname === "/api/health") {
-        const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
-        return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
+        // Liveness only: internal state (poll cursor etc.) is not public.
+        await env.DB.prepare("SELECT 1").first();
+        return json({ ok: true, service: "free-tier-radar-donations" });
       }
       if (url.pathname !== "/") return json({ error: "not found", path: url.pathname }, 404);
       return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/notify/subscribe", "/api/notify/confirm", "/api/notify/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg", "/api/account/request", "/api/account/session", "/api/account/me", "/api/account/logout", "/api/account/favorites", "/api/account/public-stack", "/api/account/stack/<slug>", "/api/account/stack/<slug>/card.svg", "/api/provider-seal/<service-id>.svg", "/api/provider-seal/<service-id>/verify.json", "/badge/<service-id>/verify.json", "/api/report/options", "/api/report", "/api/report/queue", "/api/report/review", "/api/community/weekly", "/api/community/weekly/badge.svg", "/api/community/deals", "/api/community/founding", "/api/community/signal", "/api/service-claim/panel"] });

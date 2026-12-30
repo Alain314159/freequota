@@ -48,6 +48,35 @@ def core(rows,lang):
    parts.append(f"<li><a href='/services/{esc(s['id'])}/'><b>{esc(s['name'])}</b></a> — {esc(s.get('free_tier') or ('sin nivel gratuito' if es else 'no free tier'))} · {card} · {'al agotar' if es else 'over limit'}: {esc(over_state(s))} · {'verificado' if es else 'verified'} {esc(s.get('verified_at'))} · <a href='{esc(s.get('source_url'))}' rel='noopener'>{'fuente oficial' if es else 'official source'}</a></li>")
   parts.append("</ul>")
  return page("Núcleo" if es else "Core",lang,"".join(parts),kind="core")
+
+_ES_RULES={"benchmark without source":"benchmark sin fuente","free tier claimed, quota empty":"nivel gratuito declarado, cuota vacía","missing official source":"sin fuente oficial","no-free-but-free-plan-text":"sin nivel gratuito pero el texto habla de plan gratuito","never-but-trial-text":"nunca vence pero el texto menciona prueba","free-but-trial-only-text":"gratuito pero el texto dice solo prueba","card-false-but-text-requires":"sin tarjeta pero el texto exige tarjeta","card-true-but-text-no-card":"tarjeta requerida pero el texto dice sin tarjeta","benchmark-without-source":"benchmark sin fuente","regions-without-source":"regiones sin fuente","expired-but-free":"vencido pero marcado gratuito","verified-in-future":"verificación en el futuro"}
+def _es_line(w):
+ # Translate validator/contradiction lines for the ES page; service ids,
+ # field names and quoted evidence stay as verified (English source text).
+ import re as _re
+ w=str(w)
+ for en,es in sorted(_ES_RULES.items(),key=lambda kv:-len(kv[0])):
+  w=w.replace(en,es)
+ subs=[(r"benchmark: no year in the text; benchmarks go stale silently without a date","benchmark: sin año en el texto; sin fecha caduca en silencio"),
+ (r"duplicate url:","URL duplicada:"),(r"duplicate source_url:","source_url duplicada:"),
+ (r"share ","comparten "),(r"null/missing:","nulo/ausente:"),(r"explicit null=","nulo explícito="),
+ (r"missing=","ausente="),(r"singleton categories","categorías con un solo servicio"),
+ (r"merge into a neighbour or grow them deliberately","fusionar con una vecina o hacerlas crecer a propósito"),
+ (r"non-canonical free-text values","valores de texto libre no canónicos"),
+ (r"url/source_url host differs on","el host de url/source_url difiere en"),
+ (r"entries \(often docs vs pricing; review, not error\)","fichas (a menudo docs frente a precios; revisar, no es error)"),
+ (r"free_models present but has_free_tier=false on","free_models presente pero has_free_tier=false en"),
+ (r"models may be trial/one-time only -- check the wording","los modelos pueden ser solo de prueba/únicos: revisar el texto"),
+ (r"dead-service risk: has_free_tier=true but own text mentions shutdown/discontinued/closed sign-ups on","riesgo de servicio muerto: has_free_tier=true pero su texto menciona cierre/descontinuado/registro cerrado en"),
+ (r"re-verify each \(some mention a predecessor\)","reverificar cada uno (algunos mencionan un predecesor)"),
+ (r"trial/one-time mention: has_free_tier=true but own text mentions trial/one-time credits on","mención de prueba/créditos únicos: has_free_tier=true pero su texto menciona prueba o créditos únicos en"),
+ (r"often a recurring tier plus a one-time bonus -- review, not auto-error; explicit trial/one-time-only text is an error above","a menudo es nivel recurrente más bono único: revisar, no es error automático"),
+ (r"changes: (\d+) change\(s\) dated after the service verified_at","cambios: \\1 cambio(s) con fecha posterior al verified_at del servicio"),
+ (r"re-verify the entry or correct the change date","reverificar la ficha o corregir la fecha del cambio"),
+ (r"verified_at: oldest","verified_at: el más antiguo"),(r"days ago","días atrás"),
+ (r"expired (\S+) but has_free_tier","vencido el \\1 pero marcado gratuito")]
+ for a,b in subs: w=_re.sub(a,b,w)
+ return w
 def discrepancies(rows,conflicts,lang="en"):
  es=lang=="es"
  # Publish the full intra-service contradiction set (ia4a rules), not
@@ -78,9 +107,9 @@ def discrepancies(rows,conflicts,lang="en"):
    f"{'Avisos de revisión abiertos' if es else 'Open review warnings'}: {len(review)}. "
    f"{'Contradicciones internas (reglas ia4a + esta página)' if es else 'Internal contradictions (ia4a + this page rules)'}: {len(contra)}. "
    f"{'Tarjeta' if es else 'Card'}: {'sin' if es else 'no'}={counts['False']}, {'con' if es else 'yes'}={counts['True']}, {'no consta' if es else 'not stated'}={counts['None']}.</p>")
- if errors: body+="<h2>Errors</h2><ul>"+"".join(f"<li>{esc(e)}</li>" for e in errors[:100])+"</ul>"
- if review: body+=f"<h2>{'Avisos de revisión' if es else 'Review warnings'}</h2><ul>"+"".join(f"<li>{esc(w)}</li>" for w in review)+"</ul>"
- body+="<ul>"+"".join(f"<li><a href='/services/{esc(i)}/'>{esc(i)}</a>: {esc(r)}</li>" for i,r in contra[:200])+"</ul>"
+ if errors: body+=f"<h2>{'Errores' if es else 'Errors'}</h2><ul>"+"".join(f"<li>{esc(_es_line(e) if es else e)}</li>" for e in errors[:100])+"</ul>"
+ if review: body+=f"<h2>{'Avisos de revisión' if es else 'Review warnings'}</h2><ul>"+"".join(f"<li>{esc(_es_line(w) if es else w)}</li>" for w in review)+"</ul>"
+ body+=f"<h2>{'Contradicciones internas' if es else 'Internal contradictions'}</h2><ul>"+"".join(f"<li><a href='/services/{esc(i)}/'>{esc(i)}</a>: {esc(_es_line(r) if es else r)}</li>" for i,r in contra[:200])+"</ul>"
  if conflicts: body+="<pre>"+esc(json.dumps(conflicts,indent=1)[:8000])+"</pre>"
  body+=f"<p>{'Nada se corrige en silencio: cada discrepancia queda publicada hasta resolverla con fuente oficial.' if es else 'Nothing is silently fixed: each discrepancy stays published until resolved with an official source.'}</p>"
  return page("Discrepancias" if es else "Discrepancies",lang,body,kind="discrepancies")

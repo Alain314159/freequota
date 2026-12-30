@@ -1208,7 +1208,7 @@
    },
    {
     "date": "2026-12-10",
-    "service_id": null,
+    "service_id": "stability-ai",
     "historical": true,
     "service": "Stability AI",
     "summary": "Image APIs retired.",
@@ -1218,7 +1218,7 @@
    },
    {
     "date": "2026-12-01",
-    "service_id": null,
+    "service_id": "remove-bg",
     "historical": true,
     "service": "Remove.bg",
     "summary": "Standalone service closed.",
@@ -1246,7 +1246,7 @@
    },
    {
     "date": "2026-11-16",
-    "service_id": null,
+    "service_id": "lemon-squeezy",
     "historical": true,
     "service": "Lemon Squeezy",
     "summary": "Closed to new stores; processing ends 2027-03-31.",
@@ -1265,7 +1265,7 @@
    },
    {
     "date": "2026-11-01",
-    "service_id": null,
+    "service_id": "hugging-face",
     "historical": true,
     "service": "Hugging Face",
     "summary": "Free monthly inference credit removed; free accounts now get none.",
@@ -1284,7 +1284,7 @@
    },
    {
     "date": "2026-09-30",
-    "service_id": null,
+    "service_id": "youper",
     "historical": true,
     "service": "Youper",
     "summary": "Shut down.",
@@ -1348,7 +1348,7 @@
    },
    {
     "date": "2026-07-01",
-    "service_id": null,
+    "service_id": "strapi-cloud",
     "historical": true,
     "service": "Strapi Cloud",
     "summary": "Free plan sunset; signups stopped, projects deleted 2026-09-01.",
@@ -1420,8 +1420,8 @@
   "0-30": 628
  },
  "provider_budget": {
-  "total_reverify_minutes": 6314,
-  "total_reverify_hours": 105.2,
+  "total_reverify_minutes": 6358,
+  "total_reverify_hours": 106.0,
   "infra_cost_usd": 0,
   "maintenance_note": "Cloudflare free tier + GitHub Actions; cost is agent/human minutes, not cash",
   "items": [
@@ -1431,7 +1431,32 @@
     "due_in_days": 0
    },
    {
+    "id": "deepgram",
+    "reverify_minutes": 8,
+    "due_in_days": 0
+   },
+   {
+    "id": "typesense-cloud",
+    "reverify_minutes": 11,
+    "due_in_days": 0
+   },
+   {
+    "id": "deepl-api-developer",
+    "reverify_minutes": 6,
+    "due_in_days": 0
+   },
+   {
+    "id": "perplexity-api",
+    "reverify_minutes": 8,
+    "due_in_days": 0
+   },
+   {
     "id": "venice-ai",
+    "reverify_minutes": 8,
+    "due_in_days": 0
+   },
+   {
+    "id": "ai21",
     "reverify_minutes": 8,
     "due_in_days": 0
    },
@@ -1446,13 +1471,63 @@
     "due_in_days": 0
    },
    {
+    "id": "fal-ai",
+    "reverify_minutes": 10,
+    "due_in_days": 0
+   },
+   {
     "id": "runway",
     "reverify_minutes": 8,
     "due_in_days": 0
    },
    {
+    "id": "hailuo-minimax",
+    "reverify_minutes": 6,
+    "due_in_days": 0
+   },
+   {
+    "id": "runware",
+    "reverify_minutes": 9,
+    "due_in_days": 0
+   },
+   {
+    "id": "gladia",
+    "reverify_minutes": 11,
+    "due_in_days": 0
+   },
+   {
+    "id": "speechmatics",
+    "reverify_minutes": 11,
+    "due_in_days": 0
+   },
+   {
+    "id": "rev-ai",
+    "reverify_minutes": 15,
+    "due_in_days": 0
+   },
+   {
     "id": "trae",
     "reverify_minutes": 12,
+    "due_in_days": 0
+   },
+   {
+    "id": "baseten",
+    "reverify_minutes": 9,
+    "due_in_days": 0
+   },
+   {
+    "id": "akash-network",
+    "reverify_minutes": 9,
+    "due_in_days": 0
+   },
+   {
+    "id": "serper",
+    "reverify_minutes": 11,
+    "due_in_days": 0
+   },
+   {
+    "id": "steel-dev",
+    "reverify_minutes": 9,
     "due_in_days": 0
    },
    {
@@ -1466,8 +1541,28 @@
     "due_in_days": 0
    },
    {
+    "id": "captions",
+    "reverify_minutes": 15,
+    "due_in_days": 0
+   },
+   {
+    "id": "beatoven",
+    "reverify_minutes": 13,
+    "due_in_days": 0
+   },
+   {
+    "id": "copymonkey",
+    "reverify_minutes": 9,
+    "due_in_days": 0
+   },
+   {
     "id": "genspark",
     "reverify_minutes": 11,
+    "due_in_days": 0
+   },
+   {
+    "id": "agentgpt",
+    "reverify_minutes": 13,
     "due_in_days": 0
    },
    {
@@ -1483,6 +1578,16 @@
    {
     "id": "enhancv",
     "reverify_minutes": 9,
+    "due_in_days": 0
+   },
+   {
+    "id": "ltx-studio",
+    "reverify_minutes": 9,
+    "due_in_days": 0
+   },
+   {
+    "id": "kilo-code",
+    "reverify_minutes": 13,
     "due_in_days": 0
    },
    {
@@ -1566,112 +1671,7 @@
     "due_in_days": 77
    },
    {
-    "id": "typesense-cloud",
-    "reverify_minutes": 11,
-    "due_in_days": 77
-   },
-   {
     "id": "cloudflare-pages",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "cloudflare-r2",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "cloudflare-d1",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "netlify",
-    "reverify_minutes": 6,
-    "due_in_days": 77
-   },
-   {
-    "id": "render",
-    "reverify_minutes": 6,
-    "due_in_days": 77
-   },
-   {
-    "id": "deno-deploy",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "appwrite-cloud",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
-    "id": "supabase",
-    "reverify_minutes": 6,
-    "due_in_days": 77
-   },
-   {
-    "id": "firebase",
-    "reverify_minutes": 6,
-    "due_in_days": 77
-   },
-   {
-    "id": "mixpanel",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "ably",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "aiven",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "figma",
-    "reverify_minutes": 6,
-    "due_in_days": 77
-   },
-   {
-    "id": "airtable",
-    "reverify_minutes": 6,
-    "due_in_days": 77
-   },
-   {
-    "id": "bugsnag",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
-    "id": "alwaysdata",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
-    "id": "northflank",
-    "reverify_minutes": 9,
-    "due_in_days": 77
-   },
-   {
-    "id": "replit",
-    "reverify_minutes": 6,
-    "due_in_days": 77
-   },
-   {
-    "id": "leonardo-ai",
-    "reverify_minutes": 15,
-    "due_in_days": 77
-   },
-   {
-    "id": "openrouteservice",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
-    "id": "grafana-cloud",
     "reverify_minutes": 9,
     "due_in_days": 77
    }
@@ -1759,7 +1759,7 @@
    "quota_present": true,
    "model_benchmark": "Paid flagship Mistral Large 4: AA Intelligence Index v5 26 (read 2026-12-14/17); no free API tier, so this is not a free-model score",
    "benchmark_is_free_model": false,
-   "evidence_freshness": 94.8,
+   "evidence_freshness": 95.5,
    "card_known": true,
    "geography_state": "restricted_countries_named"
   }
@@ -1897,22 +1897,22 @@
     "field": "free_tier",
     "value": "No free API usage: Free mode monthly allowance for Vibe/Studio only; API requests fail HTTP 402 until prepaid credits or Pro/Max/Team plan (Max = 5x Pro usage in Vibe and API; Pro/Max Vibe has weekly limit)",
     "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
-    "verified_at": "2026-12-23",
-    "evidence_freshness": 94.8
+    "verified_at": "2026-12-24",
+    "evidence_freshness": 95.5
    },
    {
     "field": "card_required",
     "value": true,
     "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
-    "verified_at": "2026-12-23",
-    "evidence_freshness": 94.8
+    "verified_at": "2026-12-24",
+    "evidence_freshness": 95.5
    },
    {
     "field": "regions",
     "value": "No supported-country list published; commercial terms require that neither the customer nor its personnel be located in or organized under the laws of any country/region subject to comprehensive sanctions or embargoes by the EU, United States or Singapore, naming Cuba, Iran, North Korea, Syria, and the Crimea, Donetsk and Luhansk regions of Ukraine.",
     "source_url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
-    "verified_at": "2026-12-23",
-    "evidence_freshness": 94.8
+    "verified_at": "2026-12-24",
+    "evidence_freshness": 95.5
    }
   ]
  },
@@ -1933,7 +1933,7 @@
    {
     "category": "ai-productivity",
     "n": 30,
-    "card_unknown": 5
+    "card_unknown": 9
    },
    {
     "category": "ai-education",
