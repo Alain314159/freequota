@@ -279,7 +279,7 @@ check("cycle7 donate/stack/search/compare/css regressions", () => {
   assert.ok(/\.compare-section \.unknown-count,\.stack-bar \.unknown-count\{margin:8px/.test(css));
   const deepl = data.find(s=>s.id==="deepl-api-developer"), venice = data.find(s=>s.id==="venice-ai");
   assert.equal(venice.access_type, "app");
-  assert.ok(data.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_provisional===true));
+  assert.ok(data.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_provisional===false));
 });
 console.log("cycle7 checks passed");
 

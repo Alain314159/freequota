@@ -108,7 +108,7 @@ test("cycle7 limit clamp metadata and provisional coverage0", () => {
   const hi = searchServices({ limit: 1000 }); assert.equal(hi.limit, 100); assert.equal(hi.limit_clamped, true);
   assert.equal(searchServices({ limit: 5 }).limit_clamped, false);
   const noFree = searchServices({ free: false, limit: 100 }).results;
-  assert.ok(noFree.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_score===null && s.generosity_provisional===true));
+  assert.ok(noFree.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_score===null && s.generosity_provisional===false));
 });
 
 test("cycle13 card=unknown, MCP card_status, since 400/isError", () => {

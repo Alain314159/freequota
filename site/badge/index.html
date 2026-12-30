@@ -41,11 +41,11 @@ FreeQuota page URL, <code>/services/&lt;id&gt;/</code>). Example
 onerror="this.onerror=null;this.src='/badge-static/free-tier-unknown.svg'"
 alt="free tier badge example"></p>
 <p>If the live badge cannot load, the HTML snippet below falls back to a
-grey "unknown" badge automatically — never to a green verified claim. <strong>Recommended no-dependency
-option:</strong> the <a href="#static-badge">static badge</a> further
-down — it makes no live request to our worker at all, so it can never
-break if the worker is down; the trade-off is that it carries no
-verification date.</p>
+grey "unknown" badge automatically — never to a green verified claim.
+<strong>The live dated badge above is the recommended option:</strong>
+it expires/turns red when the dataset changes. The
+<a href="#static-badge">static badge</a> below never expires and carries
+no date, so it can keep claiming "verified" after a free tier dies.</p>
 <p>Markdown:</p>
 <pre><code>[![Free tier verified by FreeQuota](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg)](https://freequota.pages.dev/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
@@ -54,13 +54,13 @@ verification date.</p>
 with its id and date filled in. A badge is never sold and never affects
 ranking or verification — it only reports what the dataset already
 says, dated.</p>
-<h2 id="static-badge">Static badge (recommended, no dependency)</h2>
-<p>Undated and dependency-free: no live request to our worker, nothing
-to break if it is down. Recommended unless you specifically want the
-dated live badge above:</p>
+<h2 id="static-badge">Static badge (snapshot, never expires)</h2>
+<p>Undated and dependency-free, but it is a snapshot: it never expires
+and will not turn red if the free tier disappears. Prefer the live
+dated badge above; use this only if you re-check it yourself:</p>
 <p><img src="/badge-static/free-tier-verified.svg"
-alt="free tier: verified by FreeQuota"></p>
-<pre><code>[![Free tier verified by FreeQuota](https://freequota.pages.dev/badge-static/free-tier-verified.svg)](https://freequota.pages.dev/)</code></pre>
+alt="FreeQuota static badge snapshot (undated, may be stale)"></p>
+<pre><code>[![FreeQuota static badge snapshot, undated](https://freequota.pages.dev/badge-static/free-tier-verified.svg)](https://freequota.pages.dev/)</code></pre>
 <pre><code>&lt;a href="https://freequota.pages.dev/"&gt;&lt;img src="https://freequota.pages.dev/badge-static/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>Not listed yet?</h2>
 <p>If your service is missing or its limits changed, open an issue or PR

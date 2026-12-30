@@ -13,6 +13,7 @@ import { handleClaim } from "./claim.js";
 import { handleAccount } from "./account.js";
 import { handleTrust, badgeReviewState } from "./trust.js";
 import { handleCommunity } from "./community.js";
+import { CARD_STEPS, CATEGORIES as SPONSOR_CATEGORIES, stepsPublic } from "./sponsor-steps.js";
 import { withCache, CACHE_VERSION } from "./cache-proxy.js";
 // Independent public BSC endpoints. Verification needs RPC_QUORUM of them
 // agreeing (see decideQuorum); one down or lying endpoint can neither
@@ -100,7 +101,7 @@ async function ensureSponsors(env) {
       ["guarantee_target", "INTEGER NOT NULL DEFAULT 50"], ["price_locked_until", "INTEGER"],
       ["extension_starts_at", "INTEGER"], ["extension_ends_at", "INTEGER"],
       ["extension_granted_at", "INTEGER"], ["extension_reason", "TEXT"],
-      ["step", "TEXT"], ["category", "TEXT"]])
+      ["step", "TEXT"], ["category", "TEXT"], ["bonus_ends_at", "INTEGER"]])
     if (!cols.has(name)) await env.DB.prepare(`ALTER TABLE sponsors ADD COLUMN ${name} ${ddl}`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS sponsor_metrics_daily(
     sponsor_id INTEGER NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL,
@@ -146,10 +147,11 @@ async function evaluateSponsorExtensions(env, now = Date.now()) {
   for (const row of rows) {
     if (!row.ends_at || now <= row.ends_at || row.extension_granted_at) continue;
     if (await firstPeriodClicks(env, row) >= (row.guarantee_target || SPONSOR_CLICK_GUARANTEE)) continue;
-    const extEnds = row.ends_at + SPONSOR_PERIOD_DAYS * 86400e3;
+    const extStarts = Math.max(row.ends_at, row.bonus_ends_at || 0);
+    const extEnds = extStarts + SPONSOR_PERIOD_DAYS * 86400e3;
     const upd = await env.DB.prepare(`UPDATE sponsors SET extension_starts_at=?, extension_ends_at=?,
       extension_granted_at=?, extension_reason='click_guarantee' WHERE id=? AND extension_granted_at IS NULL`)
-      .bind(row.ends_at, extEnds, now, row.id).run();
+      .bind(extStarts, extEnds, now, row.id).run();
     granted += upd.meta.changes;
   }
   return granted;
@@ -235,7 +237,8 @@ export async function poll(env) {
       // automatically (amount must be exactly 29 USDT) and keep it off
       // the donors wall and out of the donation total.
       if (sponsor) {
-        if (sponsor.status === "accepted" && sponsorPaymentCheck([p]).ok) {
+        if (sponsor.status === "accepted" &&
+            sponsorPaymentCheck([p], sponsor.amount_micro).ok) {
           await env.DB.prepare(`UPDATE sponsors SET status='paid', log_index=?, block_number=?,
             from_addr=?, paid_confirmed_at=? WHERE id=?`)
             .bind(p.log_index, p.block_number, p.from_addr, Date.now(), sponsor.id).run();
@@ -248,7 +251,10 @@ export async function poll(env) {
       if (existing) continue;
       const pledges = (await env.DB.prepare(
         "SELECT * FROM pledges WHERE status='active' AND expires_at>? ORDER BY created_at").bind(Date.now() - 72 * 3600e3).all()).results;
-      const match = pledges.find(pl => matchesPledge(p.amount_micro, pl.amount_micro));
+      const pledgeMatches = pledges.filter(pl => matchesPledge(p.amount_micro, pl.amount_micro));
+      // Ambiguous suffix (more than one active pledge could claim this
+      // amount) never guesses a name: record anonymous, manual review.
+      const match = pledgeMatches.length === 1 ? pledgeMatches[0] : null;
       const ins = await env.DB.prepare(
         "INSERT OR IGNORE INTO donations(tx_hash,log_index,block_number,from_addr,amount_micro,name,pledge_id,created_at) VALUES(?,?,?,?,?,?,?,?)")
         .bind(p.tx_hash, p.log_index, p.block_number, p.from_addr, p.amount_micro, match?.name ?? null, match?.id ?? null, Date.now()).run();
@@ -283,7 +289,7 @@ async function pledge(req, env) {
   for (let i = 0; i < 20; i++) {
     const code = 1000 + Math.floor(Math.random() * 9000);
     const amountMicro = pledgeAmountMicro(base, code);
-    const clash = await env.DB.prepare("SELECT id FROM pledges WHERE amount_micro=? AND status='active' AND expires_at>?")
+    const clash = await env.DB.prepare("SELECT id FROM pledges WHERE amount_micro=? AND expires_at>?")
       .bind(amountMicro, now - 30 * 86400e3).first(); // 30d quarantine
     if (clash) continue;
     await env.DB.prepare("INSERT INTO pledges(code,base_usdt,amount_micro,name,ip_hash,created_at,expires_at) VALUES(?,?,?,?,?,?,?)")
@@ -296,6 +302,10 @@ async function pledge(req, env) {
 }
 
 async function claim(req, env) {
+  const bk = "donate-claim:" + (await ipHashToday(req, env)) + ":" +
+    Math.floor(Date.now() / 60000);
+  const bn = (rateBuckets.get(bk) || 0) + 1; rateBuckets.set(bk, bn);
+  if (bn > 10) return json({ error: "rate limited" }, 429);
   const body = await req.json().catch(() => ({}));
   const f = filterName(body.name); if (!f.ok || !f.name) return json({ error: f.error || "name required" }, 400);
   if (!/^0x[0-9a-fA-F]{64}$/.test(body.tx_hash || "")) return json({ error: "bad tx hash" }, 400);
@@ -335,6 +345,19 @@ async function sponsorRegister(req, env) {
     return json({ error: "copy must be manually approved before registering (copy_approved: true)" }, 400);
   const copy = validateSponsorCopy(body);
   if (!copy.ok) return json({ error: copy.error }, 400);
+  // Step/category/amount are honoured, never silently ignored. Only
+  // card steps live in this registry; fast-track/relaunch/coupon are
+  // manual fulfilment and are rejected here instead of becoming a card.
+  let step = body.step == null ? null : String(body.step);
+  if (step && !CARD_STEPS[step])
+    return json({ error: `step must be one of: ${Object.keys(CARD_STEPS).join(", ")} (fast_track/relaunch/verified_coupon are manual, not sponsor cards)` }, 400);
+  let category = body.category == null ? null : String(body.category);
+  if (step === "category_sponsor") {
+    if (!SPONSOR_CATEGORIES.includes(category))
+      return json({ error: `category_sponsor requires category one of: ${SPONSOR_CATEGORIES.join(", ")}` }, 400);
+  } else if (category != null) {
+    return json({ error: "category is only valid with step=category_sponsor" }, 400);
+  }
   let txHash = null;
   if (body.tx_hash != null && body.tx_hash !== "") {
     if (!/^0x[0-9a-fA-F]{64}$/.test(body.tx_hash)) return json({ error: "bad tx hash" }, 400);
@@ -343,27 +366,45 @@ async function sponsorRegister(req, env) {
   await ensureSponsors(env);
   const now = Date.now();
   const rows = (await env.DB.prepare("SELECT * FROM sponsors ORDER BY id").all()).results;
-  const blocking = rows.filter(r => sponsorBlocksSlot(r, now));
-  if (blocking.length >= SPONSOR_SLOTS) return json({ error: "all sponsor slots taken",
-    slots_total: SPONSOR_SLOTS, slots_used: blocking.length }, 409);
+  const foundingTaken = rows.filter(r => r.status !== "cancelled" &&
+    (r.founding || r.step === "founding")).length;
+  if (!step) step = foundingTaken < SPONSOR_SLOTS ? "founding" : "regular";
+  if (step === "founding" && foundingTaken >= SPONSOR_SLOTS)
+    return json({ error: "founding slots are taken; register as regular (49 USDT)" }, 409);
+  const spec = CARD_STEPS[step];
+  const amountMicro = spec.price_usdt * 1000000;
+  if (body.amount_usdt != null && Number(body.amount_usdt) !== spec.price_usdt)
+    return json({ error: `amount_usdt must be exactly ${spec.price_usdt} for step ${step}` }, 400);
+  if (body.amount_micro != null && Number(body.amount_micro) !== amountMicro)
+    return json({ error: `amount_micro must be exactly ${amountMicro} for step ${step}` }, 400);
+  if (body.period_days != null && Number(body.period_days) !== spec.period_days)
+    return json({ error: `period_days must be ${spec.period_days} for step ${step}` }, 400);
+  const blocking = rows.filter(r => sponsorBlocksSlot(r, now) &&
+    (step === "category_sponsor"
+      ? r.step === "category_sponsor" && r.category === category
+      : r.step !== "category_sponsor"));
+  const slotsTotal = step === "category_sponsor" ? 1 : SPONSOR_SLOTS;
+  if (blocking.length >= slotsTotal) return json({ error: "all sponsor slots taken",
+    slots_total: slotsTotal, slots_used: blocking.length, step, category }, 409);
   if (txHash && rows.some(r => r.tx_hash === txHash))
     return json({ error: "tx hash already registered to another sponsor" }, 409);
   const token = [...crypto.getRandomValues(new Uint8Array(32))]
     .map(x => x.toString(16).padStart(2, "0")).join("");
-  const founding = rows.filter(r => r.status !== "cancelled").length < SPONSOR_SLOTS ? 1 : 0;
+  const founding = step === "founding" ? 1 : 0;
   const priceLockedUntil = founding ? addMonthsMs(now, SPONSOR_PRICE_LOCK_MONTHS) : null;
   const ins = await env.DB.prepare(`INSERT INTO sponsors(name,tagline,link,amount_micro,period_days,
     status,copy_approved_at,accepted_at,reserved_until,tx_hash,confirm_token_hash,logo_url,
-    founding,guarantee_target,price_locked_until)
-    VALUES(?,?,?,?,?,'accepted',?,?,?,?,?,?,?,?,?)`)
-    .bind(copy.name, copy.tagline, copy.link, SPONSOR_AMOUNT_MICRO, SPONSOR_PERIOD_DAYS,
+    founding,guarantee_target,price_locked_until,step,category)
+    VALUES(?,?,?,?,?,'accepted',?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(copy.name, copy.tagline, copy.link, amountMicro, spec.period_days,
       now, now, now + SPONSOR_RESERVE_MS, txHash, await sha(token), copy.logo_url,
-      founding, SPONSOR_CLICK_GUARANTEE, priceLockedUntil).run();
+      founding, SPONSOR_CLICK_GUARANTEE, priceLockedUntil, step, category).run();
   return json({ ok: true, sponsor_id: ins.meta.last_row_id, status: "accepted",
-    amount_usdt: "29.000000", period_days: SPONSOR_PERIOD_DAYS, address: ADDR,
-    network: "BNB Smart Chain (BEP-20)", token: "USDT",
+    step, category, amount_usdt: spec.price_usdt.toFixed(6),
+    period_days: spec.period_days, bonus_days: spec.bonus_days || 0,
+    address: ADDR, network: "BNB Smart Chain (BEP-20)", token: "USDT",
     reserved_until: new Date(now + SPONSOR_RESERVE_MS).toISOString(),
-    confirm_token: token, founding: !!founding, slots_total: SPONSOR_SLOTS,
+    confirm_token: token, founding: !!founding,
     click_guarantee: SPONSOR_CLICK_GUARANTEE,
     price_locked_until: priceLockedUntil ? new Date(priceLockedUntil).toISOString() : null,
     note: "Give confirm_token to the sponsor to submit the payment hash; payment is then verified automatically. Copy stays unpublished until /api/sponsor/live." });
@@ -408,7 +449,7 @@ async function sponsorConfirm(req, env) {
   if (clash) return json({ error: "tx hash already registered to another sponsor" }, 409);
   const v = await verifyTransferTx(txHash);
   if (!v.ok) return verificationError(v);
-  const check = sponsorPaymentCheck(v.transfers);
+  const check = sponsorPaymentCheck(v.transfers, sponsor.amount_micro);
   if (!check.ok) return json({ error: check.error }, 400);
   const p = check.transfer, now = Date.now();
   await env.DB.prepare(`UPDATE sponsors SET status='paid', tx_hash=?, log_index=?, block_number=?,
@@ -418,7 +459,8 @@ async function sponsorConfirm(req, env) {
   // the hash was attached, remove it from the wall and the total.
   const removed = await env.DB.prepare("DELETE FROM donations WHERE lower(tx_hash)=?").bind(txHash).run();
   return json({ ok: true, sponsor_id: sponsor.id, status: "paid",
-    amount_usdt: "29.000000", confirmations: v.confirmations, block_number: v.block_number,
+    amount_usdt: (sponsor.amount_micro / 1000000).toFixed(6),
+    confirmations: v.confirmations, block_number: v.block_number,
     donation_rows_removed: removed.meta.changes,
     note: "Payment confirmed automatically. The 30 days start when the card goes live (admin: /api/sponsor/live)." });
 }
@@ -432,13 +474,28 @@ async function sponsorLive(req, env) {
   if (sponsor.status !== "paid")
     return json({ error: "only a paid sponsor can go live", status: sponsor.status }, 409);
   const starts = body.starts_at ? Date.parse(body.starts_at) : Date.now();
-  if (!Number.isFinite(starts)) return json({ error: "bad starts_at" }, 400);
-  const ends = starts + sponsor.period_days * 86400e3;
-  await env.DB.prepare(`UPDATE sponsors SET status='live', starts_at=?, ends_at=?,
-    guarantee_target=COALESCE(guarantee_target,?) WHERE id=?`)
-    .bind(starts, ends, SPONSOR_CLICK_GUARANTEE, sponsor.id).run();
+  if (!Number.isFinite(starts) || starts > Date.now() + 90 * 86400e3 ||
+      starts < Date.now() - 90 * 86400e3)
+    return json({ error: "starts_at must be within 90 days of now" }, 400);
+  const periodDays = Number(sponsor.period_days) || SPONSOR_PERIOD_DAYS;
+  const ends = starts + periodDays * 86400e3;
+  // Founding bonus: first 3 founding sponsors get +30 bonus days in the
+  // same slot, recorded separately so the click guarantee (first paid
+  // period) is not conflated with it.
+  const bonusEnds = sponsor.founding ? ends + 30 * 86400e3 : null;
+  if (sponsor.step === "category_sponsor") {
+    const rows = (await env.DB.prepare("SELECT * FROM sponsors WHERE id<>?").bind(sponsor.id).all()).results;
+    if (rows.some(r => r.step === "category_sponsor" && r.category === sponsor.category &&
+        sponsorEffectiveStatus(r, Math.max(Date.now(), starts)) === "live"))
+      return json({ error: "category slot already live" }, 409);
+  }
+  const upd = await env.DB.prepare(`UPDATE sponsors SET status='live', starts_at=?, ends_at=?,
+    bonus_ends_at=?, guarantee_target=COALESCE(guarantee_target,?) WHERE id=? AND status='paid'`)
+    .bind(starts, ends, bonusEnds, SPONSOR_CLICK_GUARANTEE, sponsor.id).run();
+  if (!upd.meta.changes) return json({ error: "sponsor is no longer paid" }, 409);
   return json({ ok: true, sponsor_id: sponsor.id, status: "live",
-    starts_at: new Date(starts).toISOString(), ends_at: new Date(ends).toISOString() });
+    starts_at: new Date(starts).toISOString(), ends_at: new Date(ends).toISOString(),
+    bonus_ends_at: bonusEnds ? new Date(bonusEnds).toISOString() : null });
 }
 
 async function sponsorCancel(req, env) {
@@ -461,6 +518,10 @@ async function sponsorPublic(env, row, now) {
     logo_url: row.logo_url || null, founding: !!row.founding,
     starts_at: row.starts_at ? new Date(row.starts_at).toISOString() : null,
     ends_at: row.ends_at ? new Date(row.ends_at).toISOString() : null,
+    step: row.step || (row.founding ? "founding" : "regular"),
+    category: row.category || null,
+    amount_usdt: row.amount_micro ? (row.amount_micro / 1000000).toFixed(6) : null,
+    bonus_ends_at: row.bonus_ends_at ? new Date(row.bonus_ends_at).toISOString() : null,
     extension_ends_at: row.extension_ends_at ? new Date(row.extension_ends_at).toISOString() : null,
     price_locked_until: row.price_locked_until ? new Date(row.price_locked_until).toISOString() : null,
     guarantee: sponsorGuarantee(row, clicks, now) };
@@ -485,7 +546,8 @@ async function sponsorStatus(env) {
     slots_available: Math.max(0, SPONSOR_SLOTS - used),
     slot_available: used < SPONSOR_SLOTS,
     slot_status: live.length ? "live" : used ? "reserved" : "available",
-    price_usdt: "29.000000", period_days: SPONSOR_PERIOD_DAYS,
+    price_usdt: "29.000000", regular_price_usdt: "49.000000",
+    period_days: SPONSOR_PERIOD_DAYS, steps: stepsPublic(),
     click_guarantee: SPONSOR_CLICK_GUARANTEE,
     // Copy is only public once the card is live (or in the archive).
     current: currents[0] || null, currents, archive, category_sponsors,
@@ -497,10 +559,15 @@ async function sponsorExtend(req, env) {
   await ensureSponsors(env);
   const sponsor = await env.DB.prepare("SELECT * FROM sponsors WHERE id=?").bind(body.sponsor_id).first();
   if (!sponsor) return json({ error: "sponsor not found" }, 404);
+  if (!["live"].includes(sponsor.status) || !sponsor.starts_at)
+    return json({ error: "only a sponsor that has gone live can be extended",
+      status: sponsor.status }, 409);
   const days = Number(body.days ?? SPONSOR_PERIOD_DAYS);
   if (!Number.isInteger(days) || days < 1 || days > 90) return json({ error: "days must be 1..90" }, 400);
-  const base = Math.max(Date.now(), sponsor.extension_ends_at || sponsor.ends_at || Date.now());
-  const starts = sponsor.extension_starts_at || sponsor.ends_at || Date.now();
+  const base = Math.max(Date.now(), sponsor.extension_ends_at || 0,
+    sponsor.bonus_ends_at || 0, sponsor.ends_at || 0);
+  const starts = sponsor.extension_starts_at ||
+    Math.max(sponsor.ends_at || 0, sponsor.bonus_ends_at || 0) || Date.now();
   const ends = base + days * 86400e3;
   await env.DB.prepare(`UPDATE sponsors SET status='live', extension_starts_at=?, extension_ends_at=?,
     extension_granted_at=?, extension_reason=? WHERE id=?`)

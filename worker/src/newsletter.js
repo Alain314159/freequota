@@ -52,9 +52,14 @@ export function validateSubscribe(body) {
   const email = v.email;
   let categories = [];
   if (body.categories != null) {
-    if (!Array.isArray(body.categories) || body.categories.length > 20)
-      return { error: "categories must be an array of at most 20 category ids" };
+    if (!Array.isArray(body.categories))
+      return { error: "categories must be an array of category ids" };
     categories = [...new Set(body.categories.map(c => String(c)))];
+    // All 59 categories are selectable; selecting every one means "all"
+    // (empty filter), not an error at an arbitrary 20 cap.
+    if (categories.length > NEWSLETTER_CATEGORIES.length)
+      return { error: `categories must be at most ${NEWSLETTER_CATEGORIES.length} category ids` };
+    if (categories.length === NEWSLETTER_CATEGORIES.length) categories = [];
     const bad = categories.filter(c => !NEWSLETTER_CATEGORIES.includes(c));
     if (bad.length) return { error: "unknown categories: " + bad.join(", ") };
   }
@@ -149,6 +154,12 @@ export async function ensureNewsletter(env) {
     locale TEXT NOT NULL DEFAULT 'en',
     consent_at INTEGER NOT NULL, confirmed_at INTEGER,
     created_at INTEGER NOT NULL, last_confirm_sent_at INTEGER)`).run();
+  const cols = new Set(((await env.DB.prepare(
+    "PRAGMA table_info(newsletter_subscribers)").all()).results || []).map(r => r.name));
+  for (const [n, ddl] of [["pending_categories", "TEXT"], ["pending_locale", "TEXT"],
+      ["confirm_token_hash", "TEXT"], ["confirm_expires_at", "INTEGER"]])
+    if (!cols.has(n))
+      await env.DB.prepare(`ALTER TABLE newsletter_subscribers ADD COLUMN ${n} ${ddl}`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS newsletter_outbox(
     id INTEGER PRIMARY KEY, subscriber_id INTEGER NOT NULL,
     kind TEXT NOT NULL, -- confirm|issue
@@ -204,9 +215,38 @@ async function subscribe(req, env, now) {
   await ensureNewsletter(env);
   const existing = await env.DB.prepare(
     "SELECT * FROM newsletter_subscribers WHERE email=?").bind(v.email).first();
-  if (existing?.status === "active")
-    return json({ ok: true, status: "active", already: true,
+  if (existing?.status === "active") {
+    // Resubscribe with new preferences: do not ignore them, and do not
+    // apply them pre-auth either. Queue a confirmation; prefs apply
+    // only when the inbox owner clicks (confirm token, 7-day expiry).
+    const curCats = JSON.parse(existing.categories || "[]");
+    const same = JSON.stringify([...curCats].sort()) ===
+        JSON.stringify([...v.categories].sort()) &&
+      (existing.locale || "en") === v.locale;
+    if (same) return json({ ok: true, status: "active", already: true,
       note: "Already subscribed; one issue a week at most, only with verified changes." });
+    if (existing.last_confirm_sent_at &&
+        now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS)
+      return json({ ok: true, status: "active", throttled: true,
+        note: "A preference-confirmation email was already queued recently." });
+    const token = newToken();
+    await env.DB.prepare(`UPDATE newsletter_subscribers SET pending_categories=?,
+      pending_locale=?, confirm_token_hash=?, confirm_expires_at=?,
+      last_confirm_sent_at=? WHERE id=?`)
+      .bind(JSON.stringify(v.categories), v.locale, await sha(token),
+        now + 7 * 86400e3, now, existing.id).run();
+    const origin = new URL(req.url).origin;
+    const confirmUrl = `${origin}/api/newsletter/confirm?token=${token}`;
+    const unsubUrl = await signedUnsub(env, existing);
+    await env.DB.prepare(`INSERT INTO newsletter_outbox(subscriber_id,kind,payload,created_at)
+      VALUES(?,'confirm',?,?)`).bind(existing.id, JSON.stringify({
+        to: v.email, ...confirmEmail(confirmUrl, unsubUrl, v.locale),
+        confirm_url: confirmUrl, unsubscribe_url: unsubUrl,
+        list_unsubscribe_post: true,
+      }), now).run();
+    return json({ ok: true, status: "pending_confirmation",
+      note: "Preference change queued for confirmation; current preferences stay until you click the link." });
+  }
   if (existing && existing.last_confirm_sent_at &&
       now - existing.last_confirm_sent_at < CONFIRM_RESEND_MIN_MS)
     return json({ ok: true, status: "pending_confirmation", throttled: true,
@@ -215,14 +255,18 @@ async function subscribe(req, env, now) {
   let id;
   if (existing) {
     await env.DB.prepare(`UPDATE newsletter_subscribers SET token_hash=?, categories=?,
-      locale=?, consent_at=?, last_confirm_sent_at=? WHERE id=?`)
-      .bind(await sha(token), JSON.stringify(v.categories), v.locale, now, now, existing.id).run();
+      locale=?, consent_at=?, last_confirm_sent_at=?, confirm_token_hash=?,
+      confirm_expires_at=?, pending_categories=NULL, pending_locale=NULL WHERE id=?`)
+      .bind(await sha(token), JSON.stringify(v.categories), v.locale, now, now,
+        await sha(token), now + 7 * 86400e3, existing.id).run();
     id = existing.id;
   } else {
     const ins = await env.DB.prepare(`INSERT INTO newsletter_subscribers
-      (email,status,token_hash,categories,locale,consent_at,created_at,last_confirm_sent_at)
-      VALUES(?,'pending',?,?,?,?,?,?)`)
-      .bind(v.email, await sha(token), JSON.stringify(v.categories), v.locale, now, now, now).run();
+      (email,status,token_hash,categories,locale,consent_at,created_at,last_confirm_sent_at,
+       confirm_token_hash,confirm_expires_at)
+      VALUES(?,'pending',?,?,?,?,?,?,?,?)`)
+      .bind(v.email, await sha(token), JSON.stringify(v.categories), v.locale, now, now, now,
+        await sha(token), now + 7 * 86400e3).run();
     id = ins.meta.last_row_id;
   }
   const origin = new URL(req.url).origin;
@@ -246,11 +290,36 @@ async function byToken(env, token) {
 }
 
 async function confirm(req, env, now) {
-  const row = await byToken(env, new URL(req.url).searchParams.get("token"));
+  let token = new URL(req.url).searchParams.get("token");
+  if (req.method === "POST") {
+    const form = await req.formData().catch(() => null);
+    token = String(form?.get("token") || token || "");
+  }
+  await ensureNewsletter(env);
+  let row = null;
+  if (/^[0-9a-f]{64}$/.test(token || ""))
+    row = await env.DB.prepare(
+      "SELECT * FROM newsletter_subscribers WHERE confirm_token_hash=? OR token_hash=?")
+      .bind(await sha(token), await sha(token)).first();
   if (!row) return page("Link not valid",
     "This confirmation link is unknown, expired, or was already used to unsubscribe.");
+  const expires = row.confirm_expires_at ??
+    (row.last_confirm_sent_at ? row.last_confirm_sent_at + 7 * 86400e3 : null);
+  if (expires != null && now > expires)
+    return page("Link expired",
+      "This confirmation link expired (7 days). Subscribe again to get a fresh one.");
+  if (req.method === "GET")
+    return page("Confirm subscription",
+      `<form method="POST" action="/api/newsletter/confirm">` +
+      `<input type="hidden" name="token" value="${token}">` +
+      `<button type="submit">Confirm</button></form>`);
   await env.DB.prepare(`UPDATE newsletter_subscribers SET status='active',
-    confirmed_at=COALESCE(confirmed_at,?) WHERE id=?`).bind(now, row.id).run();
+    confirmed_at=COALESCE(confirmed_at,?),
+    categories=COALESCE(pending_categories,categories),
+    locale=COALESCE(pending_locale,locale),
+    pending_categories=NULL, pending_locale=NULL,
+    confirm_token_hash=NULL, confirm_expires_at=NULL WHERE id=?`)
+    .bind(now, row.id).run();
   return page("Subscribed",
     "One email a week at most, only when verified free-tier changes were published, each with its official source. Every issue has a one-click unsubscribe that deletes your address.");
 }
@@ -270,6 +339,15 @@ async function unsubscribe(req, env) {
     if (cand && timingSafeEqualStr(d.split(".")[1],
         await sha("nl-unsub:" + (env.ANALYTICS_SALT || "freequota") +
           ":" + cand.id + ":" + cand.token_hash))) row = cand;
+  }
+  if (row && req.method === "GET") {
+    // Mail scanners prefetch GET links: never delete on GET. Show a
+    // button; POST (incl. List-Unsubscribe-Post) deletes.
+    const keep = d ? `d=${encodeURIComponent(d)}` :
+      `token=${encodeURIComponent(token || "")}`;
+    return page("Unsubscribe?",
+      `<form method="POST" action="/api/newsletter/unsubscribe?${keep}">` +
+      `<button type="submit">Unsubscribe and delete my address</button></form>`);
   }
   if (row) {
     await env.DB.prepare("DELETE FROM newsletter_outbox WHERE subscriber_id=?")
@@ -359,7 +437,7 @@ export async function handleNewsletter(req, env, { now = Date.now() } = {}) {
   const p = url.pathname;
   if (!p.startsWith("/api/newsletter/")) return null;
   if (p === "/api/newsletter/subscribe" && req.method === "POST") return subscribe(req, env, now);
-  if (p === "/api/newsletter/confirm" && req.method === "GET") return confirm(req, env, now);
+  if (p === "/api/newsletter/confirm" && ["GET", "POST"].includes(req.method)) return confirm(req, env, now);
   if (p === "/api/newsletter/unsubscribe" && ["GET", "POST"].includes(req.method))
     return unsubscribe(req, env);
   if (p === "/api/newsletter/outbox" && ["GET", "POST"].includes(req.method))

@@ -24,15 +24,29 @@ export const PAID_REL = "sponsored nofollow noopener";
 export function fastTrackTerms(paidAtMs) {
   return { ...STEPS.fast_track, deadline_ms: paidAtMs + STEPS.fast_track.sla_hours * 3600e3 };
 }
-export function fastTrackRefund({ decision, paid_at_ms, decided_at_ms }) {
+export function fastTrackRefund({ decision, paid_at_ms, decided_at_ms } = {}) {
+  if (!Number.isFinite(paid_at_ms) || paid_at_ms <= 0)
+    return { refund: true, reason: "invalid_payment_time" };
   if (decision === "rejected") return { refund: true, reason: "rejected" };
-  if (decided_at_ms == null || decided_at_ms > fastTrackTerms(paid_at_ms).deadline_ms)
+  if (decision !== "accepted")
+    return { refund: true, reason: "no_decision" };
+  if (!Number.isFinite(decided_at_ms) || decided_at_ms < paid_at_ms ||
+      decided_at_ms > fastTrackTerms(paid_at_ms).deadline_ms)
     return { refund: true, reason: "sla_missed" };
   return { refund: false, reason: "reviewed_in_sla" };
 }
+const httpsUrl = (u) => {
+  try { const x = new URL(String(u || ""));
+    return x.protocol === "https:" && !x.username && !x.password &&
+      x.hostname.includes(".") ? x.href : null;
+  } catch { return null; }
+};
 export function validateFastTrack(req) {
-  if (!req?.service_name || !/^https:\/\//.test(req?.official_url || ""))
-    return { ok: false, error: "service_name and https official_url required" };
+  if (!req || typeof req !== "object" ||
+      typeof req.service_name !== "string" ||
+      !req.service_name.trim() || req.service_name.trim().length > 80 ||
+      !httpsUrl(req.official_url))
+    return { ok: false, error: "service_name (1-80 chars) and https official_url without credentials required" };
   if (req.kind && req.kind !== "new_submission")
     return { ok: false, error: "fast-track is only for new submissions; data updates are free" };
   return { ok: true, price_usdt: STEPS.fast_track.price_usdt };
@@ -45,7 +59,11 @@ export function categorySlotState(rows, category, now = Date.now()) {
   if (!CATEGORIES.includes(category)) return { ok: false, error: "unknown category" };
   const live = (rows || []).filter(r => r.step === "category_sponsor" &&
     r.category === category && ["accepted", "paid", "live"].includes(r.status) &&
-    (!r.ends_at || r.ends_at > now));
+    // An expired 48h reservation frees the slot; a live row past its
+    // end (and any extension/bonus) frees it too.
+    !(r.status === "accepted" && r.reserved_until != null && now > r.reserved_until) &&
+    !(r.status === "live" && r.ends_at != null &&
+      now > Math.max(r.ends_at, r.extension_ends_at || 0, r.bonus_ends_at || 0)));
   return { ok: true, category, slots_total: STEPS.category_sponsor.slots_per_category,
     slots_available: Math.max(0, STEPS.category_sponsor.slots_per_category - live.length),
     price_usdt: STEPS.category_sponsor.price_usdt, period_days: 30 };
@@ -55,8 +73,10 @@ export function categorySlotState(rows, category, now = Date.now()) {
 // the window. Buys a labelled mention (changes feed + newsletter),
 // never a ranking change. Unverified/pending flags do not qualify.
 export function relaunchEligible(change, now = Date.now()) {
-  if (!change || change.type === "flagged" || !change.verified_at)
-    return { ok: false, error: "needs a verified published change" };
+  if (!change || typeof change !== "object" || change.type === "flagged" ||
+      !change.verified_at || !change.source_url || !httpsUrl(change.source_url) ||
+      !Number.isFinite(now))
+    return { ok: false, error: "needs a verified published change with https source_url" };
   const age = now - Date.parse(change.verified_at);
   if (!(age >= 0 && age <= STEPS.relaunch.window_days * 86400e3))
     return { ok: false, error: "outside 30-day relaunch window" };
@@ -66,11 +86,16 @@ export function relaunchEligible(change, now = Date.now()) {
 // Verified coupon/offer block: code checked on the official page,
 // expiry and checked-date shown, removed when expired or false.
 export function validateCoupon(c, now = Date.now()) {
-  if (!c?.code || !/^https:\/\//.test(c?.official_url || ""))
-    return { ok: false, error: "code and https official_url required" };
-  if (!c.expires_at || Date.parse(c.expires_at) <= now)
+  if (!c || typeof c !== "object" || typeof c.code !== "string" ||
+      !c.code.trim() || c.code.trim().length > 64 || /\s/.test(c.code.trim()) ||
+      !httpsUrl(c.official_url) || !Number.isFinite(now))
+    return { ok: false, error: "code (no spaces, max 64) and https official_url without credentials required" };
+  if (!c.expires_at || !Number.isFinite(Date.parse(c.expires_at)) ||
+      Date.parse(c.expires_at) <= now)
     return { ok: false, error: "coupon needs a future expiry date" };
-  if (!c.checked_at) return { ok: false, error: "checked_at required (verified, not claimed)" };
+  if (!c.checked_at || !Number.isFinite(Date.parse(c.checked_at)) ||
+      Date.parse(c.checked_at) > now)
+    return { ok: false, error: "checked_at required, not in the future (verified, not claimed)" };
   return { ok: true, price_usdt: STEPS.verified_coupon.price_usdt,
     period_days: STEPS.verified_coupon.period_days,
     label: "Offer", rel: PAID_REL };
@@ -79,8 +104,13 @@ export function validateCoupon(c, now = Date.now()) {
 // Affiliate/CPA placement is not sold at all (removed cycle 12):
 // no affiliate links, no commissions, no CPA placement — ever.
 
+export const CARD_STEPS = {
+  founding: { price_usdt: 29, period_days: 30, bonus_days: 30, slots: 3 },
+  regular: { price_usdt: 49, period_days: 30, bonus_days: 0 },
+  category_sponsor: { price_usdt: 19, period_days: 30, bonus_days: 0, slots_per_category: 1 },
+};
 export function stepsPublic() {
-  return { steps: STEPS, categories: CATEGORIES, paid_rel: PAID_REL,
+  return { steps: STEPS, card_steps: CARD_STEPS, categories: CATEGORIES, paid_rel: PAID_REL,
     never_buys: ["ranking", "inclusion", "verdict", "data-update speed",
       "affiliate placement", "CPA placement"] };
 }

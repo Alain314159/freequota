@@ -117,7 +117,10 @@ export function acceptableDomains(service) {
 export function domainMatchesService(domain, service) {
   const d = String(domain || "").toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
   if (!registrableDomain(d)) return false;
-  return acceptableDomains(service).some(a => d === a || d.endsWith("." + a));
+  // Exact host or registrable domain only. Control of an arbitrary
+  // subdomain (a tenant/user page under the service domain) does not
+  // prove ownership of the service itself.
+  return acceptableDomains(service).includes(d);
 }
 
 // ---- Completeness (pure): what the listing itself states ----
@@ -183,15 +186,17 @@ export function completenessBadge(service, claimRow, now = Date.now()) {
     svg: badgeSvg("listing", `unclaimed · ${c.percent}% complete`, "#999") };
 }
 
-export function badgeEmbedSnippet(serviceId) {
+export function badgeEmbedSnippet(serviceId, token = null) {
   // Badge is served by the Worker, not the static site (pages.dev has
-  // no /api/* route); the listing link stays on the site.
-  const img = `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/service-claim/badge/${serviceId}.svg`;
+  // no /api/* route); the listing link stays on the site. During a
+  // pending claim the snippet is token-bound (?claim=<token> / meta):
+  // a generic badge anyone can copy proves nothing.
+  const img = `https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/service-claim/badge/${serviceId}.svg` +
+    (token ? `?claim=${token}` : "");
   return {
     html: `<a href="${SITE}/services/${serviceId}/"><img src="${img}" alt="FreeQuota listing completeness" height="20"></a>`,
     markdown: `[![FreeQuota listing](${img})](${SITE}/services/${serviceId}/)`,
-    // Alternative proof marker if the badge itself cannot be shown yet:
-    meta: `<meta name="freequota-claim" content="TOKEN_FROM_CLAIM_START">`,
+    meta: `<meta name="freequota-claim" content="${token || "TOKEN_FROM_CLAIM_START"}">`,
   };
 }
 
@@ -365,13 +370,15 @@ export async function checkBadgeEmbed(pageUrl, serviceId, token, service, fetchI
   if (finalProto !== "https:")
     return { ok: false, error: "page redirected to a non-https URL" };
   const html = (await r.text()).slice(0, 512 * 1024);
-  const badge = html.includes(`/api/service-claim/badge/${serviceId}.svg`) ||
-    html.includes(`/badge/${serviceId}.svg`);
+  // Token-bound only: the badge URL must carry this claim's token.
+  const badge = html.includes(`/api/service-claim/badge/${serviceId}.svg?claim=${token}`) ||
+    html.includes(`/api/service-claim/badge/${serviceId}.svg?claim=${token}&`) ||
+    html.includes(`claim=${token}`) && html.includes(`/badge/${serviceId}.svg`);
   const meta = new RegExp(`freequota-claim["']?\\s+content=["']${token}["']`).test(html) ||
     html.includes(`freequota-claim=${token}`);
   return badge || meta
     ? { ok: true, via: badge ? "badge" : "meta" }
-    : { ok: false, error: "FreeQuota badge (or freequota-claim meta) not found on that page" };
+    : { ok: false, error: "token-bound FreeQuota badge (?claim=<token>) or freequota-claim meta with this token not found on that page; a generic badge proves nothing" };
 }
 
 // ---- Storage (lazy DDL, same style as follows) ----
@@ -444,9 +451,10 @@ async function queueMail(env, claimId, kind, payload, now) {
 async function activateClaim(env, row, now, origin) {
   const ownerToken = newToken();
   const reconfirmToken = newToken();
-  await env.DB.prepare(`UPDATE service_claims SET status='verified', verified_at=?,
-    reconfirmed_at=?, owner_token_hash=?, token_hash=? WHERE id=?`)
+  const upd = await env.DB.prepare(`UPDATE service_claims SET status='verified', verified_at=?,
+    reconfirmed_at=?, owner_token_hash=?, token_hash=? WHERE id=? AND status='pending'`)
     .bind(now, now, await sha(ownerToken), await sha(reconfirmToken), row.id).run();
+  if (!upd.meta.changes) return null; // lost a race: already activated/superseded
   await env.DB.prepare(`UPDATE service_claims SET status='superseded'
     WHERE service_id=? AND status='pending' AND id<>?`).bind(row.service_id, row.id).run();
   const service = SERVICE_BY_ID.get(row.service_id);
@@ -468,11 +476,11 @@ async function activateClaim(env, row, now, origin) {
 }
 
 async function start(req, env, now) {
+  if (await rateLimited(req, env, "claim", 10))
+    return json({ error: "rate limited" }, 429);
   const body = await req.json().catch(() => null);
   const v = validateClaimStart(body);
   if (v.error) return json({ error: v.error }, 400);
-  if (await rateLimited(req, env, "claim", 10))
-    return json({ error: "rate limited" }, 429);
   await ensureClaims(env);
   const current = await currentClaim(env, v.service.id);
   if (current && isClaimVerified(current, now))
@@ -509,7 +517,7 @@ async function start(req, env, now) {
   if (v.method === "dns_txt")
     return json({ ...base, token,
       next: `Add TXT record _freequota-claim.${v.domain} with value freequota-claim=${token}, then POST /api/service-claim/verify {"claim_id":${id},"token":"..."}.` });
-  return json({ ...base, token, embed: badgeEmbedSnippet(v.service.id),
+  return json({ ...base, token, embed: badgeEmbedSnippet(v.service.id, token),
     next: `Embed the badge (or the freequota-claim meta with this token) on ${v.page_url}, then POST /api/service-claim/verify {"claim_id":${id},"token":"..."}.` });
 }
 
@@ -539,6 +547,7 @@ async function verify(req, env, now, fetchImpl) {
     : await checkBadgeEmbed(row.page_url, row.service_id, token, service, fetchImpl);
   if (!check.ok) return json({ ok: false, status: "pending", error: check.error }, 422);
   const done = await activateClaim(env, row, now, new URL(req.url).origin);
+  if (!done) return json({ error: "claim already activated or superseded" }, 409);
   return json({ ok: true, status: "verified", claim_id: row.id,
     service_id: row.service_id, method: row.method, domain: row.domain,
     verified_via: check.record || check.via,
@@ -548,7 +557,13 @@ async function verify(req, env, now, fetchImpl) {
 }
 
 async function emailConfirm(req, env, now) {
-  const token = new URL(req.url).searchParams.get("token") || "";
+  // GET never activates: mail scanners prefetch links. GET shows a
+  // confirm button; only the POST proves a human click.
+  let token = new URL(req.url).searchParams.get("token") || "";
+  if (req.method === "POST") {
+    const form = await req.formData().catch(() => null);
+    token = String(form?.get("token") || token);
+  }
   if (!/^[0-9a-f]{64}$/.test(token)) return page("Link not valid", "Unknown claim link.");
   await ensureClaims(env);
   const row = await env.DB.prepare(
@@ -559,7 +574,14 @@ async function emailConfirm(req, env, now) {
   const current = await currentClaim(env, row.service_id);
   if (current && isClaimVerified(current, now))
     return page("Already claimed", "This listing was already claimed by a verified owner.");
+  if (req.method === "GET")
+    return page("Confirm your claim",
+      `Click to claim ${esc(SERVICE_BY_ID.get(row.service_id)?.name || row.service_id)} (free; ranking unaffected).` +
+      `<form method="POST" action="/api/service-claim/email-confirm">` +
+      `<input type="hidden" name="token" value="${esc(token)}">` +
+      `<button type="submit">Confirm claim</button></form>`);
   const done = await activateClaim(env, row, now, new URL(req.url).origin);
+  if (!done) return page("Already claimed", "This claim was already activated or superseded.");
   const service = SERVICE_BY_ID.get(row.service_id);
   return page("Listing claimed",
     `${esc(service?.name || row.service_id)} is now owner-claimed (free; ranking and verified status unaffected). ` +
@@ -570,12 +592,29 @@ async function emailConfirm(req, env, now) {
 async function reconfirm(req, env, now) {
   await ensureClaims(env);
   let row = null;
-  if (req.method === "GET") {
-    const token = new URL(req.url).searchParams.get("token") || "";
+  const urlToken = new URL(req.url).searchParams.get("token") || "";
+  if (req.method === "GET" && /^[0-9a-f]{64}$/.test(urlToken)) {
+    // Prefetch-safe: GET only shows the button, POST reconfirms.
+    const peek = await env.DB.prepare(
+      "SELECT id FROM service_claims WHERE token_hash=? AND status='verified'")
+      .bind(await sha(urlToken)).first();
+    if (!peek) return page("Link not valid", "Unknown reconfirmation link.");
+    return page("Reconfirm ownership",
+      `<form method="POST" action="/api/service-claim/reconfirm">` +
+      `<input type="hidden" name="token" value="${esc(urlToken)}">` +
+      `<button type="submit">Reconfirm for 90 days</button></form>`);
+  }
+  if (req.method === "POST" &&
+      (req.headers.get("Content-Type") || "").includes("form")) {
+    const form = await req.formData().catch(() => null);
+    const token = String(form?.get("token") || "");
     if (/^[0-9a-f]{64}$/.test(token))
       row = await env.DB.prepare(
         "SELECT * FROM service_claims WHERE token_hash=? AND status='verified'")
         .bind(await sha(token)).first();
+    if (!row) return page("Link not valid", "Unknown reconfirmation link.");
+  } else if (req.method === "GET") {
+    row = null;
   } else {
     const body = await req.json().catch(() => ({}));
     row = await ownerRow(req, env, body.service_id);
@@ -597,7 +636,8 @@ async function reconfirm(req, env, now) {
     body: `Thanks — ownership reconfirmed. Next 1-click reconfirmation in 90 days: ${reconfirmUrl}\n\n— zorvanx, FreeQuota`,
     reconfirm_url: reconfirmUrl,
   }, now);
-  if (req.method === "GET")
+  if (req.method === "GET" ||
+      (req.headers.get("Content-Type") || "").includes("form"))
     return page("Reconfirmed", "Ownership reconfirmed for another 90 days. A fresh reconfirmation link was queued to your contact email.");
   return json({ ok: true, service_id: row.service_id, reconfirmed_at: new Date(now).toISOString(),
     reconfirm_due_at: new Date(now + RECONFIRM_PERIOD_MS).toISOString() });
@@ -653,6 +693,8 @@ async function report(req, env, now) {
 }
 
 async function suggest(req, env, now) {
+  if (await rateLimited(req, env, "claim-suggest", 20))
+    return json({ error: "rate limited" }, 429);
   const body = await req.json().catch(() => null);
   const row = await ownerRow(req, env, body?.service_id);
   if (!row) return json({ error: "owner token required" }, 401);
@@ -718,7 +760,7 @@ export async function handleClaim(req, env, { now = Date.now(), fetchImpl = fetc
   if (p === "/api/service-claim/start" && req.method === "POST") return start(req, env, now);
   if (p === "/api/service-claim/verify" && req.method === "POST")
     return verify(req, env, now, fetchImpl);
-  if (p === "/api/service-claim/email-confirm" && req.method === "GET")
+  if (p === "/api/service-claim/email-confirm" && ["GET", "POST"].includes(req.method))
     return emailConfirm(req, env, now);
   if (p === "/api/service-claim/reconfirm" && ["GET", "POST"].includes(req.method))
     return reconfirm(req, env, now);

@@ -91,7 +91,8 @@ test("newsletter: double opt-in, resend throttle, issue once, unsubscribe delete
   const monday = Date.parse("2026-12-28T09:00:00Z");
   let q = await queueWeeklyIssue(env, { now: monday, changes });
   assert.equal(q.queued, 0);
-  r = await nl("/api/newsletter/confirm?token=" + token, undefined, { now: t0 + 3600e3 });
+  r = await handleNewsletter(new Request("https://w.example/api/newsletter/confirm",
+    { method: "POST", body: new URLSearchParams({ token }) }), env, { now: t0 + 3600e3 });
   assert.match(await r.text(), /Subscribed/);
   // Already-active subscribe sends nothing new.
   r = await nl("/api/newsletter/subscribe", { email: "a@b.co", consent: true }, { now: t0 + 7200e3 });
@@ -122,7 +123,8 @@ test("newsletter: zero verified changes = zero email; stale pending pruned", asy
   await nl("/api/newsletter/subscribe", { email: "a@b.co", consent: true }, { now: t0 });
   const out = (await (await adminGet(handleNewsletter, "/api/newsletter/outbox")).json()).outbox;
   const token = new URL(out[0].confirm_url).searchParams.get("token");
-  await nl("/api/newsletter/confirm?token=" + token, undefined, { now: t0 });
+  await handleNewsletter(new Request("https://w.example/api/newsletter/confirm",
+    { method: "POST", body: new URLSearchParams({ token }) }), env, { now: t0 });
   await nl("/api/newsletter/subscribe", { email: "ghost@b.co", consent: true }, { now: t0 });
   const later = t0 + 40 * 86400e3;
   const q = await queueWeeklyIssue(env, { now: later, changes: [] });
@@ -139,7 +141,7 @@ test("domains: only the service's own domain can claim", () => {
   assert.equal(registrableDomain("www.example.co.uk"), "example.co.uk");
   assert.deepEqual(acceptableDomains(CLERK), ["clerk.com"]);
   assert.equal(domainMatchesService("clerk.com", CLERK), true);
-  assert.equal(domainMatchesService("docs.clerk.com", CLERK), true);
+  assert.equal(domainMatchesService("docs.clerk.com", CLERK), false); // arbitrary subdomain != ownership
   assert.equal(domainMatchesService("clerk.com.evil.example", CLERK), false);
   assert.equal(domainMatchesService("evilclerk.com", CLERK), false);
   assert.equal(domainMatchesService("gmail.com", CLERK), false);
@@ -211,7 +213,7 @@ test("checkDnsTxt / checkBadgeEmbed fail closed", async () => {
   assert.equal((await checkDnsTxt("clerk.com", token, dnsMultiString)).ok, true);
 
   const pageOk = async () => ({ ok: true, url: "https://clerk.com/",
-    text: async () => `<img src="https://freequota.pages.dev/api/service-claim/badge/clerk.svg">` });
+    text: async () => `<img src="https://w.example/api/service-claim/badge/clerk.svg?claim=${token}">` });
   assert.equal((await checkBadgeEmbed("https://clerk.com/", "clerk", token, CLERK, pageOk)).ok, true);
   const redirected = async () => ({ ok: true, url: "https://evil.example/",
     text: async () => "freequota-claim=" + token });
@@ -273,6 +275,10 @@ test("claim dns_txt: verify gates owner-claimed, report + suggest + reconfirm", 
   // 1-click reconfirm link rotates and extends.
   const rec = new URL(done.reconfirm_url);
   r = await cl(rec.pathname + rec.search, undefined, { now: now + 80 * 86400e3 });
+  assert.match(await r.text(), /Reconfirm/); // GET prefetch-safe
+  r = await handleClaim(new Request("https://w.example" + rec.pathname,
+    { method: "POST", body: new URLSearchParams({ token: rec.searchParams.get("token") }) }),
+    env, { now: now + 80 * 86400e3 });
   assert.match(await r.text(), /Reconfirmed/);
   r = await cl(rec.pathname + rec.search, undefined, { now: now + 81 * 86400e3 });
   assert.match(await r.text(), /not valid/); // old link cannot be reused
@@ -292,6 +298,10 @@ test("claim email_domain: inbox link activates; public status hides email", asyn
   assert.equal(out[0].kind, "confirm");
   const confirm = new URL(out[0].confirm_url);
   r = await cl(confirm.pathname + confirm.search, undefined, { now: now + 60e3 });
+  assert.match(await r.text(), /Confirm claim/); // GET is prefetch-safe
+  r = await handleClaim(new Request("https://w.example" + confirm.pathname,
+    { method: "POST", body: new URLSearchParams({ token: confirm.searchParams.get("token") }) }),
+    env, { now: now + 60e3 });
   const html = await r.text();
   assert.match(html, /Listing claimed/);
   assert.match(html, /owner token/i);

@@ -49,7 +49,15 @@ def core(rows,lang):
   parts.append("</ul>")
  return page("Núcleo" if es else "Core",lang,"".join(parts),kind="core")
 def discrepancies(rows,conflicts,lang="en"):
- es=lang=="es"; contra=contradictions(rows)
+ es=lang=="es"
+ # Publish the full intra-service contradiction set (ia4a rules), not
+ # only this page's narrower subset: a published 0 beside 37 known
+ # contradictions is exactly the hiding this page exists to prevent.
+ from ia4a import contradictions as _ia4a_contra
+ contra=[(c["id"],f'{c["rule"]}: {c["evidence"]}')
+         for s in rows for c in _ia4a_contra(s)]
+ contra += [(i,r) for i,r in contradictions(rows)
+            if (i,r) not in contra]
  counts=collections.Counter(str(s.get("card_required")) for s in rows)
  # Current rules, not a bare subset: run the real validator over the
  # dataset + change log and publish its error/warning counts. A zero
@@ -60,15 +68,15 @@ def discrepancies(rows,conflicts,lang="en"):
  from validate import validate as _validate
  _changes=json.loads((ROOT/"data/changes.json").read_text()) if (ROOT/"data/changes.json").exists() else []
  errors,warnings=_validate(rows,_changes)
- review=[w for w in warnings if any(k in w for k in
-   ("trial/one-time mention","dead-service risk","free_models present","changes:"))]
+ # Every validator warning is published, not a filtered subset.
+ review=list(warnings)
  body=f"<h1>{'Discrepancias y contradicciones' if es else 'Discrepancies & contradictions'}</h1>"
  body+=(f"<p>{'Conflictos publicados' if es else 'Published conflicts'}: {len(conflicts)}. "
    f"{'Errores con las reglas actuales del validador' if es else 'Errors under the current validator rules'}: {len(errors)} "
    f"({'de' if es else 'of'} {len(rows)} {'servicios' if es else 'services'}; "
    f"{'cero errores no significa cero discrepancias' if es else 'zero errors does not mean zero discrepancies'}). "
    f"{'Avisos de revisión abiertos' if es else 'Open review warnings'}: {len(review)}. "
-   f"{'Contradicciones internas (reglas de esta página)' if es else 'Internal contradictions (this page\'s rules)'}: {len(contra)}. "
+   f"{'Contradicciones internas (reglas ia4a + esta página)' if es else 'Internal contradictions (ia4a + this page rules)'}: {len(contra)}. "
    f"{'Tarjeta' if es else 'Card'}: {'sin' if es else 'no'}={counts['False']}, {'con' if es else 'yes'}={counts['True']}, {'no consta' if es else 'not stated'}={counts['None']}.</p>")
  if errors: body+="<h2>Errors</h2><ul>"+"".join(f"<li>{esc(e)}</li>" for e in errors[:100])+"</ul>"
  if review: body+=f"<h2>{'Avisos de revisión' if es else 'Review warnings'}</h2><ul>"+"".join(f"<li>{esc(w)}</li>" for w in review)+"</ul>"

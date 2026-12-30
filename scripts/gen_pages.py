@@ -369,8 +369,8 @@ SUPPORT_LINE = (
     "FreeQuota</a> — donations never affect ranking.</p>"
 )
 SUPPORT_LINE_ES = (
-    '<p>¿Te ahorró un nivel gratuito muerto? <a href="/#support">'
-    "Apoyar (en inglés)</a> — las donaciones nunca afectan la "
+    '<p>¿Te ahorró un nivel gratuito muerto? <a href="/?lang=es#support">'
+    "Apoyar</a> — las donaciones nunca afectan la "
     "clasificación.</p>"
 )
 
@@ -772,7 +772,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/es/account/">Cuenta</a> · <a href="/es/guides/">Guías</a> · <a href="/es/stack0/">Stack-0</a> '
             '· <a href="/es/quiz/">Quiz</a> '
             '· <a href="/es/privacy/">Privacidad</a> '
-            '· <a href="/#support">Apoyar (en inglés)</a> '
+            '· <a href="/?lang=es#support">Apoyar</a> '
             '· <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/" hreflang="en" lang="en">English</a> '
             f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
@@ -4209,11 +4209,11 @@ FreeQuota page URL, <code>/services/&lt;id&gt;/</code>). Example
 onerror="this.onerror=null;this.src='/badge-static/free-tier-unknown.svg'"
 alt="free tier badge example"></p>
 <p>If the live badge cannot load, the HTML snippet below falls back to a
-grey "unknown" badge automatically — never to a green verified claim. <strong>Recommended no-dependency
-option:</strong> the <a href="#static-badge">static badge</a> further
-down — it makes no live request to our worker at all, so it can never
-break if the worker is down; the trade-off is that it carries no
-verification date.</p>
+grey "unknown" badge automatically — never to a green verified claim.
+<strong>The live dated badge above is the recommended option:</strong>
+it expires/turns red when the dataset changes. The
+<a href="#static-badge">static badge</a> below never expires and carries
+no date, so it can keep claiming "verified" after a free tier dies.</p>
 <p>Markdown:</p>
 <pre><code>[![Free tier verified by FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
@@ -4222,13 +4222,13 @@ verification date.</p>
 with its id and date filled in. A badge is never sold and never affects
 ranking or verification — it only reports what the dataset already
 says, dated.</p>
-<h2 id="static-badge">Static badge (recommended, no dependency)</h2>
-<p>Undated and dependency-free: no live request to our worker, nothing
-to break if it is down. Recommended unless you specifically want the
-dated live badge above:</p>
+<h2 id="static-badge">Static badge (snapshot, never expires)</h2>
+<p>Undated and dependency-free, but it is a snapshot: it never expires
+and will not turn red if the free tier disappears. Prefer the live
+dated badge above; use this only if you re-check it yourself:</p>
 <p><img src="/badge-static/free-tier-verified.svg"
-alt="free tier: verified by FreeQuota"></p>
-<pre><code>[![Free tier verified by FreeQuota]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/)</code></pre>
+alt="FreeQuota static badge snapshot (undated, may be stale)"></p>
+<pre><code>[![FreeQuota static badge snapshot, undated]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/)</code></pre>
 <pre><code>&lt;a href="{BASE}/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>Not listed yet?</h2>
 <p>If your service is missing or its limits changed, open an issue or PR
@@ -4267,11 +4267,11 @@ onerror="this.onerror=null;this.src='/badge-static/free-tier-unknown.svg'"
 alt="ejemplo de insignia de nivel gratuito"></p>
 <p>Si la insignia viva no puede cargar, el código HTML de abajo cae
 automáticamente a una insignia gris de «desconocido», nunca a una
-afirmación verde de verificación. <strong>Opción recomendada sin
-dependencia:</strong> la <a href="#insignia-estatica">insignia
-estática</a> de más abajo: no hace ninguna petición viva a nuestro
-worker, así que nunca se rompe si el worker cae; a cambio no lleva
-fecha de verificación.</p>
+afirmación verde de verificación. <strong>La insignia viva con fecha
+de arriba es la recomendada:</strong> caduca/se pone roja cuando los
+datos cambian. La <a href="#insignia-estatica">insignia estática</a>
+de abajo nunca caduca y no lleva fecha, así que puede seguir diciendo
+«verificado» después de que un nivel gratuito muera.</p>
 <p>Markdown:</p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
@@ -4280,11 +4280,11 @@ fecha de verificación.</p>
 copiar, con su id y su fecha. La insignia nunca se vende y nunca afecta
 la clasificación ni la verificación: solo informa, con fecha, de lo que
 los datos ya dicen.</p>
-<h2 id="insignia-estatica">Insignia estática (recomendada, sin dependencia)</h2>
-<p>Sin fecha y sin dependencia: ninguna petición viva a nuestro worker, nada que se rompa si cae. Recomendada salvo que quieras específicamente la insignia viva con fecha de arriba:</p>
+<h2 id="insignia-estatica">Insignia estática (foto fija, nunca caduca)</h2>
+<p>Sin fecha y sin dependencia, pero es una foto fija: nunca caduca y no se pondrá roja si el nivel gratuito desaparece. Prefiere la insignia viva con fecha de arriba; usa esta solo si la reverificas tú:</p>
 <p><img src="/badge-static/free-tier-verified.svg"
-alt="nivel gratuito: verificado por FreeQuota"></p>
-<pre><code>[![Nivel gratuito verificado por FreeQuota]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/es/)</code></pre>
+alt="Insignia estática de FreeQuota, sin fecha, puede estar desactualizada"></p>
+<pre><code>[![Insignia estática de FreeQuota, sin fecha]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/es/)</code></pre>
 <pre><code>&lt;a href="{BASE}/es/"&gt;&lt;img src="{BASE}/badge-static/free-tier-verified.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>¿Todavía no estás en la lista?</h2>
 <p>Si tu servicio falta o sus límites cambiaron, abre un issue o PR en

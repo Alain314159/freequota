@@ -47,7 +47,7 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `check_url` | str | 18/628 | URL the daily bot re-checks for changes |
 | `generosity_score` | int | 431/628 | Known generosity points out of 100, terms only (not quota size); never rescaled to 100 at partial coverage; empty = not scored (no free tier) |
 | `generosity_coverage` | float/int | 628/628 | Share of generosity inputs known, 0-1 |
-| `generosity_provisional` | bool | 628/628 | true when coverage < 100% (score may change as unknowns resolve) |
+| `generosity_provisional` | bool | 628/628 | true only for a scored entry with coverage < 100% (unscored entries are provisional=false) |
 | `generosity_score_min` | int | 431/628 | Generosity floor: known points (score if every unknown input were unfavourable); empty = not scored |
 | `generosity_score_max` | int | 431/628 | Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored |
 | `generosity_basis` | str | 431/628 | terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored |

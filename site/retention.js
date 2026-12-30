@@ -8,7 +8,7 @@ export const LS_STACK = "freequota.stack.v1", LS_SESSION = "freequota.session.v1
 
 const TRIAL_RE = /trial|one-time|one time|valid (for )?(\d+|three|two|one) (day|week|month)|credit[^.]*\b(\d+|three|two|one) (day|week|month)s?\b|expires? (on|after)|winding down|ended \d{4}|no free tier for (the )?api|free app (plan|only)|app[- ]only/i;
 // Finite quotas never replenish: out of Stack-0/ceiling, labelled in quiz.
-const FINITE_RE = /does not reset|no reset|no renewals?|never renew|does not replenish|finite|total [^.]*limit|lifetime (total|cap|credit|allowance)|until [^.]*used|in total \(not per month\)|not per month|credits? with no renewals/i;
+const FINITE_RE = /does not reset|no reset|no renewals?|never renew|does not renew|do not renew|does not replenish|finite|total [^.]*limit|credits? total|lifetime (total|cap|credit|allowance|quota)|until [^.]*used|in total \(not per month\)|not per month|credits? with no renewals|one-time (signup )?(allocation|grant) only|0 recurring/i;
 export function isFiniteFree(s) {
   return FINITE_RE.test(String(s.expires || "")) ||
     FINITE_RE.test(String(s.free_tier || ""));
@@ -186,8 +186,8 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
                 : "finite quota: does not replenish, not a sustainable $0 stack")
           : (es ? "sostenibilidad no confirmada" : "sustainability not confirmed"),
     ].filter(Boolean) }))
-    // Order criterion (stated in the UI): verified no-card first, then
-    // most recently verified; name breaks ties deterministically.
+    // Order criterion (stated in the UI): sustainable recurring first,
+    // then verified no-card, then most recently verified; name ties.
     .sort((a, b) =>
       (isSustainableFree(b.service) ? 1 : 0) - (isSustainableFree(a.service) ? 1 : 0) ||
       (a.service.card_required === false ? 0 : 1) - (b.service.card_required === false ? 0 : 1) ||
@@ -217,8 +217,34 @@ const numVal = (n, suf) => parseFloat(String(n).replace(/,/g, "")) *
 
 export function parseCeilings(text) {
   const t = String(text || ""), out = [];
-  const add = (unit, amount, raw) => {
+  const add = (unit, amount, raw, idx = null, len = 0) => {
+    if (idx != null && disqualified(idx, len, unit)) return;
     if (amount > 0) out.push({ unit, amount, raw: raw.trim() });
+  };
+  // Clause around a match: qualifiers in the same clause decide whether
+  // a figure is a standing free ceiling at all. Per-file/per-upload is
+  // a file-size limit, not storage; per-user/seat is not a total;
+  // paid/pro-plan figures are not free ceilings.
+  const clause = (idx, len) => {
+    const a = Math.max(t.lastIndexOf(";", idx), t.lastIndexOf(".", idx),
+      t.lastIndexOf(",", idx)) + 1;
+    let b = t.length;
+    for (const sep of [";", ".", ","]) {
+      const j = t.indexOf(sep, idx + len);
+      if (j >= 0) b = Math.min(b, j);
+    }
+    return t.slice(a, b).toLowerCase();
+  };
+  const disqualified = (idx, len, unit) => {
+    const c = clause(idx, len);
+    if (/\b(paid|pro|premium|business|enterprise|upgrade|paid plan)\b[^.;,]{0,40}\b(unlimited|includes?|plan)\b/.test(c) &&
+        !/\bfree\b/.test(c)) return true;
+    if (/per[- ]file|per[- ]upload|max(imum)? file|file size|upload size/.test(c))
+      return true;
+    if (unit !== "users" && /per[- ](user|seat|member)\b/.test(c)) return true;
+    if (/per[- ](organization|organisation|org|workspace|team|account)\b/.test(c) &&
+        unit === "users") return true;
+    return false;
   };
   // GB-family: classify by the nearest keyword, so RAM/egress figures
   // never pose as storage (and vice versa).
@@ -239,43 +265,49 @@ export function parseCeilings(text) {
     const bOk = b && !/[;,\d]/.test(before.slice(b.index + b[0].length));
     const word = (a ? a[0] : bOk ? b[0] : "").toLowerCase();
     if (/egress|bandwidth|transfer|traffic/.test(word)) {
-      if (/month|\/mo\b/i.test(after + before)) add("bandwidth-gb-month", gb, m[0] + after.split(/[;,]/)[0]);
+      if (/month|\/mo\b/i.test(after + before)) add("bandwidth-gb-month", gb, m[0] + after.split(/[;,]/)[0], m.index, m[0].length);
     } else if (word && !/ram|memory|sync/.test(word)) {
-      add("storage-gb", gb, m[0] + after.split(/[;,]/)[0]);
+      add("storage-gb", gb, m[0] + after.split(/[;,]/)[0], m.index, m[0].length);
     }
   }
   const period = [
-    ["requests", String.raw`(?:CDN\s+|API\s+)?requests?`],
+    ["requests", String.raw`(?:CDN\s+|API\s+)?(?:requests?|req|api calls?|calls?)`],
     ["tokens", String.raw`tokens?`],
     ["emails", String.raw`emails?(?:\s+sends?)?`],
   ];
   for (const [base, word] of period) {
     for (const m of t.matchAll(new RegExp(
         NUM + String.raw`\s*` + word + String.raw`\s*(?:/|per\s+)(day|month)\b`, "gi")))
-      add(`${base}-${m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0]);
+      add(`${base}-${m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0], m.index, m[0].length);
     for (const m of t.matchAll(new RegExp(
         NUM + String.raw`\s+(monthly|daily)\s+` + word + String.raw`\b`, "gi")))
       add(`${base}-${m[3].toLowerCase() === "monthly" ? "month" : "day"}`,
-        numVal(m[1], m[2]), m[0]);
+        numVal(m[1], m[2]), m[0], m.index, m[0].length);
+  }
+  for (const [base, word] of period) {
+    for (const m of t.matchAll(new RegExp(
+        word + String.raw`\s*(?::|limit of|up to)?\s*` + NUM +
+        String.raw`\s*(?:/|per\s+)(day|month)\b`, "gi")))
+      add(`${base}-${m[3].toLowerCase()}`, numVal(m[1], m[2]), m[0], m.index, m[0].length);
   }
   for (const m of t.matchAll(new RegExp(
       NUM + String.raw`\s*(?:monthly active users|MAU)\b`, "gi")))
-    add("mau", numVal(m[1], m[2]), m[0]);
+    add("mau", numVal(m[1], m[2]), m[0], m.index, m[0].length);
   for (const m of t.matchAll(new RegExp(
       NUM + String.raw`\s*(?:user\s+)?(?:users|seats|members)(?![\w/])`, "gi"))) {
     if (/active\s*$/i.test(t.slice(Math.max(0, m.index - 8), m.index))) continue;
-    add("users", numVal(m[1], m[2]), m[0]);
+    add("users", numVal(m[1], m[2]), m[0], m.index, m[0].length);
   }
   for (const m of t.matchAll(new RegExp(
       NUM + String.raw`\s*projects?(?![\w-])`, "gi")))
-    add("projects", numVal(m[1], m[2]), m[0]);
+    add("projects", numVal(m[1], m[2]), m[0], m.index, m[0].length);
   for (const m of t.matchAll(
-      /unlimited\s+(users|seats|members|projects|storage|requests|emails)\b/gi)) {
+      /unlimited\s+(?:file\s+|monthly\s+|daily\s+)?(users|seats|members|projects|storage|requests|emails)\b/gi)) {
     const w = m[1].toLowerCase();
     if (w === "requests" || w === "emails")
-      for (const p of ["day", "month"]) add(`${w}-${p}`, Infinity, m[0]);
+      for (const p of ["day", "month"]) add(`${w}-${p}`, Infinity, m[0], m.index, m[0].length);
     else add(w === "storage" ? "storage-gb" :
-      w === "projects" ? "projects" : "users", Infinity, m[0]);
+      w === "projects" ? "projects" : "users", Infinity, m[0], m.index, m[0].length);
   }
   return out;
 }
@@ -520,8 +552,8 @@ async function init(root) {
           accessType: fd.get("access") || "", noTrain: fd.get("notrain") === "on",
           lang });
         const orderNote = t(
-          "Order: verified no-card first, then most recently verified (name breaks ties). Only verified fields are used; card-unknown is never treated as no-card.",
-          "Orden: primero sin tarjeta verificada, luego verificación más reciente (el nombre desempata). Solo se usan campos verificados; tarjeta desconocida nunca cuenta como sin tarjeta.");
+          "Order: sustainable recurring first, then verified no-card, then most recently verified (name breaks ties). Only verified fields are used; card-unknown is never treated as no-card.",
+          "Orden: primero recurrente sostenible, luego sin tarjeta verificada, luego verificación más reciente (el nombre desempata). Solo se usan campos verificados; tarjeta desconocida nunca cuenta como sin tarjeta.");
         out.innerHTML = r.length
           ? `<h2>${t("Matches (verified fields only)", "Coincidencias (solo campos verificados)")}</h2>` +
             `<p>${t(`${r.total} match, showing ${r.length}.`,
@@ -549,7 +581,8 @@ async function init(root) {
       e.status = r.status; throw e; }
     return d;
   };
-  const localFavs = () => { try { return JSON.parse(localStorage.getItem(LS_STACK) || "[]"); } catch { return []; } };
+  const localFavs = () => { try { const v = JSON.parse(localStorage.getItem(LS_STACK) || "[]");
+    return Array.isArray(v) ? v.filter(x => typeof x === "string") : []; } catch { return []; } };
   const requestForm = root.querySelector("[data-request]");
   const syncBtn = root.querySelector("[data-sync]");
   const publicForm = root.querySelector("[data-public]");

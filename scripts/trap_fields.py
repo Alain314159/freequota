@@ -41,6 +41,26 @@ EXPIRES_POINTS = {"never": 20, "monthly reset": 15, "daily reset": 10}
 GENEROSITY_BASIS = "terms_not_quota"
 
 
+def expires_points(exp):
+    """Expiry points from the stated text, not exact-string only:
+    'Monthly reset', 'Credits reset monthly', 'Daily allowance',
+    'Never (open source)' must not lose points to 'monthly reset'."""
+    if not exp:
+        return None
+    t = str(exp).strip().lower()
+    if t in EXPIRES_POINTS:
+        return EXPIRES_POINTS[t]
+    if t.startswith("never") or "does not expire" in t or "never expires" in t:
+        return 20
+    if "monthly" in t or "each month" in t or "per month" in t or "30-day cycle" in t:
+        return 15
+    if "weekly" in t or "each week" in t:
+        return 12
+    if "daily" in t or "each day" in t or "end of day" in t or "24 hours" in t:
+        return 10
+    return 5
+
+
 def _generosity_parts(s):
     """(points, weight) per known component; unknown inputs omitted."""
     parts = [(40, 40)]  # standing free tier, known by definition
@@ -51,10 +71,9 @@ def _generosity_parts(s):
         parts.append((0, 20))
     # card unknown: 0 known points, weight unknown -> coverage drops
     exp = s.get("expires")
-    if exp in EXPIRES_POINTS:
-        parts.append((EXPIRES_POINTS[exp], 20))
-    elif exp:
-        parts.append((5, 20))
+    pts = expires_points(exp)
+    if pts is not None:
+        parts.append((pts, 20))
     for field, pts in (("commercial_use_free", 10), ("ads_free_tier", 5),
                        ("trains_on_data_free", 5)):
         v = s.get(field)

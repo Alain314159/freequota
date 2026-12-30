@@ -30,8 +30,8 @@ test("cycle16: no _* internal keys leave the API/MCP (no _idx)", () => {
   assert.ok(getService("groq").page_url.endsWith("/services/groq/"));
 });
 
-test("cycle16: cache key versioned __fqv=17 with version header", async () => {
-  assert.equal(CACHE_VERSION, "17");
+test("cycle16: cache key versioned __fqv=18 with version header", async () => {
+  assert.equal(CACHE_VERSION, "18");
   const store = new Map();
   const cache = {
     match: async (k) => store.get(k.url) || undefined,
@@ -42,8 +42,8 @@ test("cycle16: cache key versioned __fqv=17 with version header", async () => {
   const produce = async () => new Response("{}", { status: 200 });
   const miss = await withCache(req, url, produce, cache);
   assert.equal(miss.headers.get("X-FreeQuota-Cache"), "MISS");
-  assert.equal(miss.headers.get("X-FreeQuota-Cache-Version"), "17");
-  assert.ok([...store.keys()].some((u) => u.includes("__fqv=17")));
+  assert.equal(miss.headers.get("X-FreeQuota-Cache-Version"), "18");
+  assert.ok([...store.keys()].some((u) => u.includes("__fqv=18")));
   const hit = await withCache(req, url, produce, cache);
   assert.equal(hit.headers.get("X-FreeQuota-Cache"), "HIT");
 });
@@ -61,10 +61,10 @@ test("cycle16: country ISO shared — API 400, MCP aviso, core validator", () =>
   }
   const ok = api("/api/v1/services", "country=CU&limit=1");
   assert.equal(ok.status, 200);
-  // MCP: non-ISO warns and ignores instead of erroring or filtering.
-  const warned = mcp({ country: "ZZ", limit: 1 });
-  assert.ok(warned.warnings?.some((w) => /not an ISO/.test(w)));
-  assert.equal(warned.total, mcp({ limit: 1 }).total);
+  // MCP parity (cycle18): non-ISO is invalid-params, same as REST 400.
+  const badMcp = handleMcp({ jsonrpc: "2.0", id: 3, method: "tools/call",
+    params: { name: "buscar_servicios", arguments: { country: "ZZ", limit: 1 } } });
+  assert.equal(badMcp.body.error.code, -32602);
   const filtered = mcp({ country: "CU", limit: 1 });
   assert.ok(filtered.country_notice.includes("country=CU"));
   assert.ok(!filtered.warnings);
@@ -82,7 +82,7 @@ test("cycle16: view=summary compact, view invalid 400, stats cache", () => {
   assert.equal(full.body.view, "full");
   assert.equal(api("/api/v1/services", "view=banana").status, 400);
   const stats = api("/api/v1/stats").body.stats;
-  assert.equal(stats.cache.version, 17);
+  assert.equal(stats.cache.version, 18);
   assert.equal(stats.cache.ttl_seconds, 3600);
   const spec = api("/api/v1/openapi.json").body;
   const params = spec.paths["/api/v1/services"].get.parameters.map((p) => p.name);
@@ -97,7 +97,7 @@ test("cycle16: API response headers carry cache/dataset contract", async () => {
     new Request("https://x.test/api/v1/stats"), {});
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("X-FreeQuota-Api-Version"), "v1");
-  assert.equal(res.headers.get("X-FreeQuota-Cache-Version"), "17");
+  assert.equal(res.headers.get("X-FreeQuota-Cache-Version"), "18");
   assert.ok(res.headers.get("X-FreeQuota-Dataset-Generated"));
   assert.match(res.headers.get("Cache-Control"), /stale-if-error=86400/);
   assert.match(res.headers.get("Access-Control-Expose-Headers"),

@@ -23,9 +23,26 @@ const categoryLabel = (c) => String(c || "service").split("-").map((w) => ACRONY
 
 /* One-time trial/credit/package is not a recurring free tier: label it as
    such instead of a bare "No free tier" beside "1M free tokens". */
-const isTrialOffer = (s) => s.has_free_tier === false &&
-  !/^no free tier/i.test(s.free_tier || "") &&
-  /trial|credit|package|one-time|one-off|new-user|promo/i.test(s.free_tier || "");
+/* Positive trial/one-time evidence only. Negated mentions ("no free
+   trial", "no signup credits", "without a trial") are stripped first,
+   and paid/prepaid/purchase credits never count: a service that says
+   it has NO trial must not be labelled or searched as a trial. A
+   "No free tier; 14-day free trial" text IS a trial offer. */
+const isTrialOffer = (s) => {
+  if (s.has_free_tier !== false) return false;
+  if (/trial|one[-_ ]?(time|off)|package/.test(String(s.offer_type || "").toLowerCase()))
+    return true;
+  let t = String(s.free_tier || "").toLowerCase();
+  // Strip negated offer mentions (clause-bounded, so "free trial, no
+  // credit card" keeps its positive trial and "no credit card; 14-day
+  // trial" keeps the trial after the semicolon).
+  t = t.replace(/\b(no|not|without|never|none|n't)\b[^.;,]{0,50}?\b(trial|credits?|promo|package|one[- ]time|one[- ]off|signup|sign-up)\b/g, " ");
+  t = t.replace(/\b(paid|prepaid|purchase|purchased|buy|buying)\b[^.;,]{0,30}?\b(credits?|trial)\b/g, " ");
+  t = t.replace(/\bcredits?\b[^.;,]{0,20}?\b(purchase|prepaid|paid)\b/g, " ");
+  return /\b(trial|one[- ]time|one[- ]off|signup credits?|sign-up credits?|welcome credits?|new[- ]user credits?|starter credits?|free credits?|trial credits?|promo|one[- ]time package|credits? package)\b/.test(t) ||
+    /\b\d+[- ]day (free )?trial\b/.test(t) ||
+    /\bfree starter (access|points)\b|\bstarter points\b/.test(t);
+};
 
 /* ---------- text normalization + stemming-lite (ES/EN) ---------- */
 const norm = (t) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -34,12 +51,16 @@ const tokenize = (t) => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
 function stem(w) {
   if (w.length <= 3) return w;
   let s = w;
+  s = s.replace(/ces$/, "z"); // voces->voz, luces->luz (ES plural)
   s = s.replace(/(aciones|acion|amiento|amientos)$/, "");
   s = s.replace(/(ando|iendo|ados|adas|ado|ada|idos|idas|ido|ida)$/, "");
   s = s.replace(/mente$/, "");
   if (/ies$/.test(s) && s.length > 4) s = s.slice(0, -3) + "y";
   s = s.replace(/(ingly|edly|ing|ed)$/, "");
-  if (s.length > 5) s = s.replace(/(ar|er|ir)$/, ""); // resumir->resum, transcribir->transcrib, estudiar->estudi
+  // ES infinitives only: stripping -er turned the name Hostinger into
+  // the stem "hosting", so a hosting search ranked a no-free website
+  // builder first on a name-stem accident.
+  if (s.length > 5) s = s.replace(/(ar|ir)$/, ""); // resumir->resum, transcribir->transcrib, estudiar->estudi
   if (s.length > 5) s = s.replace(/es$/, ""); // notes->note (not "not": that matched every "does not")
   if (s.length > 3) s = s.replace(/s$/, "");
   if (s.length > 4) s = s.replace(/[aeo]$/, ""); // resume->resum, image->imag, musica->music, fondo->fond
@@ -58,16 +79,20 @@ const SYN = {
   video: ["video", "videos"], videos: ["video", "videos"],
   musica: ["music", "song", "songs"], music: ["music", "song", "songs"],
   cancion: ["music", "song", "songs"], canciones: ["music", "song", "songs"], song: ["music", "song"], songs: ["music", "song"],
-  voz: ["voice", "speech", "tts"], voice: ["voice", "speech"], hablar: ["voice", "speech", "chat"], speak: ["voice", "speech"],
+  voz: ["voice", "speech", "tts"], voces: ["voice", "speech", "tts"], voice: ["voice", "speech"], voices: ["voice", "speech"], hablar: ["voice", "speech", "chat"], speak: ["voice", "speech"],
   audio: ["audio", "voice", "speech", "music"],
   codigo: ["code", "coding", "programming"], code: ["code", "coding"], programar: ["code", "coding", "programming"],
-  programming: ["code", "coding"], desarrollar: ["code", "developer"], developer: ["code", "developer"],
+  programacion: ["code", "coding", "programming"], programming: ["code", "coding"],
+  desarrollar: ["code", "developer"], desarrollo: ["code", "developer", "coding"], desarrollador: ["code", "developer"],
+  desarrolladores: ["code", "developer"], developer: ["code", "developer"], developers: ["code", "developer"],
   escribir: ["write", "writing", "text"], write: ["write", "writing"], writing: ["write", "writing"],
   redactar: ["write", "writing"], texto: ["write", "text", "writing"], text: ["text", "write"],
-  ensayo: ["write", "essay", "writing"], essay: ["write", "essay"],
+  ensayo: ["write", "essay", "writing"], ensayos: ["write", "essay", "writing"], essay: ["write", "essay"], essays: ["write", "essay"],
+  escritura: ["write", "writing"], redaccion: ["write", "writing"], textos: ["write", "text", "writing"],
   chat: ["chat", "chatbot", "assistant"], conversar: ["chat", "assistant"], chatbot: ["chat", "chatbot"],
   asistente: ["assistant"], assistant: ["assistant", "chat"],
-  investigar: ["research", "search"], research: ["research", "search"], buscar: ["search", "research"], search: ["search", "research"],
+  investigar: ["research", "search"], investigacion: ["research", "search"], investigaciones: ["research", "search"],
+  research: ["research", "search"], buscar: ["search", "research"], busqueda: ["search", "research"], search: ["search", "research"],
   estudiar: ["study", "education", "learning", "tutor"], study: ["study", "education", "learning"],
   aprender: ["study", "learning", "education"], learn: ["study", "learning", "education"], learning: ["study", "learning"],
   escuela: ["study", "education"], colegio: ["study", "education"], universidad: ["study", "education", "research"],
@@ -142,7 +167,8 @@ const SYN = {
   cliente: ["customer", "support", "ecommerce"], clientes: ["customer", "support"],
   redes: ["social", "marketing"], social: ["social", "marketing"],
   ruido: ["noise cancellation", "noise", "cleanup"], noise: ["noise cancellation", "noise"],
-  retrato: ["portrait", "headshot", "photo"], headshot: ["headshot", "headshots", "portrait"],
+  retrato: ["portrait", "headshot", "photo"], perfil: ["headshot", "portrait", "photo"],
+  headshot: ["headshot", "headshots", "portrait"], headshots: ["headshot", "headshots", "portrait"],
   cara: ["face", "portrait", "photo"], face: ["face", "portrait"],
   doblar: ["dubbing", "voice cloning", "translation"], dubbing: ["dubbing", "lip-sync"],
   podcast: ["podcast", "audio", "voice"],
@@ -160,6 +186,15 @@ const SYN = {
   cierre: ["closed", "winding down"], closed: ["closed"],
   nube: ["cloud"], cloud: ["cloud"],
 };
+
+/* Stem-keyed synonym lookup: Spanish nouns/plurals (investigación,
+   desarrollo, ensayos, voces) stem to the same key as the verb/singular
+   already in SYN, instead of matching nothing. */
+const SYN_STEM = {};
+for (const [k, v] of Object.entries(SYN)) {
+  const sk = stem(k);
+  if (!SYN_STEM[sk]) SYN_STEM[sk] = v;
+}
 
 /* Whole task phrases (ES/EN). A matched phrase becomes ONE AND-group whose
    alternatives may match, so "quitar fondo" does not require both words. */
@@ -194,7 +229,7 @@ const PHRASES = [
     alts: ["stem separation", "vocal removal", "stems"] },
   { re: /\b(mejorar|enhance|upscale) (una |la |a )?(foto|imagen|photo|image)\b|\bphoto (enhancer|upscaler)\b/,
     alts: ["enhancer", "upscaler", "enhance", "restoration", "photo editor"] },
-  { re: /\bfoto de perfil\b|\bheadshots?\b/, alts: ["headshot", "headshots", "portrait", "photo"] },
+  { re: /\bfoto (de )?perfil\b|\bfotos (de )?perfil\b|\bheadshots?\b|\bprofile (photo|picture)\b/, alts: ["headshot", "headshots", "portrait"] },
   { re: /\b(cambiar|intercambiar) (la )?cara\b|\bface swap\b/, alts: ["face swap", "face", "photo"] },
   { re: /\b(doblar|traducir) (un |el )?video\b|\bvideo (dubbing|translation)\b/,
     alts: ["dubbing", "lip-sync", "voice cloning"] },
@@ -239,6 +274,11 @@ const INTENT_FILTERS = [
   [/\b(sin marca de agua|sin watermark|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
   [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
   [/\b(no entren\w+|sin entrenar|sin entrenamiento|no (usa|usen|utiliza|utilicen) (mis|tus|sus) datos( para entrenar)?|does ?n['’]?t train|doesnt train|do not train|not train on|no training|without training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
+  // Positive "con/with X" is the opposite intent, never a text match
+  // for "no X": con marca de agua -> watermark_free=true, etc.
+  [/\b(con marca de agua|con watermark|with( a)? watermark|watermarked exports?)\b/, "watermark_free", true],
+  [/\b(con anuncios|con publicidad|with ads|ads on( the)? free tier)\b/, "ads_free_tier", true],
+  [/\b(entrena(n)? con (mis|tus|sus) datos|trains on (my|your) data|training on (my|your) data)\b/, "trains_on_data_free", true],
   [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
   [/\b(card unknown|card requirement (unknown|not stated)|tarjeta desconocida|requisito de tarjeta (desconocido|no consta))\b/, "card_required", null],
   [/\b(without( a)?( credit)? card|no( credit)? card( required| needed)?|sin( necesidad de)? tarjeta( de credito)?)\b/, null, null],
@@ -269,14 +309,27 @@ const ALIAS_REWRITE = [
 function parseQuery(q) {
   let raw = norm(q || "").trim();
   for (const [re, to] of ALIAS_REWRITE) raw = raw.replace(re, to);
-  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, trialOnly: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
+  const parsed = { groups: [], freeOnly: false, noFreeOnly: false, noCard: false, noExpire: false, trialOnly: false, noTrial: false, excludeClosed: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
   if (!raw) return parsed;
   // Negated free ("no free", "sin gratis", "paid only") is a hard
   // has_free_tier=false intent, never freeOnly: the word "free" inside
   // the negation must not invert the request.
   const NO_FREE_RE = /\b(no (recurring )?free tier|without (a )?free tier|sin nivel gratuito|sin tier gratuito|no tiene (nivel )?gratuito|paid only|only paid|solo de pago|de pago solamente|no free|not free|sin gratis|no gratis|no es gratis)\b/;
   parsed.noFreeOnly = NO_FREE_RE.test(raw);
-  const rawFree = raw.replace(new RegExp(NO_FREE_RE.source, "g"), " ");
+  let rawFree = raw.replace(new RegExp(NO_FREE_RE.source, "g"), " ");
+  // Negated trial/closed are opposite intents, never positive matches:
+  // "sin prueba gratuita" wants a recurring tier, "sin cerrado" wants
+  // open services. Consume them before the positive detectors run.
+  const NO_TRIAL_RE = /\b(sin|no|not|without|nunca)\s+(prueba gratuita|prueba gratis|trial gratuito|free trial|trial|prueba)\b|\b(no trial|sin trial)\b/;
+  if (NO_TRIAL_RE.test(rawFree)) {
+    parsed.noTrial = true;
+    rawFree = rawFree.replace(new RegExp(NO_TRIAL_RE.source, "g"), " ");
+  }
+  const NOT_CLOSED_RE = /\b(sin|no|not|without)\s+(cerrad\w*|closed|cierre|winding down)\b|\b(abierto|abierta|open only|only open|solo abiertos?)\b/;
+  if (NOT_CLOSED_RE.test(rawFree)) {
+    parsed.excludeClosed = true;
+    rawFree = rawFree.replace(new RegExp(NOT_CLOSED_RE.source, "g"), " ");
+  }
   // "prueba gratuita" / "free trial" asks for trials, not free tiers:
   // it must not set freeOnly (which hid every trial) nor match nothing.
   if (/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(rawFree)) {
@@ -294,7 +347,10 @@ function parseQuery(q) {
     }
   }
   if (parsed.trialOnly)
-    rest = rest.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " trial ");
+    // The trialOnly filter itself defines the set (incl. one-time
+    // credits with no "trial" word in the text); leaving a "trial"
+    // text group would hide those and admit negated mentions.
+    rest = rest.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " ");
   for (const p of PHRASES) {
     if (p.re.test(rest)) {
       if (p.alts) parsed.groups.push({ alts: p.alts, phrase: true });
@@ -320,13 +376,13 @@ function parseQuery(q) {
   // ("agentes ia" must not also require an AI match); alone it still searches.
   const kept = tokens.length > 1 ? tokens.filter((t) => t !== "ai" && t !== "ia") : tokens;
   for (const tok of kept) {
-    const alts = SYN[tok] || SYN[stem(tok)] || [tok];
+    const alts = SYN[tok] || SYN_STEM[stem(tok)] || [tok];
     parsed.groups.push({ alts: [...new Set([tok, ...alts])], phrase: false, generic: GENERIC.has(tok) });
   }
   // A non-empty query with no searchable term and no intent ("crear", "x",
   // "!!!") matches nothing — never silently list the whole directory.
   parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.noFreeOnly && !parsed.trialOnly && !parsed.noCard &&
-    !parsed.noExpire && !Object.keys(parsed.require).length;
+    !parsed.noExpire && !parsed.noTrial && !parsed.excludeClosed && !Object.keys(parsed.require).length;
   return parsed;
 }
 
@@ -444,9 +500,12 @@ function scoreService(s, parsed, exactNameStems = null) {
   if (parsed.raw) {
     const nameNorm = norm(s.name || "");
     const qNorm = parsed.raw.replace(/\b(no free|not free|sin gratis|no gratis|gratis|free)\b/g, "").trim();
+    // Word-boundary name bonus: "hosting" must not claim the name
+    // bonus of "Hostinger ..." (next char is a letter, not a boundary).
+    const escRe = qNorm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (qNorm && nameNorm === qNorm) nameBonus = 1000;
-    else if (qNorm.length >= 3 && nameNorm.startsWith(qNorm)) nameBonus = 500;
-    else if (qNorm.length >= 3 && nameNorm.includes(qNorm)) nameBonus = 300;
+    else if (qNorm.length >= 3 && new RegExp("^" + escRe + "(\\s|$)").test(nameNorm)) nameBonus = 500;
+    else if (qNorm.length >= 3 && new RegExp("(^|\\s)" + escRe + "(\\s|$)").test(nameNorm)) nameBonus = 300;
     score += nameBonus;
     if (parsed.creation && /\b(generat|maker|creator|builder|generador)/.test(idx.tagline.str + " " + idx.name.str)) score += 18;
   }
@@ -500,6 +559,9 @@ function passesFilters(s, parsed, f, { ignoreNocard = false, ignoreRequire = fal
   if (!ignoreNocard && f.card === "unknown" && s.card_required !== null) return false;
   if (parsed.trialOnly && !(s.has_free_tier === false &&
       (/trial|one_time|one-time/.test(String(s.offer_type || "")) || isTrialOffer(s)))) return false;
+  if (parsed.noTrial && s.has_free_tier === false && isTrialOffer(s)) return false;
+  if (parsed.excludeClosed &&
+      (s.service_status === "closed" || s.service_status === "winding_down")) return false;
   // Hard intent filters: only the confirmed required value passes;
   // the opposite value and unknown are both excluded (unknowns counted).
   if (!ignoreRequire) {
@@ -547,8 +609,19 @@ function coreSearch(services, f = {}) {
   // Contradictory hard filters can never match; say so instead of a bare 0.
   const contradiction =
     ((f.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
+    : ((f.card === "unknown" && (f.nocard || parsed.noCard)) ||
+       (f.card === "true" && parsed.noCard) ||
+       (f.card === "false" && parsed.require.card_required === true)) ? "card"
     : ((f.free === "no" && parsed.freeOnly) ||
-       (f.free === "yes" && parsed.noFreeOnly)) ? "free" : null;
+       (f.free === "yes" && parsed.noFreeOnly) ||
+       (f.free === "yes" && parsed.trialOnly) ||
+       (parsed.noFreeOnly && parsed.freeOnly)) ? "free"
+    : (parsed.trialOnly && parsed.noTrial) ? "trial"
+    : (f.commercial && parsed.require.commercial_use_free === false) ? "commercial"
+    : (f.notrain && parsed.require.trains_on_data_free === true) ? "train"
+    : (f.noads && parsed.require.ads_free_tier === true) ? "ads"
+    : (f.nowatermark && parsed.require.watermark_free === true) ? "watermark"
+    : ((f.noexpire || parsed.noExpire) && parsed.trialOnly) ? "expiry" : null;
   if (parsed.noMatch) return { list: [], rescued: false, base: [], parsed, hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction };
   const total = parsed.groups.length;
   const andMatch = (r) => total === 0 || r.matched === total;
@@ -577,7 +650,12 @@ function coreSearch(services, f = {}) {
       !passesFilters(r.s, parsed, f, { ignoreCat: !!f.ignoreCat }) &&
       passesFilters(r.s, parsed, f, { includeUnknown: true, ignoreCat: !!f.ignoreCat })).length;
   }
-  if (!f.includeUnknown && (requireEntries.length || nocardActive || parsed.noExpire)) {
+  if (!f.includeUnknown && (requireEntries.length || nocardActive || parsed.noExpire ||
+      f.noexpire || decisionActive)) {
+    const decisionFields = [["commercial_use_free", f.commercial, true],
+      ["trains_on_data_free", f.notrain, false],
+      ["ads_free_tier", f.noads, false],
+      ["watermark_free", f.nowatermark, false]].filter(([, on]) => on);
     for (const r of scored) {
       if (!inPool(r) || !passesFilters(r.s, parsed, f,
           { ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true, ignoreCat: !!f.ignoreCat })) continue;
@@ -592,7 +670,14 @@ function coreSearch(services, f = {}) {
           requireEntries.every(([k, v]) => r.s[k] === v)) {
         hiddenUnknown.card_required = (hiddenUnknown.card_required || 0) + 1;
       }
-      if (parsed.noExpire && !r.s.expires &&
+      for (const [k, , v] of decisionFields) {
+        if (r.s[k] === null &&
+            requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
+            decisionFields.every(([k2, , v2]) => k2 === k || r.s[k2] === v2) &&
+            (!nocardActive || r.s.card_required === false))
+          hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
+      }
+      if ((parsed.noExpire || f.noexpire) && !r.s.expires &&
           requireEntries.every(([k, v]) => r.s[k] === v) &&
           (!nocardActive || r.s.card_required === false)) {
         hiddenUnknown.expires = (hiddenUnknown.expires || 0) + 1;
@@ -604,13 +689,19 @@ function coreSearch(services, f = {}) {
   // so searching "midjourney" still finds Midjourney first.
   // Closed/winding-down listings sink below every open one (exact-name
   // search still finds them first); no-free open listings sit between.
-  const wantsClosed = /\b(cerrad\w*|closed|winding|cierre)\b/.test(parsed.raw);
+  const wantsClosed = !parsed.excludeClosed &&
+    /\b(cerrad\w*|closed|winding|cierre)\b/.test(parsed.raw);
   const bucket = (r) => (r.nameBonus >= 500 || wantsClosed ? 1
     : (r.s.service_status === "closed" || r.s.service_status === "winding_down") ? -1
     : r.s.has_free_tier === false ? 0 : 1);
+  // Bucket is a nudge, not a wall: a category/use-case match (75) in a
+  // no-free listing (all ai-legal today) must outrank a body-text word
+  // match (14) in a free listing, or "legal" buries every legal service.
+  // Closed listings still sink hard unless searched by name/closed intent.
+  const bucketW = (r) => bucket(r) === -1 ? -10000 : bucket(r) * 30;
   const rank = (a, b) =>
     (rescued ? (b.matched - a.matched) * 10000 : 0) +
-    (bucket(b) - bucket(a)) * 10000 +
+    (bucketW(b) - bucketW(a)) +
     b.score - a.score;
   pool.sort((a, b) => rank(a, b) || compareName(a.s, b.s));
   if (f.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));

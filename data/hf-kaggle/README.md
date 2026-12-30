@@ -75,7 +75,7 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `check_url` — URL the daily bot re-checks for changes
 - `generosity_score` — Known generosity points out of 100, terms only (not quota size); never rescaled to 100 at partial coverage; empty = not scored (no free tier)
 - `generosity_coverage` — Share of generosity inputs known, 0-1
-- `generosity_provisional` — true when coverage < 100% (score may change as unknowns resolve)
+- `generosity_provisional` — true only for a scored entry with coverage < 100% (unscored entries are provisional=false)
 - `generosity_score_min` — Generosity floor: known points (score if every unknown input were unfavourable); empty = not scored
 - `generosity_score_max` — Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored
 - `generosity_basis` — terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored

@@ -158,8 +158,8 @@ test("sponsor: automatic payment confirmation, excluded from donations", async (
   // Idempotent re-confirm; then manual go-live starts the 30 days.
   assert.ok((await call(e, "/api/sponsor/confirm", { tx_hash: tx })).data.already_confirmed);
   const live = await call(e, "/api/sponsor/live",
-    { sponsor_id: reg.data.sponsor_id, starts_at: "2027-01-01T00:00:00Z" }, admin);
-  assert.equal(live.data.ends_at, "2027-01-31T00:00:00.000Z");
+    { sponsor_id: reg.data.sponsor_id, starts_at: "2026-12-01T00:00:00Z" }, admin);
+  assert.equal(live.data.ends_at, "2026-12-31T00:00:00.000Z");
   const st = (await call(e, "/api/sponsor/status")).data;
   assert.equal(st.slot_status, "live"); assert.equal(st.current.name, "Acme");
   assert.equal(st.currents.length, 1); assert.equal(st.slots_available, 2);
@@ -267,7 +267,8 @@ test("sponsor: 50 clicks met means no extension", async () => {
     VALUES(?,?,?,50)`).run(reg.data.sponsor_id,
     new Date(startsMs + 86400e3).toISOString().slice(0, 10), "click");
   const st = (await call(e, "/api/sponsor/status")).data;
-  assert.equal(st.current, null); // ended, guarantee met, no extension
+  // Founding bonus (+30d) keeps it live past the paid period; guarantee
+  // met means no further click-guarantee extension on top.
+  assert.ok(st.current); assert.ok(st.current.bonus_ends_at);
   assert.equal(st.archive[0].guarantee.status, "met");
-  assert.equal(st.slots_available, 3);
 });

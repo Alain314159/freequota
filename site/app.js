@@ -134,6 +134,12 @@ function lsJson(key, fallback) {
   try { const v = JSON.parse(lsGet(key) || "null"); return v == null ? fallback : v; }
   catch { return fallback; }
 }
+/* Corrupt/wrong-shape localStorage (a number, object, string from an
+   older version) must never crash init: only arrays of strings pass. */
+function lsJsonArray(key) {
+  const v = lsJson(key, []);
+  return Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+}
 
 /* ---------- compare + Mi Stack: pure helpers (unit-testable) ---------- */
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/i;
@@ -141,7 +147,7 @@ function parseIdList(raw, max) {
   if (!raw) return [];
   const out = [];
   for (const part of String(raw).split(",")) {
-    const id = part.trim();
+    const id = part.trim().toLowerCase();
     if (ID_RE.test(id) && !out.includes(id)) out.push(id);
     if (max && out.length >= max) break;
   }
@@ -182,10 +188,11 @@ function trialLabel(s) {
   if (/trial|credit|one[-_ ]?(time|off)|promo|package/.test(offer))
     return s.has_free_tier === true && !/only/.test(offer) ? "includes" : "only";
   if (isTrialOffer(s)) return "only";
-  const text = `${s.free_tier || ""} ${s.expires || ""}`;
+  let text = `${s.free_tier || ""} ${s.expires || ""}`.toLowerCase();
+  text = text.replace(/\b(no|not|without|never|n't)\b[^.;,]{0,50}?\b(trial|credits?|one[- ]time|one[- ]off|signup|welcome)\b/g, " ");
   if (s.has_free_tier === true &&
-      /\b(free trial|trial only|one[- ]time|one[- ]off|signup credits?|welcome credits?|new[- ]user credits?)\b/i.test(text) &&
-      !/\b(not|no) (a )?(one[- ]time|trial)\b/i.test(text)) return "includes";
+      /\b(free trial|trial only|one[- ]time|one[- ]off|signup credits?|welcome credits?|new[- ]user credits?)\b/.test(text))
+    return "includes";
   return null;
 }
 const freeTierText = (s) => {
@@ -213,7 +220,7 @@ const COMPARE_ROWS = [
   ["Benchmark", (s) => s.benchmark || "—"],
   ["Quality tier", (s) => s.quality_tier || "unknown"],
   ["Terms score (not quota size)", (s) => s.generosity_score == null ? "not scored" :
-    `${s.generosity_score}/100${s.generosity_provisional ? " (provisional)" : ""} · coverage ${Math.round((s.generosity_coverage||0)*100)}%`],
+    `${s.generosity_score}/100${s.generosity_provisional ? " (provisional)" : ""} · coverage ${s.generosity_coverage == null ? "unknown" : Math.round(s.generosity_coverage * 100) + "%"}`],
   ["Listing completeness", (s) => s.listing_completeness_percent == null ? "unknown" :
     `${s.listing_completeness_percent}%${(s.listing_completeness_missing||[]).length ? " (missing: "+s.listing_completeness_missing.join(", ")+")" : ""}`],
   ["Best for", (s) => s.best_for || "—"],
@@ -423,7 +430,21 @@ function contradictionText(kind) {
   if (kind === "free") return t(
     "These filters contradict each other: the free-tier filter and your search ask for opposite things (free vs no free tier). Remove one of the two.",
     "Estos filtros se contradicen: el filtro de nivel gratuito y tu búsqueda piden cosas opuestas (gratis frente a sin nivel gratuito). Quita uno de los dos.");
-  return "";
+  const generic = {
+    trial: ["These filters contradict each other: your search asks for trials and for no trial at once. Remove one of the two.",
+            "Estos filtros se contradicen: tu búsqueda pide pruebas y sin prueba a la vez. Quita uno de los dos."],
+    commercial: ["These filters contradict each other: “Commercial use OK” is on, but your search asks for non-commercial use. Remove one of the two.",
+            "Estos filtros se contradicen: «Uso comercial OK» está activado, pero tu búsqueda pide uso no comercial. Quita uno de los dos."],
+    train: ["These filters contradict each other: “Doesn't train on data” is on, but your search asks for services that train on data. Remove one of the two.",
+            "Estos filtros se contradicen: «No entrena con datos» está activado, pero tu búsqueda pide servicios que entrenan con datos. Quita uno de los dos."],
+    ads: ["These filters contradict each other: “No ads” is on, but your search asks for ads on the free tier. Remove one of the two.",
+            "Estos filtros se contradicen: «Sin anuncios» está activado, pero tu búsqueda pide anuncios en el nivel gratuito. Quita uno de los dos."],
+    watermark: ["These filters contradict each other: “No watermark” is on, but your search asks for a watermark. Remove one of the two.",
+            "Estos filtros se contradicen: «Sin marca de agua» está activado, pero tu búsqueda pide marca de agua. Quita uno de los dos."],
+    expiry: ["These filters contradict each other: “Never expires” cannot match a trial-only offer. Remove one of the two.",
+            "Estos filtros se contradicen: «Nunca vence» no puede coincidir con una oferta solo de prueba. Quita uno de los dos."],
+  }[kind];
+  return generic ? t(generic[0], generic[1]) : "";
 }
 function emptyHtml(contradiction = null) {
   if (state.stackOnly && !activeStackIds().length) {
@@ -807,7 +828,13 @@ const CATEGORY_PARENT = Object.fromEntries(
 function renderCatMap() {
   const el = $("#catmap"); if (!el || !state.loaded) return;
   const cats = categoryCounts();
-  const shown = state.catAll ? cats : cats.slice(0, 14);
+  let shown = state.catAll ? cats : cats.slice(0, 14);
+  // A selected category outside the top 14 still shows its chip (active),
+  // instead of looking like no category is selected.
+  if (!state.catAll && state.cat !== "all" && !shown.some(([c]) => c === state.cat)) {
+    const sel = cats.find(([c]) => c === state.cat) || [state.cat, 0];
+    shown = [sel, ...shown.slice(0, 13)];
+  }
   const chip = ([c,n])=>`<button type="button" class="cat-chip${state.cat===c?" active":""}" data-cat="${esc(c)}" aria-pressed="${state.cat===c}">${esc(categoryLabel(c))} <span>${n}</span></button>`;
   // Expanded view groups chips under parent headings (slugs unchanged);
   // collapsed view keeps the flat top-14 by count.
@@ -965,6 +992,21 @@ function render() {
       const n = hiddenUnknown.expires || 0;
       msgs.push(t(`“Never expires” filter: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`,
                   `Filtro «Nunca vence»: solo se muestran niveles confirmados sin vencimiento; ${n} servicio${n === 1 ? "" : "s"} con vencimiento desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
+    }
+    for (const [on, field, label] of [
+        [state.commercial, "commercial_use_free", t("Commercial use OK", "Uso comercial OK")],
+        [state.notrain, "trains_on_data_free", t("Doesn't train on data", "No entrena con datos")],
+        [state.noads, "ads_free_tier", t("No ads", "Sin anuncios")],
+        [state.nowatermark, "watermark_free", t("No watermark", "Sin marca de agua")]]) {
+      if (!on || parsed.require[field] !== undefined) continue;
+      const n = hiddenUnknown[field] || 0;
+      msgs.push(t(`“${label}” is on: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`,
+                  `«${label}» está activado: solo se muestran valores confirmados; ${n} servicio${n === 1 ? "" : "s"} coincidente${n === 1 ? "" : "s"} con estado desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
+    }
+    if (state.noexpire && !parsed.noExpire) {
+      const n = hiddenUnknown.expires || 0;
+      msgs.push(t(`“Never expires” is on: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`,
+                  `«Nunca vence» está activado: solo se muestran niveles confirmados sin vencimiento; ${n} servicio${n === 1 ? "" : "s"} con vencimiento desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
     if (state.country) {
       const n = list.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
@@ -1423,6 +1465,10 @@ async function load() {
     if (meta) meta.textContent = t(
       `${state.services.length} services · ${free} with a free tier · last verified ${latest || "—"}`,
       `${state.services.length} servicios · ${free} con nivel gratuito · última verificación ${latest || "—"}`);
+    // Invalid ?cat= canonicalizes to all instead of a silent 0 with an
+    // invented category chip.
+    if (state.cat !== "all" &&
+        !state.services.some((s) => s.category === state.cat)) state.cat = "all";
     // Drop ids that no longer exist (stale shared links / old favorites).
     state.compare = state.compare.filter((id) => byId(id));
     state.stack = state.stack.filter((id) => byId(id));
@@ -1439,7 +1485,12 @@ async function load() {
     // arrived on #support, land on it now that the page has its height.
     if (typeof location !== "undefined" && location.hash === "#support") {
       const support = $("#support");
-      if (support) requestAnimationFrame(() => support.scrollIntoView({ block: "start" }));
+      if (support) requestAnimationFrame(() => {
+        support.scrollIntoView({ block: "start" });
+        const title = $("#support-title");
+        if (title) { title.setAttribute("tabindex", "-1");
+          title.focus({ preventScroll: true }); }
+      });
     }
     // Heavy fields (notes/benchmark/regions) arrive lazily, off first
     // paint, as a DELTA (services-enrich.json: only fields the lite
@@ -1449,9 +1500,18 @@ async function load() {
       .then(full => {
         if (!Array.isArray(full)) return;
         const by = new Map(full.map(s=>[s.id,s]));
+        // Enrichment must not change search results under the user:
+        // only display fields merge, the search index built from the
+        // lite file stays frozen, and compare/stack UI re-syncs.
+        const ENRICH_FIELDS = ["notes", "decision_notes", "benchmark",
+          "benchmark_source_url", "regions", "regions_source_url",
+          "check_url", "free_models", "paid_models", "best_for",
+          "context_window", "quality_tier"];
         for (const s of state.services) { const f = by.get(s.id);
-          if (f) { Object.assign(s, f); delete s._idx; indexService(s); } }
+          if (f) for (const k of ENRICH_FIELDS)
+            if (k in f) s[k] = f[k]; }
         render();
+        syncCompareStackUi();
       }).catch(()=>{});
     idle(enrich);
   } catch (err) {
@@ -1473,7 +1533,7 @@ async function load() {
     if (!Array.isArray(ch)) return;
     state.changes = ch;
     const lastVisit = lsGet(LS_LAST_VISIT);
-    state.newChanges = unseenChanges(ch, lsJson(LS_SEEN_CHANGES, []), lastVisit)
+    state.newChanges = unseenChanges(ch, lsJsonArray(LS_SEEN_CHANGES), lastVisit)
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
     if (!lastVisit) {
       // First visit: baseline, nothing counts as "new".
@@ -1504,7 +1564,7 @@ async function load() {
 }
 
 function init() {
-  state.stack = parseIdList((lsJson(LS_STACK, []) || []).join(","), 1000);
+  state.stack = parseIdList(lsJsonArray(LS_STACK).join(","), 1000);
   try { readUrlState(); } catch { /* malformed URL: start clean */ }
   syncUrl(); // canonicalize duplicate params before anything renders
   bindControls(); // listeners before fetch: typing during load is kept
@@ -1517,5 +1577,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter };
+    lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter };
 }

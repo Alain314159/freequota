@@ -53,6 +53,12 @@ export async function ensureAccount(env){
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY,email TEXT NOT NULL UNIQUE,locale TEXT NOT NULL DEFAULT 'en',favorites TEXT NOT NULL DEFAULT '[]',stack_slug TEXT UNIQUE,stack_title TEXT,stack_public INTEGER NOT NULL DEFAULT 0,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS account_tokens(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL,kind TEXT NOT NULL,token_hash TEXT NOT NULL UNIQUE,expires_at INTEGER NOT NULL,used_at INTEGER,created_at INTEGER NOT NULL)`).run();
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS account_outbox(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'queued',created_at INTEGER NOT NULL,sent_at INTEGER)`).run();
+  // Pending pre-auth favorites/locale live on the magic token, never on
+  // the account: knowing an email must not let anyone merge favorites
+  // or change locale before the inbox owner clicks the link.
+  const cols=new Set(((await env.DB.prepare("PRAGMA table_info(account_tokens)").all()).results||[]).map(r=>r.name));
+  for(const [n,ddl] of [["pending_favorites","TEXT"],["pending_locale","TEXT"]])
+    if(!cols.has(n))await env.DB.prepare(`ALTER TABLE account_tokens ADD COLUMN ${n} ${ddl}`).run();
   ready.add(env.DB);
 }
 const buckets=new Map();
@@ -81,12 +87,11 @@ async function requestLink(req,env,now){
   if(await rateLimited(req,env,"account",5,now))return json({error:"rate limited"},429);
   await ensureAccount(env);
   let a=await env.DB.prepare("SELECT * FROM accounts WHERE email=?").bind(v.email).first();
-  if(!a){const ins=await env.DB.prepare("INSERT INTO accounts(email,locale,favorites,created_at,updated_at) VALUES(?,?,?,?,?)").bind(v.email,v.locale,JSON.stringify(v.favorites),now,now).run();a={id:ins.meta.last_row_id,favorites:JSON.stringify(v.favorites)};}
-  else if(v.favorites.length){const merged=[...new Set([...favs(a),...v.favorites])].slice(0,MAX_FAVORITES);await env.DB.prepare("UPDATE accounts SET favorites=?,locale=?,updated_at=? WHERE id=?").bind(JSON.stringify(merged),v.locale,now,a.id).run();}
+  if(!a){const ins=await env.DB.prepare("INSERT INTO accounts(email,locale,favorites,created_at,updated_at) VALUES(?,'en','[]',?,?)").bind(v.email,now,now).run();a={id:ins.meta.last_row_id,favorites:"[]"};}
   const recent=await env.DB.prepare("SELECT created_at FROM account_outbox WHERE account_id=? AND kind='magic' ORDER BY id DESC").bind(a.id).first();
   if(!recent||now-recent.created_at>=15*60e3){
     const token=tok();
-    await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at) VALUES(?,'magic',?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now).run();
+    await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at,pending_favorites,pending_locale) VALUES(?,'magic',?,?,?,?,?)").bind(a.id,await sha(token),now+MAGIC_TTL_MS,now,JSON.stringify(v.favorites),v.locale).run();
     const link=`${SITE}/account/?token=${token}`;
     const es=v.locale==="es";
     await env.DB.prepare("INSERT INTO account_outbox(account_id,kind,payload,created_at) VALUES(?,'magic',?,?)").bind(a.id,JSON.stringify({to:v.email,subject:es?"Tu enlace de acceso a FreeQuota (15 minutos)":"Your FreeQuota sign-in link (15 minutes)",body:[es?"Abre este enlace para entrar sin contraseña y sincronizar tus favoritos:":"Open this link to sign in without a password and sync your favorites:","",link,"",es?"Caduca en 15 minutos y sirve una sola vez. Si no fuiste tú, ignora este correo.":"It expires in 15 minutes and works once. If this was not you, ignore this email.","","— zorvanx, FreeQuota"].join("\n"),magic_url:link}),now).run();
@@ -99,7 +104,18 @@ async function exchange(req,env,now){
   await ensureAccount(env);
   const t=await env.DB.prepare("SELECT * FROM account_tokens WHERE kind='magic' AND token_hash=? AND expires_at>? AND used_at IS NULL").bind(await sha(token),now).first();
   if(!t)return json({error:"link expired or already used; request a new one"},401);
-  await env.DB.prepare("UPDATE account_tokens SET used_at=? WHERE id=?").bind(now,t.id).run();
+  // Atomic single-use: concurrent exchanges of the same link race here;
+  // only the update that flips used_at from NULL may mint a session.
+  const claim=await env.DB.prepare("UPDATE account_tokens SET used_at=? WHERE id=? AND used_at IS NULL AND expires_at>?").bind(now,t.id,now).run();
+  if(!claim.meta.changes)return json({error:"link expired or already used; request a new one"},401);
+  // Inbox proven: now (and only now) merge the pending favorites/locale
+  // that rode along with the magic-link request.
+  if(t.pending_favorites||t.pending_locale){
+    const cur=await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(t.account_id).first();
+    let pending=[];try{pending=JSON.parse(t.pending_favorites||"[]")}catch{pending=[]}
+    const merged=[...new Set([...favs(cur),...pending.filter(id=>IDS.has(id))])].slice(0,MAX_FAVORITES);
+    await env.DB.prepare("UPDATE accounts SET favorites=?,locale=?,updated_at=? WHERE id=?").bind(JSON.stringify(merged),["en","es"].includes(t.pending_locale)?t.pending_locale:cur.locale,now,t.account_id).run();
+  }
   const session=tok();
   await env.DB.prepare("INSERT INTO account_tokens(account_id,kind,token_hash,expires_at,created_at) VALUES(?,'session',?,?,?)").bind(t.account_id,await sha(session),now+SESSION_TTL_MS,now).run();
   const a=await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(t.account_id).first();

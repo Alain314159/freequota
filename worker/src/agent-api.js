@@ -9,7 +9,7 @@ import { CACHE_VERSION } from "./cache-proxy.js";
 
 export const API_VERSION = "v1";
 export const SITE = "https://freequota.pages.dev";
-const LICENSE = { name: "MIT", attribution: `FreeQuota (${SITE})`, note: "Free-tier limits belong to their services; confirm on source_url before depending on a tier. null = unknown/not stated, never guessed and never false. generosity_provisional=true when coverage<100% (including score null at coverage 0). limit default 20, clamped to 1-100; response limit is effective and limit_clamped flags coercion. listing_completeness is separate from generosity." };
+const LICENSE = { name: "MIT", attribution: `FreeQuota (${SITE})`, note: "Free-tier limits belong to their services; confirm on source_url before depending on a tier. null = unknown/not stated, never guessed and never false. generosity_provisional=true only for a scored entry with coverage<100% (unscored entries are provisional=false). limit default 20, clamped to 1-100; response limit is effective and limit_clamped flags coercion. listing_completeness is separate from generosity." };
 
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const clampInt = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
@@ -47,7 +47,8 @@ export function parseIntentQuery(q) {
   const parsed = FQSearch.parseQuery(q || "");
   return { groups: parsed.groups, require: parsed.require,
     noCard: parsed.noCard, noExpire: parsed.noExpire,
-    trialOnly: parsed.trialOnly, freeOnly: parsed.freeOnly,
+    trialOnly: parsed.trialOnly, noTrial: !!parsed.noTrial,
+    excludeClosed: !!parsed.excludeClosed, freeOnly: parsed.freeOnly,
     noFreeOnly: parsed.noFreeOnly,
     noMatch: parsed.noMatch };
 }
@@ -86,6 +87,7 @@ export function searchServices({ q = "", category = "", card = null, free = null
     limit_clamped: String(limit) !== String(requestedLimit ?? 20),
     next_offset: offset + page.length < total ? offset + page.length : null,
     intents: { require, no_expire: r.parsed.noExpire, trial_only: r.parsed.trialOnly,
+               no_trial: !!r.parsed.noTrial, exclude_closed: !!r.parsed.excludeClosed,
                free_only: r.parsed.freeOnly, no_free_only: r.parsed.noFreeOnly,
                include_unknown: !!includeUnknown },
     rescued: r.rescued, contradiction: r.contradiction,
@@ -128,7 +130,11 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
   const requestedLimit = limit; limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
   const page = rows.slice(offset, offset + limit);
   return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 100, limit_clamped: String(limit) !== String(requestedLimit ?? 20), since: since||null, until: until||null,
-    next_offset: offset + page.length < rows.length ? offset + page.length : null, results: page.map(stripInternal) };
+    next_offset: offset + page.length < rows.length ? offset + page.length : null,
+    results: page.map(c => { const o = stripInternal(c);
+      for (const k of ["date","service","service_id","summary","source_url","type"])
+        if (!(k in o)) o[k] = null;
+      return o; }) };
 }
 
 export function serviceHistory(id){const s=getService(id);if(!s)return null;
@@ -214,13 +220,24 @@ function validateServicesParams(params) {
     offset: intParam(params, "offset", { min: 0 }),
     includeUnknown: boolParamStrict(params, "include_unknown") === true, view };
 }
+export const CHANGE_TYPES = [...new Set(CHANGES.map(c => c.type).filter(Boolean))].sort();
 function validateChangesParams(params) {
   checkParams(params, ["limit", "offset", "since", "until", "service", "type"]);
   const since = params.get("since") || "", until = params.get("until") || "";
+  if ((since && !validDate(since)) || (until && !validDate(until)))
+    throw bad("since/until must be a real YYYY-MM-DD date");
   if (since && until && since > until) throw bad("since must be <= until");
+  const service = params.get("service") || "", type = params.get("type") || "";
+  if (service && !SERVICES.some(x => x.id === service.toLowerCase() ||
+      x.name.toLowerCase() === service.toLowerCase()))
+    throw bad(`unknown service: ${service}`);
+  if (type && CHANGE_TYPES.length && !CHANGE_TYPES.includes(type))
+    throw bad(`unknown type: ${type} (allowed: ${CHANGE_TYPES.join(", ")})`);
+  if (type && !CHANGE_TYPES.length)
+    throw bad("type filter unavailable: changes carry no type in this dataset");
   return { limit: intParam(params, "limit", { min: 1 }),
     offset: intParam(params, "offset", { min: 0 }),
-    since, until, service: params.get("service") || "", type: params.get("type") || "" };
+    since, until, service, type };
 }
 
 // Returns {status, body} or null when the path is not an agent-API path.
@@ -317,9 +334,9 @@ export const MCP_TOOLS = [
       card_status: { type: "string", enum: ["required", "not_required", "unknown"],
         description: "required | not_required (confirmed) | unknown (official page silent); wins over card_required" },
       has_free_tier: { type: "boolean" }, include_unknown: { type: "boolean", description: "let unknown intent values pass (counted in hidden_unknown otherwise)" },
-      country: { type: "string", description: "ISO 3166-1 alpha-2, e.g. CU; excludes only known-excluded, unknown region included and disclosed. A non-ISO value is warned about (warnings) and ignored, never silently applied" },
+      country: { type: "string", description: "ISO 3166-1 alpha-2, e.g. CU; excludes only known-excluded, unknown region included and disclosed. A non-ISO value is an invalid-params error, same as the REST 400" },
       view: { type: "string", enum: ["full", "summary"], description: "summary = compact shortlist rows" },
-      limit: { type: "integer", minimum: 1, maximum: 100 }, offset: { type: "integer", minimum: 0 } } } },
+      limit: { type: "integer", minimum: 1, maximum: 100 }, offset: { type: "integer", minimum: 0, maximum: 100000 } } } },
   { name: "obtener_servicio", description: "Get one service by slug with free-tier limits, card requirement, verified_at and official source_url.",
     inputSchema: { type: "object", required: ["slug"], properties: { slug: { type: "string" } } } },
   { name: "listar_categorias", description: "List categories with service / free-tier / no-card counts.",
@@ -327,7 +344,7 @@ export const MCP_TOOLS = [
   { name: "cambios_recientes", description: "Recent verified free-tier changes (cuts, expansions, corrections) with date and source.",
     inputSchema: { type: "object", properties: { limit: { type: "integer", minimum: 1, maximum: 100 },
       since: { type: "string", description: "YYYY-MM-DD inclusive" }, until: { type: "string", description: "YYYY-MM-DD inclusive" },
-      service: { type: "string" }, type: { type: "string" }, offset: { type: "integer", minimum: 0 } } } },
+      service: { type: "string" }, type: { type: "string" }, offset: { type: "integer", minimum: 0, maximum: 100000 } } } },
   { name: "historial_servicio", description: "Verified change history for one service with evidence, archive and conflicts.", inputSchema:{type:"object",required:["slug"],properties:{slug:{type:"string"}}} },
   { name: "estadisticas", description: "Dataset statistics: totals, free vs none, card counts, latest verification date.",
     inputSchema: { type: "object", properties: {} } },
@@ -362,17 +379,30 @@ function validateToolArgs(name, args) {
     throw invalidParams("slug must be lowercase letters, digits and hyphens");
   if (args.category && !SERVICES.some(s => s.category === args.category))
     throw invalidParams(`unknown category: ${args.category}`);
+  if (args.country && !FQSearch.isIsoCountry(args.country))
+    throw invalidParams(`country must be an ISO 3166-1 alpha-2 code (got ${String(args.country).toUpperCase()}); ZZ/XX are not countries`);
+  for (const k of ["since", "until"])
+    if (args[k] && !validDate(args[k]))
+      throw invalidParams(`${k} must be a real YYYY-MM-DD date`);
+  if (args.since && args.until && args.since > args.until)
+    throw invalidParams("since must be <= until");
+  if (args.service && !SERVICES.some(x => x.id === args.service.toLowerCase() ||
+      x.name.toLowerCase() === args.service.toLowerCase()))
+    throw invalidParams(`unknown service: ${args.service}`);
+  if (args.type && !CHANGE_TYPES.includes(args.type))
+    throw invalidParams(CHANGE_TYPES.length
+      ? `unknown type: ${args.type} (allowed: ${CHANGE_TYPES.join(", ")})`
+      : "type filter unavailable: changes carry no type in this dataset");
+  // null is not a value: omit the argument instead (REST empty = omit).
+  for (const [k, v] of Object.entries(args))
+    if (v === null) throw invalidParams(`${k} must not be null; omit it instead`);
 }
 export function callTool(name, args = {}) {
   validateToolArgs(name, args);
   switch (name) {
     case "buscar_servicios": {
       const warnings = [];
-      let country = "";
-      if (args.country) {
-        if (FQSearch.isIsoCountry(args.country)) country = args.country.toUpperCase();
-        else warnings.push(`country '${args.country}' is not an ISO 3166-1 alpha-2 code; country filter ignored (the REST API answers 400 for this)`);
-      }
+      const country = args.country ? args.country.toUpperCase() : "";
       const out = searchServices({ q: args.q || "", category: args.category || "", country, view: args.view || "full",
       card: args.card_status === "unknown" ? "unknown"
         : args.card_status === "required" ? true

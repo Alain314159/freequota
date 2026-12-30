@@ -257,11 +257,13 @@ export function decideQuorum(observations, { minConfirmations = MIN_CONFIRMATION
 // Sponsor payment = exactly one USDT transfer to the address, exactly
 // 29 USDT. A pledge-style suffix amount, a short payment, or extra
 // transfers in the same tx are not a sponsor payment (manual review).
-export function sponsorPaymentCheck(transfers) {
+export function sponsorPaymentCheck(transfers, expectedMicro = SPONSOR_AMOUNT_MICRO) {
   if (!transfers || transfers.length !== 1)
     return { ok: false, error: "sponsor payment must be a single USDT transfer" };
-  if (transfers[0].amount_micro !== SPONSOR_AMOUNT_MICRO)
-    return { ok: false, error: "sponsor payment must be exactly 29 USDT" };
+  if (!Number.isInteger(expectedMicro) || expectedMicro <= 0 ||
+      transfers[0].amount_micro !== expectedMicro)
+    return { ok: false,
+      error: `sponsor payment must be exactly ${expectedMicro / 1000000} USDT` };
   return { ok: true, transfer: transfers[0] };
 }
 
@@ -297,13 +299,17 @@ export function sponsorEffectiveStatus(row, now) {
   if (!row) return null;
   if (row.status === "accepted" && row.reserved_until != null && now > row.reserved_until)
     return "reservation_expired";
-  if (row.status === "live" && row.extension_ends_at != null && now <= row.extension_ends_at)
+  if (row.status === "live" && row.starts_at != null && now < row.starts_at)
+    return "scheduled";
+  if (row.status === "live" &&
+      now <= Math.max(row.ends_at || 0, row.extension_ends_at || 0,
+        row.bonus_ends_at || 0))
     return "live";
   if (row.status === "live" && row.ends_at != null && now > row.ends_at) return "ended";
   return row.status;
 }
 export function sponsorBlocksSlot(row, now) {
-  return ["accepted", "paid", "live"].includes(sponsorEffectiveStatus(row, now));
+  return ["accepted", "paid", "live", "scheduled"].includes(sponsorEffectiveStatus(row, now));
 }
 export const sponsorOccupiesSlot = sponsorBlocksSlot;
 // Guarantee state from clicks counted in the FIRST paid period only.

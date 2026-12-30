@@ -27,9 +27,9 @@ test("category sponsor: one slot, unknown category rejected, expired frees slot"
   assert.equal(categorySlotState([], "nope", T0).ok, false);
 });
 test("relaunch only for verified published change inside 30 days", () => {
-  assert.equal(relaunchEligible({ type: "limit_changed", verified_at: "2026-12-20" }, T0).ok, true);
+  assert.equal(relaunchEligible({ type: "limit_changed", verified_at: "2026-12-20", source_url: "https://x.dev/pricing" }, T0).ok, true);
   assert.equal(relaunchEligible({ type: "flagged", verified_at: "2026-12-20" }, T0).ok, false);
-  assert.equal(relaunchEligible({ type: "limit_changed", verified_at: "2026-11-01" }, T0).ok, false);
+  assert.equal(relaunchEligible({ type: "limit_changed", verified_at: "2026-11-01", source_url: "https://x.dev/pricing" }, T0).ok, false);
 });
 test("coupon needs code, official https, future expiry, checked date", () => {
   const good = { code: "FREE10", official_url: "https://x.dev/pricing",

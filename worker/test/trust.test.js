@@ -212,7 +212,7 @@ test("domains: shared-platform tenants cannot claim each other's listings", () =
     const svc = { url: `https://${host}/`, source_url: `https://${host}/pricing` };
     assert.deepEqual(acceptableDomains(svc), [host], host);
     assert.equal(domainMatchesService(host, svc), true, host);
-    assert.equal(domainMatchesService("docs." + host, svc), true, host);
+    assert.equal(domainMatchesService("docs." + host, svc), false, host); // arbitrary subdomain != ownership
     const platform = host.split(".").slice(1).join(".");
     assert.equal(domainMatchesService("evil." + platform, svc), false, host);
     assert.equal(domainMatchesService(platform, svc), false, host);
@@ -251,8 +251,8 @@ test("domains: IPs, homoglyphs, schemes, ports, lengths fail closed", () => {
       "team@clerk-com.example", "team@@clerk.com"])
     assert.ok(validateClaimStart({ service_id: "clerk", method: "email_domain",
       consent: true, contact_email: bad }).error, bad);
-  assert.equal(validateClaimStart({ service_id: "clerk", method: "email_domain",
-    consent: true, contact_email: "team@support.clerk.com" }).ok, true);
+  assert.ok(validateClaimStart({ service_id: "clerk", method: "email_domain",
+    consent: true, contact_email: "team@support.clerk.com" }).error); // subdomain inbox != ownership
   // Badge-embed page_url: credentials and lookalike hosts rejected.
   for (const bad of ["https://clerk.com@evil.example/", "https://evil.example/#@clerk.com",
       "http://clerk.com/", "https://clerk.com.evil.example/"])
