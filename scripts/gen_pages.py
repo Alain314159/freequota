@@ -403,8 +403,8 @@ def claim_body(lang="en"):
 <label><input type="radio" name="method" value="badge_embed"> {esc(t['badge'])}</label>
 </fieldset>
 <p><label>{esc(t['contact'])} <input type="email" name="contact_email" required autocomplete="email"></label></p>
-<p><label>{esc(t['domain'])} <input name="domain" placeholder="example.com"></label></p>
-<p><label>{esc(t['page'])} <input type="url" name="page_url" placeholder="https://example.com/"></label></p>
+<p data-method-field="dns_txt email_domain"><label>{esc(t['domain'])} <input name="domain" placeholder="example.com"></label></p>
+<p data-method-field="badge_embed" hidden><label>{esc(t['page'])} <input type="url" name="page_url" placeholder="https://example.com/"></label></p>
 <p><label><input type="checkbox" name="consent" required> {esc(t['consent'])}</label></p>
 <p><button type="submit">{esc(t['start'])}</button></p>
 </form>
@@ -435,6 +435,8 @@ def claim_body(lang="en"):
           : "unclaimed · " + d.completeness.percent + "% complete");
       }}).catch(function () {{ status.textContent = ""; }});
   }}
+  function syncMethod(){{var m=f.querySelector('input[name="method"]:checked').value;f.querySelectorAll("[data-method-field]").forEach(function(el){{el.hidden=el.dataset.methodField.split(" ").indexOf(m)<0;}});}}
+  f.querySelectorAll('input[name="method"]').forEach(function(r){{r.addEventListener("change",syncMethod);}}); syncMethod();
   f.service_id.addEventListener("change", showStatus); showStatus();
   function line(text) {{ var p = document.createElement("p"); p.textContent = text; out.appendChild(p); return p; }}
   function code(text) {{ var pre = document.createElement("pre"); pre.textContent = text; out.appendChild(pre); return pre; }}
@@ -1044,7 +1046,7 @@ for s in services:
             f"<li><strong>Generosity score:</strong> "
             f"{esc(_trap['generosity_score'])}/100 "
             f"(data coverage {esc(round((_trap.get('generosity_coverage') or 0) * 100))}%; "
-            f"public formula, never sold)</li>"
+            f"public formula, never sold; measures terms — free tier, no card, expiry, commercial use, ads/training — not quota size)</li>"
         )
     if _trap.get("freshness_score") is not None:
         trap_items += (

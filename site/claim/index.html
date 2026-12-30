@@ -35,8 +35,8 @@
 <label><input type="radio" name="method" value="badge_embed"> Completeness badge or meta tag on your site</label>
 </fieldset>
 <p><label>Contact email (for the email method it must be on the service domain) <input type="email" name="contact_email" required autocomplete="email"></label></p>
-<p><label>Domain (optional; defaults to the service domain) <input name="domain" placeholder="example.com"></label></p>
-<p><label>https URL of the page carrying the badge/meta (badge method only) <input type="url" name="page_url" placeholder="https://example.com/"></label></p>
+<p data-method-field="dns_txt email_domain"><label>Domain (optional; defaults to the service domain) <input name="domain" placeholder="example.com"></label></p>
+<p data-method-field="badge_embed" hidden><label>https URL of the page carrying the badge/meta (badge method only) <input type="url" name="page_url" placeholder="https://example.com/"></label></p>
 <p><label><input type="checkbox" name="consent" required> I consent to claim contact + reconfirmation mail only.</label></p>
 <p><button type="submit">Start claim</button></p>
 </form>
@@ -67,6 +67,8 @@
           : "unclaimed · " + d.completeness.percent + "% complete");
       }).catch(function () { status.textContent = ""; });
   }
+  function syncMethod(){var m=f.querySelector('input[name="method"]:checked').value;f.querySelectorAll("[data-method-field]").forEach(function(el){el.hidden=el.dataset.methodField.split(" ").indexOf(m)<0;});}
+  f.querySelectorAll('input[name="method"]').forEach(function(r){r.addEventListener("change",syncMethod);}); syncMethod();
   f.service_id.addEventListener("change", showStatus); showStatus();
   function line(text) { var p = document.createElement("p"); p.textContent = text; out.appendChild(p); return p; }
   function code(text) { var pre = document.createElement("pre"); pre.textContent = text; out.appendChild(pre); return pre; }

@@ -100,7 +100,8 @@ def region_structured(s):
             for c in COUNTRIES:
                 if c.lower() in sl and c not in excluded:
                     excluded.append(c)
-    status = "restricted" if excluded else ("available_list" if "available" in low or "countries" in low else "note_only")
+    scope=s.get("region_scope")
+    status = scope if scope and scope!="unknown" else ("restricted" if excluded else "note_only")
     return {"status": status, "excluded": excluded, "source_url": src, "note": note}
 
 
@@ -272,8 +273,18 @@ Hugging Face mirror:
     fields = ["id", "name", "category", "tagline", "has_free_tier",
               "free_tier", "card_required", "expires", "access_type",
               "paid_from", "url", "source_url", "verified_at", "use_cases",
-              "specialty", "over_limit_behavior"]
-    slim = [{**{k: s.get(k) for k in fields if s.get(k) is not None},
+              "specialty", "over_limit_behavior", "benchmark",
+              "benchmark_source_url", "is_free_model_benchmarked", "regions",
+              "regions_source_url", "region_scope", "excluded_countries",
+              "supported_country_count", "commercial_use_free",
+              "trains_on_data_free", "ads_free_tier", "quality_tier"]
+    trap={}
+    try:
+        trap={x["id"]:x for x in json.loads((ROOT/"data/trap-fields.json").read_text())}
+    except Exception: pass
+    slim = [{**{k: s.get(k) for k in fields},
+             "generosity_score": trap.get(s["id"],{}).get("generosity_score"),
+             "generosity_coverage": trap.get(s["id"],{}).get("generosity_coverage"),
              "region_structured": region_structured(s)} for s in services]
     write("data/regions-structured.json", json.dumps(
         {s["id"]: region_structured(s) for s in services},

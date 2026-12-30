@@ -563,7 +563,8 @@ function scoreService(s, parsed) {
 }
 
 /* ---------- filtering ---------- */
-const NEVER_RE = /\bnever\b|does not expire|do not expire|no expiry|permanent/i;
+const NEVER_RE = /^\s*(never|never expires|does not expire|do not expire|no expiry|permanent( free)?( tier)?)\s*[.;]?\s*$/i;
+const isNeverExpires = s => NEVER_RE.test(String(s.expires||"")) && !/reset|cap|bonus|credit|trial|lifetime/i.test(String(s.expires||""));
 function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false, ignoreNoExpire = false } = {}) {
   if (state.stackOnly && !activeStackIds().includes(s.id)) return false;
   if (state.cat !== "all" && s.category !== state.cat) return false;
@@ -573,7 +574,7 @@ function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false,
   if (!ignoreRequire) {
     for (const [k, v] of Object.entries(parsed.require || {})) if (s[k] !== v) return false;
   }
-  if (!ignoreNoExpire && (state.noexpire || parsed.noExpire) && !NEVER_RE.test(s.expires || "")) return false;
+  if (!ignoreNoExpire && (state.noexpire || parsed.noExpire) && !isNeverExpires(s)) return false;
   if (state.free === "yes" && s.has_free_tier === false) return false;
   if (state.free === "no" && s.has_free_tier !== false) return false;
   if (parsed.freeOnly && s.has_free_tier !== true) return false;
@@ -685,7 +686,7 @@ function badges(s) {
   else if (s.card_required === true) b.push('<span class="badge warn">Card required</span>');
   else b.push('<span class="badge unknown">Card: unknown</span>');
   if (s.expires) {
-    const never = NEVER_RE.test(s.expires);
+    const never = isNeverExpires(s);
     b.push(`<span class="badge ${never ? "good" : "warn"}">${esc(s.expires)}</span>`);
   } else b.push('<span class="badge unknown">Expiry: unknown</span>');
   if (s.paid_from) b.push(`<span class="badge">Paid: ${esc(s.paid_from)}</span>`);
@@ -1044,6 +1045,7 @@ function activeFilters() {
   if (state.access !== "all") out.push(["access", "Access: "+state.access]);
   if (state.country) out.push(["country", "Not known excluded: "+state.country]);
   if (state.sort !== "relevance") out.push(["sort", "Sort: "+state.sort]);
+  if (state.stackOnly) out.push(["stackonly", (state.sharedStack?"Shared stack":"Mi Stack")+" only"]);
   return out;
 }
 function renderActiveFilters() {
@@ -1192,6 +1194,7 @@ function render() {
 
 function scrollToResults(){const el=$("#results-title");if(el)el.scrollIntoView({block:"start"});}
 function clearAll() {
+  state.compare = []; state.compareOpen = false;
   state.stackOnly = false; state.sharedStack = null;
   state.q = ""; state.nocard = false; state.noexpire = false;
   state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all"; state.sort = "relevance";
@@ -1233,7 +1236,7 @@ function bindControls() {
       clearTimeout(timer);
       timer = setTimeout(render, 150); // debounce re-render
       clearTimeout(urlTimer);
-      urlTimer = setTimeout(() => syncUrl(), 300); // replaceState while typing
+      syncUrl(); // immediate replaceState: URL never stale
     });
     q.addEventListener("keydown",(e)=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);render();scrollToResults();}});
   }
@@ -1258,6 +1261,7 @@ function bindControls() {
     else if (k === "access") state.access = "all";
     else if (k === "sort") state.sort = "relevance";
     else if (k === "country") state.country = "";
+    else if (k === "stackonly") { state.stackOnly=false; state.sharedStack=null; }
     else if (k in FILTER_LABELS) state[k] = false;
     state.shown = PAGE_SIZE; reflectControls(); syncUrl(true); render();
   });

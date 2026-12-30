@@ -15,9 +15,8 @@ export function isSustainableFree(s) {
   if (/\d{4}-\d{2}-\d{2}/.test(exp) && !/never/i.test(exp)) return false;
   return !TRIAL_RE.test(exp) && !TRIAL_RE.test(String(s.free_tier || ""));
 }
-export const categoryLabel = c => String(c).replace(/-/g, " ")
-  .replace(/\bllm\b/i, "LLM").replace(/\bapi\b/i, "API")
-  .replace(/^./, ch => ch.toUpperCase());
+const CAT_LABELS={ai:"AI",ci:"CI/CD",cms:"CMS",ocr:"OCR","tts-stt":"TTS/STT","llm-api":"LLM API","llm-chat":"LLM chat"};
+export const categoryLabel = c => CAT_LABELS[c] || String(c).replace(/-/g," ").replace(/\b(ai|api|llm|cms|ocr|tts|stt|ci)\b/gi,m=>m.toUpperCase()).replace(/^./,ch=>ch.toUpperCase());
 export function stack0(services, categories, { noCardOnly = false } = {}) {
   const picks = [], missing = [];
   for (const cat of categories) {
@@ -275,10 +274,10 @@ async function init(root) {
       const fd = new FormData(form);
       if (kind === "stack0") {
         const cats = fd.getAll("cat");
-        if (!cats.length) { status.textContent = t("Pick at least one category.", "Elige al menos una categoría."); return; }
+        if (!cats.length) { const m=t("Pick at least one category first.","Elige al menos una categoría primero."); if(status)status.textContent=m; out.innerHTML=`<p role="alert">${esc(m)}</p>`; return; }
         const r = stack0(services, cats, { noCardOnly: fd.get("nocard") === "on" });
         out.innerHTML = `<h2>${t("Your $0/month stack", "Tu stack de 0 USD/mes")}</h2><ul>` +
-          r.picks.map(p => row(p.service)).join("") + "</ul>" +
+          r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
           (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c))).join(", ")}</p>` : "") +
           `<p><small>${t("Recurring free tiers only — trials and one-time credits are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
