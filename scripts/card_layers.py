@@ -9,7 +9,7 @@ as a hard no-card filter. Layer 3 unknown: no inference made.
 Goal: layer 3 < 15% of catalogue, with layer 2 queued for official
 verification (notify/quarantine), highest-traffic first.
 """
-import json, re
+import datetime, json, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NO = re.compile(r"no (credit )?card|without (a )?(credit )?card|card[- ]free|no payment (method|info)", re.I)
@@ -22,6 +22,12 @@ def layer(s):
                 "basis": "official source checked", "source_url": s.get("source_url"),
                 "verified_at": s.get("verified_at")}
     text = " ".join(str(s.get(k) or "") for k in ("notes", "free_tier", "decision_notes"))
+    # Explicitly unconfirmed (e.g. Kilo): no inference at all, unknown.
+    if re.search(r"not confirmed|never inferred|card requirement[^.]*not stated", text, re.I):
+        return {"id": s["id"], "layer": "unknown", "card_required": None,
+                "inferred": False, "confidence": "unknown",
+                "basis": "official page checked and silent; inference explicitly not made",
+                "source_url": s.get("source_url"), "verified_at": s.get("verified_at")}
     m = NO.search(text) or YES.search(text)
     if m:
         return {"id": s["id"], "layer": "inferred", "card_required": None,
@@ -52,7 +58,7 @@ def layer(s):
 def build(services):
     rows = [layer(s) for s in services]
     counts = {k: sum(r["layer"] == k for r in rows) for k in ("verified", "inferred", "unknown")}
-    return {"generated": "2026-12-29", "total": len(rows), "counts": counts,
+    return {"generated": datetime.date.today().isoformat(), "total": len(rows), "counts": counts,
             "unknown_pct": round(100 * counts["unknown"] / len(rows), 1),
             "goal_unknown_pct_below": 15,
             "note": "Inferred is marked and never verified; verify queue = inferred+unknown.",

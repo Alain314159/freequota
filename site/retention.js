@@ -128,14 +128,29 @@ export function stack0(services, categories, { noCardOnly = false } = {}) {
   }
   // $0 only while each pick stays inside its stated free quota; the
   // quota text itself is shown, over-limit behaviour is not invented.
-  return { picks, missing, monthly_usd: 0 };
+  // Honest title data: a stack missing categories is partial, never a
+  // complete "$0 stack" -- monthly_usd stays 0 for the picks shown, but
+  // complete=false and the UI heading must say how many are covered.
+  return { picks, missing, monthly_usd: 0,
+    complete: missing.length === 0 && picks.length > 0,
+    covered: picks.length, requested: categories.length };
+}
+export function hasFreeApi(s) {
+  // A free app is not a free API: Venice-style "no free tier for the API,
+  // free app plan" never satisfies an API request, whatever access says.
+  if (!s.has_free_tier) return false;
+  if (!["api", "both"].includes(s.access_type)) return false;
+  return !/no free (tier|api|usage)[^.]*\bapi\b|free app (plan|only)|app[- ]only/i
+    .test(String(s.free_tier || ""));
 }
 export function quiz(services, { useCase = "", noCardOnly = false, accessType = "", noTrain = false, limit = 8, lang = "en" } = {}) {
   const es = lang === "es";
-  // access_type "both" means API + app, so it matches an API-only or an
-  // app-only request too; only an explicit "both" request narrows to it.
-  const accessOk = s => !accessType || s.access_type === accessType ||
-    ((accessType === "api" || accessType === "app") && s.access_type === "both");
+  // access_type "both" means API + app, so it matches an app request too;
+  // an API request needs a free API (hasFreeApi), not just an API product.
+  const accessOk = s => !accessType ||
+    (accessType === "api" ? hasFreeApi(s)
+      : s.access_type === accessType ||
+        (accessType === "app" && s.access_type === "both"));
   const all = services.filter(s => s.has_free_tier &&
       (!useCase || (s.use_cases || []).includes(useCase)) &&
       (!noCardOnly || s.card_required === false) &&
@@ -252,8 +267,10 @@ export function ceiling(services, needs, { noCardOnly = false } = {}) {
     if (!need?.category || !CEILING_UNITS.includes(need.unit) ||
         !(amount > 0) || !isFinite(amount))
       return { need, status: "invalid" };
+    // Sustainability: only recurring free tiers can cover a standing
+    // need; trials/one-time credits are excluded, never a $0 ceiling.
     const inCategory = services.filter(s => s.category === need.category &&
-      s.has_free_tier);
+      isSustainableFree(s));
     // With noCardOnly, card-unknown services are excluded (unknown is not
     // "no card"); count them so the UI can say how many were left out.
     const cardUnknownExcluded = noCardOnly
@@ -470,7 +487,10 @@ async function init(root) {
         if (fd.get("nocard") === "on") share.searchParams.set("nocard", "1");
         history.replaceState(null, "", share);
         const r = stack0(services, cats, { noCardOnly: fd.get("nocard") === "on" });
-        out.innerHTML = `<h2>${t("Your $0/month stack", "Tu stack de 0 USD/mes")}</h2><ul>` +
+        out.innerHTML = `<h2>${r.complete
+          ? t("Your $0/month stack", "Tu stack de 0 USD/mes")
+          : t(`Partial $0 stack: ${r.covered} of ${r.requested} categories covered`,
+              `Stack parcial de 0 USD: ${r.covered} de ${r.requested} categorías cubiertas`)}</h2><ul>` +
           r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category, lang))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
           (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}</p>` : "") +
           `<p><button type="button" data-copy-stack0>${t("Copy share link", "Copiar enlace")}</button> <span data-copy-status role="status"></span></p>` +

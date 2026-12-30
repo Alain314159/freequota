@@ -1,4 +1,11 @@
+# Canonical live API lives on the Worker; /api/v1 on this domain must
+# redirect there, never 404 (static aliases under /api/*.json are files).
+/api/v1 https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1 302
+/api/v1/* https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/:splat 302
+/mcp https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp 302
 # Live per-service badges are rendered by the Worker; :splat is the
 # service id (the .svg suffix is re-appended for the Worker route).
-/badge/free-tier-verified.svg /badge-static/free-tier-verified.svg 200
+# The generic fallback badge is grey "unknown", never green: a failed
+# live badge must not claim verification.
+/badge/free-tier-verified.svg /badge-static/free-tier-unknown.svg 200
 /badge/*.svg https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/:splat.svg 302

@@ -13,7 +13,7 @@ const LS_LAST_VISIT = "freequota.lastVisit.v1";
 const LS_SEEN_CHANGES = "freequota.seenChanges.v1";
 const state = {
   services: [], loaded: false, loadError: false,
-  cat: "all", q: "", nocard: false, noexpire: false,
+  cat: "all", q: "", nocard: false, card: "any", noexpire: false,
   free: "all", access: "all", table: false, view: "cards", use: "all", sort: "relevance",
   commercial: false, notrain: false, noads: false, nowatermark: false, catAll: false, country: "",
   lang: "en",             // ?lang=es keeps the results UI in Spanish
@@ -380,6 +380,11 @@ const SYN = {
   autenticacion: ["auth", "authentication"], auth: ["auth", "authentication"],
   almacenamiento: ["storage"], storage: ["storage"],
   analitica: ["analytics"], analytics: ["analytics"],
+  alojamiento: ["hosting", "deploy"], hospedaje: ["hosting"],
+  ilimitado: ["unlimited"], ilimitada: ["unlimited"], ilimitados: ["unlimited"],
+  unlimited: ["unlimited"],
+  prueba: ["trial"], pruebas: ["trial"], trial: ["trial"],
+  watermark: ["watermark", "no watermark"],
 };
 
 /* Whole task phrases (ES/EN). A matched phrase becomes ONE AND-group whose
@@ -429,6 +434,10 @@ const PHRASES = [
   { re: /\bdiseno grafico\b|\bgraphic design\b/, alts: ["graphic design", "design", "graphic"] },
   { re: /\bcontexto (largo|amplio)\b|\blong context\b|\bcontext window\b/,
     alts: ["context window", "context"] },
+  { re: /\balojamiento (web|de sitios|de paginas)\b|\bweb hosting\b/,
+    alts: ["hosting", "deploy", "website"] },
+  { re: /\b(escribir|redactar|crear) (un |una )?(correo|email|mensaje de correo)\b|\bwrite (an? )?email\b|\bemail writ\w+\b/,
+    alts: ["ai writing", "email writing", "email", "writing"] },
 ];
 
 const STOP = new Set(("crear crea hacer haz generar genera disenar disena make create generate para con de del la el los las una uno unos unas que como quiero necesito buscar busca busco " +
@@ -448,7 +457,12 @@ const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|bui
    [pattern, field, required value]; field null = the no-card filter.
    Unknown values are hidden and counted in the UI note (see render). */
 const INTENT_FILTERS = [
-  [/\b(sin marca de agua|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
+  // Negations before the positive phrases they contain ("sin uso
+  // comercial" must not become commercial_use_free=true, "card not
+  // required" must not become card_required=true).
+  [/\b(sin uso comercial|uso no comercial|no comercial|sin fines comerciales|non[- ]?commercial|not for commercial use|no commercial use)\b/, "commercial_use_free", false],
+  [/\b(card not required|no card required|credit card not required|tarjeta no requerida|no requiere tarjeta|sin tarjeta requerida)\b/, null, null],
+  [/\b(sin marca de agua|sin watermark|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
   [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
   [/\b(no entren\w+|sin entrenar|sin entrenamiento|no (usa|usen|utiliza|utilicen) (mis|tus|sus) datos( para entrenar)?|does ?n['’]?t train|doesnt train|do not train|not train on|no training|without training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
   [/\b(uso comercial( permitido)?|commercial use( allowed)?|comercial|commercial)\b/, "commercial_use_free", true],
@@ -466,11 +480,28 @@ const INTENT_LABELS = {
 };
 
 /* Parse a raw query into AND-groups + intent filters. */
+/* Seed aliases: old/one-word names people actually type, rewritten to
+   the current listing name so exact-name ranking lands on it (bard is
+   Gemini now, Roo Code is Roomote, ConvertKit is Kit, Freepik is
+   Magnific, NotebookLM is Gemini Notebook, huggingface is Hugging Face). */
+const ALIAS_REWRITE = [
+  [/\bhuggingface\b/g, "hugging face"],
+  [/\bbard\b/g, "gemini app"],
+  [/\bnotebooklm\b/g, "gemini notebook"],
+  [/\bconvertkit\b/g, "kit"],
+  [/\bfreepik\b/g, "magnific"],
+  [/\broo( code)?\b/g, "roomote"],
+];
 function parseQuery(q) {
-  const raw = norm(q || "").trim();
-  const parsed = { groups: [], freeOnly: false, noCard: false, noExpire: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
+  let raw = norm(q || "").trim();
+  for (const [re, to] of ALIAS_REWRITE) raw = raw.replace(re, to);
+  const parsed = { groups: [], freeOnly: false, noCard: false, noExpire: false, trialOnly: false, require: {}, creation: CREATION.test(raw), raw, noMatch: false };
   if (!raw) return parsed;
-  if (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(raw)) parsed.freeOnly = true;
+  // "prueba gratuita" / "free trial" asks for trials, not free tiers:
+  // it must not set freeOnly (which hid every trial) nor match nothing.
+  if (/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/.test(raw)) {
+    parsed.trialOnly = true;
+  } else if (/\b(gratis|gratuito|gratuita|gratuits|free|barato|barata|cheap|economico|economica)\b/.test(raw)) parsed.freeOnly = true;
   let rest = ` ${raw} `;
   // Intent filters first: they consume phrases ("sin marca de agua",
   // "uso comercial") that PHRASES would otherwise turn into text groups.
@@ -482,6 +513,8 @@ function parseQuery(q) {
       rest = rest.replace(new RegExp(re.source, "g"), " ");
     }
   }
+  if (parsed.trialOnly)
+    rest = rest.replace(/\b(prueba gratuita|prueba gratis|free trial|trial gratuito)\b/g, " trial ");
   for (const p of PHRASES) {
     if (p.re.test(rest)) {
       if (p.alts) parsed.groups.push({ alts: p.alts, phrase: true });
@@ -498,7 +531,7 @@ function parseQuery(q) {
   }
   // A non-empty query with no searchable term and no intent ("crear", "x",
   // "!!!") matches nothing — never silently list the whole directory.
-  parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.noCard &&
+  parsed.noMatch = !parsed.groups.length && !parsed.freeOnly && !parsed.trialOnly && !parsed.noCard &&
     !parsed.noExpire && !Object.keys(parsed.require).length;
   return parsed;
 }
@@ -616,6 +649,16 @@ function scoreService(s, parsed) {
     score += nameBonus;
     if (parsed.creation && /\b(generat|maker|creator|builder|generador)/.test(idx.tagline.str + " " + idx.name.str)) score += 18;
   }
+  // Intent guards: transcribing is not text-to-speech, creating photos
+  // is not video generation -- pure TTS / video services sink below
+  // real transcription / image matches instead of topping them.
+  const tag = norm(`${s.name || ""} ${s.tagline || ""}`);
+  const ttsAt = tag.search(/text-to-speech|\btts\b/);
+  const sttAt = tag.search(/speech-to-text|transcri/);
+  if (/transcri|speech to text|voz a texto/.test(parsed.raw) &&
+      ttsAt >= 0 && (sttAt < 0 || ttsAt < sttAt)) score -= 90;
+  if (/(crear|hacer|generar|create|make|generate) (fotos|imagenes|images|photos|pictures|dibujos)/.test(parsed.raw) &&
+      ["video", "ai-video"].includes(s.category)) score -= 70;
   if (s.has_free_tier !== false) score += 6;          // small nudge within the free bucket
   if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
   return { score, matched, nameBonus, groupScores };
@@ -628,11 +671,17 @@ function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false,
     ignoreCat = false, includeUnknown = state.includeUnknown } = {}) {
   // Decision value check: confirmed required value passes; unknown passes
   // only with include_unknown=1; a confirmed opposite never passes.
+  // Unknown is explicit null only (lite ships decision nulls): a missing
+  // key is absent data, never an unknown that include_unknown lets pass.
   const decisionOk = (value, required) =>
-    value === required || (includeUnknown && (value === null || value === undefined));
+    value === required || (includeUnknown && value === null);
   if (state.stackOnly && !activeStackIds().includes(s.id)) return false;
   if (!ignoreCat && state.cat !== "all" && s.category !== state.cat) return false;
   if (!ignoreNocard && (state.nocard || parsed.noCard) && !decisionOk(s.card_required, false)) return false;
+  if (!ignoreNocard && state.card === "true" && s.card_required !== true) return false;
+  if (!ignoreNocard && state.card === "unknown" && s.card_required !== null) return false;
+  if (parsed.trialOnly && !(s.has_free_tier === false &&
+      (/trial|one_time|one-time/.test(String(s.offer_type || "")) || isTrialOffer(s)))) return false;
   // Hard intent filters: only the confirmed required value passes;
   // the opposite value and unknown are both excluded (unknowns counted).
   if (!ignoreRequire) {
@@ -711,13 +760,13 @@ function searchServices(opts = {}) {
       if (!inPool(r) || !passesFilters(r.s, parsed,
           { ...opts, ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true })) continue;
       for (const [k, v] of requireEntries) {
-        if (v !== null && (r.s[k] === null || r.s[k] === undefined) &&
+        if (v !== null && r.s[k] === null &&
             requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
             (!nocardActive || r.s.card_required === false)) {
           hiddenUnknown[k] = (hiddenUnknown[k] || 0) + 1;
         }
       }
-      if (nocardActive && r.s.card_required !== true && r.s.card_required !== false &&
+      if (nocardActive && r.s.card_required === null &&
           requireEntries.every(([k, v]) => r.s[k] === v)) {
         hiddenUnknown.card_required = (hiddenUnknown.card_required || 0) + 1;
       }
@@ -935,7 +984,7 @@ function syncUrl(push = false) {
     const url = new URL(location.href);
     const set = (k, v) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
     set("q", state.q.trim());
-    set("nocard", state.nocard ? "1" : "");
+    set("nocard", state.nocard ? "1" : ""); set("card", state.card && state.card !== "any" ? state.card : "");
     set("noexpire", state.noexpire ? "1" : "");
     set("free", state.free !== "all" ? state.free : "");
     set("access", state.access !== "all" ? state.access : "");
@@ -957,7 +1006,9 @@ function syncUrl(push = false) {
 function readUrlState() {
   const params = new URLSearchParams(location.search);
   state.q = params.get("q") || "";
-  state.nocard = params.get("nocard") === "1";
+  state.card = ["false", "true", "unknown"].includes(params.get("card"))
+    ? params.get("card") : (params.get("nocard") === "1" ? "false" : "any");
+  state.nocard = state.card === "false";
   state.noexpire = params.get("noexpire") === "1";
   state.free = ["yes", "no"].includes(params.get("free")) ? params.get("free") : "all";
   state.access = ["api", "app", "both"].includes(params.get("access")) ? params.get("access") : "all";
@@ -982,7 +1033,7 @@ function readUrlState() {
 /* Reflect state into the controls (load from URL + Back/Forward). */
 function reflectControls() {
   const q = $("#q"); if (q && q.value !== state.q) q.value = state.q;
-  const nocard = $("#nocard"); if (nocard) nocard.checked = state.nocard;
+  const cardSel = $("#cardfilter"); if (cardSel) cardSel.value = state.card || "any";
   const noexpire = $("#noexpire"); if (noexpire) noexpire.checked = state.noexpire;
   const free = $("#freefilter"); if (free) free.value = state.free;
   const access = $("#accessfilter"); if (access) access.value = state.access;
@@ -1196,7 +1247,7 @@ function categoryCounts() {
   // is exactly what selecting that category would list right now.
   // Cached by the filter/search key: the lazy enrich re-render (same key)
   // must not move counts or pill order under the user.
-  const key = JSON.stringify([state.q, state.nocard, state.noexpire, state.free,
+  const key = JSON.stringify([state.q, state.nocard, state.card, state.noexpire, state.free,
     state.access, state.commercial, state.notrain, state.noads, state.nowatermark,
     state.country, state.stackOnly, state.sharedStack, state.stack, state.includeUnknown]);
   if (catCountsCache.key === key) return catCountsCache.cats;
@@ -1262,6 +1313,8 @@ function activeFilters() {
   if (state.cat !== "all") out.push(["cat", categoryLabel(state.cat)]);
   for (const k of Object.keys(FILTER_LABELS)) if (state[k])
     out.push([k, ES() ? FILTER_LABELS_ES[k] : FILTER_LABELS[k]]);
+  if (state.card === "true") out.push(["card", t("Card required", "Tarjeta requerida")]);
+  if (state.card === "unknown") out.push(["card", t("Card unknown", "Tarjeta no consta")]);
   if (state.free !== "all") out.push(["free", state.free === "yes"
     ? t("Has free tier", "Con nivel gratuito") : t("No free tier", "Sin nivel gratuito")]);
   if (state.access !== "all") out.push(["access", t("Access: ", "Acceso: ") + state.access]);
@@ -1461,7 +1514,7 @@ function scrollToResults(){const el=$("#results-title");if(el)el.scrollIntoView(
 function clearAll() {
   // Clear search & filters only: compare selection and Mi Stack/shared
   // view are separate state and must not silently disappear.
-  state.q = ""; state.nocard = false; state.noexpire = false;
+  state.q = ""; state.nocard = false; state.card = "any"; state.noexpire = false;
   state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all"; state.sort = "relevance";
   state.commercial = state.notrain = state.noads = state.nowatermark = false; state.country = "";
   state.includeUnknown = false;
@@ -1507,7 +1560,7 @@ function bindControls() {
     q.addEventListener("keydown",(e)=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);render();scrollToResults();}});
   }
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
-  on("#nocard", "change", (e) => { state.nocard = e.target.checked; sendEvent("filter_use", { key: "nocard:" + (state.nocard ? "on" : "off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#cardfilter", "change", (e) => { state.card = e.target.value; state.nocard = state.card === "false"; sendEvent("filter_use", { key: "card:" + state.card }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; sendEvent("filter_use", { key: "noexpire:" + (state.noexpire ? "on" : "off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#freefilter", "change", (e) => { state.free = e.target.value; sendEvent("filter_use", { key: "free:" + state.free }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#accessfilter", "change", (e) => { state.access = e.target.value; sendEvent("filter_use", { key: "access:" + state.access }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
@@ -1529,7 +1582,8 @@ function bindControls() {
     else if (k === "country") state.country = "";
     else if (k === "stackonly") { state.stackOnly=false; state.sharedStack=null; }
     else if (k === "unknown") state.includeUnknown = false;
-    else if (k in FILTER_LABELS) state[k] = false;
+    else if (k === "card") { state.card = "any"; state.nocard = false; }
+    else if (k in FILTER_LABELS) { state[k] = false; if (k === "nocard") state.card = "any"; }
     state.shown = PAGE_SIZE; reflectControls(); syncUrl(true); render();
   });
   document.addEventListener("click", (e) => {

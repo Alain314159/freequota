@@ -5,10 +5,10 @@
  ],
  "warning_count": 1,
  "services": 628,
- "changes": 111,
+ "changes": 143,
  "levels": {
-  "A": 434,
-  "B": 194,
+  "A": 433,
+  "B": 195,
   "C": 0
  },
  "ok": true

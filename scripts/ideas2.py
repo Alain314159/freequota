@@ -55,10 +55,22 @@ def build(root=ROOT):
       f'<li><a href="/data/manifest.json">Mirror manifest with hashes</a></li>'
       f'<li><a href="https://huggingface.co/datasets/zorvanx/freequota-free-tiers">Hugging Face</a></li>'
       f'<li><a href="https://doi.org/10.5281/zenodo.25769525">Zenodo DOI</a></li></ul>')
-    for rel,lang,title in [("site/transparency/index.html","en","Transparency"),
-                           ("site/es/transparency/index.html","es","Transparencia")]:
+    body_es=(f'<p>Datos: {st["services"]} servicios, {st["free"]} con nivel '
+      f'gratuito recurrente, {st["no_card"]} confirmados sin tarjeta, '
+      f'{st["card_unknown"]} con tarjeta desconocida, verificados hasta '
+      f'{st["verified_through"]}.</p>'
+      f'<h2>Meta de donaciones</h2><p>{raised} de {goal} USDT confirmados '
+      'para mantener FreeQuota. Las donaciones se verifican en cadena '
+      'automáticamente; el muro muestra solo donaciones confirmadas, nunca '
+      'promesas. Pagar nunca compra posición, veredicto ni orden.</p>'
+      '<h2>Espejos</h2><ul><li><a href="/data/services.csv">CSV</a></li>'
+      '<li><a href="/data/manifest.json">Manifiesto de espejos con hashes</a></li>'
+      '<li><a href="https://huggingface.co/datasets/zorvanx/freequota-free-tiers">Hugging Face</a></li>'
+      '<li><a href="https://doi.org/10.5281/zenodo.25769525">DOI de Zenodo</a></li></ul>')
+    for rel,lang,title,bd in [("site/transparency/index.html","en","Transparency",body),
+                           ("site/es/transparency/index.html","es","Transparencia",body_es)]:
         p=root/rel; p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(page(title,body,lang)); out.append(rel)
+        p.write_text(page(title,bd,lang)); out.append(rel)
     (root/f"site/{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY+"\n")
     out.append(f"site/{INDEXNOW_KEY}.txt")
     cats=Counter(s["category"] for s in sv)

@@ -252,7 +252,17 @@ def main() -> None:
             "generosity_score","generosity_coverage","generosity_provisional",
             "generosity_score_min","generosity_score_max","generosity_basis",
             "listing_completeness_percent","listing_completeness_missing")
-    lite = [{k: s[k] for k in keep if k in s and s[k] not in (None, "", [])} for s in enriched]
+    # Decision fields ship as explicit null when unknown: a missing key
+    # must never be read as a confirmed value (or as unknown by accident).
+    explicit_null = ("card_required", "expires", "commercial_use_free",
+                     "trains_on_data_free", "ads_free_tier", "watermark_free",
+                     "quality_tier", "is_free_model_benchmarked",
+                     "generosity_score", "generosity_score_min",
+                     "generosity_score_max", "generosity_basis")
+    lite = [{k: (s.get(k) if k in explicit_null else s[k])
+             for k in keep
+             if k in explicit_null or (k in s and s[k] not in (None, "", []))}
+            for s in enriched]
     (site_data / "services-lite.json").write_text(
         _json.dumps(lite, separators=(",", ":"), ensure_ascii=False))
     print(f"README built: {len(services)} services, bot coverage "

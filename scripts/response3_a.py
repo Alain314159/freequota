@@ -42,7 +42,27 @@ def core(rows,lang):
 def discrepancies(rows,conflicts,lang="en"):
  es=lang=="es"; contra=contradictions(rows)
  counts=collections.Counter(str(s.get("card_required")) for s in rows)
- body=f"<h1>{'Discrepancias y contradicciones' if es else 'Discrepancies & contradictions'}</h1><p>{'Conflictos publicados' if es else 'Published conflicts'}: {len(conflicts)}. {'Contradicciones internas detectadas' if es else 'Internal contradictions detected'}: {len(contra)}. Card: no={counts['False']}, yes={counts['True']}, not stated={counts['None']}.</p>"
+ # Current rules, not a bare subset: run the real validator over the
+ # dataset + change log and publish its error/warning counts. A zero
+ # here means "no error under today's rules", never "no discrepancy
+ # exists" -- review warnings (trial mentions, dead-service risk,
+ # unknowns) are counted and shown alongside.
+ import sys as _sys; _sys.path.insert(0,str(ROOT/"scripts"))
+ from validate import validate as _validate
+ _changes=json.loads((ROOT/"data/changes.json").read_text()) if (ROOT/"data/changes.json").exists() else []
+ errors,warnings=_validate(rows,_changes)
+ review=[w for w in warnings if any(k in w for k in
+   ("trial/one-time mention","dead-service risk","free_models present","changes:"))]
+ body=f"<h1>{'Discrepancias y contradicciones' if es else 'Discrepancies & contradictions'}</h1>"
+ body+=(f"<p>{'Conflictos publicados' if es else 'Published conflicts'}: {len(conflicts)}. "
+   f"{'Errores con las reglas actuales del validador' if es else 'Errors under the current validator rules'}: {len(errors)} "
+   f"({'de' if es else 'of'} {len(rows)} {'servicios' if es else 'services'}; "
+   f"{'cero errores no significa cero discrepancias' if es else 'zero errors does not mean zero discrepancies'}). "
+   f"{'Avisos de revisión abiertos' if es else 'Open review warnings'}: {len(review)}. "
+   f"{'Contradicciones internas (reglas de esta página)' if es else 'Internal contradictions (this page\'s rules)'}: {len(contra)}. "
+   f"{'Tarjeta' if es else 'Card'}: {'sin' if es else 'no'}={counts['False']}, {'con' if es else 'yes'}={counts['True']}, {'no consta' if es else 'not stated'}={counts['None']}.</p>")
+ if errors: body+="<h2>Errors</h2><ul>"+"".join(f"<li>{esc(e)}</li>" for e in errors[:100])+"</ul>"
+ if review: body+=f"<h2>{'Avisos de revisión' if es else 'Review warnings'}</h2><ul>"+"".join(f"<li>{esc(w)}</li>" for w in review)+"</ul>"
  body+="<ul>"+"".join(f"<li><a href='/services/{esc(i)}/'>{esc(i)}</a>: {esc(r)}</li>" for i,r in contra[:200])+"</ul>"
  if conflicts: body+="<pre>"+esc(json.dumps(conflicts,indent=1)[:8000])+"</pre>"
  body+=f"<p>{'Nada se corrige en silencio: cada discrepancia queda publicada hasta resolverla con fuente oficial.' if es else 'Nothing is silently fixed: each discrepancy stays published until resolved with an official source.'}</p>"

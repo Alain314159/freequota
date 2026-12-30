@@ -1,9 +1,9 @@
 {
  "files": {
-  "data/services.json": "448b954147fe3dfe60e5832ea06e34bb668f9b9883a25ad1815a4be7c4c625b5",
-  "data/changes.json": "656344d9de4cbffedc397998d874b8a2984196357076ca812a5617e84b048cf9"
+  "data/services.json": "33ec01b6cbced3ec921e2af01d55b8b9eb9f38fd6bbb1a6bc466d0965429c6d6",
+  "data/changes.json": "7059bcddab02507539173960bb5b2ddeb14b9b147e26a848a33fadf0959235cf"
  },
  "algorithm": "sha256",
  "signer": "zorvanx",
- "manifest_hash": "52bbfa4fb766cd53c2d9c9a8b6660012bb7dee6d7af40981fa1b12912c5a93d6"
+ "manifest_hash": "10a2eeb70d5e53def326e2fb5f4c277c6d431f7dc08c097bc15ed8e97fb99328"
 }

@@ -99,11 +99,34 @@ def duckdb_verify(services):
         con.executemany("INSERT INTO services VALUES (?,?)",[(s['category'],None if s.get('card_required') is None else int(s['card_required'])) for s in services])
         rows=con.execute(sql).fetchall(); engine=f'sqlite-fallback (duckdb unavailable: {type(e).__name__})'
     return {'engine':engine,'sql':sql,'top_categories':[{'category':r[0],'n':r[1],'card_unknown':r[2]} for r in rows]}
+GEO_LABELS={'available_list_published':('Supported-country list published','Lista de países admitidos publicada'),
+ 'restricted_countries_named':('Restricted countries named','Países restringidos nombrados'),
+ 'sanctions_generic_no_list':('Generic sanctions/export note, no list','Nota genérica de sanciones/exportación, sin lista'),
+ 'no_list_published':('No supported-country list published','Sin lista de países admitidos publicada'),
+ 'unknown':('Unknown (official page silent)','Desconocido (la página oficial no dice nada)'),
+ 'other_official_statement':('Other official statement','Otra declaración oficial')}
 def page(d):
     for path,title,lang in [('site/quality/index.html','Quality, accuracy and geography','en'),('site/es/calidad/index.html','Calidad, precisión y geografía','es')]:
-        p=ROOT/path; p.parent.mkdir(parents=True,exist_ok=True)
-        geo=''.join(f"<li>{k}: {v}</li>" for k,v in d['geography_5_states'].items())
-        p.write_text(f"<!doctype html><html lang='{lang}'><meta charset='utf-8'><title>{title} — FreeQuota</title><link rel='stylesheet' href='/styles.css'><main><h1>{title}</h1><p>Mutation score {d['mutation']['mean_score']}; changes classified {d['changes_classified']['total']}; corrections published {d['accuracy_history']['corrections']}.</p><h2>Geography states</h2><ul>{geo}</ul><p>Qualities are separate, never blended. Reverify budget {d['provider_budget']['total_reverify_hours']} hours, infra $0. DuckDB check: {d['duckdb']['engine']}.</p><p><a href='/data/response3-b.json'>Data JSON</a></p></main></html>")
+        es=lang=='es'; p=ROOT/path; p.parent.mkdir(parents=True,exist_ok=True)
+        geo=''.join(f"<li>{GEO_LABELS.get(k,(k,k))[1 if es else 0]}: {v}</li>" for k,v in d['geography_5_states'].items())
+        nav=(f"<nav><a href='/{'es/' if es else ''}'>FreeQuota</a> · "
+             f"<a href='/quality/'>EN</a> · <a href='/es/calidad/'>ES</a> · "
+             f"<a href='/{'es/' if es else ''}transparency/'>{'Transparencia' if es else 'Transparency'}</a></nav>")
+        if es:
+            body=(f"<p>{d['services']} servicios. Puntuación de mutación {d['mutation']['mean_score']}; "
+              f"cambios clasificados {d['changes_classified']['total']}; correcciones publicadas "
+              f"{d['accuracy_history']['corrections']}.</p><h2>Estados de geografía</h2><ul>{geo}</ul>"
+              f"<p>Las calidades van separadas, nunca mezcladas en una nota única. Presupuesto de "
+              f"reverificación: {d['provider_budget']['total_reverify_hours']} horas, infraestructura 0 USD. "
+              f"La comprobación SQL de categorías se ejecuta al generar esta página.</p>")
+        else:
+            body=(f"<p>{d['services']} services. Mutation score {d['mutation']['mean_score']}; "
+              f"changes classified {d['changes_classified']['total']}; corrections published "
+              f"{d['accuracy_history']['corrections']}.</p><h2>Geography states</h2><ul>{geo}</ul>"
+              f"<p>Qualities are separate, never blended. Reverify budget "
+              f"{d['provider_budget']['total_reverify_hours']} hours, infra $0. "
+              f"The category SQL cross-check runs when this page is generated.</p>")
+        p.write_text(f"<!doctype html><html lang='{lang}'><meta charset='utf-8'><title>{title} — FreeQuota</title><link rel='stylesheet' href='/styles.css'><main>{nav}<h1>{title}</h1>{body}<p><a href='/data/response3-b.json'>{'Datos JSON' if es else 'Data JSON'}</a></p></main></html>")
     # expose json under site/data
     q=ROOT/'site'/'data'/'response3-b.json'; q.parent.mkdir(exist_ok=True); q.write_text((ROOT/'data'/'response3-b.json').read_text())
 if __name__=='__main__':

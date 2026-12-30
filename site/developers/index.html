@@ -36,7 +36,10 @@ guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
 <p><code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. Soft limit 120 requests/minute per client; responses cache 1 hour —
-please cache too. Example:</p>
+please cache too. <code>card=false|true|unknown</code> filters the three
+card states (<code>unknown</code> = official page silent, <code>card_required: null</code>,
+also exposed as <code>card_status</code>); MCP <code>buscar_servicios</code>
+takes <code>card_status: required|not_required|unknown</code>. Example:</p>
 <pre>curl "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
 <h2>MCP server (remote, Streamable HTTP)</h2>
 <p>Endpoint <code>https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp</code> — stateless JSON-RPC, no auth.

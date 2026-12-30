@@ -37,7 +37,11 @@ FreeQuota.</p>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
 <p><code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
-cachean 1 hora, cachea tú también. Ejemplo:</p>
+cachean 1 hora, cachea tú también. <code>card=false|true|unknown</code>
+filtra los tres estados de tarjeta (<code>unknown</code> = la página oficial
+no lo dice, <code>card_required: null</code>, también como
+<code>card_status</code>); el MCP <code>buscar_servicios</code> acepta
+<code>card_status: required|not_required|unknown</code>. Ejemplo:</p>
 <pre>curl "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
 <h2>Servidor MCP (remoto, Streamable HTTP)</h2>
 <p>Endpoint <code>https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/mcp</code> — JSON-RPC sin estado, sin auth.

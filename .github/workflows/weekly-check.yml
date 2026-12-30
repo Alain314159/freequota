@@ -87,14 +87,33 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/ai_label.py
       - name: Rebuild README and site data
-        run: python3 scripts/build_readme.py
+        # trap_fields first (generosity), then README/lite, then the
+        # dataset export (CSV/schema/manifest/HF-Kaggle/Worker bundles)
+        # so every count-stating surface is computed in the same run.
+        run: |
+          python3 scripts/trap_fields.py
+          python3 scripts/card_layers.py
+          python3 scripts/build_readme.py
+          python3 scripts/export_dataset.py
       - name: Regenerate site pages
+        # Derived pages regenerate daily too (transparency counts,
+        # ending-soon, discrepancies, quality, static API aliases):
+        # a derived page that only regenerates by hand goes stale.
         run: |
           python3 scripts/history_tools.py build
           python3 scripts/gen_pages.py
           python3 scripts/ideas2.py
           python3 scripts/ideas2.py --check-mirrors
+          python3 scripts/response2_a.py
+          python3 scripts/ia3_b.py
+          python3 scripts/response_a.py
+          python3 scripts/response3_a.py
+          python3 scripts/response3_b.py
           pip install -q pyarrow && python3 scripts/ia3_a.py
+      - name: Publish gate (counts agree on every surface)
+        run: |
+          python3 scripts/export_dataset.py --check
+          python3 scripts/publish_gate.py
       - name: System improvements (confidence/staleness/queue; digest weekly)
         # Derived only, stdlib, no network: see data/IMPROVEMENTS.md.
         # Confidence/staleness/queue refresh daily; the alert digest is
@@ -283,6 +302,11 @@ jobs:
                    scripts/observatorio/data-sombra/registro-senales.json \
                    data/staleness-report.md \
                    data/reverify-queue.json data/alert-digest.md data/weekly-drafts \
+                   data/trap-fields.json data/card-layers.json data/regions-structured.json \
+                   data/hf-kaggle data/ia3a.json data/ia3-b.json \
+                   data/response3-b.json data/publication-lint.json \
+                   data/CARD-OVERLIMIT-STATES.md \
+                   worker/src/dataset.js worker/src/services-badge.js \
                    README.md site; do
             if [ -e "$p" ]; then git add -- "$p"; fi
           done

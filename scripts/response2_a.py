@@ -6,6 +6,7 @@ import difflib, hashlib, html, json, re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 SITE="https://freequota.pages.dev"
+WORKER="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev"
 INDEXNOW_KEY="fq7c2e91a4b6d48f0a3c5e7b9d1f20486"
 def load(root=ROOT):
  return json.loads((root/"data/services.json").read_text()),json.loads((root/"data/changes.json").read_text())
@@ -54,11 +55,14 @@ def build(root=ROOT):
  sv,ch=load(root); out=[]
  # Clean API aliases as static JSON (Worker /api/v1 remains canonical live API)
  api=root/"site/api"; api.mkdir(parents=True,exist_ok=True)
- aliases={"changes.json":{"canonical":f"{SITE}/api/v1/changes","changes":ch[-100:]},
+ newest=sorted((c for c in ch if c.get("type")!="flagged"),key=lambda c:c.get("date") or "",reverse=True)
+ aliases={"changes.json":{"canonical":f"{WORKER}/api/v1/changes","total":len(newest),"changes":newest[:100]},
   "levels.json":{"method":"A exact quota+card+official source; B official source one key unknown; C incomplete. Never ranking.",
    "levels":{s["id"]:level(s) for s in sv}},
   "index.json":{"clean_routes":["/api/changes.json","/api/levels.json","/api/v1","/api/v1/changes?since=YYYY-MM-DD"],
-   "note":"Static aliases; live canonical API is /api/v1 on the Worker."}}
+   "canonical_api":f"{WORKER}/api/v1","services":len(sv),
+   "with_free_tier":sum(1 for s in sv if s.get("has_free_tier")),
+   "note":"Static aliases regenerated daily in the pipeline; /api/v1 on this domain redirects to the live canonical API on the Worker."}}
  for name,obj in aliases.items():
   (api/name).write_text(json.dumps(obj,ensure_ascii=False,indent=1)+"\n"); out.append(f"site/api/{name}")
  # Pagefind-compatible static index source + search page (pagefind binary

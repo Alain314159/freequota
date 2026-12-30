@@ -47,12 +47,35 @@ def page(r,es=False):
     rows="".join(f"<tr><td>{html.escape(k)}</td><td>{v['present']}</td><td>{v['missing_or_unknown']}</td><td>{v['coverage_pct']}%</td></tr>" for k,v in r["field_audit"].items())
     debt="".join(f"<li>{html.escape(d['id'])} — {d['age_days']}d, {d['key_unknowns']} key unknowns</li>" for d in r["verification_debt_top50"][:10])
     t="Informe de transparencia" if es else "Transparency Report"
-    return f"""<!doctype html><html lang="{'es' if es else 'en'}"><head><meta charset=utf-8><title>{t} — FreeQuota</title></head><body>
-<h1>{t}</h1><p>{r['generated']} · {r['services']} services · {r['free_tier']} free tier · card unknown {r['card_unknown']}</p>
-<p>Sponsors: 3 rotating slots, 29 USDT/30d, 50-click guarantee, payment never buys ranking. Mi Stack syncs with a passwordless account, public only opt-in. Claim is free by domain and never says verified. Newsletter is segmented by category, double opt-in, no mail on empty weeks.</p>
-<h2>Verification debt</h2><p>Freshness {html.escape(str(r['freshness_buckets']))}; total debt score {r['debt_total_score']} (age days + 30 per key unknown).</p><ol>{debt}</ol>
-<h2>Field-by-field audit</h2><table><tr><th>Field</th><th>Present</th><th>Missing/unknown</th><th>Coverage</th></tr>{rows}</table>
-<p><a href="/data/ia3-b.json">JSON</a> · <a href="/transparency/">Transparency</a> · <a href="/sponsor/">Sponsor</a> · <a href="/claim/">Claim</a> · <a href="/newsletter/">Newsletter</a> · <a href="/account/">Mi Stack</a></p></body></html>"""
+    fb=r['freshness_buckets']
+    fresh=(f"0-30d: {fb['0_30d']}, 31-90d: {fb['31_90d']}, 91-180d: {fb['91_180d']}, "
+           f"{'más de 180d' if es else 'over 180d'}: {fb['over_180d']}")
+    nav=(f"<nav><a href='/{'es/' if es else ''}'>FreeQuota</a> · "
+         f"<a href='/transparency-report/'>EN</a> · <a href='/es/transparency-report/'>ES</a> · "
+         f"<a href='/{'es/' if es else ''}transparency/'>{'Transparencia' if es else 'Transparency'}</a></nav>")
+    if es:
+        intro=(f"<p>{r['generated']} · {r['services']} servicios · {r['free_tier']} con nivel gratuito "
+          f"recurrente · tarjeta desconocida {r['card_unknown']}</p>"
+          "<p>Patrocinadores: 3 espacios rotativos, 29 USDT/30 días, garantía de 50 clics; pagar nunca "
+          "compra posición. Mi Stack se sincroniza con cuenta sin contraseña, público solo si aceptas. "
+          "Reclamar la ficha es gratis por dominio y nunca dice «verificado». El boletín va por "
+          "categoría, doble confirmación, sin correo en semanas vacías.</p>"
+          f"<h2>Deuda de verificación</h2><p>Frescura {fresh}; deuda total {r['debt_total_score']} "
+          "(días de edad + 30 por desconocido clave).</p>")
+        audit_h="Auditoría campo a campo"; cols=("Campo","Presente","Falta/desconocido","Cobertura")
+    else:
+        intro=(f"<p>{r['generated']} · {r['services']} services · {r['free_tier']} with a recurring free "
+          f"tier · card unknown {r['card_unknown']}</p>"
+          "<p>Sponsors: 3 rotating slots, 29 USDT/30d, 50-click guarantee, payment never buys ranking. "
+          "Mi Stack syncs with a passwordless account, public only opt-in. Claim is free by domain and "
+          "never says verified. Newsletter is segmented by category, double opt-in, no mail on empty weeks.</p>"
+          f"<h2>Verification debt</h2><p>Freshness {fresh}; total debt score {r['debt_total_score']} "
+          "(age days + 30 per key unknown).</p>")
+        audit_h="Field-by-field audit"; cols=("Field","Present","Missing/unknown","Coverage")
+    return f"""<!doctype html><html lang="{'es' if es else 'en'}"><head><meta charset=utf-8><title>{t} — FreeQuota</title><link rel=stylesheet href=/styles.css></head><body>
+{nav}<h1>{t}</h1>{intro}<ol>{debt}</ol>
+<h2>{audit_h}</h2><table><tr><th>{cols[0]}</th><th>{cols[1]}</th><th>{cols[2]}</th><th>{cols[3]}</th></tr>{rows}</table>
+<p><a href="/data/ia3-b.json">JSON</a> · <a href="/{'es/' if es else ''}transparency/">{'Transparencia' if es else 'Transparency'}</a> · <a href="/sponsor/">Sponsor</a> · <a href="/claim/">Claim</a> · <a href="/newsletter/">Newsletter</a> · <a href="/account/">Mi Stack</a></p></body></html>"""
 def main():
     r=audit(load("data/services.json"))
     (ROOT/"data/ia3-b.json").write_text(json.dumps(r,indent=1))

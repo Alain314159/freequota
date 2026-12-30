@@ -5,111 +5,6 @@
  "feed_url": "https://freequota.pages.dev/feed.json",
  "items": [
   {
-   "id": "weekly-2026-W52",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W52/",
-   "title": "Weekly free tier changes 2026-W52: 42 verified",
-   "content_text": "42 verified published free-tier changes 2026-12-21 to 2026-12-27, each with its official source.",
-   "date_published": "2026-12-27T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W51",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W51/",
-   "title": "Weekly free tier changes 2026-W51: 39 verified",
-   "content_text": "39 verified published free-tier changes 2026-12-14 to 2026-12-20, each with its official source.",
-   "date_published": "2026-12-20T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W50",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W50/",
-   "title": "Weekly free tier changes 2026-W50: 1 verified",
-   "content_text": "1 verified published free-tier changes 2026-12-07 to 2026-12-13, each with its official source.",
-   "date_published": "2026-12-13T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W49",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W49/",
-   "title": "Weekly free tier changes 2026-W49: 1 verified",
-   "content_text": "1 verified published free-tier changes 2026-11-30 to 2026-12-06, each with its official source.",
-   "date_published": "2026-12-06T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W48",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W48/",
-   "title": "Weekly free tier changes 2026-W48: 2 verified",
-   "content_text": "2 verified published free-tier changes 2026-11-23 to 2026-11-29, each with its official source.",
-   "date_published": "2026-11-29T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W47",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W47/",
-   "title": "Weekly free tier changes 2026-W47: 1 verified",
-   "content_text": "1 verified published free-tier changes 2026-11-16 to 2026-11-22, each with its official source.",
-   "date_published": "2026-11-22T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W44",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W44/",
-   "title": "Weekly free tier changes 2026-W44: 3 verified",
-   "content_text": "3 verified published free-tier changes 2026-10-26 to 2026-11-01, each with its official source.",
-   "date_published": "2026-11-01T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W40",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W40/",
-   "title": "Weekly free tier changes 2026-W40: 1 verified",
-   "content_text": "1 verified published free-tier changes 2026-09-28 to 2026-10-04, each with its official source.",
-   "date_published": "2026-10-04T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W36",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W36/",
-   "title": "Weekly free tier changes 2026-W36: 2 verified",
-   "content_text": "2 verified published free-tier changes 2026-08-31 to 2026-09-06, each with its official source.",
-   "date_published": "2026-09-06T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W32",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W32/",
-   "title": "Weekly free tier changes 2026-W32: 1 verified",
-   "content_text": "1 verified published free-tier changes 2026-08-03 to 2026-08-09, each with its official source.",
-   "date_published": "2026-08-09T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W31",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W31/",
-   "title": "Weekly free tier changes 2026-W31: 2 verified",
-   "content_text": "2 verified published free-tier changes 2026-07-27 to 2026-08-02, each with its official source.",
-   "date_published": "2026-08-02T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W27",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W27/",
-   "title": "Weekly free tier changes 2026-W27: 2 verified",
-   "content_text": "2 verified published free-tier changes 2026-06-29 to 2026-07-05, each with its official source.",
-   "date_published": "2026-07-05T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W16",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W16/",
-   "title": "Weekly free tier changes 2026-W16: 1 verified",
-   "content_text": "1 verified published free-tier changes 2026-04-13 to 2026-04-19, each with its official source.",
-   "date_published": "2026-04-19T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W06",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W06/",
-   "title": "Weekly free tier changes 2026-W06: 2 verified",
-   "content_text": "2 verified published free-tier changes 2026-02-02 to 2026-02-08, each with its official source.",
-   "date_published": "2026-02-08T00:00:00Z"
-  },
-  {
-   "id": "weekly-2026-W05",
-   "url": "https://freequota.pages.dev/changes/weekly/2026-W05/",
-   "title": "Weekly free tier changes 2026-W05: 2 verified",
-   "content_text": "2 verified published free-tier changes 2026-01-26 to 2026-02-01, each with its official source.",
-   "date_published": "2026-02-01T00:00:00Z"
-  },
-  {
    "id": "2026-12-30-voyage-ai-39e5bc95",
    "url": "https://freequota.pages.dev/services/voyage-ai/",
    "title": "Voyage AI: Reclassified as no recurring free tier: the free tokens are a one-time allowance per account that does not replenish.",
@@ -166,6 +61,14 @@
    "external_url": "https://www.submagic.co/pricing"
   },
   {
+   "id": "2026-12-30-steel-dev-c1751ed6",
+   "url": "https://freequota.pages.dev/services/steel-dev/",
+   "title": "Steel.dev: Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes Source: https://steel.dev/docs/platform/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://steel.dev/docs/platform/pricing"
+  },
+  {
    "id": "2026-12-30-serper-d9d16ffb",
    "url": "https://freequota.pages.dev/services/serper/",
    "title": "Serper: Reclassified as no recurring free tier: signup grants a one-time 2,500 free queries, with no recurring free plan.",
@@ -190,6 +93,22 @@
    "external_url": "https://docs.reka.ai/vision/pricing"
   },
   {
+   "id": "2026-12-30-perplexity-api-sonar-af74e44d",
+   "url": "https://freequota.pages.dev/services/perplexity-api/",
+   "title": "Perplexity API / Sonar: Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished) Source: https://docs.perplexity.ai/docs/getting-started/projects",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://docs.perplexity.ai/docs/getting-started/projects"
+  },
+  {
+   "id": "2026-12-30-ltx-studio-91d5dec6",
+   "url": "https://freequota.pages.dev/services/ltx-studio/",
+   "title": "LTX Studio: Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work) Source: https://ltx.io/studio/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://ltx.io/studio/pricing"
+  },
+  {
    "id": "2026-12-30-koala-ai-c4aa7f48",
    "url": "https://freequota.pages.dev/services/koala-ai/",
    "title": "Koala AI: Reclassified as no recurring free tier (provisional): the official page checked 2026-12-30 states a free account with 5,000 words and no monthly refill, so it is recorded as a one-time allowance. Conflict note: no official page states whether the words ever replenish.",
@@ -204,6 +123,14 @@
    "content_text": "Trial terms clarified: the trial is 3 days, requires a payment method and auto-converts; 14 days applies only with a gift code on web. Source: https://kindroid.ai/v2/docs/subscriptions/",
    "date_published": "2026-12-30T00:00:00Z",
    "external_url": "https://kindroid.ai/v2/docs/subscriptions/"
+  },
+  {
+   "id": "2026-12-30-kilo-code-e006bf35",
+   "url": "https://freequota.pages.dev/services/kilo-code/",
+   "title": "Kilo Code: Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card.",
+   "content_text": "Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card. Source: https://kilo.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://kilo.ai/pricing"
   },
   {
    "id": "2026-12-30-intercom-fin-f5b1686c",
@@ -270,12 +197,28 @@
    "external_url": "https://copymonkey.ai/pricing"
   },
   {
+   "id": "2026-12-30-captions-5b1bc9b1",
+   "url": "https://freequota.pages.dev/services/captions/",
+   "title": "Captions: Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features Source: https://captions.ai/pricing",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://captions.ai/pricing"
+  },
+  {
    "id": "2026-12-30-byword-98aac2a4",
    "url": "https://freequota.pages.dev/services/byword/",
    "title": "Byword: Reclassified as no recurring free tier: the free plan is 5 one-time article credits on signup that do not replenish monthly.",
    "content_text": "Reclassified as no recurring free tier: the free plan is 5 one-time article credits on signup that do not replenish monthly. Source: https://byword.ai/pricing/",
    "date_published": "2026-12-30T00:00:00Z",
    "external_url": "https://byword.ai/pricing/"
+  },
+  {
+   "id": "2026-12-30-beatoven-ai-b23cd19d",
+   "url": "https://freequota.pages.dev/services/beatoven/",
+   "title": "Beatoven.ai: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence Source: https://www.beatoven.ai/",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://www.beatoven.ai/"
   },
   {
    "id": "2026-12-30-baseten-fbc2fefd",
@@ -308,6 +251,14 @@
    "content_text": "Reclassified as no recurring free tier: offer is a one-time $10 trial credit. Source: https://docs.ai21.com/docs/usage-cost",
    "date_published": "2026-12-30T00:00:00Z",
    "external_url": "https://docs.ai21.com/docs/usage-cost"
+  },
+  {
+   "id": "2026-12-30-agentgpt-72ec1ab9",
+   "url": "https://freequota.pages.dev/services/agentgpt/",
+   "title": "AgentGPT: Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search",
+   "content_text": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search Source: https://agentgpt.reworkd.ai/plan",
+   "date_published": "2026-12-30T00:00:00Z",
+   "external_url": "https://agentgpt.reworkd.ai/plan"
   },
   {
    "id": "2026-12-29-topaz-photo-7d782162",
@@ -380,6 +331,13 @@
    "content_text": "API shutting down after 2026-12-28. Source: https://www.inceptionlabs.ai/",
    "date_published": "2026-12-28T00:00:00Z",
    "external_url": "https://www.inceptionlabs.ai/"
+  },
+  {
+   "id": "weekly-2026-W52",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W52/",
+   "title": "Weekly free tier changes 2026-W52: 42 verified",
+   "content_text": "42 verified published free-tier changes 2026-12-21 to 2026-12-27, each with its official source.",
+   "date_published": "2026-12-27T00:00:00Z"
   },
   {
    "id": "2026-12-27-zenrows-ce900949",
@@ -718,6 +676,13 @@
    "external_url": "https://www.trychroma.com/pricing"
   },
   {
+   "id": "weekly-2026-W51",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W51/",
+   "title": "Weekly free tier changes 2026-W51: 39 verified",
+   "content_text": "39 verified published free-tier changes 2026-12-14 to 2026-12-20, each with its official source.",
+   "date_published": "2026-12-20T00:00:00Z"
+  },
+  {
    "id": "2026-12-19-writesonic-d79c0251",
    "url": "https://freequota.pages.dev/services/writesonic/",
    "title": "Writesonic: Entry named cheapest plan 'Starter' with '15 AI articles/month'; official page now calls it Essentials with prompt/answer limits and no article allowance listed. Price/trial/card unchanged.",
@@ -1030,6 +995,13 @@
    "external_url": "https://console.groq.com/docs/rate-limits"
   },
   {
+   "id": "weekly-2026-W50",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W50/",
+   "title": "Weekly free tier changes 2026-W50: 1 verified",
+   "content_text": "1 verified published free-tier changes 2026-12-07 to 2026-12-13, each with its official source.",
+   "date_published": "2026-12-13T00:00:00Z"
+  },
+  {
    "id": "2026-12-10-stability-ai-c2d64854",
    "url": "https://platform.stability.ai/pricing",
    "title": "Stability AI: Image APIs retired.",
@@ -1038,12 +1010,26 @@
    "external_url": "https://platform.stability.ai/pricing"
   },
   {
+   "id": "weekly-2026-W49",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W49/",
+   "title": "Weekly free tier changes 2026-W49: 1 verified",
+   "content_text": "1 verified published free-tier changes 2026-11-30 to 2026-12-06, each with its official source.",
+   "date_published": "2026-12-06T00:00:00Z"
+  },
+  {
    "id": "2026-12-01-remove-bg-b56fc7a6",
    "url": "https://www.remove.bg/pricing",
    "title": "Remove.bg: Standalone service closed.",
    "content_text": "Standalone service closed. Source: https://www.remove.bg/pricing",
    "date_published": "2026-12-01T00:00:00Z",
    "external_url": "https://www.remove.bg/pricing"
+  },
+  {
+   "id": "weekly-2026-W48",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W48/",
+   "title": "Weekly free tier changes 2026-W48: 2 verified",
+   "content_text": "2 verified published free-tier changes 2026-11-23 to 2026-11-29, each with its official source.",
+   "date_published": "2026-11-29T00:00:00Z"
   },
   {
    "id": "2026-11-26-ideogram-71f2efc5",
@@ -1062,12 +1048,26 @@
    "external_url": "https://platform.stepfun.com/"
   },
   {
+   "id": "weekly-2026-W47",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W47/",
+   "title": "Weekly free tier changes 2026-W47: 1 verified",
+   "content_text": "1 verified published free-tier changes 2026-11-16 to 2026-11-22, each with its official source.",
+   "date_published": "2026-11-22T00:00:00Z"
+  },
+  {
    "id": "2026-11-16-lemon-squeezy-86f49442",
    "url": "https://www.lemonsqueezy.com/pricing",
    "title": "Lemon Squeezy: Closed to new stores; processing ends 2027-03-31.",
    "content_text": "Closed to new stores; processing ends 2027-03-31. Source: https://www.lemonsqueezy.com/pricing",
    "date_published": "2026-11-16T00:00:00Z",
    "external_url": "https://www.lemonsqueezy.com/pricing"
+  },
+  {
+   "id": "weekly-2026-W44",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W44/",
+   "title": "Weekly free tier changes 2026-W44: 3 verified",
+   "content_text": "3 verified published free-tier changes 2026-10-26 to 2026-11-01, each with its official source.",
+   "date_published": "2026-11-01T00:00:00Z"
   },
   {
    "id": "2026-11-01-mistral-a0e7f4e4",
@@ -1094,12 +1094,26 @@
    "external_url": "https://www.visily.ai/"
   },
   {
+   "id": "weekly-2026-W40",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W40/",
+   "title": "Weekly free tier changes 2026-W40: 1 verified",
+   "content_text": "1 verified published free-tier changes 2026-09-28 to 2026-10-04, each with its official source.",
+   "date_published": "2026-10-04T00:00:00Z"
+  },
+  {
    "id": "2026-09-30-youper-053b10e0",
    "url": "https://www.youper.ai/",
    "title": "Youper: Shut down.",
    "content_text": "Shut down. Source: https://www.youper.ai/",
    "date_published": "2026-09-30T00:00:00Z",
    "external_url": "https://www.youper.ai/"
+  },
+  {
+   "id": "weekly-2026-W36",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W36/",
+   "title": "Weekly free tier changes 2026-W36: 2 verified",
+   "content_text": "2 verified published free-tier changes 2026-08-31 to 2026-09-06, each with its official source.",
+   "date_published": "2026-09-06T00:00:00Z"
   },
   {
    "id": "2026-09-01-relay-app-2f0c12c5",
@@ -1118,12 +1132,26 @@
    "external_url": "https://www.cockroachlabs.com/pricing/"
   },
   {
+   "id": "weekly-2026-W32",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W32/",
+   "title": "Weekly free tier changes 2026-W32: 1 verified",
+   "content_text": "1 verified published free-tier changes 2026-08-03 to 2026-08-09, each with its official source.",
+   "date_published": "2026-08-09T00:00:00Z"
+  },
+  {
    "id": "2026-08-04-you-com-b889054e",
    "url": "https://freequota.pages.dev/services/you-com-app/",
    "title": "You.com: Free chat removed.",
    "content_text": "Free chat removed. Source: https://you.com/pricing",
    "date_published": "2026-08-04T00:00:00Z",
    "external_url": "https://you.com/pricing"
+  },
+  {
+   "id": "weekly-2026-W31",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W31/",
+   "title": "Weekly free tier changes 2026-W31: 2 verified",
+   "content_text": "2 verified published free-tier changes 2026-07-27 to 2026-08-02, each with its official source.",
+   "date_published": "2026-08-02T00:00:00Z"
   },
   {
    "id": "2026-08-01-algolia-30a6d053",
@@ -1142,6 +1170,13 @@
    "external_url": "https://docs.github.com/en/github-models"
   },
   {
+   "id": "weekly-2026-W27",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W27/",
+   "title": "Weekly free tier changes 2026-W27: 2 verified",
+   "content_text": "2 verified published free-tier changes 2026-06-29 to 2026-07-05, each with its official source.",
+   "date_published": "2026-07-05T00:00:00Z"
+  },
+  {
    "id": "2026-07-01-strapi-cloud-131d54e4",
    "url": "https://strapi.io/pricing-cloud",
    "title": "Strapi Cloud: Free plan sunset; signups stopped, projects deleted 2026-09-01.",
@@ -1158,12 +1193,26 @@
    "external_url": "https://www.gumloop.com/pricing"
   },
   {
+   "id": "weekly-2026-W16",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W16/",
+   "title": "Weekly free tier changes 2026-W16: 1 verified",
+   "content_text": "1 verified published free-tier changes 2026-04-13 to 2026-04-19, each with its official source.",
+   "date_published": "2026-04-19T00:00:00Z"
+  },
+  {
    "id": "2026-04-14-netlify-53a910e6",
    "url": "https://freequota.pages.dev/services/netlify/",
    "title": "Netlify: Bandwidth/compute credit rates doubled, halving what 300 free credits buy.",
    "content_text": "Bandwidth/compute credit rates doubled, halving what 300 free credits buy. Source: https://www.netlify.com/changelog/tag/billing/",
    "date_published": "2026-04-14T00:00:00Z",
    "external_url": "https://www.netlify.com/changelog/tag/billing/"
+  },
+  {
+   "id": "weekly-2026-W06",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W06/",
+   "title": "Weekly free tier changes 2026-W06: 2 verified",
+   "content_text": "2 verified published free-tier changes 2026-02-02 to 2026-02-08, each with its official source.",
+   "date_published": "2026-02-08T00:00:00Z"
   },
   {
    "id": "2026-02-05-clerk-c3ebeb97",
@@ -1180,6 +1229,13 @@
    "content_text": "Cloud Storage removed from the free Spark plan; Blaze required. Source: https://firebase.google.com/pricing",
    "date_published": "2026-02-03T00:00:00Z",
    "external_url": "https://firebase.google.com/pricing"
+  },
+  {
+   "id": "weekly-2026-W05",
+   "url": "https://freequota.pages.dev/changes/weekly/2026-W05/",
+   "title": "Weekly free tier changes 2026-W05: 2 verified",
+   "content_text": "2 verified published free-tier changes 2026-01-26 to 2026-02-01, each with its official source.",
+   "date_published": "2026-02-01T00:00:00Z"
   },
   {
    "id": "2026-02-01-koyeb-7658c251",

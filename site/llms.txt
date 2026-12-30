@@ -1,13 +1,14 @@
 # FreeQuota
 
-> Verified directory of free tiers for AI APIs and developer services: 628 services tracked, 443 with a real free tier. Every entry records the concrete limits, whether a card is required and when it expires, verified against the official pricing page (source URL and verification date on every record). Services with no free tier are listed as such; trials are never presented as free tiers. Dataset is MIT-licensed.
+> Verified directory of free tiers for AI APIs and developer services: 628 services tracked, 437 with a real free tier. Every entry records the concrete limits, whether a card is required and when it expires, verified against the official pricing page (source URL and verification date on every record). Services with no free tier are listed as such; trials are never presented as free tiers. Dataset is MIT-licensed.
 
 ## Key pages
 
 - [Search directory](https://freequota.pages.dev/): search all 628 services
 - [All services](https://freequota.pages.dev/services/): every service, by category
 - [Categories](https://freequota.pages.dev/best/): free tiers by category
-- [Free LLM & coding APIs](https://freequota.pages.dev/best/free-llm-apis/)
+- [Free LLM APIs](https://freequota.pages.dev/best/free-llm-apis/)
+- [Free AI coding tools](https://freequota.pages.dev/best/free-ai-coding-tools/)
 - [Free AI image generators](https://freequota.pages.dev/best/free-ai-image-generators/)
 - [Free AI video generators](https://freequota.pages.dev/best/free-ai-video-generators/)
 - [Free AI music generators](https://freequota.pages.dev/best/free-ai-music-generators/)

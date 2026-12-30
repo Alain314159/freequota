@@ -314,3 +314,42 @@ check("cycle12: category parent groups cover every slug exactly once", () => {
   for (const c of cats) assert.ok(app.CATEGORY_PARENT[c], c);
 });
 console.log("cycle12 checks passed");
+
+check("cycle13 ES intents, aliases, card select, lite nulls", () => {
+  const top = (q, n=5) => names(search(q), n);
+  assert.ok(top("alojamiento web").some(n=>/deno|alwaysdata|cloudflare|hosting|vercel|netlify/i.test(n)), top("alojamiento web").join());
+  assert.ok(top("escribir correo").some(n=>/grammarly|rytr|hyperwrite|writesonic|wordtune/i.test(n)), top("escribir correo").join());
+  const trial = search("prueba gratuita");
+  assert.ok(trial.list.length > 20 && trial.list.every(s=>s.has_free_tier===false), "prueba gratuita = trials");
+  for (const q of ["sin uso comercial", "no comercial"])
+    assert.ok(search(q).list.length && search(q).list.every(s=>s.commercial_use_free===false), q);
+  assert.ok(search("uso comercial").list.every(s=>s.commercial_use_free===true));
+  assert.ok(search("card not required").list.every(s=>s.card_required===false));
+  assert.ok(search("sin watermark").list.every(s=>s.watermark_free===false));
+  assert.ok(search("ilimitado").list.length > 20);
+  assert.ok(!/text-to-speech/i.test(top("transcribir",3).join(" ")), top("transcribir",3).join());
+  assert.ok(!top("crear fotos",5).some(n=>/kling|runway|pika/i.test(n)), top("crear fotos",5).join());
+  assert.ok(/hugging face/i.test(top("huggingface",1)[0]));
+  assert.ok(/gemini app/i.test(top("bard",1)[0]));
+  assert.ok(/gemini notebook/i.test(top("notebooklm",1)[0]));
+  assert.ok(/^kit/i.test(top("convertkit",1)[0]));
+  assert.ok(/magnific/i.test(top("freepik",1)[0]));
+  assert.ok(/roomote/i.test(top("roo",1)[0]));
+  assert.ok(/chatgpt/i.test(top("chatgpt",1)[0]));
+  // Card select three states + explicit-null decision semantics.
+  assert.ok(search("", {card:"unknown"}).list.every(s=>s.card_required===null));
+  assert.ok(search("", {card:"true"}).list.every(s=>s.card_required===true));
+  const lite = JSON.parse(fs.readFileSync(path.join(root,"site","data","services-lite.json"),"utf8"));
+  for (const k of ["card_required","commercial_use_free","trains_on_data_free","ads_free_tier","watermark_free","expires"])
+    assert.ok(lite.every(s=>k in s), "lite explicit null " + k);
+  const idx = fs.readFileSync(path.join(root,"site","index.html"),"utf8");
+  assert.ok(idx.includes('id="cardfilter"') && idx.includes('value="unknown"'));
+  for (const id of ["perplexity-api","captions","ltx-studio","steel-dev","agentgpt","beatoven"]) {
+    const s = data.find(x=>x.id===id);
+    assert.equal(s.has_free_tier, false, id);
+    assert.ok(["trial_credit","one_time_package"].includes(s.offer_type), id);
+    assert.notEqual(s.expires, "never", id);
+  }
+  assert.equal(data.find(x=>x.id==="kilo-code").card_required, null);
+});
+console.log("cycle13 checks passed");

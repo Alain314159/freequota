@@ -248,7 +248,7 @@ def offer_type(s):
         r"|\bone free try\b|\bfree start only\b"
         r"|\bcredit for phone verification\b"
         r"|\blimited free runs\b|\bfree account: \d+ \w+ total\b"
-        r"|\bone[- ]time \$[\d.,]+ (?:usage )?credits?\b",
+        r"|\bone[- ]time \$[\d.,]+ (?:free |usage )?credits?\b",
         plow))
     # Paid one-time packages/fees are not a free one-time package.
     paid_package = bool(re.search(

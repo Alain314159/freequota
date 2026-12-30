@@ -23,14 +23,30 @@ def main():
   body='<ul>'+''.join(li(s) for s in items)+'</ul><p><a href="/?stack='+','.join(s['id'] for s in items)+'">Open this stack in Mi Stack</a></p>'
   for lang,prefix in [('en',''),('es','es/')]:
    d=ROOT/f'site/{prefix}starter-stacks/{slug}';d.mkdir(parents=True,exist_ok=True);(d/'index.html').write_text(page(title,body,lang));out.append(str(d))
- # ending soon: explicit date in expires within dataset, sorted
+ # ending soon: explicit date in expires; future dates are "ending
+ # soon", past dates are already ended and listed separately, never
+ # presented as upcoming. Sorted by date inside each section.
+ import datetime
+ today=datetime.date.today().isoformat()
  dated=[]
  for s in sv:
   m=re.search(r'(20\d\d-\d\d-\d\d)',s.get('expires') or '')
   if m: dated.append((m.group(1),s))
  dated.sort(key=lambda x:x[0])
- body='<ul>'+''.join(f"<li><strong>{d}</strong> — "+li(s)[4:] for d,s in dated)+'</ul><p>Dates are taken verbatim from verified expiry fields; services without a stated date are not listed.</p>'
+ future=[x for x in dated if x[0]>=today]; ended=[x for x in dated if x[0]<today]
+ def rows(items): return '<ul>'+''.join(f"<li><strong>{d}</strong> — "+li(s)[4:] for d,s in items)+'</ul>'
  for lang,prefix,title in [('en','','Ending soon'),('es','es/','Termina pronto')]:
+  es=lang=='es'
+  nav=(f"<nav><a href='/{prefix}'>FreeQuota</a> · <a href='/{prefix}changes/'>"
+       f"{'Cambios' if es else 'Changes'}</a> · <a href='/ending-soon/'>EN</a> · "
+       f"<a href='/es/ending-soon/'>ES</a></nav>")
+  body=(nav+f"<p>{len(future)} {'ofertas con fecha de fin futura y' if es else 'offers with a future end date and'} "
+        f"{len(ended)} {'ya terminadas' if es else 'already ended'} "
+        f"({'de' if es else 'of'} {len(sv)} {'servicios seguidos' if es else 'tracked services'}).</p>"
+        f"<h2>{'Termina pronto (fechas futuras)' if es else 'Ending soon (future dates)'}</h2>"
+        +(rows(future) if future else f"<p>{'Ninguna fecha futura consta.' if es else 'No future end date is stated.'}</p>")
+        +f"<h2>{'Ya terminó (fechas pasadas)' if es else 'Already ended (past dates)'}</h2>"+rows(ended)
+        +f"<p>{'Las fechas salen literalmente del campo de vencimiento verificado; los servicios sin fecha indicada no se listan.' if es else 'Dates are taken verbatim from verified expiry fields; services without a stated date are not listed.'}</p>")
   d=ROOT/f'site/{prefix}ending-soon';d.mkdir(parents=True,exist_ok=True);(d/'index.html').write_text(page(title,body,lang));out.append(str(d))
- print(len(out),'pages',len(dated),'dated')
+ print(len(out),'pages',len(future),'future',len(ended),'ended')
 if __name__=='__main__': main()

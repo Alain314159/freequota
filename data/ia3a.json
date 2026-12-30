@@ -2,11 +2,11 @@
  "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
  "metrics": {
   "services": 628,
-  "free": 443,
-  "card_unknown": 194,
+  "free": 437,
+  "card_unknown": 195,
   "categories": 59,
-  "accepted_changes": 136,
-  "corrections": 12
+  "accepted_changes": 143,
+  "corrections": 19
  },
  "access_modes": {
   "api": 203,
@@ -14,17 +14,17 @@
   "both": 158
  },
  "expirations_separate": {
-  "never-expires": 289,
+  "never-expires": 286,
   "not-stated": 73,
-  "no-free-tier": 185,
-  "recurring-reset": 43,
-  "other-stated": 36,
+  "no-free-tier": 191,
+  "recurring-reset": 42,
+  "other-stated": 34,
   "trial": 2
  },
  "knowledge_state": {
   "well-known": 24,
-  "partially-known": 410,
-  "card-unknown": 194
+  "partially-known": 409,
+  "card-unknown": 195
  },
  "cohorts_verified_month": {
   "2026-12": 628
@@ -152,10 +152,10 @@
   ]
  ],
  "impact_of_changes": {
-  "other": 59,
-  "price": 44,
-  "card": 12,
-  "quota": 10,
+  "other": 62,
+  "price": 45,
+  "quota": 12,
+  "card": 13,
   "closure": 11
  },
  "complexity": {
@@ -166,7 +166,7 @@
  "category_gate": {
   "ai-agents": {
    "services": 21,
-   "free": 13,
+   "free": 12,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -178,7 +178,7 @@
   },
   "ai-audio": {
    "services": 19,
-   "free": 13,
+   "free": 12,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -286,7 +286,7 @@
   },
   "ai-video": {
    "services": 25,
-   "free": 16,
+   "free": 15,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -388,7 +388,7 @@
   },
   "llm-api": {
    "services": 50,
-   "free": 20,
+   "free": 19,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -448,7 +448,7 @@
   },
   "scraping": {
    "services": 8,
-   "free": 7,
+   "free": 6,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -508,7 +508,7 @@
   },
   "video": {
    "services": 14,
-   "free": 9,
+   "free": 8,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -551,7 +551,7 @@
   {
    "slug": "never-expires",
    "intent": "Free tiers that never expire",
-   "verified_matches": 289,
+   "verified_matches": 286,
    "url": "/search/never-expires/",
    "unknown_never_counted_as_match": true
   }
@@ -1267,9 +1267,9 @@
   },
   {
    "entity_id": "perplexity-api",
-   "offer_hash": "91a6f4880f34341e",
+   "offer_hash": "8605383ad5c3d43b",
    "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "deepseek-api",
@@ -1687,9 +1687,9 @@
   },
   {
    "entity_id": "steel-dev",
-   "offer_hash": "08de26ba3789d8b0",
+   "offer_hash": "9150ade1572d1969",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "e2b",
@@ -2005,9 +2005,9 @@
   },
   {
    "entity_id": "captions",
-   "offer_hash": "0e09f509d4754271",
+   "offer_hash": "1dedab8232200988",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "mubert",
@@ -2029,9 +2029,9 @@
   },
   {
    "entity_id": "beatoven",
-   "offer_hash": "c114d71b73c6e0c6",
+   "offer_hash": "439e5cc802b37630",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "lalal-ai",
@@ -2485,9 +2485,9 @@
   },
   {
    "entity_id": "agentgpt",
-   "offer_hash": "bc4d6d5f5d9ce5d1",
+   "offer_hash": "a1a1039faee1cfe6",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "bardeen",
@@ -3019,9 +3019,9 @@
   },
   {
    "entity_id": "ltx-studio",
-   "offer_hash": "82c489cc155698ee",
+   "offer_hash": "5048bf1fca4c268e",
    "verified_at": "2026-12-29",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "dreamina",
@@ -3373,9 +3373,9 @@
   },
   {
    "entity_id": "kilo-code",
-   "offer_hash": "9231487567cfd7f4",
+   "offer_hash": "dfddae93434f6c13",
    "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "roomote",
@@ -4328,6 +4328,55 @@
  ],
  "corrections": [
   {
+   "date": "2026-12-30",
+   "service": "Perplexity API / Sonar",
+   "service_id": "perplexity-api",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
+   "source_url": "https://docs.perplexity.ai/docs/getting-started/projects"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Captions",
+   "service_id": "captions",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features",
+   "source_url": "https://captions.ai/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "LTX Studio",
+   "service_id": "ltx-studio",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
+   "source_url": "https://ltx.io/studio/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Steel.dev",
+   "service_id": "steel-dev",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes",
+   "source_url": "https://steel.dev/docs/platform/pricing"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "AgentGPT",
+   "service_id": "agentgpt",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search",
+   "source_url": "https://agentgpt.reworkd.ai/plan"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Beatoven.ai",
+   "service_id": "beatoven",
+   "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence",
+   "source_url": "https://www.beatoven.ai/"
+  },
+  {
+   "date": "2026-12-30",
+   "service": "Kilo Code",
+   "service_id": "kilo-code",
+   "summary": "Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card.",
+   "source_url": "https://kilo.ai/pricing"
+  },
+  {
    "date": "2026-12-29",
    "service_id": "fathom",
    "service": "Fathom",
@@ -4429,12 +4478,12 @@
  },
  "signed_manifest": {
   "files": {
-   "data/services.json": "448b954147fe3dfe60e5832ea06e34bb668f9b9883a25ad1815a4be7c4c625b5",
-   "data/changes.json": "656344d9de4cbffedc397998d874b8a2984196357076ca812a5617e84b048cf9"
+   "data/services.json": "33ec01b6cbced3ec921e2af01d55b8b9eb9f38fd6bbb1a6bc466d0965429c6d6",
+   "data/changes.json": "7059bcddab02507539173960bb5b2ddeb14b9b147e26a848a33fadf0959235cf"
   },
   "algorithm": "sha256",
   "signer": "zorvanx",
-  "manifest_hash": "52bbfa4fb766cd53c2d9c9a8b6660012bb7dee6d7af40981fa1b12912c5a93d6"
+  "manifest_hash": "10a2eeb70d5e53def326e2fb5f4c277c6d431f7dc08c097bc15ed8e97fb99328"
  },
  "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
 }

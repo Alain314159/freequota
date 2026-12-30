@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [validate, ia4b, seo]
+        shard: [validate, ia4b, seo, gate]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,4 +17,5 @@ jobs:
             validate) python3 scripts/validate.py ;;
             ia4b) python3 -m unittest scripts.test_ia4b -v ;;
             seo) python3 -m unittest scripts.test_gen_pages_seo -v ;;
+            gate) python3 scripts/export_dataset.py --check && python3 scripts/publish_gate.py ;;
           esac

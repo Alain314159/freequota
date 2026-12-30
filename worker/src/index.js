@@ -925,7 +925,7 @@ async function badge(id, env) {
   // _redirects rule sends /badge/*.svg here, so serve the same SVG
   // instead of "unknown service".
   let b = id === "free-tier-verified"
-    ? { status: 200, svg: badgeSvg("free tier", "verified by FreeQuota") }
+    ? { status: 200, svg: badgeSvg("free tier", "unknown", "#999") }
     : serviceBadge(BADGE_SERVICES[id]);
   try { // D1/review failure degrades to the normal badge, never a 500
     const review = await badgeReviewState(env, id);

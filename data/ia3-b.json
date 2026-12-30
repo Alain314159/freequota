@@ -1,8 +1,8 @@
 {
  "generated": "2026-12-30",
  "services": 628,
- "free_tier": 462,
- "card_unknown": 194,
+ "free_tier": 437,
+ "card_unknown": 195,
  "field_audit": {
   "access_type": {
    "present": 628,
@@ -30,9 +30,9 @@
    "coverage_pct": 18.0
   },
   "card_required": {
-   "present": 434,
-   "missing_or_unknown": 194,
-   "coverage_pct": 69.1
+   "present": 433,
+   "missing_or_unknown": 195,
+   "coverage_pct": 68.9
   },
   "category": {
    "present": 628,
@@ -65,9 +65,9 @@
    "coverage_pct": 0.6
   },
   "expires": {
-   "present": 465,
-   "missing_or_unknown": 163,
-   "coverage_pct": 74.0
+   "present": 466,
+   "missing_or_unknown": 162,
+   "coverage_pct": 74.2
   },
   "free_models": {
    "present": 107,
@@ -588,7 +588,7 @@
    "source_url": "https://education.civitai.com/civitais-guide-to-membership-tiers/"
   }
  ],
- "debt_total_score": 35230,
+ "debt_total_score": 35049,
  "products": {
   "sponsors": {
    "slots": 3,

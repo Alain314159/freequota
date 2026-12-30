@@ -1,6 +1,55 @@
 [
  {
   "date": "2026-12-30",
+  "service": "Perplexity API / Sonar",
+  "service_id": "perplexity-api",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Some new accounts receive a one-time sign-up credit (amount unpublished)",
+  "source_url": "https://docs.perplexity.ai/docs/getting-started/projects"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Captions",
+  "service_id": "captions",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 60-200 one-time credits (no refresh), one caption template, basic editing, no watermark on free features",
+  "source_url": "https://captions.ai/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "LTX Studio",
+  "service_id": "ltx-studio",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): No recurring free tier. One-time package: 800 one-time credits (no billing for the package), LTX-2.5/LTX-2.3 video models, personal use license only (no business, marketing or paid work)",
+  "source_url": "https://ltx.io/studio/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Steel.dev",
+  "service_id": "steel-dev",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Launch $0 + usage with one-time $30 free credits; 10 concurrent sessions up to 15 minutes",
+  "source_url": "https://steel.dev/docs/platform/pricing"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "AgentGPT",
+  "service_id": "agentgpt",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial plan: 5 demo agents/day, GPT-3.5-Turbo, limited plugins/web search",
+  "source_url": "https://agentgpt.reworkd.ai/plan"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Beatoven.ai",
+  "service_id": "beatoven",
+  "summary": "Correction: reclassified as no recurring free tier (trial/one-time offer only): Free Trial: limited monthly generations per model (official reads conflict: 1 vs 10 each for Composer, Maestro music and Maestro SFX), no downloads, no commercial licence",
+  "source_url": "https://www.beatoven.ai/"
+ },
+ {
+  "date": "2026-12-30",
+  "service": "Kilo Code",
+  "service_id": "kilo-code",
+  "summary": "Correction: card requirement for free use is not confirmed on an official page, so it is now recorded as unknown instead of no-card.",
+  "source_url": "https://kilo.ai/pricing"
+ },
+ {
+  "date": "2026-12-30",
   "service_id": "voyage-ai",
   "service": "Voyage AI",
   "summary": "Reclassified as no recurring free tier: the free tokens are a one-time allowance per account that does not replenish.",

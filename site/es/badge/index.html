@@ -24,7 +24,7 @@
 <h1>Insignia «nivel gratuito verificado»</h1>
 <p class="sub">¿Tu servicio tiene un nivel gratuito de verdad?
 Muéstralo, con la fecha en que se verificó por última vez. FreeQuota
-sigue 628 servicios (443 con nivel gratuito real),
+sigue 628 servicios (437 con nivel gratuito real),
 última verificación de los datos el 2026-12-30. La insignia
 enlaza a tu ficha en FreeQuota, donde los límites se comprueban en tu
 página oficial de precios.</p>
@@ -38,10 +38,11 @@ los datos se reverifican; nunca editas el código insertado. Sustituye
 URL en FreeQuota, <code>/services/&lt;id&gt;/</code>). Ejemplo
 (la fecha que muestra es la que digan los datos en ese momento):</p>
 <p><img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg"
-onerror="this.onerror=null;this.src='/badge/free-tier-verified.svg'"
+onerror="this.onerror=null;this.src='/badge-static/free-tier-unknown.svg'"
 alt="ejemplo de insignia de nivel gratuito"></p>
 <p>Si la insignia viva no puede cargar, el código HTML de abajo cae
-automáticamente a la insignia estática. <strong>Opción recomendada sin
+automáticamente a una insignia gris de «desconocido», nunca a una
+afirmación verde de verificación. <strong>Opción recomendada sin
 dependencia:</strong> la <a href="#insignia-estatica">insignia
 estática</a> de más abajo: no hace ninguna petición viva a nuestro
 worker, así que nunca se rompe si el worker cae; a cambio no lleva
@@ -56,9 +57,9 @@ la clasificación ni la verificación: solo informa, con fecha, de lo que
 los datos ya dicen.</p>
 <h2 id="insignia-estatica">Insignia estática (recomendada, sin dependencia)</h2>
 <p>Sin fecha y sin dependencia: ninguna petición viva a nuestro worker, nada que se rompa si cae. Recomendada salvo que quieras específicamente la insignia viva con fecha de arriba:</p>
-<p><img src="/badge/free-tier-verified.svg"
+<p><img src="/badge-static/free-tier-verified.svg"
 alt="nivel gratuito: verificado por FreeQuota"></p>
-<pre><code>[![Nivel gratuito verificado por FreeQuota](https://freequota.pages.dev/badge/free-tier-verified.svg)](https://freequota.pages.dev/es/)</code></pre>
+<pre><code>[![Nivel gratuito verificado por FreeQuota](https://freequota.pages.dev/badge-static/free-tier-verified.svg)](https://freequota.pages.dev/es/)</code></pre>
 <pre><code>&lt;a href="https://freequota.pages.dev/es/"&gt;&lt;img src="https://freequota.pages.dev/badge/free-tier-verified.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>¿Todavía no estás en la lista?</h2>
 <p>Si tu servicio falta o sus límites cambiaron, abre un issue o PR en

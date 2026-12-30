@@ -13,7 +13,7 @@ const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u030
 const clampInt = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
 const boolParam = v => v === "true" || v === "1" ? true : v === "false" || v === "0" ? false : null;
 
-const EXPLICIT_NULL = ["expires","commercial_use_free","trains_on_data_free",
+const EXPLICIT_NULL = ["card_required","expires","commercial_use_free","trains_on_data_free",
   "ads_free_tier","watermark_free","quality_tier","offer_type",
   "generosity_score","generosity_score_min","generosity_score_max",
   "generosity_basis","generosity_coverage","generosity_provisional",
@@ -23,15 +23,20 @@ export function publicService(s) {
   // Unknown is explicit null, never a missing key and never false.
   const out = { ...s, page_url: `${SITE}/services/${s.id}/` };
   for (const k of EXPLICIT_NULL) if (!(k in out)) out[k] = null;
+  out.card_status = out.card_required === true ? "required"
+    : out.card_required === false ? "not_required" : "unknown";
   return out;
 }
 
 export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0 } = {}) {
+  // card: true = required, false = confirmed not required,
+  // "unknown" = official page silent (card_required null). null = any.
   country = String(country || "").toUpperCase();
   const terms = norm(q).split(/\s+/).filter(Boolean);
   let rows = SERVICES.filter(s =>
     (!category || s.category === category) &&
-    (card === null || s.card_required === card) &&
+    (card === null || (card === "unknown" ? s.card_required == null
+                                            : s.card_required === card)) &&
     (free === null || s.has_free_tier === free) &&
     // Country = not known excluded; unknown region stays, never claimed available.
     (!country || !(s.excluded_countries || []).includes(country)));
@@ -64,9 +69,15 @@ export function categories() {
 }
 
 const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
+export function validDate(v) {
+  if (!DATE_RE.test(v || "")) return false;
+  const d = new Date(v + "T00:00:00Z");
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
 export function recentChanges({ limit = 20, since = "", until = "", service = "", type = "", offset = 0 } = {}) {
-  if ((since && !DATE_RE.test(since)) || (until && !DATE_RE.test(until)))
-    return { error: "since/until must be YYYY-MM-DD", total: 0, results: [] };
+  if ((since && !validDate(since)) || (until && !validDate(until)))
+    throw Object.assign(new Error("since/until must be a real YYYY-MM-DD date"),
+                        { status: 400 });
   const svc = String(service||"").toLowerCase();
   const rows = [...CHANGES].filter(c => (!since || c.date >= since) && (!until || c.date <= until)
       && (!svc || c.service_id === svc || String(c.service||"").toLowerCase() === svc)
@@ -104,7 +115,7 @@ export function handleApi(pathname, params) {
   const p = pathname.replace(/\/$/, "") || "/";
   if (p === `/api/${API_VERSION}`) return { status: 200, body: envelope({
     name: "FreeQuota agent API", docs: `${SITE}/developers/`, mcp: "/mcp",
-    endpoints: [`/api/${API_VERSION}/services?q=&category=&card=false&free=true&limit=&offset=`,
+    endpoints: [`/api/${API_VERSION}/services?q=&category=&card=false|true|unknown&free=true&limit=&offset=`,
       `/api/${API_VERSION}/services/<slug>`, `/api/${API_VERSION}/categories`,
       `/api/${API_VERSION}/changes?limit=&offset=&since=YYYY-MM-DD&until=YYYY-MM-DD&service=&type=`, `/api/${API_VERSION}/services/<slug>/history`, `/api/${API_VERSION}/stats`,
       `/api/${API_VERSION}/openapi.json`],
@@ -112,7 +123,8 @@ export function handleApi(pathname, params) {
     stats: datasetStats() }) };
   if (p === `/api/${API_VERSION}/services`) return { status: 200, body: envelope(searchServices({
     q: params.get("q") || "", category: params.get("category") || "",
-    card: boolParam(params.get("card")), free: boolParam(params.get("free")), country: params.get("country") || "",
+    card: params.get("card") === "unknown" ? "unknown" : boolParam(params.get("card")),
+    free: boolParam(params.get("free")), country: params.get("country") || "",
     limit: params.get("limit"), offset: params.get("offset") })) };
   const hm=p.match(new RegExp(`^/api/${API_VERSION}/services/([a-z0-9][a-z0-9-]*)/history$`));
   if(hm){const h=serviceHistory(hm[1]);return h?{status:200,body:envelope(h)}:{status:404,body:envelope({error:"service not found",slug:hm[1]})};}
@@ -121,9 +133,12 @@ export function handleApi(pathname, params) {
     return s ? { status: 200, body: envelope({ service: s }) }
              : { status: 404, body: envelope({ error: "service not found", slug: sm[1] }) }; }
   if (p === `/api/${API_VERSION}/categories`) return { status: 200, body: envelope({ results: categories() }) };
-  if (p === `/api/${API_VERSION}/changes`) return { status: 200, body: envelope(recentChanges({
-    limit: params.get("limit"), offset: params.get("offset"), since: params.get("since") || "",
-    until: params.get("until") || "", service: params.get("service") || "", type: params.get("type") || "" })) };
+  if (p === `/api/${API_VERSION}/changes`) {
+    try { return { status: 200, body: envelope(recentChanges({
+      limit: params.get("limit"), offset: params.get("offset"), since: params.get("since") || "",
+      until: params.get("until") || "", service: params.get("service") || "", type: params.get("type") || "" })) }; }
+    catch (e) { return { status: e.status || 400,
+      body: envelope({ error: e.message }) }; } }
   if (p === `/api/${API_VERSION}/stats`) return { status: 200, body: envelope({ stats: datasetStats() }) };
   if (p === `/api/${API_VERSION}/openapi.json`) return { status: 200, body: openApi() };
   if (p.startsWith(`/api/${API_VERSION}/`)) return { status: 404, body: envelope({ error: "unknown endpoint", docs: `${SITE}/developers/` }) };
@@ -137,7 +152,7 @@ function openApi() {
   return { openapi: "3.1.0", info: { title: "FreeQuota agent API", version: API_VERSION,
       description: "Verified free tiers with verified_at + official source_url per record. MIT, attribution appreciated. MCP endpoint: /mcp (Streamable HTTP, no auth)." },
     paths: {
-      [`/api/${API_VERSION}/services`]: get("Search/filter services", [q("q", "free text"), q("category", "category slug"), q("card", "true|false"), q("free", "true|false"), q("country", "ISO code; excludes only known-excluded, unknown region included"), q("limit", "1-100"), q("offset", ">=0")]),
+      [`/api/${API_VERSION}/services`]: get("Search/filter services", [q("q", "free text"), q("category", "category slug"), q("card", "true|false|unknown (unknown = official page silent)"), q("free", "true|false"), q("country", "ISO code; excludes only known-excluded, unknown region included"), q("limit", "1-100"), q("offset", ">=0")]),
       [`/api/${API_VERSION}/services/{slug}`]: get("One service by slug"),
       [`/api/${API_VERSION}/categories`]: get("Categories with counts"),
       [`/api/${API_VERSION}/services/{slug}/history`]: get("Verified history with evidence/archive/conflict"),
@@ -152,7 +167,9 @@ export const MCP_TOOLS = [
     inputSchema: { type: "object", properties: {
       q: { type: "string", description: "Free text, e.g. 'llm api' or 'image generation'" },
       category: { type: "string", description: "Category slug, e.g. llm-api (see listar_categorias)" },
-      card_required: { type: "boolean", description: "false = no card required (confirmed); omit for any" },
+      card_required: { type: "boolean", description: "false = no card required (confirmed); omit for any (see card_status for unknown)" },
+      card_status: { type: "string", enum: ["required", "not_required", "unknown"],
+        description: "required | not_required (confirmed) | unknown (official page silent); wins over card_required" },
       has_free_tier: { type: "boolean" }, limit: { type: "integer", minimum: 1, maximum: 100 } } } },
   { name: "obtener_servicio", description: "Get one service by slug with free-tier limits, card requirement, verified_at and official source_url.",
     inputSchema: { type: "object", required: ["slug"], properties: { slug: { type: "string" } } } },
@@ -170,7 +187,10 @@ export const MCP_TOOLS = [
 export function callTool(name, args = {}) {
   switch (name) {
     case "buscar_servicios": return searchServices({ q: args.q || "", category: args.category || "",
-      card: typeof args.card_required === "boolean" ? args.card_required : null,
+      card: args.card_status === "unknown" ? "unknown"
+        : args.card_status === "required" ? true
+        : args.card_status === "not_required" ? false
+        : typeof args.card_required === "boolean" ? args.card_required : null,
       free: typeof args.has_free_tier === "boolean" ? args.has_free_tier : null, limit: args.limit });
     case "obtener_servicio": { const s = getService(args.slug);
       if (!s) throw new Error(`service not found: ${args.slug}`); return { service: s }; }

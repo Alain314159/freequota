@@ -71,7 +71,8 @@ test("changes since/until/service/type/offset", async () => {
   assert.ok(all.total >= 100 && all.next_offset === 100 || all.total <= 100);
   const since = recentChanges({ since: "2026-12-29", limit: 100 });
   assert.ok(since.results.every(c => c.date >= "2026-12-29"));
-  assert.equal(recentChanges({ since: "29-12-2026" }).error, "since/until must be YYYY-MM-DD");
+  assert.throws(() => recentChanges({ since: "29-12-2026" }), /YYYY-MM-DD/);
+  assert.throws(() => recentChanges({ since: "2026-13-99" }), /YYYY-MM-DD/);
   const page2 = recentChanges({ limit: 5, offset: 5 });
   assert.notEqual(page2.results[0].date + page2.results[0].service,
                   all.results[0].date + all.results[0].service);
@@ -108,4 +109,28 @@ test("cycle7 limit clamp metadata and provisional coverage0", () => {
   assert.equal(searchServices({ limit: 5 }).limit_clamped, false);
   const noFree = searchServices({ free: false, limit: 100 }).results;
   assert.ok(noFree.filter(s=>s.generosity_coverage===0).every(s=>s.generosity_score===null && s.generosity_provisional===true));
+});
+
+test("cycle13 card=unknown, MCP card_status, since 400/isError", () => {
+  const unk = handleApi("/api/v1/services", params("card=unknown&limit=100"));
+  assert.equal(unk.status, 200);
+  assert.ok(unk.body.total > 100);
+  assert.ok(unk.body.results.every(s => s.card_required === null && s.card_status === "unknown"));
+  const kilo = handleApi("/api/v1/services/kilo-code", params("")).body.service;
+  assert.equal(kilo.card_required, null); assert.equal(kilo.card_status, "unknown");
+  for (const id of ["perplexity-api","captions","ltx-studio","steel-dev","agentgpt","beatoven"]) {
+    const s = handleApi(`/api/v1/services/${id}`, params("")).body.service;
+    assert.equal(s.has_free_tier, false, id);
+    assert.ok(["trial_credit","one_time_package"].includes(s.offer_type), id + " " + s.offer_type);
+    assert.notEqual(s.expires, "never", id);
+  }
+  const mcp = handleMcp({ jsonrpc: "2.0", id: 9, method: "tools/call",
+    params: { name: "buscar_servicios", arguments: { card_status: "unknown", limit: 5 } } });
+  assert.equal(mcp.body.result.isError, false);
+  assert.ok(mcp.body.result.structuredContent.results.every(s => s.card_status === "unknown"));
+  assert.equal(handleApi("/api/v1/changes", params("since=banana")).status, 400);
+  assert.equal(handleApi("/api/v1/changes", params("since=2026-02-30")).status, 400);
+  const bad = handleMcp({ jsonrpc: "2.0", id: 10, method: "tools/call",
+    params: { name: "cambios_recientes", arguments: { since: "banana" } } });
+  assert.equal(bad.body.result.isError, true);
 });

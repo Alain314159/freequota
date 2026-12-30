@@ -5,5 +5,8 @@
   "/api/v1",
   "/api/v1/changes?since=YYYY-MM-DD"
  ],
- "note": "Static aliases; live canonical API is /api/v1 on the Worker."
+ "canonical_api": "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1",
+ "services": 628,
+ "with_free_tier": 437,
+ "note": "Static aliases regenerated daily in the pipeline; /api/v1 on this domain redirects to the live canonical API on the Worker."
 }

@@ -22,6 +22,7 @@ from urllib.parse import quote, urlparse
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from weekly_report import LABELS as WEEKLY_LABELS, TYPES as WEEKLY_TYPES, reports as weekly_reports, summary_counts, week_id
+from export_dataset import offer_type as derived_offer_type
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -802,14 +803,18 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
 
 # ---------------------------------------------------------------- hubs
 # slug -> (use_case, title, allowed categories, excluded ids, excluded tagline terms)
-# The category gate decontaminates hubs: e.g. the LLM hub takes only
-# llm-api / ai-coding (no email, marketing, embeddings or design tools that
-# merely list "code"), and the music hub drops pure TTS / speech / podcast
-# tools that list "music" alongside "voice".
+# The category gate decontaminates hubs: the LLM hub takes only llm-api
+# (coding tools, even free ones like Antigravity/Kilo, live in the coding
+# hub -- an app/CLI is not an LLM API), and the music hub drops pure TTS /
+# speech / podcast tools that list "music" alongside "voice".
 HUBS = {
     "free-llm-apis": (
-        "code", "Free LLM & coding APIs",
-        {"llm-api", "ai-coding"}, set(), (),
+        "code", "Free LLM APIs",
+        {"llm-api"}, set(), (),
+    ),
+    "free-ai-coding-tools": (
+        "code", "Free AI coding tools",
+        {"ai-coding"}, set(), (),
     ),
     "free-ai-image-generators": (
         "images", "Free AI image generators",
@@ -1131,7 +1136,7 @@ def compare_indexable(a, b, populated_rows):
 
 
 def hub_indexable(slug):
-    return (sum(1 for s in hub_items[slug] if s.get("has_free_tier"))
+    return (sum(1 for s in hub_items[slug] if offer_kind(s) == "free")
             >= GATE["hub_min_free"])
 
 
@@ -1149,22 +1154,38 @@ def has_real_free_models(s):
 
 
 def offer_kind(s):
-    """Hard label: expired / no-free / trial / credits / free. Never mix."""
-    text = " ".join(str(s.get(k) or "") for k in ("free_tier","expires","notes")).lower()
+    """Bucket derived from the ficha itself (export_dataset.offer_type):
+    recurring_free -> free; trial_credit/one_time_package -> trial;
+    paid_only/unknown -> no-free; a dated end already passed -> expired.
+    A recurring tier with a one-time bonus stays "free", never "credits"."""
+    # Expired only when an end word sits next to a past date in the
+    # offer text itself; a verification date in notes ("pricing page
+    # returned 404 on 2026-12-17 ... until pricing returns") is not an end.
+    text = " ".join(str(s.get(k) or "") for k in ("free_tier", "expires")).lower()
     today = datetime.now(timezone.utc).date().isoformat()
-    for d in re.findall(r"20\d\d-\d\d-\d\d", text):
-        if d < today and any(w in text for w in ("through","until","retired","winding down","ends","expired")):
+    for m in re.finditer(r"20\d\d-\d\d-\d\d", text):
+        window = text[max(0, m.start() - 45):m.end() + 45]
+        if m.group(0) < today and re.search(
+                r"through|until|retired|winding down|ends?\b|expired|shut ?down",
+                window):
             return "expired"
-    if not s.get("has_free_tier"):
-        return "trial" if "trial" in text else "no-free"
-    if "trial" in str(s.get("expires") or "").lower():
+    kind = derived_offer_type(s)
+    if kind == "recurring_free":
+        return "free"
+    if kind in ("trial_credit", "one_time_package"):
         return "trial"
-    if "credit" in text and "reset" not in text and "monthly" not in text:
-        return "credits"
-    return "free"
+    return "no-free"
 
-OFFER_LABEL = {"free":"Free tier","trial":"Trial (not a free tier)","credits":"Credits","no-free":"No free tier","expired":"Expired / ended"}
-OFFER_LABEL_ES = {"free":"Nivel gratuito","trial":"Prueba (no es nivel gratuito)","credits":"Créditos","no-free":"Sin nivel gratuito","expired":"Vencido / terminado"}
+def hub_buckets(items):
+    """(free, trial, other) rows; counts always carry this denominator."""
+    free = [s for s in items if offer_kind(s) == "free"]
+    trial = [s for s in items if offer_kind(s) == "trial"]
+    other = [s for s in items if offer_kind(s) in ("no-free", "expired")]
+    assert len(free) + len(trial) + len(other) == len(items)
+    return free, trial, other
+
+OFFER_LABEL = {"free":"Free tier","trial":"Trial / one-time (not a free tier)","credits":"Credits","no-free":"No free tier","expired":"Expired / ended"}
+OFFER_LABEL_ES = {"free":"Nivel gratuito","trial":"Prueba / paquete único (no es nivel gratuito)","credits":"Créditos","no-free":"Sin nivel gratuito","expired":"Vencido / terminado"}
 
 def hub_criterion(items, lang="en"):
     asof = max((s.get("verified_at") or "" for s in items), default="")
@@ -1424,11 +1445,17 @@ for s in services:
         '</section>'
     )
     owner_badge = (
-        f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} '
+        f'<p>Embed the dated verified badge (Markdown): <code>[![{esc(s["name"])} '
         f'{"free tier" if free else "no recurring free tier"} '
         f'verified {esc(s.get("verified_at"))}]'
         f'(https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg)]'
         f'({BASE}/services/{esc(s["id"])}/)</code></p>'
+        f'<p>HTML (falls back to a grey "unknown" badge if the live badge '
+        f'cannot load, never to a green verified claim): <code>'
+        f'&lt;a href="{BASE}/services/{esc(s["id"])}/"&gt;&lt;img '
+        f'src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/{esc(s["id"])}.svg" '
+        f'onerror="this.onerror=null;this.src=\'{BASE}/badge-static/free-tier-unknown.svg\'" '
+        f'alt="{esc(s["name"])} free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></p>'
     )
     # Completeness/claim is deliberately a separate section from the
     # verified-facts box above: owner-claimed (domain proof) must never
@@ -1499,9 +1526,7 @@ for s in services:
 # ---------------------------------------------------------------- hub pages
 for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
     items = hub_items[slug]
-    free_items = [s for s in items if offer_kind(s) in ("free", "credits")]
-    trial_items = [s for s in items if offer_kind(s) == "trial"]
-    paid_items = [s for s in items if offer_kind(s) in ("no-free", "expired")]
+    free_items, trial_items, paid_items = hub_buckets(items)
 
     def hub_row(s):
         quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
@@ -1514,18 +1539,20 @@ for slug, (_use, title, _cats, _ex, _terms) in HUBS.items():
 
     body = (
         f"<h1>{esc(title)}</h1>"
-        f"<p class='sub'>{len(free_items)} current free-tier/credit offers, "
-        "verified against official pages.</p>"
+        f"<p class='sub'>{len(free_items)} recurring free tiers of "
+        f"{len(items)} listed here (plus {len(trial_items)} trial/one-time "
+        f"offers and {len(paid_items)} with no free tier or expired, "
+        "listed separately below), verified against official pages.</p>"
         + hub_criterion(items)
         + "".join(hub_row(s) for s in free_items)
     )
     if trial_items:
-        body += "<h2>Trials (not free tiers)</h2>" + "".join(hub_row(s) for s in trial_items)
+        body += "<h2>Trials / one-time offers (not free tiers)</h2>" + "".join(hub_row(s) for s in trial_items)
     if paid_items:
         body += "<h2>No free tier / expired</h2>" + "".join(hub_row(s) for s in paid_items)
     body += SPONSOR_SLOT + category_sponsor_slot(slug) + SUPPORT_LINE
     desc = (
-        f"{len(free_items)} verified free options: "
+        f"{len(free_items)} recurring free tiers of {len(items)} listed: "
         + ", ".join(s["name"] for s in free_items[:5])
     )
     written += write_if_changed(
@@ -1585,8 +1612,8 @@ best_index_body = (
     + "".join(
         f"<div class='change'><a href='/best/{slug}/'>"
         f"<b>{esc(HUBS[slug][1])}</b></a> — "
-        f"{sum(1 for s in hub_items[slug] if s.get('has_free_tier'))} "
-        "services with a real free tier</div>"
+        f"{sum(1 for s in hub_items[slug] if offer_kind(s) == 'free')} "
+        f"recurring free tiers of {len(hub_items[slug])} listed</div>"
         for slug in HUBS
     )
     + '<p>Looking for something else? Browse <a href="/services/">all '
@@ -1809,7 +1836,8 @@ written += write_if_changed(
 # per-service data (limits, taglines) stays in English and says so. Hub
 # slugs are shared with the English pages so hreflang pairs line up.
 HUB_TITLES_ES = {
-    "free-llm-apis": "APIs gratuitas de LLM y programación",
+    "free-llm-apis": "APIs gratuitas de LLM",
+    "free-ai-coding-tools": "Herramientas gratuitas de programación con IA",
     "free-ai-image-generators": "Generadores de imágenes con IA gratuitos",
     "free-ai-video-generators": "Generadores de video con IA gratuitos",
     "free-ai-music-generators": "Generadores de música con IA gratuitos",
@@ -1828,8 +1856,8 @@ es_free_count = sum(1 for s in services if s.get("has_free_tier"))
 es_hub_rows = "".join(
     f"<div class='change'><a href='/es/best/{slug}/'>"
     f"<b>{esc(HUB_TITLES_ES[slug])}</b></a> — "
-    f"{sum(1 for s in hub_items[slug] if s.get('has_free_tier'))} "
-    "servicios con nivel gratuito real</div>"
+    f"{sum(1 for s in hub_items[slug] if offer_kind(s) == 'free')} "
+    f"niveles gratuitos recurrentes de {len(hub_items[slug])} listados</div>"
     for slug in HUBS
 )
 es_landing_body = (
@@ -1883,9 +1911,7 @@ written += write_if_changed(
 
 for slug in HUBS:
     items = hub_items[slug]
-    free_items = [s for s in items if offer_kind(s) in ("free", "credits")]
-    trial_items = [s for s in items if offer_kind(s) == "trial"]
-    paid_items = [s for s in items if offer_kind(s) in ("no-free", "expired")]
+    free_items, trial_items, paid_items = hub_buckets(items)
 
     def hub_row_es(s):
         quality = f" · {esc(s['quality_tier'])}" if s.get("quality_tier") else ""
@@ -1900,20 +1926,22 @@ for slug in HUBS:
 
     body = (
         f"<h1>{esc(HUB_TITLES_ES[slug])}</h1>"
-        f"<p class='sub'>{len(free_items)} ofertas vigentes de nivel gratuito/créditos, "
-        "verificadas en las páginas oficiales.</p>"
+        f"<p class='sub'>{len(free_items)} niveles gratuitos recurrentes de "
+        f"{len(items)} listados aquí (más {len(trial_items)} pruebas/paquetes "
+        f"únicos y {len(paid_items)} sin nivel gratuito o vencidos, aparte "
+        "abajo), verificados en las páginas oficiales.</p>"
         + hub_criterion(items, "es")
         + ES_DATA_NOTE
         + "".join(hub_row_es(s) for s in free_items)
     )
     if trial_items:
-        body += "<h2>Pruebas (no son nivel gratuito)</h2>" + "".join(hub_row_es(s) for s in trial_items)
+        body += "<h2>Pruebas / paquetes únicos (no son nivel gratuito)</h2>" + "".join(hub_row_es(s) for s in trial_items)
     if paid_items:
         body += "<h2>Sin nivel gratuito / vencidos</h2>" + "".join(
             hub_row_es(s) for s in paid_items)
     body += SPONSOR_SLOT_ES + category_sponsor_slot(slug, "es") + SUPPORT_LINE_ES
     desc = (
-        f"{len(free_items)} opciones gratuitas verificadas: "
+        f"{len(free_items)} niveles gratuitos recurrentes de {len(items)} listados: "
         + ", ".join(s["name"] for s in free_items[:5])
     )
     written += write_if_changed(
@@ -2054,12 +2082,31 @@ COMPARE_LABELS_ES = {
     "Notes": "Notas", "Decision notes": "Notas de decisión",
     "Verified": "Verificado",
 }
+def _es_compare_value(label, s, value):
+    """Spanish Sí/No/No consta for decision rows (data text stays EN)."""
+    if label == "Free tier":
+        return ("Sí — " if s.get("has_free_tier") else "No — ") + (s.get("free_tier") or "")
+    if label == "Card required":
+        return {True: "Sí", False: "No"}.get(s.get("card_required"),
+                                             "No consta en la página oficial")
+    if label in ("Commercial use on free tier", "Trains on free-tier data",
+                 "Ads on free tier", "Watermark on free tier"):
+        return {"Yes": "Sí", "No": "No"}.get(
+            value, "No consta en la página oficial" if value else value)
+    if label == "Category":
+        return category_label(s.get("category"), "es")
+    if label == "Use cases":
+        return use_cases_label(s, "es")
+    if label in ("Expires", "Paid from") and value == "Unknown":
+        return "No consta"
+    return value
+
 compare_index_rows_es = []
 for a_id, b_id in COMPARE_PAIRS:
     a, b = by_id[a_id], by_id[b_id]
     rows = []
     for label, get in COMPARE_FIELDS:
-        va, vb = get(a), get(b)
+        va, vb = _es_compare_value(label, a, get(a)), _es_compare_value(label, b, get(b))
         if va or vb:
             rows.append(
                 f"<tr><th>{esc(COMPARE_LABELS_ES.get(label, label))}</th>"
@@ -2823,11 +2870,10 @@ def rfc822(date_str):
     return format_datetime(min(dt, today))
 
 
-rss_items = []
-json_items = []  # JSON Feed mirrors RSS exactly: same list, same stable ids
+_feed_entries = []  # (date, rss_item, json_item); sorted desc at the end
 for _mon, _sun, _items in _weekly:
     _wid = week_id(_mon)
-    rss_items.append(
+    _rss = (
         "<item>"
         f"<title>Weekly free tier changes {_wid}: {len(_items)} verified</title>"
         f"<link>{BASE}/changes/weekly/{_wid}/</link>"
@@ -2835,14 +2881,14 @@ for _mon, _sun, _items in _weekly:
         f"<pubDate>{rfc822(_sun.isoformat())}</pubDate>"
         f"<description>{len(_items)} verified published free-tier changes "
         f"{_mon} to {_sun}, each with its official source.</description></item>")
-    json_items.append({
+    _feed_entries.append((_sun.isoformat(), _rss, {
         "id": f"weekly-{_wid}",
         "url": f"{BASE}/changes/weekly/{_wid}/",
         "title": f"Weekly free tier changes {_wid}: {len(_items)} verified",
         "content_text": (f"{len(_items)} verified published free-tier "
                          f"changes {_mon} to {_sun}, each with its "
                          "official source."),
-        "date_published": f"{_sun.isoformat()}T00:00:00Z"})
+        "date_published": f"{_sun.isoformat()}T00:00:00Z"}))
 for c in sorted_changes:
     sid = change_service_id(c)
     link = f"{BASE}/services/{sid}/" if sid else (safe_https_url(c.get("source_url")) or BASE + "/changes/")
@@ -2857,7 +2903,7 @@ for c in sorted_changes:
         f"{c.get('date')}|{c.get('service')}|{c.get('summary') or c.get('change') or ''}|{link}".encode()
     ).hexdigest()[:8]
     guid = re.sub(r"[^a-z0-9]+", "-", f"{c.get('date')}-{c.get('service')}".lower()).strip("-") + "-" + digest
-    rss_items.append(
+    _rss = (
         "<item>"
         f"<title>{xml_escape(str(c.get('service') or ''))}: {xml_escape(summary)}</title>"
         f"<link>{xml_escape(link)}</link>"
@@ -2866,13 +2912,18 @@ for c in sorted_changes:
         f"<description>{xml_escape(description)}</description>"
         "</item>"
     )
-    json_items.append({
+    _feed_entries.append((c.get("date") or "", _rss, {
         "id": guid, "url": link,
         "title": f"{c.get('service') or ''}: {summary}",
         "content_text": description,
         "date_published": f"{c.get('date') or ''}T00:00:00Z",
         **({"external_url": safe_https_url(c["source_url"])}
-           if safe_https_url(c.get("source_url")) else {})})
+           if safe_https_url(c.get("source_url")) else {})}))
+# One chronological stream, newest first: weekly digests and individual
+# changes interleaved by date, never all weeklies before all changes.
+_feed_entries.sort(key=lambda e: e[0], reverse=True)
+rss_items = [e[1] for e in _feed_entries]
+json_items = [e[2] for e in _feed_entries]
 last_build = rfc822(sorted_changes[0].get("date")) if sorted_changes else rfc822("")
 feed = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -3739,7 +3790,10 @@ guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
 <p><code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. Soft limit 120 requests/minute per client; responses cache 1 hour —
-please cache too. Example:</p>
+please cache too. <code>card=false|true|unknown</code> filters the three
+card states (<code>unknown</code> = official page silent, <code>card_required: null</code>,
+also exposed as <code>card_status</code>); MCP <code>buscar_servicios</code>
+takes <code>card_status: required|not_required|unknown</code>. Example:</p>
 <pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
 <h2>MCP server (remote, Streamable HTTP)</h2>
 <p>Endpoint <code>{WORKER}/mcp</code> — stateless JSON-RPC, no auth.
@@ -3773,7 +3827,11 @@ FreeQuota.</p>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
 <p><code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
-cachean 1 hora, cachea tú también. Ejemplo:</p>
+cachean 1 hora, cachea tú también. <code>card=false|true|unknown</code>
+filtra los tres estados de tarjeta (<code>unknown</code> = la página oficial
+no lo dice, <code>card_required: null</code>, también como
+<code>card_status</code>); el MCP <code>buscar_servicios</code> acepta
+<code>card_status: required|not_required|unknown</code>. Ejemplo:</p>
 <pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
 <h2>Servidor MCP (remoto, Streamable HTTP)</h2>
 <p>Endpoint <code>{WORKER}/mcp</code> — JSON-RPC sin estado, sin auth.
@@ -4004,10 +4062,10 @@ when the dataset is re-verified; you never edit the embed. Replace
 FreeQuota page URL, <code>/services/&lt;id&gt;/</code>). Example
 (the date on it is whatever the dataset currently says):</p>
 <p><img src="{WORKER}/badge/google-gemini-api.svg"
-onerror="this.onerror=null;this.src='/badge/free-tier-verified.svg'"
+onerror="this.onerror=null;this.src='/badge-static/free-tier-unknown.svg'"
 alt="free tier badge example"></p>
-<p>If the live badge cannot load, the HTML snippet below falls back to
-the static badge automatically. <strong>Recommended no-dependency
+<p>If the live badge cannot load, the HTML snippet below falls back to a
+grey "unknown" badge automatically — never to a green verified claim. <strong>Recommended no-dependency
 option:</strong> the <a href="#static-badge">static badge</a> further
 down — it makes no live request to our worker at all, so it can never
 break if the worker is down; the trade-off is that it carries no
@@ -4024,9 +4082,9 @@ says, dated.</p>
 <p>Undated and dependency-free: no live request to our worker, nothing
 to break if it is down. Recommended unless you specifically want the
 dated live badge above:</p>
-<p><img src="/badge/free-tier-verified.svg"
+<p><img src="/badge-static/free-tier-verified.svg"
 alt="free tier: verified by FreeQuota"></p>
-<pre><code>[![Free tier verified by FreeQuota]({BASE}/badge/free-tier-verified.svg)]({BASE}/)</code></pre>
+<pre><code>[![Free tier verified by FreeQuota]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/)</code></pre>
 <pre><code>&lt;a href="{BASE}/"&gt;&lt;img src="{BASE}/badge/free-tier-verified.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>Not listed yet?</h2>
 <p>If your service is missing or its limits changed, open an issue or PR
@@ -4061,10 +4119,11 @@ los datos se reverifican; nunca editas el código insertado. Sustituye
 URL en FreeQuota, <code>/services/&lt;id&gt;/</code>). Ejemplo
 (la fecha que muestra es la que digan los datos en ese momento):</p>
 <p><img src="{WORKER}/badge/google-gemini-api.svg"
-onerror="this.onerror=null;this.src='/badge/free-tier-verified.svg'"
+onerror="this.onerror=null;this.src='/badge-static/free-tier-unknown.svg'"
 alt="ejemplo de insignia de nivel gratuito"></p>
 <p>Si la insignia viva no puede cargar, el código HTML de abajo cae
-automáticamente a la insignia estática. <strong>Opción recomendada sin
+automáticamente a una insignia gris de «desconocido», nunca a una
+afirmación verde de verificación. <strong>Opción recomendada sin
 dependencia:</strong> la <a href="#insignia-estatica">insignia
 estática</a> de más abajo: no hace ninguna petición viva a nuestro
 worker, así que nunca se rompe si el worker cae; a cambio no lleva
@@ -4079,9 +4138,9 @@ la clasificación ni la verificación: solo informa, con fecha, de lo que
 los datos ya dicen.</p>
 <h2 id="insignia-estatica">Insignia estática (recomendada, sin dependencia)</h2>
 <p>Sin fecha y sin dependencia: ninguna petición viva a nuestro worker, nada que se rompa si cae. Recomendada salvo que quieras específicamente la insignia viva con fecha de arriba:</p>
-<p><img src="/badge/free-tier-verified.svg"
+<p><img src="/badge-static/free-tier-verified.svg"
 alt="nivel gratuito: verificado por FreeQuota"></p>
-<pre><code>[![Nivel gratuito verificado por FreeQuota]({BASE}/badge/free-tier-verified.svg)]({BASE}/es/)</code></pre>
+<pre><code>[![Nivel gratuito verificado por FreeQuota]({BASE}/badge-static/free-tier-verified.svg)]({BASE}/es/)</code></pre>
 <pre><code>&lt;a href="{BASE}/es/"&gt;&lt;img src="{BASE}/badge/free-tier-verified.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <h2>¿Todavía no estás en la lista?</h2>
 <p>Si tu servicio falta o sus límites cambiaron, abre un issue o PR en
@@ -4212,6 +4271,11 @@ if _static_badge.exists():
     written += write_if_changed(
         SITE / "badge-static" / "free-tier-verified.svg",
         _static_badge.read_text())
+_unknown_badge = SITE / "badge" / "free-tier-unknown.svg"
+if _unknown_badge.exists():
+    written += write_if_changed(
+        SITE / "badge-static" / "free-tier-unknown.svg",
+        _unknown_badge.read_text())
 
 # ---------------------------------------------------------------- assets
 written += write_if_changed(
@@ -4543,7 +4607,7 @@ print(
     f"services={len(services)} free={free_count} no_free={len(services) - free_count} "
     f"hubs={len(HUBS)} hub_members="
     + ",".join(f"{slug}:{len(hub_items[slug])}"
-               f"({sum(1 for s in hub_items[slug] if s.get('has_free_tier'))} free)"
+               f"({sum(1 for s in hub_items[slug] if offer_kind(s) == 'free')} free)"
                for slug in HUBS)
     + f" alternatives={len(TOP_ALTERNATIVES)}+index compare={len(COMPARE_PAIRS)}+index"
     + f" es=1+{len(HUBS)}hubs"

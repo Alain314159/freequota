@@ -264,8 +264,34 @@ class Cycle12Test(unittest.TestCase):
         redir = (SITE / "_redirects").read_text()
         self.assertLess(redir.index("/badge/free-tier-verified.svg"),
                         redir.index("/badge/*.svg"))
-        self.assertIn("/badge-static/free-tier-verified.svg 200", redir)
+        # Cycle13: generic fallback is grey unknown, never green.
+        self.assertIn("/badge-static/free-tier-unknown.svg 200", redir)
+        self.assertIn("free-tier-unknown", (SITE / "badge/index.html").read_text())
+        self.assertNotIn("#2ea44f", (SITE / "badge-static/free-tier-unknown.svg").read_text())
+        # Canonical API redirect, never a documented 404.
+        self.assertIn("/api/v1/* https://free-tier-radar-donations", redir)
         self.assertIn("/badge-static/*.svg", (SITE / "_headers").read_text())
+    def test_cycle13_hubs_feed_compare_counts(self):
+        llm = (SITE / "best/free-llm-apis/index.html").read_text()
+        coding = (SITE / "best/free-ai-coding-tools/index.html").read_text()
+        music = (SITE / "best/free-ai-music-generators/index.html").read_text()
+        self.assertNotIn("google-antigravity", llm)
+        self.assertNotIn("kilo-code", llm)
+        self.assertIn("google-antigravity", coding)
+        self.assertLess(coding.index("google-antigravity"),
+                        coding.index("Trials / one-time"))
+        self.assertGreater(music.index("Beatoven"),
+                           music.index("Trials / one-time"))
+        self.assertIn("recurring free tiers of 50 listed", llm)
+        import re as _re
+        feed = json.loads((SITE / "feed.json").read_text())
+        dates = [i["date_published"] for i in feed["items"]]
+        self.assertEqual(dates, sorted(dates, reverse=True))
+        es = (SITE / "es/compare/chatgpt-app-vs-claude-app/index.html").read_text()
+        self.assertIn("Sí —", es)
+        self.assertIn("Pide tarjeta", es)
+        transp = (SITE / "transparency/index.html").read_text()
+        self.assertIn("628 services, 437 with a free tier", transp)
     def test_account_signed_in_controls_hidden_html(self):
         for path in ("account/index.html", "es/account/index.html"):
             html = (SITE / path).read_text()

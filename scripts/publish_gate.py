@@ -1,23 +1,106 @@
-"""Publish Gate: complete pre-publish checks, no autopublish authority."""
-import json,pathlib,subprocess,sys
-ROOT=pathlib.Path(__file__).resolve().parents[1]
-def load(p,d):
- try:return json.loads((ROOT/p).read_text())
- except Exception:return d
+"""Publish Gate: complete pre-publish checks, no autopublish authority.
+
+Includes the count-discrepancy gate: every public surface that states
+dataset counts (transparency EN/ES, transparency report EN/ES, README,
+manifest, schema, lite/full site JSON, static API index) must agree
+with data/services.json computed at gate time. A stale surface fails
+the gate instead of publishing a wrong number.
+"""
+import json, pathlib, re, sys
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+def load(p, d):
+    try:
+        return json.loads((ROOT / p).read_text())
+    except Exception:
+        return d
+
+def text(p):
+    try:
+        return (ROOT / p).read_text(errors="ignore")
+    except Exception:
+        return ""
+
+def count_surfaces(services):
+    """[(surface, stated_total, stated_free)] parsed from public files;
+    None when a surface does not state the number (that also fails)."""
+    out = []
+    def grab(surface, pattern, body):
+        m = re.search(pattern, body)
+        out.append((surface,
+                    int(m.group(1)) if m else None,
+                    int(m.group(2)) if m and m.lastindex >= 2 else None))
+    grab("transparency",
+         r"Dataset: (\d+) services, (\d+) with a free tier",
+         text("site/transparency/index.html"))
+    grab("transparency-es",
+         r"Datos: (\d+) servicios, (\d+) con nivel gratuito",
+         text("site/es/transparency/index.html"))
+    grab("transparency-report",
+         r"· (\d+) services · (\d+) with a recurring free tier",
+         text("site/transparency-report/index.html"))
+    grab("transparency-report-es",
+         r"· (\d+) servicios · (\d+) con nivel gratuito recurrente",
+         text("site/es/transparency-report/index.html"))
+    grab("readme", r"(\d+) services: (\d+) with a free tier",
+         text("README.md"))
+    grab("schema", r"(\d+) services \((\d+) with a free tier",
+         text("site/data/schema.md"))
+    manifest = load("site/data/manifest.json", {})
+    out.append(("manifest", manifest.get("services"),
+                manifest.get("with_free_tier")))
+    api = load("site/api/index.json", {})
+    out.append(("api-index", api.get("services"), api.get("with_free_tier")))
+    for surface, rel in (("site-json", "site/data/services.json"),
+                         ("lite-json", "site/data/services-lite.json")):
+        rows = load(rel, [])
+        out.append((surface, len(rows) if isinstance(rows, list) else None,
+                    sum(1 for s in rows if s.get("has_free_tier"))
+                    if isinstance(rows, list) else None))
+    return out
+
 def gate():
- checks=[]
- def add(name,ok,detail):checks.append({"name":name,"ok":bool(ok),"detail":detail})
- services=load("data/services.json",[]); changes=load("data/changes.json",[]); queue=load("data/review-queue.json",{})
- add("dataset_nonempty",len(services)>=100,f"{len(services)} services")
- add("official_source_all",all(s.get("source_url") and s.get("verified_at") for s in services),"source+verified_at")
- add("card_unknown_honest",all(s.get("card_required") in (True,False,None) for s in services),"true/false/null only")
- add("changes_evidence",all(c.get("source_url") for c in changes if c.get("type")!="flagged"),f"{len(changes)} changes")
- add("queue_no_autopublish",queue.get("autopublish") in (False,None) and all(x.get("autopublish") in (False,None) for x in queue.get("queue",[])),"human review")
- add("veto_marked",all("veto" in x for x in queue.get("queue",[])),"price/limit/card/closure veto")
- for p in ["site/index.html","site/privacy/index.html","site/es/privacy/index.html","site/sitemap.xml","site/llms.txt"]:
-  add("exists:"+p,(ROOT/p).exists(),p)
- txt=(ROOT/"site/sponsor/index.html").read_text(errors="ignore") if (ROOT/"site/sponsor/index.html").exists() else ""
- add("sponsor_no_ranking_sale","never" in txt.lower() and "rank" in txt.lower(),"never-sell list")
- return {"ok":all(c["ok"] for c in checks),"checks":checks,"autopublish":False}
-if __name__=="__main__":
- r=gate();print(json.dumps(r,indent=2));sys.exit(0 if r["ok"] else 1)
+    checks = []
+    def add(name, ok, detail):
+        checks.append({"name": name, "ok": bool(ok), "detail": detail})
+    services = load("data/services.json", [])
+    changes = load("data/changes.json", [])
+    queue = load("data/review-queue.json", {})
+    add("dataset_nonempty", len(services) >= 100, f"{len(services)} services")
+    add("official_source_all",
+        all(s.get("source_url") and s.get("verified_at") for s in services),
+        "source+verified_at")
+    add("card_unknown_honest",
+        all(s.get("card_required") in (True, False, None) for s in services),
+        "true/false/null only")
+    add("changes_evidence",
+        all(c.get("source_url") for c in changes if c.get("type") != "flagged"),
+        f"{len(changes)} changes")
+    add("queue_no_autopublish",
+        queue.get("autopublish") in (False, None)
+        and all(x.get("autopublish") in (False, None)
+                for x in queue.get("queue", [])),
+        "human review")
+    add("veto_marked", all("veto" in x for x in queue.get("queue", [])),
+        "price/limit/card/closure veto")
+    for p in ["site/index.html", "site/privacy/index.html",
+              "site/es/privacy/index.html", "site/sitemap.xml", "site/llms.txt"]:
+        add("exists:" + p, (ROOT / p).exists(), p)
+    txt = text("site/sponsor/index.html")
+    add("sponsor_no_ranking_sale",
+        "never" in txt.lower() and "rank" in txt.lower(), "never-sell list")
+    # Count-discrepancy gate over every count-stating surface.
+    total = len(services)
+    free = sum(1 for s in services if s.get("has_free_tier"))
+    bad = [f"{name}={t}/{f}" for name, t, f in count_surfaces(services)
+           if t != total or f != free]
+    add("counts_agree_all_surfaces", not bad,
+        f"dataset {total}/{free}; " + ("all surfaces agree" if not bad
+                                        else "disagree: " + ", ".join(bad)))
+    return {"ok": all(c["ok"] for c in checks), "checks": checks,
+            "autopublish": False}
+
+if __name__ == "__main__":
+    r = gate()
+    print(json.dumps(r, indent=2))
+    sys.exit(0 if r["ok"] else 1)
