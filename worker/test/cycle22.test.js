@@ -94,7 +94,7 @@ test("cycle22 ceiling/quiz/stack0/sustainable", () => {
 });
 
 test("cycle22 API offset_clamped/intents, MCP id, cache22", () => {
-  assert.equal(CACHE_VERSION, "27");
+  assert.ok(Number(CACHE_VERSION) >= 27, CACHE_VERSION);
   const r = searchServices({ q: "cuba", offset: -5, limit: 5 });
   assert.equal(r.offset, 0);
   assert.equal(r.offset_clamped, true);

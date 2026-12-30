@@ -275,6 +275,7 @@ def main() -> None:
             "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count",
             "generosity_score","generosity_coverage","generosity_provisional",
             "generosity_score_min","generosity_score_max","generosity_basis",
+            "over_limit_behavior",
             "listing_completeness_percent","listing_completeness_missing")
     # Decision fields ship as explicit null when unknown: a missing key
     # must never be read as a confirmed value (or as unknown by accident).
@@ -282,7 +283,7 @@ def main() -> None:
                      "trains_on_data_free", "ads_free_tier", "watermark_free",
                      "quality_tier", "is_free_model_benchmarked",
                      "generosity_score", "generosity_score_min",
-                     "generosity_score_max", "generosity_basis")
+                     "generosity_score_max", "generosity_basis", "over_limit_behavior")
     # Benchmark text truncated in lite (search index only; full text
     # arrives with the services.json enrich and reindex).
     lite = [{k: (s.get(k) if k in explicit_null else

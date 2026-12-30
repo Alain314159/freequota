@@ -64,12 +64,16 @@ def count_surfaces(services):
     return out
 
 def gate():
+    LOAD_ERRORS.clear()
     checks = []
     def add(name, ok, detail):
         checks.append({"name": name, "ok": bool(ok), "detail": detail})
     services = load("data/services.json", [])
     changes = load("data/changes.json", [])
     queue = load("data/review-queue.json", {})
+    for _dir in ("site/data", "site/api"):
+        for _f in sorted((ROOT / _dir).glob("*.json")):
+            load(_f.relative_to(ROOT).as_posix(), None)
     add("load_no_errors", not LOAD_ERRORS,
         "; ".join(LOAD_ERRORS[:10]) or "every JSON surface parsed")
     add("dataset_nonempty", len(services) >= 100, f"{len(services)} services")
@@ -105,6 +109,71 @@ def gate():
     add("counts_agree_all_surfaces", not bad,
         f"dataset {total}/{free}; " + ("all surfaces agree" if not bad
                                         else "disagree: " + ", ".join(bad)))
+    # Partition surfaces (cycle28): /data/, /es/data/ and /services/
+    # state real+finite+winding+none, never "total-real with none".
+    _finite = sum(1 for s in services if _offer(s) == "finite_free"
+                  and _status(s) == "open")
+    _winding = sum(1 for s in services if s.get("has_free_tier")
+                   and _status(s) == "winding_down")
+    _none = sum(1 for s in services if not s.get("has_free_tier"))
+    _part = (free, _finite, _winding, _none)
+    _part_bad = []
+    for _name, _rel, _pat in (
+        ("data", "site/data/index.html",
+         r"(\d+) services \((\d+) with a real free tier,\s*(\d+) with a finite free quota, (\d+) winding down\s*with a free tier, (\d+) with no free tier\)"),
+        ("es-data", "site/es/data/index.html",
+         r"(\d+) servicios \((\d+) con nivel gratuito real,\s*(\d+) con cuota gratuita finita, (\d+) en cierre\s*con nivel gratuito, (\d+) sin nivel gratuito\)"),
+        ("services", "site/services/index.html",
+         r"All (\d+) services tracked by FreeQuota \((\d+) with a real free tier, (\d+) with a finite free quota, (\d+) winding down with a free tier, (\d+) with no free tier\)"),
+    ):
+        _m = re.search(_pat, text(_rel))
+        _got = tuple(int(x) for x in _m.groups()) if _m else None
+        if _got != (total, *_part):
+            _part_bad.append(f"{_name}={_got} want {(total, *_part)}")
+    _manifest = load("site/data/manifest.json", {})
+    _api_index = load("site/api/index.json", {})
+    for _name, _obj in (("manifest", _manifest), ("api-index", _api_index)):
+        _got = (_obj.get("with_real_free_tier"), _obj.get("finite_free_open"),
+                _obj.get("winding_down_with_free_tier"),
+                _obj.get("without_free_tier"))
+        if _got != _part:
+            _part_bad.append(f"{_name} partition={_got} want {_part}")
+    add("partition_surfaces_211", not _part_bad,
+        "; ".join(_part_bad) or f"real+finite+winding+none={_part} on /data/, /es/data/, /services/, manifest, api-index")
+    # Manifest covers EVERY served data/API file with the served
+    # bytes (parquet/aliases/confidence included), no stale entries.
+    import hashlib as _hl
+    _served = {}
+    for _dir in ("site/data", "site/api"):
+        for _f in sorted((ROOT / _dir).rglob("*")):
+            if _f.is_file() and _f.relative_to(ROOT).as_posix() != "site/data/manifest.json":
+                _served[_f.relative_to(ROOT).as_posix()] = _f.read_bytes()
+    _files = _manifest.get("files") or {}
+    _man_bad = [f"missing {rel}" for rel in _served if rel not in _files]
+    for rel, meta in _files.items():
+        _path = ROOT / rel
+        if not _path.exists():
+            _man_bad.append(f"stale {rel}")
+        elif meta.get("sha256") != _hl.sha256(_path.read_bytes()).hexdigest() \
+                or meta.get("bytes") != _path.stat().st_size:
+            _man_bad.append(f"hash {rel}")
+    if not _manifest.get("generated_at"):
+        _man_bad.append("manifest generated_at missing")
+    add("manifest_all_served", not _man_bad,
+        "; ".join(sorted(_man_bad)[:10])
+        or f"{len(_served)} served files hashed, generated_at={_manifest.get('generated_at')}")
+    # CORS/cache headers for the public data/API aliases.
+    _headers = text("site/_headers")
+    _hdr_bad = []
+    for _rule in ("/data/*.json", "/data/*.csv", "/data/*.md",
+                  "/data/*.parquet", "/api/*.json"):
+        _m = re.search(re.escape(_rule) + r"\n((?:  .*\n)+)", _headers)
+        _block = _m.group(1) if _m else ""
+        if "Access-Control-Allow-Origin: *" not in _block \
+                or "Cache-Control: public" not in _block:
+            _hdr_bad.append(_rule)
+    add("headers_cors_cache_api_data", not _hdr_bad,
+        ", ".join(_hdr_bad) or "CORS+cache on /data/* and /api/*.json")
     # --- Cycle25/26 surface coverage: sitemap / hreflang / assets ---
     # Every indexable page (index.html AND standalone *.html such as
     # confidence.html) is in a sitemap segment; every sitemap URL
@@ -306,6 +375,7 @@ def gate():
                 return True
         return False
     broken = []
+    _service_ids = {s.get("id") for s in services}
     for path, pg in pages.items():
         base_dir = path if path.endswith("/") else path.rsplit("/", 1)[0] + "/"
         # href, src AND form action, single or double quotes: a broken
@@ -313,7 +383,14 @@ def gate():
         refs = re.findall(r"(?:href|src|action)=[\"']([^\"']+)[\"']"
                           r"|(?:href|src|action)=(/[^\"' >]+)",
                           pg["body"])
-        for href in [a or b for a, b in refs]:
+        _hrefs = [a or b for a, b in refs]
+        # srcset candidates are links too ("<img srcset='/x.png 1x'>").
+        for _ss in re.findall(r"srcset=[\"']([^\"']+)[\"']", pg["body"]):
+            for _cand in _ss.split(","):
+                _u = _cand.strip().split(" ")[0]
+                if _u:
+                    _hrefs.append(_u)
+        for href in _hrefs:
             if href.startswith(("mailto:", "tel:", "data:",
                                 "javascript:", "http://", "https://",
                                 "//")):
@@ -327,11 +404,23 @@ def gate():
                 continue
             if not target.startswith("/"):
                 target = _up.urljoin(base_dir, target)
+            # Badge wildcard: /badge/*.svg resolves ANY id through the
+            # redirect, so the gate itself must prove the id exists
+            # (a typo'd badge is a grey unknown, never verified).
+            _badge = re.match(r"^/badge/([a-z0-9][a-z0-9-]*)\.svg$", target)
+            if _badge and _badge.group(1) not in _service_ids \
+                    and _badge.group(1) != "free-tier-verified":
+                broken.append(f"{path} -> {target} (badge id not a service)")
+                continue
             if not _resolves(target):
                 broken.append(f"{path} -> {target}")
-            elif frag and target in pages and \
-                    _up.unquote(frag) not in pages[target]["ids"]:
-                broken.append(f"{path} -> {target}#{frag} (no such id)")
+            elif frag:
+                # Fragment on a slash-less directory URL ("/services#x")
+                # checks the directory index page's ids too.
+                _page_key = target if target in pages else \
+                    (target + "/" if target + "/" in pages else None)
+                if _page_key and _up.unquote(frag) not in pages[_page_key]["ids"]:
+                    broken.append(f"{path} -> {target}#{frag} (no such id)")
     # Redirect destinations: internal ones must resolve (a rule to a
     # missing page is a broken link with extra steps); splat dests
     # resolve their static prefix.

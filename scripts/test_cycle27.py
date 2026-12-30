@@ -6,6 +6,7 @@ sponsor API failure, claim double-click, hidden_unknown offer_type
 scope, cache/asset v27, gate coverage, workflow pins."""
 import datetime
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -189,10 +190,14 @@ class Cycle27DataQa(unittest.TestCase):
         self.assertNotIn("431 has_free_tier", core)
 
     def test_cache_asset_v27(self):
-        self.assertIn('CACHE_VERSION = "27"',
-                      (ROOT / "worker/src/cache-proxy.js").read_text())
-        self.assertIn('ASSET_VERSION = "27"',
-                      (ROOT / "scripts/gen_pages.py").read_text())
+        # Pattern, not a pinned cycle: later cycles bump both together
+        # (cycle28 meta-guard asserts they still agree).
+        cache = re.search(r'CACHE_VERSION = "(\d+)"',
+                          (ROOT / "worker/src/cache-proxy.js").read_text())
+        asset = re.search(r'ASSET_VERSION = "(\d+)"',
+                          (ROOT / "scripts/gen_pages.py").read_text())
+        self.assertTrue(cache and asset and int(cache.group(1)) >= 27)
+        self.assertEqual(cache.group(1), asset.group(1))
         for f in ("ia3_a", "ideas2", "quarantine", "response2_a",
                   "response_a", "system_improvements", "ia3_b", "ia4b",
                   "response3_a", "response3_b"):
@@ -218,8 +223,13 @@ class Cycle27DataQa(unittest.TestCase):
         self.assertIn("--require-hashes -r .github/requirements-weekly.txt",
                       weekly)
         req = (ROOT / ".github/requirements-weekly.txt").read_text()
-        self.assertIn("pyarrow==18.1.0", req)
-        self.assertIn("--hash=sha256:", req)
+        # Pattern, not a pinned version: Dependabot bumps pyarrow
+        # (18.1.0 -> 27.0.0) with fresh hashes; the guard is that the
+        # pin stays exact + hash-covered, never a range.
+        self.assertRegex(req, r"(?m)^pyarrow==\d+\.\d+\.\d+ \\$")
+        self.assertGreaterEqual(req.count("--hash=sha256:"), 2)
+        for h in re.findall(r"--hash=sha256:([0-9a-f]+)", req):
+            self.assertEqual(len(h), 64)
         dep = (ROOT / ".github/dependabot.yml").read_text()
         self.assertIn("github-actions", dep)
         self.assertIn("package-ecosystem: pip", dep)

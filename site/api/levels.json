@@ -1,5 +1,6 @@
 {
  "method": "A exact quota+card+official source; B official source one key unknown; C incomplete. Never ranking.",
+ "generated_at": "2026-12-30",
  "levels": {
   "google-gemini-api": "A",
   "groq": "A",

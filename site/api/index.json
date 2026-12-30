@@ -9,5 +9,9 @@
  "services": 628,
  "with_free_tier": 430,
  "with_real_free_tier": 417,
+ "finite_free_open": 11,
+ "winding_down_with_free_tier": 2,
+ "without_free_tier": 198,
+ "generated_at": "2026-12-30",
  "note": "Static aliases regenerated daily in the pipeline; /api/v1 on this domain redirects to the live canonical API on the Worker."
 }

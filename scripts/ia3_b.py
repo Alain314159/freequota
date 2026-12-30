@@ -81,7 +81,7 @@ def page(r,es=False):
     _head = seo_head(t, _desc, "/es/transparency-report/" if es else "/transparency-report/",
                      lang="es" if es else "en",
                      alternates=(("en", "/transparency-report/"), ("es", "/es/transparency-report/")))
-    return f"""<!doctype html><html lang="{'es' if es else 'en'}"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} — FreeQuota</title>{_head}<link rel=stylesheet href=/styles.css?v=27></head><body>
+    return f"""<!doctype html><html lang="{'es' if es else 'en'}"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} — FreeQuota</title>{_head}<link rel=stylesheet href=/styles.css?v=28></head><body>
 {nav}<h1>{t}</h1>{intro}<ol>{debt}</ol>
 <h2>{audit_h}</h2><table><tr><th>{cols[0]}</th><th>{cols[1]}</th><th>{cols[2]}</th><th>{cols[3]}</th></tr>{rows}</table>
 <p><a href="/data/ia3-b.json">JSON</a> · <a href="/{'es/' if es else ''}transparency/">{'Transparencia' if es else 'Transparency'}</a> · <a href="/sponsor/">Sponsor</a> · <a href="/claim/">Claim</a> · <a href="/newsletter/">Newsletter</a> · <a href="/account/">Mi Stack</a></p></body></html>"""

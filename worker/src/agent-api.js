@@ -19,7 +19,7 @@ const EXPLICIT_NULL = ["card_required","expires","commercial_use_free","trains_o
   "ads_free_tier","watermark_free","quality_tier","offer_type",
   "generosity_score","generosity_score_min","generosity_score_max",
   "generosity_basis","generosity_coverage","generosity_provisional",
-  "listing_completeness","free_models","paid_models","best_for",
+  "listing_completeness","free_models","paid_models","best_for","over_limit_behavior",
   "context_window"];
 // Internal keys (search index _idx, any _*) never leave the API.
 export function stripInternal(obj) {
@@ -173,6 +173,9 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
   return { total: rows.length, limit, offset, limit_default: 20, limit_min: 1, limit_max: 500, limit_clamped: String(limit) !== String(requestedLimit ?? 20), offset_clamped: String(offset) !== String(requestedOffset ?? 0), since: since||null, until: until||null,
     next_offset: offset + page.length < rows.length ? offset + page.length : null,
     results: page.map(c => { const o = stripInternal(c); o.kind = classifyChange(o.summary, o.type); o.summary = scrubChangeSummary(o.summary);
+      // Historical = service no longer listed; explicit on every
+      // entry, never inferred from a missing service page.
+      o.historical = c.historical === true;
       for (const k of ["date","service","service_id","summary","source_url","type"])
         if (!(k in o)) o[k] = null;
       return o; }) };
@@ -180,7 +183,7 @@ export function recentChanges({ limit = 20, since = "", until = "", service = ""
 
 export function serviceHistory(id){const s=getService(id);if(!s)return null;
  const rows=CHANGES.filter(c=>c.service_id===s.id||String(c.service||"").toLowerCase()===s.name.toLowerCase())
- .sort((a,b)=>b.date.localeCompare(a.date)||String(a.summary||"").localeCompare(String(b.summary||""))).map(c=>({...stripInternal(c),summary:scrubChangeSummary(c.summary),evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}}));
+ .sort((a,b)=>b.date.localeCompare(a.date)||String(a.summary||"").localeCompare(String(b.summary||""))).map(c=>{const o={...stripInternal(c),summary:scrubChangeSummary(c.summary),kind:classifyChange(c.summary,c.type),historical:c.historical===true,evidence:{source_url:c.source_url||null,archive_url:c.archive_url||null,quote:c.quote||c.evidence_quote||null,before:c.before??null,after:c.after??null}};for(const k of ["date","service","service_id","summary","source_url","type"])if(!(k in o))o[k]=null;return o;});
  return {service:s,total:rows.length,changes:rows,conflicts:rows.filter(c=>c.conflict)};}
 export function datasetStats() {
   return {
@@ -210,6 +213,7 @@ export function datasetStats() {
     card_unknown: SERVICES.filter(s => s.card_required == null).length,
     categories: categories().length,
     changes_tracked: CHANGES.length,
+    historical_changes: CHANGES.filter(c => c.historical === true).length,
     latest_verified_at: META.latest_verified_at,
     generated_at: META.generated_at,
     cache: { ttl_seconds: 3600, stale_if_error_seconds: 86400,

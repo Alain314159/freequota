@@ -6,11 +6,25 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 /data/*.json
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 /data/*.csv
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 /data/*.md
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+/data/*.parquet
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+/api/*.json
+  Cache-Control: public, max-age=3600, stale-if-error=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 /app.js
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /styles.css

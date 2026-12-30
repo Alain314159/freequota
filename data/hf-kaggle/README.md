@@ -76,6 +76,7 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `trains_on_data_free` — Provider may train on free-tier data; empty = unknown
 - `ads_free_tier` — Ads shown on the free tier; empty = unknown
 - `watermark_free` — Watermark on free-tier output; empty = unknown
+- `over_limit_behavior` — What happens over the free limit (stop | queue | degrade | bill) only when the official page states it; empty/null = not stated, never guessed
 - `decision_notes` — Short guidance for choosing this service
 - `notes` — Caveats and fine print
 - `check_url` — URL the daily bot re-checks for changes

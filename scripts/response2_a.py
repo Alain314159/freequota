@@ -2,7 +2,7 @@
 """Response2 A: publication linter, clean API aliases, pre-extraction diff,
 Pagefind index, search-engine preparation, evidence levels A/B/C.
 No network by default; unknown stays unknown; nothing auto-publishes."""
-import difflib, hashlib, html, json, re, sys
+import datetime, difflib, hashlib, html, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from export_dataset import offer_type as _offer, service_status as _status
@@ -70,14 +70,45 @@ def build(root=ROOT):
  sv,ch=load(root); out=[]
  # Clean API aliases as static JSON (Worker /api/v1 remains canonical live API)
  api=root/"site/api"; api.mkdir(parents=True,exist_ok=True)
- newest=sorted((c for c in ch if c.get("type")!="flagged"),key=lambda c:c.get("date") or "",reverse=True)
- aliases={"changes.json":{"canonical":f"{WORKER}/api/v1/changes","total":len(newest),"changes":newest[:100]},
+ # Alias changes = the API changes surface, static: ALL entries (the
+ # old alias silently truncated to 100 of 149 with total=149 and no
+ # pagination fields), same sort (date desc, service_id, summary),
+ # same scrub of internal field-update summaries, kind + explicit
+ # historical on every entry.
+ def _scrub(x):
+  return ("Record corrected after re-verification (internal field update)."
+          if re.match(r"(add|update|set|remove|change|replace|correct)\b.*\b(free_tier|paid_from|check_url|notes|expires|card_required)\b", str(x or ""), re.I) else x)
+ def _kind(c):
+  s=str(c.get("summary") or "")
+  if c.get("type")=="correction" or re.match(r"\s*correction\s*:", s, re.I): return "correction"
+  if re.search(r"\b(free tier (removed|ended|discontinued|cut|gone)|no longer free|removed the free|free plan (removed|ended))\b", s, re.I): return "free_removed"
+  if re.search(r"card (now |requirement |is )?(required|removed|dropped|added|no longer)|now requires? (a )?(credit )?card", s, re.I) and not re.match(r"\s*(correct|update|set |note|added|add )", s, re.I): return "card"
+  if re.search(r"\b(limit (cut|reduced)|reduced|lowered|decreased|tightened|watermark (now|added))\b", s, re.I): return "free_worsened"
+  if re.search(r"price (increased|decreased|changed|raised|cut|now)|\$[\d.]+\s*(->|\u2192|to)\s*\$", s, re.I): return "price"
+  if re.match(r"(add|update|set|remove|change|replace|correct)\b.*\b(free_tier|paid_from|check_url|notes|expires|card_required)\b", s, re.I): return "correction"
+  if re.search(r"\b(added|raised|increased|expanded|now free|new free|doubled)\b", s, re.I): return "free_improved"
+  return "other"
+ newest=sorted((c for c in ch if c.get("type")!="flagged"),
+               key=lambda c:(c.get("service_id") or c.get("service") or "", c.get("summary") or ""))
+ newest=sorted(newest, key=lambda c:c.get("date") or "", reverse=True)
+ alias_changes=[{**{k:c.get(k) for k in ("date","service","service_id","source_url","type")},
+                 "summary":_scrub(c.get("summary")), "kind":_kind(c),
+                 "historical":c.get("historical") is True} for c in newest]
+ generated_at=datetime.date.today().isoformat()
+ aliases={"changes.json":{"canonical":f"{WORKER}/api/v1/changes","total":len(alias_changes),
+   "limit":len(alias_changes),"offset":0,"next_offset":None,
+   "generated_at":generated_at,"changes":alias_changes},
   "levels.json":{"method":"A exact quota+card+official source; B official source one key unknown; C incomplete. Never ranking.",
+   "generated_at":generated_at,
    "levels":{s["id"]:level(s) for s in sv}},
   "index.json":{"clean_routes":["/api/changes.json","/api/levels.json","/api/v1","/api/v1/changes?since=YYYY-MM-DD"],
    "canonical_api":f"{WORKER}/api/v1","services":len(sv),
    "with_free_tier":sum(1 for s in sv if s.get("has_free_tier")),
    "with_real_free_tier":sum(1 for s in sv if _offer(s)=="recurring_free" and _status(s)=="open"),
+   "finite_free_open":sum(1 for s in sv if _offer(s)=="finite_free" and _status(s)=="open"),
+   "winding_down_with_free_tier":sum(1 for s in sv if s.get("has_free_tier") and _status(s)=="winding_down"),
+   "without_free_tier":sum(1 for s in sv if not s.get("has_free_tier")),
+   "generated_at":generated_at,
    "note":"Static aliases regenerated daily in the pipeline; /api/v1 on this domain redirects to the live canonical API on the Worker."}}
  for name,obj in aliases.items():
   (api/name).write_text(json.dumps(obj,ensure_ascii=False,indent=1)+"\n"); out.append(f"site/api/{name}")
@@ -93,7 +124,7 @@ def build(root=ROOT):
  (pf/"index.html").write_text("<!doctype html><html lang=en><head><meta charset=utf-8>"
   "<meta name=viewport content='width=device-width,initial-scale=1'>"
   "<meta name=robots content='noindex,follow'>"
-  "<title>Search — FreeQuota</title><link rel=stylesheet href=/styles.css?v=27></head>"
+  "<title>Search — FreeQuota</title><link rel=stylesheet href=/styles.css?v=28></head>"
   "<body><main class=wrap><h1>Search FreeQuota</h1>"
   "<p><input id=q aria-label=Search placeholder='Search services'></p><ul id=r></ul>"
   "<p><a href=/>FreeQuota home</a></p></main><script>"
