@@ -944,7 +944,7 @@ function renderCompareSection() {
       <span class="compare-actions">
         <button type="button" class="btn btn-secondary" id="compare-copy">Copy share link</button>
         <button type="button" class="btn btn-secondary" id="compare-clear">Clear comparison</button>
-        <button type="button" class="btn btn-secondary" id="compare-close">Close</button>
+        <button type="button" class="btn btn-secondary" id="compare-diff" aria-pressed="false">Only differences</button><button type="button" class="btn btn-secondary" id="compare-close">Close</button>
       </span>
     </div>
     <p class="unknown-count">Rows marked ≠ differ between these services.</p>
@@ -1190,6 +1190,7 @@ function render() {
   }
 }
 
+function scrollToResults(){const el=$("#results-title");if(el)el.scrollIntoView({block:"start"});}
 function clearAll() {
   state.stackOnly = false; state.sharedStack = null;
   state.q = ""; state.nocard = false; state.noexpire = false;
@@ -1234,6 +1235,7 @@ function bindControls() {
       clearTimeout(urlTimer);
       urlTimer = setTimeout(() => syncUrl(), 300); // replaceState while typing
     });
+    q.addEventListener("keydown",(e)=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(timer);render();scrollToResults();}});
   }
   const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
   on("#nocard", "change", (e) => { state.nocard = e.target.checked; sendEvent("filter_use", { key: "nocard:" + (state.nocard ? "on" : "off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
@@ -1248,7 +1250,7 @@ function bindControls() {
     const c = e.target.closest ? e.target.closest("[data-cat],[data-cat-all],[data-remove-filter]") : null;
     if (!c) return;
     if (c.dataset.catAll) { state.catAll = !state.catAll; renderCatMap(); return; }
-    if (c.dataset.cat) { state.cat = state.cat === c.dataset.cat ? "all" : c.dataset.cat; state.shown = PAGE_SIZE; syncUrl(true); render(); return; }
+    if (c.dataset.cat) { state.cat = state.cat === c.dataset.cat ? "all" : c.dataset.cat; state.shown = PAGE_SIZE; syncUrl(true); render(); scrollToResults(); return; }
     const k = c.dataset.removeFilter;
     if (k === "q") { state.q = ""; const q = $("#q"); if (q) q.value = ""; }
     else if (k === "cat") state.cat = "all";
@@ -1303,7 +1305,7 @@ function bindControls() {
   document.addEventListener("click", (e) => {
     const t = e.target.closest
       ? e.target.closest("[data-star],[data-compare-remove],[data-stack-off]," +
-          "#tray-compare,#tray-clear,#tray-copy,#compare-clear,#compare-close,#compare-copy," +
+          "#tray-compare,#tray-clear,#tray-copy,#compare-clear,#compare-close,#compare-copy,#compare-diff," +
           "#stack-copy,#stack-clear,#stack-off,#stack-save-shared")
       : null;
     if (!t) return;
@@ -1338,6 +1340,9 @@ function bindControls() {
       state.compareOpen = false;
       renderCompareSection();
       const btn = $("#tray-compare"); if (btn) btn.focus();
+    } else if (t.id === "compare-diff") {
+      const on=t.getAttribute("aria-pressed")!=="true";t.setAttribute("aria-pressed",String(on));
+      document.querySelectorAll(".compare-table tbody tr:not(.differs)").forEach(r=>r.hidden=on);
     } else if (t.id === "tray-copy") {
       sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#tray-status"), "Compare link copied.");
     } else if (t.id === "compare-copy") {

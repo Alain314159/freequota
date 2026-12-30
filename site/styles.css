@@ -244,3 +244,5 @@ header{padding-bottom:8px}
   .compare-section{overflow:hidden}
   .compare-tray{left:8px;right:8px;transform:none;max-width:none}
 }
+
+#results-title,#compare-section,#stack-bar{scroll-margin-top:96px}
