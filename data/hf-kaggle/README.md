@@ -58,8 +58,12 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `best_for` — What the free tier is best for
 - `benchmark` — Benchmark evidence for the models offered
 - `benchmark_source_url` — Source for the benchmark claim
+- `is_free_model_benchmarked` — true only if benchmark text says the benchmarked model is the free one; false if paid/flagship/not-free; empty = unknown
 - `regions` — Regional availability notes, as published
 - `regions_source_url` — Source for the regions claim
+- `region_scope` — unknown | terms-restricted | supported-list | excluded-list, from sourced regions text; unknown never means global
+- `excluded_countries` — ISO codes explicitly excluded in sourced regions text; empty = none recorded, not proof of availability
+- `supported_country_count` — Country count stated for a supported list, when published
 - `commercial_use_free` — Commercial use allowed on free tier; empty = unknown
 - `trains_on_data_free` — Provider may train on free-tier data; empty = unknown
 - `ads_free_tier` — Ads shown on the free tier; empty = unknown

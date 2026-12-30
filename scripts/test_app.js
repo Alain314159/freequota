@@ -198,9 +198,11 @@ check("org: category map counts, decision filters, sort, active chips", () => {
   assert.ok(search("", {commercial:true}).list.every(s=>s.commercial_use_free===true));
   assert.ok(search("", {notrain:true}).list.every(s=>s.trains_on_data_free===false));
   assert.ok(search("", {cat:"hosting"}).list.every(s=>s.category==="hosting"));
+  assert.ok(search("", {country:"CU"}).list.every(s=>!(s.excluded_countries||[]).includes("CU")));
+  assert.ok(!search("", {country:"CU"}).list.some(s=>s.id==="cohere"));
   const byName = search("", {sort:"name"}).list.map(s=>s.name);
   assert.deepStrictEqual(byName, [...byName].sort((a,b)=>a.localeCompare(b)));
-  Object.assign(app.state,{q:"",cat:"hosting",commercial:true,sort:"name",nocard:false,noexpire:false,notrain:false,noads:false,nowatermark:false,free:"all",access:"all"});
+  Object.assign(app.state,{q:"",cat:"hosting",commercial:true,sort:"name",nocard:false,noexpire:false,notrain:false,noads:false,nowatermark:false,free:"all",access:"all",country:""});
   assert.deepStrictEqual(app.activeFilters().map(f=>f[0]), ["cat","commercial","sort"]);
 });
 check("org: compact card details collapsed, lite dataset smaller", () => {

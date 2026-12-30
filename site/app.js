@@ -15,7 +15,7 @@ const state = {
   services: [], loaded: false, loadError: false,
   cat: "all", q: "", nocard: false, noexpire: false,
   free: "all", access: "all", table: false, use: "all", sort: "relevance",
-  commercial: false, notrain: false, noads: false, nowatermark: false, catAll: false,
+  commercial: false, notrain: false, noads: false, nowatermark: false, catAll: false, country: "",
   shown: PAGE_SIZE,
   compare: [],            // service ids, max MAX_COMPARE, order = column order
   compareOpen: false,
@@ -587,6 +587,9 @@ function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false,
   if (state.notrain && s.trains_on_data_free !== false) return false;
   if (state.noads && s.ads_free_tier !== false) return false;
   if (state.nowatermark && s.watermark_free !== false) return false;
+  // Country filter excludes only known-excluded; unknown region stays
+  // and is disclosed, never presented as confirmed availability.
+  if (state.country && (s.excluded_countries || []).includes(state.country)) return false;
   return true;
 }
 
@@ -659,14 +662,11 @@ function searchServices() {
 /* ---------- cards ---------- */
 function qualityBadge(s) {
   if (!s.quality_tier) return "";
-  const bench = norm(s.benchmark || "");
-  if (/\b(flagship|paid|premium|subscription)\b/.test(bench)) {
-    return `<span class="badge warn quality" title="The benchmark describes a paid/flagship model, not necessarily the free tier">Quality: ${esc(s.quality_tier)} · flagship/paid benchmark</span>`;
-  }
-  if (/no free (api )?tier|may not be the free|not necessarily[^.]*free|free model unnamed|not a free-model/.test(bench)) {
-    return `<span class="badge warn quality" title="The benchmark may not describe the free tier">Quality: ${esc(s.quality_tier)} · benchmark may not be free</span>`;
-  }
-  return `<span class="badge quality">Quality: ${esc(s.quality_tier)}</span>`;
+  if (s.is_free_model_benchmarked === true)
+    return `<span class="badge quality" title="The benchmarked model is the free one">Quality: ${esc(s.quality_tier)} · free model benchmarked</span>`;
+  if (s.is_free_model_benchmarked === false)
+    return `<span class="badge warn quality" title="The benchmark describes a paid/flagship model, not the free tier">Quality: ${esc(s.quality_tier)} · flagship/paid benchmark</span>`;
+  return `<span class="badge warn quality" title="Whether the benchmarked model is the free one is unknown">Quality: ${esc(s.quality_tier)} · benchmark: free model unknown</span>`;
 }
 function badges(s) {
   const b = [`<span class="badge">${esc(categoryLabel(s.category))}</span>`, `<span class="badge">${accessLabel(s)}</span>`];
@@ -814,7 +814,7 @@ function syncUrl(push = false) {
     set("free", state.free !== "all" ? state.free : "");
     set("access", state.access !== "all" ? state.access : "");
     set("cat", state.cat !== "all" ? state.cat : "");
-    set("sort", state.sort !== "relevance" ? state.sort : "");
+    set("sort", state.sort !== "relevance" ? state.sort : ""); set("country", state.country);
     for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
     set("view", state.table ? "table" : "");
     set("compare", state.compare.length ? state.compare.join(",") : "");
@@ -834,6 +834,7 @@ function readUrlState() {
   state.table = params.get("view") === "table";
   state.cat = params.get("cat") || "all";
   state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
+  state.country = /^[A-Z]{2}$/.test(params.get("country") || "") ? params.get("country") : "";
   for (const k of ["commercial","notrain","noads","nowatermark"]) state[k] = params.get(k) === "1";
   const compare = parseIdList(params.get("compare"), MAX_COMPARE);
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
@@ -853,6 +854,7 @@ function reflectControls() {
   const free = $("#freefilter"); if (free) free.value = state.free;
   const access = $("#accessfilter"); if (access) access.value = state.access;
   const sort = $("#sortfilter"); if (sort) sort.value = state.sort;
+  const country = $("#countryfilter"); if (country) country.value = state.country;
   for (const k of ["commercial","notrain","noads","nowatermark"]) { const el = $("#"+k); if (el) el.checked = state[k]; }
   const view = $("#viewtoggle");
   if (view) {
@@ -1027,6 +1029,7 @@ function activeFilters() {
   for (const k of Object.keys(FILTER_LABELS)) if (state[k]) out.push([k, FILTER_LABELS[k]]);
   if (state.free !== "all") out.push(["free", state.free==="yes"?"Has free tier":"No free tier"]);
   if (state.access !== "all") out.push(["access", "Access: "+state.access]);
+  if (state.country) out.push(["country", "Not known excluded: "+state.country]);
   if (state.sort !== "relevance") out.push(["sort", "Sort: "+state.sort]);
   return out;
 }
@@ -1130,6 +1133,10 @@ function render() {
       const n = hiddenUnknown.expires || 0;
       msgs.push(`“Never expires” filter: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`);
     }
+    if (state.country) {
+      const n = base.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
+      msgs.push(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services, so inclusion is not confirmed availability.`);
+    }
     if (msgs.length) {
       unknown.textContent = msgs.join(" ");
       unknown.hidden = false;
@@ -1172,7 +1179,7 @@ function clearAll() {
   state.stackOnly = false; state.sharedStack = null;
   state.q = ""; state.nocard = false; state.noexpire = false;
   state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all"; state.sort = "relevance";
-  state.commercial = state.notrain = state.noads = state.nowatermark = false;
+  state.commercial = state.notrain = state.noads = state.nowatermark = false; state.country = "";
   state.shown = PAGE_SIZE;
   reflectControls();
   syncUrl(true);
@@ -1218,6 +1225,7 @@ function bindControls() {
   on("#noexpire", "change", (e) => { state.noexpire = e.target.checked; sendEvent("filter_use", { key: "noexpire:" + (state.noexpire ? "on" : "off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#freefilter", "change", (e) => { state.free = e.target.value; sendEvent("filter_use", { key: "free:" + state.free }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#accessfilter", "change", (e) => { state.access = e.target.value; sendEvent("filter_use", { key: "access:" + state.access }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
+  on("#countryfilter", "change", (e) => { state.country = e.target.value; sendEvent("filter_use", { key: "country:" + (state.country || "any") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
   on("#sortfilter", "change", (e) => { state.sort = e.target.value; state.shown = PAGE_SIZE; syncUrl(true); render(); });
   for (const k of ["commercial","notrain","noads","nowatermark"])
     on("#"+k, "change", (e) => { state[k] = e.target.checked; sendEvent("filter_use", { key: k+":"+(state[k]?"on":"off") }); state.shown = PAGE_SIZE; syncUrl(true); render(); });
@@ -1232,6 +1240,7 @@ function bindControls() {
     else if (k === "free") state.free = "all";
     else if (k === "access") state.access = "all";
     else if (k === "sort") state.sort = "relevance";
+    else if (k === "country") state.country = "";
     else if (k in FILTER_LABELS) state[k] = false;
     state.shown = PAGE_SIZE; reflectControls(); syncUrl(true); render();
   });

@@ -30,8 +30,12 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `best_for` | str | 113/628 | What the free tier is best for |
 | `benchmark` | str | 112/628 | Benchmark evidence for the models offered |
 | `benchmark_source_url` | str | 112/628 | Source for the benchmark claim |
+| `is_free_model_benchmarked` | bool | 34/628 | true only if benchmark text says the benchmarked model is the free one; false if paid/flagship/not-free; empty = unknown |
 | `regions` | str | 114/628 | Regional availability notes, as published |
 | `regions_source_url` | str | 114/628 | Source for the regions claim |
+| `region_scope` | str | 628/628 | unknown | terms-restricted | supported-list | excluded-list, from sourced regions text; unknown never means global |
+| `excluded_countries` | list | 4/628 | ISO codes explicitly excluded in sourced regions text; empty = none recorded, not proof of availability |
+| `supported_country_count` | int | 6/628 | Country count stated for a supported list, when published |
 | `commercial_use_free` | bool | 54/628 | Commercial use allowed on free tier; empty = unknown |
 | `trains_on_data_free` | bool | 60/628 | Provider may train on free-tier data; empty = unknown |
 | `ads_free_tier` | bool | 53/628 | Ads shown on the free tier; empty = unknown |
