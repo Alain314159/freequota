@@ -3379,7 +3379,7 @@ guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
 <li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
-<p>Soft limit 120 requests/minute per client; responses cache 1 hour —
+<p><code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. Soft limit 120 requests/minute per client; responses cache 1 hour —
 please cache too. Example:</p>
 <pre>curl "{WORKER}/api/v1/services?q=image&amp;card=false&amp;free=true&amp;limit=5"</pre>
 <h2>MCP server (remote, Streamable HTTP)</h2>
