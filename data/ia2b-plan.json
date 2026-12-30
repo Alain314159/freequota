@@ -1,0 +1,4533 @@
+{
+ "total": 628,
+ "card_unknown": 293,
+ "card_unknown_pct": 46.7,
+ "review_classes": {
+  "A-veto": {
+   "rule": "price/limit/card/closure/free/trial: human review, never autopublish",
+   "sla_hours": 24
+  },
+  "B-mismatch": {
+   "rule": "published vs official mismatch: evidence before/after, separate queue",
+   "sla_hours": 72
+  },
+  "C-health": {
+   "rule": "fetch/coverage health: retry secondary route, no data change",
+   "sla_hours": 168
+  },
+  "D-noise": {
+   "rule": "proven noise only: shadow vote may discard, sampled audit 10%",
+   "sla_hours": null
+  }
+ },
+ "queue_counts": {
+  "queue": 23,
+  "mismatch_queue": 29,
+  "health": 4
+ },
+ "secondary_routes": [
+  {
+   "id": "agentgpt",
+   "name": "AgentGPT",
+   "category": "ai-agents",
+   "access_type": "app",
+   "primary": "https://agentgpt.reworkd.ai/plan",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "bardeen",
+   "name": "Bardeen",
+   "category": "ai-agents",
+   "access_type": "app",
+   "primary": "https://www.bardeen.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "coze",
+   "name": "Coze",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://docs.coze.com/guides/token",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "crewai",
+   "name": "CrewAI",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://crewai.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "dify",
+   "name": "Dify",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://dify.ai/pricing/dify-cloud",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "dust",
+   "name": "Dust",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://dust.tt/home/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "flowise",
+   "name": "Flowise",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://github.com/FlowiseAI/Flowise",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ifttt-ai",
+   "name": "IFTTT",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://ifttt.ai/plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "langflow",
+   "name": "Langflow",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://www.langflow.org/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "manus",
+   "name": "Manus",
+   "category": "ai-agents",
+   "access_type": "app",
+   "primary": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "mindstudio",
+   "name": "MindStudio",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://mindstudio.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "relay-app",
+   "name": "Relay.app",
+   "category": "ai-agents",
+   "access_type": "app",
+   "primary": "https://relay.app",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "relevance-ai",
+   "name": "Relevance AI",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://relevanceai.com/docs/get-started/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "stackai",
+   "name": "StackAI",
+   "category": "ai-agents",
+   "access_type": "app",
+   "primary": "https://www.stackai.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "n8n-ai",
+   "name": "n8n",
+   "category": "ai-agents",
+   "access_type": "both",
+   "primary": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "chatgpt-app",
+   "name": "ChatGPT Free",
+   "category": "ai-app",
+   "access_type": "app",
+   "primary": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "huggingchat-app",
+   "name": "HuggingChat",
+   "category": "ai-app",
+   "access_type": "both",
+   "primary": "https://huggingface.co/spaces/huggingchat/chat-ui/discussions/764",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kindroid",
+   "name": "Kindroid",
+   "category": "ai-app",
+   "access_type": "app",
+   "primary": "https://kindroid.ai/v2/docs/subscriptions/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "muse",
+   "name": "Muse",
+   "category": "ai-app",
+   "access_type": "app",
+   "primary": "https://www.meta.com/help/subscriptions/1021145227643680/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pi-app",
+   "name": "Pi",
+   "category": "ai-app",
+   "access_type": "app",
+   "primary": "https://hey.pi.ai/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "replika",
+   "name": "Replika",
+   "category": "ai-app",
+   "access_type": "app",
+   "primary": "https://replika.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "you-com-app",
+   "name": "You.com",
+   "category": "ai-app",
+   "access_type": "app",
+   "primary": "https://support.you.com/kb/s/article/Changes-to-You-Chat-Subscriptions",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "adobe-podcast",
+   "name": "Adobe Podcast",
+   "category": "ai-audio",
+   "access_type": "app",
+   "primary": "https://podcast.adobe.com/en/plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "beatoven",
+   "name": "Beatoven.ai",
+   "category": "ai-audio",
+   "access_type": "app",
+   "primary": "https://www.beatoven.ai/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kits-ai",
+   "name": "Kits AI",
+   "category": "ai-audio",
+   "access_type": "both",
+   "primary": "https://www.kits.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "landr",
+   "name": "LANDR",
+   "category": "ai-audio",
+   "access_type": "app",
+   "primary": "https://landr.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "moises",
+   "name": "Moises",
+   "category": "ai-audio",
+   "access_type": "app",
+   "primary": "https://moises.ai/features/ai-audio-transcription/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "mubert",
+   "name": "Mubert",
+   "category": "ai-audio",
+   "access_type": "both",
+   "primary": "https://mubert.com/render/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "playht",
+   "name": "PlayHT",
+   "category": "ai-audio",
+   "access_type": "both",
+   "primary": "https://play.ht/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "soundraw",
+   "name": "Soundraw",
+   "category": "ai-audio",
+   "access_type": "both",
+   "primary": "https://soundraw.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "amazon-q-developer",
+   "name": "Amazon Q Developer",
+   "category": "ai-coding",
+   "access_type": "both",
+   "primary": "https://aws.amazon.com/q/developer/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "amp",
+   "name": "Amp",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://ampcode.com/docs/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "augment-code",
+   "name": "Augment Code",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://www.augmentcode.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "base44",
+   "name": "Base44",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://base44.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://claude.com/pricing?currency=USD",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://docs.cline.bot/getting-started/free-models",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "continue",
+   "name": "Continue",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://continue.dev/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor (Grok Build)",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://docs.grok.com/x-subscription/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "factory-droid",
+   "name": "Factory (Droid)",
+   "category": "ai-coding",
+   "access_type": "both",
+   "primary": "https://docs.factory.com/pricing/individuals",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "gitlab-duo",
+   "name": "GitLab Duo",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://about.gitlab.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "google-antigravity",
+   "name": "Google Antigravity",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://antigravity.google/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "google-jules",
+   "name": "Google Jules (Gemini Code Assist)",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://jules.google/docs/usage-limits",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "greptile",
+   "name": "Greptile",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://www.greptile.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "jetbrains-ai-assistant",
+   "name": "JetBrains AI Assistant",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kilo-code",
+   "name": "Kilo Code",
+   "category": "ai-coding",
+   "access_type": "both",
+   "primary": "https://kilo.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro (AWS)",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://kiro.dev/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "lovable",
+   "name": "Lovable",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://docs.lovable.dev/introduction/subscription-plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "openai-codex",
+   "name": "OpenAI Codex",
+   "category": "ai-coding",
+   "access_type": "both",
+   "primary": "https://learn.chatgpt.com/docs/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "openhands",
+   "name": "OpenHands",
+   "category": "ai-coding",
+   "access_type": "both",
+   "primary": "https://docs.openhands.dev/openhands/usage/llms/openhands-llms",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "poolside",
+   "name": "Poolside",
+   "category": "ai-coding",
+   "access_type": "both",
+   "primary": "https://poolside.ai/blog/introducing-laguna-xs-2-1",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "sourcegraph-cody",
+   "name": "Sourcegraph Cody",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tabnine",
+   "name": "Tabnine",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://www.tabnine.com/contact",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "trae",
+   "name": "Trae",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://www.trae.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "warp",
+   "name": "Warp",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://www.warp.dev/pricing?product=warp",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "v0-by-vercel",
+   "name": "v0 by Vercel",
+   "category": "ai-coding",
+   "access_type": "app",
+   "primary": "https://v0.app/docs/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "akkio",
+   "name": "Akkio",
+   "category": "ai-data",
+   "access_type": "app",
+   "primary": "https://www.akkio.com/app-terms",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "datarobot",
+   "name": "DataRobot",
+   "category": "ai-data",
+   "access_type": "both",
+   "primary": "https://docs.datarobot.com/11.1/en/get-started/troubleshooting/trial-faq",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "levity",
+   "name": "Levity",
+   "category": "ai-data",
+   "access_type": "both",
+   "primary": "https://levity.ai/en/faq",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "obviously-ai",
+   "name": "Obviously AI (now Zams)",
+   "category": "ai-data",
+   "access_type": "app",
+   "primary": "https://zams.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "openweather",
+   "name": "OpenWeather",
+   "category": "ai-data",
+   "access_type": "api",
+   "primary": "https://openweathermap.org/price",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "brandmark",
+   "name": "Brandmark",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://brandmark.io/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "designs-ai",
+   "name": "Designs.ai",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://designs.ai/en/pricing?annual=true",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "dora-ai",
+   "name": "Dora AI",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://www.dora.run",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "dorik",
+   "name": "Dorik",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://dorik.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "framer",
+   "name": "Framer",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://www.framer.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "interior-ai",
+   "name": "Interior AI",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://interiorai.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "looka",
+   "name": "Looka",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://help.looka.com/llms.txt",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "planner-5d",
+   "name": "Planner 5D",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://planner5d.com/use/ai-interior-design",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tailor-brands",
+   "name": "Tailor Brands",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://www.tailorbrands.com/products/logo-maker",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "venngage",
+   "name": "Venngage",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://venngage.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "visily",
+   "name": "Visily",
+   "category": "ai-design",
+   "access_type": "app",
+   "primary": "https://www.visily.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "hypotenuse-ai",
+   "name": "Hypotenuse AI",
+   "category": "ai-ecommerce",
+   "access_type": "app",
+   "primary": "https://hypotenuse.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "brainscape",
+   "name": "Brainscape",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://brainscape.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "chegg",
+   "name": "Chegg Study",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://www.chegg.com/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "connected-papers",
+   "name": "Connected Papers",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://www.connectedpapers.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "course-hero",
+   "name": "Course Hero",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://support.coursehero.com/hc/en-us/articles/200350884-What-s-the-difference-between-a-Premier-Membership-and-a-Basic-free-Membership",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "khanmigo",
+   "name": "Khanmigo",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://www.khanmigo.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "knowunity",
+   "name": "Knowunity",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://knowunity.com/pro-plan",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "litmaps",
+   "name": "Litmaps",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://www.litmaps.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "memrise",
+   "name": "Memrise",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://play.google.com/store/apps/details/Memrise_AI_Language_Learning?id=com.memrise.android.memrisecompanion",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "numerade",
+   "name": "Numerade",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://www.numerade.com",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "remnote",
+   "name": "RemNote",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://www.remnote.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "scispace",
+   "name": "SciSpace",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://scispace.com/llms.txt",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "scite",
+   "name": "Scite",
+   "category": "ai-education",
+   "access_type": "both",
+   "primary": "https://docs.scite.ai/pricing-and-plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "solvely",
+   "name": "Solvely",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://solvely.ai/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "studyfetch",
+   "name": "StudyFetch",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://studyfetch.com",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "symbolab",
+   "name": "Symbolab",
+   "category": "ai-education",
+   "access_type": "app",
+   "primary": "https://www.symbolab.com/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "alpha-vantage",
+   "name": "Alpha Vantage",
+   "category": "ai-finance",
+   "access_type": "api",
+   "primary": "https://www.alphavantage.co/support/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "digits",
+   "name": "Digits",
+   "category": "ai-finance",
+   "access_type": "app",
+   "primary": "https://digits.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "finnhub",
+   "name": "Finnhub",
+   "category": "ai-finance",
+   "access_type": "api",
+   "primary": "https://finnhub.io/static/swagger.json",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pilot",
+   "name": "Pilot",
+   "category": "ai-finance",
+   "access_type": "app",
+   "primary": "https://pilot.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ramp",
+   "name": "Ramp",
+   "category": "ai-finance",
+   "access_type": "app",
+   "primary": "https://ramp.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "fitbod",
+   "name": "Fitbod",
+   "category": "ai-health",
+   "access_type": "app",
+   "primary": "https://fitbod.me/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "adobe-firefly",
+   "name": "Adobe Firefly",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://www.adobe.com/products/firefly/plans.html",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "aragon-ai",
+   "name": "Aragon AI",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://www.aragon.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "clipdrop",
+   "name": "Clipdrop",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://clipdrop.co/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "erase-bg",
+   "name": "Erase.bg",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://www.erase.bg/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "faceapp",
+   "name": "FaceApp",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://apps.apple.com/us/app/faceapp-perfect-face-editor/id1180884341?at=110lqC&ct=subsee&ls=1",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "facetune",
+   "name": "Facetune",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://www.facetuneapp.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "flair-ai",
+   "name": "Flair AI",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://flair.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "headshotpro",
+   "name": "HeadshotPro",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://www.headshotpro.com/docs/individual/billing/credits-and-pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "lensa-ai",
+   "name": "Lensa AI",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://lensa.app",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "letsenhance",
+   "name": "LetsEnhance",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://letsenhance.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "nightcafe",
+   "name": "NightCafe",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://creator.nightcafe.studio/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pebblely",
+   "name": "Pebblely",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://www.pebblely.com/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "photoroom",
+   "name": "Photoroom",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://www.photoroom.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "picwish",
+   "name": "PicWish",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://picwish.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pixelcut",
+   "name": "Pixelcut",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://www.pixelcut.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "reface",
+   "name": "Reface",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://reface.ai/unboring/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "remini",
+   "name": "Remini",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://remini.ai",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "snapedit",
+   "name": "SnapEdit",
+   "category": "ai-image-editing",
+   "access_type": "both",
+   "primary": "https://snapedit.app/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "topaz-photo",
+   "name": "Topaz Photo",
+   "category": "ai-image-editing",
+   "access_type": "app",
+   "primary": "https://topazlabs.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "lambda",
+   "name": "Lambda",
+   "category": "ai-infra",
+   "access_type": "both",
+   "primary": "https://lambda.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ollama-cloud",
+   "name": "Ollama Cloud",
+   "category": "ai-infra",
+   "access_type": "both",
+   "primary": "https://ollama.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "prime-intellect",
+   "name": "Prime Intellect",
+   "category": "ai-infra",
+   "access_type": "both",
+   "primary": "https://docs.primeintellect.ai/sandboxes/overview",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "runpod",
+   "name": "RunPod",
+   "category": "ai-infra",
+   "access_type": "both",
+   "primary": "https://docs.runpod.io/accounts-billing/billing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "saladcloud",
+   "name": "SaladCloud",
+   "category": "ai-infra",
+   "access_type": "both",
+   "primary": "https://salad.com/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "io-net",
+   "name": "io.net",
+   "category": "ai-infra",
+   "access_type": "both",
+   "primary": "https://io.net/docs/guides/payment/io-intelligence-payments",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "cocounsel",
+   "name": "CoCounsel (Thomson Reuters)",
+   "category": "ai-legal",
+   "access_type": "app",
+   "primary": "https://legal.thomsonreuters.com/en/products/cocounsel",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "donotpay",
+   "name": "DoNotPay",
+   "category": "ai-legal",
+   "access_type": "app",
+   "primary": "https://donotpay.com/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "harvey",
+   "name": "Harvey",
+   "category": "ai-legal",
+   "access_type": "app",
+   "primary": "https://www.harvey.ai/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "lexis-plus-ai",
+   "name": "Lexis+ with Protégé (formerly Lexis+ AI)",
+   "category": "ai-legal",
+   "access_type": "app",
+   "primary": "https://www.lexisnexis.com/en-us/products/lexis-plus.page",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "spellbook",
+   "name": "Spellbook",
+   "category": "ai-legal",
+   "access_type": "app",
+   "primary": "https://www.spellbook.legal/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "adcreative-ai",
+   "name": "AdCreative.ai",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://www.adcreative.ai",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "clearscope",
+   "name": "Clearscope",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://www.clearscope.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "hootsuite",
+   "name": "Hootsuite",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://www.hootsuite.com/plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kit",
+   "name": "Kit (formerly ConvertKit)",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "klaviyo",
+   "name": "Klaviyo",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://www.klaviyo.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "later",
+   "name": "Later",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://later.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "marketmuse",
+   "name": "MarketMuse",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://marketmuse.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "scalenut",
+   "name": "Scalenut",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://www.scalenut.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ubersuggest",
+   "name": "Ubersuggest",
+   "category": "ai-marketing",
+   "access_type": "app",
+   "primary": "https://neilpatel.com/blog/is-ubersuggest-worth-it/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "beehiiv",
+   "name": "beehiiv",
+   "category": "ai-marketing",
+   "access_type": "both",
+   "primary": "https://www.beehiiv.com/blog/beehiiv-pricing-2026",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "alai",
+   "name": "Alai",
+   "category": "ai-presentations",
+   "access_type": "both",
+   "primary": "https://getalai.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "decktopus",
+   "name": "Decktopus",
+   "category": "ai-presentations",
+   "access_type": "app",
+   "primary": "https://decktopus.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pitch",
+   "name": "Pitch",
+   "category": "ai-presentations",
+   "access_type": "both",
+   "primary": "https://pitch.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "slidesai",
+   "name": "SlidesAI",
+   "category": "ai-presentations",
+   "access_type": "app",
+   "primary": "https://www.slidesai.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tome",
+   "name": "Tome",
+   "category": "ai-presentations",
+   "access_type": "app",
+   "primary": "https://theproofdesk.com/tome-app-review",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "circleback",
+   "name": "Circleback",
+   "category": "ai-productivity",
+   "access_type": "both",
+   "primary": "https://circleback.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "claap",
+   "name": "Claap",
+   "category": "ai-productivity",
+   "access_type": "both",
+   "primary": "https://www.claap.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "fellow",
+   "name": "Fellow",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://fellow.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "gong",
+   "name": "Gong",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://www.gong.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "grain",
+   "name": "Grain",
+   "category": "ai-productivity",
+   "access_type": "both",
+   "primary": "https://grain.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "granola",
+   "name": "Granola",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://www.granola.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "hex",
+   "name": "Hex",
+   "category": "ai-productivity",
+   "access_type": "both",
+   "primary": "https://hex.tech/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "julius-ai",
+   "name": "Julius AI",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://julius.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "mem",
+   "name": "Mem",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://get.mem.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "reclaim-ai",
+   "name": "Reclaim.ai",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://reclaim.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "saner-ai",
+   "name": "Saner.AI",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://saner.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "sembly-ai",
+   "name": "Sembly AI",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://www.sembly.ai/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tana",
+   "name": "Tana",
+   "category": "ai-productivity",
+   "access_type": "app",
+   "primary": "https://tana.inc/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "todoist-ai",
+   "name": "Todoist",
+   "category": "ai-productivity",
+   "access_type": "both",
+   "primary": "https://todoist.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "eliseai",
+   "name": "EliseAI",
+   "category": "ai-real-estate",
+   "access_type": "app",
+   "primary": "https://www.eliseai.com/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "lofty",
+   "name": "Lofty",
+   "category": "ai-real-estate",
+   "access_type": "app",
+   "primary": "https://www.lofty.com/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "novoresume",
+   "name": "Novoresume",
+   "category": "ai-resume",
+   "access_type": "app",
+   "primary": "https://novoresume.com/page/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "resume-worded",
+   "name": "Resume Worded",
+   "category": "ai-resume",
+   "access_type": "app",
+   "primary": "https://resumeworded.com/get-pro",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "zety",
+   "name": "Zety",
+   "category": "ai-resume",
+   "access_type": "app",
+   "primary": "https://zety.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "botpress",
+   "name": "Botpress",
+   "category": "ai-support",
+   "access_type": "both",
+   "primary": "https://botpress.com/blog/pricing-update-may-2026",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "drift-salesloft",
+   "name": "Drift (Salesloft)",
+   "category": "ai-support",
+   "access_type": "app",
+   "primary": "https://www.salesloft.com/company/newsroom/1-mind-partnership",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "zendesk-ai",
+   "name": "Zendesk AI",
+   "category": "ai-support",
+   "access_type": "both",
+   "primary": "https://www.zendesk.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "lingvanex",
+   "name": "Lingvanex",
+   "category": "ai-translation",
+   "access_type": "both",
+   "primary": "https://lingvanex.com/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "captions",
+   "name": "Captions",
+   "category": "ai-video",
+   "access_type": "app",
+   "primary": "https://captions.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "d-id",
+   "name": "D-ID",
+   "category": "ai-video",
+   "access_type": "both",
+   "primary": "https://www.d-id.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kapwing",
+   "name": "Kapwing",
+   "category": "ai-video",
+   "access_type": "app",
+   "primary": "https://www.kapwing.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "steve-ai",
+   "name": "Steve AI",
+   "category": "ai-video",
+   "access_type": "app",
+   "primary": "https://app.steve.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "synthesia",
+   "name": "Synthesia",
+   "category": "ai-video",
+   "access_type": "both",
+   "primary": "https://www.synthesia.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tavus",
+   "name": "Tavus",
+   "category": "ai-video",
+   "access_type": "both",
+   "primary": "https://www.tavus.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "veed",
+   "name": "VEED",
+   "category": "ai-video",
+   "access_type": "app",
+   "primary": "https://www.veed.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "vyond",
+   "name": "Vyond",
+   "category": "ai-video",
+   "access_type": "app",
+   "primary": "https://www.vyond.com/faqs/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "wisecut",
+   "name": "Wisecut",
+   "category": "ai-video",
+   "access_type": "app",
+   "primary": "https://www.wisecut.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "anyword",
+   "name": "Anyword",
+   "category": "ai-writing",
+   "access_type": "app",
+   "primary": "https://anyword.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "copy-ai",
+   "name": "Copy.ai",
+   "category": "ai-writing",
+   "access_type": "app",
+   "primary": "https://www.copy.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "gptzero",
+   "name": "GPTZero",
+   "category": "ai-writing",
+   "access_type": "both",
+   "primary": "https://gptzero.me/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "hyperwrite",
+   "name": "HyperWrite",
+   "category": "ai-writing",
+   "access_type": "app",
+   "primary": "https://www.hyperwriteai.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "lex",
+   "name": "Lex",
+   "category": "ai-writing",
+   "access_type": "app",
+   "primary": "https://www.aiignitions.com/lex-page-review",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "prowritingaid",
+   "name": "ProWritingAid",
+   "category": "ai-writing",
+   "access_type": "app",
+   "primary": "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "textcortex",
+   "name": "TextCortex",
+   "category": "ai-writing",
+   "access_type": "app",
+   "primary": "https://textcortex.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "undetectable-ai",
+   "name": "Undetectable AI",
+   "category": "ai-writing",
+   "access_type": "both",
+   "primary": "https://undetectable.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "umami-cloud",
+   "name": "Umami Cloud",
+   "category": "analytics",
+   "access_type": "api",
+   "primary": "https://umami.is/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "stytch",
+   "name": "Stytch",
+   "category": "auth",
+   "access_type": "api",
+   "primary": "https://stytch.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pusher",
+   "name": "Pusher Channels",
+   "category": "chat",
+   "access_type": "api",
+   "primary": "https://pusher.com/channels/use-cases/chat/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "bitbucket-pipelines",
+   "name": "Bitbucket Pipelines",
+   "category": "ci",
+   "access_type": "both",
+   "primary": "https://www.atlassian.com/software/bitbucket/pricing?tab=",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "datocms",
+   "name": "DatoCMS",
+   "category": "cms",
+   "access_type": "both",
+   "primary": "https://www.datocms.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "prismic",
+   "name": "Prismic",
+   "category": "cms",
+   "access_type": "both",
+   "primary": "https://prismic.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "sanity",
+   "name": "Sanity",
+   "category": "cms",
+   "access_type": "api",
+   "primary": "https://www.sanity.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "qdrant-cloud",
+   "name": "Qdrant Cloud",
+   "category": "database",
+   "access_type": "api",
+   "primary": "https://qdrant.tech/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tidb-cloud",
+   "name": "TiDB Cloud Starter",
+   "category": "database",
+   "access_type": "api",
+   "primary": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "baserow-cloud",
+   "name": "Baserow Cloud",
+   "category": "docs",
+   "access_type": "api",
+   "primary": "https://baserow.io/pricing?version=hosted",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "loops",
+   "name": "Loops",
+   "category": "email",
+   "access_type": "both",
+   "primary": "https://loops.so/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "mailchimp",
+   "name": "Mailchimp",
+   "category": "email",
+   "access_type": "api",
+   "primary": "https://mailchimp.com/pricing/marketing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "chroma-cloud",
+   "name": "Chroma Cloud",
+   "category": "embeddings",
+   "access_type": "api",
+   "primary": "https://www.trychroma.com/cloud-wind-down",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "nomic-atlas",
+   "name": "Nomic Atlas",
+   "category": "embeddings",
+   "access_type": "both",
+   "primary": "https://docs.nomic.ai/api/getting-started/rate-limits",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "voyage-ai",
+   "name": "Voyage AI",
+   "category": "embeddings",
+   "access_type": "api",
+   "primary": "https://docs.voyageai.com/docs/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "bugsnag",
+   "name": "Bugsnag",
+   "category": "error-tracking",
+   "access_type": "api",
+   "primary": "https://www.bugsnag.com/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "flagsmith",
+   "name": "Flagsmith",
+   "category": "feature-flags",
+   "access_type": "api",
+   "primary": "https://www.flagsmith.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "fillout",
+   "name": "Fillout",
+   "category": "forms",
+   "access_type": "both",
+   "primary": "https://www.fillout.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "formspree",
+   "name": "Formspree",
+   "category": "forms",
+   "access_type": "api",
+   "primary": "https://formspree.io/plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "web3forms",
+   "name": "Web3Forms",
+   "category": "forms",
+   "access_type": "api",
+   "primary": "https://web3forms.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "github-pages",
+   "name": "GitHub Pages",
+   "category": "hosting",
+   "access_type": "app",
+   "primary": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "category": "hosting",
+   "access_type": "api",
+   "primary": "https://vercel.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "alwaysdata",
+   "name": "alwaysdata",
+   "category": "hosting",
+   "access_type": "api",
+   "primary": "https://www.alwaysdata.com/en/offers/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "black-forest-labs-flux",
+   "name": "Black Forest Labs FLUX API",
+   "category": "image",
+   "access_type": "api",
+   "primary": "https://bfl.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "civitai",
+   "name": "Civitai",
+   "category": "image",
+   "access_type": "app",
+   "primary": "https://education.civitai.com/civitais-guide-to-membership-tiers/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ideogram",
+   "name": "Ideogram",
+   "category": "image",
+   "access_type": "both",
+   "primary": "https://docs.ideogram.ai/plans-and-billing/available-plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "imagekit",
+   "name": "ImageKit",
+   "category": "image",
+   "access_type": "api",
+   "primary": "https://imagekit.io/plans/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "leonardo-ai",
+   "name": "Leonardo.Ai",
+   "category": "image",
+   "access_type": "api",
+   "primary": "https://leonardo.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "magnific",
+   "name": "Magnific (formerly Freepik)",
+   "category": "image",
+   "access_type": "both",
+   "primary": "https://www.magnific.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pixai",
+   "name": "PixAI",
+   "category": "image",
+   "access_type": "app",
+   "primary": "https://docs.pixai.art/docs/pricing/membership",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "playground-ai",
+   "name": "Playground AI",
+   "category": "image",
+   "access_type": "app",
+   "primary": "https://playground.com/blog/best-ai-design-tools-print-on-demand",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "recraft",
+   "name": "Recraft",
+   "category": "image",
+   "access_type": "api",
+   "primary": "https://recraft.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "runware",
+   "name": "Runware",
+   "category": "image",
+   "access_type": "api",
+   "primary": "https://runware.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "segmind",
+   "name": "Segmind",
+   "category": "image",
+   "access_type": "api",
+   "primary": "https://www.segmind.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tensor-art",
+   "name": "Tensor.Art",
+   "category": "image",
+   "access_type": "both",
+   "primary": "https://tensor.art/purchase/vip",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "fal-ai",
+   "name": "fal.ai",
+   "category": "image",
+   "access_type": "app",
+   "primary": "https://fal.ai/learn/tools/how-to-use-seedance-for-free",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "getimg-ai",
+   "name": "getimg.ai",
+   "category": "image",
+   "access_type": "app",
+   "primary": "https://getimg.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "starryai",
+   "name": "starryai",
+   "category": "image",
+   "access_type": "app",
+   "primary": "https://starryai.com/en/stable-diffusion",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "aiml-api",
+   "name": "AI/ML API (AIMLAPI)",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://help.aimlapi.com/article/22-managing-your-subscription",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ai21",
+   "name": "AI21",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://docs.ai21.com/docs/usage-cost",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "alibaba-qwen-model-studio",
+   "name": "Alibaba Qwen / DashScope (Model Studio)",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "aws-bedrock",
+   "name": "Amazon Bedrock",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://aws.amazon.com/bedrock/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "azure-openai",
+   "name": "Azure OpenAI Service",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://azure.microsoft.com/pricing/details/azure-openai/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "baichuan-api",
+   "name": "Baichuan AI API",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://platform.baichuan-ai.com/prices",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "baidu-qianfan-ernie",
+   "name": "Baidu Qianfan (ERNIE API)",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "chutes",
+   "name": "Chutes",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://chutes.ai/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://docs.cohere.com/docs/rate-limits",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "deepseek-api",
+   "name": "DeepSeek API",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "eden-ai",
+   "name": "Eden AI",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://www.edenai.co/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "featherless-ai",
+   "name": "Featherless AI",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://featherless.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "github-models",
+   "name": "GitHub Models",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://docs.github.com/en/github-models",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ibm-watsonx-ai",
+   "name": "IBM watsonx.ai",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://www.ibm.com/products/watsonx-ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "minimax-api",
+   "name": "MiniMax API",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://platform.minimax.io/docs/pricing/overview",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "moonshot-kimi-api",
+   "name": "Moonshot Kimi API",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://platform.kimi.ai/docs/pricing/limits",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "novita-ai",
+   "name": "Novita AI",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://blogs.novita.ai/qwen-3-now-available-on-novita-ai-claim-your-10-free-credits/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "reka",
+   "name": "Reka",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://docs.reka.ai/vision/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "scaleway-generative-apis",
+   "name": "Scaleway Generative APIs",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://github.com/scaleway/docs-content/blob/HEAD/pages/generative-apis/faq.mdx",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "siliconflow",
+   "name": "SiliconFlow",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://www.siliconflow.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "stepfun",
+   "name": "StepFun",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "tencent-tokenhub-hunyuan",
+   "name": "Tencent Cloud TokenHub (Hunyuan)",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://cloud.tencent.com/document/product/1729/97731",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "upstage-solar-api",
+   "name": "Upstage Solar API",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://console.upstage.ai/docs/models/solar-pro-4",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "venice-ai",
+   "name": "Venice AI",
+   "category": "llm-api",
+   "access_type": "both",
+   "primary": "https://venice.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "volcengine-ark-doubao",
+   "name": "Volcano Engine Ark (Doubao API)",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://www.volcengine.com/docs/82379/1544106",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "zhipu-glm-zai",
+   "name": "Zhipu GLM / Z.ai",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://docs.z.ai/guides/overview/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "iflytek-spark-api",
+   "name": "iFlytek Spark API (Xinghuo / Xingchen MaaS)",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://www.xfyun.cn/doc/spark/Web.html",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "xai-grok-api",
+   "name": "xAI Grok API",
+   "category": "llm-api",
+   "access_type": "api",
+   "primary": "https://docs.grok.com/developers/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "locationiq",
+   "name": "LocationIQ",
+   "category": "maps",
+   "access_type": "api",
+   "primary": "https://www.locationiq.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "openrouteservice",
+   "name": "openrouteservice",
+   "category": "maps",
+   "access_type": "api",
+   "primary": "https://account.heigit.org/info/plans",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "sentry",
+   "name": "Sentry",
+   "category": "monitoring",
+   "access_type": "api",
+   "primary": "https://sentry.io/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "boomy",
+   "name": "Boomy",
+   "category": "music-audio",
+   "access_type": "app",
+   "primary": "https://boomy.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "stable-audio",
+   "name": "Stable Audio",
+   "category": "music-audio",
+   "access_type": "app",
+   "primary": "https://stability.ai/explainers/make-music-online-with-ai-stable-audio-in-browser",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "suno",
+   "name": "Suno",
+   "category": "music-audio",
+   "access_type": "app",
+   "primary": "https://suno.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "honeycomb",
+   "name": "Honeycomb",
+   "category": "observability",
+   "access_type": "both",
+   "primary": "https://www.honeycomb.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "weights-and-biases",
+   "name": "Weights & Biases",
+   "category": "observability",
+   "access_type": "api",
+   "primary": "https://wandb.ai/site/privately-hosted-pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "llamaparse",
+   "name": "LlamaParse (LlamaIndex)",
+   "category": "ocr",
+   "access_type": "api",
+   "primary": "https://www.llamaindex.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ocr-space",
+   "name": "OCR.Space",
+   "category": "ocr",
+   "access_type": "api",
+   "primary": "https://ocr.space/ocrapi",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "appwrite-cloud",
+   "name": "Appwrite Cloud",
+   "category": "other-dev",
+   "access_type": "api",
+   "primary": "https://appwrite.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "helicone",
+   "name": "Helicone",
+   "category": "other-dev",
+   "access_type": "both",
+   "primary": "https://helicone.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "hubspot-crm",
+   "name": "HubSpot CRM (Free Tools)",
+   "category": "other-dev",
+   "access_type": "app",
+   "primary": "https://www.hubspot.com/products/crm",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "portkey",
+   "name": "Portkey",
+   "category": "other-dev",
+   "access_type": "both",
+   "primary": "https://portkey.ai/docs/virtual_key_old/product/product-feature-comparison",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "ngrok",
+   "name": "ngrok",
+   "category": "other-dev",
+   "access_type": "both",
+   "primary": "https://ngrok.com/docs/pricing-limits",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "paddle",
+   "name": "Paddle",
+   "category": "payments",
+   "access_type": "api",
+   "primary": "https://www.paddle.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kagi-search",
+   "name": "Kagi Search",
+   "category": "search-api",
+   "access_type": "app",
+   "primary": "https://kagi.com/pricing?plan=individual&period=annual",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "linkup",
+   "name": "Linkup",
+   "category": "search-api",
+   "access_type": "api",
+   "primary": "https://docs.linkup.so/pages/documentation/platform/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "openalex",
+   "name": "OpenAlex",
+   "category": "search-api",
+   "access_type": "both",
+   "primary": "https://help.openalex.org/access/example-costs/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "serpapi",
+   "name": "SerpApi",
+   "category": "search-api",
+   "access_type": "api",
+   "primary": "https://serpapi.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "doppler",
+   "name": "Doppler",
+   "category": "secrets",
+   "access_type": "api",
+   "primary": "https://www.doppler.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "infisical",
+   "name": "Infisical",
+   "category": "secrets",
+   "access_type": "api",
+   "primary": "https://infisical.com/ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "snyk",
+   "name": "Snyk",
+   "category": "security",
+   "access_type": "api",
+   "primary": "https://snyk.io/plans/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "amazon-polly",
+   "name": "Amazon Polly",
+   "category": "speech",
+   "access_type": "api",
+   "primary": "https://aws.amazon.com/polly/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "azure-ai-speech",
+   "name": "Azure AI Speech",
+   "category": "speech",
+   "access_type": "api",
+   "primary": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "cartesia",
+   "name": "Cartesia",
+   "category": "speech",
+   "access_type": "api",
+   "primary": "https://www.cartesia.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "google-cloud-text-to-speech",
+   "name": "Google Cloud Text-to-Speech",
+   "category": "speech",
+   "access_type": "api",
+   "primary": "https://cloud.google.com/text-to-speech",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "inworld-ai",
+   "name": "Inworld AI",
+   "category": "speech",
+   "access_type": "api",
+   "primary": "https://inworld.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "narakeet",
+   "name": "Narakeet",
+   "category": "speech",
+   "access_type": "both",
+   "primary": "https://www.narakeet.com/docs/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "rev-ai",
+   "name": "Rev AI",
+   "category": "speech",
+   "access_type": "api",
+   "primary": "https://www.rev.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "soniox",
+   "name": "Soniox",
+   "category": "speech",
+   "access_type": "both",
+   "primary": "https://soniox.com/soniox-app/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "wellsaid-labs",
+   "name": "WellSaid Labs",
+   "category": "speech",
+   "access_type": "both",
+   "primary": "https://wellsaid.io/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "backblaze-b2",
+   "name": "Backblaze B2",
+   "category": "storage",
+   "access_type": "api",
+   "primary": "https://www.backblaze.com/cloud-storage/transaction-pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "uploadthing",
+   "name": "UploadThing",
+   "category": "storage",
+   "access_type": "api",
+   "primary": "https://uploadthing.com/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "codecov",
+   "name": "Codecov",
+   "category": "testing",
+   "access_type": "api",
+   "primary": "https://about.codecov.io/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "deepl-api-developer",
+   "name": "DeepL API Developer",
+   "category": "translation",
+   "access_type": "api",
+   "primary": "https://developers.deepl.com/docs/resources/usage-limits",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "better-stack",
+   "name": "Better Stack",
+   "category": "uptime",
+   "access_type": "api",
+   "primary": "https://betterstack.com/community/comparisons/opsgenie-alternatives/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "healthchecks-io",
+   "name": "Healthchecks.io",
+   "category": "uptime",
+   "access_type": "both",
+   "primary": "https://healthchecks.io/pricing/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "daily",
+   "name": "Daily",
+   "category": "video",
+   "access_type": "api",
+   "primary": "https://www.daily.co/pricing/video-sdk/",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "google-flow",
+   "name": "Google Flow",
+   "category": "video",
+   "access_type": "app",
+   "primary": "https://support.google.com/flow/answer/16526234",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "hedra",
+   "name": "Hedra",
+   "category": "video",
+   "access_type": "both",
+   "primary": "https://www.hedra.com/play/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "higgsfield",
+   "name": "Higgsfield AI",
+   "category": "video",
+   "access_type": "both",
+   "primary": "https://higgsfield.ai/blog/higgsfield-pricing-explained",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kaiber",
+   "name": "Kaiber",
+   "category": "video",
+   "access_type": "app",
+   "primary": "https://helpcenter.kaiber.ai/articles/6291249-kaiber-plans-what-you-need-to-know",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "kling-ai",
+   "name": "Kling AI",
+   "category": "video",
+   "access_type": "app",
+   "primary": "https://kling.ai/llms.txt",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "livekit",
+   "name": "LiveKit Cloud",
+   "category": "video",
+   "access_type": "api",
+   "primary": "https://livekit.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "luma-dream-machine",
+   "name": "Luma Dream Machine (Luma)",
+   "category": "video",
+   "access_type": "app",
+   "primary": "https://lumalabs.ai/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pika",
+   "name": "Pika",
+   "category": "video",
+   "access_type": "app",
+   "primary": "https://pika.art/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "pixverse",
+   "name": "PixVerse",
+   "category": "video",
+   "access_type": "both",
+   "primary": "https://pixverse.ai/en/ai-info-page",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  },
+  {
+   "id": "vidu",
+   "name": "Vidu AI",
+   "category": "video",
+   "access_type": "both",
+   "primary": "https://www.vidu.com/pricing",
+   "secondary": [
+    "official docs/billing page",
+    "official help/FAQ search: payment method required",
+    "official signup terms (no account creation)",
+    "official changelog/status"
+   ],
+   "accept": "explicit official quote only; inferred marked inferred, never card_required",
+   "state": "unknown"
+  }
+ ],
+ "volume_tiers": [
+  {
+   "tier": "high",
+   "min_unknown_in_category": 20,
+   "batch_per_day": 20,
+   "categories": [
+    "llm-api",
+    "ai-coding"
+   ]
+  },
+  {
+   "tier": "medium",
+   "min_unknown_in_category": 8,
+   "batch_per_day": 10,
+   "categories": [
+    "image",
+    "speech",
+    "video",
+    "ai-writing",
+    "ai-video",
+    "ai-audio",
+    "ai-design",
+    "ai-image-editing",
+    "ai-marketing",
+    "ai-productivity",
+    "ai-agents",
+    "ai-education"
+   ]
+  },
+  {
+   "tier": "low",
+   "min_unknown_in_category": 0,
+   "batch_per_day": 5,
+   "categories": [
+    "embeddings",
+    "storage",
+    "database",
+    "hosting",
+    "other-dev",
+    "monitoring",
+    "analytics",
+    "chat",
+    "cms",
+    "docs",
+    "email",
+    "error-tracking",
+    "feature-flags",
+    "forms",
+    "maps",
+    "observability",
+    "ocr",
+    "payments",
+    "secrets",
+    "security",
+    "testing",
+    "translation",
+    "uptime",
+    "music-audio",
+    "ai-infra",
+    "search-api",
+    "ai-app",
+    "ai-presentations",
+    "ai-ecommerce",
+    "ai-support",
+    "ai-data",
+    "ai-translation",
+    "ai-finance",
+    "ai-health",
+    "ai-legal",
+    "ai-real-estate",
+    "auth",
+    "ci",
+    "ai-resume"
+   ]
+  }
+ ],
+ "tooling": {
+  "hono": {
+   "present": false,
+   "verdict": "not adopted: worker is vanilla modules, adding Hono is migration without measured routing pain; revisit if routes >40 or middleware duplication >3"
+  },
+  "ruff": {
+   "present": false,
+   "verdict": "adopt as CI lint only when pinned; not installed in this env, do not claim green until CI runs it"
+  }
+ },
+ "plan_30d": [
+  {
+   "days": "1-7",
+   "theme": "hygiene",
+   "exit": "linter/publish gate green, broken links 0, queue classes A-D applied"
+  },
+  {
+   "days": "8-14",
+   "theme": "indexation",
+   "exit": "sitemaps/hreflang/IndexNow verified live, thin pages noindex"
+  },
+  {
+   "days": "15-21",
+   "theme": "quality",
+   "exit": "card unknown <15% explicit-or-inferred-marked, mismatch queue halved"
+  },
+  {
+   "days": "22-30",
+   "theme": "traffic",
+   "exit": "weekly report/newsletter/widget live, north metric weekly outbound-click visitors measured"
+  }
+ ]
+}
