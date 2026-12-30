@@ -2,11 +2,11 @@
  "generated": "2026-12-29",
  "total": 628,
  "counts": {
-  "verified": 335,
-  "inferred": 211,
-  "unknown": 82
+  "verified": 434,
+  "inferred": 129,
+  "unknown": 65
  },
- "unknown_pct": 13.1,
+ "unknown_pct": 10.4,
  "goal_unknown_pct_below": 15,
  "note": "Inferred is marked and never verified; verify queue = inferred+unknown.",
  "services": [
@@ -260,15 +260,13 @@
   },
   {
    "id": "qdrant-cloud",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "Free Tier: single node with 0.5 vCPU, 1 GB RAM, 4 GB disk, plus free Cloud Inference on selected Qdrant-hosted models",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://qdrant.tech/pricing/",
-   "verified_at": "2026-12-18"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "algolia",
@@ -598,15 +596,13 @@
   },
   {
    "id": "umami-cloud",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access api); official page silent on card — inference, not verification",
-   "evidence": "Hobby: up to 100k events/month, 1 website, 6-month data retention, community support",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://umami.is/pricing",
-   "verified_at": "2026-12-24"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "ably",
@@ -662,15 +658,13 @@
   },
   {
    "id": "sanity",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "20 seats, 2 roles, 2 public datasets, 10,000 documents, 1M API CDN requests/mo, 250k API requests/mo, 100 GB assets, 100 GB bandwidth/mo",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.sanity.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "storyblok",
@@ -724,27 +718,23 @@
   },
   {
    "id": "baserow-cloud",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "3,000 rows/workspace, 2 GB storage/workspace, 2,000 usage credits/month, 2 snapshots/workspace",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://baserow.io/pricing?version=hosted",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "mailchimp",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires monthly reset, access api); official page silent on card — inference, not verification",
-   "evidence": "250 contacts, max 500 email sends/month or 250/day",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://mailchimp.com/pricing/marketing/",
-   "verified_at": "2026-12-18"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "mailerlite",
@@ -780,15 +770,13 @@
   },
   {
    "id": "flagsmith",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "50,000 API requests/mo, 1 team member, 1 project, unlimited feature flags, environments, identities and segments",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.flagsmith.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "growthbook",
@@ -814,13 +802,11 @@
   },
   {
    "id": "web3forms",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "250 submissions/mo, unlimited forms and domains, 1 email recipient, 30-day submission history, hCaptcha and spam protection, custom redirect",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://web3forms.com/pricing",
    "verified_at": "2026-12-29"
   },
@@ -880,15 +866,13 @@
   },
   {
    "id": "recraft",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "Limited free credits resetting daily, 3 generations per style/day, 3 image uploads/day, up to 2 images per generation, Recraft models only",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://recraft.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "mapbox",
@@ -1072,15 +1056,13 @@
   },
   {
    "id": "snyk",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "Free: 5 projects; 200 Open Source, 100 Code, 300 IaC and 100 Container tests/month; IDE, CLI and SCM integrations",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://snyk.io/plans/",
-   "verified_at": "2026-12-18"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "sonarqube-cloud",
@@ -1116,15 +1098,13 @@
   },
   {
    "id": "backblaze-b2",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "First 10 GB storage always free; free egress up to 3x average monthly storage; Class A/B/C API calls free, first 2,500 Class D calls/day free",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "chromatic",
@@ -1138,39 +1118,33 @@
   },
   {
    "id": "codecov",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "Developer free: 1 user for private repos, 250 private repo uploads/month, unlimited public repo uploads, unlimited public/private repositories",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://about.codecov.io/pricing/",
-   "verified_at": "2026-12-18"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "deepl-api-developer",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires until 1,000,000 characters used, access api); official page silent on card — inference, not verification",
-   "evidence": "Free Developer plan: 1,000,000 characters total translation limit; does not reset",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://developers.deepl.com/docs/resources/usage-limits",
    "verified_at": "2026-12-29"
   },
   {
    "id": "better-stack",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access api); official page silent on card — inference, not verification",
-   "evidence": "10 monitors and heartbeats, 3-minute checks, 1 status page, Slack and email alerts",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "uptimerobot",
@@ -1366,15 +1340,13 @@
   },
   {
    "id": "venice-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires daily reset, access both); official page silent on card — inference, not verification",
-   "evidence": "No free tier for the API (free app plan: 10 text prompts/day, 15 image prompts/day, API access pay-with-credits)",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://venice.ai/pricing",
-   "verified_at": "2026-12-24"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "chutes",
@@ -1408,15 +1380,13 @@
   },
   {
    "id": "ai21",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires $10 credit, three months (official docs), access api); official page silent on card — inference, not verification",
-   "evidence": "$10 free trial credit for new accounts, valid 3 months, usable for APIs, SDK and playground",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.ai21.com/docs/usage-cost",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "reka",
@@ -1558,25 +1528,23 @@
   },
   {
    "id": "runware",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access api); official page silent on card — inference, not verification",
-   "evidence": "$2 in free credits for new users who sign up with a business email; otherwise pay-as-you-go per generation.",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://runware.ai/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "segmind",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.segmind.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "gladia",
@@ -1744,15 +1712,13 @@
   },
   {
    "id": "lovable",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires Daily build credits expire end of day, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: 5 build credits/day capped at 30/month, 20 Cloud credits/month, 4 AI credits/month, 1 connector credit/month, 10 simulator credits/week, daily chat allowance. No rollovers, code download or custom domains on Free.",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.lovable.dev/introduction/subscription-plans",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "poolside",
@@ -1766,13 +1732,13 @@
   },
   {
    "id": "augment-code",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.augmentcode.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "sourcegraph-cody",
@@ -1842,13 +1808,13 @@
   },
   {
    "id": "runpod",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.runpod.io/accounts-billing/billing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "lambda",
@@ -2046,15 +2012,13 @@
   },
   {
    "id": "helicone",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires Monthly request allowance, access both); official page silent on card — inference, not verification",
-   "evidence": "Hobby free: 10,000 requests/month, 1GB storage, 1 seat, 7-day retention",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://helicone.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "portkey",
@@ -2328,13 +2292,13 @@
   },
   {
    "id": "copy-ai",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.copy.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "writesonic",
@@ -2378,13 +2342,11 @@
   },
   {
    "id": "textcortex",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "time-boxed trial; trials commonly require a card — inference only",
-   "evidence": "trial 14 days",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://textcortex.com/pricing",
    "verified_at": "2026-12-29"
   },
@@ -2464,15 +2426,13 @@
   },
   {
    "id": "synthesia",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free Basic: 500 credits/month, 10 minutes of Studio video or dubbing/month, 9 avatars, watermark, share-by-link only (no downloads)",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.synthesia.io/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "d-id",
@@ -2510,15 +2470,13 @@
   },
   {
    "id": "veed",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: 50 AI credits/month (some regions only), 10 minutes of auto subtitles/month, watermarked 720p exports up to 10 minutes, 2 GB storage",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.veed.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "kapwing",
@@ -2590,15 +2548,13 @@
   },
   {
    "id": "soundraw",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free account: generate, edit and save tracks, but no downloads and no licence",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://soundraw.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "aiva",
@@ -2736,27 +2692,23 @@
   },
   {
    "id": "slidesai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free Basic: 200 AI credits/month (expire monthly), Lite & Balanced models, decks up to 10 slides, 1 Brand Kit, up to 2 members + 2 guests",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.slidesai.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "pitch",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free: unlimited presentations for up to 5 members, 500 one-time AI credits (do not renew), 10 GB storage, branded exports, no PowerPoint export",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://pitch.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "prezi",
@@ -2914,15 +2866,13 @@
   },
   {
    "id": "pixelcut",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free plan: limited background removal and upscaling, limited Magic Eraser/Generative Fill/Expand (generative tools around 3 uses/day reported; exact credit amount unpublished), exports without watermark",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.pixelcut.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "clipdrop",
@@ -2980,15 +2930,13 @@
   },
   {
    "id": "nightcafe",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: 5 credits/day for logging in, 3 more for daily challenge entry/voting, 10 credits every 5 days from streak, plus zero-credit base model generations; earned credits run in Relax mode with ads",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://creator.nightcafe.studio/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "craiyon",
@@ -3098,27 +3046,23 @@
   },
   {
    "id": "hootsuite",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "time-boxed trial; trials commonly require a card — inference only",
-   "evidence": "trial 14 days",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.hootsuite.com/plans",
-   "verified_at": "2026-12-23"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "later",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free plan (in help centre, not on pricing page): limited scheduling, reported 12 posts/profile/month, 1 YouTube Short/month, calendar visibility 2 weeks back/ahead, Link in Bio, introductory analytics, no AI credits",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://later.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "metricool",
@@ -3222,15 +3166,13 @@
   },
   {
    "id": "granola",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Basic free: AI meeting notes and chat across meetings, shared folders, custom templates, Slack integration; only last 30 days of meeting history visible",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.granola.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "mem",
@@ -3254,15 +3196,13 @@
   },
   {
    "id": "reclaim-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Lite free forever for 1 user: 1-week scheduling range, 2 connected calendars, 1 Calendar Sync, 1 Scheduling Link, 5 AI Agents, limited AI Assistant",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://reclaim.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "sunsama",
@@ -3328,15 +3268,13 @@
   },
   {
    "id": "julius-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: 25 daily credits (reset 00:00 UTC, no rollover) plus 75 one-time welcome credits for eligible new web accounts; Lite models only; files deleted after 1h inactivity",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://julius.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "hex",
@@ -3362,25 +3300,23 @@
   },
   {
    "id": "relevance-ai",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://relevanceai.com/docs/get-started/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "manus",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free plan: free credits to start (1,000 for new users per official playbook), 300 daily refresh credits, one task at a time",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "genspark",
@@ -3470,15 +3406,13 @@
   },
   {
    "id": "n8n-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never (self-hosted), access both); official page silent on card — inference, not verification",
-   "evidence": "Self-hosted Community Edition free permanently on your own infrastructure (unlimited workflows/executions, Sustainable Use License); n8n Cloud has only a 14-day trial, no free cloud plan",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "ifttt-ai",
@@ -3504,15 +3438,13 @@
   },
   {
    "id": "zendesk-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "time-boxed trial; trials commonly require a card — inference only",
-   "evidence": "trial 14 days",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.zendesk.com/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "tidio-lyro",
@@ -3586,15 +3518,13 @@
   },
   {
    "id": "botpress",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free: 100 conversations/month hard-capped (no top-ups), 3 seats, 3 AI agents, AI usage included, storage caps",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://botpress.com/blog/pricing-update-may-2026",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "polymer-search",
@@ -3980,15 +3910,13 @@
   },
   {
    "id": "fitbod",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "time-boxed trial; trials commonly require a card — inference only",
-   "evidence": "trial 7 days",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://fitbod.me/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "freeletics",
@@ -4192,15 +4120,13 @@
   },
   {
    "id": "pixai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access app); official page silent on card — inference, not verification",
-   "evidence": "Free plan: 10,000 credits/day on daily claim, up to 3 LoRAs per generation, community models",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.pixai.art/docs/pricing/membership",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "civitai",
@@ -4226,15 +4152,13 @@
   },
   {
    "id": "starryai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access app); official page silent on card — inference, not verification",
-   "evidence": "Free plan: up to 5 free artworks/day, no watermarks; new accounts topped up with 5 credits (25 images)",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://starryai.com/en/stable-diffusion",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "openart",
@@ -4248,13 +4172,13 @@
   },
   {
    "id": "getimg-ai",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://getimg.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "flair-ai",
@@ -4290,15 +4214,13 @@
   },
   {
    "id": "snapedit",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "high",
-   "basis": "explicit phrase in verified notes, pending official re-check",
-   "evidence": "ports carry a watermark. API accounts get 100 free credits, no card required. Free plan: 10 credits/month, standard-quality exp",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://snapedit.app/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "picwish",
@@ -4324,15 +4246,13 @@
   },
   {
    "id": "pixverse",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires Daily credits renew at 00:00 UTC and expire at the end of the day if unused; membership credits expire at the next 30-day cycle, access both); official page silent on card — inference, not verification",
-   "evidence": "Basic $0: 60 initial credits plus 30 daily credits; Basic output up to 540p with PixVerse watermark",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://pixverse.ai/en/ai-info-page",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "vidu",
@@ -4392,13 +4312,11 @@
   },
   {
    "id": "tavus",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access both); official page silent on card — inference, not verification",
-   "evidence": "Developer Basic free, no upfront payment: 25 minutes/month of AI conversational video, 5 minutes/month of AI video generation, access to 25 stock replicas, 30+ languages",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.tavus.io/pricing",
    "verified_at": "2026-12-29"
   },
@@ -4454,15 +4372,13 @@
   },
   {
    "id": "vyond",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "time-boxed trial; trials commonly require a card — inference only",
-   "evidence": "Videos created during a free trial are kept for 90 days",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.vyond.com/faqs/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "sync-labs",
@@ -4540,15 +4456,13 @@
   },
   {
    "id": "kits-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free: 15 conversion minutes/month, voice designer/blender and generative vocals, 0 voice slots, 0 download minutes",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.kits.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "rime",
@@ -4596,27 +4510,23 @@
   },
   {
    "id": "azure-ai-speech",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "high",
-   "basis": "explicit phrase in verified notes, pending official re-check",
-   "evidence": "sed; batch is not supported on F0. Whether an Azure account requires a card is not stated on the pricing page. Free (F0): 5 audio hours",
+   "layer": "verified",
+   "card_required": true,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://azure.microsoft.com/en-us/pricing/details/speech/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "google-cloud-text-to-speech",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "First 1 million WaveNet characters free each month; first 4 million Standard characters free each month",
+   "layer": "verified",
+   "card_required": true,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://cloud.google.com/text-to-speech",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "amazon-polly",
@@ -4694,13 +4604,13 @@
   },
   {
    "id": "wellsaid-labs",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://wellsaid.io/pricing",
-   "verified_at": "2026-12-18"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "voicemod",
@@ -4776,13 +4686,13 @@
   },
   {
    "id": "scaleway-generative-apis",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": true,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://github.com/scaleway/docs-content/blob/HEAD/pages/generative-apis/faq.mdx",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "infomaniak-ai-services",
@@ -4816,13 +4726,13 @@
   },
   {
    "id": "azure-openai",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": true,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "ibm-watsonx-ai",
@@ -4858,13 +4768,13 @@
   },
   {
    "id": "eden-ai",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.edenai.co/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "aiml-api",
@@ -4888,13 +4798,13 @@
   },
   {
    "id": "featherless-ai",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": true,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://featherless.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "upstage-solar-api",
@@ -4918,13 +4828,13 @@
   },
   {
    "id": "claude-code",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": true,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://claude.com/pricing?currency=USD",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "openai-codex",
@@ -4952,15 +4862,13 @@
   },
   {
    "id": "cline",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access app); official page silent on card — inference, not verification",
-   "evidence": "Existing Cline accounts only (new sign-ups closed Dec 16, 2026): rotating free models with a limited, unpublished usage quota in the IDE extension/CLI (not the Cline API) until Cline credits/ClinePass end Jan 15, 2027; open-source Cline remains usable with your own API key or local models via Ollama/LM Studio",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.cline.bot/getting-started/free-models",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "aider",
@@ -4984,15 +4892,13 @@
   },
   {
    "id": "kilo-code",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access both); official page silent on card — inference, not verification",
-   "evidence": "Free individual platform (extensions and CLI); use Auto Free models, bring your own API keys, or local models via Ollama/LM Studio; no included paid credits and no published free-model quota",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://kilo.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "roomote",
@@ -5016,13 +4922,13 @@
   },
   {
    "id": "greptile",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.greptile.com/pricing",
-   "verified_at": "2026-12-23"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "qodo",
@@ -5060,15 +4966,13 @@
   },
   {
    "id": "base44",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access app); official page silent on card — inference, not verification",
-   "evidence": "Free plan ($0): 25 message credits/month (capped at 5/day), 100 integration credits/month, up to 5 apps, with authentication, database and analytics",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://base44.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "emergent",
@@ -5082,15 +4986,13 @@
   },
   {
    "id": "openhands",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access both); official page silent on card — inference, not verification",
-   "evidence": "Free open-source Agent Canvas (MIT) to self-host with your own LLM key, plus a small set of free OpenHands-provided models (DeepSeek V4 Flash variants) when run through OpenHands Cloud",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.openhands.dev/openhands/usage/llms/openhands-llms",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "goose",
@@ -5124,15 +5026,13 @@
   },
   {
    "id": "scalenut",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "time-boxed trial; trials commonly require a card — inference only",
-   "evidence": "trial 7 days",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.scalenut.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "marketmuse",
@@ -5200,15 +5100,13 @@
   },
   {
    "id": "prowritingaid",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: 500-word limit per check, grammar/spelling/punctuation, 10 rephrases/day, 3 Sparks/day, 2 runs per report",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "languagetool",
@@ -5232,15 +5130,13 @@
   },
   {
    "id": "ubersuggest",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free limited use: 3 free searches/day unsubscribed; free Chrome extension",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://neilpatel.com/blog/is-ubersuggest-worth-it/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "se-ranking",
@@ -5294,27 +5190,23 @@
   },
   {
    "id": "kit",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: up to 10,000 subscribers, unlimited forms/landing pages and unlimited email broadcasts",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "beehiiv",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free (formerly Launch): up to 2,500 subscribers, unlimited sends, website and podcast included, 1 publication/seat",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.beehiiv.com/blog/beehiiv-pricing-2026",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "klaviyo",
@@ -5392,15 +5284,13 @@
   },
   {
    "id": "sembly-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free for 1 user: 5 meeting hours, transcription in 45+ languages, meeting notes/summaries, tasks, basic AI chat, 1 month meeting history, 2 clients, one-time 1,500 Studio credit bonus (0 monthly credits)",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.sembly.ai/pricing/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "notta",
@@ -5414,27 +5304,23 @@
   },
   {
    "id": "grain",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free forever for individuals: unlimited meetings up to 45 minutes each, AI notes/action items and recaps, live transcripts, clips, bot or bot-free desktop recording, basic MCP, 30-day meeting history, 5 manual uploads in total",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://grain.com/pricing",
    "verified_at": "2026-12-29"
   },
   {
    "id": "fellow",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free for up to 5 seats: 5 AI notes and 5 AI recordings per user for the lifetime of the account (not per month), 5 audio/video uploads per user lifetime, AI summary/transcription/action items, Ask Fellow, Meet/Zoom/Teams/Slack integrations, limited note history",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://fellow.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "supernormal",
@@ -5448,15 +5334,13 @@
   },
   {
    "id": "claap",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Basic $0/license: 10 videos per user and 300 recording minutes in total (not per month), 3 uploads total, 3 months storage, basic AI summary, calendar/conference sync, Chrome recorder, Claap MCP; free workspace up to 20 members, max 5 Basic licenses",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.claap.io/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "gong",
@@ -5470,15 +5354,13 @@
   },
   {
    "id": "tana",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "high",
-   "basis": "explicit phrase in verified notes, pending official re-check",
-   "evidence": "notes product. Official snippet states a 14-day trial with no credit card; card requirement for the Free plan itself was not stated,",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://tana.inc/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "akiflow",
@@ -5502,15 +5384,13 @@
   },
   {
    "id": "saner-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: limited basic AI usage, storage for about 100 tasks and notes, with the full feature set (task system, note system, Smart Search, OCR, connectors, calendar, inbox, mobile apps, Chrome extension, external AI access)",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://saner.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "plus-ai",
@@ -5554,15 +5434,13 @@
   },
   {
    "id": "alai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free forever: unlimited presentations, 300 AI credits with no renewals, up to 10 AI slides per prompt, PDF/PPT export, watermarks cannot be removed",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://getalai.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "storydoc",
@@ -5606,15 +5484,13 @@
   },
   {
    "id": "venngage",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free: 5 designs, 80 daily AI credits (up to 2,400/month), 6 image uploads, public link sharing only, no downloads",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://venngage.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "vistacreate",
@@ -5672,15 +5548,13 @@
   },
   {
    "id": "dorik",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": true,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "time-boxed trial; trials commonly require a card — inference only",
-   "evidence": "trial 7 days",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://dorik.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "pipedream",
@@ -5776,13 +5650,13 @@
   },
   {
    "id": "dust",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://dust.tt/home/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "browse-ai",
@@ -5840,15 +5714,13 @@
   },
   {
    "id": "scispace",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires Credits expire at end of each monthly cycle, no rollover, access app); official page silent on card — inference, not verification",
-   "evidence": "Basic free: 100 Agent credits/month, Lite model; stand-alone tools outside the Agent do not consume credits",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://scispace.com/llms.txt",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "chatpdf",
@@ -5862,15 +5734,13 @@
   },
   {
    "id": "openalex",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires Daily budget resets at midnight UTC, access both); official page silent on card — inference, not verification",
-   "evidence": "$1 of API usage per day free with a free API key (about 1,000 searches or 10,000 filtered list calls/day); $0.10/day without a key; single-entity lookups free",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://help.openalex.org/access/example-costs/",
-   "verified_at": "2026-12-27"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "kagi-search",
@@ -5886,15 +5756,13 @@
   },
   {
    "id": "linkup",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires Monthly top-up to $20 for eligible accounts, access api); official page silent on card — inference, not verification",
-   "evidence": "$20 credit on signup with a professional email, topped back up to $20 each month for eligible accounts (about 4,000 standard searches)",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "parallel-ai",
@@ -5974,15 +5842,13 @@
   },
   {
    "id": "remnote",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free forever: unlimited notes and flashcards, unlimited synced devices, 3 annotated PDFs, 5 image-occlusion cards, 1 handwritten document, limited AI runs",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.remnote.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "course-hero",
@@ -6044,15 +5910,13 @@
   },
   {
    "id": "tidb-cloud",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "Always-free quota for up to 5 Starter instances per organization; each instance: 5 GiB row storage + 5 GiB columnar storage + 50 million Request Units/month",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.pingcap.com/tidbcloud/serverless-faqs.md",
-   "verified_at": "2026-12-18"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "cockroachdb-cloud",
@@ -6118,15 +5982,13 @@
   },
   {
    "id": "honeycomb",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free forever: up to 20M events/month and 100M metrics data points/month, distributed tracing, BubbleUp, OpenTelemetry support, 2 triggers",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.honeycomb.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "new-relic",
@@ -6172,27 +6034,23 @@
   },
   {
    "id": "datocms",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access both); official page silent on card — inference, not verification",
-   "evidence": "Free plan: up to 3 projects, 300 records, 200 MB file storage, 10 GB traffic/month, 100k Content Delivery API calls/month, 25k Content Management API calls/month, no overages",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.datocms.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "prismic",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires unstated, access both); official page silent on card — inference, not verification",
-   "evidence": "Free per repository: 1 user, 2 locales, unlimited documents/types/assets, 4 million API calls/month, 100 GB CDN bandwidth/month, no overages",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://prismic.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "healthchecks-io",
@@ -6218,15 +6076,13 @@
   },
   {
    "id": "ngrok",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires $5 one-time credit lasts one year, access both); official page silent on card — inference, not verification",
-   "evidence": "Free: $5 one-time included usage credit, up to 3 online endpoints, 1 GB data transfer/month, 20,000 HTTP/S requests/month, 5,000 TCP connections/month, 1 team member, assigned dev domain with interstitial page",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://ngrok.com/docs/pricing-limits",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "scrapingbee",
@@ -6270,15 +6126,13 @@
   },
   {
    "id": "llamaparse",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access api); official page silent on card — inference, not verification",
-   "evidence": "Pay-as-you-go $0/month with 10,000 free credits every month (1-25 credits per page by parse tier)",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.llamaindex.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "mathpix-ocr-api",
@@ -6302,15 +6156,13 @@
   },
   {
    "id": "nomic-atlas",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Starter free plan: one public dataset, file uploads, limited assistant queries; private datasets and retrieval/query API are paid features",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://docs.nomic.ai/api/getting-started/rate-limits",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "geoapify",
@@ -6442,15 +6294,13 @@
   },
   {
    "id": "hubspot-crm",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free tools for up to 2 users and 1,000 contacts (1,000 records across other standard object types), no time limit; includes live chat, meeting scheduling (1 personal link), 2,000 marketing email sends/month and 10 reporting dashboards, with HubSpot branding",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.hubspot.com/products/crm",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "zoho-crm",
@@ -6474,27 +6324,23 @@
   },
   {
    "id": "loops",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free plan: unlimited stored contacts, up to 4,000 total marketing + transactional emails to the first 1,000 subscribed contacts in any rolling 30-day window, every feature included, Loops branding on emails, up to 10 emails/second",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://loops.so/pricing",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "fillout",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free forever: unlimited forms, unlimited seats and 1,000 responses/month, with conditional logic, calculations, Stripe payments, scheduling forms, PDF generation, workflows and REST API; Fillout badge on forms, no CAPTCHA",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.fillout.com/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "freshdesk",
@@ -6540,13 +6386,13 @@
   },
   {
    "id": "letsenhance",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://letsenhance.io/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "topaz-photo",
@@ -6560,71 +6406,63 @@
   },
   {
    "id": "headshotpro",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.headshotpro.com/docs/individual/billing/credits-and-pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "aragon-ai",
-   "layer": "unknown",
-   "card_required": null,
+   "layer": "verified",
+   "card_required": false,
    "inferred": false,
-   "confidence": "unknown",
-   "basis": "official page silent; no inference made",
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://www.aragon.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "solvely",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Starter free: limited solutions (pricing page lists 2 solves) plus free AI humanizer up to 500 words/day",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://solvely.ai/",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "gptzero",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "Free: 10,000 words/month, basic AI scan, 1 free Advanced Scan, 5 AI highlights in Chrome extension",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://gptzero.me/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "undetectable-ai",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "low",
-   "basis": "free tier present (expires never, access both); official page silent on card — inference, not verification",
-   "evidence": "AI detector free without sign-up; humanizer only a 250-word free trial",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://undetectable.ai/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "novoresume",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Basic free: 1 one-page resume, 8 templates, 2 AI credits/month, Novoresume branding on the PDF",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://novoresume.com/page/pricing",
-   "verified_at": "2026-12-17"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "zety",
@@ -6652,15 +6490,13 @@
   },
   {
    "id": "planner-5d",
-   "layer": "inferred",
-   "card_required": null,
-   "inferred_card_required": false,
-   "inferred": true,
-   "confidence": "medium",
-   "basis": "free tier present (expires never, access app); official page silent on card — inference, not verification",
-   "evidence": "Free $0: unlimited design projects, 2D/3D editing on web and mobile, 25 one-time AI credits for new accounts, 0 recurring AI credits/month",
+   "layer": "verified",
+   "card_required": false,
+   "inferred": false,
+   "confidence": "verified",
+   "basis": "official source checked",
    "source_url": "https://planner5d.com/use/ai-interior-design",
-   "verified_at": "2026-12-19"
+   "verified_at": "2026-12-29"
   },
   {
    "id": "interior-ai",

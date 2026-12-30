@@ -1039,8 +1039,8 @@
   "0-30": 628
  },
  "provider_budget": {
-  "total_reverify_minutes": 6706,
-  "total_reverify_hours": 111.8,
+  "total_reverify_minutes": 6310,
+  "total_reverify_hours": 105.2,
   "infra_cost_usd": 0,
   "maintenance_note": "Cloudflare free tier + GitHub Actions; cost is agent/human minutes, not cash",
   "items": [
@@ -1160,11 +1160,6 @@
     "due_in_days": 77
    },
    {
-    "id": "sanity",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
     "id": "aiven",
     "reverify_minutes": 9,
     "due_in_days": 77
@@ -1180,17 +1175,7 @@
     "due_in_days": 77
    },
    {
-    "id": "baserow-cloud",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
     "id": "bugsnag",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
-    "id": "flagsmith",
     "reverify_minutes": 13,
     "due_in_days": 77
    },
@@ -1211,11 +1196,6 @@
    },
    {
     "id": "leonardo-ai",
-    "reverify_minutes": 15,
-    "due_in_days": 77
-   },
-   {
-    "id": "recraft",
     "reverify_minutes": 15,
     "due_in_days": 77
    },
@@ -1265,16 +1245,6 @@
     "due_in_days": 77
    },
    {
-    "id": "backblaze-b2",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
-    "id": "better-stack",
-    "reverify_minutes": 13,
-    "due_in_days": 77
-   },
-   {
     "id": "xai-grok-api",
     "reverify_minutes": 12,
     "due_in_days": 77
@@ -1292,6 +1262,36 @@
    {
     "id": "minimax-api",
     "reverify_minutes": 12,
+    "due_in_days": 77
+   },
+   {
+    "id": "siliconflow",
+    "reverify_minutes": 15,
+    "due_in_days": 77
+   },
+   {
+    "id": "hyperbolic",
+    "reverify_minutes": 11,
+    "due_in_days": 77
+   },
+   {
+    "id": "chutes",
+    "reverify_minutes": 15,
+    "due_in_days": 77
+   },
+   {
+    "id": "gmi-cloud",
+    "reverify_minutes": 11,
+    "due_in_days": 77
+   },
+   {
+    "id": "nebius-ai-studio",
+    "reverify_minutes": 11,
+    "due_in_days": 77
+   },
+   {
+    "id": "reka",
+    "reverify_minutes": 15,
     "due_in_days": 77
    }
   ]
@@ -1345,7 +1345,7 @@
   "google-gemini-api": {
    "quota_present": true,
    "model_benchmark": "Paid flagship Gemini 4 Neon (xhigh): Artificial Analysis Intelligence Index v5 61.5 (result 2026-11-18; board read 2026-12-17); free-tier models are weaker (Gemini 4 Hydrogen 54.1 xhigh, Flash-Lite much lower)",
-   "benchmark_is_free_model": null,
+   "benchmark_is_free_model": false,
    "evidence_freshness": 90.5,
    "card_known": true,
    "geography_state": "available_list_published"
@@ -1377,7 +1377,7 @@
   "mistral-la-plateforme": {
    "quota_present": true,
    "model_benchmark": "Paid flagship Mistral Large 4: AA Intelligence Index v5 26 (read 2026-12-14/17); no free API tier, so this is not a free-model score",
-   "benchmark_is_free_model": null,
+   "benchmark_is_free_model": false,
    "evidence_freshness": 94.8,
    "card_known": true,
    "geography_state": "restricted_countries_named"
@@ -1542,27 +1542,27 @@
    {
     "category": "llm-api",
     "n": 52,
-    "card_unknown": 28
+    "card_unknown": 22
    },
    {
     "category": "ai-coding",
     "n": 37,
-    "card_unknown": 25
+    "card_unknown": 17
    },
    {
     "category": "ai-productivity",
     "n": 30,
-    "card_unknown": 14
+    "card_unknown": 5
    },
    {
     "category": "ai-education",
     "n": 29,
-    "card_unknown": 15
+    "card_unknown": 12
    },
    {
     "category": "ai-design",
     "n": 26,
-    "card_unknown": 11
+    "card_unknown": 8
    }
   ]
  }

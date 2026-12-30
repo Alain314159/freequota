@@ -229,3 +229,4 @@ header{padding-bottom:8px}
 }
 
 .service-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.service-tabs a{padding:8px 14px;border:1px solid var(--g300);border-radius:999px;color:var(--g900);text-decoration:none;background:var(--card);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.summary-list{display:block}.summary-line{padding:8px 0;border-bottom:1px solid var(--border,#ddd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

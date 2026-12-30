@@ -14,7 +14,7 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `tagline` | str | 628/628 | One-line summary |
 | `has_free_tier` | bool | 628/628 | true if a real free tier exists (not just a trial) |
 | `free_tier` | str | 628/628 | Free-tier limits as published by the provider |
-| `card_required` | bool | 335/628 | true/false if a payment card is required; empty = unknown |
+| `card_required` | bool | 434/628 | true/false if a payment card is required; empty = unknown |
 | `expires` | str | 465/628 | When the free tier expires ('never', a duration, ...); empty = unknown |
 | `access_type` | str | 628/628 | How it is accessed (api, web, app, ...) |
 | `paid_from` | str | 532/628 | Cheapest paid entry point, as published |

@@ -305,7 +305,7 @@
    "category": "ai-image-editing",
    "has_free_tier": false,
    "source_url": "https://www.aragon.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -383,7 +383,7 @@
    "category": "speech",
    "has_free_tier": true,
    "source_url": "https://azure.microsoft.com/en-us/pricing/details/speech/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -396,7 +396,7 @@
    "category": "llm-api",
    "has_free_tier": false,
    "source_url": "https://azure.microsoft.com/pricing/details/azure-openai/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -422,7 +422,7 @@
    "category": "ai-coding",
    "has_free_tier": true,
    "source_url": "https://base44.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -487,7 +487,7 @@
    "category": "ai-support",
    "has_free_tier": true,
    "source_url": "https://botpress.com/blog/pricing-update-may-2026",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -669,7 +669,7 @@
    "category": "ai-coding",
    "has_free_tier": false,
    "source_url": "https://claude.com/pricing?currency=USD",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -760,7 +760,7 @@
    "category": "testing",
    "has_free_tier": true,
    "source_url": "https://about.codecov.io/pricing/",
-   "verified_at": "2026-12-18",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -799,7 +799,7 @@
    "category": "ai-writing",
    "has_free_tier": false,
    "source_url": "https://www.copy.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -890,7 +890,7 @@
    "category": "cms",
    "has_free_tier": true,
    "source_url": "https://www.datocms.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1007,7 +1007,7 @@
    "category": "ai-design",
    "has_free_tier": false,
    "source_url": "https://dorik.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1046,7 +1046,7 @@
    "category": "llm-api",
    "has_free_tier": false,
    "source_url": "https://www.edenai.co/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1111,7 +1111,7 @@
    "category": "llm-api",
    "has_free_tier": false,
    "source_url": "https://featherless.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1124,7 +1124,7 @@
    "category": "forms",
    "has_free_tier": true,
    "source_url": "https://www.fillout.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1163,7 +1163,7 @@
    "category": "ai-health",
    "has_free_tier": false,
    "source_url": "https://fitbod.me/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1176,7 +1176,7 @@
    "category": "feature-flags",
    "has_free_tier": true,
    "source_url": "https://www.flagsmith.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1423,7 +1423,7 @@
    "category": "ai-writing",
    "has_free_tier": true,
    "source_url": "https://gptzero.me/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1449,7 +1449,7 @@
    "category": "ai-coding",
    "has_free_tier": false,
    "source_url": "https://www.greptile.com/pricing",
-   "verified_at": "2026-12-23",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1553,7 +1553,7 @@
    "category": "observability",
    "has_free_tier": true,
    "source_url": "https://www.honeycomb.io/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1566,7 +1566,7 @@
    "category": "other-dev",
    "has_free_tier": true,
    "source_url": "https://www.hubspot.com/products/crm",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1670,7 +1670,7 @@
    "category": "ai-productivity",
    "has_free_tier": true,
    "source_url": "https://julius.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1852,7 +1852,7 @@
    "category": "ai-marketing",
    "has_free_tier": true,
    "source_url": "https://later.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1878,7 +1878,7 @@
    "category": "ai-image-editing",
    "has_free_tier": false,
    "source_url": "https://letsenhance.io/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1917,7 +1917,7 @@
    "category": "search-api",
    "has_free_tier": true,
    "source_url": "https://docs.linkup.so/pages/documentation/platform/pricing",
-   "verified_at": "2026-12-19",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -1930,7 +1930,7 @@
    "category": "ocr",
    "has_free_tier": true,
    "source_url": "https://www.llamaindex.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2008,7 +2008,7 @@
    "category": "email",
    "has_free_tier": true,
    "source_url": "https://mailchimp.com/pricing/marketing/",
-   "verified_at": "2026-12-18",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2034,7 +2034,7 @@
    "category": "ai-agents",
    "has_free_tier": true,
    "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2268,7 +2268,7 @@
    "category": "ai-agents",
    "has_free_tier": true,
    "source_url": "https://support.n8n.io/article/can-i-get-n-8-n-for-free",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2333,7 +2333,7 @@
    "category": "other-dev",
    "has_free_tier": true,
    "source_url": "https://ngrok.com/docs/pricing-limits",
-   "verified_at": "2026-12-19",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2346,7 +2346,7 @@
    "category": "ai-image-editing",
    "has_free_tier": true,
    "source_url": "https://creator.nightcafe.studio/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2398,7 +2398,7 @@
    "category": "ai-resume",
    "has_free_tier": true,
    "source_url": "https://novoresume.com/page/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2489,7 +2489,7 @@
    "category": "ai-coding",
    "has_free_tier": true,
    "source_url": "https://docs.openhands.dev/openhands/usage/llms/openhands-llms",
-   "verified_at": "2026-12-19",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2619,7 +2619,7 @@
    "category": "ai-presentations",
    "has_free_tier": true,
    "source_url": "https://pitch.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2632,7 +2632,7 @@
    "category": "image",
    "has_free_tier": true,
    "source_url": "https://docs.pixai.art/docs/pricing/membership",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2645,7 +2645,7 @@
    "category": "ai-image-editing",
    "has_free_tier": true,
    "source_url": "https://www.pixelcut.ai/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2658,7 +2658,7 @@
    "category": "video",
    "has_free_tier": true,
    "source_url": "https://pixverse.ai/en/ai-info-page",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2762,7 +2762,7 @@
    "category": "cms",
    "has_free_tier": true,
    "source_url": "https://prismic.io/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2775,7 +2775,7 @@
    "category": "ai-writing",
    "has_free_tier": true,
    "source_url": "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2814,7 +2814,7 @@
    "category": "database",
    "has_free_tier": true,
    "source_url": "https://qdrant.tech/pricing/",
-   "verified_at": "2026-12-18",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2970,7 +2970,7 @@
    "category": "ai-agents",
    "has_free_tier": false,
    "source_url": "https://relevanceai.com/docs/get-started/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -2983,7 +2983,7 @@
    "category": "ai-education",
    "has_free_tier": true,
    "source_url": "https://www.remnote.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3126,7 +3126,7 @@
    "category": "ai-infra",
    "has_free_tier": false,
    "source_url": "https://docs.runpod.io/accounts-billing/billing",
-   "verified_at": "2026-12-19",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3139,7 +3139,7 @@
    "category": "image",
    "has_free_tier": true,
    "source_url": "https://runware.ai/pricing",
-   "verified_at": "2026-12-19",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3178,7 +3178,7 @@
    "category": "ai-education",
    "has_free_tier": true,
    "source_url": "https://scispace.com/llms.txt",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3217,7 +3217,7 @@
    "category": "image",
    "has_free_tier": false,
    "source_url": "https://www.segmind.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3243,7 +3243,7 @@
    "category": "ai-productivity",
    "has_free_tier": true,
    "source_url": "https://www.sembly.ai/pricing/",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3334,7 +3334,7 @@
    "category": "security",
    "has_free_tier": true,
    "source_url": "https://snyk.io/plans/",
-   "verified_at": "2026-12-18",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3399,7 +3399,7 @@
    "category": "image",
    "has_free_tier": true,
    "source_url": "https://starryai.com/en/stable-diffusion",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3685,7 +3685,7 @@
    "category": "ai-video",
    "has_free_tier": true,
    "source_url": "https://www.veed.io/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3698,7 +3698,7 @@
    "category": "ai-design",
    "has_free_tier": true,
    "source_url": "https://venngage.com/pricing",
-   "verified_at": "2026-12-17",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3815,7 +3815,7 @@
    "category": "speech",
    "has_free_tier": false,
    "source_url": "https://wellsaid.io/pricing",
-   "verified_at": "2026-12-18",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",
@@ -3932,7 +3932,7 @@
    "category": "ai-support",
    "has_free_tier": false,
    "source_url": "https://www.zendesk.com/pricing",
-   "verified_at": "2026-12-19",
+   "verified_at": "2026-12-29",
    "check": [
     "free_tier",
     "card_required",

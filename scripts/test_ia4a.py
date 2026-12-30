@@ -1,0 +1,37 @@
+import unittest, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import ia4a
+
+BASE = {"id": "x", "name": "X", "url": "https://x.example/pricing",
+        "source_url": "https://x.example/pricing", "verified_at": "2026-12-20",
+        "has_free_tier": True, "card_required": False, "expires": "never",
+        "free_tier": "100 req/day free", "notes": ""}
+
+class T(unittest.TestCase):
+    def test_clean_no_contradiction(self):
+        self.assertEqual(ia4a.contradictions(dict(BASE)), [])
+    def test_card_contradiction(self):
+        s = dict(BASE, notes="A payment method required to start.")
+        self.assertIn("card-false-but-text-requires", [c["rule"] for c in ia4a.contradictions(s)])
+    def test_badge_domain_and_age(self):
+        self.assertTrue(ia4a.badge_eligible(dict(BASE)))
+        self.assertFalse(ia4a.badge_eligible(dict(BASE, source_url="https://other.example/")))
+        self.assertFalse(ia4a.badge_eligible(dict(BASE, verified_at="2026-01-01")))
+    def test_ct_chain_tamper_breaks_head(self):
+        ch = [{"date": "2026-12-20", "service_id": "x", "summary": "a"}]
+        h1 = ia4a.ct_chain(ch)["head"]
+        ch[0]["summary"] = "tampered"
+        self.assertNotEqual(h1, ia4a.ct_chain(ch)["head"])
+    def test_watch_window(self):
+        w = ia4a.watch_window([{"date": "2026-12-28", "service_id": "x"},
+                               {"date": "2026-11-01", "service_id": "y"}])
+        self.assertEqual([x["service_id"] for x in w], ["x"])
+    def test_real_build(self):
+        r = ia4a.build()
+        self.assertEqual(r["services"], 628)
+        self.assertEqual(len(r["ct_log"]["entries"]), 111)
+        self.assertGreater(r["official_badge"]["eligible"], 0)
+
+if __name__ == "__main__":
+    unittest.main()

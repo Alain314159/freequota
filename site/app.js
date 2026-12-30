@@ -14,7 +14,7 @@ const LS_SEEN_CHANGES = "freequota.seenChanges.v1";
 const state = {
   services: [], loaded: false, loadError: false,
   cat: "all", q: "", nocard: false, noexpire: false,
-  free: "all", access: "all", table: false, use: "all", sort: "relevance",
+  free: "all", access: "all", table: false, view: "cards", use: "all", sort: "relevance",
   commercial: false, notrain: false, noads: false, nowatermark: false, catAll: false, country: "",
   shown: PAGE_SIZE,
   compare: [],            // service ids, max MAX_COMPARE, order = column order
@@ -743,7 +743,7 @@ function cardHtml(s) {
     s.paid_models ? `<p class="notes">💳 Paid unlocks: ${esc(s.paid_models)}</p>` : "",
     decisionLines(s),
     s.decision_notes ? `<p class="notes decision-notes">${esc(s.decision_notes)}</p>` : "",
-    s.benchmark ? `<p class="benchmark notes">📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : "",
+    s.benchmark ? `<p class="benchmark notes"><strong>Benchmark (quality, not free quota):</strong> 📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : "",
     s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">regions source</a>)</span>` : ""}</p>` : "",
     s.notes ? `<p class="notes">${esc(s.notes)}</p>` : "",
   ].join("");
@@ -755,13 +755,14 @@ function cardHtml(s) {
         ${cardActionsHtml(s)}
       </div>
       <p class="tagline">${esc(s.tagline)}</p>
-      <p class="limit">${esc(s.free_tier)}</p>
+      <p class="limit"><strong>Free quota:</strong> ${esc(s.free_tier)}</p>
       <div class="badges">${badges(s)}</div>
       ${more ? `<details class="card-more"><summary>More details</summary>${more}</details>` : ""}
       <p class="verified">Verified ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
     </article>`;
 }
 
+function summaryLineHtml(s){const card=s.card_required===false?"no card":s.card_required===true?"card required":"card unknown";return `<div class="summary-line"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a> · ${esc(categoryLabel(s.category))} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires||"expiry unknown")} · verified ${esc(s.verified_at||"—")}</div>`;}
 function tableRowHtml(s) {
   const benchSource = safeUrl(s.benchmark_source_url);
   return `
@@ -816,7 +817,7 @@ function syncUrl(push = false) {
     set("cat", state.cat !== "all" ? state.cat : "");
     set("sort", state.sort !== "relevance" ? state.sort : ""); set("country", state.country);
     for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
-    set("view", state.table ? "table" : "");
+    set("view", state.view && state.view!=="cards" ? state.view : "");
     set("compare", state.compare.length ? state.compare.join(",") : "");
     set("stack", state.sharedStack ? state.sharedStack.join(",") : "");
     if (push) history.pushState(null, "", url);
@@ -831,7 +832,7 @@ function readUrlState() {
   state.noexpire = params.get("noexpire") === "1";
   state.free = ["yes", "no"].includes(params.get("free")) ? params.get("free") : "all";
   state.access = ["api", "app", "both"].includes(params.get("access")) ? params.get("access") : "all";
-  state.table = params.get("view") === "table";
+  state.view = ["table","summary"].includes(params.get("view")) ? params.get("view") : "cards"; state.table = state.view==="table";
   state.cat = params.get("cat") || "all";
   state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
   state.country = /^[A-Z]{2}$/.test(params.get("country") || "") ? params.get("country") : "";
@@ -858,8 +859,8 @@ function reflectControls() {
   for (const k of ["commercial","notrain","noads","nowatermark"]) { const el = $("#"+k); if (el) el.checked = state[k]; }
   const view = $("#viewtoggle");
   if (view) {
-    view.textContent = state.table ? "View as cards" : "View as table";
-    view.setAttribute("aria-pressed", String(state.table));
+    view.textContent = state.view==="summary" ? "View as cards" : state.view==="table" ? "View: one-line summary" : "View as table";
+    view.setAttribute("aria-pressed", String(state.view!=="cards"));
   }
 }
 function shareUrl(param, ids) {
@@ -1159,14 +1160,14 @@ function render() {
     empty.hidden = list.length > 0;
     if (!list.length) empty.innerHTML = emptyHtml();
   }
-  grid.hidden = state.table;
+  grid.hidden = state.view==="table"; grid.classList.toggle("summary-list", state.view==="summary");
   const tablewrap = $("#tablewrap");
-  if (tablewrap) tablewrap.hidden = !state.table;
-  if (state.table) {
+  if (tablewrap) tablewrap.hidden = state.view!=="table";
+  if (state.view==="table") {
     const tbody = document.querySelector("#compare tbody");
     if (tbody) tbody.innerHTML = visible.map(tableRowHtml).join("");
   } else {
-    grid.innerHTML = visible.map(cardHtml).join("");
+    grid.innerHTML = visible.map(state.view==="summary"?summaryLineHtml:cardHtml).join("");
   }
   if (more) {
     const remaining = list.length - visible.length;
@@ -1245,10 +1246,8 @@ function bindControls() {
     state.shown = PAGE_SIZE; reflectControls(); syncUrl(true); render();
   });
   on("#viewtoggle", "click", (e) => {
-    state.table = !state.table;
-    sendEvent("feature_use", { key: state.table ? "view_table" : "view_cards" });
-    e.target.textContent = state.table ? "View as cards" : "View as table";
-    e.target.setAttribute("aria-pressed", String(state.table));
+    state.view = state.view==="cards" ? "table" : state.view==="table" ? "summary" : "cards"; state.table = state.view==="table";
+    sendEvent("feature_use", { key: "view_"+state.view }); reflectControls();
     syncUrl(true);
     render();
   });
