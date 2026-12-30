@@ -15,7 +15,13 @@ impossibly future verified_at dates, placeholder strings such as
 free_models: "None", benchmark/regions without their source URL (or
 vice versa), and cross-field contradictions (has_free_tier=true with
 a trial-only expires, has_free_tier=false with expires="never", a
-free_tier that starts "No free tier." while has_free_tier=true).
+free_tier that starts "No free tier." while has_free_tier=true,
+has_free_tier=true whose own text explicitly says trial/one-time
+only / no recurring free tier or plan, has_free_tier=false whose
+free_tier starts "Free tier" without a one-time/trial clarification,
+and changes.json schema breaks (summary starting with "{" -- a raw
+dict repr -- or containing "None ->", exact duplicate entries, or
+entries not sorted by date descending).
 
 Warnings (exit stays 0) are drift and review queues, not breakage:
 explicit-null vs missing counts per field (they mean different
@@ -25,12 +31,17 @@ non-canonical free-text expires values, tracking parameters or
 fragments in URLs, and entries marked has_free_tier=true whose own
 text mentions shutdown/discontinuation/closed sign-ups (dead-service
 risk a human must re-check; the text often describes a predecessor,
-so this is never auto-fixed). Null means "checked, not stated on an
+so this is never auto-fixed), has_free_tier=true entries whose text
+mentions trial/one-time credits without explicitly negating a
+recurring tier (often a recurring tier plus a one-time bonus --
+review queue with a count, not an error), and changes.json entries
+dated after the service's verified_at. Null means "checked, not stated on an
 official page"; a missing optional field means "not checked / not
 applicable". Both render the same, so the counts are printed split
 so neither can grow unnoticed.
 
 Usage: python3 scripts/validate.py [path/to/services.json]
+(a sibling changes.json next to the services file is validated too)
 """
 import ipaddress
 import json
@@ -129,6 +140,57 @@ def is_canonical_expires(value: str) -> bool:
     return value in CANONICAL_EXPIRES or bool(TRIAL_EXPIRES_RE.match(value))
 
 
+# Explicit text saying the offer is trial/one-time *only* (no standing
+# free tier). Keep in sync with _CLEAR_ONLY_RE / _expires_one_time_only
+# in scripts/export_dataset.py, which derives offer_type from the
+# same signals: explicit-only text with has_free_tier=true is an
+# error here and offer_type="unknown" there.
+EXPLICIT_TRIAL_OR_ONE_TIME_ONLY_RE = re.compile(
+    r"^(trial only|one-time trial)\b"
+    r"|\bno (recurring|perpetual|standing|ongoing) (monthly )?(free )?(tier|plan)\b"
+    r"|\bno recurring free\b",
+    re.IGNORECASE,
+)
+RECURRING_CUE_RE = re.compile(
+    r"\b(monthly|daily|weekly|per month|per day|per week|/month|/mo\b|"
+    r"/day|unlimited|forever|reset|every month|every day|each month|"
+    r"each day)\b",
+    re.IGNORECASE,
+)
+# Broader trial/one-time mention: often a recurring tier plus a
+# one-time bonus, so this is a counted review warning, never an error.
+TRIAL_OR_ONE_TIME_MENTION_RE = re.compile(
+    r"\b(trial|one-time|one-off|sign-?up (?:credit|bonus)|"
+    r"welcome credits?|lifetime (?:credit|allowance|cap)|"
+    r"does not replenish|do not refresh|no refresh|does not renew|"
+    r"do not renew|never renew|no renewal)\b",
+    re.IGNORECASE,
+)
+
+
+def explicit_trial_or_one_time_only(s: dict) -> bool:
+    """Own text explicitly negates a standing free tier."""
+    free_tier = s.get("free_tier") if isinstance(s.get("free_tier"), str) else ""
+    expires = s.get("expires") if isinstance(s.get("expires"), str) else ""
+    return bool(EXPLICIT_TRIAL_OR_ONE_TIME_ONLY_RE.search(free_tier)
+                or re.match(r"trial \d", expires, re.IGNORECASE))
+
+
+def expires_one_time_only(s: dict) -> bool:
+    """expires says one-time/non-replenishing, free_tier shows no
+    recurring cue. Ambiguous enough to warn, not error: expires may
+    describe a credit that coexists with standing features."""
+    expires = (s.get("expires") or "").strip() \
+        if isinstance(s.get("expires"), str) else ""
+    if "unconfirmed" in expires.lower():
+        return False
+    if not re.match(r"one-time\b", expires, re.IGNORECASE) \
+            and "does not replenish" not in expires.lower():
+        return False
+    free_tier = s.get("free_tier") if isinstance(s.get("free_tier"), str) else ""
+    return not RECURRING_CUE_RE.search(free_tier)
+
+
 def normalised_name(name: str) -> str:
     """Case/punctuation/accent-insensitive name for duplicate checks."""
     decomposed = unicodedata.normalize("NFKD", name.lower())
@@ -185,7 +247,7 @@ def is_https_url(value: object) -> bool:
     return url_error(value) is None
 
 
-def validate(services: object) -> tuple[list[str], list[str]]:
+def validate(services: object, changes: object = None) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     if not isinstance(services, list):
@@ -204,6 +266,8 @@ def validate(services: object) -> tuple[list[str], list[str]]:
     stale_buckets: Counter = Counter()
     oldest_verified: date | None = None
     dead_risk: list[str] = []
+    trial_one_time_mentions: list[str] = []
+    verified_by_id: dict[str, str] = {}
     free_models_without_free_tier: list[str] = []
     noncanonical_expires = 0
     host_mismatch = 0
@@ -239,6 +303,8 @@ def validate(services: object) -> tuple[list[str], list[str]]:
             err("id", f"must be a strict slug ^[a-z0-9]+(-[a-z0-9]+)*$, got {sid!r}")
         else:
             seen_ids[sid] += 1
+            if isinstance(s.get("verified_at"), str):
+                verified_by_id[sid] = s["verified_at"]
         if isinstance(s.get("name"), str) and s["name"].strip():
             seen_names[normalised_name(s["name"])].append(str(label))
         if isinstance(s.get("category"), str):
@@ -417,6 +483,28 @@ def validate(services: object) -> tuple[list[str], list[str]]:
         if has_free is True and isinstance(s.get("free_tier"), str) \
                 and re.match(r"No free tier[.:]", s["free_tier"]):
             err("free_tier", "starts 'No free tier' but has_free_tier=true")
+        if has_free is True and explicit_trial_or_one_time_only(s):
+            err("free_tier", "text explicitly says trial/one-time only "
+                             "(no recurring free tier/plan) but "
+                             "has_free_tier=true; trial/one-time-only "
+                             "is has_free_tier=false, or the text must "
+                             "describe the standing free plan")
+        elif has_free is True and (
+                expires_one_time_only(s)
+                or TRIAL_OR_ONE_TIME_MENTION_RE.search(
+                    f"{s.get('free_tier') or ''} {expires or ''}")):
+            # Mixed/ambiguous: often recurring tier + one-time bonus.
+            # Counted warning below, not an error (would flag ~50).
+            trial_one_time_mentions.append(str(label))
+        if has_free is False and isinstance(s.get("free_tier"), str) \
+                and s["free_tier"].startswith("Free tier") \
+                and not re.search(r"one-time|one-off|\btrial\b",
+                                  f"{s['free_tier']} {expires or ''}",
+                                  re.IGNORECASE):
+            err("free_tier", "starts 'Free tier' but has_free_tier=false "
+                             "with no one-time/trial clarification; "
+                             "state the one-time/trial nature or flip "
+                             "has_free_tier")
         if has_free is True and isinstance(expires, str):
             for match in ISO_DATE_IN_TEXT.finditer(expires):
                 try:
@@ -485,12 +573,108 @@ def validate(services: object) -> tuple[list[str], list[str]]:
             f"shutdown/discontinued/closed sign-ups on {len(dead_risk)} entries: "
             f"{', '.join(dead_risk)}; re-verify each (some mention a predecessor)"
         )
+    if trial_one_time_mentions:
+        warnings.append(
+            f"trial/one-time mention: has_free_tier=true but own text "
+            f"mentions trial/one-time credits on "
+            f"{len(trial_one_time_mentions)} entries "
+            f"({', '.join(trial_one_time_mentions)}); often a recurring "
+            "tier plus a one-time bonus -- review, not auto-error; "
+            "explicit trial/one-time-only text is an error above"
+        )
+    if changes is not None:
+        change_errors, change_warnings = validate_changes(
+            changes, verified_by_id)
+        errors.extend(change_errors)
+        warnings.extend(change_warnings)
     if oldest_verified is not None:
         warnings.append(f"verified_at: oldest {oldest_verified} "
                         f"({(today - oldest_verified).days} days ago); "
                         + ", ".join(f">{t}d: {stale_buckets[t]}"
                                     for t in (90, 180, 365)))
 
+    return errors, warnings
+
+
+def validate_changes(changes: object,
+                     verified_by_id: dict[str, str]) -> tuple[list[str], list[str]]:
+    """Schema for data/changes.json (the public changes feed).
+
+    Errors: not a list of objects, missing/non-string date/service/
+    summary/source_url, malformed date, a summary that is a raw dict
+    repr (starts with "{") or contains "None ->" (an unrendered
+    diff), exact duplicate entries, or entries not sorted by date
+    descending. Summaries must be human sentences written from the
+    diff, never the diff object itself.
+    Warning: a change dated after its service's verified_at (the
+    feed claims a change newer than the last verification), counted
+    in one line. Entries without service_id cannot be checked that
+    way and are counted in the same line when it fires.
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not isinstance(changes, list):
+        return ["changes: top level: expected a JSON list"], warnings
+    seen_exact: Counter = Counter()
+    dates: list[str] = []
+    after_verified: list[str] = []
+    without_service_id = 0
+    for index, c in enumerate(changes):
+        label = f"changes[{index}]"
+        if not isinstance(c, dict):
+            errors.append(f"{label}: expected an object, "
+                          f"got {type(c).__name__}")
+            continue
+        if isinstance(c.get("service_id"), str):
+            label = f"changes[{index}] {c['service_id']}"
+        else:
+            without_service_id += 1
+        seen_exact[json.dumps(c, sort_keys=True, ensure_ascii=False)] += 1
+        for field in ("date", "service", "summary", "source_url"):
+            if not isinstance(c.get(field), str) or not c[field].strip():
+                errors.append(f"{label}: {field}: must be a non-empty string")
+        change_date = c.get("date")
+        if isinstance(change_date, str) and DATE_RE.match(change_date):
+            try:
+                date.fromisoformat(change_date)
+            except ValueError:
+                errors.append(f"{label}: date: not a real calendar "
+                              f"date: {change_date!r}")
+            else:
+                dates.append(change_date)
+                verified = verified_by_id.get(c.get("service_id") or "")
+                if verified and change_date > verified:
+                    after_verified.append(
+                        f"{c['service_id']} change {change_date} > "
+                        f"verified_at {verified}")
+        elif isinstance(change_date, str):
+            errors.append(f"{label}: date: must be YYYY-MM-DD, "
+                          f"got {change_date!r}")
+        summary = c.get("summary")
+        if isinstance(summary, str):
+            if summary.lstrip().startswith("{"):
+                errors.append(f"{label}: summary: starts with '{{' "
+                              "(raw dict repr); rewrite as a human "
+                              "sentence from the diff")
+            if "None ->" in summary:
+                errors.append(f"{label}: summary: contains 'None ->' "
+                              "(unrendered diff); state what was added "
+                              "in words")
+    duplicates = sum(n - 1 for n in seen_exact.values() if n > 1)
+    if duplicates:
+        errors.append(f"changes: {duplicates} exact duplicate "
+                      "entr" + ("y" if duplicates == 1 else "ies"))
+    if dates != sorted(dates, reverse=True):
+        errors.append("changes: entries must be sorted by date "
+                      "descending (newest first)")
+    if after_verified:
+        warnings.append(
+            f"changes: {len(after_verified)} change(s) dated after "
+            f"the service verified_at ({'; '.join(after_verified)}); "
+            "re-verify the entry or correct the change date"
+            + (f"; {without_service_id} change(s) without service_id "
+               "not checked" if without_service_id else "")
+        )
     return errors, warnings
 
 
@@ -520,7 +704,15 @@ def main(argv: list[str]) -> int:
     except Exception as e:
         print(f"error: cannot read {path}: {e}", file=sys.stderr)
         return 1
-    errors, warnings = validate(services)
+    changes = None
+    changes_path = path.parent / "changes.json"
+    if changes_path.exists():
+        try:
+            changes = load_services(changes_path)
+        except Exception as e:
+            print(f"error: cannot read {changes_path}: {e}", file=sys.stderr)
+            return 1
+    errors, warnings = validate(services, changes)
     for warning in warnings:
         print(f"warning: {warning}")
     for error in errors:

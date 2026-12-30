@@ -8,6 +8,7 @@ Only writes under site/ (generated pages/assets + feed.xml + sitemap.xml +
 _headers + 404.html), and prunes stale generated page directories.
 Never touches site/index.html, app.js or styles.css.
 """
+import ast
 import hashlib
 import html
 import io
@@ -80,6 +81,127 @@ def trunc(text, limit=160):
     if len(text) <= limit:
         return text
     return text[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
+# ------------------------------------------- human change summaries
+# changes.json summaries sometimes carry a raw Python-dict string
+# ({'free_tier': 'old -> new', 'check_url': ...}). Readers must never see
+# that: render one plain sentence per field, suppress internal fields
+# (check_url, run ids) wherever they appear, and never invent a value.
+_CHANGE_FIELD_LABELS = {
+    "en": {"free_tier": "Free tier", "paid_from": "Paid plans start",
+           "card_required": "Card required", "has_free_tier": "Has a free tier",
+           "expires": "Expiry", "notes": "Notes", "paid_models": "Paid models",
+           "free_models": "Free models", "source_url": "Official source",
+           "verified_at": "Verified", "tagline": "Tagline",
+           "access_type": "Access", "category": "Category",
+           "trains_on_data_free": "Trains on free-tier data",
+           "context_window": "Context window", "quality_tier": "Quality tier"},
+    "es": {"free_tier": "Nivel gratuito", "paid_from": "Planes de pago desde",
+           "card_required": "Tarjeta requerida",
+           "has_free_tier": "Tiene nivel gratuito", "expires": "Vencimiento",
+           "notes": "Notas", "paid_models": "Modelos de pago",
+           "free_models": "Modelos gratuitos", "source_url": "Fuente oficial",
+           "verified_at": "Verificado", "tagline": "Descripción",
+           "access_type": "Acceso", "category": "Categoría",
+           "trains_on_data_free": "Entrena con datos del nivel gratuito",
+           "context_window": "Ventana de contexto",
+           "quality_tier": "Nivel de calidad"},
+}
+_CHANGE_SUPPRESS = {"check_url", "run_id", "dispatch_run", "run", "id",
+                    "service_id", "archive_url"}
+
+
+def _scrub_change_text(text):
+    text = re.sub(r"\(?\b(?:dispatch\s+)?run\s+\d{5,}\b[^)]*\)?",
+                  "", str(text or ""))
+    text = re.sub(r"\bcheck_url\b", "automated-check page", text)
+    text = re.sub(r"\s{2,}", " ", text).strip(" ;,")
+    return text
+
+
+def _change_value(field, value, lang):
+    value = _scrub_change_text(value)
+    low = value.lower()
+    if low in ("none", "null", ""):
+        return "no consta" if lang == "es" else "not stated"
+    if field in ("card_required", "has_free_tier", "trains_on_data_free"):
+        if low.startswith("true"):
+            rest = value[4:].strip()
+            return ("sí" if lang == "es" else "yes") + (f" {rest}" if rest else "")
+        if low.startswith("false"):
+            rest = value[5:].strip()
+            return "no" + (f" {rest}" if rest else "")
+    return value
+
+
+def human_change_summary(summary, lang="en"):
+    """Plain-language rendering of one changes.json summary (EN/ES labels;
+    the quoted before/after values keep their original wording)."""
+    text = str(summary or "").strip()
+    if not text:
+        return ""
+    labels = _CHANGE_FIELD_LABELS.get(lang, _CHANGE_FIELD_LABELS["en"])
+    fields = None
+    if text.startswith("{"):
+        try:
+            parsed = ast.literal_eval(text)
+            if isinstance(parsed, dict):
+                fields = [(str(k), str(v)) for k, v in parsed.items()]
+        except (ValueError, SyntaxError):
+            fields = None
+        if fields is None:
+            # Truncated dict string: recover the field chunks that exist.
+            starts = list(re.finditer(r"'([a-z_]+)'\s*:\s*'", text))
+            fields = []
+            for i, m in enumerate(starts):
+                end = starts[i + 1].start() if i + 1 < len(starts) else len(text)
+                chunk = text[m.end():end].strip()
+                chunk = re.sub(r"'\s*,?\s*$", "", chunk).strip()
+                if i + 1 == len(starts) and chunk and not chunk.endswith(
+                        (".", ")", "}")):
+                    chunk += "…"  # source summary itself was truncated
+                fields.append((m.group(1), chunk))
+    if fields is None:
+        return _scrub_change_text(text)
+    parts = []
+    for field, value in fields:
+        if field in _CHANGE_SUPPRESS or "run" in field:
+            continue
+        label = labels.get(field, field.replace("_", " ").capitalize())
+        if field == "source_url":
+            parts.append("Enlace de la fuente oficial actualizado."
+                         if lang == "es" else "Official source link updated.")
+            continue
+        value = _scrub_change_text(value)
+        if " -> " in value:
+            old, new = value.split(" -> ", 1)
+            old = _change_value(field, old, lang)
+            new = _change_value(field, new, lang)
+            if lang == "es":
+                parts.append(f"{label}: antes «{old}»; ahora «{new}».")
+            else:
+                parts.append(f"{label}: was \u201c{old}\u201d; now \u201c{new}\u201d.")
+        elif value:
+            parts.append(f"{label}: {_change_value(field, value, lang)}.")
+    if not parts:
+        return ("Metadatos de la ficha actualizados (sin cambio del nivel "
+                "gratuito)." if lang == "es" else
+                "Listing metadata updated (no free-tier change).")
+    return " ".join(parts)
+
+
+def dedupe_changes(entries):
+    """Drop exact duplicates (same date, service, summary and source)."""
+    seen, out = set(), []
+    for c in entries:
+        key = (c.get("date"), c.get("service_id") or c.get("service"),
+               c.get("summary") or c.get("change"), c.get("source_url"))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(c)
+    return out
 
 
 # ------------------------------------------- text-fragment source links
@@ -246,7 +368,7 @@ SUPPORT_LINE = (
 )
 SUPPORT_LINE_ES = (
     '<p>¿Te ahorró un nivel gratuito muerto? <a href="/#support">'
-    "♥ Apoyar FreeQuota</a> — las donaciones nunca afectan la "
+    "Apoyar (en inglés)</a> — las donaciones nunca afectan la "
     "clasificación.</p>"
 )
 
@@ -271,20 +393,35 @@ CLAIM_FREE_ES = ("Reclamar es gratis y no cambia la clasificación, el "
 
 def newsletter_form(lang="en"):
     es = lang == "es"
+    # All 59 categories as checkboxes (a multiple <select> is unusable on
+    # phones); none checked = every category, stated explicitly.
     cats = "".join(
-        f'<option value="{esc(c)}">{esc(category_label(c))}</option>'
-        for c in sorted({x.get("category") or "other" for x in services}))
+        f'<label><input type="checkbox" name="categories" '
+        f'value="{esc(c)}"> {esc(category_label(c, lang))}</label>'
+        for c in sorted({x.get("category") or "other" for x in services},
+                        key=lambda c: category_label(c, lang).lower()))
     consent = NEWSLETTER_CONSENT_ES if es else NEWSLETTER_CONSENT_EN
-    return f"""<form data-newsletter-form data-locale="{lang}">
+    cats_legend = ("Categorías (opcional: no marques ninguna para recibir "
+                   "todas las categorías; vacío = todas)" if es else
+                   "Categories (optional: tick none to get every category; "
+                   "empty = all)")
+    return f"""<style>
+.fq-form input:not([type="checkbox"]){{width:100%;font-size:16px;min-height:44px;box-sizing:border-box}}
+.fq-form button{{font-size:16px;min-height:44px}}
+.fq-form .fq-cats{{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}}
+.fq-form .fq-cats label{{display:flex;align-items:center;gap:8px;min-height:44px}}
+@media (max-width:480px){{.fq-form .fq-cats{{grid-template-columns:1fr 1fr}}}}
+</style>
+<form class="fq-form" data-newsletter-form data-locale="{lang}">
 <p><label>{'Correo' if es else 'Email'} <input type="email" name="email"
-required autocomplete="email" placeholder="you@example.com"></label></p>
-<p><label>{'Categorías (opcional; vacío = todas)' if es else 'Categories (optional; empty = all)'}
-<select name="categories" multiple size="6">{cats}</select></label></p>
+required autocomplete="email" inputmode="email" placeholder="you@example.com"></label></p>
+<fieldset><legend>{cats_legend}</legend>
+<div class="fq-cats">{cats}</div></fieldset>
 <p style="display:none" aria-hidden="true"><label>Website
 <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <p><label><input type="checkbox" name="consent" required> {esc(consent)}</label></p>
 <p><button type="submit">{'Suscribirme' if es else 'Subscribe'}</button>
-<span data-newsletter-status role="status"></span></p></form>
+<span data-newsletter-status role="status" aria-live="polite"></span></p></form>
 <script>
 document.querySelector("[data-newsletter-form]").addEventListener("submit", async function (e) {{
   e.preventDefault();
@@ -294,10 +431,12 @@ document.querySelector("[data-newsletter-form]").addEventListener("submit", asyn
     var r = await fetch("{WORKER}/api/newsletter/subscribe", {{method: "POST",
       headers: {{"Content-Type": "application/json"}},
       body: JSON.stringify({{email: f.email.value, consent: f.consent.checked,
-        categories: Array.from(f.categories.selectedOptions).map(function (o) {{ return o.value; }}),
+        categories: Array.from(f.querySelectorAll('input[name="categories"]:checked')).map(function (o) {{ return o.value; }}),
         locale: f.dataset.locale, website: f.website.value}})}});
     var d = await r.json();
-    st.textContent = d.note || d.error || ("HTTP " + r.status);
+    st.textContent = r.ok
+      ? "{'Revisa tu correo y confirma: sin ese clic no empieza nada.' if es else 'Check your email and confirm: nothing starts without that click.'}"
+      : ("{'Algo falló; inténtalo de nuevo.' if es else 'Something went wrong; please retry.'}" + " (HTTP " + r.status + ")");
   }} catch (err) {{ st.textContent = "{'Error de red; inténtalo de nuevo.' if es else 'Network error; please retry.'}"; }}
 }});
 </script>"""
@@ -606,7 +745,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/es/account/">Cuenta</a> · <a href="/es/stack0/">Stack-0</a> '
             '· <a href="/es/quiz/">Quiz</a> '
             '· <a href="/es/privacy/">Privacidad</a> '
-            '· <a href="/#support">♥ Apoyar</a> '
+            '· <a href="/#support">Apoyar (en inglés)</a> '
             '· <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
             '· <a href="/" hreflang="en" lang="en">English</a> '
             f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
@@ -737,12 +876,128 @@ for slug, items in hub_items.items():
 _ACRONYMS = {"ai": "AI", "llm": "LLM", "api": "API", "ci": "CI",
              "ocr": "OCR", "cms": "CMS", "sms": "SMS"}
 
+# Human labels for every category / use case: raw slugs are values,
+# never visible text (mirrors site/retention.js categoryLabel).
+_CATEGORY_LABELS_EN = {
+    "ai-agents": "AI agents", "ai-app": "AI apps", "ai-audio": "AI audio",
+    "ai-coding": "AI coding", "ai-data": "AI data", "ai-design": "AI design",
+    "ai-ecommerce": "AI e-commerce", "ai-education": "AI education",
+    "ai-finance": "AI finance", "ai-health": "AI health",
+    "ai-image-editing": "AI image editing",
+    "ai-infra": "AI infrastructure", "ai-legal": "AI legal",
+    "ai-marketing": "AI marketing", "ai-presentations": "AI presentations",
+    "ai-productivity": "AI productivity", "ai-real-estate": "AI real estate",
+    "ai-resume": "AI resumes", "ai-support": "AI support",
+    "ai-translation": "AI translation", "ai-video": "AI video",
+    "ai-writing": "AI writing", "analytics": "Analytics",
+    "auth": "Authentication", "chat": "Chat", "ci": "CI/CD", "cms": "CMS",
+    "database": "Databases", "design": "Design", "docs": "Docs",
+    "email": "Email", "embeddings": "Embeddings",
+    "error-tracking": "Error tracking", "feature-flags": "Feature flags",
+    "forms": "Forms", "hosting": "Hosting", "image": "Images",
+    "llm-api": "LLM APIs", "maps": "Maps", "monitoring": "Monitoring",
+    "music-audio": "Music & audio", "observability": "Observability",
+    "ocr": "OCR", "other-dev": "Other developer tools",
+    "payments": "Payments", "queues": "Queues", "scheduling": "Scheduling",
+    "scraping": "Web scraping", "search-api": "Search APIs",
+    "secrets": "Secrets management", "security": "Security", "sms": "SMS",
+    "speech": "Speech", "storage": "Storage", "testing": "Testing",
+    "translation": "Translation", "uptime": "Uptime monitoring",
+    "video": "Video", "workflow-automation": "Workflow automation",
+}
+_CATEGORY_LABELS_ES = {
+    "ai-agents": "Agentes de IA", "ai-app": "Apps de IA",
+    "ai-audio": "Audio con IA", "ai-coding": "Programación con IA",
+    "ai-data": "Datos con IA", "ai-design": "Diseño con IA",
+    "ai-ecommerce": "Comercio electrónico con IA",
+    "ai-education": "Educación con IA", "ai-finance": "Finanzas con IA",
+    "ai-health": "Salud con IA",
+    "ai-image-editing": "Edición de imágenes con IA",
+    "ai-infra": "Infraestructura de IA", "ai-legal": "Legal con IA",
+    "ai-marketing": "Marketing con IA",
+    "ai-presentations": "Presentaciones con IA",
+    "ai-productivity": "Productividad con IA",
+    "ai-real-estate": "Inmobiliaria con IA",
+    "ai-resume": "Currículums con IA", "ai-support": "Soporte con IA",
+    "ai-translation": "Traducción con IA", "ai-video": "Vídeo con IA",
+    "ai-writing": "Escritura con IA", "analytics": "Analítica",
+    "auth": "Autenticación", "chat": "Chat", "ci": "CI/CD", "cms": "CMS",
+    "database": "Bases de datos", "design": "Diseño", "docs": "Documentos",
+    "email": "Correo", "embeddings": "Embeddings",
+    "error-tracking": "Seguimiento de errores",
+    "feature-flags": "Feature flags", "forms": "Formularios",
+    "hosting": "Alojamiento web", "image": "Imágenes",
+    "llm-api": "API de LLM", "maps": "Mapas", "monitoring": "Monitorización",
+    "music-audio": "Música y audio", "observability": "Observabilidad",
+    "ocr": "OCR", "other-dev": "Otras herramientas de desarrollo",
+    "payments": "Pagos", "queues": "Colas",
+    "scheduling": "Citas y horarios", "scraping": "Extracción web",
+    "search-api": "API de búsqueda", "secrets": "Gestión de secretos",
+    "security": "Seguridad", "sms": "SMS", "speech": "Voz",
+    "storage": "Almacenamiento", "testing": "Pruebas",
+    "translation": "Traducción",
+    "uptime": "Monitorización de disponibilidad", "video": "Vídeo",
+    "workflow-automation": "Automatización de flujos",
+}
+_USE_CASE_LABELS_EN = {
+    "agents": "Agents", "analytics": "Analytics", "auth": "Authentication",
+    "automation": "Automation", "career": "Career", "chat": "Chat",
+    "ci": "CI/CD", "cms": "CMS", "code": "Coding", "data": "Data",
+    "database": "Databases", "design": "Design", "docs": "Documents",
+    "ecommerce": "E-commerce", "email": "Email", "finance": "Finance",
+    "forms": "Forms", "health": "Health", "hosting": "Hosting",
+    "images": "Images", "legal": "Legal", "maps": "Maps",
+    "marketing": "Marketing", "meetings": "Meetings",
+    "monitoring": "Monitoring", "music": "Music", "payments": "Payments",
+    "presentations": "Presentations", "productivity": "Productivity",
+    "queues": "Queues", "real-estate": "Real estate",
+    "realtime": "Realtime", "research": "Research",
+    "scheduling": "Scheduling", "security": "Security",
+    "storage": "Storage", "study": "Study", "support": "Support",
+    "testing": "Testing", "translate": "Translation", "video": "Video",
+    "voice": "Voice", "write": "Writing",
+}
+_USE_CASE_LABELS_ES = {
+    "agents": "Agentes", "analytics": "Analítica", "auth": "Autenticación",
+    "automation": "Automatización", "career": "Carrera profesional",
+    "chat": "Chat", "ci": "CI/CD", "cms": "CMS", "code": "Programación",
+    "data": "Datos", "database": "Bases de datos", "design": "Diseño",
+    "docs": "Documentos", "ecommerce": "Comercio electrónico",
+    "email": "Correo", "finance": "Finanzas", "forms": "Formularios",
+    "health": "Salud", "hosting": "Alojamiento web", "images": "Imágenes",
+    "legal": "Legal", "maps": "Mapas", "marketing": "Marketing",
+    "meetings": "Reuniones", "monitoring": "Monitorización",
+    "music": "Música", "payments": "Pagos",
+    "presentations": "Presentaciones", "productivity": "Productividad",
+    "queues": "Colas", "real-estate": "Inmobiliaria",
+    "realtime": "Tiempo real", "research": "Investigación",
+    "scheduling": "Citas y horarios", "security": "Seguridad",
+    "storage": "Almacenamiento", "study": "Estudio", "support": "Soporte",
+    "testing": "Pruebas", "translate": "Traducción", "video": "Vídeo",
+    "voice": "Voz", "write": "Escritura",
+}
 
-def category_label(category):
-    # Word-wise acronym handling: a blanket replace("ai", "AI") would
-    # mangle e.g. "email" into "emAIl".
-    return " ".join(_ACRONYMS.get(w, w)
-                    for w in (category or "service").split("-"))
+
+def _humanize_slug(slug):
+    return " ".join(_ACRONYMS.get(w, w.capitalize())
+                    for w in (slug or "service").split("-"))
+
+
+def category_label(category, lang="en"):
+    labels = _CATEGORY_LABELS_ES if lang == "es" else _CATEGORY_LABELS_EN
+    return (labels.get(category) or _CATEGORY_LABELS_EN.get(category)
+            or _humanize_slug(category))
+
+
+def use_case_label(use_case, lang="en"):
+    labels = _USE_CASE_LABELS_ES if lang == "es" else _USE_CASE_LABELS_EN
+    return (labels.get(use_case) or _USE_CASE_LABELS_EN.get(use_case)
+            or _humanize_slug(use_case))
+
+
+def use_cases_label(service, lang="en"):
+    return ", ".join(use_case_label(u, lang)
+                     for u in (service.get("use_cases") or []))
 
 
 def access_label(s):
@@ -977,7 +1232,7 @@ for s in services:
         ("Context window", s.get("context_window")),
         ("Access", access_label(s)),
         ("Category", category_label(s.get("category"))),
-        ("Use cases", ", ".join(s.get("use_cases") or [])),
+        ("Use cases", use_cases_label(s)),
         ("Specialty", s.get("specialty")),
     ]
     quality_rows = [
@@ -1070,12 +1325,19 @@ for s in services:
         trap_items += ("<li><strong>Not stated on the official page:</strong> "
                        + esc(", ".join(_unknown)) + ".</li>")
     if _trap.get("generosity_score") is not None:
+        _gmin = _trap.get("generosity_score_min", _trap["generosity_score"])
+        _gmax = _trap.get("generosity_score_max", _trap["generosity_score"])
+        _grange = (f"known points; possible range {esc(_gmin)}–{esc(_gmax)} "
+                   f"if unknown inputs were unfavourable/favourable; "
+                   if _gmax != _gmin else "")
         trap_items += (
             f"<li><strong>Generosity score:</strong> "
             f"{esc(_trap['generosity_score'])}/100 "
             f"{'provisional, ' if (_trap.get('generosity_coverage') or 0) < 1 else ''}"
+            f"{_grange}"
             f"data coverage {esc(round((_trap.get('generosity_coverage') or 0) * 100))}%; "
-            f"public formula, never sold; measures terms — free tier, no card, expiry, commercial use, ads/training — not quota size)</li>"
+            f"basis: {esc(_trap.get('generosity_basis') or 'terms_not_quota')}; "
+            f"public formula, never sold; measures terms — free tier, no card, expiry, commercial use, ads/training — not quota size</li>"
         )
     if _trap.get("freshness_score") is not None:
         trap_items += (
@@ -1114,20 +1376,52 @@ for s in services:
     )
     follow_section = (
         '<section aria-label="Follow verified changes">'
-        f'<form data-follow-form data-service="{esc(s["id"])}">'
+        f'<form data-follow-form data-service="{esc(s["id"])}" novalidate '
+        'data-msg-required-en="Enter an address first." '
+        'data-msg-required-es="Escribe una dirección primero." '
+        'data-msg-email-en="Enter a valid email address (you@example.com)." '
+        'data-msg-email-es="Escribe un correo válido (tu@ejemplo.com)." '
+        'data-msg-webhook-en="Enter a valid https webhook URL." '
+        'data-msg-webhook-es="Escribe una URL de webhook https válida." '
+        'data-msg-consent-en="Tick the consent box first." '
+        'data-msg-consent-es="Marca el consentimiento primero.">'
         f'<p><strong>Follow {esc(s["name"])}</strong> — get an alert only '
         "when a <em>verified</em> free-tier change is published (before/"
         "after when stated, official source, date). No newsletter, no "
         "spam; one-click unsubscribe in every alert.</p>"
-        '<label>Channel <select name="channel">'
+        '<label>Channel <select name="channel" '
+        'onchange="var t=this.form.target,w=this.value===\'webhook\';'
+        "t.type=w?'url':'email';t.inputMode=w?'url':'email';"
+        "t.autocomplete=w?'url':'email';"
+        "t.placeholder=w?'https://example.com/hook':'you@example.com'\">"
         '<option value="email">Email</option>'
         '<option value="webhook">Webhook (https)</option></select></label> '
-        '<label>Address <input name="target" required '
-        'placeholder="you@example.com or https://…"></label> '
+        '<label>Address <input type="email" inputmode="email" '
+        'autocomplete="email" name="target" required '
+        'placeholder="you@example.com"></label> '
         '<label><input type="checkbox" name="consent" required> '
         "I consent to alerts for this service only</label> "
         '<button type="submit">Follow</button> '
-        '<span data-follow-status role="status"></span></form></section>'
+        '<span data-follow-status role="status" aria-live="polite"></span>'
+        '</form>'
+        # Client validation in capture phase, before analytics.js (bubble
+        # phase on document) can fetch; messages come from data attributes.
+        '<script>(function(){var f=document.querySelector("[data-follow-form]");'
+        'if(!f)return;f.addEventListener("submit",function(e){'
+        'var es=document.documentElement.lang==="es",'
+        'out=f.querySelector("[data-follow-status]"),'
+        'ch=f.channel.value,v=f.target.value.trim(),msg="";'
+        'if(!v)msg=f.dataset[es?"msgRequiredEs":"msgRequiredEn"];'
+        'else if(ch==="email"&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v))'
+        'msg=f.dataset[es?"msgEmailEs":"msgEmailEn"];'
+        'else if(ch==="webhook"){try{var u=new URL(v);'
+        'if(u.protocol!=="https:")throw 0;}catch(_){'
+        'msg=f.dataset[es?"msgWebhookEs":"msgWebhookEn"];}}'
+        'if(!msg&&!f.consent.checked)'
+        'msg=f.dataset[es?"msgConsentEs":"msgConsentEn"];'
+        'if(msg){e.preventDefault();e.stopPropagation();'
+        'out.textContent=msg;f.target.focus();}},true);})();</script>'
+        '</section>'
     )
     owner_badge = (
         f'<p>Embed the dated verified badge: <code>[![{esc(s["name"])} '
@@ -1155,10 +1449,11 @@ for s in services:
     )
     _hist = [c for c in changes if c.get("service_id") == s["id"]
              or (c.get("service") or "").lower() == s["name"].lower()]
+    _hist = dedupe_changes(_hist)
     _hist.sort(key=lambda c: c.get("date") or "", reverse=True)
     history_html = ("<section id='history'><h2>Verified change history</h2>"
         + ("<ul>" + "".join(
-            f"<li><time>{esc(c.get('date'))}</time> — {esc(c.get('summary'))}"
+            f"<li><time>{esc(c.get('date'))}</time> — {esc(human_change_summary(c.get('summary')))}"
             + (f" <a href=\"{esc(safe_https_url(c['source_url']))}\" rel=\"noopener\">official source</a>"
                if safe_https_url(c.get("source_url")) else "")
             + (f" <a href=\"{esc(safe_https_url(c['archive_url']))}\" rel=\"noopener\">archived evidence</a>" if safe_https_url(c.get("archive_url")) else "")
@@ -1346,7 +1641,7 @@ for s in TOP_ALTERNATIVES:
         f"<p>{status}</p>"
         f"<p>The {len(alts)} services below are the closest matches in the "
         "FreeQuota dataset, matched by shared use cases "
-        f"({esc(', '.join(s.get('use_cases') or []))}) and category "
+        f"({esc(use_cases_label(s))}) and category "
         f"({esc(category_label(s.get('category')))}), with services that "
         "have a real free tier first and then by recorded quality tier "
         "(frontier, strong, good, basic). This is a dataset match, not a "
@@ -1415,7 +1710,7 @@ COMPARE_FIELDS = [
     ("Context window", lambda s: s.get("context_window")),
     ("Access", access_label),
     ("Category", lambda s: category_label(s.get("category"))),
-    ("Use cases", lambda s: ", ".join(s.get("use_cases") or [])),
+    ("Use cases", lambda s: use_cases_label(s)),
     ("Specialty", lambda s: s.get("specialty")),
     ("Commercial use on free tier", lambda s: decision_value(s, "commercial_use_free")),
     ("Trains on free-tier data", lambda s: decision_value(s, "trains_on_data_free")),
@@ -1545,7 +1840,8 @@ es_landing_body = (
     "nivel gratuito. Cada dato se verifica en la página oficial del "
     "servicio, con los límites concretos, si pide tarjeta y cuándo vence.</p>"
     + ES_DATA_NOTE
-    + '<form action="/" method="get" role="search">'
+    + '<form action="/?lang=es" method="get" role="search">'
+      '<input type="hidden" name="lang" value="es">'
       '<label>Buscar en el directorio (buscador en inglés) '
       '<input type="search" name="q" placeholder="p. ej. crear fotos, '
       'make music, code for free"></label> '
@@ -1686,8 +1982,8 @@ for s in TOP_ALTERNATIVES:
         + ES_DATA_NOTE
         + f"<p>Los {len(alts)} servicios siguientes son las coincidencias "
           "más cercanas en los datos de FreeQuota, por casos de uso "
-          f"compartidos ({esc(', '.join(s.get('use_cases') or []))}) y "
-          f"categoría ({esc(category_label(s.get('category')))}), primero "
+          f"compartidos ({esc(use_cases_label(s, 'es'))}) y "
+          f"categoría ({esc(category_label(s.get('category'), 'es'))}), primero "
           "los que tienen nivel gratuito real y luego por nivel de "
           "calidad registrado (frontier, strong, good, basic). Es una "
           "coincidencia de datos, no una clasificación manual, y el pago "
@@ -1844,26 +2140,59 @@ def change_service_id(c):
 
 
 sorted_changes = sorted(
-    changes,
+    dedupe_changes(changes),
     key=lambda c: (c.get("date") or "", (c.get("service") or "").lower()),
     reverse=True,
 )
 
-change_rows = []
-for c in sorted_changes:
-    sid = change_service_id(c)
-    name = esc(c.get("service"))
-    if sid:
-        name = f"<a href='/services/{esc(sid)}/'><b>{name}</b></a>"
-    else:
-        name = f"<b>{name}</b>"
-    source = ""
-    if safe_https_url(c.get("source_url")):
-        source = f" · <a href=\"{esc(safe_https_url(c['source_url']))}\" rel=\"noopener\">source</a>"
-    change_rows.append(
-        f"<div class='change'><b>{esc(c.get('date'))}</b> · {name} — "
-        f"{esc(c.get('summary') or c.get('change') or '')}{source}</div>"
-    )
+
+def change_rows_html(entries, lang="en"):
+    """Human rows grouped by same day + service; exact duplicates and
+    duplicate rendered sentences inside a group are shown once."""
+    groups, order = {}, []
+    for c in dedupe_changes(entries):
+        key = (c.get("date"), c.get("service_id")
+               or change_service_id(c) or (c.get("service") or "").lower())
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(c)
+    rows = []
+    source_word = "fuente oficial" if lang == "es" else "official source"
+    for key in order:
+        items = groups[key]
+        first = items[0]
+        sid = change_service_id(first)
+        name = esc(first.get("service"))
+        if sid:
+            name = f"<a href='/services/{esc(sid)}/'><b>{name}</b></a>"
+        else:
+            name = f"<b>{name}</b>"
+        seen_text, bullets = set(), []
+        for c in items:
+            text = human_change_summary(
+                c.get("summary") or c.get("change") or "", lang)
+            if not text or text in seen_text:
+                continue
+            seen_text.add(text)
+            source = ""
+            if safe_https_url(c.get("source_url")):
+                source = (f" · <a href=\"{esc(safe_https_url(c['source_url']))}\" "
+                          f"rel=\"noopener\">{source_word}</a>")
+            bullets.append(f"<li>{esc(text)}{source}</li>")
+        if len(bullets) == 1:
+            rows.append(
+                f"<div class='change'><b>{esc(first.get('date'))}</b> · "
+                f"{name} — {bullets[0][4:-5]}</div>")
+        elif bullets:
+            rows.append(
+                f"<div class='change'><b>{esc(first.get('date'))}</b> · "
+                f"{name}<ul>{''.join(bullets)}</ul></div>")
+    return rows
+
+
+change_rows = change_rows_html(sorted_changes, "en")
+change_rows_es = change_rows_html(sorted_changes, "es")
 changes_body = (
     "<h1>Free tier changes &amp; cuts</h1>"
     "<p class='sub'>Tracked free-tier changes, newest first. "
@@ -1893,7 +2222,7 @@ written += write_if_changed(
          "<a href='/es/changes/weekly/'>informes semanales</a> y las "
          "<a href='/es/statistics/'>estadísticas</a>. Los resúmenes de "
          "cada cambio se muestran en su texto original en inglés.</p>"
-         + "".join(change_rows) + SUPPORT_LINE_ES,
+         + "".join(change_rows_es) + SUPPORT_LINE_ES,
          "/es/changes/", lang="es",
          alternates=(("en", "/changes/"), ("es", "/es/changes/"))),
 )
@@ -1914,7 +2243,7 @@ for _mon, _sun, _items in _weekly:
     for _lang in ("en", "es"):
         _labels = WEEKLY_LABELS[_lang]
         _rows = []
-        for c in _items:
+        for c in dedupe_changes(_items):
             sid = change_service_id(c)
             name = esc(c.get("service"))
             if sid:
@@ -1926,7 +2255,7 @@ for _mon, _sun, _items in _weekly:
                 source = (f" · <a href=\"{esc(safe_https_url(c['source_url']))}\" "
                           f"rel=\"noopener\">{'fuente oficial' if _lang=='es' else 'official source'}</a>")
             _rows.append(f"<div class='change'><b>{esc(c.get('date'))}</b> · {name} "
-                         f"[{esc(_labels[c['kind']])}] — {esc(c.get('summary') or c.get('change') or '')}{source}</div>")
+                         f"[{esc(_labels[c['kind']])}] — {esc(human_change_summary(c.get('summary') or c.get('change') or '', _lang))}{source}</div>")
         _summary = "".join(f"<li>{esc(_labels[t])}: {_counts[t]}</li>"
                            for t in WEEKLY_TYPES if _counts[t])
         if _lang == "es":
@@ -2424,7 +2753,7 @@ for c in _changes_2026:
 _month_rows = "".join(
     f"<tr><td>{esc(m)}</td><td>{n}</td></tr>" for m, n in sorted(_months.items()))
 _event_rows = []
-for c in _events_2026:
+for c in dedupe_changes(_events_2026):
     sid = change_service_id(c)
     name = esc(c.get("service"))
     if sid:
@@ -2437,7 +2766,7 @@ for c in _events_2026:
                   "rel=\"noopener\">source</a>")
     _event_rows.append(
         f"<div class='change'><b>{esc(c.get('date'))}</b> · {name} — "
-        f"{esc(c.get('summary') or '')}{source}</div>")
+        f"{esc(human_change_summary(c.get('summary') or ''))}{source}</div>")
 recap_body = f"""<h1>Free tier changes in 2026: the recap</h1>
 <p class="sub">The documented free-tier cuts, shutdowns and rare
 expansions of 2026, from FreeQuota's change log — each with its
@@ -2504,13 +2833,14 @@ for c in sorted_changes:
     sid = change_service_id(c)
     link = f"{BASE}/services/{sid}/" if sid else (safe_https_url(c.get("source_url")) or BASE + "/changes/")
     summary = c.get("summary") or c.get("change") or ""
+    summary = human_change_summary(summary)
     description = summary
     if safe_https_url(c.get("source_url")):
         description += f" Source: {safe_https_url(c['source_url'])}"
     # GUID must be unique per entry: same-day same-service changes used to
     # collide (date+service only), so append a short summary hash.
     digest = hashlib.sha1(
-        f"{c.get('date')}|{c.get('service')}|{summary}|{link}".encode()
+        f"{c.get('date')}|{c.get('service')}|{c.get('summary') or c.get('change') or ''}|{link}".encode()
     ).hexdigest()[:8]
     guid = re.sub(r"[^a-z0-9]+", "-", f"{c.get('date')}-{c.get('service')}".lower()).strip("-") + "-" + digest
     rss_items.append(
@@ -3639,19 +3969,28 @@ if the free tier disappears from the dataset. It updates automatically
 when the dataset is re-verified; you never edit the embed. Replace
 <code>google-gemini-api</code> with your service id (the slug in your
 FreeQuota page URL, <code>/services/&lt;id&gt;/</code>). Example
-(verified {_badge_example.get("verified_at", "")}):</p>
+(the date on it is whatever the dataset currently says):</p>
 <p><img src="{WORKER}/badge/google-gemini-api.svg"
+onerror="this.onerror=null;this.src='/badge/free-tier-verified.svg'"
 alt="free tier badge example"></p>
+<p>If the live badge cannot load, the HTML snippet below falls back to
+the static badge automatically. <strong>Recommended no-dependency
+option:</strong> the <a href="#static-badge">static badge</a> further
+down — it makes no live request to our worker at all, so it can never
+break if the worker is down; the trade-off is that it carries no
+verification date.</p>
 <p>Markdown:</p>
 <pre><code>[![Free tier verified by FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge/free-tier-verified.svg'" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <p>Every service page also carries its own ready-to-copy embed snippet
 with its id and date filled in. A badge is never sold and never affects
 ranking or verification — it only reports what the dataset already
 says, dated.</p>
-<h2>Static badge</h2>
-<p>Undated, for sites that prefer no live request:</p>
+<h2 id="static-badge">Static badge (recommended, no dependency)</h2>
+<p>Undated and dependency-free: no live request to our worker, nothing
+to break if it is down. Recommended unless you specifically want the
+dated live badge above:</p>
 <p><img src="/badge/free-tier-verified.svg"
 alt="free tier: verified by FreeQuota"></p>
 <pre><code>[![Free tier verified by FreeQuota]({BASE}/badge/free-tier-verified.svg)]({BASE}/)</code></pre>
@@ -3687,19 +4026,26 @@ si el nivel gratuito desaparece de los datos. Se actualiza sola cuando
 los datos se reverifican; nunca editas el código insertado. Sustituye
 <code>google-gemini-api</code> por el id de tu servicio (el slug de tu
 URL en FreeQuota, <code>/services/&lt;id&gt;/</code>). Ejemplo
-(verificado el {_badge_example.get("verified_at", "")}):</p>
+(la fecha que muestra es la que digan los datos en ese momento):</p>
 <p><img src="{WORKER}/badge/google-gemini-api.svg"
+onerror="this.onerror=null;this.src='/badge/free-tier-verified.svg'"
 alt="ejemplo de insignia de nivel gratuito"></p>
+<p>Si la insignia viva no puede cargar, el código HTML de abajo cae
+automáticamente a la insignia estática. <strong>Opción recomendada sin
+dependencia:</strong> la <a href="#insignia-estatica">insignia
+estática</a> de más abajo: no hace ninguna petición viva a nuestro
+worker, así que nunca se rompe si el worker cae; a cambio no lleva
+fecha de verificación.</p>
 <p>Markdown:</p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota]({WORKER}/badge/google-gemini-api.svg)]({BASE}/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="{BASE}/services/google-gemini-api/"&gt;&lt;img src="{WORKER}/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='{BASE}/badge/free-tier-verified.svg'" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <p>Cada ficha de servicio lleva también su propio código listo para
 copiar, con su id y su fecha. La insignia nunca se vende y nunca afecta
 la clasificación ni la verificación: solo informa, con fecha, de lo que
 los datos ya dicen.</p>
-<h2>Insignia estática</h2>
-<p>Sin fecha, para webs que prefieren no hacer una petición viva:</p>
+<h2 id="insignia-estatica">Insignia estática (recomendada, sin dependencia)</h2>
+<p>Sin fecha y sin dependencia: ninguna petición viva a nuestro worker, nada que se rompa si cae. Recomendada salvo que quieras específicamente la insignia viva con fecha de arriba:</p>
 <p><img src="/badge/free-tier-verified.svg"
 alt="nivel gratuito: verificado por FreeQuota"></p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota]({BASE}/badge/free-tier-verified.svg)]({BASE}/es/)</code></pre>

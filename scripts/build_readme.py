@@ -213,10 +213,11 @@ def main() -> None:
     (ROOT / "README.md").write_text("\n".join(lines))
     site_data = ROOT / "site/data"
     site_data.mkdir(exist_ok=True)
-    # Site dataset copy is enriched (generosity/completeness/watermark)
+    # Site dataset copy is enriched (offer_type/generosity/completeness/watermark)
     # so card, compare, dataset and API show identical derived values.
     import sys as _sys
     _sys.path.insert(0, str(ROOT / "scripts"))
+    from export_dataset import enrich_derived as _enrich
     from export_dataset import listing_completeness as _lc
     _trap = {}
     _tf = ROOT / "data/trap-fields.json"
@@ -228,9 +229,10 @@ def main() -> None:
         e.setdefault("watermark_free", tr.get("watermark_free"))
         for k in ("commercial_use_free","trains_on_data_free","ads_free_tier","expires","quality_tier"):
             e.setdefault(k, None)
-        e["generosity_score"] = tr.get("generosity_score")
-        e["generosity_coverage"] = tr.get("generosity_coverage")
-        e["generosity_provisional"] = (tr.get("generosity_coverage") or 0) < 1
+        # offer_type + generosity (known points, min/max range,
+        # terms_not_quota basis; null when no free tier), identical
+        # to the dataset/API export.
+        _enrich(e, tr)
         c = _lc(e)
         e["listing_completeness_percent"] = c["percent"]
         e["listing_completeness_missing"] = c["missing"]
@@ -243,11 +245,12 @@ def main() -> None:
     # (notes, benchmark, regions...) load lazily from services.json.
     import json as _json
     keep = ("id","name","category","tagline","free_tier","card_required","expires",
-            "url","source_url","verified_at","has_free_tier","access_type","paid_from",
+            "url","source_url","verified_at","has_free_tier","offer_type","access_type","paid_from",
             "use_cases","specialty","free_models","context_window","trains_on_data_free",
             "ads_free_tier","commercial_use_free","watermark_free","quality_tier",
             "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count",
             "generosity_score","generosity_coverage","generosity_provisional",
+            "generosity_score_min","generosity_score_max","generosity_basis",
             "listing_completeness_percent","listing_completeness_missing")
     lite = [{k: s[k] for k in keep if k in s and s[k] not in (None, "", [])} for s in enriched]
     (site_data / "services-lite.json").write_text(

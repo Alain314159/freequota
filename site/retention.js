@@ -15,8 +15,104 @@ export function isSustainableFree(s) {
   if (/\d{4}-\d{2}-\d{2}/.test(exp) && !/never/i.test(exp)) return false;
   return !TRIAL_RE.test(exp) && !TRIAL_RE.test(String(s.free_tier || ""));
 }
-const CAT_LABELS={ai:"AI",ci:"CI/CD",cms:"CMS",ocr:"OCR","tts-stt":"TTS/STT","llm-api":"LLM API","llm-chat":"LLM chat"};
-export const categoryLabel = c => CAT_LABELS[c] || String(c).replace(/-/g," ").replace(/\b(ai|api|llm|cms|ocr|tts|stt|ci)\b/gi,m=>m.toUpperCase()).replace(/^./,ch=>ch.toUpperCase());
+// Human labels for every category / use case in the dataset: raw slugs
+// (ai-image-editing, real-estate, ...) are values, never visible text.
+const CAT_LABELS_EN = {
+  "ai-agents":"AI agents","ai-app":"AI apps","ai-audio":"AI audio",
+  "ai-coding":"AI coding","ai-data":"AI data","ai-design":"AI design",
+  "ai-ecommerce":"AI e-commerce","ai-education":"AI education",
+  "ai-finance":"AI finance","ai-health":"AI health",
+  "ai-image-editing":"AI image editing","ai-infra":"AI infrastructure",
+  "ai-legal":"AI legal","ai-marketing":"AI marketing",
+  "ai-presentations":"AI presentations","ai-productivity":"AI productivity",
+  "ai-real-estate":"AI real estate","ai-resume":"AI resumes",
+  "ai-support":"AI support","ai-translation":"AI translation",
+  "ai-video":"AI video","ai-writing":"AI writing",analytics:"Analytics",
+  auth:"Authentication",chat:"Chat",ci:"CI/CD",cms:"CMS",
+  database:"Databases",design:"Design",docs:"Docs",email:"Email",
+  embeddings:"Embeddings","error-tracking":"Error tracking",
+  "feature-flags":"Feature flags",forms:"Forms",hosting:"Hosting",
+  image:"Images","llm-api":"LLM APIs",maps:"Maps",monitoring:"Monitoring",
+  "music-audio":"Music & audio",observability:"Observability",ocr:"OCR",
+  "other-dev":"Other developer tools",payments:"Payments",queues:"Queues",
+  scheduling:"Scheduling",scraping:"Web scraping","search-api":"Search APIs",
+  secrets:"Secrets management",security:"Security",sms:"SMS",
+  speech:"Speech",storage:"Storage",testing:"Testing",
+  translation:"Translation",uptime:"Uptime monitoring",video:"Video",
+  "workflow-automation":"Workflow automation",
+  ai:"AI","tts-stt":"TTS/STT","llm-chat":"LLM chat"};
+const CAT_LABELS_ES = {
+  "ai-agents":"Agentes de IA","ai-app":"Apps de IA","ai-audio":"Audio con IA",
+  "ai-coding":"Programación con IA","ai-data":"Datos con IA",
+  "ai-design":"Diseño con IA","ai-ecommerce":"Comercio electrónico con IA",
+  "ai-education":"Educación con IA","ai-finance":"Finanzas con IA",
+  "ai-health":"Salud con IA","ai-image-editing":"Edición de imágenes con IA",
+  "ai-infra":"Infraestructura de IA","ai-legal":"Legal con IA",
+  "ai-marketing":"Marketing con IA","ai-presentations":"Presentaciones con IA",
+  "ai-productivity":"Productividad con IA","ai-real-estate":"Inmobiliaria con IA",
+  "ai-resume":"Currículums con IA","ai-support":"Soporte con IA",
+  "ai-translation":"Traducción con IA","ai-video":"Vídeo con IA",
+  "ai-writing":"Escritura con IA",analytics:"Analítica",
+  auth:"Autenticación",chat:"Chat",ci:"CI/CD",cms:"CMS",
+  database:"Bases de datos",design:"Diseño",docs:"Documentos",email:"Correo",
+  embeddings:"Embeddings","error-tracking":"Seguimiento de errores",
+  "feature-flags":"Feature flags",forms:"Formularios",
+  hosting:"Alojamiento web",image:"Imágenes","llm-api":"API de LLM",
+  maps:"Mapas",monitoring:"Monitorización","music-audio":"Música y audio",
+  observability:"Observabilidad",ocr:"OCR",
+  "other-dev":"Otras herramientas de desarrollo",payments:"Pagos",
+  queues:"Colas",scheduling:"Citas y horarios",scraping:"Extracción web",
+  "search-api":"API de búsqueda",secrets:"Gestión de secretos",
+  security:"Seguridad",sms:"SMS",speech:"Voz",storage:"Almacenamiento",
+  testing:"Pruebas",translation:"Traducción",
+  uptime:"Monitorización de disponibilidad",video:"Vídeo",
+  "workflow-automation":"Automatización de flujos"};
+const humanize = slug => String(slug || "").split("-").map(w =>
+  ({ai:"AI",api:"API",llm:"LLM",cms:"CMS",ocr:"OCR",tts:"TTS",stt:"STT",
+    ci:"CI",sms:"SMS"}[w] || w.replace(/^./, ch => ch.toUpperCase()))).join(" ");
+export const categoryLabel = (c, lang) =>
+  (lang === "es" || lang === true ? CAT_LABELS_ES[c] : CAT_LABELS_EN[c]) ||
+  CAT_LABELS_EN[c] || humanize(c);
+const USE_LABELS_EN = {
+  agents:"Agents",analytics:"Analytics",auth:"Authentication",
+  automation:"Automation",career:"Career",chat:"Chat",ci:"CI/CD",cms:"CMS",
+  code:"Coding",data:"Data",database:"Databases",design:"Design",
+  docs:"Documents",ecommerce:"E-commerce",email:"Email",finance:"Finance",
+  forms:"Forms",health:"Health",hosting:"Hosting",images:"Images",
+  legal:"Legal",maps:"Maps",marketing:"Marketing",meetings:"Meetings",
+  monitoring:"Monitoring",music:"Music",payments:"Payments",
+  presentations:"Presentations",productivity:"Productivity",queues:"Queues",
+  "real-estate":"Real estate",realtime:"Realtime",research:"Research",
+  scheduling:"Scheduling",security:"Security",storage:"Storage",
+  study:"Study",support:"Support",testing:"Testing",translate:"Translation",
+  video:"Video",voice:"Voice",write:"Writing"};
+const USE_LABELS_ES = {
+  agents:"Agentes",analytics:"Analítica",auth:"Autenticación",
+  automation:"Automatización",career:"Carrera profesional",chat:"Chat",
+  ci:"CI/CD",cms:"CMS",code:"Programación",data:"Datos",
+  database:"Bases de datos",design:"Diseño",docs:"Documentos",
+  ecommerce:"Comercio electrónico",email:"Correo",finance:"Finanzas",
+  forms:"Formularios",health:"Salud",hosting:"Alojamiento web",
+  images:"Imágenes",legal:"Legal",maps:"Mapas",marketing:"Marketing",
+  meetings:"Reuniones",monitoring:"Monitorización",music:"Música",
+  payments:"Pagos",presentations:"Presentaciones",
+  productivity:"Productividad",queues:"Colas",
+  "real-estate":"Inmobiliaria",realtime:"Tiempo real",
+  research:"Investigación",scheduling:"Citas y horarios",
+  security:"Seguridad",storage:"Almacenamiento",study:"Estudio",
+  support:"Soporte",testing:"Pruebas",translate:"Traducción",
+  video:"Vídeo",voice:"Voz",write:"Escritura"};
+export const useCaseLabel = (u, lang) =>
+  (lang === "es" || lang === true ? USE_LABELS_ES[u] : USE_LABELS_EN[u]) ||
+  USE_LABELS_EN[u] || humanize(u);
+// All dataset categories (59 today), with the ones that have no verified
+// free tier flagged so callers can show them disabled instead of hiding
+// them (hiding would imply the category does not exist).
+export function allCategories(services) {
+  const free = new Set(services.filter(s => s.has_free_tier).map(s => s.category));
+  return [...new Set(services.map(s => s.category))].sort()
+    .map(category => ({ category, hasFree: free.has(category) }));
+}
 export function stack0(services, categories, { noCardOnly = false } = {}) {
   const picks = [], missing = [];
   for (const cat of categories) {
@@ -34,22 +130,39 @@ export function stack0(services, categories, { noCardOnly = false } = {}) {
   // quota text itself is shown, over-limit behaviour is not invented.
   return { picks, missing, monthly_usd: 0 };
 }
-export function quiz(services, { useCase = "", noCardOnly = false, accessType = "", noTrain = false, limit = 8 } = {}) {
-  return services.filter(s => s.has_free_tier &&
+export function quiz(services, { useCase = "", noCardOnly = false, accessType = "", noTrain = false, limit = 8, lang = "en" } = {}) {
+  const es = lang === "es";
+  // access_type "both" means API + app, so it matches an API-only or an
+  // app-only request too; only an explicit "both" request narrows to it.
+  const accessOk = s => !accessType || s.access_type === accessType ||
+    ((accessType === "api" || accessType === "app") && s.access_type === "both");
+  const all = services.filter(s => s.has_free_tier &&
       (!useCase || (s.use_cases || []).includes(useCase)) &&
       (!noCardOnly || s.card_required === false) &&
-      (!accessType || s.access_type === accessType) &&
+      accessOk(s) &&
       (!noTrain || s.trains_on_data_free === false))
     .map(s => ({ service: s, why: [
-      useCase && `use case: ${useCase}`,
-      s.card_required === false ? "no card required (verified)" :
-        s.card_required === null ? "card requirement unknown (official page silent)" : "card required",
-      `free tier verified ${s.verified_at}`,
+      useCase && (es ? `caso de uso: ${useCaseLabel(useCase, "es")}`
+                     : `use case: ${useCaseLabel(useCase)}`),
+      s.card_required === false
+        ? (es ? "sin tarjeta (verificado)" : "no card required (verified)") :
+        s.card_required === null
+        ? (es ? "tarjeta desconocida (la página oficial no lo dice)"
+              : "card requirement unknown (official page silent)") :
+          (es ? "tarjeta requerida" : "card required"),
+      es ? `nivel gratuito verificado el ${s.verified_at}`
+         : `free tier verified ${s.verified_at}`,
     ].filter(Boolean) }))
+    // Order criterion (stated in the UI): verified no-card first, then
+    // most recently verified; name breaks ties deterministically.
     .sort((a, b) =>
       (a.service.card_required === false ? 0 : 1) - (b.service.card_required === false ? 0 : 1) ||
-      String(b.service.verified_at).localeCompare(String(a.service.verified_at)))
-    .slice(0, limit);
+      String(b.service.verified_at).localeCompare(String(a.service.verified_at)) ||
+      a.service.name.localeCompare(b.service.name));
+  const shown = all.slice(0, limit);
+  shown.total = all.length;   // "N match, showing 8" without a second call
+  shown.limit = limit;
+  return shown;
 }
 // Ceiling calculator: a need (category + amount + unit) is covered only
 // by an explicit number in the verified free_tier text. Storage is never
@@ -58,6 +171,12 @@ export function quiz(services, { useCase = "", noCardOnly = false, accessType = 
 export const CEILING_UNITS = ["storage-gb", "bandwidth-gb-month",
   "requests-day", "requests-month", "tokens-day", "tokens-month",
   "emails-day", "emails-month", "users", "mau", "projects"];
+// Units this calculator deliberately does NOT support: quotas stated only
+// in these terms are never converted or guessed into a supported unit.
+export const CEILING_UNSUPPORTED_UNITS = [
+  "credits", "compute/GPU hours", "RAM", "build minutes", "rows/records",
+  "messages", "images or videos per month", "API calls per minute",
+  "concurrent connections", "seats beyond a stated user count"];
 const NUM = String.raw`(\d[\d,]*(?:\.\d+)?)\s*(million|billion|[KM])?`;
 const numVal = (n, suf) => parseFloat(String(n).replace(/,/g, "")) *
   ({ K: 1e3, M: 1e6, million: 1e6, billion: 1e9 }[suf] || 1);
@@ -133,8 +252,16 @@ export function ceiling(services, needs, { noCardOnly = false } = {}) {
     if (!need?.category || !CEILING_UNITS.includes(need.unit) ||
         !(amount > 0) || !isFinite(amount))
       return { need, status: "invalid" };
-    const pool = services.filter(s => s.category === need.category &&
-      s.has_free_tier && (!noCardOnly || s.card_required === false));
+    const inCategory = services.filter(s => s.category === need.category &&
+      s.has_free_tier);
+    // With noCardOnly, card-unknown services are excluded (unknown is not
+    // "no card"); count them so the UI can say how many were left out.
+    const cardUnknownExcluded = noCardOnly
+      ? inCategory.filter(s => s.card_required === null).length : 0;
+    const cardRequiredExcluded = noCardOnly
+      ? inCategory.filter(s => s.card_required === true).length : 0;
+    const pool = inCategory.filter(s =>
+      !noCardOnly || s.card_required === false);
     const entries = pool.map(service => {
       const hits = parseCeilings(service.free_tier)
         .filter(c => c.unit === need.unit)
@@ -149,11 +276,12 @@ export function ceiling(services, needs, { noCardOnly = false } = {}) {
       .map(e => ({ ...e, headroom: e.ceiling.amount - amount }));
     if (covering.length)
       return { need: { ...need, amount }, status: "covered",
-        checked: pool.length, pick: covering[0],
-        alternatives: covering.slice(1, 4) };
+        checked: pool.length, cardUnknownExcluded, cardRequiredExcluded,
+        pick: covering[0], alternatives: covering.slice(1, 4) };
     const best = entries.slice().sort((a, b) =>
       b.ceiling.amount - a.ceiling.amount)[0] || null;
     return { need: { ...need, amount }, status: "gap", checked: pool.length,
+      cardUnknownExcluded, cardRequiredExcluded,
       best, shortfall: best ? amount - best.ceiling.amount : null,
       reason: best ? "below-need" : "no-verified-ceiling" };
   });
@@ -161,7 +289,8 @@ export function ceiling(services, needs, { noCardOnly = false } = {}) {
   const all = results.length > 0 && covered === results.length;
   // $0 is claimed only when every need is covered by a verified ceiling.
   return { results, covered, total: results.length,
-    all_covered: all, monthly_usd: all ? 0 : null };
+    all_covered: all, monthly_usd: all ? 0 : null,
+    unsupported_units: CEILING_UNSUPPORTED_UNITS };
 }
 export function mergeFavorites(local, remote, max = 200) {
   return [...new Set([...(remote || []), ...(local || [])])].slice(0, max);
@@ -169,7 +298,9 @@ export function mergeFavorites(local, remote, max = 200) {
 
 if (typeof document !== "undefined") {
   const root = document.querySelector("[data-retention]");
-  if (root) init(root).catch(e => { root.querySelector("[data-status]").textContent = String(e.message || e); });
+  if (root) init(root).catch(e => { const st = root.querySelector("[data-status]");
+    if (st) st.textContent = document.documentElement.lang === "es"
+      ? "Algo falló al cargar; recarga la página." : String(e.message || e); });
 }
 async function init(root) {
   const es = document.documentElement.lang === "es";
@@ -179,13 +310,20 @@ async function init(root) {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const card = s => s.card_required === false ? t("no card", "sin tarjeta") :
     s.card_required === null ? t("card unknown", "tarjeta desconocida") : t("card required", "tarjeta requerida");
-  const row = s => `<li><a href="/services/${esc(s.id)}/">${esc(s.name)}</a> — ${esc(s.free_tier)} <small>(${card(s)} · ${t("verified", "verificado")} ${esc(s.verified_at)} · <a href="${esc(s.source_url)}" rel="noopener">${t("official source", "fuente oficial")}</a>)</small></li>`;
+  const lang = es ? "es" : "en";
+  const noFreeSuffix = t(" (no verified free tier)", " (sin nivel gratuito verificado)");
+  const row = s => `<li><a href="/services/${esc(s.id)}/">${esc(s.name)}</a> — ${esc(s.free_tier)} <small>(${esc(categoryLabel(s.category, lang))} · ${card(s)} · ${t("verified", "verificado")} ${esc(s.verified_at)} · <a href="${esc(s.source_url)}" rel="noopener">${t("official source", "fuente oficial")}</a>)</small></li>`;
   const kind = root.dataset.retention;
 
   if (kind === "ceiling") {
     const form = root.querySelector("form"), out = root.querySelector("[data-out]");
-    const cats = [...new Set(services.filter(s => s.has_free_tier)
-      .map(s => s.category))].sort();
+    const cats = allCategories(services); // all 59, no-free ones disabled
+    const unsupportedNote = t(
+      "Units not supported (never converted or guessed): credits, compute/GPU hours, RAM, build minutes, rows/records, messages, images or videos per month, API calls per minute, concurrent connections. A quota stated only in those terms cannot be checked here.",
+      "Unidades no soportadas (nunca se convierten ni se inventan): créditos, horas de cómputo/GPU, RAM, minutos de build, filas/registros, mensajes, imágenes o vídeos por mes, llamadas API por minuto, conexiones simultáneas. Una cuota indicada solo en esos términos no se puede comprobar aquí.");
+    const note = document.createElement("p");
+    note.innerHTML = `<small>${esc(unsupportedNote)}</small>`;
+    form.before(note);
     const unitLabel = {
       "storage-gb": t("GB storage", "GB de almacenamiento"),
       "bandwidth-gb-month": t("GB bandwidth/month", "GB de ancho de banda/mes"),
@@ -207,7 +345,8 @@ async function init(root) {
       const div = document.createElement("div");
       div.innerHTML =
         `<label>${t("Category", "Categoría")} <select name="cat">` +
-        cats.map(c => `<option>${esc(c)}</option>`).join("") + `</select></label> ` +
+        cats.map(({category: c, hasFree}) =>
+          `<option value="${esc(c)}"${hasFree ? "" : " disabled"}>${esc(categoryLabel(c, lang))}${hasFree ? "" : esc(noFreeSuffix)}</option>`).join("") + `</select></label> ` +
         `<label>${t("I need", "Necesito")} <input name="amount" type="number" min="0" step="any" required style="width:7em"></label> ` +
         `<select name="unit" aria-label="${t("Unit", "Unidad")}">` +
         CEILING_UNITS.map(u => `<option value="${u}">${esc(unitLabel[u])}</option>`).join("") +
@@ -238,7 +377,10 @@ async function init(root) {
         : t(`Covered ${r.covered}/${r.total} — the rest is an honest gap, not $0`,
             `Cubierto ${r.covered}/${r.total}: el resto es un hueco honesto, no 0 USD`)}</h2>` +
         r.results.map(x => {
-          const head = `<h3>${esc(x.need.category)} · ${fmt(x.need.amount)} ${esc(unitLabel[x.need.unit] || x.need.unit)}</h3>`;
+          const head = `<h3>${esc(categoryLabel(x.need.category, lang))} · ${fmt(x.need.amount)} ${esc(unitLabel[x.need.unit] || x.need.unit)}</h3>` +
+            (x.cardUnknownExcluded ? `<p><small>${t(
+              `${x.cardUnknownExcluded} card-unknown free service(s) in this category were excluded by the “only verified no-card” filter — unknown is not counted as no-card.`,
+              `${x.cardUnknownExcluded} servicio(s) gratuito(s) con tarjeta desconocida en esta categoría quedaron fuera por el filtro «solo sin tarjeta verificada»: lo desconocido no cuenta como sin tarjeta.`)}</small></p>` : "");
           if (x.status === "invalid")
             return head + `<p>${t("Enter an amount above zero.", "Escribe una cantidad mayor que cero.")}</p>`;
           if (x.status === "covered")
@@ -258,8 +400,9 @@ async function init(root) {
               `${t("verified free services in this category states a comparable ceiling in its official quota text, so coverage cannot be verified — check the service pages before assuming $0.",
                   "servicios gratuitos verificados de esta categoría indica un techo comparable en su cuota oficial, así que la cobertura no se puede verificar: revisa las fichas antes de asumir 0 USD.")}</p>`);
         }).join("") +
-        `<p><small>${t("Only explicit numbers in the verified free-quota text count; storage, bandwidth, RAM, seats and monthly active users are never mixed. $0 holds inside the stated quota.",
-          "Solo cuentan cifras explícitas del texto verificado de la cuota gratuita; almacenamiento, ancho de banda, RAM, asientos y usuarios activos nunca se mezclan. 0 USD vale dentro de la cuota indicada.")}</small></p>`;
+        `<p><small>${t("Only explicit numbers in the verified free-quota text count; storage, bandwidth, RAM, seats and monthly active users are never mixed. $0 holds inside the stated quota. Picks are ordered: verified no-card first, then card-unknown, then card-required; inside each group, larger verified ceiling and more recent verification first.",
+          "Solo cuentan cifras explícitas del texto verificado de la cuota gratuita; almacenamiento, ancho de banda, RAM, asientos y usuarios activos nunca se mezclan. 0 USD vale dentro de la cuota indicada. Orden: primero sin tarjeta verificada, luego tarjeta desconocida, luego tarjeta requerida; dentro de cada grupo, techo verificado mayor y verificación más reciente primero.")}</small></p>` +
+        `<p><small>${esc(unsupportedNote)}</small></p>`;
       status.textContent = "";
     });
     return;
@@ -268,9 +411,10 @@ async function init(root) {
   if (kind === "stack0" || kind === "quiz") {
     const form = root.querySelector("form"), out = root.querySelector("[data-out]");
     if (kind === "stack0") {
-      const cats = [...new Set(services.filter(s => s.has_free_tier).map(s => s.category))].sort();
-      form.querySelector("[data-cats]").innerHTML = cats.map(c =>
-        `<label style="display:inline-block;margin:2px 10px 2px 0"><input type="checkbox" name="cat" value="${esc(c)}"> ${esc(categoryLabel(c))}</label>`).join("");
+      const allCats = allCategories(services); // all 59 categories
+      const cats = allCats.filter(c => c.hasFree).map(c => c.category);
+      form.querySelector("[data-cats]").innerHTML = allCats.map(({category: c, hasFree}) =>
+        `<label style="display:inline-block;margin:2px 10px 2px 0${hasFree ? "" : ";opacity:.65"}"><input type="checkbox" name="cat" value="${esc(c)}"${hasFree ? "" : " disabled"}> ${esc(categoryLabel(c, lang))}${hasFree ? "" : esc(noFreeSuffix)}</label>`).join("");
       // Shareable state: ?cats=llm-api,database&nocard=1 rebuilds the stack.
       const qp = new URLSearchParams(location.search);
       const asked = [...new Set((qp.get("cats") || "").split(",").map(c => c.trim()).filter(Boolean))];
@@ -281,15 +425,34 @@ async function init(root) {
       if (rejected.length) {
         const warn = document.createElement("p");
         warn.setAttribute("role", "alert");
-        warn.textContent = t("Unknown category in the link (ignored, no verified free tier there): ",
-          "Categoría desconocida en el enlace (ignorada, sin nivel gratuito verificado ahí): ") + rejected.join(", ");
+        warn.textContent = t("Category in the link ignored (unknown, or no verified free tier there): ",
+          "Categoría del enlace ignorada (desconocida o sin nivel gratuito verificado ahí): ") +
+          rejected.map(c => categoryLabel(c, lang)).join(", ");
         form.before(warn);
       }
       if (wanted.length) setTimeout(() => form.requestSubmit(), 0);
     } else {
-      const uses = [...new Set(services.flatMap(s => s.use_cases || []))].sort();
-      form.querySelector("[data-uses]").innerHTML = uses.map(u => `<option>${esc(u)}</option>`).join("");
+      const uses = [...new Set(services.flatMap(s => s.use_cases || []))]
+        .sort((a, b) => useCaseLabel(a, lang).localeCompare(useCaseLabel(b, lang)));
+      form.querySelector("[data-uses]").innerHTML =
+        `<option value="">${t("Any use case", "Cualquier caso de uso")}</option>` +
+        uses.map(u => `<option value="${esc(u)}">${esc(useCaseLabel(u, lang))}</option>`).join("");
+      // Access options carry human labels; API/app each include "both".
+      const accessLabels = { "": t("Any", "Cualquiera"),
+        api: t("API (including API + app)", "API (incluye API + app)"),
+        app: t("App / web (including API + app)", "App / web (incluye API + app)"),
+        both: t("API + app only", "Solo API + app") };
+      form.querySelectorAll('select[name="access"] option').forEach(o => {
+        if (o.value in accessLabels) o.textContent = accessLabels[o.value];
+      });
     }
+    out.addEventListener("click", async e => {
+      if (!e.target.closest("[data-copy-stack0]")) return;
+      const st = out.querySelector("[data-copy-status]");
+      try { await navigator.clipboard.writeText(location.href);
+        if (st) st.textContent = t("Link copied.", "Enlace copiado."); }
+      catch { if (st) st.textContent = location.href; }
+    });
     form.addEventListener("submit", e => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -302,83 +465,179 @@ async function init(root) {
         history.replaceState(null, "", share);
         const r = stack0(services, cats, { noCardOnly: fd.get("nocard") === "on" });
         out.innerHTML = `<h2>${t("Your $0/month stack", "Tu stack de 0 USD/mes")}</h2><ul>` +
-          r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
-          (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c))).join(", ")}</p>` : "") +
+          r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category, lang))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
+          (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c, lang))).join(", ")}</p>` : "") +
           `<p><button type="button" data-copy-stack0>${t("Copy share link", "Copiar enlace")}</button> <span data-copy-status role="status"></span></p>` +
-          `<p><small>${t("Recurring free tiers only — trials and one-time credits are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
+          `<p><small>${t("Recurring free tiers only — trials and one-time credits are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "Solo niveles gratuitos recurrentes: pruebas temporales y créditos únicos quedan fuera. 0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
-        const r = quiz(services, { useCase: fd.get("use"), noCardOnly: fd.get("nocard") === "on",
-          accessType: fd.get("access"), noTrain: fd.get("notrain") === "on" });
-        out.innerHTML = r.length ? `<h2>${t("Matches (verified fields only)", "Coincidencias (solo campos verificados)")}</h2><ul>` +
-          r.map(x => row(x.service) + `<br><small>${x.why.map(esc).join(" · ")}</small>`).join("") + "</ul>"
-          : `<p>${t("No verified match. Loosen a filter.", "Sin coincidencia verificada. Afloja un filtro.")}</p>`;
+        const r = quiz(services, { useCase: fd.get("use") || "",
+          noCardOnly: fd.get("nocard") === "on",
+          accessType: fd.get("access") || "", noTrain: fd.get("notrain") === "on",
+          lang });
+        const orderNote = t(
+          "Order: verified no-card first, then most recently verified (name breaks ties). Only verified fields are used; card-unknown is never treated as no-card.",
+          "Orden: primero sin tarjeta verificada, luego verificación más reciente (el nombre desempata). Solo se usan campos verificados; tarjeta desconocida nunca cuenta como sin tarjeta.");
+        out.innerHTML = r.length
+          ? `<h2>${t("Matches (verified fields only)", "Coincidencias (solo campos verificados)")}</h2>` +
+            `<p>${t(`${r.total} match, showing ${r.length}.`,
+                    `${r.total} coinciden, mostrando ${r.length}.`)} ` +
+            `<small>${esc(orderNote)}</small></p><ul>` +
+            r.map(x => row(x.service) + `<br><small>${x.why.map(esc).join(" · ")}</small>`).join("") + "</ul>"
+          : `<p>${t("0 match, showing 0. No verified match — loosen a filter.",
+                    "0 coinciden, mostrando 0. Sin coincidencia verificada: afloja un filtro.")}</p>` +
+            `<p><small>${esc(orderNote)}</small></p>`;
       }
       status.textContent = "";
     });
     return;
   }
 
-  // Account page.
+  // Account page. Signed out: only the magic-link form + explanation.
+  // Sync / public stack / delete stay hidden until a session is verified
+  // (GET /api/account/me on load when a token is stored; 401 clears it).
   const api = async (path, opts = {}) => {
     const session = localStorage.getItem(LS_SESSION);
     const r = await fetch(WORKER + path, { ...opts, headers: { "Content-Type": "application/json",
       ...(session ? { Authorization: "Bearer " + session } : {}), ...(opts.headers || {}) } });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+    if (!r.ok) { const e = new Error(d.error || ("HTTP " + r.status));
+      e.status = r.status; throw e; }
     return d;
   };
   const localFavs = () => { try { return JSON.parse(localStorage.getItem(LS_STACK) || "[]"); } catch { return []; } };
+  const requestForm = root.querySelector("[data-request]");
+  const syncBtn = root.querySelector("[data-sync]");
+  const publicForm = root.querySelector("[data-public]");
+  const deleteBtn = root.querySelector("[data-delete]");
+  const readme = root.querySelector("[data-readme]");
+  // Containers around the signed-in-only controls (heading included).
+  const signedInEls = [syncBtn?.closest("p"), publicForm,
+    publicForm?.previousElementSibling?.tagName === "H2"
+      ? publicForm.previousElementSibling : null,
+    readme?.closest("p"), deleteBtn?.closest("p")].filter(Boolean);
+  const signedOutNote = document.createElement("p");
+  signedOutNote.dataset.signedOut = "";
+  signedOutNote.textContent = t(
+    "You are not signed in. There is no password: enter your email and we send a one-time sign-in link (valid 15 minutes). Sync, public stack and account deletion appear here only after you sign in.",
+    "No has iniciado sesión. No hay contraseña: escribe tu correo y te enviamos un enlace de acceso de un solo uso (válido 15 minutos). La sincronización, el stack público y el borrado de cuenta aparecen aquí solo después de iniciar sesión.");
+  const signedInBar = document.createElement("p");
+  signedInBar.dataset.signedIn = "";
+  signedInBar.innerHTML =
+    `${t("Signed in as", "Sesión iniciada como")} <strong data-account-email></strong> ` +
+    `<button type="button" data-sign-out>${t("Sign out", "Cerrar sesión")}</button>`;
+  if (requestForm) { requestForm.before(signedOutNote, signedInBar); }
+  else root.prepend(signedOutNote, signedInBar);
+  if (status) status.setAttribute("aria-live", "polite");
+  const errText = err => err?.status === 401
+    ? t("Your session expired or is no longer valid. Request a new sign-in link.",
+        "Tu sesión caducó o ya no es válida. Pide un enlace de acceso nuevo.")
+    : es ? "Algo falló; inténtalo de nuevo."
+         : (err?.message || "Something went wrong; please retry.");
+  function showSignedOut(message, clearToken = true) {
+    if (clearToken) localStorage.removeItem(LS_SESSION);
+    signedOutNote.hidden = false;
+    signedInBar.hidden = true;
+    if (requestForm) requestForm.hidden = false;
+    signedInEls.forEach(el => { el.hidden = true; });
+    if (message && status) status.textContent = message;
+  }
+  function showSignedIn(email, message) {
+    signedOutNote.hidden = true;
+    signedInBar.hidden = false;
+    signedInBar.querySelector("[data-account-email]").textContent = email || "";
+    if (requestForm) requestForm.hidden = true;
+    signedInEls.forEach(el => { el.hidden = false; });
+    if (message && status) status.textContent = message;
+  }
+  signedInBar.querySelector("[data-sign-out]").addEventListener("click", () => {
+    showSignedOut(t("Signed out on this device. Your favorites stay saved locally; request a new link to sync again.",
+      "Sesión cerrada en este dispositivo. Tus favoritos quedan guardados localmente; pide un enlace nuevo para sincronizar otra vez."));
+  });
   const params = new URLSearchParams(location.search);
   if (params.get("stack")) { // public stack view (opt-in only server-side)
-    const d = await api("/api/account/stack/" + encodeURIComponent(params.get("stack")));
-    root.querySelector("[data-out]").innerHTML = `<h2>${esc(d.stack.title)}</h2><ul>` +
-      d.stack.services.map(s => row(s)).join("") + `</ul><p><small>${t("Public stack shared by its owner. Quotas verified on the dates shown.", "Stack público compartido por su dueño. Cuotas verificadas en las fechas mostradas.")}</small></p>`;
+    signedOutNote.hidden = true; signedInBar.hidden = true;
+    if (requestForm) requestForm.hidden = true;
+    signedInEls.forEach(el => { el.hidden = true; });
+    try {
+      const d = await api("/api/account/stack/" + encodeURIComponent(params.get("stack")));
+      root.querySelector("[data-out]").innerHTML = `<h2>${esc(d.stack.title)}</h2><ul>` +
+        d.stack.services.map(s => row(s)).join("") + `</ul><p><small>${t("Public stack shared by its owner. Quotas verified on the dates shown.", "Stack público compartido por su dueño. Cuotas verificadas en las fechas mostradas.")}</small></p>`;
+    } catch (err) { if (status) status.textContent = errText(err); }
     return;
   }
+  // Default to signed-out until a session is actually verified, so the
+  // signed-in controls never flash for anonymous visitors.
+  showSignedOut(null, false); // keep any stored token for the /me check
   if (params.get("token")) {
-    const d = await api("/api/account/session", { method: "POST", body: JSON.stringify({ token: params.get("token") }) });
-    localStorage.setItem(LS_SESSION, d.session_token);
-    history.replaceState(null, "", location.pathname);
-    const merged = mergeFavorites(localFavs(), d.favorites);
-    const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: merged }) });
-    localStorage.setItem(LS_STACK, JSON.stringify(synced.favorites));
-    status.textContent = t(`Signed in as ${d.email}. ${synced.favorites.length} favorites synced.`,
-      `Sesión iniciada como ${d.email}. ${synced.favorites.length} favoritos sincronizados.`);
-  }
-  root.querySelector("[data-request]").addEventListener("submit", async e => {
-    e.preventDefault(); const f = e.target;
     try {
-      const d = await api("/api/account/request", { method: "POST", body: JSON.stringify({
+      const d = await api("/api/account/session", { method: "POST", body: JSON.stringify({ token: params.get("token") }) });
+      localStorage.setItem(LS_SESSION, d.session_token);
+      history.replaceState(null, "", location.pathname);
+      const merged = mergeFavorites(localFavs(), d.favorites);
+      const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: merged }) });
+      localStorage.setItem(LS_STACK, JSON.stringify(synced.favorites));
+      showSignedIn(d.email, t(
+        `Signed in as ${d.email}. ${synced.favorites.length} favorites synced.`,
+        `Sesión iniciada como ${d.email}. ${synced.favorites.length} favoritos sincronizados.`));
+    } catch (err) {
+      history.replaceState(null, "", location.pathname);
+      showSignedOut(errText(err));
+    }
+  } else if (localStorage.getItem(LS_SESSION)) {
+    try {
+      const me = await api("/api/account/me");
+      showSignedIn(me.email);
+    } catch (err) {
+      // 401 (or any failure): drop the stored token, back to magic link.
+      showSignedOut(errText(err));
+    }
+  }
+  requestForm?.addEventListener("submit", async e => {
+    e.preventDefault(); const f = e.target;
+    if (status) status.textContent = t("Sending…", "Enviando…");
+    try {
+      await api("/api/account/request", { method: "POST", body: JSON.stringify({
         email: f.email.value, consent: f.consent.checked, favorites: localFavs(),
         locale: es ? "es" : "en", website: f.website.value }) });
-      status.textContent = d.note;
-    } catch (err) { status.textContent = err.message; }
+      if (status) status.textContent = t(
+        "If that email can sign in, a one-time link is on its way (valid 15 minutes). Check your inbox and spam folder.",
+        "Si ese correo puede iniciar sesión, un enlace de un solo uso va en camino (válido 15 minutos). Revisa tu bandeja de entrada y spam.");
+    } catch (err) { if (status) status.textContent = errText(err); }
   });
-  root.querySelector("[data-sync]").addEventListener("click", async () => {
+  syncBtn?.addEventListener("click", async () => {
     try {
       const me = await api("/api/account/me");
       const merged = mergeFavorites(localFavs(), me.favorites);
       const synced = await api("/api/account/favorites", { method: "PUT", body: JSON.stringify({ favorites: merged }) });
       localStorage.setItem(LS_STACK, JSON.stringify(synced.favorites));
-      status.textContent = t(`${synced.favorites.length} favorites synced for ${me.email}.`,
-        `${synced.favorites.length} favoritos sincronizados para ${me.email}.`);
-    } catch (err) { status.textContent = err.message; }
+      showSignedIn(me.email, t(`${synced.favorites.length} favorites synced for ${me.email}.`,
+        `${synced.favorites.length} favoritos sincronizados para ${me.email}.`));
+    } catch (err) {
+      if (err?.status === 401) showSignedOut(errText(err));
+      else if (status) status.textContent = errText(err);
+    }
   });
-  root.querySelector("[data-public]").addEventListener("submit", async e => {
+  publicForm?.addEventListener("submit", async e => {
     e.preventDefault(); const f = e.target;
     try {
       const d = await api("/api/account/public-stack", { method: "PUT", body: JSON.stringify({
         slug: f.slug.value, title: f.title.value, public: f.public.checked }) });
-      root.querySelector("[data-readme]").value = d.stack.readme_markdown;
-      status.textContent = d.stack.public
+      if (readme) readme.value = d.stack.readme_markdown;
+      if (status) status.textContent = d.stack.public
         ? t("Public stack is live. README card below.", "Stack público activo. Tarjeta README abajo.")
         : t("Stack saved as private.", "Stack guardado como privado.");
-    } catch (err) { status.textContent = err.message; }
+    } catch (err) {
+      if (err?.status === 401) showSignedOut(errText(err));
+      else if (status) status.textContent = errText(err);
+    }
   });
-  root.querySelector("[data-delete]").addEventListener("click", async () => {
+  deleteBtn?.addEventListener("click", async () => {
     if (!confirm(t("Delete your account, favorites sync and public stack?", "¿Borrar tu cuenta, sincronización y stack público?"))) return;
-    try { await api("/api/account", { method: "DELETE" }); localStorage.removeItem(LS_SESSION);
-      status.textContent = t("Account deleted.", "Cuenta borrada."); }
-    catch (err) { status.textContent = err.message; }
+    try { await api("/api/account", { method: "DELETE" });
+      showSignedOut(t("Account deleted.", "Cuenta borrada.")); }
+    catch (err) {
+      if (err?.status === 401) showSignedOut(errText(err));
+      else if (status) status.textContent = errText(err);
+    }
   });
 }

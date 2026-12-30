@@ -66,11 +66,12 @@
         <option value="name">Sort: name A–Z</option>
         <option value="verified">Sort: recently verified</option>
       </select>
-      <button class="chip" id="viewtoggle" aria-pressed="false">View as table</button>
+      <span class="view-seg" id="viewtoggle" role="group" aria-label="View"><button type="button" class="chip active" data-view="cards" aria-pressed="true">Cards</button><button type="button" class="chip" data-view="table" aria-pressed="false">Table</button><button type="button" class="chip" data-view="summary" aria-pressed="false">Summary</button></span>
       <button class="chip" id="stacktoggle" aria-pressed="false" title="Services you starred, saved in this browser">★ Mi Stack (0)</button>
     </div>
 <div id="catmap" class="catmap" aria-label="Category map"></div>
     <div id="active-filters" class="active-filters" hidden aria-label="Active filters"></div>
+<p id="es-back" class="unknown-count" hidden><a href="/es/" hreflang="es" lang="es">← Volver a la versión en español</a></p>
 <nav class="site-nav" aria-label="Browse"><a href="/best/free-ai-image-generators/">Images</a> · <a href="/best/free-llm-apis/">LLM APIs</a> · <a href="/best/free-ai-video-generators/">Video</a> · <a href="/best/free-ai-music-generators/">Music</a> · <a href="/changes/">Recent cuts</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/sponsor/">Sponsor</a> · <a class="support-link" href="#support">♥ Support</a></nav>
 </div>
 <main class="wrap" id="main" tabindex="-1">
@@ -84,6 +85,7 @@
     <div id="grid" class="grid"></div>
     <div id="tablewrap" hidden><table id="compare">
       <caption class="sr-only">Services in a table; scroll sideways on small screens</caption>
+      <colgroup><col style="width:15%"><col style="width:11%"><col style="width:24%"><col style="width:9%"><col style="width:8%"><col style="width:11%"><col style="width:9%"><col style="width:7%"><col style="width:6%"></colgroup>
       <thead><tr><th scope="col">Service</th><th scope="col">Topic</th><th scope="col">Free tier</th><th scope="col">Access</th><th scope="col">Card?</th><th scope="col">Expires</th><th scope="col">Paid from</th><th scope="col">Free models</th><th scope="col">Benchmark</th></tr></thead>
       <tbody></tbody>
     </table></div>
@@ -91,6 +93,7 @@
   </section>
   <section id="changes" hidden>
     <h2>Recent changes</h2>
+    <p id="changes-meta" class="unknown-count"><a href="/changes/">All changes →</a></p>
     <ul id="changes-list"></ul>
   </section>
   <section id="support" class="support" aria-labelledby="support-title">

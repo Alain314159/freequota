@@ -2,23 +2,23 @@
  "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
  "metrics": {
   "services": 628,
-  "free": 460,
+  "free": 453,
   "card_unknown": 194,
   "categories": 59,
-  "accepted_changes": 114,
+  "accepted_changes": 121,
   "corrections": 12
  },
  "access_modes": {
   "api": 203,
-  "app": 266,
-  "both": 159
+  "app": 267,
+  "both": 158
  },
  "expirations_separate": {
   "never-expires": 289,
-  "not-stated": 76,
-  "no-free-tier": 168,
-  "recurring-reset": 48,
-  "other-stated": 45,
+  "not-stated": 73,
+  "no-free-tier": 175,
+  "recurring-reset": 47,
+  "other-stated": 42,
   "trial": 2
  },
  "knowledge_state": {
@@ -152,11 +152,11 @@
   ]
  ],
  "impact_of_changes": {
-  "price": 41,
-  "other": 42,
-  "quota": 9,
-  "closure": 11,
-  "card": 11
+  "other": 47,
+  "price": 42,
+  "quota": 10,
+  "card": 11,
+  "closure": 11
  },
  "complexity": {
   "high": 66,
@@ -202,7 +202,7 @@
   },
   "ai-ecommerce": {
    "services": 6,
-   "free": 3,
+   "free": 2,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -232,7 +232,7 @@
   },
   "ai-infra": {
    "services": 12,
-   "free": 4,
+   "free": 2,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -382,7 +382,7 @@
   },
   "image": {
    "services": 22,
-   "free": 15,
+   "free": 14,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -454,7 +454,7 @@
   },
   "search-api": {
    "services": 13,
-   "free": 11,
+   "free": 9,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -508,7 +508,7 @@
   },
   "video": {
    "services": 15,
-   "free": 11,
+   "free": 10,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -544,7 +544,7 @@
   {
    "slug": "image-free",
    "intent": "Free image generation",
-   "verified_matches": 31,
+   "verified_matches": 30,
    "url": "/search/image-free/",
    "unknown_never_counted_as_match": true
   },
@@ -715,9 +715,9 @@
   },
   {
    "entity_id": "typesense-cloud",
-   "offer_hash": "058cc00b16c80452",
+   "offer_hash": "a24ce8c04fd0d2cd",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "cloudflare-workers",
@@ -1369,9 +1369,9 @@
   },
   {
    "entity_id": "fal-ai",
-   "offer_hash": "b507c5ea8ea2448f",
+   "offer_hash": "04548202abcddeb1",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "runway",
@@ -1399,9 +1399,9 @@
   },
   {
    "entity_id": "hailuo-minimax",
-   "offer_hash": "9e62f278c9706feb",
+   "offer_hash": "5eb8ef0aca903c07",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "suno",
@@ -1585,9 +1585,9 @@
   },
   {
    "entity_id": "baseten",
-   "offer_hash": "e1322904dc1ae877",
+   "offer_hash": "6706a611e24fa925",
    "verified_at": "2026-12-29",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "runpod",
@@ -1627,9 +1627,9 @@
   },
   {
    "entity_id": "akash-network",
-   "offer_hash": "0dbfd9b679bb7aae",
+   "offer_hash": "8014ad3bc5f2b889",
    "verified_at": "2026-12-29",
-   "accepted_changes": 1
+   "accepted_changes": 2
   },
   {
    "entity_id": "ollama-cloud",
@@ -1669,9 +1669,9 @@
   },
   {
    "entity_id": "serper",
-   "offer_hash": "508754f9c52a2073",
+   "offer_hash": "de514bade86b7730",
    "verified_at": "2026-12-17",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "serpapi",
@@ -2347,9 +2347,9 @@
   },
   {
    "entity_id": "copymonkey",
-   "offer_hash": "184e9a5520551696",
+   "offer_hash": "569ae56bdc63ea70",
    "verified_at": "2026-12-19",
-   "accepted_changes": 0
+   "accepted_changes": 1
   },
   {
    "entity_id": "describely",
@@ -4328,41 +4328,6 @@
  ],
  "corrections": [
   {
-   "date": "2026-12-19",
-   "service": "Poe",
-   "service_id": "poe-app",
-   "summary": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
-   "source_url": "https://poe.com/subscription_plans"
-  },
-  {
-   "date": "2026-12-19",
-   "service": "AI/ML API (AIMLAPI)",
-   "service_id": "aiml-api",
-   "summary": "Set expires to 12-month inactivity expiry and correct notes.",
-   "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
-  },
-  {
-   "date": "2026-12-18",
-   "service": "Redfin",
-   "service_id": "redfin",
-   "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
-   "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
-  },
-  {
-   "date": "2026-12-24",
-   "service_id": "clerk",
-   "service": "Clerk",
-   "summary": "{'free_tier': 'Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations; custom domain; fixed 7-day session lifetime; 1-day log retention -> Hobby (Free): 50,000 monthly retained users per app; unlimited applications; up to 3 dashboard seats; up to 3 social connections; 100 monthly retained organizations (up to 20 members per organization); custom domain; fixed 7-day session lifetime; 1-day log retention'}",
-   "source_url": "https://clerk.com/pricing"
-  },
-  {
-   "date": "2026-12-27",
-   "service_id": "zenrows",
-   "service": "ZenRows",
-   "summary": "Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture.",
-   "source_url": "https://www.zenrows.com/pricing"
-  },
-  {
    "date": "2026-12-29",
    "service_id": "fathom",
    "service": "Fathom",
@@ -4410,6 +4375,41 @@
    "service": "Akash Network",
    "summary": "Card requirement corrected to required: official getting-started page says a credit card is required for identity verification during the trial.",
    "source_url": "https://akash.network/docs/getting-started/"
+  },
+  {
+   "date": "2026-12-27",
+   "service_id": "zenrows",
+   "service": "ZenRows",
+   "summary": "Free Browser gated to verified accounts; paid_from corrected to $16/month billed monthly per official capture.",
+   "source_url": "https://www.zenrows.com/pricing"
+  },
+  {
+   "date": "2026-12-24",
+   "service_id": "clerk",
+   "service": "Clerk",
+   "summary": "Hobby (Free) limits are unchanged except for monthly retained organizations: 100, now specified as up to 20 members per organization. The rest stays the same: 50,000 monthly retained users per app, unlimited applications, up to 3 dashboard seats, up to 3 social connections, custom domain, fixed 7-day session lifetime and 1-day log retention.",
+   "source_url": "https://clerk.com/pricing"
+  },
+  {
+   "date": "2026-12-19",
+   "service": "Poe",
+   "service_id": "poe-app",
+   "summary": "Correct starting paid price; higher tiers now listed up to 8.25M points/month at $2,499.99/year.",
+   "source_url": "https://poe.com/subscription_plans"
+  },
+  {
+   "date": "2026-12-19",
+   "service": "AI/ML API (AIMLAPI)",
+   "service_id": "aiml-api",
+   "summary": "Set expires to 12-month inactivity expiry and correct notes.",
+   "source_url": "https://help.aimlapi.com/article/36-does-aiml-token-expire"
+  },
+  {
+   "date": "2026-12-18",
+   "service": "Redfin",
+   "service_id": "redfin",
+   "summary": "Listing fee corrected: 1.5% standard (1% if also buying with Redfin within 365 days), was listed as 2%/1%; paid_from filled.",
+   "source_url": "https://www.redfin.com/guides/sell/benefits-of-selling"
   }
  ],
  "public_private_plane": {
@@ -4429,12 +4429,12 @@
  },
  "signed_manifest": {
   "files": {
-   "data/services.json": "616a8a9cdc2ffbb40127d9c2d204a0a38586074b41256ad3cf1deb0a147746ce",
-   "data/changes.json": "2c054be8a5f2dd794b691aa8cdd7703c2132133a04c765d1c7742f659884c0e9"
+   "data/services.json": "2409ffcf9b0b019a0744e4f4b22d7c18bdfbda2dfa3587a980f4e9a78e18e57a",
+   "data/changes.json": "0e9e95e71984297f6181f0a19c43b4562c5777ef1df4b305b21a6ff1485d23e4"
   },
   "algorithm": "sha256",
   "signer": "zorvanx",
-  "manifest_hash": "ff5bf090e40b0eaf446db43ca49607cd99291d44f461632e0b2fd7cc480db925"
+  "manifest_hash": "b2a43439617dcbd520fcbb053b129904fb390dc4b3a10f9950f766da6fb884a1"
  },
  "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
 }

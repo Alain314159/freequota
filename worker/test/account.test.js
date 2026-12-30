@@ -76,5 +76,5 @@ test("stack0 excludes trials/one-time credits (sustainable $0 only)", async () =
   assert.equal(isSustainableFree({ has_free_tier: true, free_tier: "$10 free trial credit, valid 3 months", expires: "$10 credit, three months" }), false);
   assert.equal(isSustainableFree({ has_free_tier: true, free_tier: "100 req/day", expires: "daily reset" }), true);
   assert.equal(isSustainableFree({ has_free_tier: true, free_tier: "free tokens", expires: "ended 2026-12-28" }), false);
-  assert.equal(categoryLabel("llm-api"), "LLM API");
+  assert.equal(categoryLabel("llm-api"), "LLM APIs");
 });

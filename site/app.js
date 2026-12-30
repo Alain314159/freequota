@@ -16,6 +16,9 @@ const state = {
   cat: "all", q: "", nocard: false, noexpire: false,
   free: "all", access: "all", table: false, view: "cards", use: "all", sort: "relevance",
   commercial: false, notrain: false, noads: false, nowatermark: false, catAll: false, country: "",
+  lang: "en",             // ?lang=es keeps the results UI in Spanish
+  includeUnknown: false,  // ?include_unknown=1: unknown decision values pass
+  trayCollapsed: false,   // compare tray collapsed (mobile)
   shown: PAGE_SIZE,
   compare: [],            // service ids, max MAX_COMPARE, order = column order
   compareOpen: false,
@@ -29,6 +32,16 @@ const state = {
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* Results-UI language: ?lang=es (arriving from /es/) keeps title, counts,
+   empty state and basic chips in Spanish; service data stays as verified. */
+const ES = () => state.lang === "es";
+const t = (en, es) => (ES() ? es : en);
+/* A-Z sort: locale collation, accents/case-insensitive, numeric-aware
+   ("Model 2" < "Model 10"), id as the deterministic tiebreak. */
+const NAME_COLLATOR = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+const compareName = (a, b) =>
+  NAME_COLLATOR.compare(String(a.name || ""), String(b.name || "")) ||
+  (String(a.id || "") < String(b.id || "") ? -1 : String(a.id || "") > String(b.id || "") ? 1 : 0);
 
 /* Only http/https URLs from the dataset may become links. */
 function safeUrl(u) {
@@ -166,6 +179,20 @@ const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "unknown");
 const isTrialOffer = (s) => s.has_free_tier === false &&
   !/^no free tier/i.test(s.free_tier || "") &&
   /trial|credit|package|one-time|one-off|new-user|promo/i.test(s.free_tier || "");
+/* Trial/credit label for cards/table: an explicit offer_type wins, then the
+   no-recurring-tier trial text, then a trial/one-time component inside an
+   otherwise recurring free tier ("includes"). Never a bare check mark. */
+function trialLabel(s) {
+  const offer = String(s.offer_type || "").toLowerCase();
+  if (/trial|credit|one[-_ ]?(time|off)|promo|package/.test(offer))
+    return s.has_free_tier === true && !/only/.test(offer) ? "includes" : "only";
+  if (isTrialOffer(s)) return "only";
+  const text = `${s.free_tier || ""} ${s.expires || ""}`;
+  if (s.has_free_tier === true &&
+      /\b(free trial|trial only|one[- ]time|one[- ]off|signup credits?|welcome credits?|new[- ]user credits?)\b/i.test(text) &&
+      !/\b(not|no) (a )?(one[- ]time|trial)\b/i.test(text)) return "includes";
+  return null;
+}
 const freeTierText = (s) => {
   const text = s.free_tier || "—";
   if (s.has_free_tier !== false) return text;
@@ -184,8 +211,8 @@ const COMPARE_ROWS = [
   ["Paid models", (s) => s.paid_models || "—"],
   ["Benchmark", (s) => s.benchmark || "—"],
   ["Quality tier", (s) => s.quality_tier || "unknown"],
-  ["Generosity (terms, not quota)", (s) => s.generosity_score == null ? "not scored" :
-    `${s.generosity_score}/100${s.generosity_provisional ? " provisional" : ""} (coverage ${Math.round((s.generosity_coverage||0)*100)}%)`],
+  ["Terms score (not quota size)", (s) => s.generosity_score == null ? "not scored" :
+    `${s.generosity_score}/100${s.generosity_provisional ? " (provisional)" : ""} · coverage ${Math.round((s.generosity_coverage||0)*100)}%`],
   ["Listing completeness", (s) => s.listing_completeness_percent == null ? "unknown" :
     `${s.listing_completeness_percent}%${(s.listing_completeness_missing||[]).length ? " (missing: "+s.listing_completeness_missing.join(", ")+")" : ""}`],
   ["Best for", (s) => s.best_for || "—"],
@@ -334,7 +361,7 @@ const SYN = {
   comercial: ["commercial use", "commercial"], commercial: ["commercial use", "commercial"],
   privacidad: ["privacy", "no training"], privacy: ["privacy", "no training"],
   entrenan: ["training", "trains on data"], entrenamiento: ["training", "trains on data"], training: ["training", "trains on data"],
-  tarjeta: ["card"], tarjetas: ["card"],
+  tarjeta: ["card"], // tarjetas (plural) = flashcards, defined above; no duplicate key
   grafico: ["design", "graphic"], grafica: ["design", "graphic"], graphic: ["design", "graphic"],
   generativa: ["ai", "llm"], generative: ["ai", "llm"], app: ["app", "apps"],
   aplicacion: ["app", "apps"], aplicaciones: ["app", "apps"],
@@ -403,8 +430,15 @@ const PHRASES = [
 ];
 
 const STOP = new Set(("crear crea hacer haz generar genera disenar disena make create generate para con de del la el los las una uno unos unas que como quiero necesito buscar busca busco " +
-  "the for with and herramienta herramientas tool tools servicio gratis gratuito gratuita free sin no online barato barata cheap economico economica " +
-  "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about").split(" "));
+  "the for with and herramienta herramientas tool tools servicio servicios service services such gratis gratuito gratuita free sin no online barato barata cheap economico economica " +
+  "mejor mejores best top cual cuales donde puedo usar use using get find dame muestrame un al en y o e es se su mi mis tu tus sus lo le por sobre entre hasta desde cuando quien esto eso an of to in on at by is are i me my you it this that what which how can do does or from into about " +
+  "please favor gracias thanks thing things stuff algo alguna alguno algunos algunas hay existe existen tiene tienen ofrece ofrecen muy mas menos tambien really very just solo solamente " +
+  "encuentra encontrar show muestra lista listado directory directorio catalogo todo toda todos todas any cualquier vs versus").split(" "));
+/* Generic tokens may narrow an AND search but must never, on their own,
+   rescue a zero-result query into "closest matches" (zzzqqq-no-such-service
+   must return 0, not every service mentioning a generic word). */
+const GENERIC = new Set(["app", "apps", "aplicacion", "aplicaciones", "ai", "ia",
+  "platform", "plataforma", "plataformas", "software", "programa", "programas"]);
 const CREATION = /\b(crear|hacer|generar|disenar|create|make|generate|design|build|construir)\b/;
 
 /* Negation/decision intents are hard filters on CONFIRMED dataset values,
@@ -457,7 +491,7 @@ function parseQuery(q) {
   const kept = tokens.length > 1 ? tokens.filter((t) => t !== "ai" && t !== "ia") : tokens;
   for (const tok of kept) {
     const alts = SYN[tok] || SYN[stem(tok)] || [tok];
-    parsed.groups.push({ alts: [...new Set([tok, ...alts])], phrase: false });
+    parsed.groups.push({ alts: [...new Set([tok, ...alts])], phrase: false, generic: GENERIC.has(tok) });
   }
   // A non-empty query with no searchable term and no intent ("crear", "x",
   // "!!!") matches nothing — never silently list the whole directory.
@@ -560,8 +594,10 @@ function groupScore(idx, group) {
 function scoreService(s, parsed) {
   const idx = indexService(s);
   let score = 0, matched = 0;
+  const groupScores = [];
   for (const g of parsed.groups) {
     const gs = groupScore(idx, g);
+    groupScores.push(gs);
     if (gs > 0) matched++;
     score += gs;
   }
@@ -577,22 +613,28 @@ function scoreService(s, parsed) {
   }
   if (s.has_free_tier !== false) score += 6;          // small nudge within the free bucket
   if (s.quality_tier === "frontier") score += 4;      // small frontier nudge
-  return { score, matched, nameBonus };
+  return { score, matched, nameBonus, groupScores };
 }
 
 /* ---------- filtering ---------- */
 const NEVER_RE = /^\s*(never|never expires|does not expire|do not expire|no expiry|permanent( free)?( tier)?)\s*[.;]?\s*$/i;
 const isNeverExpires = s => NEVER_RE.test(String(s.expires||"")) && !/reset|cap|bonus|credit|trial|lifetime/i.test(String(s.expires||""));
-function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false, ignoreNoExpire = false } = {}) {
+function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false, ignoreNoExpire = false,
+    ignoreCat = false, includeUnknown = state.includeUnknown } = {}) {
+  // Decision value check: confirmed required value passes; unknown passes
+  // only with include_unknown=1; a confirmed opposite never passes.
+  const decisionOk = (value, required) =>
+    value === required || (includeUnknown && (value === null || value === undefined));
   if (state.stackOnly && !activeStackIds().includes(s.id)) return false;
-  if (state.cat !== "all" && s.category !== state.cat) return false;
-  if (!ignoreNocard && (state.nocard || parsed.noCard) && s.card_required !== false) return false;
+  if (!ignoreCat && state.cat !== "all" && s.category !== state.cat) return false;
+  if (!ignoreNocard && (state.nocard || parsed.noCard) && !decisionOk(s.card_required, false)) return false;
   // Hard intent filters: only the confirmed required value passes;
   // the opposite value and unknown are both excluded (unknowns counted).
   if (!ignoreRequire) {
-    for (const [k, v] of Object.entries(parsed.require || {})) if (s[k] !== v) return false;
+    for (const [k, v] of Object.entries(parsed.require || {})) if (!decisionOk(s[k], v)) return false;
   }
-  if (!ignoreNoExpire && (state.noexpire || parsed.noExpire) && !isNeverExpires(s)) return false;
+  if (!ignoreNoExpire && (state.noexpire || parsed.noExpire) &&
+      !isNeverExpires(s) && !(includeUnknown && !s.expires)) return false;
   if (state.free === "yes" && s.has_free_tier === false) return false;
   if (state.free === "no" && s.has_free_tier !== false) return false;
   if (parsed.freeOnly && s.has_free_tier !== true) return false;
@@ -601,11 +643,12 @@ function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false,
   if (state.access === "app" && access !== "app") return false;
   if (state.access === "both" && access !== "both") return false;
   if (state.use !== "all" && !(s.use_cases || []).includes(state.use)) return false;
-  // Decision filters: only confirmed values pass, unknown excluded.
-  if (state.commercial && s.commercial_use_free !== true) return false;
-  if (state.notrain && s.trains_on_data_free !== false) return false;
-  if (state.noads && s.ads_free_tier !== false) return false;
-  if (state.nowatermark && s.watermark_free !== false) return false;
+  // Decision filters: only confirmed values pass, unknown excluded
+  // (unless include_unknown=1, which lets unknown through, labelled).
+  if (state.commercial && !decisionOk(s.commercial_use_free, true)) return false;
+  if (state.notrain && !decisionOk(s.trains_on_data_free, false)) return false;
+  if (state.noads && !decisionOk(s.ads_free_tier, false)) return false;
+  if (state.nowatermark && !decisionOk(s.watermark_free, false)) return false;
   // Country filter excludes only known-excluded; unknown region stays
   // and is disclosed, never presented as confirmed availability.
   if (state.country && (s.excluded_countries || []).includes(state.country)) return false;
@@ -616,35 +659,52 @@ function passesFilters(s, parsed, { ignoreNocard = false, ignoreRequire = false,
    filter so the hidden unknown-card count can be reported honestly;
    hiddenUnknown counts services hidden only because a hard intent value
    (no-card / require) is unknown, per field, for the disclosure note. */
-function searchServices() {
+function searchServices(opts = {}) {
   const parsed = parseQuery(state.q);
   const scored = [];
   for (const s of state.services) {
-    const { score, matched, nameBonus } = scoreService(s, parsed);
-    scored.push({ s, score, matched, nameBonus });
+    const { score, matched, nameBonus, groupScores } = scoreService(s, parsed);
+    scored.push({ s, score, matched, nameBonus, groupScores });
   }
-  if (parsed.noMatch) return { list: [], rescued: false, base: [], parsed, hiddenUnknown: {} };
+  // Contradictory hard filters can never match; say so instead of a bare 0.
+  const contradiction =
+    ((state.nocard || parsed.noCard) && parsed.require.card_required === true) ? "card"
+    : (state.free === "no" && parsed.freeOnly) ? "free" : null;
+  if (parsed.noMatch) return { list: [], rescued: false, base: [], parsed, hiddenUnknown: {}, hiddenUnknownTotal: 0, contradiction };
   const total = parsed.groups.length;
   const andMatch = (r) => total === 0 || r.matched === total;
+  // Rescue (AND -> OR) requires a SPECIFIC matched group: a generic token
+  // alone ("app", "ai", "platform"...) never manufactures closest matches.
+  const specificMatch = (r) => parsed.groups.some((g, i) => !g.generic && r.groupScores[i] > 0);
   let rescued = false;
-  let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed));
+  let pool = scored.filter((r) => andMatch(r) && passesFilters(r.s, parsed, opts));
   if (!pool.length && total > 1) { // zero-result rescue: relax AND -> OR
-    pool = scored.filter((r) => r.matched > 0 && passesFilters(r.s, parsed));
+    pool = scored.filter((r) => r.matched > 0 && specificMatch(r) && passesFilters(r.s, parsed, opts));
     rescued = pool.length > 0;
   }
-  const inPool = (r) => (rescued ? r.matched > 0 : andMatch(r));
+  const inPool = (r) => (rescued ? (r.matched > 0 && specificMatch(r)) : andMatch(r));
   const basePool = scored.filter((r) =>
-    inPool(r) && passesFilters(r.s, parsed, { ignoreNocard: true }));
+    inPool(r) && passesFilters(r.s, parsed, { ...opts, ignoreNocard: true }));
   // Hidden unknowns, per field: services that pass everything else and are
   // hidden only because that one hard-intent value is unknown (a confirmed
   // opposite value, or another unknown intent, is not counted here).
   const requireEntries = Object.entries(parsed.require || {});
   const nocardActive = state.nocard || parsed.noCard;
+  const decisionActive = state.commercial || state.notrain || state.noads || state.nowatermark;
   const hiddenUnknown = {};
+  let hiddenUnknownTotal = 0;
+  if (!state.includeUnknown && (requireEntries.length || nocardActive || parsed.noExpire || decisionActive)) {
+    // Distinct services hidden ONLY because a decision value is unknown:
+    // they fail now but would pass with include_unknown=1 (a confirmed
+    // opposite value still fails that simulation, so it is never counted).
+    hiddenUnknownTotal = scored.filter((r) => inPool(r) &&
+      !passesFilters(r.s, parsed, opts) &&
+      passesFilters(r.s, parsed, { ...opts, includeUnknown: true })).length;
+  }
   if (requireEntries.length || nocardActive || parsed.noExpire) {
     for (const r of scored) {
       if (!inPool(r) || !passesFilters(r.s, parsed,
-          { ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true })) continue;
+          { ...opts, ignoreNocard: true, ignoreRequire: true, ignoreNoExpire: true })) continue;
       for (const [k] of requireEntries) {
         if ((r.s[k] === null || r.s[k] === undefined) &&
             requireEntries.every(([k2, v2]) => k2 === k || r.s[k2] === v2) &&
@@ -671,11 +731,11 @@ function searchServices() {
     (rescued ? (b.matched - a.matched) * 10000 : 0) +
     (bucket(b) - bucket(a)) * 10000 +
     b.score - a.score;
-  pool.sort(rank);
-  if (state.sort === "name") pool.sort((a,b)=>String(a.s.name).localeCompare(String(b.s.name)));
-  else if (state.sort === "verified") pool.sort((a,b)=>String(b.s.verified_at||"").localeCompare(String(a.s.verified_at||"")) || rank(a,b));
-  else if (state.sort === "free") pool.sort((a,b)=>(bucket(b)-bucket(a)) || String(a.s.name).localeCompare(String(b.s.name)));
-  return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown };
+  pool.sort((a, b) => rank(a, b) || compareName(a.s, b.s));
+  if (state.sort === "name") pool.sort((a, b) => compareName(a.s, b.s));
+  else if (state.sort === "verified") pool.sort((a,b)=>String(b.s.verified_at||"").localeCompare(String(a.s.verified_at||"")) || rank(a,b) || compareName(a.s, b.s));
+  else if (state.sort === "free") pool.sort((a,b)=>(bucket(b)-bucket(a)) || compareName(a.s, b.s));
+  return { list: pool.map((r) => r.s), rescued, base: basePool.map((r) => r.s), parsed, hiddenUnknown, hiddenUnknownTotal, contradiction };
 }
 
 /* ---------- cards ---------- */
@@ -697,9 +757,12 @@ function badges(s) {
   }
   const q = qualityBadge(s);
   if (q) b.push(q);
+  const trial = trialLabel(s);
   b.push(s.has_free_tier === false
-    ? `<span class="badge warn">${isTrialOffer(s) ? "Trial/credit only · no recurring free tier" : "No recurring free tier"}</span>`
+    ? `<span class="badge warn">${trial === "only" ? "Trial/credit only · no recurring free tier" : "No recurring free tier"}</span>`
     : '<span class="badge good">Free tier</span>');
+  if (s.has_free_tier !== false && trial)
+    b.push(`<span class="badge warn">${trial === "only" ? "Trial/credit only" : "Includes trial/credit"}</span>`);
   if (s.card_required === false) b.push('<span class="badge good">No card</span>');
   else if (s.card_required === true) b.push('<span class="badge warn">Card required</span>');
   else b.push('<span class="badge unknown">Card: unknown</span>');
@@ -769,7 +832,8 @@ function cardHtml(s) {
     s.decision_notes ? `<p class="notes decision-notes">${esc(s.decision_notes)}</p>` : "",
     s.benchmark ? `<p class="benchmark notes"><strong>Benchmark (quality, not free quota):</strong> 📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : "",
     s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">regions source</a>)</span>` : ""}</p>` : "",
-    s.generosity_score != null ? `<p class="notes"><strong>Generosity (terms, not quota size):</strong> ${esc(s.generosity_score)}/100${s.generosity_provisional ? " provisional" : ""} · data coverage ${esc(Math.round((s.generosity_coverage||0)*100))}%${s.listing_completeness_percent != null ? ` · listing completeness ${esc(s.listing_completeness_percent)}%${(s.listing_completeness_missing||[]).length ? " (missing: "+esc(s.listing_completeness_missing.join(", "))+")" : ""}` : ""}</p>` : "",
+    // Terms score (NN/100) lives in compare/service page only, not home cards.
+    s.listing_completeness_percent != null ? `<p class="notes">Listing completeness ${esc(s.listing_completeness_percent)}%${(s.listing_completeness_missing||[]).length ? " (missing: "+esc(s.listing_completeness_missing.join(", "))+")" : ""}</p>` : "",
     s.notes ? `<p class="notes">${esc(s.notes)}</p>` : "",
   ].join("");
   return `
@@ -780,21 +844,31 @@ function cardHtml(s) {
         ${cardActionsHtml(s)}
       </div>
       <p class="tagline">${esc(s.tagline)}</p>
-      <p class="limit"><strong>${isTrialOffer(s) ? "One-time trial/credit (not a recurring free tier):" : s.has_free_tier === false ? "Offer:" : "Free quota:"}</strong> ${esc(s.free_tier)}</p>
+      <p class="limit"><strong>${trialLabel(s) === "only" ? "One-time trial/credit (not a recurring free tier):" : s.has_free_tier === false ? "Offer:" : trialLabel(s) === "includes" ? "Free quota (incl. trial/credit):" : "Free quota:"}</strong> ${esc(s.free_tier)}</p>
       <div class="badges">${badges(s)}</div>
       ${more ? `<details class="card-more"><summary>More details</summary>${more}</details>` : ""}
       <p class="verified">Verified ${esc(s.verified_at || "—")}${source ? ` · <a href="${esc(source)}" rel="noopener" target="_blank">official source</a>` : ""} · <a class="report-error" href="${esc(reportErrorUrl(s))}" rel="noopener" target="_blank">report an error</a></p>
     </article>`;
 }
 
-function summaryLineHtml(s){const card=s.card_required===false?"no card":s.card_required===true?"card required":"card unknown";return `<div class="summary-line"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a> · ${esc(categoryLabel(s.category))} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires||"expiry unknown")} · verified ${esc(s.verified_at||"—")}</div>`;}
+function summaryLineHtml(s){
+  const card = s.card_required === false ? "no card" : s.card_required === true ? "card required" : "card unknown";
+  const trial = trialLabel(s);
+  const offer = s.has_free_tier === false
+    ? (trial === "only" ? "trial/credit only, no recurring free tier" : "no recurring free tier")
+    : (trial ? "free tier incl. trial/credit" : "free tier");
+  const full = `${s.name} · ${categoryLabel(s.category)} · ${offer} · ${s.free_tier || ""} · ${card} · ${s.expires || "expiry unknown"} · verified ${s.verified_at || "—"}`;
+  return `<div class="summary-line" title="${esc(full)}"><a href="${esc(servicePath(s))}"><strong>${esc(s.name)}</strong></a> · ${esc(categoryLabel(s.category))} · ${esc(offer)} · ${esc(s.free_tier)} · ${card} · ${esc(s.expires || "expiry unknown")} · verified ${esc(s.verified_at || "—")}</div>`;
+}
 function tableRowHtml(s) {
   const benchSource = safeUrl(s.benchmark_source_url);
   return `
       <tr>
         <th scope="row"><a href="${esc(servicePath(s))}">${esc(s.name)}</a></th>
         <td>${esc(categoryLabel(s.category))}</td>
-        <td>${s.has_free_tier === false ? "❌ " : "✅ "}${esc(s.free_tier)}</td>
+        <td>${s.has_free_tier === false
+          ? (trialLabel(s) === "only" ? "⚠️ Trial/credit only · no recurring free tier: " : "❌ No recurring free tier: ")
+          : (trialLabel(s) ? "✅ Free tier + trial/credit: " : "✅ Free tier: ")}${esc(s.free_tier)}</td>
         <td>${accessLabel(s)}</td>
         <td>${s.card_required === false ? "No" : s.card_required === true ? "Yes" : "unknown"}</td>
         <td>${esc(s.expires || "unknown")}</td>
@@ -806,28 +880,42 @@ function tableRowHtml(s) {
 
 const EXAMPLES = ["quitar fondo", "transcribir audio", "resumir PDF", "clonar voz",
   "estudiar inglés", "crear logo", "make music", "code for free"];
-function emptyHtml() {
+function contradictionText(kind) {
+  if (kind === "card") return t(
+    "These filters contradict each other: “No card required” is on, but your search asks for services that require a card. Remove one of the two.",
+    "Estos filtros se contradicen: «Sin tarjeta» está activado, pero tu búsqueda pide servicios que requieren tarjeta. Quita uno de los dos.");
+  if (kind === "free") return t(
+    "These filters contradict each other: the free-tier filter is set to “No free tier”, but your search asks for free services. Remove one of the two.",
+    "Estos filtros se contradicen: el filtro de nivel gratuito está en «Sin nivel gratuito», pero tu búsqueda pide servicios gratis. Quita uno de los dos.");
+  return "";
+}
+function emptyHtml(contradiction = null) {
   if (state.stackOnly && !activeStackIds().length) {
     return `<div class="rescue">
-    <h3>Mi Stack is empty</h3>
-    <p>Tap the ☆ star on any service to save it here. Your stack lives in this browser — no account needed — and you can share it with a link.</p>
-    <div class="rescue-actions"><button type="button" class="chip" data-stack-off="1">Browse all services</button></div>
+    <h3>${t("Mi Stack is empty", "Mi Stack está vacío")}</h3>
+    <p>${t("Tap the ☆ star on any service to save it here. Your stack lives in this browser — no account needed — and you can share it with a link.",
+            "Toca la estrella ☆ de cualquier servicio para guardarlo aquí. Tu lista vive en este navegador, sin cuenta, y puedes compartirla con un enlace.")}</p>
+    <div class="rescue-actions"><button type="button" class="chip" data-stack-off="1">${t("Browse all services", "Ver todos los servicios")}</button></div>
   </div>`;
   }
   const filters = activeFilters().filter(([k]) => k !== "q" && k !== "stackonly");
-  const cause = state.q.trim() && filters.length
-    ? `No services match “${state.q.trim()}” with these filters (${filters.map(([,l])=>l).join(", ")}). The service may exist — a filter is excluding it.`
+  const cause = contradiction ? contradictionText(contradiction)
+    : state.q.trim() && filters.length
+    ? t(`No services match “${state.q.trim()}” with these filters (${filters.map(([,l])=>l).join(", ")}). The service may exist — a filter is excluding it.`,
+        `Ningún servicio coincide con «${state.q.trim()}» con estos filtros (${filters.map(([,l])=>l).join(", ")}). El servicio puede existir: un filtro lo está excluyendo.`)
     : filters.length
-    ? `No services match these filters (${filters.map(([,l])=>l).join(", ")}).`
-    : state.q.trim() ? `No services match “${state.q.trim()}”.`
-    : "No services match.";
+    ? t(`No services match these filters (${filters.map(([,l])=>l).join(", ")}).`,
+        `Ningún servicio coincide con estos filtros (${filters.map(([,l])=>l).join(", ")}).`)
+    : state.q.trim() ? t(`No services match “${state.q.trim()}”.`, `Ningún servicio coincide con «${state.q.trim()}».`)
+    : t("No services match.", "Ningún servicio coincide.");
   return `<div class="rescue">
-    <h3>No services match</h3>
-    <p>${esc(cause)}${state.stackOnly ? ` Search is limited to ${state.sharedStack ? "the shared stack" : "your Mi Stack"} right now.` : ""} Remove a filter chip above, or clear the search and filters.</p>
+    <h3>${t("No services match", "Sin resultados")}</h3>
+    <p>${esc(cause)}${state.stackOnly ? t(` Search is limited to ${state.sharedStack ? "the shared stack" : "your Mi Stack"} right now.`,
+        ` La búsqueda está limitada a ${state.sharedStack ? "la lista compartida" : "tu Mi Stack"} ahora mismo.`) : ""} ${t("Remove a filter chip above, or clear the search and filters.", "Quita una etiqueta de filtro de arriba, o limpia la búsqueda y los filtros.")}</p>
     <div class="rescue-actions">
       ${!filters.length ? EXAMPLES.map((e) => `<button type="button" class="chip" data-query="${esc(e)}">${esc(e)}</button>`).join("") : ""}
-      ${state.stackOnly ? '<button type="button" class="chip" data-stack-off="1">Show all services</button>' : ""}
-      <button type="button" class="chip" data-clear="1">Clear search &amp; filters</button>
+      ${state.stackOnly ? `<button type="button" class="chip" data-stack-off="1">${t("Show all services", "Mostrar todos los servicios")}</button>` : ""}
+      <button type="button" class="chip" data-clear="1">${t("Clear search &amp; filters", "Limpiar búsqueda y filtros")}</button>
     </div>
   </div>`;
 }
@@ -850,6 +938,8 @@ function syncUrl(push = false) {
     set("sort", state.sort !== "relevance" ? state.sort : ""); set("country", state.country);
     for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
     set("view", state.view && state.view!=="cards" ? state.view : "");
+    set("lang", state.lang === "es" ? "es" : "");
+    set("include_unknown", state.includeUnknown ? "1" : "");
     set("compare", state.compare.length ? state.compare.join(",") : "");
     set("diff", state.compare.length && state.compareDiff ? "1" : "");
     set("stack", state.sharedStack ? state.sharedStack.join(",") : "");
@@ -870,6 +960,8 @@ function readUrlState() {
   state.cat = params.get("cat") || "all";
   state.sort = ["name","verified","free"].includes(params.get("sort")) ? params.get("sort") : "relevance";
   state.country = /^[A-Z]{2}$/.test(params.get("country") || "") ? params.get("country") : "";
+  state.lang = params.get("lang") === "es" ? "es" : "en";
+  state.includeUnknown = params.get("include_unknown") === "1";
   for (const k of ["commercial","notrain","noads","nowatermark"]) state[k] = params.get(k) === "1";
   const compare = parseIdList(params.get("compare"), MAX_COMPARE);
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
@@ -892,17 +984,27 @@ function reflectControls() {
   const sort = $("#sortfilter"); if (sort) sort.value = state.sort;
   const country = $("#countryfilter"); if (country) country.value = state.country;
   for (const k of ["commercial","notrain","noads","nowatermark"]) { const el = $("#"+k); if (el) el.checked = state[k]; }
-  const view = $("#viewtoggle");
-  if (view) {
-    view.textContent = state.view==="summary" ? "View as cards" : state.view==="table" ? "View: one-line summary" : "View as table";
-    view.setAttribute("aria-pressed", String(state.view!=="cards"));
-  }
+  // Segmented view control: three destination-labelled buttons, one pressed.
+  (document.querySelectorAll ? document.querySelectorAll("[data-view]") : []).forEach((btn) => {
+    const active = btn.dataset.view === state.view;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.textContent = { cards: t("Cards", "Tarjetas"), table: t("Table", "Tabla"),
+      summary: t("Summary", "Resumen") }[btn.dataset.view] || btn.textContent;
+  });
+  const seg = $("#viewtoggle");
+  if (seg) seg.setAttribute("aria-label", t("View", "Vista"));
+  if (typeof document !== "undefined" && document.documentElement)
+    document.documentElement.lang = state.lang;
+  const back = $("#es-back");
+  if (back) back.hidden = !ES();
 }
 function shareUrl(param, ids) {
   const url = new URL(location.href);
   url.search = "";
   url.hash = "";
   url.searchParams.set(param, ids.join(","));
+  if (state.lang === "es") url.searchParams.set("lang", "es");
   if (param === "compare" && state.compareDiff) url.searchParams.set("diff", "1");
   return url.href;
 }
@@ -954,11 +1056,29 @@ function renderStackButton() {
     ? "A shared stack is open (not yours). Tap to open your Mi Stack."
     : "Services you starred, saved in this browser";
 }
+let trayObserver = null;
+function setTrayHeight() {
+  const tray = $("#compare-tray");
+  try {
+    document.body.style.setProperty("--tray-h",
+      !tray || tray.hidden ? "0px" : (tray.offsetHeight + 32) + "px");
+  } catch { /* body may not exist in tests */ }
+}
+function observeTray() {
+  const tray = $("#compare-tray");
+  if (!tray || trayObserver || typeof ResizeObserver === "undefined") return;
+  // Keep --tray-h exact as chips wrap / tray collapses / viewport rotates;
+  // the consent banner stacks above it via the same variable.
+  trayObserver = new ResizeObserver(setTrayHeight);
+  trayObserver.observe(tray);
+}
 function renderTray() {
   const tray = $("#compare-tray");
   if (!tray) return;
+  observeTray();
   tray.hidden = state.compare.length === 0 || state.compareOpen;
-  if (!state.compare.length) { tray.innerHTML = ""; return; }
+  if (!state.compare.length) { tray.innerHTML = ""; setTrayHeight(); return; }
+  tray.classList.toggle("collapsed", state.trayCollapsed);
   const chips = state.compare.map((id) => {
     const s = byId(id);
     return `<span class="tray-chip">${esc(s ? s.name : id)}
@@ -966,19 +1086,24 @@ function renderTray() {
         aria-label="Remove ${esc(s ? s.name : id)} from comparison">×</button></span>`;
   }).join("");
   tray.innerHTML = `<span class="tray-label">Compare ${state.compare.length}/${MAX_COMPARE}</span>
+    <button type="button" class="icon-btn tray-toggle" data-tray-toggle="1"
+      aria-expanded="${!state.trayCollapsed}"
+      aria-label="${state.trayCollapsed ? "Expand" : "Collapse"} comparison tray"
+      title="${state.trayCollapsed ? "Expand" : "Collapse"}">${state.trayCollapsed ? "▸" : "▾"}</button>
     <span class="tray-chips">${chips}</span>
     ${state.compare.length < 2 ? '<span class="tray-label">Add one more service to compare</span>' : ""}
     <button type="button" class="btn" id="tray-compare" ${state.compare.length < 2 ? "disabled" : ""}>Compare side by side</button>
     <button type="button" class="btn btn-secondary" id="tray-copy">Copy link</button>
     <button type="button" class="btn btn-secondary" id="tray-clear">Clear</button>
     <span class="tray-status" id="tray-status" role="status" aria-live="polite"></span>`;
-  // Reserve exact tray height so it never covers empty-state actions.
-  try { document.body.style.setProperty("--tray-h",
-    tray.hidden ? "0px" : (tray.offsetHeight + 32) + "px"); } catch {}
+  // Reserve exact tray height so it never covers empty-state actions;
+  // hidden tray (incl. compare section open) resets the reserve to 0.
+  setTrayHeight();
 }
 function renderCompareSection() {
   const section = $("#compare-section");
   if (!section) return;
+  renderTray();
   const services = state.compare.map(byId).filter(Boolean);
   const show = state.compareOpen && services.length >= 2;
   section.hidden = !show;
@@ -1059,41 +1184,53 @@ function setStackOnly(on) {
 }
 
 /* ---------- category map + active filter chips ---------- */
+let catCountsCache = { key: null, cats: [] };
 function categoryCounts() {
-  // Counts respect the other active filters/search (not the category
-  // itself), so pills never promise unfiltered totals.
-  const parsed = parseQuery(state.q);
+  // Same semantics as the results list (search incl. rescue, every filter,
+  // Mi Stack, include_unknown) except the category itself, so a pill count
+  // is exactly what selecting that category would list right now.
+  // Cached by the filter/search key: the lazy enrich re-render (same key)
+  // must not move counts or pill order under the user.
+  const key = JSON.stringify([state.q, state.nocard, state.noexpire, state.free,
+    state.access, state.commercial, state.notrain, state.noads, state.nowatermark,
+    state.country, state.stackOnly, state.sharedStack, state.stack, state.includeUnknown]);
+  if (catCountsCache.key === key) return catCountsCache.cats;
   const m = new Map();
-  for (const s of state.services) {
-    const cat = state.cat, so = state.stackOnly;
-    state.cat = "all"; state.stackOnly = false;
-    const ok = passesFilters(s, parsed) &&
-      (!parsed.groups.length || scoreService(s, parsed).matched === parsed.groups.length);
-    state.cat = cat; state.stackOnly = so;
-    if (ok) m.set(s.category, (m.get(s.category)||0)+1);
-  }
-  return [...m.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
+  for (const s of searchServices({ ignoreCat: true }).list)
+    m.set(s.category, (m.get(s.category) || 0) + 1);
+  // Stable pill order: count desc, then label collation, then category id.
+  const cats = [...m.entries()].sort((a, b) => b[1] - a[1] ||
+    NAME_COLLATOR.compare(categoryLabel(a[0]), categoryLabel(b[0])) ||
+    (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  catCountsCache = { key, cats };
+  return cats;
 }
 function renderCatMap() {
   const el = $("#catmap"); if (!el || !state.loaded) return;
   const cats = categoryCounts();
   const shown = state.catAll ? cats : cats.slice(0, 14);
-  el.innerHTML = `<span class="catmap-label">Categories:</span>` +
+  el.innerHTML = `<span class="catmap-label">${t("Categories (matching current search &amp; filters):", "Categorías (según búsqueda y filtros actuales):")}</span>` +
     shown.map(([c,n])=>`<button type="button" class="cat-chip${state.cat===c?" active":""}" data-cat="${esc(c)}" aria-pressed="${state.cat===c}">${esc(categoryLabel(c))} <span>${n}</span></button>`).join("") +
-    (cats.length>14 ? `<button type="button" class="cat-chip" data-cat-all="1">${state.catAll?"Show fewer":"All "+cats.length+" categories"}</button>` : "");
+    (cats.length>14 ? `<button type="button" class="cat-chip" data-cat-all="1">${state.catAll ? t("Show fewer", "Mostrar menos") : t("All " + cats.length + " categories", "Todas las categorías (" + cats.length + ")")}</button>` : "");
 }
 const FILTER_LABELS = { nocard:"No card", noexpire:"Never expires", commercial:"Commercial use OK",
   notrain:"Doesn't train on data", noads:"No ads", nowatermark:"No watermark" };
+const FILTER_LABELS_ES = { nocard:"Sin tarjeta", noexpire:"Nunca vence", commercial:"Uso comercial OK",
+  notrain:"No entrena con datos", noads:"Sin anuncios", nowatermark:"Sin marca de agua" };
 function activeFilters() {
   const out = [];
   if (state.q.trim()) out.push(["q", `“${state.q.trim()}”`]);
   if (state.cat !== "all") out.push(["cat", categoryLabel(state.cat)]);
-  for (const k of Object.keys(FILTER_LABELS)) if (state[k]) out.push([k, FILTER_LABELS[k]]);
-  if (state.free !== "all") out.push(["free", state.free==="yes"?"Has free tier":"No free tier"]);
-  if (state.access !== "all") out.push(["access", "Access: "+state.access]);
-  if (state.country) out.push(["country", "Not known excluded: "+state.country]);
-  if (state.sort !== "relevance") out.push(["sort", "Sort: "+state.sort]);
-  if (state.stackOnly) out.push(["stackonly", (state.sharedStack?"Shared stack":"Mi Stack")+" only"]);
+  for (const k of Object.keys(FILTER_LABELS)) if (state[k])
+    out.push([k, ES() ? FILTER_LABELS_ES[k] : FILTER_LABELS[k]]);
+  if (state.free !== "all") out.push(["free", state.free === "yes"
+    ? t("Has free tier", "Con nivel gratuito") : t("No free tier", "Sin nivel gratuito")]);
+  if (state.access !== "all") out.push(["access", t("Access: ", "Acceso: ") + state.access]);
+  if (state.country) out.push(["country", t("Not known excluded: ", "No consta excluido: ") + state.country]);
+  if (state.sort !== "relevance") out.push(["sort", t("Sort: ", "Orden: ") + state.sort]);
+  if (state.includeUnknown) out.push(["unknown", t("Including unknown", "Incluyendo desconocidos")]);
+  if (state.stackOnly) out.push(["stackonly", (state.sharedStack
+    ? t("Shared stack", "Lista compartida") : "Mi Stack") + t(" only", " solamente")]);
   return out;
 }
 function renderActiveFilters() {
@@ -1101,8 +1238,8 @@ function renderActiveFilters() {
   const act = activeFilters();
   el.hidden = !act.length;
   el.innerHTML = act.length ? act.map(([k,label])=>
-    `<button type="button" class="active-chip" data-remove-filter="${k}" aria-label="Remove filter ${esc(label)}">${esc(label)} ×</button>`).join("") +
-    `<button type="button" class="active-chip clear-all" data-clear="1">Clear all</button>` : "";
+    `<button type="button" class="active-chip" data-remove-filter="${k}" aria-label="${t("Remove filter", "Quitar filtro")} ${esc(label)}">${esc(label)} ×</button>`).join("") +
+    `<button type="button" class="active-chip clear-all" data-clear="1">${t("Clear all", "Limpiar todo")}</button>` : "";
 }
 
 /* ---------- rendering ---------- */
@@ -1149,7 +1286,8 @@ function render() {
   if (!grid) return;
   const { unknown, note, empty, more } = ensureAux();
   if (!state.loaded) {
-    if ($("#results-title")) $("#results-title").textContent = state.loadError ? "Services" : "Loading services…";
+    if ($("#results-title")) $("#results-title").textContent = state.loadError
+      ? t("Services", "Servicios") : t("Loading services…", "Cargando servicios…");
     if (empty) {
       empty.hidden = !state.loadError;
       if (state.loadError) {
@@ -1164,24 +1302,33 @@ function render() {
   renderCatMap(); renderActiveFilters();
   const chEl = $("#changes");
   if (chEl && chEl.dataset.loaded) chEl.hidden = activeFilters().length > 0 || state.stackOnly;
-  const { list, rescued, base, parsed, hiddenUnknown } = searchServices();
+  const { list, rescued, base, parsed, hiddenUnknown, hiddenUnknownTotal, contradiction } = searchServices();
   const visible = list.slice(0, state.shown);
   if ($("#results-title")) {
     $("#results-title").textContent = state.stackOnly
-      ? `Matching services (${list.length} of ${activeStackIds().length} in ${state.sharedStack ? "the shared stack" : "your Mi Stack"})`
-      : rescued ? `Closest matches (${list.length}) — no exact match` : `Services (${list.length})`;
+      ? t(`Matching services (${list.length} of ${activeStackIds().length} in ${state.sharedStack ? "the shared stack" : "your Mi Stack"})`,
+          `Servicios coincidentes (${list.length} de ${activeStackIds().length} en ${state.sharedStack ? "la lista compartida" : "tu Mi Stack"})`)
+      : rescued ? t(`Closest matches (${list.length}) — no exact match`,
+                    `Coincidencias más cercanas (${list.length}) — sin coincidencia exacta`)
+      : t(`Services (${list.length})`, `Servicios (${list.length})`);
   }
   const status = $("#results-status");
   if (status) {
     const _f = activeFilters().filter(([k]) => k !== "q" && k !== "stackonly");
-    const msg = rescued
-      ? `No exact match for “${state.q.trim()}”; showing ${list.length} closest match${list.length === 1 ? "" : "es"} (any word).`
+    const msg = contradiction ? contradictionText(contradiction)
+      : rescued
+      ? t(`No exact match for “${state.q.trim()}”; showing ${list.length} closest match${list.length === 1 ? "" : "es"} (any word).`,
+          `Sin coincidencia exacta para «${state.q.trim()}»; mostrando ${list.length} coincidencia${list.length === 1 ? "" : "s"} cercana${list.length === 1 ? "" : "s"} (cualquier palabra).`)
       : list.length
-      ? `${list.length} service${list.length === 1 ? "" : "s"} found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`
+      ? t(`${list.length} service${list.length === 1 ? "" : "s"} found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`,
+          `${list.length} servicio${list.length === 1 ? "" : "s"} encontrado${list.length === 1 ? "" : "s"}${state.q.trim() ? ` para «${state.q.trim()}»` : ""}.`)
       : state.q.trim() && _f.length
-        ? `No services match “${state.q.trim()}” with these filters (${_f.map(([,l])=>l).join(", ")}).`
-        : _f.length ? `No services match these filters (${_f.map(([,l])=>l).join(", ")}).`
-        : `No services found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`;
+        ? t(`No services match “${state.q.trim()}” with these filters (${_f.map(([,l])=>l).join(", ")}).`,
+            `Ningún servicio coincide con «${state.q.trim()}» con estos filtros (${_f.map(([,l])=>l).join(", ")}).`)
+        : _f.length ? t(`No services match these filters (${_f.map(([,l])=>l).join(", ")}).`,
+                        `Ningún servicio coincide con estos filtros (${_f.map(([,l])=>l).join(", ")}).`)
+        : t(`No services found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`,
+            `Sin servicios${state.q.trim() ? ` para «${state.q.trim()}»` : ""}.`);
     if (status.textContent !== msg) status.textContent = msg;
   }
   if (!list.length && state.q.trim() && !state.stackOnly) noteSearchZero(state.q);
@@ -1194,41 +1341,64 @@ function render() {
     const msgs = [];
     for (const k of Object.keys(parsed.require || {})) {
       const n = hiddenUnknown[k] || 0;
-      msgs.push(`“${INTENT_LABELS[k] || k}” filter: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`);
+      msgs.push(t(`“${INTENT_LABELS[k] || k}” filter: only confirmed values are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown status ${n === 1 ? "is" : "are"} hidden.`,
+                  `Filtro «${INTENT_LABELS[k] || k}»: solo se muestran valores confirmados; ${n} servicio${n === 1 ? "" : "s"} coincidente${n === 1 ? "" : "s"} con estado desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
     if (state.nocard || parsed.noCard) {
       const n = hiddenUnknown.card_required || 0;
-      msgs.push(`“No card required” is on: ${n} matching service${n === 1 ? "" : "s"} with unknown card status ${n === 1 ? "is" : "are"} hidden — only confirmed no-card services are shown.`);
+      msgs.push(t(`“No card required” is on: ${n} matching service${n === 1 ? "" : "s"} with unknown card status ${n === 1 ? "is" : "are"} hidden — only confirmed no-card services are shown.`,
+                  `«Sin tarjeta» está activado: ${n} servicio${n === 1 ? "" : "s"} coincidente${n === 1 ? "" : "s"} sin constar si pide tarjeta ${n === 1 ? "queda oculto" : "quedan ocultos"}; solo se muestran los confirmados sin tarjeta.`));
     }
     if (parsed.noExpire) {
       const n = hiddenUnknown.expires || 0;
-      msgs.push(`“Never expires” filter: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`);
+      msgs.push(t(`“Never expires” filter: only confirmed never-expiring tiers are shown; ${n} matching service${n === 1 ? "" : "s"} with unknown expiry ${n === 1 ? "is" : "are"} hidden.`,
+                  `Filtro «Nunca vence»: solo se muestran niveles confirmados sin vencimiento; ${n} servicio${n === 1 ? "" : "s"} con vencimiento desconocido ${n === 1 ? "queda oculto" : "quedan ocultos"}.`));
     }
     if (state.country) {
       const n = base.filter((s) => !s.region_scope || s.region_scope === "unknown").length;
-      msgs.push(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services, so inclusion is not confirmed availability.`);
+      msgs.push(t(`Country ${state.country}: only services known to exclude it are hidden; region is unknown for ${n} matching services, so inclusion is not confirmed availability.`,
+                  `País ${state.country}: solo se ocultan los servicios que consta que lo excluyen; la región es desconocida en ${n} servicios coincidentes, así que aparecer no confirma disponibilidad.`));
     }
-    if (msgs.length) {
-      unknown.textContent = msgs.join(" ");
+    if (contradiction) msgs.unshift(contradictionText(contradiction));
+    // One distinct count + button for every unknown-hiding filter (no-card
+    // and the decision filters): include_unknown=1 lets them through.
+    let unknownBtn = "";
+    if (!state.includeUnknown && hiddenUnknownTotal > 0) {
+      unknownBtn = ` <button type="button" class="chip" data-include-unknown="1">${t(
+        `Show ${hiddenUnknownTotal} unknown too`, `Mostrar también ${hiddenUnknownTotal} desconocidos`)}</button>`;
+    } else if (state.includeUnknown) {
+      msgs.push(t("Services with unknown status for these filters are included (labelled unknown on each card).",
+                  "Los servicios con estado desconocido para estos filtros están incluidos (marcados como desconocido en cada tarjeta)."));
+      unknownBtn = ` <button type="button" class="chip" data-include-unknown="0">${t(
+        "Hide unknown again", "Ocultar desconocidos")}</button>`;
+    }
+    if (msgs.length || unknownBtn) {
+      unknown.innerHTML = esc(msgs.join(" ")) + unknownBtn;
       unknown.hidden = false;
     } else if (base.length) {
-      unknown.textContent = `Card requirement is unknown for ${unknownCount} of the ${base.length} matching services.`;
+      unknown.textContent = t(
+        `Card requirement is unknown for ${unknownCount} of the ${base.length} matching services.`,
+        `No consta si pide tarjeta en ${unknownCount} de los ${base.length} servicios coincidentes.`);
       unknown.hidden = false;
     } else unknown.hidden = true;
   }
   if (note) {
     if (rescued) {
-      note.innerHTML = `No service matches every word of “${esc(state.q)}”, so these are the closest matches (any word). <button type="button" class="chip" data-clear="1">Clear search &amp; filters</button>`;
+      note.innerHTML = t(
+        `No service matches every word of “${esc(state.q)}”, so these are the closest matches (any word).`,
+        `Ningún servicio coincide con todas las palabras de «${esc(state.q)}»; estas son las coincidencias más cercanas (cualquier palabra).`) +
+        ` <button type="button" class="chip" data-clear="1">${t("Clear search &amp; filters", "Limpiar búsqueda y filtros")}</button>`;
       note.hidden = false;
     } else if (list.length > visible.length) {
-      note.textContent = `Showing ${visible.length} of ${list.length} services.`;
+      note.textContent = t(`Showing ${visible.length} of ${list.length} services.`,
+                           `Mostrando ${visible.length} de ${list.length} servicios.`);
       note.hidden = false;
     } else note.hidden = true;
   }
 
   if (empty) {
     empty.hidden = list.length > 0;
-    if (!list.length) empty.innerHTML = emptyHtml();
+    if (!list.length) empty.innerHTML = emptyHtml(contradiction);
   }
   grid.hidden = state.view==="table"; grid.classList.toggle("summary-list", state.view==="summary");
   const tablewrap = $("#tablewrap");
@@ -1242,7 +1412,9 @@ function render() {
   if (more) {
     const remaining = list.length - visible.length;
     more.hidden = remaining <= 0;
-    if (remaining > 0) more.textContent = `Show more services (${remaining} remaining)`;
+    if (remaining > 0) more.textContent = t(
+      `Show more services (${remaining} remaining)`,
+      `Mostrar más servicios (quedan ${remaining})`);
   }
 }
 
@@ -1253,6 +1425,7 @@ function clearAll() {
   state.q = ""; state.nocard = false; state.noexpire = false;
   state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all"; state.sort = "relevance";
   state.commercial = state.notrain = state.noads = state.nowatermark = false; state.country = "";
+  state.includeUnknown = false;
   state.shown = PAGE_SIZE;
   reflectControls();
   syncUrl(true);
@@ -1316,12 +1489,17 @@ function bindControls() {
     else if (k === "sort") state.sort = "relevance";
     else if (k === "country") state.country = "";
     else if (k === "stackonly") { state.stackOnly=false; state.sharedStack=null; }
+    else if (k === "unknown") state.includeUnknown = false;
     else if (k in FILTER_LABELS) state[k] = false;
     state.shown = PAGE_SIZE; reflectControls(); syncUrl(true); render();
   });
-  on("#viewtoggle", "click", (e) => {
-    state.view = state.view==="cards" ? "table" : state.view==="table" ? "summary" : "cards"; state.table = state.view==="table";
-    sendEvent("feature_use", { key: "view_"+state.view }); reflectControls();
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest ? e.target.closest("[data-view]") : null;
+    if (!btn || !["cards", "table", "summary"].includes(btn.dataset.view)) return;
+    if (state.view === btn.dataset.view) return;
+    state.view = btn.dataset.view; state.table = state.view === "table";
+    state.shown = PAGE_SIZE; // a new view starts from the first page
+    sendEvent("feature_use", { key: "view_" + state.view }); reflectControls();
     syncUrl(true);
     render();
   });
@@ -1430,8 +1608,22 @@ function bindControls() {
   });
   // Rescue / empty / note actions (event delegation; elements are re-rendered).
   document.addEventListener("click", (e) => {
-    const t = e.target.closest ? e.target.closest("[data-query],[data-clear],[data-retry]") : null;
+    const t = e.target.closest ? e.target.closest("[data-query],[data-clear],[data-retry],[data-include-unknown],[data-tray-toggle]") : null;
     if (!t) return;
+    if (t.dataset.trayToggle) {
+      state.trayCollapsed = !state.trayCollapsed;
+      renderTray();
+      const b = $("[data-tray-toggle]"); if (b) b.focus();
+      return;
+    }
+    if (t.dataset.includeUnknown !== undefined) {
+      state.includeUnknown = t.dataset.includeUnknown === "1";
+      state.shown = PAGE_SIZE;
+      sendEvent("feature_use", { key: "include_unknown_" + (state.includeUnknown ? "on" : "off") });
+      syncUrl(true);
+      render();
+      return;
+    }
     if (t.dataset.query) { sendEvent("feature_use", { key: "example_query" }); setQuery(t.dataset.query); const q = $("#q"); if (q) q.focus(); }
     else if (t.dataset.clear) { sendEvent("feature_use", { key: "clear_filters" }); clearAll(); const q = $("#q"); if (q) q.focus(); }
     else if (t.dataset.retry) load();
@@ -1615,7 +1807,9 @@ async function load() {
     const latest = state.services.map((s) => s.verified_at).filter(Boolean).sort().at(-1);
     const free = state.services.filter((s) => s.has_free_tier !== false).length;
     const meta = $("#meta");
-    if (meta) meta.textContent = `${state.services.length} services · ${free} with a free tier · last verified ${latest || "—"}`;
+    if (meta) meta.textContent = t(
+      `${state.services.length} services · ${free} with a free tier · last verified ${latest || "—"}`,
+      `${state.services.length} servicios · ${free} con nivel gratuito · última verificación ${latest || "—"}`);
     // Drop ids that no longer exist (stale shared links / old favorites).
     state.compare = state.compare.filter((id) => byId(id));
     state.stack = state.stack.filter((id) => byId(id));
@@ -1628,6 +1822,12 @@ async function load() {
     syncUrl();
     render();
     syncCompareStackUi();
+    // First render shifts layout (cards above #support): if the visitor
+    // arrived on #support, land on it now that the page has its height.
+    if (typeof location !== "undefined" && location.hash === "#support") {
+      const support = $("#support");
+      if (support) requestAnimationFrame(() => support.scrollIntoView({ block: "start" }));
+    }
     // Heavy fields (notes/benchmark/regions) arrive lazily, off first paint.
     const enrich = () => fetch("data/services.json").then(r=>r.ok?r.json():null).then(full=>{
       if (!Array.isArray(full)) return;
@@ -1651,7 +1851,8 @@ async function load() {
     if (!Array.isArray(ch)) return;
     state.changes = ch;
     const lastVisit = lsGet(LS_LAST_VISIT);
-    state.newChanges = unseenChanges(ch, lsJson(LS_SEEN_CHANGES, []), lastVisit);
+    state.newChanges = unseenChanges(ch, lsJson(LS_SEEN_CHANGES, []), lastVisit)
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
     if (!lastVisit) {
       // First visit: baseline, nothing counts as "new".
       lsSet(LS_SEEN_CHANGES, JSON.stringify(ch.map(changeId)));
@@ -1660,7 +1861,19 @@ async function load() {
     if (ch.length && $("#changes") && $("#changes-list")) {
       $("#changes").dataset.loaded = "1";
       $("#changes").hidden = activeFilters().length > 0 || state.stackOnly;
-      $("#changes-list").innerHTML = ch.slice(0, 10).map((c) =>
+      // Newest first BEFORE slicing (the feed file is oldest-first);
+      // same-date entries keep reverse file order (later = newer).
+      const sorted = ch.map((c, i) => [c, i])
+        .sort((a, b) => String(b[0].date || "").localeCompare(String(a[0].date || "")) || b[1] - a[1])
+        .map(([c]) => c);
+      state.changes = sorted;
+      const heading = $("#changes h2");
+      if (heading) heading.textContent = t("Recent changes", "Cambios recientes");
+      const meta = $("#changes-meta");
+      if (meta) meta.innerHTML = t(`Last change: ${esc(sorted[0].date || "—")}`,
+                                   `Último cambio: ${esc(sorted[0].date || "—")}`) +
+        ` · <a href="${ES() ? "/es/changes/" : "/changes/"}">${t("All changes", "Todos los cambios")} →</a>`;
+      $("#changes-list").innerHTML = sorted.slice(0, 10).map((c) =>
         `<li><strong>${esc(c.date)}</strong> — ${esc(c.service)}: ${esc(c.summary)}</li>`).join("");
     }
     renderStackButton();
@@ -1681,5 +1894,5 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
     MAX_COMPARE, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
-    compareRows, compareTableHtml, isTrialOffer, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, emptyHtml, categoryCounts, activeFilters };
+    compareRows, compareTableHtml, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR };
 }

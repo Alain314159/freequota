@@ -24,7 +24,7 @@
 <h1>Insignia «nivel gratuito verificado»</h1>
 <p class="sub">¿Tu servicio tiene un nivel gratuito de verdad?
 Muéstralo, con la fecha en que se verificó por última vez. FreeQuota
-sigue 628 servicios (460 con nivel gratuito real),
+sigue 628 servicios (453 con nivel gratuito real),
 última verificación de los datos el 2026-12-30. La insignia
 enlaza a tu ficha en FreeQuota, donde los límites se comprueban en tu
 página oficial de precios.</p>
@@ -36,19 +36,26 @@ si el nivel gratuito desaparece de los datos. Se actualiza sola cuando
 los datos se reverifican; nunca editas el código insertado. Sustituye
 <code>google-gemini-api</code> por el id de tu servicio (el slug de tu
 URL en FreeQuota, <code>/services/&lt;id&gt;/</code>). Ejemplo
-(verificado el 2026-12-17):</p>
+(la fecha que muestra es la que digan los datos en ese momento):</p>
 <p><img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg"
+onerror="this.onerror=null;this.src='/badge/free-tier-verified.svg'"
 alt="ejemplo de insignia de nivel gratuito"></p>
+<p>Si la insignia viva no puede cargar, el código HTML de abajo cae
+automáticamente a la insignia estática. <strong>Opción recomendada sin
+dependencia:</strong> la <a href="#insignia-estatica">insignia
+estática</a> de más abajo: no hace ninguna petición viva a nuestro
+worker, así que nunca se rompe si el worker cae; a cambio no lleva
+fecha de verificación.</p>
 <p>Markdown:</p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg)](https://freequota.pages.dev/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="https://freequota.pages.dev/services/google-gemini-api/"&gt;&lt;img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="https://freequota.pages.dev/services/google-gemini-api/"&gt;&lt;img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='https://freequota.pages.dev/badge/free-tier-verified.svg'" alt="Nivel gratuito verificado por FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <p>Cada ficha de servicio lleva también su propio código listo para
 copiar, con su id y su fecha. La insignia nunca se vende y nunca afecta
 la clasificación ni la verificación: solo informa, con fecha, de lo que
 los datos ya dicen.</p>
-<h2>Insignia estática</h2>
-<p>Sin fecha, para webs que prefieren no hacer una petición viva:</p>
+<h2 id="insignia-estatica">Insignia estática (recomendada, sin dependencia)</h2>
+<p>Sin fecha y sin dependencia: ninguna petición viva a nuestro worker, nada que se rompa si cae. Recomendada salvo que quieras específicamente la insignia viva con fecha de arriba:</p>
 <p><img src="/badge/free-tier-verified.svg"
 alt="nivel gratuito: verificado por FreeQuota"></p>
 <pre><code>[![Nivel gratuito verificado por FreeQuota](https://freequota.pages.dev/badge/free-tier-verified.svg)](https://freequota.pages.dev/es/)</code></pre>
@@ -58,6 +65,6 @@ alt="nivel gratuito: verificado por FreeQuota"></p>
 <a href="https://github.com/Alain314159/freequota">GitHub</a>: cada entrada necesita una página oficial
 que pruebe el nivel gratuito. Los datos completos son reutilizables
 (MIT) desde la <a href="/es/data/">página de datos</a>.</p>
-<p>¿Te ahorró un nivel gratuito muerto? <a href="/#support">♥ Apoyar FreeQuota</a> — las donaciones nunca afectan la clasificación.</p>
-<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/es/best/">Categorías</a> · <a href="/es/alternatives/">Alternativas</a> · <a href="/es/compare/">Comparar</a> · <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> · <a href="/es/methodology/">Metodología</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/newsletter/">Boletín semanal</a> · <a href="/es/claim/">Reclamar ficha</a> · <a href="/es/account/">Cuenta</a> · <a href="/es/stack0/">Stack-0</a> · <a href="/es/quiz/">Quiz</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/#support">♥ Apoyar</a> · <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
+<p>¿Te ahorró un nivel gratuito muerto? <a href="/#support">Apoyar (en inglés)</a> — las donaciones nunca afectan la clasificación.</p>
+<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/es/best/">Categorías</a> · <a href="/es/alternatives/">Alternativas</a> · <a href="/es/compare/">Comparar</a> · <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> · <a href="/es/methodology/">Metodología</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/newsletter/">Boletín semanal</a> · <a href="/es/claim/">Reclamar ficha</a> · <a href="/es/account/">Cuenta</a> · <a href="/es/stack0/">Stack-0</a> · <a href="/es/quiz/">Quiz</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/#support">Apoyar (en inglés)</a> · <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
 </div><script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){if(location.search)a.href+=location.search})</script><script defer src="/analytics.js"></script></body></html>

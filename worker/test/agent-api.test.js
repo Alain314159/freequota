@@ -79,9 +79,21 @@ test("changes since/until/service/type/offset", async () => {
 
 test("cycle5 groq generosity/completeness/API parity explicit nulls", () => {
   const s = handleApi("/api/v1/services/groq", params("")).body.service;
-  assert.equal(s.generosity_score, 100);
+  // Ciclo11: known points only, never rescaled (80 at 80% coverage).
+  assert.equal(s.generosity_score, 80);
+  assert.equal(s.generosity_score_min, 80);
+  assert.equal(s.generosity_score_max, 100);
+  assert.equal(s.generosity_basis, "terms_not_quota");
+  assert.equal(s.offer_type, "recurring_free");
   assert.equal(s.generosity_coverage, 0.8);
   assert.equal(s.generosity_provisional, true);
+  const ai21 = handleApi("/api/v1/services/ai21", params("")).body.service;
+  assert.equal(ai21.has_free_tier, false);
+  assert.equal(ai21.generosity_score, null);
+  assert.equal(ai21.generosity_score_min, null);
+  assert.equal(ai21.generosity_score_max, null);
+  assert.equal(ai21.generosity_basis, null);
+  assert.ok("offer_type" in ai21);
   assert.equal(s.listing_completeness.percent, 80);
   assert.deepEqual(s.listing_completeness.missing, ["expires", "paid_from"]);
   for (const k of ["expires","commercial_use_free","trains_on_data_free","ads_free_tier","watermark_free","quality_tier"])

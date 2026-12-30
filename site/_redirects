@@ -1,0 +1,3 @@
+# Live per-service badges are rendered by the Worker; :splat is the
+# service id (the .svg suffix is re-appended for the Worker route).
+/badge/*.svg https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/:splat.svg 302

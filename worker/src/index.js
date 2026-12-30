@@ -921,10 +921,17 @@ async function stats(env) {
     privacy: "Daily IP-hash uniques for all except DNT/opt-out; cookie ID only with consent, stored hashed; IP never raw (daily-rotating salted hash); country aggregate; no fingerprint/cross-site; retention max 13 months; DNT/opt-out respected." });
 }
 async function badge(id, env) {
-  let b = serviceBadge(BADGE_SERVICES[id]);
-  const review = await badgeReviewState(env, id);
-  if (review.under_review && BADGE_SERVICES[id])
-    b = { status: 200, svg: badgeSvg("FreeQuota", "under review", "#d4a017") };
+  // Generic static badge (site/badge/free-tier-verified.svg): the Pages
+  // _redirects rule sends /badge/*.svg here, so serve the same SVG
+  // instead of "unknown service".
+  let b = id === "free-tier-verified"
+    ? { status: 200, svg: badgeSvg("free tier", "verified by FreeQuota") }
+    : serviceBadge(BADGE_SERVICES[id]);
+  try { // D1/review failure degrades to the normal badge, never a 500
+    const review = await badgeReviewState(env, id);
+    if (review?.under_review && BADGE_SERVICES[id])
+      b = { status: 200, svg: badgeSvg("FreeQuota", "under review", "#d4a017") };
+  } catch { /* normal badge above */ }
   if (env?.DB) { // aggregate badge fetches per service; no IP/ID stored
     try { await ensureAnalytics(env); await countEvent(env, dayOf(Date.now()), "badge_fetch", id); }
     catch { /* badge must never break */ }
@@ -1023,7 +1030,7 @@ export default {
         const st = (await env.DB.prepare("SELECT key,value FROM state").all()).results;
         return json({ ok: true, state: Object.fromEntries(st.map(r => [r.key, r.value])) });
       }
-      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/notify/subscribe", "/api/notify/confirm", "/api/notify/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg", "/api/account/request", "/api/account/session", "/api/account/me", "/api/account/favorites", "/api/account/public-stack", "/api/account/stack/<slug>", "/api/account/stack/<slug>/card.svg", "/api/provider-seal/<service-id>.svg", "/api/provider-seal/<service-id>/verify.json", "/badge/<service-id>/verify.json", "/api/report/options", "/api/report", "/api/report/queue", "/api/report/review", "/api/community/weekly", "/api/community/weekly/badge.svg", "/api/community/deals", "/api/community/founding", "/api/community/signal", "/api/service-claim/panel"] });
+      return json({ service: "free-tier-radar-donations", address: ADDR, endpoints: ["/mcp", "/api/v1", "/api/pledge", "/api/claim", "/api/donors", "/api/health", "/api/event", "/api/stats", "/api/sponsor/status", "/badge/<service-id>.svg", "/api/follow", "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/notify/subscribe", "/api/notify/confirm", "/api/notify/unsubscribe", "/api/service-claim/start", "/api/service-claim/verify", "/api/service-claim/email-confirm", "/api/service-claim/reconfirm", "/api/service-claim/report", "/api/service-claim/suggest", "/api/service-claim/status", "/api/service-claim/badge/<service-id>.svg", "/api/account/request", "/api/account/session", "/api/account/me", "/api/account/logout", "/api/account/favorites", "/api/account/public-stack", "/api/account/stack/<slug>", "/api/account/stack/<slug>/card.svg", "/api/provider-seal/<service-id>.svg", "/api/provider-seal/<service-id>/verify.json", "/badge/<service-id>/verify.json", "/api/report/options", "/api/report", "/api/report/queue", "/api/report/review", "/api/community/weekly", "/api/community/weekly/badge.svg", "/api/community/deals", "/api/community/founding", "/api/community/signal", "/api/service-claim/panel"] });
     } catch (e) { return json({ error: e.message }, 500); }
   }
 };

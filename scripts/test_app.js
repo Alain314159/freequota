@@ -178,7 +178,10 @@ check("index.html: skip link, sticky search outside header, live region, scopes"
   assert.ok(html.includes('class="wrap search-sticky"'));
   assert.ok(html.includes('id="results-status"') && html.includes('role="status"'));
   assert.ok((html.match(/scope="col"/g) || []).length >= 9);
-  assert.ok(html.includes("View as table") && !html.includes("Compare as table"));
+  // Ciclo11 segmented view control replaces the single toggle button.
+  assert.ok(html.includes('id="viewtoggle"') && html.includes('data-view="cards"')
+    && html.includes('data-view="table"') && html.includes('data-view="summary"')
+    && !html.includes("Compare as table"));
 });
 check("styles.css: AA contrast vars, table scroll, sticky compare labels, targets", () => {
   const css = fs.readFileSync(path.join(root, "site", "styles.css"), "utf8");
@@ -242,10 +245,20 @@ check("cycle5 zero attribution, generosity card/compare, diff state", () => {
   const html = app.emptyHtml();
   assert.ok(/with these filters/.test(html) && /Never expires/.test(html));
   const groq = data.find(s => s.id === "groq");
-  assert.equal(groq.generosity_score, 100);
-  assert.ok(/Generosity \(terms, not quota size\):<\/strong> 100\/100 provisional/.test(app.cardHtml(groq)));
+  // Ciclo11: known points only (80 at 80% coverage, range 80-100),
+  // never rescaled to 100; terms score lives in compare, not cards.
+  assert.equal(groq.generosity_score, 80);
+  assert.equal(groq.generosity_score_min, 80);
+  assert.equal(groq.generosity_score_max, 100);
+  assert.equal(groq.generosity_basis, "terms_not_quota");
+  assert.ok(groq.offer_type);
+  assert.ok(!/Terms score/.test(app.cardHtml(groq)));
+  const ai21 = data.find(s => s.id === "ai21");
+  assert.equal(ai21.generosity_score, null);
+  assert.equal(ai21.generosity_score_min, null);
+  assert.equal(ai21.generosity_basis, null);
   const rows = app.compareRows([groq, data.find(s => s.id === "botpress")]);
-  assert.ok(rows.some(r => r.label.startsWith("Generosity") && /100\/100 provisional/.test(r.values[0])));
+  assert.ok(rows.some(r => r.label.startsWith("Terms score") && /80\/100 \(provisional\)/.test(r.values[0])));
   assert.ok(rows.some(r => r.label === "Listing completeness" && /80%/.test(r.values[0])));
   app.state.compareDiff = true;
   const tbl = app.compareTableHtml([groq, groq]);
@@ -283,6 +296,6 @@ check("cycle9 tencent trial label, short pills, disabled css, stack0/compare sta
   assert.ok(/Add one more service to compare/.test(appSrc));
   assert.ok(/finally \{ showAmount\(\); \}/.test(appSrc));
   const ret = fs.readFileSync(path.join(root,"site","retention.js"),"utf8");
-  assert.ok(/Unknown category in the link/.test(ret) && /rejected/.test(ret));
+  assert.ok(/Category in the link ignored \(unknown, or no verified free tier there\)/.test(ret) && /rejected/.test(ret));
 });
 console.log("cycle9 checks passed");

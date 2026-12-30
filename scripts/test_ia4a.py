@@ -30,7 +30,9 @@ class T(unittest.TestCase):
     def test_real_build(self):
         r = ia4a.build()
         self.assertEqual(r["services"], 628)
-        self.assertEqual(len(r["ct_log"]["entries"]), 111)
+        import json as _json
+        _ch = _json.loads((Path(__file__).parent.parent / "data/changes.json").read_text())
+        self.assertEqual(len(r["ct_log"]["entries"]), len(_ch))
         self.assertGreater(r["official_badge"]["eligible"], 0)
 
 if __name__ == "__main__":

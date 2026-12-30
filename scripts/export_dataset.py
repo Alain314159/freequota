@@ -26,6 +26,7 @@ import hashlib
 import io
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -34,7 +35,8 @@ REPO = "https://github.com/Alain314159/freequota"
 
 # Preferred column order; any extra keys in the data are appended sorted.
 COLUMNS = [
-    "id", "name", "category", "tagline", "has_free_tier", "free_tier",
+    "id", "name", "category", "tagline", "has_free_tier", "offer_type",
+    "free_tier",
     "card_required", "expires", "access_type", "paid_from", "url",
     "source_url", "verified_at", "use_cases", "specialty", "free_models",
     "paid_models", "context_window", "quality_tier", "best_for", "benchmark",
@@ -43,6 +45,7 @@ COLUMNS = [
     "commercial_use_free", "trains_on_data_free", "ads_free_tier",
     "watermark_free", "decision_notes", "notes", "check_url",
     "generosity_score", "generosity_coverage", "generosity_provisional",
+    "generosity_score_min", "generosity_score_max", "generosity_basis",
     "listing_completeness_percent", "listing_completeness_missing",
 ]
 DESCRIPTIONS = {
@@ -51,6 +54,7 @@ DESCRIPTIONS = {
     "category": "Category slug (e.g. llm-api, image-generation)",
     "tagline": "One-line summary",
     "has_free_tier": "true if a real free tier exists (not just a trial)",
+    "offer_type": "Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed",
     "free_tier": "Free-tier limits as published by the provider",
     "card_required": "true/false if a payment card is required; empty = unknown",
     "expires": "When the free tier expires ('never', a duration, ...); empty = unknown",
@@ -81,9 +85,12 @@ DESCRIPTIONS = {
     "decision_notes": "Short guidance for choosing this service",
     "notes": "Caveats and fine print",
     "check_url": "URL the daily bot re-checks for changes",
-    "generosity_score": "Terms generosity 0-100 (not quota size); empty = not scored",
+    "generosity_score": "Known generosity points out of 100, terms only (not quota size); never rescaled to 100 at partial coverage; empty = not scored (no free tier)",
     "generosity_coverage": "Share of generosity inputs known, 0-1",
     "generosity_provisional": "true when coverage < 100% (score may change as unknowns resolve)",
+    "generosity_score_min": "Generosity floor: known points (score if every unknown input were unfavourable); empty = not scored",
+    "generosity_score_max": "Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored",
+    "generosity_basis": "terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored",
     "listing_completeness_percent": "Listing completeness % over 10 checks; unknown never counts as present",
     "listing_completeness_missing": "Semicolon-separated completeness checks not met",
 }
@@ -112,6 +119,184 @@ def region_structured(s):
     return {"status": status, "excluded": excluded, "source_url": src, "note": note}
 
 
+OFFER_TYPES = ("recurring_free", "trial_credit", "one_time_package",
+               "paid_only", "unknown")
+
+# Explicit text saying the offer is trial/one-time *only*, i.e. there
+# is no standing free tier. Keep in sync with the same-named patterns
+# in scripts/validate.py (clear_trial_or_one_time_only there also
+# splits the error/warning tiers).
+_CLEAR_ONLY_RE = re.compile(
+    r"^(trial only|one-time trial)\b"
+    r"|\bno (recurring|perpetual|standing|ongoing) (monthly )?(free )?(tier|plan)\b"
+    r"|\bno recurring free\b",
+    re.IGNORECASE,
+)
+_RECURRING_CUE_RE = re.compile(
+    r"\b(monthly|daily|weekly|per month|per day|per week|/month|/mo\b|"
+    r"/day|unlimited|forever|reset|every month|every day|each month|"
+    r"each day)\b",
+    re.IGNORECASE,
+)
+
+
+def _expires_one_time_only(s):
+    """expires says one-time/non-replenishing and free_tier shows no
+    recurring cue: the recorded offer reads as a one-off package."""
+    exp = (s.get("expires") or "").strip()
+    if "unconfirmed" in exp.lower():
+        return False  # sources disagree; do not classify on it
+    if not re.match(r"one-time\b", exp, re.IGNORECASE) \
+            and "does not replenish" not in exp.lower():
+        return False
+    return not _RECURRING_CUE_RE.search(s.get("free_tier") or "")
+
+
+def _strip_negated_offers(text):
+    """Remove negated offer mentions so 'no free trial' / 'no signup
+    credits' / 'zero free credits' cannot trigger positive rules."""
+    text = re.sub(
+        r"\bno (?:free |self-serve free |standing free |recurring free )?"
+        r"(?:trial|signup credits?|sign-up credits?|free credits?|"
+        r"monthly credits?|trial credits?)\b[^.;]*",
+        " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(?:zero|0) (?:free|monthly) credits?\b", " ",
+                  text, flags=re.IGNORECASE)
+    text = re.sub(r"\bnot (?:a |an )?free (?:tier|plan|trial)\b", " ",
+                  text, flags=re.IGNORECASE)
+    text = re.sub(
+        r"\bno free (?:tier|plan) or (?:free |self-serve )?(?:trial|plan)\b"
+        r"[^.;]*", " ", text, flags=re.IGNORECASE)
+    return text
+
+
+def offer_type(s):
+    """Conservative derived offer class from free_tier/expires text.
+
+    Coherent with has_free_tier by construction: recurring_free is
+    returned only when has_free_tier is true, and trial_credit /
+    one_time_package / paid_only only when it is false. Anything
+    ambiguous, mixed, negated, implied or shutdown-shaped is
+    "unknown" -- the class is never guessed from silence.
+
+    has_free_tier=true is itself the verified classification "real
+    recurring free tier" (CONTRIBUTING), so it maps to
+    recurring_free unless the entry's own text explicitly says
+    trial/one-time only, which contradicts the flag and is reported
+    as unknown for human review (validate.py errors/warns on it).
+    A recurring tier plus a one-time bonus stays recurring_free.
+    """
+    free_tier = (s.get("free_tier") or "").strip()
+    expires = (s.get("expires") or "").strip()
+    text = f"{free_tier} {expires}"
+    low = text.lower()
+
+    if s.get("has_free_tier") is True:
+        if _CLEAR_ONLY_RE.search(free_tier) \
+                or re.match(r"trial \d", expires, re.IGNORECASE) \
+                or _expires_one_time_only(s):
+            return "unknown"
+        return "recurring_free"
+    if s.get("has_free_tier") is not False:
+        return "unknown"
+
+    # --- has_free_tier=false: classify what exists instead. ---
+    # A paid trial is not a free offer.
+    if re.search(r"\bpaid \$?[\d.,]* ?trial\b", low):
+        return "paid_only"
+    positive = _strip_negated_offers(text)
+    plow = positive.lower()
+    # Implied/may-be-shown offers are not confirmed offers.
+    implied = bool(re.search(
+        r"\bimplies\b|\bmay be shown\b|\btrial reported\b|"
+        r"\breported trial\b", plow))
+    shutdown = bool(re.search(
+        r"shut ?down|service closed|winding down|wound down|closed to new|"
+        r"fully retired|service end|offline;|nothing to sign up for|"
+        r"sunsetting|sunset announced",
+        low))
+
+    trial_duration = bool(re.search(
+        r"\btrial \d+ (?:days|hours)\b|\b\d+[- ]day (?:free |cloud |full-access )?"
+        r"trial\b|\btrial lasts \d+|\btrial of up to \d+|"
+        r"\b\d+-hour free trial\b|trial minutes expire \d+|"
+        r"^(?:trial only|trial):|\bfree trial only\b|"
+        r"\b\d+[- ]day free (?:plan|program)\b",
+        plow)) or bool(re.match(r"trial \d", expires, re.IGNORECASE))
+    if trial_duration and not shutdown:
+        return "trial_credit"
+    # Trial credit with a stated validity window (e.g. AI21, Cerebras).
+    if re.search(r"\btrial credits?\b", plow) and re.search(
+            r"\bvalid \d+|\bexpires? \d+|\b\d+ (?:days|months)\b", plow):
+        return "trial_credit"
+    if re.search(r"\bone-time trial (?:allowance|minutes)\b", plow):
+        return "trial_credit"
+
+    one_time = bool(re.search(
+        r"\bone[- ]time (?:free )?(?:credits?|allowance|trial credits?|"
+        r"preview|package of free|free runs?)\b"
+        r"|\bone[- ]off\b[^.;]*\bfree\b|\bfree\b[^.;]*\bone[- ]off\b"
+        r"|\bsign-?up credits?\b|\bsignup credits?\b"
+        r"|\bfree credits? (?:for|on sign-?up|to start)\b"
+        r"|\bnew (?:accounts?|users?|workspaces?) (?:get|receive)\b"
+        r"|\bnew-user (?:package|voucher)\b|\bgift credit\b|\bvoucher\b"
+        r"|\blifetime credits?\b|\bfirst [\d,]+(?:\.\d+)? ?[a-z]* ?free\b"
+        r"|\bfirst \d+ products free\b|\bfree package\b"
+        r"|\bfree (?:inference )?tokens per\b"
+        r"|\bstart with \d+ free credits?\b"
+        r"|\b\d+ free (?:api )?credits? on sign-?up\b"
+        r"|\bone free try\b|\bfree start only\b"
+        r"|\bcredit for phone verification\b"
+        r"|\blimited free runs\b|\bfree account: \d+ \w+ total\b"
+        r"|\bone[- ]time \$[\d.,]+ (?:usage )?credits?\b",
+        plow))
+    # Paid one-time packages/fees are not a free one-time package.
+    paid_package = bool(re.search(
+        r"\bone-time (?:packages? only|setup fee|headshot packages?)\b"
+        r"|\bpaid one-time\b|\$\d+(?:\.\d+)? one-time\b", plow))
+    if one_time and not paid_package and not implied and not shutdown:
+        return "one_time_package"
+
+    if re.search(r"\bfree trial\b|\btrial on request\b", plow) \
+            and not re.search(r"demo-based|guided trial|trial credits? "
+                              r"(?:are )?included on paid", plow) \
+            and not implied and not shutdown:
+        return "trial_credit"
+    if shutdown:
+        return "unknown"
+
+    # paid_only needs an explicit no-free statement AND no positive
+    # free-offer cue left in the text (mixed products stay unknown).
+    explicit_no_free = bool(re.search(
+        r"\bno (?:free|standing free|permanent free|recurring free|"
+        r"ongoing free|free consumer|free recording|free assistant|"
+        r"free api|free inference|free llm|free ai|free cloud) "
+        r"(?:tier|plan|usage|credits?|mode)?\b"
+        r"|\bno free tier or (?:pro )?trial\b"
+        r"|\bpay-as-you-go only\b|\bprepaid credits only\b"
+        r"|\bfee from the first sale\b"
+        r"|\bgeneration requires buying credits\b"
+        r"|\bstart with zero free credits\b"
+        r"|\bmonthly credits = none\b",
+        low))
+    positive_free_cue = bool(re.search(
+        r"\bfree (?:mode|playground|sandbox|collaborator|classroom|"
+        r"extension|tools?|previews?|mastering|chat|web service|"
+        r"standalone|daily|scans?|seat|account covers|start|try)\b"
+        r"|\blisted free\b|\blimited (?:watermarked )?generations remain\b"
+        r"|\bdemo/intro offers\b|\bgenerating[^.;]*\bis free\b"
+        r"|\bpreviewing[^.;]*\bfree\b|\bfree to download\b"
+        r"|\bsandbox mode is free\b|\bone free web service\b"
+        r"|\bfree \$0 account\b|\bself-hosted[^.;]*\bfree\b"
+        r"|\bfree for (?:teachers|students)\b"
+        r"|\bdemo-based\b|\bguided trial\b"
+        r"|\bstart with \$\d+ credits\b",
+        plow))
+    if explicit_no_free and not positive_free_cue and not one_time:
+        return "paid_only"
+    return "unknown"
+
+
 def listing_completeness(s, today=None):
     """Same 10 checks as worker claim completeness(): percent + missing.
     Unknown (null/absent) never counts as present."""
@@ -136,6 +321,46 @@ def listing_completeness(s, today=None):
     present=[k for k,ok in checks if ok]; missing=[k for k,ok in checks if not ok]
     return {"percent": round(100*len(present)/len(checks)), "present": present,
             "missing": missing, "verified_at": s.get("verified_at")}
+
+def enrich_derived(s, trap_entry=None):
+    """Set derived fields on a service dict in place and return it.
+
+    offer_type is derived here from free_tier/expires text.
+    Generosity comes from data/trap-fields.json (scripts/
+    trap_fields.py), but coherence with has_free_tier is enforced
+    here too: no free tier always exports score/min/max/basis null
+    and coverage 0, even if trap-fields.json is stale. The score is
+    known points only (never rescaled); min/max bracket what the
+    unknown inputs could still add, and generosity_basis labels it
+    terms_not_quota whenever scored.
+    """
+    tr = trap_entry or {}
+    s["offer_type"] = offer_type(s)
+    if s.get("has_free_tier") is not True:
+        s["generosity_score"] = None
+        s["generosity_coverage"] = 0
+        s["generosity_score_min"] = None
+        s["generosity_score_max"] = None
+        s["generosity_basis"] = None
+    else:
+        score = tr.get("generosity_score")
+        coverage = tr.get("generosity_coverage")
+        s["generosity_score"] = score
+        s["generosity_coverage"] = coverage
+        if score is None:
+            s["generosity_score_min"] = None
+            s["generosity_score_max"] = None
+            s["generosity_basis"] = None
+        else:
+            s["generosity_score_min"] = tr.get("generosity_score_min", score)
+            s["generosity_score_max"] = tr.get(
+                "generosity_score_max",
+                score + round((1 - (coverage or 0)) * 100))
+            s["generosity_basis"] = tr.get("generosity_basis") \
+                or "terms_not_quota"
+    s["generosity_provisional"] = (s.get("generosity_coverage") or 0) < 1
+    return s
+
 
 def cell(value):
     if value is None:
@@ -166,9 +391,7 @@ def main(argv=None):
         _s.setdefault("watermark_free", _tr.get("watermark_free"))
         for _k in ("commercial_use_free","trains_on_data_free","ads_free_tier","expires","quality_tier"):
             _s.setdefault(_k, None)
-        _s["generosity_score"] = _tr.get("generosity_score")
-        _s["generosity_coverage"] = _tr.get("generosity_coverage")
-        _s["generosity_provisional"] = (_tr.get("generosity_coverage") or 0) < 1
+        enrich_derived(_s, _tr)
         _c = listing_completeness(_s)
         _s["listing_completeness_percent"] = _c["percent"]
         _s["listing_completeness_missing"] = _c["missing"]
@@ -320,7 +543,7 @@ Hugging Face mirror:
     # Agent API/MCP bundle: decision fields only (full record stays in
     # services.json), each with verified_at + official source_url.
     fields = ["id", "name", "category", "tagline", "has_free_tier",
-              "free_tier", "card_required", "expires", "access_type",
+              "offer_type", "free_tier", "card_required", "expires", "access_type",
               "paid_from", "url", "source_url", "verified_at", "use_cases",
               "specialty", "over_limit_behavior", "benchmark",
               "benchmark_source_url", "is_free_model_benchmarked", "regions",
@@ -334,9 +557,12 @@ Hugging Face mirror:
         _tf=json.loads((ROOT/"data/trap-fields.json").read_text()); trap={x["id"]:x for x in _tf.get("services",_tf)}
     except Exception as e: raise SystemExit(f"trap-fields unreadable: {e}")
     slim = [{**{k: s.get(k) for k in fields},
-             "generosity_score": trap.get(s["id"],{}).get("generosity_score"),
-             "generosity_coverage": trap.get(s["id"],{}).get("generosity_coverage"),
+             "generosity_score": s.get("generosity_score"),
+             "generosity_coverage": s.get("generosity_coverage"),
              "generosity_provisional": s.get("generosity_provisional"),
+             "generosity_score_min": s.get("generosity_score_min"),
+             "generosity_score_max": s.get("generosity_score_max"),
+             "generosity_basis": s.get("generosity_basis"),
              "listing_completeness": listing_completeness(s),
              "region_structured": region_structured(s)} for s in services]
     write("data/regions-structured.json", json.dumps(

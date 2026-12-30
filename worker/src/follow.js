@@ -1,8 +1,8 @@
 // Follow-a-service alerts: pure validation + payload logic (no I/O).
 // Alerts fire ONLY for verified, published changes (data/changes.json
 // via dataset.js CHANGES): never for pending flags or page noise.
+import { validateEmail } from "./lib.js";
 export const FOLLOW_CHANNELS = ["email", "webhook"];
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 const PRIVATE_HOST = /^(localhost|.*\.local|.*\.internal|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.|\[::1\])/i;
 
 export function validateFollow(body, serviceIds) {
@@ -15,8 +15,9 @@ export function validateFollow(body, serviceIds) {
     return { error: "consent: true required (alerts only, unsubscribe in every message)" };
   const target = String(body.target || "").trim();
   if (channel === "email") {
-    if (target.length > 254 || !EMAIL_RE.test(target)) return { error: "valid email required" };
-    return { ok: true, service_id, channel, target: target.toLowerCase() };
+    const v = validateEmail(target);
+    if (v.error) return { error: v.error };
+    return { ok: true, service_id, channel, target: v.email };
   }
   let u;
   try { u = new URL(target); } catch { return { error: "valid webhook URL required" }; }

@@ -24,7 +24,7 @@
 <h1>“Free tier verified” badge</h1>
 <p class="sub">Running a service with a genuine free tier? Show it, with
 the date it was last verified. FreeQuota tracks 628
-services (460 with a real free tier), latest dataset
+services (453 with a real free tier), latest dataset
 verification 2026-12-30. The badge links to your FreeQuota
 listing, where the limits are checked against your official pricing
 page.</p>
@@ -36,19 +36,28 @@ if the free tier disappears from the dataset. It updates automatically
 when the dataset is re-verified; you never edit the embed. Replace
 <code>google-gemini-api</code> with your service id (the slug in your
 FreeQuota page URL, <code>/services/&lt;id&gt;/</code>). Example
-(verified 2026-12-17):</p>
+(the date on it is whatever the dataset currently says):</p>
 <p><img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg"
+onerror="this.onerror=null;this.src='/badge/free-tier-verified.svg'"
 alt="free tier badge example"></p>
+<p>If the live badge cannot load, the HTML snippet below falls back to
+the static badge automatically. <strong>Recommended no-dependency
+option:</strong> the <a href="#static-badge">static badge</a> further
+down — it makes no live request to our worker at all, so it can never
+break if the worker is down; the trade-off is that it carries no
+verification date.</p>
 <p>Markdown:</p>
 <pre><code>[![Free tier verified by FreeQuota](https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg)](https://freequota.pages.dev/services/google-gemini-api/)</code></pre>
 <p>HTML:</p>
-<pre><code>&lt;a href="https://freequota.pages.dev/services/google-gemini-api/"&gt;&lt;img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
+<pre><code>&lt;a href="https://freequota.pages.dev/services/google-gemini-api/"&gt;&lt;img src="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/badge/google-gemini-api.svg" onerror="this.onerror=null;this.src='https://freequota.pages.dev/badge/free-tier-verified.svg'" alt="Free tier verified by FreeQuota"&gt;&lt;/a&gt;</code></pre>
 <p>Every service page also carries its own ready-to-copy embed snippet
 with its id and date filled in. A badge is never sold and never affects
 ranking or verification — it only reports what the dataset already
 says, dated.</p>
-<h2>Static badge</h2>
-<p>Undated, for sites that prefer no live request:</p>
+<h2 id="static-badge">Static badge (recommended, no dependency)</h2>
+<p>Undated and dependency-free: no live request to our worker, nothing
+to break if it is down. Recommended unless you specifically want the
+dated live badge above:</p>
 <p><img src="/badge/free-tier-verified.svg"
 alt="free tier: verified by FreeQuota"></p>
 <pre><code>[![Free tier verified by FreeQuota](https://freequota.pages.dev/badge/free-tier-verified.svg)](https://freequota.pages.dev/)</code></pre>

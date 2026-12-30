@@ -12,6 +12,27 @@ export function filterName(raw){
   if(RESERVED.test(n)||BAD.test(n))return{ok:false,error:"name not allowed"};
   return{ok:true,name:n};
 }
+// Single email validator for follow/newsletter/account (no other copies).
+// Dot-atom local part (+tag allowed, no leading/trailing/consecutive dots),
+// LDH domain labels (subdomains allowed, no leading/trailing hyphen or
+// empty label), alphabetic TLD of 2+ chars. Returns the normalized
+// (trimmed, lowercased) address or the shared {error} shape.
+export function validateEmail(raw){
+  const bad={error:"valid email required"};
+  if(typeof raw!=="string")return bad;
+  const email=raw.trim().toLowerCase();
+  if(!email||email.length>254)return bad;
+  const at=email.indexOf("@");
+  if(at<1||at!==email.lastIndexOf("@"))return bad;
+  const local=email.slice(0,at),domain=email.slice(at+1);
+  const atom="[a-z0-9!#$%&'*+\\-/=?^_`{|}~]+";
+  if(local.length>64||!new RegExp(`^${atom}(\\.${atom})*$`).test(local))return bad;
+  const labels=domain.split(".");
+  if(domain.length>253||labels.length<2)return bad;
+  if(!labels.every(l=>l.length>=1&&l.length<=63&&/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l)))return bad;
+  if(!/^[a-z]{2,63}$/.test(labels[labels.length-1]))return bad;
+  return{ok:true,email};
+}
 // amounts in micro-USDT (1e-6). Pledge amount = base + 0.001000 + code(0..9999 micro)
 export function pledgeAmountMicro(baseUsdt,code){
   if(!Number.isInteger(baseUsdt)||baseUsdt<1||baseUsdt>10000)throw new Error("amount must be whole USDT 1..10000");

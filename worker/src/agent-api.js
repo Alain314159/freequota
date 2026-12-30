@@ -14,9 +14,11 @@ const clampInt = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.is
 const boolParam = v => v === "true" || v === "1" ? true : v === "false" || v === "0" ? false : null;
 
 const EXPLICIT_NULL = ["expires","commercial_use_free","trains_on_data_free",
-  "ads_free_tier","watermark_free","quality_tier","generosity_score",
-  "generosity_coverage","generosity_provisional","listing_completeness",
-  "free_models","paid_models","best_for","context_window"];
+  "ads_free_tier","watermark_free","quality_tier","offer_type",
+  "generosity_score","generosity_score_min","generosity_score_max",
+  "generosity_basis","generosity_coverage","generosity_provisional",
+  "listing_completeness","free_models","paid_models","best_for",
+  "context_window"];
 export function publicService(s) {
   // Unknown is explicit null, never a missing key and never false.
   const out = { ...s, page_url: `${SITE}/services/${s.id}/` };

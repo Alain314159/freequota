@@ -18,13 +18,19 @@ class TrapFields(unittest.TestCase):
         self.assertEqual(generosity({**BASE, "has_free_tier": False}), (None, 0))
 
     def test_unknown_components_drop_coverage_not_score(self):
+        # Ciclo11: known points only, never rescaled to 100 at
+        # partial coverage (40 standing + 20 no-card + 20 never).
         score, cov = generosity(BASE)
-        self.assertEqual(score, 100)
+        self.assertEqual(score, 80)
         self.assertEqual(cov, 0.8)  # commercial/ads/training unknown
+        e = trap_entry(BASE)
+        self.assertEqual(e["generosity_score_min"], 80)
+        self.assertEqual(e["generosity_score_max"], 100)
+        self.assertEqual(e["generosity_basis"], "terms_not_quota")
 
     def test_card_required_lowers_score(self):
         score, _ = generosity({**BASE, "card_required": True})
-        self.assertEqual(score, 75)
+        self.assertEqual(score, 60)  # 40 + 0 card + 20 never, no rescale
 
     def test_freshness_half_life_and_review_due(self):
         fresh, due = freshness(BASE, today=date(2027, 3, 29))

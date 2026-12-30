@@ -9,14 +9,13 @@
 // (see data/NEWSLETTER-CLAIM.md). Tables are created lazily.
 import { SERVICES, CHANGES } from "./dataset.js";
 import { isAlertableChange } from "./follow.js";
-import { timingSafeEqualStr } from "./lib.js";
+import { timingSafeEqualStr, validateEmail } from "./lib.js";
 
 export const NEWSLETTER_FREQUENCY = "weekly";
 export const NEWSLETTER_CATEGORIES = [...new Set(SERVICES.map(s => s.category))].sort();
 export const CONFIRM_RESEND_MIN_MS = 15 * 60e3; // anti mail-bomb throttle
 export const PENDING_TTL_MS = 30 * 86400e3; // unconfirmed rows are pruned
 export const MAX_ISSUE_CHANGES = 50;
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 const SERVICE_IDS = new Set(SERVICES.map(s => s.id));
 const SERVICE_BY_ID = new Map(SERVICES.map(s => [s.id, s]));
 const WORKER_ORIGIN = "https://free-tier-radar-donations.tienda-ul5r2q.workers.dev";
@@ -48,8 +47,9 @@ export function validateSubscribe(body) {
     return { error: "consent: true required (one weekly email, unsubscribe in every issue)" };
   if (body.frequency != null && body.frequency !== NEWSLETTER_FREQUENCY)
     return { error: "frequency is weekly only" };
-  const email = String(body.email || "").trim().toLowerCase();
-  if (email.length > 254 || !EMAIL_RE.test(email)) return { error: "valid email required" };
+  const v = validateEmail(body.email);
+  if (v.error) return { error: v.error };
+  const email = v.email;
   let categories = [];
   if (body.categories != null) {
     if (!Array.isArray(body.categories) || body.categories.length > 20)

@@ -4,10 +4,10 @@
 // Self-contained: parent wires handleAccount() into index.js routes and
 // adds /api/account/outbox to follow_dispatch.py (see data/RETENTION.md).
 import { SERVICES } from "./dataset.js";
-import { timingSafeEqualStr } from "./lib.js";
+import { timingSafeEqualStr, validateEmail } from "./lib.js";
 export const MAGIC_TTL_MS=15*60e3, SESSION_TTL_MS=30*86400e3, MAX_FAVORITES=200;
 const IDS=new Set(SERVICES.map(s=>s.id)), BY_ID=new Map(SERVICES.map(s=>[s.id,s]));
-const EMAIL_RE=/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/, SLUG_RE=/^[a-z0-9][a-z0-9-]{2,39}$/;
+const SLUG_RE=/^[a-z0-9][a-z0-9-]{2,39}$/;
 const SITE="https://freequota.pages.dev";
 const CORS={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,PUT,DELETE,OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization, X-Admin-Secret"};
 const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"Content-Type":"application/json",...CORS}});
@@ -24,8 +24,8 @@ export function validateAccountRequest(b){
   if(!b||typeof b!=="object")return{error:"JSON body required"};
   if(b.website)return{error:"invalid submission"};
   if(b.consent!==true)return{error:"consent: true required (magic-link sign-in email only)"};
-  const email=String(b.email||"").trim().toLowerCase();
-  if(email.length>254||!EMAIL_RE.test(email))return{error:"valid email required"};
+  const v=validateEmail(b.email);if(v.error)return{error:v.error};
+  const email=v.email;
   const locale=b.locale==null?"en":String(b.locale);
   if(!["en","es"].includes(locale))return{error:"locale must be en or es"};
   let favorites=[];if(b.favorites!=null){const f=validateFavorites(b.favorites);if(f.error)return f;favorites=f.favorites;}

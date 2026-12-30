@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Trap fields + generosity/freshness scores (round B, 2026-12-29).
+"""Trap fields + generosity/freshness scores (round B, 2026-12-29;
+generosity scoring revised ciclo 11, 2026-12-30).
 
 Honest-unknown rule: a field is null unless data/services.json already
 carries a verified value for it (official source_url + verified_at).
@@ -8,12 +9,23 @@ known components and always ship with their coverage, so an unknown
 never silently counts as a zero in disguise: coverage says how much
 of the formula was actually known.
 
-Generosity (0-100, has_free_tier only, else null):
-  standing free tier 40 | card not required 20 (unknown 5, required 0)
-  expires never 20 / monthly reset 15 / daily reset 10 / other 5
+Generosity (has_free_tier only, else null): this scores the *terms*
+of the free offer, not the size of the quota -- every scored entry
+carries generosity_basis="terms_not_quota" so consumers cannot
+mistake it for a quota ranking.
+  standing free tier 40 | card not required 20 (required 0,
+  unknown = not scored) | expires never 20 / monthly reset 15 /
+  daily reset 10 / other stated expiry 5 (unknown = not scored)
   commercial use allowed 10 | no ads on free tier 5 | no training 5
-Components whose input is unknown are excluded and the known sum is
-rescaled to 100; `generosity_coverage` = known weight / 100.
+The score is the sum of *known* points only. It is never rescaled
+to 100 when coverage < 100%: an entry with 80 known points and 20
+points of unknown inputs scores 80, with generosity_coverage=0.8
+and generosity_score_max=100 (the ceiling if every unknown turned
+out favourable). generosity_score_min is the score itself (the
+floor if every unknown turned out unfavourable). Unknown card
+requirement earns 0 known points and drops coverage; it is not
+given partial credit. has_free_tier=false always scores null
+(coverage 0), however generous a trial/credit may look.
 
 Freshness (0-100): 100 * 0.5 ** (age_days / 90) from verified_at.
 review_due = verified_at + 90 days (the freshness half-life).
@@ -23,22 +35,21 @@ from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TODAY = date(2026, 12, 29)
+TODAY = date.today()
 
 EXPIRES_POINTS = {"never": 20, "monthly reset": 15, "daily reset": 10}
+GENEROSITY_BASIS = "terms_not_quota"
 
 
-def generosity(s):
-    if not s.get("has_free_tier"):
-        return None, 0
+def _generosity_parts(s):
+    """(points, weight) per known component; unknown inputs omitted."""
     parts = [(40, 40)]  # standing free tier, known by definition
     card = s.get("card_required")
     if card is False:
         parts.append((20, 20))
     elif card is True:
         parts.append((0, 20))
-    else:
-        parts.append((5, 20))  # unknown: small credit, full weight known-ish
+    # card unknown: 0 known points, weight unknown -> coverage drops
     exp = s.get("expires")
     if exp in EXPIRES_POINTS:
         parts.append((EXPIRES_POINTS[exp], 20))
@@ -51,9 +62,34 @@ def generosity(s):
             continue  # unknown: excluded, coverage drops
         good = v if field == "commercial_use_free" else not v
         parts.append((pts if good else 0, pts))
-    known = sum(w for _, w in parts)
-    score = round(100 * sum(p for p, _ in parts) / known)
-    return score, round(known / 100, 2)
+    return parts
+
+
+def generosity(s):
+    """(known_points, coverage); (None, 0) without a free tier.
+
+    Known points are NOT rescaled to 100 at partial coverage.
+    """
+    if not s.get("has_free_tier"):
+        return None, 0
+    parts = _generosity_parts(s)
+    known_weight = sum(w for _, w in parts)
+    return sum(p for p, _ in parts), round(known_weight / 100, 2)
+
+
+def generosity_range(s):
+    """(score_min, score_max) given the unknowns; (None, None) unscored.
+
+    score_min = known points (all unknowns unfavourable);
+    score_max = known points + unknown weight (all favourable).
+    At full coverage min == max == score.
+    """
+    if not s.get("has_free_tier"):
+        return None, None
+    parts = _generosity_parts(s)
+    known_points = sum(p for p, _ in parts)
+    unknown_weight = 100 - sum(w for _, w in parts)
+    return known_points, known_points + unknown_weight
 
 
 def freshness(s, today=TODAY):
@@ -64,6 +100,7 @@ def freshness(s, today=TODAY):
 
 def trap_entry(s):
     score, coverage = generosity(s)
+    score_min, score_max = generosity_range(s)
     fresh, due = freshness(s)
     return {
         "id": s["id"],
@@ -80,6 +117,10 @@ def trap_entry(s):
         "review_due": due,
         "generosity_score": score,
         "generosity_coverage": coverage,
+        "generosity_score_min": score_min,
+        "generosity_score_max": score_max,
+        # Terms, not quota size; null when unscored (no free tier).
+        "generosity_basis": GENEROSITY_BASIS if score is not None else None,
         "freshness_score": fresh,
         "source_url": s["source_url"],
         "verified_at": s["verified_at"],
@@ -92,6 +133,13 @@ def main():
         "generated_at": TODAY.isoformat(),
         "methodology": "data/TRAP-FIELDS-METHODOLOGY.md",
         "unknown_rule": "null = not stated on an official page checked; never guessed",
+        "generosity_rule": (
+            "score = known points only, never rescaled to 100 at "
+            "coverage < 100%; generosity_score_max is the ceiling if "
+            "every unknown input were favourable; unknown card = 0 "
+            "known points; has_free_tier=false scores null; basis is "
+            "terms_not_quota (terms of the offer, not quota size)"
+        ),
         "services": [trap_entry(s) for s in services],
     }
     path = ROOT / "data/trap-fields.json"

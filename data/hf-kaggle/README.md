@@ -24,7 +24,7 @@ configs:
 # FreeQuota dataset
 
 Verified free tiers (and confirmed absences of one) for **628
-services** — 460 with a free tier, 168 without.
+services** — 453 with a free tier, 175 without.
 Every row carries the official `source_url` proving the claim and a
 `verified_at` date (latest: 2026-12-30); a daily bot re-checks sources
 for changes. Live site: https://freequota.pages.dev · Source repo: https://github.com/Alain314159/freequota
@@ -41,6 +41,7 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `category` — Category slug (e.g. llm-api, image-generation)
 - `tagline` — One-line summary
 - `has_free_tier` — true if a real free tier exists (not just a trial)
+- `offer_type` — Derived offer class: recurring_free (only when has_free_tier=true) | trial_credit | one_time_package | paid_only | unknown; derived conservatively from free_tier/expires text, unknown when ambiguous, never guessed
 - `free_tier` — Free-tier limits as published by the provider
 - `card_required` — true/false if a payment card is required; empty = unknown
 - `expires` — When the free tier expires ('never', a duration, ...); empty = unknown
@@ -71,9 +72,12 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `decision_notes` — Short guidance for choosing this service
 - `notes` — Caveats and fine print
 - `check_url` — URL the daily bot re-checks for changes
-- `generosity_score` — Terms generosity 0-100 (not quota size); empty = not scored
+- `generosity_score` — Known generosity points out of 100, terms only (not quota size); never rescaled to 100 at partial coverage; empty = not scored (no free tier)
 - `generosity_coverage` — Share of generosity inputs known, 0-1
 - `generosity_provisional` — true when coverage < 100% (score may change as unknowns resolve)
+- `generosity_score_min` — Generosity floor: known points (score if every unknown input were unfavourable); empty = not scored
+- `generosity_score_max` — Generosity ceiling: known points + unknown weight (score if every unknown input were favourable); empty = not scored
+- `generosity_basis` — terms_not_quota when scored: generosity rates the terms of the free offer, never the size of the quota; empty = not scored
 - `listing_completeness_percent` — Listing completeness % over 10 checks; unknown never counts as present
 - `listing_completeness_missing` — Semicolon-separated completeness checks not met
 
