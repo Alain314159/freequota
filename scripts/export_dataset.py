@@ -278,6 +278,16 @@ def offer_type(s):
         return "trial_credit"
     if re.search(r"\bone-time trial (?:allowance|minutes)\b", plow):
         return "trial_credit"
+    # Cycle25 clear trial shapes: a trial key/plan (Cohere: monthly
+    # reset but barred from production) and free credits whose own
+    # record says official pages disagree one-time vs monthly
+    # (Submagic) are trials, never unknown and never recurring.
+    if re.search(r"\bfree trial (?:key|plan)\b|\btrial key\b", plow) \
+            and not shutdown:
+        return "trial_credit"
+    if re.search(r"\bfree: \d+ credits\b[^.]*\bdisagree\b[^.]*"
+                 r"\bone-time or monthly\b", plow) and not shutdown:
+        return "trial_credit"
 
     one_time = bool(re.search(
         r"\bone[- ]time (?:free )?(?:credits?|allowance|trial credits?|"
@@ -307,7 +317,12 @@ def offer_type(s):
         r"|\bdoes not reset\b[^.]*\btotal\b"
         r"|\bcredit for phone verification\b"
         r"|\blimited free runs\b|\bfree account: \d+ \w+ total\b"
-        r"|\bone[- ]time \$[\d.,]+ (?:free |usage )?credits?\b",
+        r"|\bone[- ]time \$[\d.,]+ (?:free |usage )?credits?\b"
+        # Cycle25: one-time allowance stated parenthetically / with a
+        # does-not-reset qualifier (Trae), and free starter points
+        # with no standing plan (CopyMonkey).
+        r"|\ballowance \(one-time\b|\bone-time\b[^.;]{0,40}\bdoes not reset\b"
+        r"|\bfree starter (?:access|points)\b|\bstarter points to try\b",
         plow))
     # Paid one-time packages/fees are not a free one-time package.
     paid_package = bool(re.search(
@@ -349,7 +364,11 @@ def offer_type(s):
         r"|\bfree \$0 account\b|\bself-hosted[^.;]*\bfree\b"
         r"|\bfree for (?:teachers|students)\b"
         r"|\bdemo-based\b|\bguided trial\b"
-        r"|\bstart with \$\d+ credits\b",
+        r"|\bstart with \$\d+ credits\b"
+        # Cycle25: free credits that exist/are offered (amount or
+        # recurrence unstated, Aragon AI) block paid_only; the honest
+        # class is unknown, not "nothing free exists".
+        r"|\bfree credits? (?:are offered|exist|offered)\b",
         plow))
     if explicit_no_free and not positive_free_cue and not one_time:
         return "paid_only"
@@ -360,7 +379,8 @@ _CLOSED_RE = re.compile(
     r"shut ?down|service closed|fully retired|nothing to sign up for|"
     r"offline;|free plan sunset|plan sunset", re.IGNORECASE)
 _WINDING_RE = re.compile(
-    r"winding down|closed to new|sunsetting|sunset announced",
+    r"winding down|closed to new|sunsetting|sunset announced|"
+    r"transitioning into \w+ workspace|folded into \w+",
     re.IGNORECASE)
 
 

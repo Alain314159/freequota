@@ -371,7 +371,10 @@ written = 0
 
 # Shared first-party analytics + rotating sponsor card (site/analytics.js):
 # consent-gated random cookie ID, DNT/opt-out, aggregate dimensions.
-PAGEVIEW_BEACON = '<script defer src="/analytics.js"></script>'
+# Cycle25: versioned asset URLs (?v=) so a deploy busts browser/CDN
+# caches immediately; bump with the Worker CACHE_VERSION each cycle.
+ASSET_VERSION = "25"
+PAGEVIEW_BEACON = f'<script defer src="/analytics.js?v={ASSET_VERSION}"></script>'
 SPONSOR_SLOT = ('<section class="sponsor-slot" data-sponsor-slot hidden '
                 'aria-label="Sponsored"></section>')
 SPONSOR_SLOT_ES = ('<section class="sponsor-slot" data-sponsor-slot hidden '
@@ -417,11 +420,18 @@ def newsletter_form(lang="en"):
     es = lang == "es"
     # All 59 categories as checkboxes (a multiple <select> is unusable on
     # phones); none checked = every category, stated explicitly.
+    # Accent-insensitive sort (Vídeo belongs with V, not after Voz)
+    # and CSS columns so the list reads alphabetically down a column.
+    import unicodedata as _ud
+    def _sort_key(c):
+        label = category_label(c, lang).lower()
+        return "".join(ch for ch in _ud.normalize("NFD", label)
+                       if not _ud.combining(ch))
     cats = "".join(
         f'<label><input type="checkbox" name="categories" '
         f'value="{esc(c)}"> {esc(category_label(c, lang))}</label>'
         for c in sorted({x.get("category") or "other" for x in services},
-                        key=lambda c: category_label(c, lang).lower()))
+                        key=_sort_key))
     consent = NEWSLETTER_CONSENT_ES if es else NEWSLETTER_CONSENT_EN
     cats_legend = ("Categorías (opcional: no marques ninguna para recibir "
                    "todas las categorías; vacío = todas)" if es else
@@ -430,9 +440,9 @@ def newsletter_form(lang="en"):
     return f"""<style>
 .fq-form input:not([type="checkbox"]){{width:100%;font-size:16px;min-height:44px;box-sizing:border-box}}
 .fq-form button{{font-size:16px;min-height:44px}}
-.fq-form .fq-cats{{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}}
-.fq-form .fq-cats label{{display:flex;align-items:center;gap:8px;min-height:44px}}
-@media (max-width:480px){{.fq-form .fq-cats{{grid-template-columns:1fr 1fr}}}}
+.fq-form .fq-cats{{columns:2;column-gap:16px}}
+.fq-form .fq-cats label{{display:flex;align-items:center;gap:8px;min-height:44px;break-inside:avoid}}
+@media (max-width:480px){{.fq-form .fq-cats{{columns:2}}}}
 </style>
 <form class="fq-form" data-newsletter-form data-locale="{lang}">
 <p><label>{'Correo' if es else 'Email'} <input type="email" name="email"
@@ -548,6 +558,14 @@ def claim_body(lang="en"):
         "clearfilter": ("Borra el filtro para ver todos." if es else "Clear the filter to see all services."),
         "matches": ("coincidencias; elige una explícitamente." if es else "matches; choose one explicitly."),
         "verify": "Verificar ahora" if es else "Verify now",
+        "claimed": "reclamada por el propietario" if es else "owner-claimed",
+        "unclaimed": "sin reclamar" if es else "unclaimed",
+        "completeness": "completitud de la ficha" if es else "listing completeness",
+        "missing": "falta" if es else "missing",
+        "neterr": "Error de red; inténtalo de nuevo." if es else "Network error; please retry.",
+        "ownertoken": ("Token del propietario (se muestra una vez: guárdalo ahora): "
+                       if es else "Owner token (shown once — save it now): "),
+        "copytoken": "Copiar token del propietario" if es else "Copy owner token",
         "how": ("Cómo funciona: elige el servicio y un método. DNS: añade "
                 "el registro TXT que te damos y pulsa Verificar. Correo: "
                 "te enviamos un enlace a ese buzón del dominio. Insignia: "
@@ -645,9 +663,9 @@ def claim_body(lang="en"):
       .then(function (r) {{ return r.json(); }})
       .then(function (d) {{
         var miss = d.completeness && d.completeness.missing && d.completeness.missing.length
-          ? " (missing: " + d.completeness.missing.join(", ") + ")" : "";
-        status.textContent = d.error || ((d.claimed ? "owner-claimed" : "unclaimed") +
-          " · listing completeness " + d.completeness.percent + "%" + miss);
+          ? " ({t['missing']}: " + d.completeness.missing.join(", ") + ")" : "";
+        status.textContent = d.error || ((d.claimed ? "{t['claimed']}" : "{t['unclaimed']}") +
+          " · {t['completeness']} " + d.completeness.percent + "%" + miss);
       }}).catch(function () {{ status.textContent = ""; }});
     syncStart();
   }}
@@ -661,7 +679,8 @@ def claim_body(lang="en"):
     if (!f.service_id.value) {{ line("{esc(t['choose'])}"); return; }}
     var method = f.querySelector('input[name="method"]:checked').value;
     var body = {{service_id: f.service_id.value, method: method,
-      contact_email: f.contact_email.value, consent: f.consent.checked}};
+      contact_email: f.contact_email.value, consent: f.consent.checked,
+      locale: "{lang}"}};
     if (f.domain.value.trim()) body.domain = f.domain.value.trim();
     if (method === "badge_embed") body.page_url = f.page_url.value.trim();
     try {{
@@ -683,24 +702,24 @@ def claim_body(lang="en"):
         b.addEventListener("click", verify);
         out.appendChild(b);
       }}
-    }} catch (err) {{ line("Network error; please retry."); }}
+    }} catch (err) {{ line("{t['neterr']}"); }}
   }});
   async function verify() {{
     try {{
       var r = await fetch("{WORKER}/api/service-claim/verify", {{method: "POST",
         headers: {{"Content-Type": "application/json"}},
-        body: JSON.stringify({{claim_id: pending.claim_id, token: pending.token}})}});
+        body: JSON.stringify({{claim_id: pending.claim_id, token: pending.token, locale: "{lang}"}})}});
       var d = await r.json();
       if (!r.ok) {{ line(d.error || ("HTTP " + r.status)); return; }}
       line(d.note);
-      var p = line("Owner token (shown once — save it now): ");
+      var p = line("{t['ownertoken']}");
       var c = document.createElement("code"); c.textContent = d.owner_token; p.appendChild(c);
       var copy = document.createElement("button");
-      copy.type = "button"; copy.textContent = "Copy owner token";
+      copy.type = "button"; copy.textContent = "{t['copytoken']}";
       copy.addEventListener("click", function () {{ navigator.clipboard.writeText(d.owner_token); }});
       out.appendChild(copy);
       showStatus();
-    }} catch (err) {{ line("Network error; please retry."); }}
+    }} catch (err) {{ line("{t['neterr']}"); }}
   }}
 }})();
 </script>
@@ -763,12 +782,44 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
     url = BASE + path
     robots = ("" if indexable else
               '\n<meta name="robots" content="noindex,follow">')
+    # Cycle25 hreflang validity: every indexable page declares itself
+    # (self-referencing) plus its EN/ES twin when one exists on disk,
+    # and x-default. 656 pages (services + /free/*) had none, and the
+    # footer home link carried a non-reciprocal hreflang.
+    alternates = list(alternates)
+    if not alternates:
+        _es_slug = {"discrepancies": "discrepancias", "quality": "calidad",
+                    "quarantine": "cuarentena",
+                    "data-boundary": "limite-datos"}
+        _en_slug = {v: k for k, v in _es_slug.items()}
+        if lang == "es" and path.startswith("/es/"):
+            _rest = path[4:]
+            _first = _rest.strip("/").split("/")[0] if _rest.strip("/") else ""
+            _twin = "/" + (_en_slug.get(_first, _first) +
+                           _rest[len(_first):] if _first else "")
+            _pair = [("en", _twin), ("es", path)]
+        elif lang == "en":
+            _rest = path.lstrip("/")
+            _first = _rest.strip("/").split("/")[0] if _rest.strip("/") else ""
+            _twin = "/es/" + (_es_slug.get(_first, _first) +
+                              path[1 + len(_first):] if _first else "")
+            _pair = [("en", path), ("es", _twin)]
+        else:
+            _pair = [(lang, path)]
+        def _exists(pth):
+            rel = pth.strip("/")
+            return (SITE / rel / "index.html").exists() if rel \
+                else (SITE / "index.html").exists()
+        alternates = [(c, pth) for c, pth in _pair
+                      if pth == path or _exists(pth)]
+    if (lang, path) not in alternates:
+        alternates.append((lang, path))
     hreflang = "".join(
         f'<link rel="alternate" hreflang="{esc(code)}" href="{esc(BASE + alt_path)}">'
         for code, alt_path in alternates
-    )
-    en_path = next((p for code, p in alternates if code == "en"), None)
-    if en_path:
+    ) if indexable else ""
+    en_path = next((p for code, p in alternates if code == "en"), path)
+    if indexable:
         hreflang += (
             f'<link rel="alternate" hreflang="x-default" href="{esc(BASE + en_path)}">'
         )
@@ -797,7 +848,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/es/privacy/">Privacidad</a> '
             '· <a href="/es/apoyar/">Apoyar</a> '
             '· <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> '
-            '· <a href="/" hreflang="en" lang="en">English</a> '
+            '· <a href="/" lang="en">English</a> '
             f'· <a href="{GITHUB}">Datos en GitHub (MIT)</a>'
         )
         home = "/es/"
@@ -817,7 +868,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
             '· <a href="/privacy/">Privacy</a> '
             '· <a href="/#support">♥ Support</a> '
             '· <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> '
-            '· <a href="/es/" hreflang="es" lang="es">Español</a> '
+            '· <a href="/es/" lang="es">Español</a> '
             f'· <a href="{GITHUB}">Dataset on GitHub (MIT)</a>'
         )
         home = "/"
@@ -842,7 +893,7 @@ def page(title, desc, body, path, lang="en", alternates=(), json_ld=None,
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png">
 <link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
-{json_ld_script(json_ld)}<link rel="stylesheet" href="/styles.css"></head>
+{json_ld_script(json_ld)}<link rel="stylesheet" href="/styles.css?v={ASSET_VERSION}"></head>
 <body><div class="wrap"><header style="padding:24px 0"><a href="{home}">← FreeQuota</a>{switcher}</header>
 {body}
 <footer>{footer}</footer>
@@ -2500,9 +2551,12 @@ _real_free = [s for s in services if offer_kind(s) == "free"
 _no_card = sum(1 for s in _real_free if s.get("card_required") is False)
 _card = sum(1 for s in _real_free if s.get("card_required") is True)
 _card_unknown = len(_real_free) - _no_card - _card
+# Strict never (cycle25): expiry says never with no monthly-reset /
+# bonus qualifier -- Exa (monthly reset + never-expiring bonus) and
+# Zilliz (never, monthly allowance) are not never-expires offers.
 _never_expires = sum(1 for s in _real_free if re.search(
-    r"^never\b|does not expire|do not expire|no expiry|permanent|indefinitely",
-    s.get("expires") or "", re.I))
+    r"^never\b", (s.get("expires") or "").strip(), re.I)
+    and not re.search(r"reset|bonus|monthly", s.get("expires") or "", re.I))
 _trains_known = [s for s in _real_free if s.get("trains_on_data_free") is not None]
 _trains_yes = sum(1 for s in _trains_known if s["trains_on_data_free"])
 _ads_known = [s for s in _real_free if s.get("ads_free_tier") is not None]
@@ -2551,7 +2605,8 @@ card requirement is unknown for
 Among the {_no_card + _card} free tiers where it is stated,
 {pct(_no_card, _no_card + _card)} need no card.</li>
 <li><strong>Expiry:</strong> {_never_expires} free tiers are recorded as
-never expiring; the rest reset, are one-time allowances, carry another
+never expiring (expiry states never, with no monthly-reset or bonus
+qualifier); the rest reset, are one-time allowances, carry another
 stated expiry, or state none on the official page.</li>
 <li><strong>Access:</strong> of the {len(_real_free)} real free tiers,
 {_access.get('api', 0)} are API-only, {_access.get('app', 0)} app-only,
@@ -2623,7 +2678,8 @@ requisito de tarjeta es desconocido en
 Entre los {_no_card + _card} niveles gratuitos donde consta,
 {pct(_no_card, _no_card + _card)} no piden tarjeta.</li>
 <li><strong>Vencimiento:</strong> {_never_expires} niveles gratuitos
-constan como que nunca vencen; el resto se reinicia, es una cantidad
+constan como que nunca vencen (el vencimiento dice «nunca», sin
+reinicio mensual ni bonus); el resto se reinicia, es una cantidad
 única, tiene otro vencimiento declarado o la página oficial no declara
 ninguno.</li>
 <li><strong>Acceso:</strong> de los {len(_real_free)} niveles gratuitos
@@ -3647,7 +3703,7 @@ Detalles y reglas de reembolso en «Más escalones», abajo.</li>
 </ul>
 <h2>Qué recibes</h2>
 <ul>
-<li><strong>Bonus founding:</strong> los 3 primeros patrocinadores fundadores reciben 30 días pagados + 30 días bonus en el mismo espacio rotativo, precio fundador bloqueado 6 meses. El bonus nunca compra ranking, orden ni veredicto.</li>
+<li><strong>Bonus fundador:</strong> los 3 primeros patrocinadores fundadores reciben 30 días pagados + 30 días de bonus en el mismo espacio rotativo (60 días en total por 29 USDT), precio fundador bloqueado 6 meses. El bonus nunca compra clasificación, orden ni veredicto. La garantía de 50 clics de abajo es aparte del bonus: si salta, añade otros 30 días gratis, hasta 90 días en total.</li>
 <li><strong>Uno de 3 espacios fundadores en rotación.</strong> Hasta tres
 patrocinadores comparten la rotación; se muestra una tarjeta etiquetada
 por visita, elegida al azar entre los patrocinadores activos. Ningún
@@ -3661,9 +3717,10 @@ las listas de servicios y su enlace lleva
 <code>rel="sponsored nofollow noopener"</code>: no se vende valor SEO.</li>
 <li><strong>Garantía de 50 clics:</strong> si tu tarjeta recibe menos de
 50 clics contados en tus primeros 30 días, los siguientes 30 días en el
-mismo espacio son gratis, automáticamente. Los clics se cuentan de forma
-agregada, sin duplicar por visitante y día UTC; no se comparte ningún
-dato personal.</li>
+mismo espacio son gratis, automáticamente, además de los 30 días de
+bonus (hasta 90 días en total por el precio fundador de 29 USDT). Los
+clics se cuentan de forma agregada, sin duplicar por visitante y día
+UTC; no se comparte ningún dato personal.</li>
 <li>Tu <strong>logo y enlace en esta página de patrocinadores</strong> y
 en el <a href="{GITHUB}">README de GitHub</a> durante el mismo periodo,
 más una <strong>entrada permanente en el archivo de fundadores</strong>.</li>
@@ -4029,6 +4086,13 @@ guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
 <li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
+<p><code>free=true</code> means a real free tier (recurring and open;
+finite/trial/closed excluded) and <code>free=false</code> means no free
+tier recorded (<code>has_free_tier=false</code>). The two are deliberately
+not complements: finite quotas and winding-down offers match neither.
+Use <code>offer_type=recurring_free|finite_free|trial_credit|one_time_package|paid_only|unknown</code>
+to reach every class; <code>/stats</code> carries the exact partition
+(<code>free_partition</code>) that sums to the total.</p>
 <p>REST <code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. MCP tools differ: <code>limit</code> defaults to 20, must be 1–100, and an out-of-range limit/offset is rejected with JSON-RPC error -32602, never clamped. Soft limit 120 requests/minute per client; responses cache 1 hour —
 please cache too. <code>card=false|true|unknown</code> filters the three
 card states (<code>unknown</code> = official page silent, <code>card_required: null</code>,
@@ -4070,6 +4134,14 @@ FreeQuota.</p>
 <li><code>GET {WORKER}/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET {WORKER}/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
+<p><code>free=true</code> significa nivel gratuito real (recurrente y
+abierto; finitos/pruebas/cerrados fuera) y <code>free=false</code>
+significa sin nivel gratuito registrado
+(<code>has_free_tier=false</code>). No son complementarios a propósito:
+las cuotas finitas y las ofertas en cierre no coinciden con ninguno.
+Usa <code>offer_type=recurring_free|finite_free|trial_credit|one_time_package|paid_only|unknown</code>
+para llegar a cada clase; <code>/stats</code> trae la partición exacta
+(<code>free_partition</code>) que suma el total.</p>
 <p>En REST, <code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. En MCP es distinto: <code>limit</code> por defecto es 20, debe estar entre 1 y 100, y un limit/offset fuera de rango se rechaza con error JSON-RPC -32602, nunca se ajusta. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
 cachean 1 hora, cachea tú también. <code>card=false|true|unknown</code>
 filtra los tres estados de tarjeta (<code>unknown</code> = la página oficial
@@ -4146,7 +4218,7 @@ written += write_if_changed(
     SITE / "es" / "apoyar" / "index.html",
     page("Apoyar", "Donar USDT (BEP-20) a FreeQuota: voluntario, nunca afecta la clasificación.",
          donate_body_es, "/es/apoyar/", lang="es",
-         alternates=(("en", "/#support"), ("es", "/es/apoyar/"))),
+         alternates=(("es", "/es/apoyar/"),)),  # EN twin is /#support (anchor, not a page): no en hreflang
 )
 written += write_if_changed(
     SITE / "es" / "privacy" / "index.html",
@@ -4479,7 +4551,7 @@ not_found = f"""<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#171221">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css"></head>
+<link rel="stylesheet" href="/styles.css?v={ASSET_VERSION}"></head>
 <body><div class="wrap" style="text-align:center;padding:64px 16px">
 <h1>404</h1><p class="sub">That page does not exist.</p>
 <p><a href="/">← Back to FreeQuota</a> · <a href="/services/">All services</a> · <a href="/changes/">Recent free-tier changes</a></p>
@@ -4513,9 +4585,17 @@ headers = """/*
 /data/*.md
   Cache-Control: public, max-age=3600
 /app.js
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /styles.css
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/analytics.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/search-core.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/retention.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/widget.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /sitemap*.xml
   Cache-Control: public, max-age=3600
 /feed.xml
@@ -4766,7 +4846,10 @@ written += write_if_changed(
 from collections import defaultdict as _dd
 _by_cat = _dd(list)
 for _s in services:
-    if _s.get("has_free_tier"):
+    # Real free only (recurring + open): finite/trial/winding offers
+    # must not inflate /free/* counts (cycle25; LLM was 19 vs 15 real).
+    if derived_offer_type(_s) == "recurring_free" \
+            and derived_service_status(_s) == "open":
         _by_cat[_s["category"]].append(_s)
 longtail_paths = []
 for _cat in sorted(_by_cat):
@@ -4786,7 +4869,7 @@ for _cat in sorted(_by_cat):
             f" — {esc(s.get('free_tier'))} (verified {esc(s.get('verified_at'))})</li>"
             for s in _subset)
         _body = (f"<h1>{esc(_title)}</h1><p class='sub'>{len(_subset)} "
-                 f"verified free tiers in {_label}"
+                 f"verified real (recurring, open) free tiers in {_label}"
                  + (", confirmed no card required (unknown is never "
                     "counted as no-card)" if _suffix else "")
                  + f", verified through {latest_verified}. Nobody pays "
@@ -4862,6 +4945,12 @@ segments = {
                 (BASE + "/statistics/", latest_verified),
                 (BASE + "/es/statistics/", latest_verified)]
                + [(BASE + pth, d) for pth, d in weekly_paths],
+    "starter": [(f"{BASE}/{_pre}starter-stacks/{_slug}/", latest_verified)
+                for _pre in ("", "es/")
+                for _slug in ("ai-app-starter", "content-starter",
+                              "indie-dev-starter")
+                if (SITE / _pre / "starter-stacks" / _slug
+                    / "index.html").exists()],
     "es": [(BASE + "/es/", latest_verified)]
           + [(f"{BASE}/es/{slug}/", latest_verified)
              for slug in ("developers", "sponsor", "privacy",

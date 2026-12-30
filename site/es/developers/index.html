@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="API JSON y servidor MCP remoto de FreeQuota: niveles gratuitos verificados con fecha y fuente oficial por registro, sin auth.">
 <meta name="twitter:image" content="https://freequota.pages.dev/og.png">
 <link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css"></head>
+<link rel="stylesheet" href="/styles.css?v=25"></head>
 <body><div class="wrap"><header style="padding:24px 0"><a href="/es/">← FreeQuota</a> <span style="float:right"><a data-lang-switch href="/developers/" hreflang="en" lang="en">English</a></span></header>
 <h1>Para agentes y desarrolladores</h1>
 <p class="sub">Consulta niveles gratuitos verificados sin raspar la web:
@@ -36,6 +36,14 @@ FreeQuota.</p>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
+<p><code>free=true</code> significa nivel gratuito real (recurrente y
+abierto; finitos/pruebas/cerrados fuera) y <code>free=false</code>
+significa sin nivel gratuito registrado
+(<code>has_free_tier=false</code>). No son complementarios a propósito:
+las cuotas finitas y las ofertas en cierre no coinciden con ninguno.
+Usa <code>offer_type=recurring_free|finite_free|trial_credit|one_time_package|paid_only|unknown</code>
+para llegar a cada clase; <code>/stats</code> trae la partición exacta
+(<code>free_partition</code>) que suma el total.</p>
 <p>En REST, <code>limit</code> por defecto es 20 y se limita a 1–100 (el <code>limit</code> de la respuesta es el efectivo y <code>limit_clamped</code> marca el ajuste); <code>offset</code> por defecto es 0. En MCP es distinto: <code>limit</code> por defecto es 20, debe estar entre 1 y 100, y un limit/offset fuera de rango se rechaza con error JSON-RPC -32602, nunca se ajusta. Límite suave de 120 peticiones/minuto por cliente; las respuestas se
 cachean 1 hora, cachea tú también. <code>card=false|true|unknown</code>
 filtra los tres estados de tarjeta (<code>unknown</code> = la página oficial
@@ -62,5 +70,5 @@ verificados con evidencia, archivo y conflictos.</p>
 <li><a href="/data/services.json">services.json</a> · <a href="/data/services.csv">services.csv</a></li></ul>
 <p>El uso se cuenta solo agregado (endpoint/herramienta por día); nunca se
 guarda la IP cruda. Ver <a href="/es/privacy/">privacidad</a>.</p>
-<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/es/best/">Categorías</a> · <a href="/es/alternatives/">Alternativas</a> · <a href="/es/compare/">Comparar</a> · <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> · <a href="/es/methodology/">Metodología</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/newsletter/">Boletín semanal</a> · <a href="/es/claim/">Reclamar ficha</a> · <a href="/es/account/">Cuenta</a> · <a href="/es/guides/">Guías</a> · <a href="/es/stack0/">Stack-0</a> · <a href="/es/quiz/">Quiz</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/es/apoyar/">Apoyar</a> · <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
-</div><script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){if(location.search)a.href+=location.search})</script><script defer src="/analytics.js"></script></body></html>
+<footer>Verificado en las páginas oficiales · <a href="/services/">Servicios</a> · <a href="/es/best/">Categorías</a> · <a href="/es/alternatives/">Alternativas</a> · <a href="/es/compare/">Comparar</a> · <a href="/es/data/">Datos</a> · <a href="/es/developers/">API/MCP</a> · <a href="/es/badge/">Insignia</a> · <a href="/es/methodology/">Metodología</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/sponsor/">Patrocinar</a> · <a href="/es/newsletter/">Boletín semanal</a> · <a href="/es/claim/">Reclamar ficha</a> · <a href="/es/account/">Cuenta</a> · <a href="/es/guides/">Guías</a> · <a href="/es/stack0/">Stack-0</a> · <a href="/es/quiz/">Quiz</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/es/apoyar/">Apoyar</a> · <a href="/es/changes/">Cambios</a> · <a href="/feed.xml">RSS</a> · <a href="/" lang="en">English</a> · <a href="https://github.com/Alain314159/freequota">Datos en GitHub (MIT)</a></footer>
+</div><script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){if(location.search)a.href+=location.search})</script><script defer src="/analytics.js?v=25"></script></body></html>

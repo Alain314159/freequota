@@ -7,6 +7,9 @@ import collections, hashlib, html, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seo_head import seo_head
+from export_dataset import offer_type as _offer, service_status as _status
+def real_free(s):
+    return _offer(s) == "recurring_free" and _status(s) == "open"
 ROOT = Path(__file__).resolve().parent.parent
 def load(p, d=None):
     p = ROOT / p
@@ -17,7 +20,8 @@ def esc(x): return html.escape(str(x if x is not None else "not stated"))
 def expiry_kind(s):
     e = (s.get("expires") or "").lower()
     if not s.get("has_free_tier"): return "no-free-tier"
-    if e == "never": return "never-expires"
+    if e.startswith("never") and not re.search(r"reset|bonus|monthly", e):
+        return "never-expires"
     if "trial" in e: return "trial"
     if "reset" in e or "allowance" in e: return "recurring-reset"
     if re.search(r"\d{4}-\d{2}-\d{2}", e): return "dated-expiry"
@@ -55,21 +59,22 @@ def build():
         t = c.get("summary","").lower()
         impact["closure" if "clos" in t or "shut" in t else "card" if "card" in t else
                "price" if "price" in t or "$" in t else "quota" if "limit" in t or "quota" in t else "other"] += 1
-    gate = {c: {"services": n, "free": sum(1 for s in services if s["category"]==c and s.get("has_free_tier")),
+    gate = {c: {"services": n, "free": sum(1 for s in services if s["category"]==c and real_free(s)),
                 "indexable": n >= 5, "reason": ">=5 services" if n>=5 else "thin category: noindex until 5 verified services"}
             for c, n in sorted(cats.items())}
     intents = []
     for slug, label, pred in [
-        ("llm-api-no-card", "Free LLM APIs without a card", lambda s: s["category"]=="llm-api" and s.get("card_required") is False),
-        ("ai-coding-free", "Free AI coding tools", lambda s: s["category"]=="ai-coding" and s.get("has_free_tier")),
-        ("hosting-free", "Free hosting tiers", lambda s: "host" in s["category"] and s.get("has_free_tier")),
-        ("image-free", "Free image generation", lambda s: "image" in s["category"] and s.get("has_free_tier")),
+        ("llm-api-no-card", "Free LLM APIs without a card", lambda s: s["category"]=="llm-api" and real_free(s) and s.get("card_required") is False),
+        ("ai-coding-free", "Free AI coding tools", lambda s: s["category"]=="ai-coding" and real_free(s)),
+        ("hosting-free", "Free hosting tiers", lambda s: "host" in s["category"] and real_free(s)),
+        ("image-free", "Free image generation", lambda s: "image" in s["category"] and real_free(s)),
         ("never-expires", "Free tiers that never expire", lambda s: expiry_kind(s)=="never-expires")]:
         intents.append({"slug": slug, "intent": label, "verified_matches": sum(1 for s in services if pred(s)),
                         "url": f"/search/{slug}/", "unknown_never_counted_as_match": True})
     data = {
       "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
-      "metrics": {"services": len(services), "free": sum(1 for s in services if s.get("has_free_tier")),
+      "metrics": {"services": len(services), "free": sum(1 for s in services if real_free(s)),
+                  "finite_open": sum(1 for s in services if _offer(s)=="finite_free" and _status(s)=="open"),
                   "card_unknown": sum(1 for s in services if s.get("card_required") is None),
                   "categories": len(cats), "accepted_changes": len(changes), "corrections": len(corrections)},
       "access_modes": dict(access), "expirations_separate": dict(expiries),
@@ -107,11 +112,11 @@ def build():
         return (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
           f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{esc(title)} — FreeQuota</title>"
           + seo_head(title, description, path, lang="en")
-          + f"<link rel=stylesheet href=/styles.css></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
+          + f"<link rel=stylesheet href=/styles.css?v=25></head><body><main class=wrap><h1>{esc(title)}</h1>{body}"
           f"<p><a href=/>FreeQuota home</a> · <a href=/services/>All services</a> · <a href=/best/>Categories</a></p></main></body></html>")
     d = ROOT/"site/positioning"; d.mkdir(parents=True, exist_ok=True)
     (d/"index.html").write_text(page("What FreeQuota is",
-      f"<p>{esc(data['positioning'])}</p><p>{data['metrics']['services']} services, {data['metrics']['free']} with a free tier, "
+      f"<p>{esc(data['positioning'])}</p><p>{data['metrics']['services']} services, {data['metrics']['free']} with a real (recurring, open) free tier (+{data['metrics']['finite_open']} finite), "
       f"{data['metrics']['card_unknown']} where the card rule is honestly not stated. Payment never buys ranking.</p>"
       "<p>Start from the <a href=/best/>best-of lists by task</a>, the <a href=/guides/>guides</a> "
       "or the <a href=/methodology/>methodology</a>; every claim links its official source.</p>",
@@ -121,9 +126,10 @@ def build():
     need_cats = [("llm-api", "LLM API"), ("ai-coding", "AI coding"),
                  ("image", "Image generation"), ("hosting", "Hosting"),
                  ("database", "Database"), ("ai-app", "AI apps")]
+    # Real free only (cycle25): finite/trial/winding never inflate
+    # /need/ counts (LLM API was 19 has_free vs 15 real).
     need_counts = {c: sum(1 for s in services
-                           if s["category"] == c and s.get("has_free_tier")
-                           and s.get("service_status") not in ("closed", "winding_down"))
+                           if s["category"] == c and real_free(s))
                    for c, _ in need_cats}
     options = "".join(
         f'<option value="{c}">{label} ({need_counts[c]} verified free)</option>'
@@ -141,7 +147,7 @@ def build():
       "<label><input type=checkbox id=nc> No card (confirmed)</label><p id=total role=status></p><ul id=r></ul>"
       "<script>fetch('/data/services-lite.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(all=>{const s=all.services||all;"
       "const run=()=>{const n=document.getElementById('n').value,nc=document.getElementById('nc').checked;"
-      "const m=s.filter(x=>x.has_free_tier&&x.service_status!=='closed'&&x.service_status!=='winding_down'&&x.category===n&&(!nc||x.card_required===false));"
+      "const m=s.filter(x=>x.offer_type==='recurring_free'&&(!x.service_status||x.service_status==='open')&&x.category===n&&(!nc||x.card_required===false));"
       "document.getElementById('total').textContent=m.length+' verified match(es) in total, showing '+Math.min(30,m.length)+'. Unknown card never counts as no-card.';"
       "const ul=document.getElementById('r');ul.textContent='';"
       "if(!m.length){const li=document.createElement('li');li.textContent='No verified match.';ul.appendChild(li);}"

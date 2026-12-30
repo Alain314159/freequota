@@ -2,8 +2,10 @@
 """Response2 A: publication linter, clean API aliases, pre-extraction diff,
 Pagefind index, search-engine preparation, evidence levels A/B/C.
 No network by default; unknown stays unknown; nothing auto-publishes."""
-import difflib, hashlib, html, json, re
+import difflib, hashlib, html, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from export_dataset import offer_type as _offer, service_status as _status
 ROOT=Path(__file__).resolve().parent.parent
 SITE="https://freequota.pages.dev"
 WORKER="https://free-tier-radar-donations.tienda-ul5r2q.workers.dev"
@@ -75,6 +77,7 @@ def build(root=ROOT):
   "index.json":{"clean_routes":["/api/changes.json","/api/levels.json","/api/v1","/api/v1/changes?since=YYYY-MM-DD"],
    "canonical_api":f"{WORKER}/api/v1","services":len(sv),
    "with_free_tier":sum(1 for s in sv if s.get("has_free_tier")),
+   "with_real_free_tier":sum(1 for s in sv if _offer(s)=="recurring_free" and _status(s)=="open"),
    "note":"Static aliases regenerated daily in the pipeline; /api/v1 on this domain redirects to the live canonical API on the Worker."}}
  for name,obj in aliases.items():
   (api/name).write_text(json.dumps(obj,ensure_ascii=False,indent=1)+"\n"); out.append(f"site/api/{name}")
@@ -84,7 +87,22 @@ def build(root=ROOT):
         "content":f"{s['name']} {s['category']} {s.get('free_tier') or ''} level {level(s)} verified {s['verified_at']}"} for s in sv]
  pf=root/"site/pagefind"; pf.mkdir(parents=True,exist_ok=True)
  (pf/"index.json").write_text(json.dumps({"engine":"pagefind-compatible","docs":docs},ensure_ascii=False)+"\n")
- (pf/"index.html").write_text("<!doctype html><html lang=en><head><meta charset=utf-8><title>Search — FreeQuota</title></head><body><h1>Search FreeQuota</h1><input id=q aria-label=Search><ul id=r></ul><script>fetch('index.json').then(r=>r.json()).then(d=>{q.oninput=()=>{const v=q.value.toLowerCase();r.innerHTML=d.docs.filter(x=>(x.title+' '+x.content).toLowerCase().includes(v)).slice(0,30).map(x=>'<li><a href='+x.url+'>'+x.title+'</a></li>').join('')}})</script></body></html>\n")
+ # Cycle25: no innerHTML with dataset text (titles/urls are data,
+ # not markup) and noindex: this is a utility search page, not a
+ # landing page; it stays out of the sitemap deliberately.
+ (pf/"index.html").write_text("<!doctype html><html lang=en><head><meta charset=utf-8>"
+  "<meta name=viewport content='width=device-width,initial-scale=1'>"
+  "<meta name=robots content='noindex,follow'>"
+  "<title>Search — FreeQuota</title><link rel=stylesheet href=/styles.css?v=25></head>"
+  "<body><main class=wrap><h1>Search FreeQuota</h1>"
+  "<p><input id=q aria-label=Search placeholder='Search services'></p><ul id=r></ul>"
+  "<p><a href=/>FreeQuota home</a></p></main><script>"
+  "fetch('index.json').then(r=>r.json()).then(d=>{const q=document.getElementById('q'),r=document.getElementById('r');"
+  "q.oninput=()=>{const v=q.value.toLowerCase();r.textContent='';"
+  "d.docs.filter(x=>(x.title+' '+x.content).toLowerCase().includes(v)).slice(0,30).forEach(x=>{"
+  "const li=document.createElement('li'),a=document.createElement('a');"
+  "a.href=x.url;a.textContent=x.title;li.appendChild(a);r.appendChild(li);});};})"
+  "</script></body></html>\n")
  out += ["site/pagefind/index.json","site/pagefind/index.html"]
  # Search engines preparation pack (no submission without account/yes)
  pack=(f"# Search engines — prepared, not submitted\n\nIndexNow key: {SITE}/{INDEXNOW_KEY}.txt (dry-run via scripts/ideas2.py --indexnow; --apply after deploy).\n"

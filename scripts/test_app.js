@@ -370,7 +370,7 @@ check("cycle14 tarjeta/tarjetas/unknown exact, benchmark index", () => {
   for (const id of ["serper","baseten","genspark","deepgram","runware","gladia","rev-ai","speechmatics","deepl-api-developer"]) {
     const s=data.find(x=>x.id===id); assert.equal(s.has_free_tier,false,id); assert.equal(s.offer_type,"one_time_package",id);
   }
-  assert.equal(data.find(x=>x.id==="trae").offer_type,"unknown");
+  assert.equal(data.find(x=>x.id==="trae").offer_type,"one_time_package"); // cycle25
 });
 console.log("cycle14 checks passed");
 
@@ -514,7 +514,10 @@ check("cycle20 ES intents, names, ranking, slug", () => {
   assert.ok(search("pagado").list.every(s=>s.has_free_tier===false));
   assert.ok(search("de pago").list.every(s=>s.has_free_tier===false));
   assert.ok(search("que no caduque").list.length > 0);
-  assert.ok(search("con vencimiento").list.every(s=>s.expires && !/^never/i.test(s.expires)));
+  // Cycle25: "Never (monthly allowance)" has a monthly expiry; only
+  // strict never (no reset/bonus/monthly qualifier) is excluded.
+  assert.ok(search("con vencimiento").list.every(s=>s.expires &&
+    !(/^never\b/i.test(s.expires) && !/reset|bonus|monthly/i.test(s.expires))));
   assert.ok(search("permanente").list.length > 0);
   assert.ok(search("expires never").list.length > 0);
   assert.strictEqual(search("make.com").list[0].id, "make");

@@ -366,12 +366,30 @@ def validate(services: object, changes: object = None) -> tuple[list[str], list[
         # Own note says the card value is null/unstated: the field must
         # agree (cycle19: 9 entries said null in notes, false in data).
         _note = " ".join(str(s.get(k) or "") for k in ("notes", "decision_notes"))
-        if s.get("card_required") is False and re.search(
+        # Cycle25: any bool (true or false) beside an own note saying
+        # the card requirement is not stated is a contradiction
+        # (34 entries; grain literally said "so null" with false).
+        # Sudowrite shape ("no credit card (length/credits not
+        # stated") is explicit no-card and must not match.
+        if isinstance(s.get("card_required"), bool) and re.search(
                 r"card_required is null|silent on a card|"
+                r"card requirement[^.]{0,80}\b(not stated|not specified|"
+                r"unknown|unclear|is null)\b|"
+                r"whether[^.]{0,60}\bcard\b[^.]{0,30}\bnot stated\b|"
                 r"(does not|did not|not) state[^.]{0,60}card requirement|"
                 r"pages conflict on whether a card is required", _note, re.I):
-            err("card_required", "false but own note says card requirement "
+            err("card_required", "bool but own note says card requirement "
                 "is null/not stated/conflicting; use null")
+        # Finite quota must not claim expires=never (cycle25:
+        # durable/fellow/dora-ai finite totals said never).
+        if s.get("has_free_tier") is True and \
+                str(s.get("expires") or "").strip().lower() == "never" and \
+                re.search(r"\bcredits? total\b|"
+                          r"\blifetime of the account\b|"
+                          r"\bcredits? at signup\b",
+                          s.get("free_tier") or "", re.I):
+            err("expires", "finite quota (total/lifetime/signup credits) "
+                "must not say expires=never; state the finite terms")
         if "has_free_tier" in s and not isinstance(s["has_free_tier"], bool):
             err("has_free_tier", f"must be true or false, got {s['has_free_tier']!r}")
         for field in OPTIONAL_BOOL_FIELDS:

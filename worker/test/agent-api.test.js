@@ -174,6 +174,6 @@ test("cycle14 validation 400, ES intents/synonyms, hidden_unknown, MCP -32602, o
     assert.equal(s.has_free_tier, false, id);
     assert.equal(s.offer_type, "one_time_package", id);
   }
-  assert.equal(handleApi("/api/v1/services/trae", params("")).body.service.offer_type, "unknown");
+  assert.equal(handleApi("/api/v1/services/trae", params("")).body.service.offer_type, "one_time_package");
   assert.equal(handleApi("/api/v1/services/playht", params("")).body.service.service_status, "closed");
 });

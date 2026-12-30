@@ -4,9 +4,9 @@
   "site": "https://freequota.pages.dev",
   "repo": "https://github.com/Alain314159/freequota",
   "services": 628,
-  "with_free_tier": 431,
+  "with_free_tier": 430,
   "with_real_free_tier": 417,
-  "without_free_tier": 197,
+  "without_free_tier": 198,
   "latest_verified_at": "2026-12-30",
   "license": "MIT",
   "zenodo": {
@@ -30,24 +30,24 @@
       "bytes": 509
     },
     "data/hf-kaggle/services.csv": {
-      "sha256": "3672450f53b83e195c448339ba2570aed1cdb5ed575b1b09a779d44eeb38a6c8",
-      "bytes": 502123
+      "sha256": "778d87673a8172b62829846a5a25aff19887e86cba280d0fd1544d9afe93ef1f",
+      "bytes": 502727
     },
     "data/hf-kaggle/services.json": {
-      "sha256": "60bec296b5dfb061f0e7a2c1d8bbde660b07b83cecbd4172b2bcbc1c91f05a19",
-      "bytes": 1098558
+      "sha256": "3122f1c65aef95dbe754ae7b54371fedd6c5fd5c0bf3ffd9996ffa77296db647",
+      "bytes": 1099730
     },
     "data/regions-structured.json": {
       "sha256": "865bb7b76002e1467726bb1308768128bf94373a2b381559729647fd70cd3df7",
       "bytes": 133515
     },
     "site/data/schema.md": {
-      "sha256": "04b639a1b11bf236c757733e3efba6f93c190d05986506d0175fc1e1e418ed8e",
+      "sha256": "9cf6d7fbb1191a116823de9250f523dff5cf92048e7adb407bb9197afe9f9ce6",
       "bytes": 5356
     },
     "site/data/services.csv": {
-      "sha256": "3672450f53b83e195c448339ba2570aed1cdb5ed575b1b09a779d44eeb38a6c8",
-      "bytes": 502123
+      "sha256": "778d87673a8172b62829846a5a25aff19887e86cba280d0fd1544d9afe93ef1f",
+      "bytes": 502727
     }
   }
 }

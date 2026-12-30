@@ -63,8 +63,8 @@ test("cycle23 MCP null params/arguments, batch cap; API unknown params; real fre
     assert.equal(handleApi(p, new URLSearchParams("bogus=1")).status, 400, p);
   const st = datasetStats();
   assert.ok(st.with_real_free_tier < st.with_free_tier);
-  assert.equal(st.cache.version, 24);
-  assert.equal(CACHE_VERSION, "24");
+  assert.equal(st.cache.version, 25);
+  assert.equal(CACHE_VERSION, "25");
   assert.equal(recentChanges({ limit: 500 }).results.length, st.changes_tracked);
 });
 

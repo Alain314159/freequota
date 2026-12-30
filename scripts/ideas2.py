@@ -11,11 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://freequota.pages.dev"
 INDEXNOW_KEY = "fq7c2e91a4b6d48f0a3c5e7b9d1f20486"
-QUERIES = [("free-llm-api-no-credit-card","Free LLM APIs with no credit card",lambda s:s["category"]=="llm-api" and s["has_free_tier"] and s["card_required"] is False),
-("free-ai-coding-tools","Free AI coding tools",lambda s:s["category"]=="ai-coding" and s["has_free_tier"]),
-("free-tier-no-card","Free tiers that need no card",lambda s:s["has_free_tier"] and s["card_required"] is False),
-("free-image-generation","Free image generation",lambda s:"image" in s["category"] and s["has_free_tier"]),
-("free-hosting-database","Free hosting and databases",lambda s:s["category"] in("hosting","database","backend") and s["has_free_tier"])]
+def _real(s): return _offer(s)=="recurring_free" and _status(s)=="open"
+QUERIES = [("free-llm-api-no-credit-card","Free LLM APIs with no credit card",lambda s:s["category"]=="llm-api" and _real(s) and s["card_required"] is False),
+("free-ai-coding-tools","Free AI coding tools",lambda s:s["category"]=="ai-coding" and _real(s)),
+("free-tier-no-card","Free tiers that need no card",lambda s:_real(s) and s["card_required"] is False),
+("free-image-generation","Free image generation",lambda s:"image" in s["category"] and _real(s)),
+("free-hosting-database","Free hosting and databases",lambda s:s["category"] in("hosting","database","backend") and _real(s))]
 def expired(s):
     text=" ".join(str(s.get(k) or "") for k in ("free_tier","expires","notes")).lower()
     today=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
@@ -33,7 +34,7 @@ def page(title,body,lang="en",path="/",description="",alternates=()):
       f'<title>{html.escape(title)} — FreeQuota</title>'
       + seo_head(title, description or title, path, lang=lang,
                  alternates=alternates)
-      + f'<link rel="stylesheet" href="/styles.css"></head><body>'
+      + f'<link rel="stylesheet" href="/styles.css?v=25"></head><body>'
       f'<nav><a href="/">FreeQuota</a></nav><h1>{html.escape(title)}</h1>{body}'
       f'<footer>Verified against official pages · signed zorvanx · '
       f'<a href="/transparency/">Transparency</a></footer></body></html>\n')

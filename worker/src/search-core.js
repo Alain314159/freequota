@@ -251,8 +251,18 @@ const SYN = {
   database: ["database", "postgres", "sql"], bases: ["database"], sql: ["database", "sql", "postgres"],
   alojar: ["hosting", "deploy"], hosting: ["hosting", "deploy"], desplegar: ["hosting", "deploy", "deployment"],
   deploy: ["hosting", "deploy", "deployment"],
-  web: ["website", "web", "builder"], website: ["website", "web", "builder"],
-  pagina: ["website", "web", "builder"], sitio: ["website", "web", "builder"],
+  web: ["website builder", "website", "web builder"], website: ["website builder", "website", "web builder"],
+  websites: ["website builder", "website", "web builder"],
+  pagina: ["website builder", "website", "web builder"], sitio: ["website builder", "website", "web builder"],
+  paginas: ["website builder", "website", "web builder"], sitios: ["website builder", "website", "web builder"],
+  // No UI-language field exists in the dataset: Spanish queries map
+  // to language/translation tools, never a confirmed Spanish UI.
+  espanol: ["translation", "language learning", "spanish"],
+  spanish: ["translation", "language learning", "spanish"],
+  registrarse: ["no signup", "sin registro", "no registration"],
+  autohospedado: ["self hosted", "open source", "codigo abierto"],
+  autohospedar: ["self hosted", "open source", "codigo abierto"],
+  autoalojado: ["self hosted", "open source", "codigo abierto"],
   correo: ["email", "mail"], email: ["email", "mail"], mail: ["email", "mail"],
   mensajes: ["messaging", "chat"], messages: ["messaging", "chat"],
   salud: ["health", "medical"], health: ["health", "medical"],
@@ -466,7 +476,7 @@ const INTENT_FILTERS = [
   [/\b(card not required|no card required|credit card not required|tarjeta no requerida|no requiere tarjeta|sin tarjeta requerida)\b/, null, null],
   [/\b(sin marca de agua|sin watermark|no watermark|without( a)? watermark|watermark[- ]free)\b/, "watermark_free", false],
   [/\b(sin anuncios|sin publicidad|no ads|without ads|ad[- ]free)\b/, "ads_free_tier", false],
-  [/\b(no entren\w+|sin entrenar|sin entrenamiento|no (usa|usen|utiliza|utilicen) (mis|tus|sus) datos( para entrenar)?|does ?n['’]?t train|doesnt train|do not train|not train on|no training|without training)( con (mis|tus|sus) datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
+  [/\b(no entren\w+|sin entrenar|sin entrenamiento|que no entren\w+|sin que entren\w+|no (usa|usen|utiliza|utilicen) (mis|tus|sus|los) datos( para entrenar)?|does ?n['’]?t train|doesnt train|does not train|do not train|never trains?|not train|no training|without training|no train)( con (mis|tus|sus|los )?datos| on (my|your) data| (my|your) data)?\b/, "trains_on_data_free", false],
   // "no quiero/necesito/busco X", "nada de X", "evitar X" are the same
   // hard negation as "sin X" for decision nouns: "no quiero tarjeta"
   // must never become the bare-tarjeta card-required filter below.
@@ -478,8 +488,8 @@ const INTENT_FILTERS = [
   // for "no X": con marca de agua -> watermark_free=true, etc.
   [/\b(con marca de agua|con watermark|with( a)? watermark|watermarked exports?)\b/, "watermark_free", true],
   [/\b(con anuncios|con publicidad|with ads|ads on( the)? free tier)\b/, "ads_free_tier", true],
-  [/\b(entrena(n)? con (mis|tus|sus) datos|trains on (my|your) data|training on (my|your) data)\b/, "trains_on_data_free", true],
-  [/\b(con entrenamiento|que entren\w+|entren\w+ con (mis|tus|sus|los) datos|usa(n)? (mis|tus|sus) datos para entrenar|trains on data|training on data|with training)\b/, "trains_on_data_free", true],
+  [/\b(entrena(n)? con (mis|tus|sus|los )?datos|trains on (my|your) data|training on (my|your) data)\b/, "trains_on_data_free", true],
+  [/\b(con entrenamiento|que entren\w+|entren\w+ con (mis|tus|sus|los )?datos|usa(n)? (mis|tus|sus|los) datos para entrenar|trains on data|training on data|train on data|with training)\b/, "trains_on_data_free", true],
   // Bare decision nouns ask who HAS the thing (confirmed value only),
   // never a text search that matches every unknown-labelled service.
   [/\b(anuncios|publicidad|ads|advertising)\b/, "ads_free_tier", true],
@@ -673,9 +683,14 @@ function parseQuery(q) {
     parsed.openSource = true; parsed.groups.push({ alts: ["open source", "codigo abierto"], phrase: true });
     raw = raw.replace(/\b(codigo abierto|open source|open-source|fuente abierta)\b/g, " ").trim();
   }
-  if (/\b(sin registro|no signup|no sign up|without signup|without registration|no registration|sin cuenta|no account)\b/.test(raw)) {
-    parsed.noSignup = true; parsed.groups.push({ alts: ["no signup", "sin registro", "no registration"], phrase: true });
-    raw = raw.replace(/\b(sin registro|no signup|no sign up|without signup|without registration|no registration|sin cuenta|no account)\b/g, " ").trim();
+  if (/\b(sin registrarse|sin registrar|no registrarse|sin registro|no signup|no sign up|without signup|without signing up|without registering|without registration|no registration|sin cuenta|no account|sin crear cuenta)\b/.test(raw)) {
+    parsed.noSignup = true; parsed.groups.push({ alts: ["no signup", "sin registro", "no registration", "no account"], phrase: true });
+    raw = raw.replace(/\b(sin registrarse|sin registrar|no registrarse|sin registro|no signup|no sign up|without signup|without signing up|without registering|without registration|no registration|sin cuenta|no account|sin crear cuenta)\b/g, " ").trim();
+  }
+  // Self-hosted (autohospedado): evidence keyword group, not hosting.
+  if (/\b(autohospedad\w*|autohospedar|autoalojad\w*|self[- ]host\w*)\b/.test(raw)) {
+    parsed.groups.push({ alts: ["self hosted", "open source", "codigo abierto"], phrase: true });
+    raw = raw.replace(/\b(autohospedad\w*|autohospedar|autoalojad\w*|self[- ]host\w*)\b/g, " ").trim();
   }
   // Model versions stay one token: claude 3.5 -> claude + v3x5.
   if (/\b\d+\.\d+\b|\b[a-z]+-\d+[a-z]*\b/.test(raw)) parsed.hasVersion = true;
@@ -822,6 +837,8 @@ function decisionKeywords(s) {
   const verifiedText = `${s.tagline || ""} ${s.free_tier || ""} ${s.notes || ""} ${s.decision_notes || ""}`;
   if (/\bopen[- ]source\b|codigo abierto/i.test(verifiedText))
     kw.push("open source codigo abierto");
+  if (/\bself[- ]host/i.test(verifiedText))
+    kw.push("self hosted autohospedado autoalojado");
   if (/\b(no (sign[- ]?up|registration|account)( required| needed)?|without (signing up|registration|an account)|sin registro|no requiere registro)\b/i.test(verifiedText))
     kw.push("no signup sin registro no registration no account");
   if (s.benchmark) kw.push("benchmark");
@@ -829,7 +846,9 @@ function decisionKeywords(s) {
   else kw.push("free tier");
   if (s.service_status === "closed") kw.push("closed shut down cerrado cerrada service closed");
   else if (s.service_status === "winding_down") kw.push("winding down closing cerrando cierre");
-  if (/\bnever\b|does not expire|do not expire|no expiry|permanent/i.test(s.expires || ""))
+  // Strict never: a monthly-reset plan with a never-expiring bonus
+  // (Exa) is not a never-expires offer.
+  if (isNeverExpires(s))
     kw.push("never expires no expiry permanent sin vencimiento");
   else if (/trial/i.test(s.expires || "")) kw.push("expires expiry trial");
   else if (s.expires) kw.push("expires expiry");
@@ -1017,7 +1036,7 @@ const isNeverExpires = s => {
   const e = String(s.expires || "").trim();
   if (NEVER_RE.test(e)) return true;
   // "never (after 7-day trial)", "Never (open source)": still never.
-  return /^never\b/i.test(e) && !/reset|bonus/i.test(e);
+  return /^never\b/i.test(e) && !/reset|bonus|monthly/i.test(e);
 };
 
 /* ---------- filtering + search (pure; UI state arrives as opts) ---------- */

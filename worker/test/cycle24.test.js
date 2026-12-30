@@ -23,7 +23,7 @@ test("cycle24 router: claim email-confirm POST is not 405, report POST is", asyn
   const report = await worker.fetch(new Request(
     "https://x/api/service-claim/report", { method: "POST" }), env);
   assert.equal(report.status, 405);
-  assert.equal(CACHE_VERSION, "24");
+  assert.equal(CACHE_VERSION, "25");
 });
 
 test("cycle24 taxonomy ES=EN parity and labels", () => {
@@ -102,10 +102,10 @@ test("cycle24 sponsor guarantee founding-only, steps expose it", () => {
     guarantee_target: 50 }, 10, Date.now()).target, 50);
 });
 
-test("cycle24 badge finite/closed text, deno winding, cohere finite", async () => {
+test("cycle24 badge finite/closed text, deno winding, cohere trial (cycle25)", async () => {
   const cohere = await badgeVerifyRecord("cohere");
-  assert.match(cohere.record.badge_text, /finite/);
+  assert.match(cohere.record.badge_text, /none/);
   const deno = full.find(s => s.id === "deno-deploy");
   assert.equal(deno.service_status, "winding_down");
-  assert.equal(full.find(s => s.id === "cohere").offer_type, "finite_free");
+  assert.equal(full.find(s => s.id === "cohere").offer_type, "trial_credit");
 });

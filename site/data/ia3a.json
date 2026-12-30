@@ -2,8 +2,9 @@
  "positioning": "Verified free tiers, not a directory of claims: every quota, card rule and expiry is checked against the official page, dated, and unknown stays unknown.",
  "metrics": {
   "services": 628,
-  "free": 431,
-  "card_unknown": 208,
+  "free": 417,
+  "finite_open": 11,
+  "card_unknown": 242,
   "categories": 59,
   "accepted_changes": 149,
   "corrections": 25
@@ -14,18 +15,17 @@
   "both": 158
  },
  "expirations_separate": {
-  "never-expires": 284,
+  "never-expires": 286,
   "not-stated": 70,
-  "no-free-tier": 197,
-  "recurring-reset": 42,
+  "no-free-tier": 198,
+  "recurring-reset": 41,
   "other-stated": 32,
-  "trial": 2,
   "dated-expiry": 1
  },
  "knowledge_state": {
   "well-known": 24,
-  "partially-known": 396,
-  "card-unknown": 208
+  "partially-known": 362,
+  "card-unknown": 242
  },
  "cohorts_verified_month": {
   "2026-12": 628
@@ -185,7 +185,7 @@
   },
   "ai-coding": {
    "services": 37,
-   "free": 28,
+   "free": 27,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -197,7 +197,7 @@
   },
   "ai-design": {
    "services": 26,
-   "free": 19,
+   "free": 17,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -233,7 +233,7 @@
   },
   "ai-infra": {
    "services": 12,
-   "free": 2,
+   "free": 1,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -251,13 +251,13 @@
   },
   "ai-presentations": {
    "services": 12,
-   "free": 7,
+   "free": 6,
    "indexable": true,
    "reason": ">=5 services"
   },
   "ai-productivity": {
    "services": 30,
-   "free": 24,
+   "free": 22,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -353,7 +353,7 @@
   },
   "embeddings": {
    "services": 7,
-   "free": 5,
+   "free": 4,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -377,7 +377,7 @@
   },
   "hosting": {
    "services": 15,
-   "free": 14,
+   "free": 13,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -389,7 +389,7 @@
   },
   "llm-api": {
    "services": 50,
-   "free": 19,
+   "free": 15,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -479,7 +479,7 @@
   },
   "speech": {
    "services": 19,
-   "free": 12,
+   "free": 11,
    "indexable": true,
    "reason": ">=5 services"
   },
@@ -524,21 +524,21 @@
   {
    "slug": "llm-api-no-card",
    "intent": "Free LLM APIs without a card",
-   "verified_matches": 15,
+   "verified_matches": 9,
    "url": "/search/llm-api-no-card/",
    "unknown_never_counted_as_match": true
   },
   {
    "slug": "ai-coding-free",
    "intent": "Free AI coding tools",
-   "verified_matches": 28,
+   "verified_matches": 27,
    "url": "/search/ai-coding-free/",
    "unknown_never_counted_as_match": true
   },
   {
    "slug": "hosting-free",
    "intent": "Free hosting tiers",
-   "verified_matches": 14,
+   "verified_matches": 13,
    "url": "/search/hosting-free/",
    "unknown_never_counted_as_match": true
   },
@@ -552,7 +552,7 @@
   {
    "slug": "never-expires",
    "intent": "Free tiers that never expire",
-   "verified_matches": 284,
+   "verified_matches": 286,
    "url": "/search/never-expires/",
    "unknown_never_counted_as_match": true
   }
@@ -590,7 +590,7 @@
   },
   {
    "entity_id": "cohere",
-   "offer_hash": "1293224b9141cfb9",
+   "offer_hash": "c99d729d4640aac0",
    "verified_at": "2026-12-17",
    "accepted_changes": 0
   },
@@ -704,7 +704,7 @@
   },
   {
    "entity_id": "qdrant-cloud",
-   "offer_hash": "f2c99bbac5b1181b",
+   "offer_hash": "81c416d33eb0bcb3",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -722,7 +722,7 @@
   },
   {
    "entity_id": "cloudflare-workers",
-   "offer_hash": "ad9b6679469cb8ee",
+   "offer_hash": "5e35efedad17b48a",
    "verified_at": "2026-12-23",
    "accepted_changes": 1
   },
@@ -800,13 +800,13 @@
   },
   {
    "entity_id": "supabase",
-   "offer_hash": "087978523ca53441",
+   "offer_hash": "70affec9f7f328a0",
    "verified_at": "2026-12-17",
    "accepted_changes": 0
   },
   {
    "entity_id": "neon",
-   "offer_hash": "ecc9cbcf535adef7",
+   "offer_hash": "1c6edc04a77bbc28",
    "verified_at": "2026-12-18",
    "accepted_changes": 0
   },
@@ -836,7 +836,7 @@
   },
   {
    "entity_id": "resend",
-   "offer_hash": "fc1f361e0701e56c",
+   "offer_hash": "d02af5ed5dd25ad7",
    "verified_at": "2026-12-18",
    "accepted_changes": 0
   },
@@ -902,7 +902,7 @@
   },
   {
    "entity_id": "umami-cloud",
-   "offer_hash": "de4382bfd956516c",
+   "offer_hash": "d4f5aaf827e2bf8f",
    "verified_at": "2026-12-29",
    "accepted_changes": 1
   },
@@ -980,7 +980,7 @@
   },
   {
    "entity_id": "mailchimp",
-   "offer_hash": "a6f01b7fa9409a56",
+   "offer_hash": "989597086d41f754",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -1166,7 +1166,7 @@
   },
   {
    "entity_id": "snyk",
-   "offer_hash": "082df7050c4b840f",
+   "offer_hash": "14faa6e13a647fee",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -1190,7 +1190,7 @@
   },
   {
    "entity_id": "backblaze-b2",
-   "offer_hash": "7d9646f48688a0a5",
+   "offer_hash": "384d1f7b4e00492f",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -1202,19 +1202,19 @@
   },
   {
    "entity_id": "codecov",
-   "offer_hash": "4ea6a7bbb52f5feb",
+   "offer_hash": "4ead48e45534d68c",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
   {
    "entity_id": "deepl-api-developer",
-   "offer_hash": "e94b7157de2d0892",
+   "offer_hash": "94f9eaacc14421a1",
    "verified_at": "2026-12-30",
    "accepted_changes": 1
   },
   {
    "entity_id": "better-stack",
-   "offer_hash": "8a4b17d668c74860",
+   "offer_hash": "c34b8876b76d3b93",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -2180,7 +2180,7 @@
   },
   {
    "entity_id": "durable",
-   "offer_hash": "52f46d6eb0c5c8cd",
+   "offer_hash": "d131a0f4e9b2f11e",
    "verified_at": "2026-12-17",
    "accepted_changes": 0
   },
@@ -3002,7 +3002,7 @@
   },
   {
    "entity_id": "pixverse",
-   "offer_hash": "2fff21a8bbdd26be",
+   "offer_hash": "1c077d3f557baec5",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3038,7 +3038,7 @@
   },
   {
    "entity_id": "tavus",
-   "offer_hash": "ad45958e5b6881b1",
+   "offer_hash": "aedee6b685a829a2",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3074,7 +3074,7 @@
   },
   {
    "entity_id": "vyond",
-   "offer_hash": "c76ba9d593636077",
+   "offer_hash": "a72a5eecbfd34f86",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3152,7 +3152,7 @@
   },
   {
    "entity_id": "azure-ai-speech",
-   "offer_hash": "dc22ec3a5b964ea4",
+   "offer_hash": "fbdb35beb15d1435",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3266,7 +3266,7 @@
   },
   {
    "entity_id": "cloudflare-workers-ai",
-   "offer_hash": "4015e0e0d2c15e8c",
+   "offer_hash": "6ad260b861f63e59",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3338,7 +3338,7 @@
   },
   {
    "entity_id": "claude-code",
-   "offer_hash": "06fed1fce7e24f15",
+   "offer_hash": "b69901a58e854b1e",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3392,7 +3392,7 @@
   },
   {
    "entity_id": "greptile",
-   "offer_hash": "e4898813cfa4ba3a",
+   "offer_hash": "f74e5a3ac127b06c",
    "verified_at": "2026-12-30",
    "accepted_changes": 2
   },
@@ -3416,7 +3416,7 @@
   },
   {
    "entity_id": "base44",
-   "offer_hash": "d622fe6e8d9119cd",
+   "offer_hash": "c23b2fd2967f367a",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3428,7 +3428,7 @@
   },
   {
    "entity_id": "openhands",
-   "offer_hash": "53ebec607404678f",
+   "offer_hash": "8432b7eaf8de60c1",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3494,7 +3494,7 @@
   },
   {
    "entity_id": "prowritingaid",
-   "offer_hash": "29894477f68700d9",
+   "offer_hash": "227f18974513732b",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3512,7 +3512,7 @@
   },
   {
    "entity_id": "ubersuggest",
-   "offer_hash": "ac26398b8c884766",
+   "offer_hash": "57643022494c7432",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3548,13 +3548,13 @@
   },
   {
    "entity_id": "kit",
-   "offer_hash": "3e8d1dcf5eb72873",
+   "offer_hash": "48e6d814b95a7d91",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
   {
    "entity_id": "beehiiv",
-   "offer_hash": "9ecb6df4189eb40a",
+   "offer_hash": "50cad3357628c6a5",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3614,13 +3614,13 @@
   },
   {
    "entity_id": "grain",
-   "offer_hash": "e6f3b1146295a771",
+   "offer_hash": "5763579f8eb5115f",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
   {
    "entity_id": "fellow",
-   "offer_hash": "76186dad08277ffa",
+   "offer_hash": "7057e1fe2e6d260e",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3722,7 +3722,7 @@
   },
   {
    "entity_id": "venngage",
-   "offer_hash": "85f28dfbde5689a7",
+   "offer_hash": "23d8bb64f51c4c0f",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3740,7 +3740,7 @@
   },
   {
    "entity_id": "dora-ai",
-   "offer_hash": "0d9f8e1738900b6a",
+   "offer_hash": "61aba36ed3d57173",
    "verified_at": "2026-12-18",
    "accepted_changes": 0
   },
@@ -3872,7 +3872,7 @@
   },
   {
    "entity_id": "linkup",
-   "offer_hash": "b163ba87375420fc",
+   "offer_hash": "02375f8a78f8921c",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3956,7 +3956,7 @@
   },
   {
    "entity_id": "tidb-cloud",
-   "offer_hash": "d3699587ab2c65a6",
+   "offer_hash": "b631b045760f644d",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -3998,7 +3998,7 @@
   },
   {
    "entity_id": "honeycomb",
-   "offer_hash": "ab1461ac58164dc6",
+   "offer_hash": "8d133309457b6d81",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -4022,7 +4022,7 @@
   },
   {
    "entity_id": "configcat",
-   "offer_hash": "7f5b3f610357cd72",
+   "offer_hash": "dab96b3d02193595",
    "verified_at": "2026-12-18",
    "accepted_changes": 0
   },
@@ -4034,7 +4034,7 @@
   },
   {
    "entity_id": "prismic",
-   "offer_hash": "a69dece3e4732f7b",
+   "offer_hash": "fcd5d55e7c048032",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -4082,7 +4082,7 @@
   },
   {
    "entity_id": "llamaparse",
-   "offer_hash": "047e04e8bae3a24f",
+   "offer_hash": "905e9e518ef2325d",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -4100,7 +4100,7 @@
   },
   {
    "entity_id": "nomic-atlas",
-   "offer_hash": "37339f7c4f80a70e",
+   "offer_hash": "5d439719db4e6a50",
    "verified_at": "2026-12-29",
    "accepted_changes": 0
   },
@@ -4546,12 +4546,12 @@
  },
  "signed_manifest": {
   "files": {
-   "data/services.json": "1606498f1c65db54b1964f816e072d6dd452046241e4d175d21ed418a570c25d",
+   "data/services.json": "dd048f017b1399012ac92c0d5b0b02baa2eb9195a423b1975e723d222e582050",
    "data/changes.json": "b41aa4329f3e80c3979c9f4412b14fe32d755127c6a1cfdad195a1adee52032c"
   },
   "algorithm": "sha256",
   "signer": "zorvanx",
-  "manifest_hash": "af50441a2fc6a83361eeee4ca9119d5bb66acdd84e806469825bb6006e792200"
+  "manifest_hash": "e0c7328abd9b19b6c915d77ac0b479fe5e115177fea225d680a505266ed8b682"
  },
  "parquet": "pyarrow unavailable locally; CI writes site/data/services.parquet"
 }

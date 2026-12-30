@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="FreeQuota JSON API and remote MCP server: verified free tiers with verified_at and official source per record, no auth.">
 <meta name="twitter:image" content="https://freequota.pages.dev/og.png">
 <link rel="alternate" type="application/rss+xml" title="FreeQuota — free tier changes" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css"></head>
+<link rel="stylesheet" href="/styles.css?v=25"></head>
 <body><div class="wrap"><header style="padding:24px 0"><a href="/">← FreeQuota</a> <span style="float:right"><a data-lang-switch href="/es/developers/" hreflang="es" lang="es">Español</a></span></header>
 <h1>For agents &amp; developers</h1>
 <p class="sub">Query verified free tiers without scraping: a read-only JSON
@@ -35,6 +35,13 @@ guess. Dataset MIT-licensed; attribution to FreeQuota appreciated.</p>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/categories</code> · <code>/api/v1/changes?limit=20&amp;since=2026-12-01</code> · <code>/api/v1/stats</code></li>
 <li><code>GET https://free-tier-radar-donations.tienda-ul5r2q.workers.dev/api/v1/openapi.json</code> — OpenAPI 3.1</li>
 </ul>
+<p><code>free=true</code> means a real free tier (recurring and open;
+finite/trial/closed excluded) and <code>free=false</code> means no free
+tier recorded (<code>has_free_tier=false</code>). The two are deliberately
+not complements: finite quotas and winding-down offers match neither.
+Use <code>offer_type=recurring_free|finite_free|trial_credit|one_time_package|paid_only|unknown</code>
+to reach every class; <code>/stats</code> carries the exact partition
+(<code>free_partition</code>) that sums to the total.</p>
 <p>REST <code>limit</code> defaults to 20 and is clamped to 1–100 (response <code>limit</code> is effective; <code>limit_clamped</code> flags coercion); <code>offset</code> defaults to 0. MCP tools differ: <code>limit</code> defaults to 20, must be 1–100, and an out-of-range limit/offset is rejected with JSON-RPC error -32602, never clamped. Soft limit 120 requests/minute per client; responses cache 1 hour —
 please cache too. <code>card=false|true|unknown</code> filters the three
 card states (<code>unknown</code> = official page silent, <code>card_required: null</code>,
@@ -60,5 +67,5 @@ its verified change history with evidence, archive and conflicts.</p>
 <li><a href="/data/services.json">services.json</a> · <a href="/data/services.csv">services.csv</a> · <a href="/data/schema.md">schema</a></li></ul>
 <p>Usage is counted only in aggregate (endpoint/tool per day); no raw IP
 is stored. See <a href="/privacy/">privacy</a>.</p>
-<footer>Verified against official pages · <a href="/services/">All services</a> · <a href="/best/">Categories</a> · <a href="/alternatives/">Alternatives</a> · <a href="/compare/">Compare</a> · <a href="/data/">Dataset</a> · <a href="/developers/">API/MCP</a> · <a href="/badge/">Badge</a> · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> · <a href="/newsletter/">Weekly newsletter</a> · <a href="/claim/">Claim listing</a> · <a href="/account/">Account</a> · <a href="/guides/">Guides</a> · <a href="/stack0/">Stack-0</a> · <a href="/quiz/">Quiz</a> · <a href="/privacy/">Privacy</a> · <a href="/#support">♥ Support</a> · <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="https://github.com/Alain314159/freequota">Dataset on GitHub (MIT)</a></footer>
-</div><script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){if(location.search)a.href+=location.search})</script><script defer src="/analytics.js"></script></body></html>
+<footer>Verified against official pages · <a href="/services/">All services</a> · <a href="/best/">Categories</a> · <a href="/alternatives/">Alternatives</a> · <a href="/compare/">Compare</a> · <a href="/data/">Dataset</a> · <a href="/developers/">API/MCP</a> · <a href="/badge/">Badge</a> · <a href="/methodology/">Methodology</a> · <a href="/about/">About</a> · <a href="/sponsor/">Sponsor</a> · <a href="/newsletter/">Weekly newsletter</a> · <a href="/claim/">Claim listing</a> · <a href="/account/">Account</a> · <a href="/guides/">Guides</a> · <a href="/stack0/">Stack-0</a> · <a href="/quiz/">Quiz</a> · <a href="/privacy/">Privacy</a> · <a href="/#support">♥ Support</a> · <a href="/changes/">Changes</a> · <a href="/feed.xml">RSS</a> · <a href="/es/" lang="es">Español</a> · <a href="https://github.com/Alain314159/freequota">Dataset on GitHub (MIT)</a></footer>
+</div><script>document.querySelectorAll('[data-lang-switch]').forEach(function(a){if(location.search)a.href+=location.search})</script><script defer src="/analytics.js?v=25"></script></body></html>

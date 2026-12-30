@@ -2,7 +2,7 @@
  "generated": "2026-12-30",
  "services": 628,
  "free_tier": 417,
- "card_unknown": 208,
+ "card_unknown": 242,
  "field_audit": {
   "access_type": {
    "present": 628,
@@ -30,9 +30,9 @@
    "coverage_pct": 18.0
   },
   "card_required": {
-   "present": 420,
-   "missing_or_unknown": 208,
-   "coverage_pct": 66.9
+   "present": 386,
+   "missing_or_unknown": 242,
+   "coverage_pct": 61.5
   },
   "category": {
    "present": 628,
@@ -324,6 +324,14 @@
    "source_url": "https://www.aiignitions.com/lex-page-review"
   },
   {
+   "id": "better-stack",
+   "age_days": 1,
+   "key_unknowns": 4,
+   "debt_score": 121,
+   "verified_at": "2026-12-29",
+   "source_url": "https://betterstack.com/community/comparisons/opsgenie-alternatives/"
+  },
+  {
    "id": "github-models",
    "age_days": 13,
    "key_unknowns": 3,
@@ -578,17 +586,9 @@
    "debt_score": 103,
    "verified_at": "2026-12-17",
    "source_url": "https://picwish.com/pricing"
-  },
-  {
-   "id": "erase-bg",
-   "age_days": 13,
-   "key_unknowns": 3,
-   "debt_score": 103,
-   "verified_at": "2026-12-17",
-   "source_url": "https://www.erase.bg/pricing"
   }
  ],
- "debt_total_score": 35213,
+ "debt_total_score": 36233,
  "products": {
   "sponsors": {
    "slots": 3,

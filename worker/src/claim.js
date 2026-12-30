@@ -514,9 +514,11 @@ async function start(req, env, now) {
       await sha(token), now).run();
   const id = ins.meta.last_row_id;
   const origin = new URL(req.url).origin;
+  const es = body && body.locale === "es";
   const base = { ok: true, claim_id: id, service_id: v.service.id, method: v.method,
     domain: v.domain, status: "pending", free: true,
-    note: "Claiming is free and does not change ranking, order or verified status." };
+    note: es ? "Reclamar es gratis y no cambia la clasificación, el orden ni el estado verificado."
+             : "Claiming is free and does not change ranking, order or verified status." };
   if (v.method === "email_domain") {
     const confirmUrl = `${origin}/api/service-claim/email-confirm?token=${token}`;
     await queueMail(env, id, "confirm", {
@@ -532,13 +534,16 @@ async function start(req, env, now) {
       confirm_url: confirmUrl,
     }, now);
     return json({ ...base,
-      next: "Confirmation email queued to your domain inbox; click the link in it to finish." });
+      next: es ? "Correo de confirmación en cola hacia el buzón de tu dominio; haz clic en el enlace para terminar."
+               : "Confirmation email queued to your domain inbox; click the link in it to finish." });
   }
   if (v.method === "dns_txt")
     return json({ ...base, token,
-      next: `Add TXT record _freequota-claim.${v.domain} with value freequota-claim=${token}, then POST /api/service-claim/verify {"claim_id":${id},"token":"..."}.` });
+      next: es ? `Añade el registro TXT _freequota-claim.${v.domain} con valor freequota-claim=${token} y pulsa Verificar.`
+               : `Add TXT record _freequota-claim.${v.domain} with value freequota-claim=${token}, then POST /api/service-claim/verify {"claim_id":${id},"token":"..."}.` });
   return json({ ...base, token, embed: badgeEmbedSnippet(v.service.id, token),
-    next: `Embed the badge (or the freequota-claim meta with this token) on ${v.page_url}, then POST /api/service-claim/verify {"claim_id":${id},"token":"..."}.` });
+    next: es ? `Pega la insignia (o la meta freequota-claim con este token) en ${v.page_url} y pulsa Verificar.`
+             : `Embed the badge (or the freequota-claim meta with this token) on ${v.page_url}, then POST /api/service-claim/verify {"claim_id":${id},"token":"..."}.` });
 }
 
 async function verify(req, env, now, fetchImpl) {
@@ -573,7 +578,9 @@ async function verify(req, env, now, fetchImpl) {
     verified_via: check.record || check.via,
     owner_token: done.owner_token, reconfirm_url: done.reconfirm_url,
     completeness: completeness(service, now),
-    note: "Save owner_token now; it is shown once and unlocks the owner report. Ranking and verified status are unaffected." });
+    note: body.locale === "es"
+      ? "Guarda el token del propietario ahora: se muestra una vez y abre el informe del propietario. La clasificación y el estado verificado no cambian."
+      : "Save owner_token now; it is shown once and unlocks the owner report. Ranking and verified status are unaffected." });
 }
 
 async function emailConfirm(req, env, now) {

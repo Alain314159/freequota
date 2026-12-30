@@ -99,6 +99,74 @@ def gate():
     add("counts_agree_all_surfaces", not bad,
         f"dataset {total}/{free}; " + ("all surfaces agree" if not bad
                                         else "disagree: " + ", ".join(bad)))
+    # --- Cycle25 surface coverage: sitemap / hreflang / assets ---
+    # Every indexable page is in a sitemap segment; every sitemap URL
+    # exists and is indexable; every indexable page declares a
+    # self-referencing hreflang + x-default; asset URLs are versioned.
+    site = ROOT / "site"
+    sitemap_urls = set()
+    for sm in site.glob("sitemap-*.xml"):
+        sitemap_urls.update(
+            u.replace("https://freequota.pages.dev", "")
+            for u in re.findall(r"<loc>([^<]+)</loc>", sm.read_text()))
+    orphans, bad_hreflang, sitemap_bad = [], [], []
+    for f in site.rglob("index.html"):
+        rel = f.parent.relative_to(site)
+        path = "/" if str(rel) == "." else f"/{rel}/"
+        head = f.read_text(errors="ignore").split("</head>")[0]
+        if "noindex" in head:
+            if path in sitemap_urls:
+                sitemap_bad.append(path + " (noindex in sitemap)")
+            continue
+        if path not in sitemap_urls:
+            orphans.append(path)
+        lang = "es" if path.startswith("/es/") else "en"
+        if f'hreflang="{lang}" href="https://freequota.pages.dev{path}"' not in head \
+                or 'hreflang="x-default"' not in head:
+            bad_hreflang.append(path)
+    for path in sorted(sitemap_urls):
+        rel = path.strip("/")
+        f = (site / rel if rel.endswith(".html")
+             else site / rel / "index.html" if rel
+             else site / "index.html")
+        if not f.exists():
+            sitemap_bad.append(path + " (missing file)")
+    add("sitemap_covers_indexable", not orphans,
+        f"{len(sitemap_urls)} sitemap urls; orphans: "
+        + (", ".join(sorted(orphans)[:10]) or "none"))
+    add("sitemap_urls_valid", not sitemap_bad,
+        ", ".join(sitemap_bad[:10]) or "all exist and indexable")
+    add("hreflang_self_xdefault", not bad_hreflang,
+        f"{len(bad_hreflang)} pages missing self hreflang/x-default"
+        + (": " + ", ".join(sorted(bad_hreflang)[:10]) if bad_hreflang else ""))
+    headers = text("site/_headers")
+    add("assets_versioned_and_cached",
+        all(f"/{a}" in headers for a in
+            ("app.js", "styles.css", "analytics.js", "search-core.js",
+             "retention.js", "widget.js"))
+        and "?v=" in text("site/index.html")
+        and "?v=" in text("site/services/groq/index.html")
+        if (site / "services/groq/index.html").exists() else False,
+        "_headers covers all JS/CSS assets; HTML refs carry ?v=")
+    # /need/ + /free/* counts are real-free (recurring+open), never
+    # has_free_tier (cycle25: LLM API 19 has_free vs 15 real).
+    from collections import Counter as _Counter
+    real_by_cat = _Counter(s["category"] for s in services
+                           if _offer(s) == "recurring_free"
+                           and _status(s) == "open")
+    need_bad = []
+    need_html = text("site/need/index.html")
+    for cat, label in (("llm-api", "LLM API"), ("ai-coding", "AI coding"),
+                       ("image", "Image generation"),
+                       ("hosting", "Hosting"), ("database", "Database"),
+                       ("ai-app", "AI apps")):
+        m = re.search(rf'value="{cat}">{re.escape(label)} \((\d+) verified free\)',
+                      need_html)
+        if not m or int(m.group(1)) != real_by_cat.get(cat, 0):
+            need_bad.append(f"need:{cat}={m.group(1) if m else '?'}"
+                            f"!={real_by_cat.get(cat, 0)}")
+    add("need_counts_real_free", not need_bad,
+        ", ".join(need_bad) or "need counts = real-free per category")
     return {"ok": all(c["ok"] for c in checks), "checks": checks,
             "autopublish": False}
 

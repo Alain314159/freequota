@@ -1569,8 +1569,8 @@
   "0-30": 628
  },
  "provider_budget": {
-  "total_reverify_minutes": 6366,
-  "total_reverify_hours": 106.1,
+  "total_reverify_minutes": 6502,
+  "total_reverify_hours": 108.4,
   "infra_cost_usd": 0,
   "maintenance_note": "Cloudflare free tier + GitHub Actions; cost is agent/human minutes, not cash",
   "items": [
@@ -1591,7 +1591,7 @@
    },
    {
     "id": "deepl-api-developer",
-    "reverify_minutes": 6,
+    "reverify_minutes": 10,
     "due_in_days": 0
    },
    {
@@ -1741,7 +1741,7 @@
    },
    {
     "id": "greptile",
-    "reverify_minutes": 9,
+    "reverify_minutes": 13,
     "due_in_days": 0
    },
    {
@@ -2072,17 +2072,17 @@
    {
     "category": "llm-api",
     "n": 50,
-    "card_unknown": 21
+    "card_unknown": 22
    },
    {
     "category": "ai-coding",
     "n": 37,
-    "card_unknown": 19
+    "card_unknown": 23
    },
    {
     "category": "ai-productivity",
     "n": 30,
-    "card_unknown": 10
+    "card_unknown": 11
    },
    {
     "category": "ai-education",
@@ -2092,7 +2092,7 @@
    {
     "category": "ai-design",
     "n": 26,
-    "card_unknown": 8
+    "card_unknown": 9
    }
   ]
  }

@@ -38,6 +38,7 @@ jobs:
           python3 scripts/test_ai_backtest.py
           python3 scripts/test_ai_label.py
           python3 scripts/test_gen_pages_seo.py
+          python3 scripts/test_cycle25.py
           python3 scripts/test_weekly_report.py
           python3 scripts/test_review_queue.py
           python3 scripts/test_history_tools.py
@@ -115,6 +116,7 @@ jobs:
           python3 scripts/ia4b.py
           python3 scripts/quarantine.py
       - name: Publish gate (counts agree on every surface)
+        id: gate
         run: |
           python3 scripts/export_dataset.py --check
           python3 scripts/publish_gate.py
@@ -292,11 +294,17 @@ jobs:
         # Persist partial progress even when check failed: the runner is
         # ephemeral, skipping this would discard the day's snapshots/flags.
         # Explicit paths only: never sweep unrelated files into the bot commit.
+        # Cycle25: the publish gate BLOCKS derived surfaces. If the gate
+        # did not succeed, only bot state (snapshots/flags/heartbeat/
+        # queues) is committed -- never site/, README, dataset exports
+        # or worker bundles computed from a failed gate.
         if: ${{ !cancelled() }}
+        env:
+          GATE_OUTCOME: ${{ steps.gate.outcome }}
         run: |
           git config user.name "freequota-bot"
           git config user.email "actions@github.com"
-          for p in data/snapshots.json data/changes.json \
+          BOT_PATHS="data/snapshots.json data/changes.json \
                    data/pending-flags.json data/bot-status.json \
                    data/uncheckable.json data/triage-log.json \
                    data/ai-labels.json data/review-queue.json \
@@ -305,13 +313,20 @@ jobs:
                    scripts/observatorio/data-sombra/golden.json \
                    scripts/observatorio/data-sombra/registro-senales.json \
                    data/staleness-report.md \
-                   data/reverify-queue.json data/alert-digest.md data/weekly-drafts \
-                   data/trap-fields.json data/card-layers.json data/regions-structured.json \
+                   data/reverify-queue.json data/alert-digest.md data/weekly-drafts"
+          DERIVED_PATHS="data/trap-fields.json data/card-layers.json data/regions-structured.json \
                    data/hf-kaggle data/ia3a.json data/ia3-b.json \
                    data/response3-b.json data/publication-lint.json \
                    data/CARD-OVERLIMIT-STATES.md \
                    worker/src/dataset.js worker/src/services-badge.js \
-                   README.md site; do
+                   README.md site"
+          if [ "$GATE_OUTCOME" = "success" ]; then
+            PATHS="$BOT_PATHS $DERIVED_PATHS"
+          else
+            echo "::warning::Publish gate outcome=$GATE_OUTCOME: committing bot state only, derived surfaces (site/README/exports) withheld."
+            PATHS="$BOT_PATHS"
+          fi
+          for p in $PATHS; do
             if [ -e "$p" ]; then git add -- "$p"; fi
           done
           if git diff --cached --quiet; then

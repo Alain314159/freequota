@@ -33,7 +33,10 @@ def main() -> None:
     latest = max(s["verified_at"] for s in services)
     with_free = sum(1 for s in services if s.get("has_free_tier"))
     real_free = sum(1 for s in services if _offer(s) == "recurring_free" and _status(s) == "open")
-    finite_free = sum(1 for s in services if _offer(s) == "finite_free")
+    # Finite count is open-only (cycle25): a winding-down finite
+    # offer (Cline) is not an available finite tier.
+    finite_free = sum(1 for s in services if _offer(s) == "finite_free"
+                      and _status(s) == "open")
     without_free = len(services) - with_free
 
     snapshots_path = ROOT / "data/snapshots.json"

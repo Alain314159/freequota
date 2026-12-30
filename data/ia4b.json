@@ -743,6 +743,19 @@
    ]
   },
   {
+   "id": "cohere",
+   "category": "llm-api",
+   "has_free_tier": false,
+   "source_url": "https://docs.cohere.com/docs/rate-limits",
+   "verified_at": "2026-12-17",
+   "check": [
+    "free_tier",
+    "card_required",
+    "expires",
+    "paid_from"
+   ]
+  },
+  {
    "id": "contentful",
    "category": "cms",
    "has_free_tier": true,
@@ -2568,19 +2581,6 @@
    "has_free_tier": true,
    "source_url": "https://penpot.app/pricing",
    "verified_at": "2026-12-18",
-   "check": [
-    "free_tier",
-    "card_required",
-    "expires",
-    "paid_from"
-   ]
-  },
-  {
-   "id": "perplexity-api",
-   "category": "llm-api",
-   "has_free_tier": false,
-   "source_url": "https://docs.perplexity.ai/docs/getting-started/projects",
-   "verified_at": "2026-12-30",
    "check": [
     "free_tier",
     "card_required",

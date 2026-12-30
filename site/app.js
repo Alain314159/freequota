@@ -27,6 +27,7 @@ const state = {
   sharedStack: null,      // ids from ?stack= (someone else's stack, not saved)
   stackOnly: false,
   changes: [],
+  stackNotice: "",        // Mi Stack cap/truncation notice (never silent)
   newChanges: [],         // unseen changes snapshot for this visit
 };
 
@@ -164,10 +165,14 @@ function toggleCompare(list, id) {
 }
 const MAX_STACK = 200; // same cap as account sync: local never holds
 // more than the account can keep, so sync cannot silently overwrite.
-function toggleStack(list, id) {
-  if (list.includes(id)) return list.filter((x) => x !== id);
-  return list.length >= MAX_STACK ? list.slice() : [...list, id];
+function toggleStackInfo(list, id) {
+  if (list.includes(id))
+    return { list: list.filter((x) => x !== id), added: false, removed: true, full: false };
+  if (list.length >= MAX_STACK)
+    return { list: list.slice(), added: false, removed: false, full: true };
+  return { list: [...list, id], added: true, removed: false, full: false };
 }
+function toggleStack(list, id) { return toggleStackInfo(list, id).list; }
 /* Stable id for a changes.json entry (entries carry no id of their own). */
 function changeId(c) {
   const raw = `${c.date || ""}|${c.service_id || c.service || ""}|${c.summary || ""}`;
@@ -377,13 +382,13 @@ function cardActionsHtml(s) {
   const compareFull = !inCompare && state.compare.length >= MAX_COMPARE;
   return `<div class="card-actions">
       <button type="button" class="star-btn${starred ? " active" : ""}" data-star="${esc(s.id)}"
-        aria-pressed="${starred}" aria-label="${starred ? "Remove" : "Add"} ${esc(s.name)} ${starred ? "from" : "to"} Mi Stack"
-        title="${starred ? "In Mi Stack" : "Add to Mi Stack"}">${starred ? "★" : "☆"}</button>
+        aria-pressed="${starred}" aria-label="${starred ? t("Remove", "Quitar") : t("Add", "Añadir")} ${esc(s.name)} ${starred ? t("from", "de") : t("to", "a")} Mi Stack"
+        title="${starred ? t("In Mi Stack", "En Mi Stack") : t("Add to Mi Stack", "Añadir a Mi Stack")}">${starred ? "★" : "☆"}</button>
       <label class="compare-check"
-        title="${compareFull ? `Compare holds up to ${MAX_COMPARE} services — remove one first` : "Add to side-by-side comparison"}">
+        title="${compareFull ? t(`Compare holds up to ${MAX_COMPARE} services — remove one first`, `El comparador admite hasta ${MAX_COMPARE} servicios: quita uno primero`) : t("Add to side-by-side comparison", "Añadir a la comparación lado a lado")}">
         <input type="checkbox" data-compare="${esc(s.id)}" ${inCompare ? "checked" : ""}
-          aria-label="Compare ${esc(s.name)}">
-        Compare</label>
+          aria-label="${t("Compare", "Comparar")} ${esc(s.name)}">
+        ${t("Compare", "Comparar")}</label>
     </div>`;
 }
 
@@ -767,7 +772,7 @@ function refreshCardActions() {
     btn.setAttribute("aria-pressed", String(starred));
     btn.textContent = starred ? "★" : "☆";
     if (s) btn.setAttribute("aria-label",
-      `${starred ? "Remove" : "Add"} ${s.name} ${starred ? "from" : "to"} Mi Stack`);
+      `${starred ? t("Remove", "Quitar") : t("Add", "Añadir")} ${s.name} ${starred ? t("from", "de") : t("to", "a")} Mi Stack`);
   });
   document.querySelectorAll("[data-compare]").forEach((box) => {
     const inCompare = state.compare.includes(box.dataset.compare);
@@ -775,8 +780,10 @@ function refreshCardActions() {
     box.checked = inCompare;
     const label = box.closest(".compare-check");
     if (label) {
-      label.title = full ? `Compare holds up to ${MAX_COMPARE} services — remove one first`
-        : "Add to side-by-side comparison";
+      label.title = full
+        ? t(`Compare holds up to ${MAX_COMPARE} services — remove one first`,
+            `El comparador admite hasta ${MAX_COMPARE} servicios: quita uno primero`)
+        : t("Add to side-by-side comparison", "Añadir a la comparación lado a lado");
     }
   });
 }
@@ -789,13 +796,15 @@ function renderStackButton() {
   if (!btn) return;
   const badgeCount = state.stack.length ? newStackChanges().length : 0;
   btn.innerHTML = `★ Mi Stack (${state.stack.length})` +
-    (badgeCount ? ` <span class="stack-badge" title="Unseen changes since you last checked Mi Stack">${badgeCount} new</span>` : "");
+    (badgeCount ? ` <span class="stack-badge" title="${t("Unseen changes since you last checked Mi Stack", "Cambios sin ver desde tu última visita a Mi Stack")}">${badgeCount} ${t("new", "nuevos")}</span>` : "");
   const ownOpen = state.stackOnly && !state.sharedStack;
   btn.classList.toggle("active", ownOpen);
   btn.setAttribute("aria-pressed", String(ownOpen));
   btn.title = state.sharedStack
-    ? "A shared stack is open (not yours). Tap to open your Mi Stack."
-    : "Services you starred, saved in this browser";
+    ? t("A shared stack is open (not yours). Tap to open your Mi Stack.",
+        "Hay una lista compartida abierta (no es tuya). Toca para abrir tu Mi Stack.")
+    : t("Services you starred, saved in this browser",
+        "Servicios marcados con estrella, guardados en este navegador");
 }
 let trayObserver = null;
 function setTrayHeight() {
@@ -824,18 +833,18 @@ function renderTray() {
     const s = byId(id);
     return `<span class="tray-chip">${esc(s ? s.name : id)}
       <button type="button" class="icon-btn" data-compare-remove="${esc(id)}"
-        aria-label="Remove ${esc(s ? s.name : id)} from comparison">×</button></span>`;
+        aria-label="${t("Remove", "Quitar")} ${esc(s ? s.name : id)} ${t("from comparison", "de la comparación")}">×</button></span>`;
   }).join("");
-  tray.innerHTML = `<span class="tray-label">Compare ${state.compare.length}/${MAX_COMPARE}${state.compareTruncated ? " (" + state.compareTruncated + " more in the link were not loaded)" : ""}</span>
+  tray.innerHTML = `<span class="tray-label">${t("Compare", "Comparar")} ${state.compare.length}/${MAX_COMPARE}${state.compareTruncated ? " (" + state.compareTruncated + t(" more in the link were not loaded", " más del enlace no se cargaron") + ")" : ""}</span>
     <button type="button" class="icon-btn tray-toggle" data-tray-toggle="1"
       aria-expanded="${!state.trayCollapsed}"
-      aria-label="${state.trayCollapsed ? "Expand" : "Collapse"} comparison tray"
-      title="${state.trayCollapsed ? "Expand" : "Collapse"}">${state.trayCollapsed ? "▸" : "▾"}</button>
+      aria-label="${state.trayCollapsed ? t("Expand comparison tray", "Expandir bandeja del comparador") : t("Collapse comparison tray", "Contraer bandeja del comparador")}"
+      title="${state.trayCollapsed ? t("Expand", "Expandir") : t("Collapse", "Contraer")}">${state.trayCollapsed ? "▸" : "▾"}</button>
     <span class="tray-chips">${chips}</span>
-    ${state.compare.length < 2 ? '<span class="tray-label">Add one more service to compare</span>' : ""}
-    <button type="button" class="btn" id="tray-compare" ${state.compare.length < 2 ? "disabled" : ""}>Compare side by side</button>
-    <button type="button" class="btn btn-secondary" id="tray-copy">Copy link</button>
-    <button type="button" class="btn btn-secondary" id="tray-clear">Clear</button>
+    ${state.compare.length < 2 ? `<span class="tray-label">${t("Add one more service to compare", "Añade un servicio más para comparar")}</span>` : ""}
+    <button type="button" class="btn" id="tray-compare" ${state.compare.length < 2 ? "disabled" : ""}>${t("Compare side by side", "Comparar lado a lado")}</button>
+    <button type="button" class="btn btn-secondary" id="tray-copy">${t("Copy link", "Copiar enlace")}</button>
+    <button type="button" class="btn btn-secondary" id="tray-clear">${t("Clear", "Vaciar")}</button>
     <span class="tray-status" id="tray-status" role="status" aria-live="polite"></span>`;
   // Reserve exact tray height so it never covers empty-state actions;
   // hidden tray (incl. compare section open) resets the reserve to 0.
@@ -850,14 +859,14 @@ function renderCompareSection() {
   section.hidden = !show;
   if (!show) { section.innerHTML = ""; return; }
   section.innerHTML = `<div class="compare-head-row">
-      <h2 tabindex="-1" id="compare-title">Side-by-side comparison</h2>
+      <h2 tabindex="-1" id="compare-title">${t("Side-by-side comparison", "Comparación lado a lado")}</h2>
       <span class="compare-actions">
-        <button type="button" class="btn btn-secondary" id="compare-copy">Copy share link</button>
-        <button type="button" class="btn btn-secondary" id="compare-clear">Clear comparison</button>
-        <button type="button" class="btn btn-secondary" id="compare-diff" aria-pressed="${state.compareDiff}">Only differences</button><button type="button" class="btn btn-secondary" id="compare-close">Close</button>
+        <button type="button" class="btn btn-secondary" id="compare-copy">${t("Copy share link", "Copiar enlace para compartir")}</button>
+        <button type="button" class="btn btn-secondary" id="compare-clear">${t("Clear comparison", "Vaciar comparación")}</button>
+        <button type="button" class="btn btn-secondary" id="compare-diff" aria-pressed="${state.compareDiff}">${t("Only differences", "Solo diferencias")}</button><button type="button" class="btn btn-secondary" id="compare-close">${t("Close", "Cerrar")}</button>
       </span>
     </div>
-    <p class="unknown-count">Rows marked ≠ differ between these services.</p>
+    <p class="unknown-count">${t("Rows marked ≠ differ between these services.", "Las filas marcadas ≠ difieren entre estos servicios.")}</p>
     <div class="compare-scroll">${compareTableHtml(services)}</div>
     <p class="copy-status" id="compare-status" role="status" aria-live="polite"></p>`;
 }
@@ -869,22 +878,23 @@ function renderStackBar() {
   const ids = activeStackIds();
   const fresh = newStackChanges();
   const freshHtml = fresh.length
-    ? `<div class="stack-changes"><strong>Changed since you last checked Mi Stack:</strong><ul>${
+    ? `<div class="stack-changes"><strong>${t("Changed since you last checked Mi Stack:", "Cambios desde tu última visita a Mi Stack:")}</strong><ul>${
         fresh.map((c) => `<li><strong>${esc(c.date)}</strong> — ${esc(c.service)}: ${esc(c.summary)}</li>`).join("")
       }</ul></div>`
     : (state.newChanges.length
-      ? `<p class="unknown-count">${state.newChanges.length} unseen change${state.newChanges.length === 1 ? "" : "s"} elsewhere in the directory — none in this stack.</p>`
+      ? `<p class="unknown-count">${t(`${state.newChanges.length} unseen change${state.newChanges.length === 1 ? "" : "s"} elsewhere in the directory — none in this stack.`, `${state.newChanges.length} cambio${state.newChanges.length === 1 ? "" : "s"} sin ver en el resto del directorio: ninguno en esta lista.`)}</p>`
       : "");
   bar.innerHTML = `<div class="compare-head-row">
-      <h2 tabindex="-1" id="stack-title">${state.sharedStack ? "Shared stack (from a link, not saved)" : "Mi Stack — saved in this browser"} (${ids.length} saved)</h2>
+      <h2 tabindex="-1" id="stack-title">${state.sharedStack ? t("Shared stack (from a link, not saved)", "Lista compartida (de un enlace, sin guardar)") : t("Mi Stack — saved in this browser", "Mi Stack: guardado en este navegador")} (${ids.length} ${t("saved", "guardados")})</h2>
       <span class="compare-actions">
-        ${state.sharedStack && ids.length ? '<button type="button" class="btn" id="stack-save-shared">Save to Mi Stack</button>' : ""}
-        ${ids.length ? '<button type="button" class="btn btn-secondary" id="stack-copy">Copy share link</button>' : ""}
-        ${!state.sharedStack && ids.length ? '<button type="button" class="btn btn-secondary" id="stack-clear">Clear Mi Stack</button>' : ""}
-        <button type="button" class="btn btn-secondary" id="stack-off">Show all services</button>
+        ${state.sharedStack && ids.length ? `<button type="button" class="btn" id="stack-save-shared">${t("Save to Mi Stack", "Guardar en Mi Stack")}</button>` : ""}
+        ${ids.length ? `<button type="button" class="btn btn-secondary" id="stack-copy">${t("Copy share link", "Copiar enlace para compartir")}</button>` : ""}
+        ${!state.sharedStack && ids.length ? `<button type="button" class="btn btn-secondary" id="stack-clear">${t("Clear Mi Stack", "Vaciar Mi Stack")}</button>` : ""}
+        <button type="button" class="btn btn-secondary" id="stack-off">${t("Show all services", "Mostrar todos los servicios")}</button>
       </span>
     </div>
-    ${state.sharedStack ? '<p class="unknown-count">This stack came from a shared link; it is not saved in your browser and is not your Mi Stack unless you save it. Your own Mi Stack is unchanged.</p>' : '<p class="unknown-count">Your starred services, saved only in this browser.</p>'}
+    ${state.stackNotice ? `<p class="unknown-count" role="status">${esc(state.stackNotice)}</p>` : ""}
+    ${state.sharedStack ? `<p class="unknown-count">${t("This stack came from a shared link; it is not saved in your browser and is not your Mi Stack unless you save it. Your own Mi Stack is unchanged.", "Esta lista viene de un enlace compartido: no está guardada en tu navegador ni es tu Mi Stack hasta que la guardes. Tu Mi Stack no cambia.")}</p>` : `<p class="unknown-count">${t("Your starred services, saved only in this browser.", "Tus servicios con estrella, guardados solo en este navegador.")}</p>`}
     ${state.stackTruncated ? `<p class="unknown-count">${t(`This shared link listed more than 1000 services; ${state.stackTruncated} were not loaded.`, `Este enlace compartido listaba más de 1000 servicios; ${state.stackTruncated} no se cargaron.`)}</p>` : ""}
     ${freshHtml}
     <p class="copy-status" id="stack-status" role="status" aria-live="polite"></p>`;
@@ -1402,7 +1412,8 @@ function bindControls() {
       box.checked = false;
       const note = $("#search-note");
       if (note) {
-        note.textContent = `Compare holds up to ${MAX_COMPARE} services — remove one from the tray below, then tick this one.`;
+        note.textContent = t(`Compare holds up to ${MAX_COMPARE} services — remove one from the tray below, then tick this one.`,
+          `El comparador admite hasta ${MAX_COMPARE} servicios: quita uno de la bandeja de abajo y marca este.`);
         note.hidden = false;
       }
       return;
@@ -1418,8 +1429,18 @@ function bindControls() {
       : null;
     if (!t) return;
     if (t.dataset.star) {
-      sendEvent("feature_use", { key: state.stack.includes(t.dataset.star) ? "stack_remove" : "stack_add" });
-      state.stack = toggleStack(state.stack, t.dataset.star);
+      const res = toggleStackInfo(state.stack, t.dataset.star);
+      if (!res.full)
+        sendEvent("feature_use", { key: res.removed ? "stack_remove" : "stack_add" });
+      state.stack = res.list;
+      state.stackNotice = res.full
+        ? (ES() ? `Mi Stack está lleno (${MAX_STACK} servicios): quita uno antes de añadir otro. No se añadió nada.`
+                : `Mi Stack is full (${MAX_STACK} services): remove one before adding another. Nothing was added.`)
+        : "";
+      if (res.full) {
+        const note = $("#search-note");
+        if (note) { note.textContent = state.stackNotice; note.hidden = false; }
+      }
       lsSet(LS_STACK, JSON.stringify(state.stack));
       if (state.stackOnly && !state.sharedStack) {
         render(); // card may leave the view; keep keyboard focus somewhere sane
@@ -1454,21 +1475,28 @@ function bindControls() {
       renderCompareSection();
       const b = $("#compare-diff"); if (b) b.focus();
     } else if (t.id === "tray-copy") {
-      sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#tray-status"), "Compare link copied.");
+      sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#tray-status"), ES() ? "Enlace de comparación copiado." : "Compare link copied.");
     } else if (t.id === "compare-copy") {
-      sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#compare-status"), "Compare link copied.");
+      sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#compare-status"), ES() ? "Enlace de comparación copiado." : "Compare link copied.");
     } else if (t.id === "stack-copy") {
-      sendEvent("feature_use", { key: "share_stack" }); copyText(shareUrl("stack", activeStackIds()), $("#stack-status"), "Stack link copied.");
+      sendEvent("feature_use", { key: "share_stack" }); copyText(shareUrl("stack", activeStackIds()), $("#stack-status"), ES() ? "Enlace de la lista copiado." : "Stack link copied.");
     } else if (t.id === "stack-clear") {
       if (typeof confirm !== "undefined" &&
-          !confirm(`Clear Mi Stack? This removes all ${state.stack.length} starred services from this browser.`)) return;
+          !confirm(ES() ? `¿Vaciar Mi Stack? Se quitan los ${state.stack.length} servicios con estrella de este navegador.`
+                        : `Clear Mi Stack? This removes all ${state.stack.length} starred services from this browser.`)) return;
       state.stack = [];
       lsSet(LS_STACK, "[]");
       render();
       syncCompareStackUi();
       const title = $("#stack-title"); if (title) title.focus();
     } else if (t.id === "stack-save-shared") {
-      state.stack = [...new Set([...state.stack, ...(state.sharedStack || [])])].slice(0, MAX_STACK);
+      const merged = [...new Set([...state.stack, ...(state.sharedStack || [])])];
+      const dropped = Math.max(0, merged.length - MAX_STACK);
+      state.stack = merged.slice(0, MAX_STACK);
+      state.stackNotice = dropped
+        ? (ES() ? `Mi Stack admite ${MAX_STACK} servicios: se guardaron ${state.stack.length} y ${dropped} no cupieron.`
+                : `Mi Stack holds ${MAX_STACK} services: ${state.stack.length} were saved and ${dropped} did not fit.`)
+        : "";
       lsSet(LS_STACK, JSON.stringify(state.stack));
       state.sharedStack = null;
       syncUrl();
@@ -1681,7 +1709,8 @@ async function load() {
     const latest = state.services.map((s) => s.verified_at).filter(Boolean).sort().at(-1);
     const free = state.services.filter((s) => s.offer_type === "recurring_free" &&
       (!s.service_status || s.service_status === "open")).length;
-    const finite = state.services.filter((s) => s.offer_type === "finite_free").length;
+    const finite = state.services.filter((s) => s.offer_type === "finite_free" &&
+      (!s.service_status || s.service_status === "open")).length;
     const meta = $("#meta");
     if (meta) meta.textContent = t(
       `${state.services.length} services · ${free} with a real free tier (+${finite} finite) · last verified ${latest || "—"}`,
@@ -1816,6 +1845,6 @@ if (typeof document !== "undefined") init();
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { state, parseQuery, scoreService, searchServices, stem, safeUrl,
     cardHtml, badges, decisionLines, qualityBadge, faviconUrl, reportErrorUrl, PAGE_SIZE,
-    MAX_COMPARE, MAX_STACK, parseIdList, toggleCompare, toggleStack, changeId, unseenChanges,
+    MAX_COMPARE, MAX_STACK, parseIdList, toggleCompare, toggleStack, toggleStackInfo, changeId, unseenChanges,
     lsJsonArray, compareRows, compareTableHtml, CATEGORY_GROUPS, CATEGORY_PARENT, decisionKeywords, isTrialOffer, trialLabel, freeTierText, cardActionsHtml, COMPARE_ROWS, tableRowHtml, summaryLineHtml, emptyHtml, contradictionText, categoryCounts, activeFilters, compareName, NAME_COLLATOR, canonicalSearch, statusLabel, countryOptions, populateCountryFilter, categoryLabel, useCaseLabel };
 }

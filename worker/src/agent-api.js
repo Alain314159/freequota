@@ -64,7 +64,10 @@ export function summaryService(s) {
   for (const k of SUMMARY_FIELDS) out[k] = full[k] ?? null;
   return out;
 }
-export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0, includeUnknown = false, view = "full", access = "all", use = "all", commercial = false, notrain = false, noads = false, nowatermark = false, sort = "relevance" } = {}) {
+export const OFFER_TYPES = ["recurring_free", "finite_free", "trial_credit",
+  "one_time_package", "paid_only", "unknown"];
+export const FREE_SEMANTICS = "free=true: real free tier (offer_type=recurring_free and service_status=open). free=false: no free tier recorded (has_free_tier=false). They are not complements: finite quotas and winding-down offers match neither; use offer_type to reach every class. See /stats free_partition.";
+export function searchServices({ q = "", category = "", card = null, free = null, offerType = "", country = "", limit = 20, offset = 0, includeUnknown = false, view = "full", access = "all", use = "all", commercial = false, notrain = false, noads = false, nowatermark = false, sort = "relevance" } = {}) {
   // card: true = required, false = confirmed not required,
   // "unknown" = official page silent (card_required null). null = any.
   const r = FQSearch.coreSearch(SERVICES, {
@@ -75,7 +78,7 @@ export function searchServices({ q = "", category = "", card = null, free = null
     country: String(country || "").toUpperCase(),
     includeUnknown: !!includeUnknown, access, use, commercial, notrain, noads, nowatermark, sort,
   });
-  const rows = r.list;
+  const rows = offerType ? r.list.filter(s => s.offer_type === offerType) : r.list;
   const total = rows.length;
   const requestedLimit = limit, requestedOffset = offset;
   limit = clampInt(limit, 20, 1, 100); offset = clampInt(offset, 0, 0, 100000);
@@ -97,6 +100,7 @@ export function searchServices({ q = "", category = "", card = null, free = null
                neutral: !!r.parsed.neutral,
                include_unknown: !!includeUnknown },
     rescued: r.rescued, contradiction: r.contradiction,
+    free_semantics: FREE_SEMANTICS, offer_type: offerType || null,
     hidden_unknown: includeUnknown ? {} : r.hiddenUnknown,
     hidden_unknown_total: includeUnknown ? 0 : r.hiddenUnknownTotal,
     view: view === "summary" ? "summary" : "full",
@@ -185,6 +189,17 @@ export function datasetStats() {
     with_real_free_tier: SERVICES.filter(isRealFree).length,
     real_free_definition: "offer_type=recurring_free and service_status=open; finite/trial/one-time/closed never count",
     finite_free: SERVICES.filter(s => s.offer_type === "finite_free").length,
+    finite_free_open: SERVICES.filter(s => s.offer_type === "finite_free" &&
+      (s.service_status || "open") === "open").length,
+    // Exact partition of the free=true / free=false asymmetry
+    // (cycle25): the three counts sum to services.
+    free_partition: {
+      free_true_real_free: SERVICES.filter(isRealFree).length,
+      free_false_no_free_tier: SERVICES.filter(s => s.has_free_tier === false).length,
+      neither_finite_or_winding: SERVICES.filter(s =>
+        !isRealFree(s) && s.has_free_tier !== false).length,
+      definition: FREE_SEMANTICS,
+    },
     trial_or_one_time: SERVICES.filter(s => ["trial_credit", "one_time_package"].includes(s.offer_type)).length,
     closed_or_winding_down: SERVICES.filter(s => ["closed", "winding_down"].includes(s.service_status)).length,
     unknown_offer_no_free: SERVICES.filter(s => s.offer_type === "unknown" && s.has_free_tier === false).length,
@@ -242,7 +257,7 @@ function boolParamStrict(params, name) {
   return b;
 }
 function validateServicesParams(params) {
-  checkParams(params, ["q", "category", "card", "free", "country", "limit", "offset", "include_unknown", "view", "access", "use", "commercial", "notrain", "noads", "nowatermark", "sort"]);
+  checkParams(params, ["q", "category", "card", "free", "offer_type", "country", "limit", "offset", "include_unknown", "view", "access", "use", "commercial", "notrain", "noads", "nowatermark", "sort"]);
   if ((params.get("q") || "").length > 200) throw bad("q must be at most 200 characters");
   const cardRaw = params.get("card");
   let card = null;
@@ -265,10 +280,13 @@ function validateServicesParams(params) {
   const use = params.get("use") || "all";
   if (use !== "all" && !SERVICES.some(s => (s.use_cases || []).includes(use)))
     throw bad(`unknown use case: ${use}`);
+  const offerType = params.get("offer_type") || "";
+  if (offerType && !OFFER_TYPES.includes(offerType))
+    throw bad(`offer_type must be one of: ${OFFER_TYPES.join(", ")}`);
   const sort = params.get("sort") || "relevance";
   if (!["relevance", "name", "verified", "free"].includes(sort)) throw bad("sort must be relevance, name, verified or free");
   return { q: params.get("q") || "", category, card,
-    free: boolParamStrict(params, "free"), country,
+    free: boolParamStrict(params, "free"), offerType, country,
     limit: intParam(params, "limit", { min: 1 }),
     offset: intParam(params, "offset", { min: 0 }),
     includeUnknown: boolParamStrict(params, "include_unknown") === true, view,
@@ -365,7 +383,8 @@ export function openApi() {
           { type: "string", maxLength: 200 }),
         q("category", "Category slug (see /categories); unknown category is a 400"),
         q("card", "Card requirement filter", { type: "string", enum: ["true", "false", "unknown"] }),
-        q("free", "Real free tier: recurring and open (finite/trial/closed excluded)", { type: "boolean" }),
+        q("free", "true = real free tier (recurring and open); false = no free tier recorded. Not complements: finite/winding match neither (see offer_type and /stats free_partition)", { type: "boolean" }),
+        q("offer_type", "Exact offer class; reaches finite/trial/one-time/paid-only/unknown that free=true|false cannot", { type: "string", enum: OFFER_TYPES }),
         q("country", "ISO 3166-1 alpha-2 (non-ISO is a 400); excludes only known-excluded, unknown region included",
           { type: "string", pattern: "^[A-Za-z]{2}$" }),
         q("include_unknown", "Let unknown intent values pass instead of hiding+counting them",
@@ -403,7 +422,9 @@ export const MCP_TOOLS = [
       card_required: { type: "boolean", description: "false = no card required (confirmed); omit for any (see card_status for unknown)" },
       card_status: { type: "string", enum: ["required", "not_required", "unknown"],
         description: "required | not_required (confirmed) | unknown (official page silent); wins over card_required" },
-      has_free_tier: { type: "boolean" }, include_unknown: { type: "boolean", description: "let unknown intent values pass (counted in hidden_unknown otherwise)" },
+      has_free_tier: { type: "boolean", description: "true = real free tier (recurring+open); false = no free tier recorded; finite/winding match neither, use offer_type for those" },
+      offer_type: { type: "string", enum: OFFER_TYPES, description: "Exact offer class filter" },
+      include_unknown: { type: "boolean", description: "let unknown intent values pass (counted in hidden_unknown otherwise)" },
       country: { type: "string", description: "ISO 3166-1 alpha-2, e.g. CU; excludes only known-excluded, unknown region included and disclosed. A non-ISO value is an invalid-params error, same as the REST 400" },
       view: { type: "string", enum: ["full", "summary"], description: "summary = compact shortlist rows" },
       access: { type: "string", enum: ["all", "api", "app", "both"], description: "api/app include both" },
@@ -486,7 +507,8 @@ export function callTool(name, args = {}) {
         : args.card_status === "required" ? true
         : args.card_status === "not_required" ? false
         : typeof args.card_required === "boolean" ? args.card_required : null,
-      free: typeof args.has_free_tier === "boolean" ? args.has_free_tier : null, limit: args.limit, offset: args.offset, includeUnknown: args.include_unknown === true,
+      free: typeof args.has_free_tier === "boolean" ? args.has_free_tier : null,
+      offerType: args.offer_type || "", limit: args.limit, offset: args.offset, includeUnknown: args.include_unknown === true,
       access: args.access || "all", use: args.use_case || "all", sort: args.sort || "relevance",
       commercial: args.commercial === true, notrain: args.notrain === true,
       noads: args.noads === true, nowatermark: args.nowatermark === true });

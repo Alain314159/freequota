@@ -12,9 +12,17 @@
 /data/*.md
   Cache-Control: public, max-age=3600
 /app.js
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /styles.css
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/analytics.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/search-core.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/retention.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/widget.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /sitemap*.xml
   Cache-Control: public, max-age=3600
 /feed.xml

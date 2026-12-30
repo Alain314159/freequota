@@ -21,7 +21,7 @@ CHANGES = json.loads((ROOT / "data/changes.json").read_text())
 class Cycle20Test(unittest.TestCase):
     def test_finite_shapes_not_recurring_free(self):
         # cycle21: finite shapes are finite_free, never unknown/recurring
-        for sid in ("daytona", "cohere",
+        for sid in ("daytona",  # cohere: trial_credit since cycle25
                     "alibaba-qwen-model-studio", "nebius-ai-studio",
                     "claap", "fellow", "siliconflow", "dora-ai",
                     "presentations-ai", "cline"):

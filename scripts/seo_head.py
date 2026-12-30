@@ -31,18 +31,21 @@ def seo_head(title, description, path, lang="en", alternates=(),
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
         f'<link rel="canonical" href="{esc(url)}">',
     ]
-    for code, alt_path in alternates:
-        parts.append(
-            f'<link rel="alternate" hreflang="{esc(code)}" '
-            f'href="{esc(BASE + alt_path)}">')
-    en_path = next((p for code, p in alternates if code == "en"), None)
-    if en_path:
+    # Cycle25: hreflang sets must be self-referencing. An EN-only or
+    # ES-only indexable page declares itself + x-default=self; a pair
+    # declares both + x-default=EN. x-default alone is invalid.
+    alternates = list(alternates)
+    if indexable and (lang, path) not in alternates:
+        alternates.append((lang, path))
+    if indexable:
+        for code, alt_path in alternates:
+            parts.append(
+                f'<link rel="alternate" hreflang="{esc(code)}" '
+                f'href="{esc(BASE + alt_path)}">')
+        en_path = next((p for code, p in alternates if code == "en"), path)
         parts.append(
             f'<link rel="alternate" hreflang="x-default" '
             f'href="{esc(BASE + en_path)}">')
-    elif indexable and lang == "en" and not alternates:
-        parts.append(
-            f'<link rel="alternate" hreflang="x-default" href="{esc(url)}">')
     if not indexable:
         parts.append('<meta name="robots" content="noindex,follow">')
     parts += [
