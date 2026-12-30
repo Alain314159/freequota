@@ -1,0 +1,20 @@
+name: federated-ci
+on: [push, pull_request]
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [validate, ia4b, seo]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: shard
+        run: |
+          case "${{ matrix.shard }}" in
+            validate) python3 scripts/validate.py ;;
+            ia4b) python3 -m unittest scripts.test_ia4b -v ;;
+            seo) python3 -m unittest scripts.test_gen_pages_seo -v ;;
+          esac
