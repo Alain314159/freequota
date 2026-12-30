@@ -213,10 +213,32 @@ def main() -> None:
     (ROOT / "README.md").write_text("\n".join(lines))
     site_data = ROOT / "site/data"
     site_data.mkdir(exist_ok=True)
-    for name in ("services.json", "changes.json"):
-        src = ROOT / "data" / name
-        if src.exists():
-            shutil.copy(src, site_data / name)
+    # Site dataset copy is enriched (generosity/completeness/watermark)
+    # so card, compare, dataset and API show identical derived values.
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    from export_dataset import listing_completeness as _lc
+    _trap = {}
+    _tf = ROOT / "data/trap-fields.json"
+    if _tf.exists():
+        _trap = {x["id"]: x for x in json.loads(_tf.read_text()).get("services", [])}
+    enriched = []
+    for s in services:
+        e = dict(s); tr = _trap.get(s["id"], {})
+        e.setdefault("watermark_free", tr.get("watermark_free"))
+        for k in ("commercial_use_free","trains_on_data_free","ads_free_tier","expires","quality_tier"):
+            e.setdefault(k, None)
+        e["generosity_score"] = tr.get("generosity_score")
+        e["generosity_coverage"] = tr.get("generosity_coverage")
+        e["generosity_provisional"] = bool(tr.get("generosity_score") is not None and (tr.get("generosity_coverage") or 0) < 1)
+        c = _lc(e)
+        e["listing_completeness_percent"] = c["percent"]
+        e["listing_completeness_missing"] = c["missing"]
+        enriched.append(e)
+    (site_data / "services.json").write_text(json.dumps(enriched, ensure_ascii=False, indent=1))
+    src = ROOT / "data" / "changes.json"
+    if src.exists():
+        shutil.copy(src, site_data / "changes.json")
     # Lite dataset for first paint: search/card fields only; heavy fields
     # (notes, benchmark, regions...) load lazily from services.json.
     import json as _json
@@ -224,8 +246,10 @@ def main() -> None:
             "url","source_url","verified_at","has_free_tier","access_type","paid_from",
             "use_cases","specialty","free_models","context_window","trains_on_data_free",
             "ads_free_tier","commercial_use_free","watermark_free","quality_tier",
-            "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count")
-    lite = [{k: s[k] for k in keep if k in s and s[k] not in (None, "", [])} for s in services]
+            "is_free_model_benchmarked","region_scope","excluded_countries","supported_country_count",
+            "generosity_score","generosity_coverage","generosity_provisional",
+            "listing_completeness_percent","listing_completeness_missing")
+    lite = [{k: s[k] for k in keep if k in s and s[k] not in (None, "", [])} for s in enriched]
     (site_data / "services-lite.json").write_text(
         _json.dumps(lite, separators=(",", ":"), ensure_ascii=False))
     print(f"README built: {len(services)} services, bot coverage "

@@ -76,3 +76,16 @@ test("changes since/until/service/type/offset", async () => {
   assert.notEqual(page2.results[0].date + page2.results[0].service,
                   all.results[0].date + all.results[0].service);
 });
+
+test("cycle5 groq generosity/completeness/API parity explicit nulls", () => {
+  const s = handleApi("/api/v1/services/groq", params("")).body.service;
+  assert.equal(s.generosity_score, 100);
+  assert.equal(s.generosity_coverage, 0.8);
+  assert.equal(s.generosity_provisional, true);
+  assert.equal(s.listing_completeness.percent, 80);
+  assert.deepEqual(s.listing_completeness.missing, ["expires", "paid_from"]);
+  for (const k of ["expires","commercial_use_free","trains_on_data_free","ads_free_tier","watermark_free","quality_tier"])
+    assert.ok(k in s, k);
+  assert.equal(s.watermark_free, null);
+  assert.equal(s.expires, null);
+});

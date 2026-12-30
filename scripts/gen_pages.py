@@ -370,6 +370,10 @@ def claim_body(lang="en"):
                     "reclamación y de reconfirmación." if es else
                     "I consent to claim contact + reconfirmation mail only."),
         "start": "Iniciar reclamación" if es else "Start claim",
+        "choose": "Elige un servicio" if es else "Select a service",
+        "nomatch": ("Ningún servicio coincide con" if es else "No service matches"),
+        "clearfilter": ("Borra el filtro para ver todos." if es else "Clear the filter to see all services."),
+        "matches": ("coincidencias; elige una explícitamente." if es else "matches; choose one explicitly."),
         "verify": "Verificar ahora" if es else "Verify now",
         "how": ("Cómo funciona: elige el servicio y un método. DNS: añade "
                 "el registro TXT que te damos y pulsa Verificar. Correo: "
@@ -395,7 +399,7 @@ def claim_body(lang="en"):
 <p>{esc(t['how'])}</p>
 <form data-claim-form>
 <p><label>{esc(t['filter'])} <input type="search" data-claim-filter></label></p>
-<p><label>{esc(t['pick'])} <select name="service_id" required>{options}</select></label>
+<p><label>{esc(t['pick'])} <select name="service_id" required><option value="">{esc(t['choose'])}</option>{options}</select></label>
 <span data-claim-status role="status"></span></p>
 <fieldset><legend>{esc(t['method'])}</legend>
 <label><input type="radio" name="method" value="dns_txt" checked> {esc(t['dns'])}</label><br>
@@ -406,7 +410,7 @@ def claim_body(lang="en"):
 <p data-method-field="dns_txt email_domain"><label>{esc(t['domain'])} <input name="domain" placeholder="example.com"></label></p>
 <p data-method-field="badge_embed" hidden><label>{esc(t['page'])} <input type="url" name="page_url" placeholder="https://example.com/"></label></p>
 <p><label><input type="checkbox" name="consent" required> {esc(t['consent'])}</label></p>
-<p><button type="submit">{esc(t['start'])}</button></p>
+<p><button type="submit" data-claim-start disabled>{esc(t['start'])}</button></p>
 </form>
 <div data-claim-result role="status"></div>
 <script>
@@ -416,24 +420,47 @@ def claim_body(lang="en"):
   var status = f.querySelector("[data-claim-status]");
   var pending = null;
   var wanted = new URLSearchParams(location.search).get("service");
-  if (wanted && f.service_id.querySelector('option[value="' + wanted + '"]'))
+  var allOptions = Array.from(f.service_id.options).slice(1).map(function (o) {{
+    return {{value: o.value, label: o.textContent}}; }});
+  var startBtn = f.querySelector("[data-claim-start]");
+  function syncStart() {{ startBtn.disabled = !f.service_id.value; }}
+  if (wanted && allOptions.some(function (o) {{ return o.value === wanted; }}))
     f.service_id.value = wanted;
   f.querySelector("[data-claim-filter]").addEventListener("input", function (e) {{
-    var q = e.target.value.toLowerCase(), first = null;
-    Array.from(f.service_id.options).forEach(function (o) {{
-      o.hidden = q && o.textContent.toLowerCase().indexOf(q) < 0;
-      if (!o.hidden && !first) first = o;
+    var q = e.target.value.trim().toLowerCase();
+    var prev = f.service_id.value;
+    var matches = allOptions.filter(function (o) {{
+      return !q || o.label.toLowerCase().indexOf(q) >= 0; }});
+    // Rebuild: dropdown contains ONLY matches; never auto-select first.
+    f.service_id.innerHTML = "";
+    var ph = document.createElement("option");
+    ph.value = ""; ph.textContent = "{esc(t['choose'])}";
+    f.service_id.appendChild(ph);
+    matches.forEach(function (o) {{
+      var el = document.createElement("option");
+      el.value = o.value; el.textContent = o.label;
+      f.service_id.appendChild(el);
     }});
-    if (first) f.service_id.value = first.value;
+    f.service_id.value = matches.some(function (o) {{ return o.value === prev; }}) ? prev : "";
+    f.service_id.disabled = matches.length === 0;
+    if (matches.length === 0) {{
+      status.textContent = "{esc(t['nomatch'])} \u201c" + e.target.value.trim() + "\u201d. {esc(t['clearfilter'])}";
+    }} else if (!f.service_id.value) {{
+      status.textContent = matches.length + " {esc(t['matches'])}";
+    }} else showStatus();
+    syncStart();
   }});
   function showStatus() {{
+    if (!f.service_id.value) {{ status.textContent = ""; syncStart(); return; }}
     fetch("{WORKER}/api/service-claim/status?service_id=" + encodeURIComponent(f.service_id.value))
       .then(function (r) {{ return r.json(); }})
       .then(function (d) {{
-        status.textContent = d.error || (d.claimed
-          ? "owner-claimed · " + d.completeness.percent + "% complete"
-          : "unclaimed · " + d.completeness.percent + "% complete");
+        var miss = d.completeness && d.completeness.missing && d.completeness.missing.length
+          ? " (missing: " + d.completeness.missing.join(", ") + ")" : "";
+        status.textContent = d.error || ((d.claimed ? "owner-claimed" : "unclaimed") +
+          " · listing completeness " + d.completeness.percent + "%" + miss);
       }}).catch(function () {{ status.textContent = ""; }});
+    syncStart();
   }}
   function syncMethod(){{var m=f.querySelector('input[name="method"]:checked').value;f.querySelectorAll("[data-method-field]").forEach(function(el){{el.hidden=el.dataset.methodField.split(" ").indexOf(m)<0;}});}}
   f.querySelectorAll('input[name="method"]').forEach(function(r){{r.addEventListener("change",syncMethod);}}); syncMethod();
@@ -442,6 +469,7 @@ def claim_body(lang="en"):
   function code(text) {{ var pre = document.createElement("pre"); pre.textContent = text; out.appendChild(pre); return pre; }}
   f.addEventListener("submit", async function (e) {{
     e.preventDefault(); out.textContent = ""; pending = null;
+    if (!f.service_id.value) {{ line("{esc(t['choose'])}"); return; }}
     var method = f.querySelector('input[name="method"]:checked').value;
     var body = {{service_id: f.service_id.value, method: method,
       contact_email: f.contact_email.value, consent: f.consent.checked}};
@@ -1045,7 +1073,8 @@ for s in services:
         trap_items += (
             f"<li><strong>Generosity score:</strong> "
             f"{esc(_trap['generosity_score'])}/100 "
-            f"(data coverage {esc(round((_trap.get('generosity_coverage') or 0) * 100))}%; "
+            f"{'provisional, ' if (_trap.get('generosity_coverage') or 0) < 1 else ''}"
+            f"data coverage {esc(round((_trap.get('generosity_coverage') or 0) * 100))}%; "
             f"public formula, never sold; measures terms — free tier, no card, expiry, commercial use, ads/training — not quota size)</li>"
         )
     if _trap.get("freshness_score") is not None:

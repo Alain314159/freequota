@@ -7,14 +7,21 @@ import { SERVICES, CHANGES, META } from "./dataset.js";
 
 export const API_VERSION = "v1";
 export const SITE = "https://freequota.pages.dev";
-const LICENSE = { name: "MIT", attribution: `FreeQuota (${SITE})`, note: "Free-tier limits belong to their services; confirm on source_url before depending on a tier. card_required null = official page silent, never guessed." };
+const LICENSE = { name: "MIT", attribution: `FreeQuota (${SITE})`, note: "Free-tier limits belong to their services; confirm on source_url before depending on a tier. null = unknown/not stated, never guessed and never false. generosity_provisional=true when coverage<100%. listing_completeness is separate from generosity." };
 
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const clampInt = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
 const boolParam = v => v === "true" || v === "1" ? true : v === "false" || v === "0" ? false : null;
 
+const EXPLICIT_NULL = ["expires","commercial_use_free","trains_on_data_free",
+  "ads_free_tier","watermark_free","quality_tier","generosity_score",
+  "generosity_coverage","generosity_provisional","listing_completeness",
+  "free_models","paid_models","best_for","context_window"];
 export function publicService(s) {
-  return { ...s, page_url: `${SITE}/services/${s.id}/` };
+  // Unknown is explicit null, never a missing key and never false.
+  const out = { ...s, page_url: `${SITE}/services/${s.id}/` };
+  for (const k of EXPLICIT_NULL) if (!(k in out)) out[k] = null;
+  return out;
 }
 
 export function searchServices({ q = "", category = "", card = null, free = null, country = "", limit = 20, offset = 0 } = {}) {

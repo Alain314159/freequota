@@ -43,3 +43,8 @@ Booleans are `true`/`false`; empty means unknown/not applicable. List fields are
 | `decision_notes` | str | 156/628 | Short guidance for choosing this service |
 | `notes` | str | 611/628 | Caveats and fine print |
 | `check_url` | str | 18/628 | URL the daily bot re-checks for changes |
+| `generosity_score` | int | 462/628 | Terms generosity 0-100 (not quota size); empty = not scored |
+| `generosity_coverage` | float/int | 628/628 | Share of generosity inputs known, 0-1 |
+| `generosity_provisional` | bool | 628/628 | true when coverage < 100% (score may change as unknowns resolve) |
+| `listing_completeness_percent` | int | 628/628 | Listing completeness % over 10 checks; unknown never counts as present |
+| `listing_completeness_missing` | list | 292/628 | Semicolon-separated completeness checks not met |

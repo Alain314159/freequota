@@ -126,7 +126,7 @@ a{color:var(--p700)}
 .icon-btn:hover{background:var(--g100)}
 .tray-status{font-size:13px;font-weight:600;color:var(--good)}
 .compare-tray .btn:disabled{opacity:.45;cursor:not-allowed}
-body:has(.compare-tray:not([hidden])){padding-bottom:120px}
+body:has(.compare-tray:not([hidden])){padding-bottom:var(--tray-h,160px)}
 .compare-section,.stack-bar{background:var(--card);border:1px solid var(--g100);border-radius:16px;padding:20px;margin:24px 0 8px;box-shadow:0 1px 3px hsla(222,30%,20%,.08)}
 .compare-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .compare-head-row h2{margin:0}
@@ -175,7 +175,7 @@ body:has(.compare-tray:not([hidden])){padding-bottom:120px}
 /* Compare tray never covers the whole small screen or the page end. */
 .compare-tray{max-height:calc(100dvh - 24px);overflow-y:auto}
 @media(max-width:640px){
-  body:has(.compare-tray:not([hidden])){padding-bottom:240px}
+  body:has(.compare-tray:not([hidden])){padding-bottom:var(--tray-h,260px)}
   /* 16px form text stops iOS Safari zooming on focus. */
   .controls select,.controls .chip,.controls .toggle{font-size:16px;flex:1 1 140px;justify-content:center;text-align:center}
   .controls .toggle{display:inline-flex;align-items:center;gap:8px}

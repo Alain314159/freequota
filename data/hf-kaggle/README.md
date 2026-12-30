@@ -71,6 +71,11 @@ for changes. Live site: https://freequota.pages.dev · Source repo: https://gith
 - `decision_notes` — Short guidance for choosing this service
 - `notes` — Caveats and fine print
 - `check_url` — URL the daily bot re-checks for changes
+- `generosity_score` — Terms generosity 0-100 (not quota size); empty = not scored
+- `generosity_coverage` — Share of generosity inputs known, 0-1
+- `generosity_provisional` — true when coverage < 100% (score may change as unknowns resolve)
+- `listing_completeness_percent` — Listing completeness % over 10 checks; unknown never counts as present
+- `listing_completeness_missing` — Semicolon-separated completeness checks not met
 
 ## License
 

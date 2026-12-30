@@ -19,6 +19,7 @@ const state = {
   shown: PAGE_SIZE,
   compare: [],            // service ids, max MAX_COMPARE, order = column order
   compareOpen: false,
+  compareDiff: false,     // Only-differences toggle; survives rerenders, URL diff=1
   stack: [],              // favorite service ids (localStorage)
   sharedStack: null,      // ids from ?stack= (someone else's stack, not saved)
   stackOnly: false,
@@ -170,6 +171,10 @@ const COMPARE_ROWS = [
   ["Paid models", (s) => s.paid_models || "—"],
   ["Benchmark", (s) => s.benchmark || "—"],
   ["Quality tier", (s) => s.quality_tier || "unknown"],
+  ["Generosity (terms, not quota)", (s) => s.generosity_score == null ? "not scored" :
+    `${s.generosity_score}/100${s.generosity_provisional ? " provisional" : ""} (coverage ${Math.round((s.generosity_coverage||0)*100)}%)`],
+  ["Listing completeness", (s) => s.listing_completeness_percent == null ? "unknown" :
+    `${s.listing_completeness_percent}%${(s.listing_completeness_missing||[]).length ? " (missing: "+s.listing_completeness_missing.join(", ")+")" : ""}`],
   ["Best for", (s) => s.best_for || "—"],
   ["Regions", (s) => s.regions || "unknown"],
   ["Card required", (s) => yesNo(s.card_required)],
@@ -204,7 +209,7 @@ function compareTableHtml(services) {
     </div><div class="compare-tagline">${esc(s.tagline || "")}</div></th>`;
   }).join("");
   const rows = compareRows(services).map((r) => `
-    <tr class="${r.differs ? "differs" : ""}">
+    <tr class="${r.differs ? "differs" : ""}"${state.compareDiff && !r.differs ? " hidden" : ""}>
       <th scope="row">${esc(r.label)}${r.differs ? ' <span class="diff-mark" title="Values differ">≠</span>' : ""}</th>
       ${r.values.map((v) => `<td>${esc(v)}</td>`).join("")}
     </tr>`).join("");
@@ -746,6 +751,7 @@ function cardHtml(s) {
     s.decision_notes ? `<p class="notes decision-notes">${esc(s.decision_notes)}</p>` : "",
     s.benchmark ? `<p class="benchmark notes"><strong>Benchmark (quality, not free quota):</strong> 📊 ${esc(s.benchmark)}${s.best_for ? " · Best for: " + esc(s.best_for) : ""}${benchSource ? ` <span class="benchmark-source">(<a href="${esc(benchSource)}" rel="noopener" target="_blank">benchmark source</a>)</span>` : ""}</p>` : "",
     s.regions ? `<p class="notes">🌍 ${esc(s.regions)}${regionsSource ? ` <span class="benchmark-source">(<a href="${esc(regionsSource)}" rel="noopener" target="_blank">regions source</a>)</span>` : ""}</p>` : "",
+    s.generosity_score != null ? `<p class="notes"><strong>Generosity (terms, not quota size):</strong> ${esc(s.generosity_score)}/100${s.generosity_provisional ? " provisional" : ""} · data coverage ${esc(Math.round((s.generosity_coverage||0)*100))}%${s.listing_completeness_percent != null ? ` · listing completeness ${esc(s.listing_completeness_percent)}%${(s.listing_completeness_missing||[]).length ? " (missing: "+esc(s.listing_completeness_missing.join(", "))+")" : ""}` : ""}</p>` : "",
     s.notes ? `<p class="notes">${esc(s.notes)}</p>` : "",
   ].join("");
   return `
@@ -790,11 +796,18 @@ function emptyHtml() {
     <div class="rescue-actions"><button type="button" class="chip" data-stack-off="1">Browse all services</button></div>
   </div>`;
   }
+  const filters = activeFilters().filter(([k]) => k !== "q" && k !== "stackonly");
+  const cause = state.q.trim() && filters.length
+    ? `No services match “${state.q.trim()}” with these filters (${filters.map(([,l])=>l).join(", ")}). The service may exist — a filter is excluding it.`
+    : filters.length
+    ? `No services match these filters (${filters.map(([,l])=>l).join(", ")}).`
+    : state.q.trim() ? `No services match “${state.q.trim()}”.`
+    : "No services match.";
   return `<div class="rescue">
     <h3>No services match</h3>
-    <p>Try a shorter search, one of these examples, or clear the search and filters.${state.stackOnly ? " The search is limited to your stack right now." : ""}</p>
+    <p>${esc(cause)}${state.stackOnly ? ` Search is limited to ${state.sharedStack ? "the shared stack" : "your Mi Stack"} right now.` : ""} Remove a filter chip above, or clear the search and filters.</p>
     <div class="rescue-actions">
-      ${EXAMPLES.map((e) => `<button type="button" class="chip" data-query="${esc(e)}">${esc(e)}</button>`).join("")}
+      ${!filters.length ? EXAMPLES.map((e) => `<button type="button" class="chip" data-query="${esc(e)}">${esc(e)}</button>`).join("") : ""}
       ${state.stackOnly ? '<button type="button" class="chip" data-stack-off="1">Show all services</button>' : ""}
       <button type="button" class="chip" data-clear="1">Clear search &amp; filters</button>
     </div>
@@ -820,7 +833,9 @@ function syncUrl(push = false) {
     for (const k of ["commercial","notrain","noads","nowatermark"]) set(k, state[k] ? "1" : "");
     set("view", state.view && state.view!=="cards" ? state.view : "");
     set("compare", state.compare.length ? state.compare.join(",") : "");
+    set("diff", state.compareDiff ? "1" : "");
     set("stack", state.sharedStack ? state.sharedStack.join(",") : "");
+    set("mystack", state.stackOnly && !state.sharedStack ? "1" : "");
     if (push) history.pushState(null, "", url);
     else history.replaceState(null, "", url);
   } catch { /* URL sync is best-effort */ }
@@ -842,10 +857,11 @@ function readUrlState() {
   state.compare = state.loaded ? compare.filter((id) => byId(id)) : compare;
   state.compareFromUrl = compare.length > 0;
   state.compareOpen = state.compare.length >= 2;
+  state.compareDiff = params.get("diff") === "1";
   const stack = parseIdList(params.get("stack"), 1000);
   state.sharedStack = stack.length
     ? (state.loaded ? stack.filter((id) => byId(id)) : stack) : null;
-  state.stackOnly = !!state.sharedStack;
+  state.stackOnly = !!state.sharedStack || params.get("mystack") === "1";
   state.shown = PAGE_SIZE;
 }
 /* Reflect state into the controls (load from URL + Back/Forward). */
@@ -869,6 +885,7 @@ function shareUrl(param, ids) {
   url.search = "";
   url.hash = "";
   url.searchParams.set(param, ids.join(","));
+  if (param === "compare" && state.compareDiff) url.searchParams.set("diff", "1");
   return url.href;
 }
 async function copyText(text, statusEl, okMsg) {
@@ -912,8 +929,12 @@ function renderStackButton() {
   const badgeCount = state.stack.length ? newStackChanges().length : state.newChanges.length;
   btn.innerHTML = `★ Mi Stack (${state.stack.length})` +
     (badgeCount ? ` <span class="stack-badge" title="Unseen changes since you last checked Mi Stack">${badgeCount} new</span>` : "");
-  btn.classList.toggle("active", state.stackOnly);
-  btn.setAttribute("aria-pressed", String(state.stackOnly));
+  const ownOpen = state.stackOnly && !state.sharedStack;
+  btn.classList.toggle("active", ownOpen);
+  btn.setAttribute("aria-pressed", String(ownOpen));
+  btn.title = state.sharedStack
+    ? "A shared stack is open (not yours). Tap to open your Mi Stack."
+    : "Services you starred, saved in this browser";
 }
 function renderTray() {
   const tray = $("#compare-tray");
@@ -932,6 +953,9 @@ function renderTray() {
     <button type="button" class="btn btn-secondary" id="tray-copy">Copy link</button>
     <button type="button" class="btn btn-secondary" id="tray-clear">Clear</button>
     <span class="tray-status" id="tray-status" role="status" aria-live="polite"></span>`;
+  // Reserve exact tray height so it never covers empty-state actions.
+  try { document.body.style.setProperty("--tray-h",
+    tray.hidden ? "0px" : (tray.offsetHeight + 32) + "px"); } catch {}
 }
 function renderCompareSection() {
   const section = $("#compare-section");
@@ -945,7 +969,7 @@ function renderCompareSection() {
       <span class="compare-actions">
         <button type="button" class="btn btn-secondary" id="compare-copy">Copy share link</button>
         <button type="button" class="btn btn-secondary" id="compare-clear">Clear comparison</button>
-        <button type="button" class="btn btn-secondary" id="compare-diff" aria-pressed="false">Only differences</button><button type="button" class="btn btn-secondary" id="compare-close">Close</button>
+        <button type="button" class="btn btn-secondary" id="compare-diff" aria-pressed="${state.compareDiff}">Only differences</button><button type="button" class="btn btn-secondary" id="compare-close">Close</button>
       </span>
     </div>
     <p class="unknown-count">Rows marked ≠ differ between these services.</p>
@@ -967,7 +991,7 @@ function renderStackBar() {
       ? `<p class="unknown-count">${state.newChanges.length} unseen change${state.newChanges.length === 1 ? "" : "s"} elsewhere in the directory — none in this stack.</p>`
       : "");
   bar.innerHTML = `<div class="compare-head-row">
-      <h2 tabindex="-1" id="stack-title">${state.sharedStack ? "Shared stack" : "Mi Stack"} (${ids.length})</h2>
+      <h2 tabindex="-1" id="stack-title">${state.sharedStack ? "Shared stack (from a link, not saved)" : "Mi Stack — saved in this browser"} (${ids.length} saved)</h2>
       <span class="compare-actions">
         ${state.sharedStack && ids.length ? '<button type="button" class="btn" id="stack-save-shared">Save to Mi Stack</button>' : ""}
         ${ids.length ? '<button type="button" class="btn btn-secondary" id="stack-copy">Copy share link</button>' : ""}
@@ -975,7 +999,7 @@ function renderStackBar() {
         <button type="button" class="btn btn-secondary" id="stack-off">Show all services</button>
       </span>
     </div>
-    ${state.sharedStack ? '<p class="unknown-count">This stack came from a shared link; it is not saved in your browser unless you save it.</p>' : ""}
+    ${state.sharedStack ? '<p class="unknown-count">This stack came from a shared link; it is not saved in your browser and is not your Mi Stack unless you save it. Your own Mi Stack is unchanged.</p>' : '<p class="unknown-count">Your starred services, saved only in this browser.</p>'}
     ${freshHtml}
     <p class="copy-status" id="stack-status" role="status" aria-live="polite"></p>`;
 }
@@ -1120,14 +1144,18 @@ function render() {
   const visible = list.slice(0, state.shown);
   if ($("#results-title")) {
     $("#results-title").textContent = state.stackOnly
-      ? `${state.sharedStack ? "Shared stack" : "Mi Stack"} (${list.length})`
+      ? `Matching services (${list.length} of ${activeStackIds().length} in ${state.sharedStack ? "the shared stack" : "your Mi Stack"})`
       : `Services (${list.length})`;
   }
   const status = $("#results-status");
   if (status) {
+    const _f = activeFilters().filter(([k]) => k !== "q" && k !== "stackonly");
     const msg = list.length
       ? `${list.length} service${list.length === 1 ? "" : "s"} found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`
-      : `No services found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`;
+      : state.q.trim() && _f.length
+        ? `No services match “${state.q.trim()}” with these filters (${_f.map(([,l])=>l).join(", ")}).`
+        : _f.length ? `No services match these filters (${_f.map(([,l])=>l).join(", ")}).`
+        : `No services found${state.q.trim() ? ` for “${state.q.trim()}”` : ""}.`;
     if (status.textContent !== msg) status.textContent = msg;
   }
   if (!list.length && state.q.trim() && !state.stackOnly) noteSearchZero(state.q);
@@ -1194,8 +1222,8 @@ function render() {
 
 function scrollToResults(){const el=$("#results-title");if(el)el.scrollIntoView({block:"start"});}
 function clearAll() {
-  state.compare = []; state.compareOpen = false;
-  state.stackOnly = false; state.sharedStack = null;
+  // Clear search & filters only: compare selection and Mi Stack/shared
+  // view are separate state and must not silently disappear.
   state.q = ""; state.nocard = false; state.noexpire = false;
   state.free = "all"; state.access = "all"; state.cat = "all"; state.use = "all"; state.sort = "relevance";
   state.commercial = state.notrain = state.noads = state.nowatermark = false; state.country = "";
@@ -1287,7 +1315,9 @@ function bindControls() {
       if (links.length) links[links.length - 1].focus();
     }
   });
-  on("#stacktoggle", "click", () => { sendEvent("feature_use", { key: "stack_only" }); setStackOnly(!state.stackOnly); });
+  on("#stacktoggle", "click", () => { sendEvent("feature_use", { key: "stack_only" });
+    if (state.sharedStack) { state.sharedStack = null; setStackOnly(true); }
+    else setStackOnly(!state.stackOnly); });
   // Compare checkbox on cards (change bubbles; cards are re-rendered).
   document.addEventListener("change", (e) => {
     const box = e.target.closest ? e.target.closest("[data-compare]") : null;
@@ -1345,8 +1375,10 @@ function bindControls() {
       renderCompareSection();
       const btn = $("#tray-compare"); if (btn) btn.focus();
     } else if (t.id === "compare-diff") {
-      const on=t.getAttribute("aria-pressed")!=="true";t.setAttribute("aria-pressed",String(on));
-      document.querySelectorAll(".compare-table tbody tr:not(.differs)").forEach(r=>r.hidden=on);
+      state.compareDiff = !state.compareDiff;
+      syncUrl();
+      renderCompareSection();
+      const b = $("#compare-diff"); if (b) b.focus();
     } else if (t.id === "tray-copy") {
       sendEvent("feature_use", { key: "share_compare" }); copyText(shareUrl("compare", state.compare), $("#tray-status"), "Compare link copied.");
     } else if (t.id === "compare-copy") {

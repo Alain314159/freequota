@@ -21,32 +21,32 @@
       "bytes": 213
     },
     "data/hf-kaggle/README.md": {
-      "sha256": "8a7a497e8d2b2fb08de52efe3c88f4c4e6e5904d58d79353356e92a2e83db255",
-      "bytes": 4768
+      "sha256": "33add253bb99a6f30703da0083d665114ff403866e860831a9108c4bb1385e3d",
+      "bytes": 5208
     },
     "data/hf-kaggle/kaggle-dataset-metadata.json": {
       "sha256": "58df32e5915a2c7a156b2fbaa37a83796a35935822fbe265014ae9e199c5052e",
       "bytes": 509
     },
     "data/hf-kaggle/services.csv": {
-      "sha256": "536df8a94b3d81ffe5098bb85b265166a7ab196b81d54dcc785c95d3e35238c8",
-      "bytes": 460107
+      "sha256": "6d399f2d0483d4a7a50252b5934811c95c229886586f1c34f496a1d2dabdbec9",
+      "bytes": 474420
     },
     "data/hf-kaggle/services.json": {
-      "sha256": "b71b98eb9b7d44269300920e86e76c07877c5dc1a078206878822b84b231be6b",
-      "bytes": 770527
+      "sha256": "3f623da0db9828a8cc865ce2dc9181ba046cb3de0bcaff63bfeaec017d4bde7f",
+      "bytes": 970374
     },
     "data/regions-structured.json": {
       "sha256": "6fc9af332aa784eb8ee02d40a8f1cd7210ea30ab2ed8f433c7767aeac0d16efa",
       "bytes": 133559
     },
     "site/data/schema.md": {
-      "sha256": "90b7ccbd3f20e7292ed935d54562fbff1e19a25d0d987651c66493df85deecdf",
-      "bytes": 3501
+      "sha256": "4d06c321becf58ffbfb66f2fcb47edab306c21ec89f415c5cd344bdfe2ee46ec",
+      "bytes": 4029
     },
     "site/data/services.csv": {
-      "sha256": "536df8a94b3d81ffe5098bb85b265166a7ab196b81d54dcc785c95d3e35238c8",
-      "bytes": 460107
+      "sha256": "6d399f2d0483d4a7a50252b5934811c95c229886586f1c34f496a1d2dabdbec9",
+      "bytes": 474420
     }
   }
 }

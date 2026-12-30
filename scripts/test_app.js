@@ -235,3 +235,21 @@ check("live-fix: filtered category counts + stale listings corrected", () => {
 });
 
 console.log(`\n${passed} checks passed (${data.length} services)`);
+
+/* ---------- cycle5 regressions ---------- */
+check("cycle5 zero attribution, generosity card/compare, diff state", () => {
+  Object.assign(app.state, { q: "Groq", noexpire: true, nowatermark: true, stackOnly: false, sharedStack: null });
+  const html = app.emptyHtml();
+  assert.ok(/with these filters/.test(html) && /Never expires/.test(html));
+  const groq = data.find(s => s.id === "groq");
+  assert.equal(groq.generosity_score, 100);
+  assert.ok(/Generosity \(terms, not quota size\):<\/strong> 100\/100 provisional/.test(app.cardHtml(groq)));
+  const rows = app.compareRows([groq, data.find(s => s.id === "botpress")]);
+  assert.ok(rows.some(r => r.label.startsWith("Generosity") && /100\/100 provisional/.test(r.values[0])));
+  assert.ok(rows.some(r => r.label === "Listing completeness" && /80%/.test(r.values[0])));
+  app.state.compareDiff = true;
+  const tbl = app.compareTableHtml([groq, groq]);
+  assert.ok(/hidden/.test(tbl), "identical rows hidden when diff on");
+  app.state.compareDiff = false;
+});
+console.log("cycle5 checks passed");

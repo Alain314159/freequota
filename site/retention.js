@@ -217,6 +217,12 @@ async function init(root) {
     };
     addRow(); addRow();
     form.querySelector("[data-add]").addEventListener("click", addRow);
+    out.addEventListener("click", async e => {
+      if (!e.target.closest("[data-copy-stack0]")) return;
+      const st = out.querySelector("[data-copy-status]");
+      try { await navigator.clipboard.writeText(location.href); if (st) st.textContent = t("Link copied.", "Enlace copiado."); }
+      catch { if (st) st.textContent = location.href; }
+    });
     form.addEventListener("submit", e => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -265,6 +271,12 @@ async function init(root) {
       const cats = [...new Set(services.filter(s => s.has_free_tier).map(s => s.category))].sort();
       form.querySelector("[data-cats]").innerHTML = cats.map(c =>
         `<label style="display:inline-block;margin:2px 10px 2px 0"><input type="checkbox" name="cat" value="${esc(c)}"> ${esc(categoryLabel(c))}</label>`).join("");
+      // Shareable state: ?cats=llm-api,database&nocard=1 rebuilds the stack.
+      const qp = new URLSearchParams(location.search);
+      const wanted = (qp.get("cats") || "").split(",").filter(c => cats.includes(c));
+      wanted.forEach(c => { const box = form.querySelector(`input[name="cat"][value="${CSS.escape(c)}"]`); if (box) box.checked = true; });
+      if (qp.get("nocard") === "1" && form.nocard) form.nocard.checked = true;
+      if (wanted.length) setTimeout(() => form.requestSubmit(), 0);
     } else {
       const uses = [...new Set(services.flatMap(s => s.use_cases || []))].sort();
       form.querySelector("[data-uses]").innerHTML = uses.map(u => `<option>${esc(u)}</option>`).join("");
@@ -274,11 +286,16 @@ async function init(root) {
       const fd = new FormData(form);
       if (kind === "stack0") {
         const cats = fd.getAll("cat");
-        if (!cats.length) { const m=t("Pick at least one category first.","Elige al menos una categoría primero."); if(status)status.textContent=m; out.innerHTML=`<p role="alert">${esc(m)}</p>`; return; }
+        if (!cats.length) { const m=t("Pick at least one category first.","Elige al menos una categoría primero."); out.innerHTML=`<p role="alert">${esc(m)}</p>`; if(status)status.textContent=""; return; }
+        const share = new URL(location.href);
+        share.search = ""; share.searchParams.set("cats", cats.join(","));
+        if (fd.get("nocard") === "on") share.searchParams.set("nocard", "1");
+        history.replaceState(null, "", share);
         const r = stack0(services, cats, { noCardOnly: fd.get("nocard") === "on" });
         out.innerHTML = `<h2>${t("Your $0/month stack", "Tu stack de 0 USD/mes")}</h2><ul>` +
           r.picks.map(p => `<li><strong>${esc(categoryLabel(p.category))}:</strong> ${row(p.service).replace(/^<li>|<\/li>$/g,"")}</li>`).join("") + "</ul>" +
           (r.missing.length ? `<p>${t("No verified free option for", "Sin opción gratuita verificada para")}: ${r.missing.map(c => esc(categoryLabel(c))).join(", ")}</p>` : "") +
+          `<p><button type="button" data-copy-stack0>${t("Copy share link", "Copiar enlace")}</button> <span data-copy-status role="status"></span></p>` +
           `<p><small>${t("Recurring free tiers only — trials and one-time credits are excluded. $0 while you stay inside each stated quota. Over-limit behaviour is shown on each service page when the official source states it; unknown is never guessed.", "0 USD mientras te mantengas dentro de cada cuota indicada. El comportamiento al superar el límite se muestra en cada ficha cuando la fuente oficial lo dice; lo desconocido nunca se inventa.")}</small></p>`;
       } else {
         const r = quiz(services, { useCase: fd.get("use"), noCardOnly: fd.get("nocard") === "on",

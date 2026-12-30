@@ -42,6 +42,8 @@ COLUMNS = [
     "region_scope", "excluded_countries", "supported_country_count",
     "commercial_use_free", "trains_on_data_free", "ads_free_tier",
     "watermark_free", "decision_notes", "notes", "check_url",
+    "generosity_score", "generosity_coverage", "generosity_provisional",
+    "listing_completeness_percent", "listing_completeness_missing",
 ]
 DESCRIPTIONS = {
     "id": "Stable slug; page at /services/<id>/ and badge at /badge/<id>.svg",
@@ -79,6 +81,11 @@ DESCRIPTIONS = {
     "decision_notes": "Short guidance for choosing this service",
     "notes": "Caveats and fine print",
     "check_url": "URL the daily bot re-checks for changes",
+    "generosity_score": "Terms generosity 0-100 (not quota size); empty = not scored",
+    "generosity_coverage": "Share of generosity inputs known, 0-1",
+    "generosity_provisional": "true when coverage < 100% (score may change as unknowns resolve)",
+    "listing_completeness_percent": "Listing completeness % over 10 checks; unknown never counts as present",
+    "listing_completeness_missing": "Semicolon-separated completeness checks not met",
 }
 
 
@@ -105,6 +112,31 @@ def region_structured(s):
     return {"status": status, "excluded": excluded, "source_url": src, "note": note}
 
 
+def listing_completeness(s, today=None):
+    """Same 10 checks as worker claim completeness(): percent + missing.
+    Unknown (null/absent) never counts as present."""
+    import datetime
+    today = today or datetime.date.today()
+    try:
+        fresh = (today - datetime.date.fromisoformat(s.get("verified_at") or "")).days <= 90
+    except ValueError:
+        fresh = False
+    checks = [
+        ("tagline", bool(s.get("tagline"))),
+        ("category", bool(s.get("category"))),
+        ("free_tier", s.get("has_free_tier") is False or bool(s.get("free_tier"))),
+        ("card_required", isinstance(s.get("card_required"), bool)),
+        ("expires", s.get("has_free_tier") is False or bool(s.get("expires"))),
+        ("paid_from", bool(s.get("paid_from"))),
+        ("url", str(s.get("url") or "").startswith("https://")),
+        ("source_url", str(s.get("source_url") or "").startswith("https://")),
+        ("access_type", bool(s.get("access_type"))),
+        ("verified_at_fresh", fresh),
+    ]
+    present=[k for k,ok in checks if ok]; missing=[k for k,ok in checks if not ok]
+    return {"percent": round(100*len(present)/len(checks)), "present": present,
+            "missing": missing, "verified_at": s.get("verified_at")}
+
 def cell(value):
     if value is None:
         return ""
@@ -123,6 +155,24 @@ def main(argv=None):
                         help="sync mirrors only; do not write worker/ bundles")
     args = parser.parse_args(argv)
     services = json.loads((ROOT / "data/services.json").read_text())
+    _trap_early = {}
+    try:
+        _tf0 = json.loads((ROOT / "data/trap-fields.json").read_text())
+        _trap_early = {x["id"]: x for x in _tf0.get("services", _tf0)}
+    except Exception:
+        pass
+    for _s in services:
+        _tr = _trap_early.get(_s["id"], {})
+        _s.setdefault("watermark_free", _tr.get("watermark_free"))
+        for _k in ("commercial_use_free","trains_on_data_free","ads_free_tier","expires","quality_tier"):
+            _s.setdefault(_k, None)
+        _s["generosity_score"] = _tr.get("generosity_score")
+        _s["generosity_coverage"] = _tr.get("generosity_coverage")
+        _s["generosity_provisional"] = bool(
+            _tr.get("generosity_score") is not None and (_tr.get("generosity_coverage") or 0) < 1)
+        _c = listing_completeness(_s)
+        _s["listing_completeness_percent"] = _c["percent"]
+        _s["listing_completeness_missing"] = _c["missing"]
     assert isinstance(services, list) and services, "services.json must be a non-empty list"
     ids = [s["id"] for s in services]
     assert len(ids) == len(set(ids)), "duplicate service ids"
@@ -277,7 +327,9 @@ Hugging Face mirror:
               "benchmark_source_url", "is_free_model_benchmarked", "regions",
               "regions_source_url", "region_scope", "excluded_countries",
               "supported_country_count", "commercial_use_free",
-              "trains_on_data_free", "ads_free_tier", "quality_tier"]
+              "trains_on_data_free", "ads_free_tier", "watermark_free", "quality_tier",
+              "free_models", "paid_models", "best_for", "context_window",
+              "decision_notes", "notes"]
     trap={}
     try:
         _tf=json.loads((ROOT/"data/trap-fields.json").read_text()); trap={x["id"]:x for x in _tf.get("services",_tf)}
@@ -285,6 +337,8 @@ Hugging Face mirror:
     slim = [{**{k: s.get(k) for k in fields},
              "generosity_score": trap.get(s["id"],{}).get("generosity_score"),
              "generosity_coverage": trap.get(s["id"],{}).get("generosity_coverage"),
+             "generosity_provisional": s.get("generosity_provisional"),
+             "listing_completeness": listing_completeness(s),
              "region_structured": region_structured(s)} for s in services]
     write("data/regions-structured.json", json.dumps(
         {s["id"]: region_structured(s) for s in services},
