@@ -40,6 +40,7 @@ services = json.loads((ROOT / "data/services.json").read_text())
 # Defense in depth: bot flags belong in data/pending-flags.json (unreviewed,
 # never published); even if a type=flagged entry leaks into changes.json,
 # it must not reach /changes/, the RSS feed or the sitemap.
+conflicts = json.loads((ROOT / "data/conflicts.json").read_text()) if (ROOT / "data/conflicts.json").exists() else []
 changes = [c for c in json.loads((ROOT / "data/changes.json").read_text())
            if c.get("type") != "flagged"]
 by_id = {s["id"]: s for s in services}
@@ -971,9 +972,12 @@ for s in services:
         + ("<ul>" + "".join(
             f"<li><time>{esc(c.get('date'))}</time> — {esc(c.get('summary'))}"
             + (f" <a href=\"{esc(safe_https_url(c['source_url']))}\" rel=\"noopener\">official source</a>"
-               if safe_https_url(c.get("source_url")) else "") + "</li>"
+               if safe_https_url(c.get("source_url")) else "")
+            + (f" <a href=\"{esc(safe_https_url(c['archive_url']))}\" rel=\"noopener\">archived evidence</a>" if safe_https_url(c.get("archive_url")) else "")
+            + (f" <strong>Conflict published:</strong> {esc(c.get('conflict'))}" if c.get("conflict") else "") + "</li>"
             for c in _hist) + "</ul>" if _hist else
            "<p>No verified changes recorded yet for this service.</p>")
+        + ("<h3>Published conflicts</h3><ul>"+"".join(f"<li>{esc(x.get('date'))} — {esc(x.get('summary'))} pricing: {esc(x.get('pricing_value'))}; docs: {esc(x.get('docs_value'))}</li>" for x in conflicts if x.get("service_id")==s["id"])+"</ul>" if any(x.get("service_id")==s["id"] for x in conflicts) else "")
         + "</section>")
     _visit = (f'<a class="btn" href="{esc(safe_https_url(s["url"]))}" rel="noopener">Visit {esc(s["name"])}</a> '
               if safe_https_url(s.get("url")) else "")
@@ -1674,7 +1678,7 @@ for c in sorted_changes:
 changes_body = (
     "<h1>Free tier changes &amp; cuts</h1>"
     "<p class='sub'>Tracked free-tier changes, newest first. "
-    "Subscribe via <a href='/feed.xml'>RSS</a>. See also the "
+    "Subscribe via <a href='/feed.xml'>RSS</a> or <a href='/feed.json'>JSON Feed</a>. Evidence and archive links are shown when recorded; pricing/docs conflicts are published, not hidden. See also the "
     "<a href='/changes/2026/'>2026 recap</a>, "
     "<a href='/changes/weekly/'>weekly reports</a> and "
     "<a href='/statistics/'>free-tier statistics</a>.</p>"

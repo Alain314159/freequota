@@ -52,7 +52,7 @@ test("mcp initialize/tools/list/call + errors", () => {
   assert.equal(handleMcp({ jsonrpc: "2.0", method: "notifications/initialized" }).status, 202);
   const list = handleMcp({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   assert.deepEqual(list.body.result.tools.map(t => t.name),
-    ["buscar_servicios", "obtener_servicio", "listar_categorias", "cambios_recientes", "estadisticas"]);
+    ["buscar_servicios", "obtener_servicio", "listar_categorias", "cambios_recientes", "historial_servicio", "estadisticas"]);
   for (const t of MCP_TOOLS) assert.equal(t.inputSchema.type, "object");
   const call = handleMcp({ jsonrpc: "2.0", id: 3, method: "tools/call",
     params: { name: "buscar_servicios", arguments: { q: "llm", card_required: false, limit: 3 } } });
